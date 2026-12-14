@@ -1,0 +1,256 @@
+{
+ "ejercito": "Sylvaneth - Bitterbark Copse",
+ "alianza": "Grand Alliance Order",
+ "modelos": [
+  {
+   "nombre": "Branchwych",
+   "carpeta": "Branchwych__01",
+   "transform_mesa": {
+    "posX": 34.93732452392578,
+    "posY": 0.8119449615478516,
+    "posZ": 3.439396619796753,
+    "rotX": -1.234354840562446e-06,
+    "rotY": 291.9967956542969,
+    "rotZ": -5.76379704853025e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Kurnoth Hunter",
+   "carpeta": "Kurnoth Hunter__02",
+   "transform_mesa": {
+    "posX": 34.21416091918945,
+    "posY": 0.8119449615478516,
+    "posZ": -7.793152809143066,
+    "rotX": 4.180195389835717e-08,
+    "rotY": 270.0464782714844,
+    "rotZ": 2.6445812650877087e-08,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Tree-Revenant",
+   "carpeta": "Tree-Revenant__03",
+   "transform_mesa": {
+    "posX": 34.99164581298828,
+    "posY": 0.8119449019432068,
+    "posZ": 9.364680290222168,
+    "rotX": 5.32444005330035e-07,
+    "rotY": 271.4044494628906,
+    "rotZ": -1.6184155811060918e-06,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Treelord",
+   "carpeta": "Treelord__04",
+   "transform_mesa": {
+    "posX": 34.988494873046875,
+    "posY": 0.8115769624710083,
+    "posZ": -3.1130874156951904,
+    "rotX": 0.011254954151809216,
+    "rotY": 239.92974853515625,
+    "rotZ": 0.003924657125025988,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Tree-Revenant",
+   "carpeta": "Tree-Revenant__05",
+   "transform_mesa": {
+    "posX": 35.0,
+    "posY": 0.8119452595710754,
+    "posZ": 6.639999866485596,
+    "rotX": 7.929050980237662e-07,
+    "rotY": 270.01617431640625,
+    "rotZ": 7.473627761100943e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Tree-Revenant",
+   "carpeta": "Tree-Revenant__06",
+   "transform_mesa": {
+    "posX": 35.003353118896484,
+    "posY": 0.8119455575942993,
+    "posZ": 7.951144695281982,
+    "rotX": 0.0005179386353120208,
+    "rotY": 270.16448974609375,
+    "rotZ": 0.000817689229734242,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Tree-Revenant",
+   "carpeta": "Tree-Revenant__07",
+   "transform_mesa": {
+    "posX": 34.99818801879883,
+    "posY": 0.8119450211524963,
+    "posZ": 10.76842975616455,
+    "rotX": 0.0002598150458652526,
+    "rotY": 270.2239990234375,
+    "rotZ": -0.0011631129309535027,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Tree-Revenant",
+   "carpeta": "Tree-Revenant__08",
+   "transform_mesa": {
+    "posX": 35.0,
+    "posY": 0.8119450211524963,
+    "posZ": 12.079999923706055,
+    "rotX": 3.851254746223276e-07,
+    "rotY": 270.0140075683594,
+    "rotZ": 3.113176489932812e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Kurnoth Hunter",
+   "carpeta": "Kurnoth Hunter__09",
+   "transform_mesa": {
+    "posX": 35.78200149536133,
+    "posY": 0.8119450807571411,
+    "posZ": -9.364460945129395,
+    "rotX": 1.003623879114457e-06,
+    "rotY": 269.9798278808594,
+    "rotZ": -5.320899845173699e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Kurnoth Hunter",
+   "carpeta": "Kurnoth Hunter__10",
+   "transform_mesa": {
+    "posX": 34.215518951416016,
+    "posY": 0.8119452595710754,
+    "posZ": -10.921356201171875,
+    "rotX": 5.178720584808616e-06,
+    "rotY": 269.9224548339844,
+    "rotZ": -3.5820410175801953e-06,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  }
+ ],
+ "cartas": [
+  {
+   "archivo": "carta01.png",
+   "transform_mesa": {
+    "posX": 40.00001907348633,
+    "posY": 0.8119453191757202,
+    "posZ": 9.359984397888184,
+    "rotX": 6.864043911036788e-08,
+    "rotY": 269.9998779296875,
+    "rotZ": -7.616427666334857e-08,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta02.jpg",
+   "transform_mesa": {
+    "posX": 44.5,
+    "posY": 0.8119454383850098,
+    "posZ": -1.406055162078701e-06,
+    "rotX": 9.898302266719838e-08,
+    "rotY": 270.0,
+    "rotZ": -4.0453397787132417e-07,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta03.png",
+   "transform_mesa": {
+    "posX": 39.99999237060547,
+    "posY": 0.8119454979896545,
+    "posZ": -3.1200008392333984,
+    "rotX": -8.517811522779084e-08,
+    "rotY": 270.0000305175781,
+    "rotZ": -2.364260609510893e-08,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta04.png",
+   "transform_mesa": {
+    "posX": 40.000003814697266,
+    "posY": 0.8119455575942993,
+    "posZ": 3.1199965476989746,
+    "rotX": -5.163182947853784e-08,
+    "rotY": 269.9999694824219,
+    "rotZ": -1.5508419437537668e-07,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta05.png",
+   "transform_mesa": {
+    "posX": 44.49998474121094,
+    "posY": 0.8119455575942993,
+    "posZ": 6.239987373352051,
+    "rotX": 3.6363132949190913e-07,
+    "rotY": 269.9998779296875,
+    "rotZ": 3.2867099264421995e-08,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta06.png",
+   "transform_mesa": {
+    "posX": 39.999267578125,
+    "posY": 0.8119454979896545,
+    "posZ": -9.359260559082031,
+    "rotX": -8.103465631847939e-08,
+    "rotY": 270.0001220703125,
+    "rotZ": -1.4555762106738257e-07,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta07.png",
+   "transform_mesa": {
+    "posX": 44.50020217895508,
+    "posY": 0.8119453191757202,
+    "posZ": -6.240213394165039,
+    "rotX": -4.221177221097605e-07,
+    "rotY": 269.9999694824219,
+    "rotZ": -3.4872556398113375e-08,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  }
+ ]
+}
