@@ -1,0 +1,585 @@
+{
+ "ejercito": "Seraphon - Sunblooded Prowlers",
+ "alianza": "Grand Alliance Order",
+ "modelos": [
+  {
+   "nombre": "Hunter of Huanchi",
+   "carpeta": "Hunter of Huanchi__01",
+   "transform_mesa": {
+    "posX": 33.0,
+    "posY": 0.8119453191757202,
+    "posZ": -8.439998626708984,
+    "rotX": -9.717140301290783e-07,
+    "rotY": 269.9999084472656,
+    "rotZ": 1.5078980197813507e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Saurus Warrior",
+   "carpeta": "Saurus Warrior__02",
+   "transform_mesa": {
+    "posX": 36.380001068115234,
+    "posY": 0.8119449615478516,
+    "posZ": 0.6799999475479126,
+    "rotX": -9.593787808626075e-07,
+    "rotY": 270.000732421875,
+    "rotZ": 6.31278851415118e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Terrawing",
+   "carpeta": "Terrawing__03",
+   "transform_mesa": {
+    "posX": 34.0,
+    "posY": 0.8119456171989441,
+    "posZ": -12.479999542236328,
+    "rotX": -6.455148877648753e-07,
+    "rotY": 270.0,
+    "rotZ": -1.0272869985783473e-06,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Hunter of Huanchi",
+   "carpeta": "Hunter of Huanchi__04",
+   "transform_mesa": {
+    "posX": 33.0,
+    "posY": 0.8119453191757202,
+    "posZ": -5.1399993896484375,
+    "rotX": 2.515098913136171e-06,
+    "rotY": 270.0,
+    "rotZ": -5.7548031691112556e-06,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Hunter of Huanchi",
+   "carpeta": "Hunter of Huanchi__05",
+   "transform_mesa": {
+    "posX": 35.0,
+    "posY": 0.8119451403617859,
+    "posZ": -6.239999771118164,
+    "rotX": 8.467558814118092e-07,
+    "rotY": 270.00006103515625,
+    "rotZ": -1.020674631035945e-06,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Hunter of Huanchi",
+   "carpeta": "Hunter of Huanchi__06",
+   "transform_mesa": {
+    "posX": 35.0,
+    "posY": 0.8119451403617859,
+    "posZ": -7.339999675750732,
+    "rotX": -1.7748844811649178e-06,
+    "rotY": 269.9999084472656,
+    "rotZ": -1.4073651755097671e-06,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Terrawing",
+   "carpeta": "Terrawing__07",
+   "transform_mesa": {
+    "posX": 34.0,
+    "posY": 0.8119451999664307,
+    "posZ": -11.119999885559082,
+    "rotX": -5.6842770845833e-07,
+    "rotY": 270.0,
+    "rotZ": -8.898632053444544e-09,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Hunter of Huanchi",
+   "carpeta": "Hunter of Huanchi__08",
+   "transform_mesa": {
+    "posX": 33.0,
+    "posY": 0.8119450211524963,
+    "posZ": -6.239999771118164,
+    "rotX": 6.728351422680134e-07,
+    "rotY": 270.0,
+    "rotZ": -6.510213097499218e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Venomites Token",
+   "carpeta": "Venomites Token__09",
+   "transform_mesa": {
+    "posX": 32.500003814697266,
+    "posY": 0.8119453191757202,
+    "posZ": 11.64000129699707,
+    "rotX": 2.7761479941545986e-06,
+    "rotY": 89.99970245361328,
+    "rotZ": 1.2848460073655588e-06,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Hunter of Huanchi",
+   "carpeta": "Hunter of Huanchi__10",
+   "transform_mesa": {
+    "posX": 35.0,
+    "posY": 0.8119451999664307,
+    "posZ": -8.439998626708984,
+    "rotX": -2.424667400191538e-06,
+    "rotY": 270.0,
+    "rotZ": -6.515814447993762e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Saurus Warrior",
+   "carpeta": "Saurus Warrior__11",
+   "transform_mesa": {
+    "posX": 31.6200008392334,
+    "posY": 0.8119450807571411,
+    "posZ": 4.577850631903857e-08,
+    "rotX": 2.977090751699052e-08,
+    "rotY": 270.0000915527344,
+    "rotZ": 8.421226311838836e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Saurus Warrior",
+   "carpeta": "Saurus Warrior__12",
+   "transform_mesa": {
+    "posX": 35.02000045776367,
+    "posY": 0.8119454383850098,
+    "posZ": -1.3600000143051147,
+    "rotX": 9.92597961158026e-07,
+    "rotY": 270.0000915527344,
+    "rotZ": -5.709509309781424e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Sun Acolyte Token",
+   "carpeta": "Sun Acolyte Token__13",
+   "transform_mesa": {
+    "posX": 34.0,
+    "posY": 0.811945378780365,
+    "posZ": 7.119999885559082,
+    "rotX": -1.3943088106316281e-06,
+    "rotY": 270.0,
+    "rotZ": 3.0710161809111014e-06,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Saurus Warrior",
+   "carpeta": "Saurus Warrior__12",
+   "transform_mesa": {
+    "posX": 31.6200008392334,
+    "posY": 0.8119449615478516,
+    "posZ": 1.3600000143051147,
+    "rotX": 1.6298564275984972e-07,
+    "rotY": 270.0,
+    "rotZ": -7.871543772353107e-08,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Spawn Of Chotec",
+   "carpeta": "Spawn Of Chotec__14",
+   "transform_mesa": {
+    "posX": 34.0,
+    "posY": 0.8107542991638184,
+    "posZ": 5.359996795654297,
+    "rotX": 0.006152643356472254,
+    "rotY": 269.99981689453125,
+    "rotZ": 359.94818115234375,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Saurus Warrior",
+   "carpeta": "Saurus Warrior__15",
+   "transform_mesa": {
+    "posX": 32.97999954223633,
+    "posY": 0.8119449615478516,
+    "posZ": 0.6799998879432678,
+    "rotX": -8.728990223971778e-07,
+    "rotY": 270.00030517578125,
+    "rotZ": 2.7317565809426014e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Saurus Warrior",
+   "carpeta": "Saurus Warrior__16",
+   "transform_mesa": {
+    "posX": 32.97999954223633,
+    "posY": 0.8119449615478516,
+    "posZ": -0.6800000667572021,
+    "rotX": -1.2553687156469095e-06,
+    "rotY": 270.0018005371094,
+    "rotZ": -2.044161107050968e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Saurus Warrior",
+   "carpeta": "Saurus Warrior__11",
+   "transform_mesa": {
+    "posX": 35.02000045776367,
+    "posY": 0.8119450807571411,
+    "posZ": 9.571158443577588e-08,
+    "rotX": 7.912373121143901e-07,
+    "rotY": 270.0000915527344,
+    "rotZ": 2.1524292037611303e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Sun Acolyte Token",
+   "carpeta": "Sun Acolyte Token__17",
+   "transform_mesa": {
+    "posX": 32.900001525878906,
+    "posY": 0.8119452595710754,
+    "posZ": 7.119999885559082,
+    "rotX": 8.345402306986216e-07,
+    "rotY": 270.0,
+    "rotZ": -6.836129387011169e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Hunter of Huanchi",
+   "carpeta": "Hunter of Huanchi__18",
+   "transform_mesa": {
+    "posX": 35.0,
+    "posY": 0.8119449615478516,
+    "posZ": -4.039999961853027,
+    "rotX": -8.459473406219331e-07,
+    "rotY": 269.9997863769531,
+    "rotZ": -2.1199089133006055e-06,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Hunter of Huanchi",
+   "carpeta": "Hunter of Huanchi__19",
+   "transform_mesa": {
+    "posX": 33.0,
+    "posY": 0.8119451403617859,
+    "posZ": -7.339999675750732,
+    "rotX": 2.1633023550293728e-07,
+    "rotY": 269.9999084472656,
+    "rotZ": -1.8609270000524702e-06,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Sunblood",
+   "carpeta": "Sunblood__20",
+   "transform_mesa": {
+    "posX": 34.0,
+    "posY": 0.8119451403617859,
+    "posZ": 14.15999984741211,
+    "rotX": -4.009973508800613e-07,
+    "rotY": 90.0,
+    "rotZ": -2.0865344652065687e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Terrawing",
+   "carpeta": "Terrawing__21",
+   "transform_mesa": {
+    "posX": 34.0,
+    "posY": 0.8119449615478516,
+    "posZ": -13.84000015258789,
+    "rotX": -5.613160851680732e-07,
+    "rotY": 270.0,
+    "rotZ": 7.361758775914495e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Saurus Warrior",
+   "carpeta": "Saurus Warrior__22",
+   "transform_mesa": {
+    "posX": 35.02000045776367,
+    "posY": 0.8119451999664307,
+    "posZ": 1.3600000143051147,
+    "rotX": 8.425936925959832e-07,
+    "rotY": 270.0000915527344,
+    "rotZ": 7.553570924301312e-08,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Sunblood",
+   "carpeta": "Sunblood__23",
+   "transform_mesa": {
+    "posX": 34.0,
+    "posY": 0.811945378780365,
+    "posZ": 12.479999542236328,
+    "rotX": -1.3565218068833929e-06,
+    "rotY": 90.0,
+    "rotZ": -1.4686208942293888e-06,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Hunter of Huanchi",
+   "carpeta": "Hunter of Huanchi__24",
+   "transform_mesa": {
+    "posX": 33.0,
+    "posY": 0.8119453191757202,
+    "posZ": -4.039999961853027,
+    "rotX": 2.874517122108955e-07,
+    "rotY": 270.0,
+    "rotZ": -3.760501840588404e-06,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Saurus Warrior",
+   "carpeta": "Saurus Warrior__25",
+   "transform_mesa": {
+    "posX": 36.380001068115234,
+    "posY": 0.8119450211524963,
+    "posZ": -0.6799999475479126,
+    "rotX": 8.174671961569402e-08,
+    "rotY": 270.00006103515625,
+    "rotZ": 8.887785725164576e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Hunter of Huanchi",
+   "carpeta": "Hunter of Huanchi__26",
+   "transform_mesa": {
+    "posX": 35.0,
+    "posY": 0.811945378780365,
+    "posZ": -5.1399993896484375,
+    "rotX": -2.892080033234379e-07,
+    "rotY": 269.9999084472656,
+    "rotZ": -1.762000010785414e-06,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Sun Acolyte Token",
+   "carpeta": "Sun Acolyte Token__27",
+   "transform_mesa": {
+    "posX": 35.10000228881836,
+    "posY": 0.8119460940361023,
+    "posZ": 7.119699954986572,
+    "rotX": 0.00020029331790283322,
+    "rotY": 269.99981689453125,
+    "rotZ": -7.401237962767482e-05,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Sunblood",
+   "carpeta": "Sunblood__28",
+   "transform_mesa": {
+    "posX": 34.0,
+    "posY": 0.8119453191757202,
+    "posZ": 10.800000190734863,
+    "rotX": -2.054800205542051e-07,
+    "rotY": 90.0,
+    "rotZ": -9.065402082342189e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Saurus Warrior",
+   "carpeta": "Saurus Warrior__22",
+   "transform_mesa": {
+    "posX": 31.6200008392334,
+    "posY": 0.8119456768035889,
+    "posZ": -1.3600000143051147,
+    "rotX": 6.252855655475287e-07,
+    "rotY": 270.00006103515625,
+    "rotZ": 8.605526602423197e-08,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  }
+ ],
+ "cartas": [
+  {
+   "archivo": "carta01.jpg",
+   "transform_mesa": {
+    "posX": 44.5,
+    "posY": 0.8119454383850098,
+    "posZ": -8.21125780703369e-08,
+    "rotX": -8.4590034532539e-08,
+    "rotY": 270.0,
+    "rotZ": 7.311051319902617e-08,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta02.png",
+   "transform_mesa": {
+    "posX": 40.0,
+    "posY": 0.8119454383850098,
+    "posZ": -6.239999771118164,
+    "rotX": -1.6583736339725874e-07,
+    "rotY": 270.0,
+    "rotZ": -5.114099010938844e-08,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta03.png",
+   "transform_mesa": {
+    "posX": 40.0,
+    "posY": 0.8119455575942993,
+    "posZ": 12.479999542236328,
+    "rotX": -3.182534271672921e-07,
+    "rotY": 270.0,
+    "rotZ": -4.716453005926269e-08,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta04.png",
+   "transform_mesa": {
+    "posX": 40.0,
+    "posY": 0.8119454383850098,
+    "posZ": 6.239999771118164,
+    "rotX": -9.444553938919853e-08,
+    "rotY": 270.0,
+    "rotZ": 1.4708443529798387e-07,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta05.png",
+   "transform_mesa": {
+    "posX": 40.0,
+    "posY": 0.8119454383850098,
+    "posZ": -12.479999542236328,
+    "rotX": 4.596520284394501e-07,
+    "rotY": 270.0,
+    "rotZ": -5.9517180517332235e-08,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta06.png",
+   "transform_mesa": {
+    "posX": 44.5,
+    "posY": 0.8119454383850098,
+    "posZ": -6.240799903869629,
+    "rotX": -2.4775198426141287e-07,
+    "rotY": 270.0,
+    "rotZ": -2.6753971482662564e-08,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta07.jpg",
+   "transform_mesa": {
+    "posX": 44.5,
+    "posY": 0.8119454383850098,
+    "posZ": 6.236400127410889,
+    "rotX": 3.6221075028208816e-09,
+    "rotY": 270.0,
+    "rotZ": 1.1293919577326506e-08,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta08.png",
+   "transform_mesa": {
+    "posX": 40.0,
+    "posY": 0.8119454979896545,
+    "posZ": -3.140711157811893e-08,
+    "rotX": -9.162319258848584e-08,
+    "rotY": 270.0,
+    "rotZ": 1.3230649642537173e-07,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  }
+ ]
+}
