@@ -1,0 +1,495 @@
+{
+ "ejercito": "Nighthaunt - Cursed Shacklehorde",
+ "alianza": "Grand Alliance Death",
+ "modelos": [
+  {
+   "nombre": "Bladegheist Revenant",
+   "carpeta": "Bladegheist Revenant__01",
+   "transform_mesa": {
+    "posX": 38.400001525878906,
+    "posY": 0.8119451403617859,
+    "posZ": 1.3600000143051147,
+    "rotX": 1.995165490598083e-07,
+    "rotY": 270.0000915527344,
+    "rotZ": 1.3531433751268196e-06,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Bladegheist Revenant",
+   "carpeta": "Bladegheist Revenant__02",
+   "transform_mesa": {
+    "posX": 38.400001525878906,
+    "posY": 0.8119451999664307,
+    "posZ": -1.3600000143051147,
+    "rotX": -1.3507321909855818e-06,
+    "rotY": 270.0000915527344,
+    "rotZ": 4.021340060944567e-08,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Dreadscythe Harridan",
+   "carpeta": "Dreadscythe Harridan__03",
+   "transform_mesa": {
+    "posX": 34.900001525878906,
+    "posY": 0.8119452595710754,
+    "posZ": -4.88040018081665,
+    "rotX": 4.24506865215335e-08,
+    "rotY": 270.0,
+    "rotZ": -1.041791165334871e-06,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Spirit Torment",
+   "carpeta": "Spirit Torment__04",
+   "transform_mesa": {
+    "posX": 39.0,
+    "posY": 0.8119451403617859,
+    "posZ": 12.479999542236328,
+    "rotX": 5.886479925720778e-07,
+    "rotY": 270.000732421875,
+    "rotZ": 1.5562469570795656e-06,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Dreadblade Harrow",
+   "carpeta": "Dreadblade Harrow__05",
+   "transform_mesa": {
+    "posX": 39.0,
+    "posY": 0.811281144618988,
+    "posZ": -11.739995002746582,
+    "rotX": 0.0332929752767086,
+    "rotY": 269.9999084472656,
+    "rotZ": -0.0035616459790617228,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Dreadscythe Harridan",
+   "carpeta": "Dreadscythe Harridan__03",
+   "transform_mesa": {
+    "posX": 34.900001525878906,
+    "posY": 0.8119453191757202,
+    "posZ": -7.600399971008301,
+    "rotX": -1.6261026303254766e-07,
+    "rotY": 270.0,
+    "rotZ": -3.8973351479398843e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Dreadscythe Harridan",
+   "carpeta": "Dreadscythe Harridan__06",
+   "transform_mesa": {
+    "posX": 34.900001525878906,
+    "posY": 0.8119449019432068,
+    "posZ": -6.2403998374938965,
+    "rotX": -3.595186228722014e-07,
+    "rotY": 270.0,
+    "rotZ": 1.130066173971045e-08,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Bladegheist Revenant",
+   "carpeta": "Bladegheist Revenant__07",
+   "transform_mesa": {
+    "posX": 38.400001525878906,
+    "posY": 0.8119456768035889,
+    "posZ": -2.009255695156753e-08,
+    "rotX": 7.533249117841478e-07,
+    "rotY": 270.0001220703125,
+    "rotZ": 9.653149390942417e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Bladegheist Revenant",
+   "carpeta": "Bladegheist Revenant__01",
+   "transform_mesa": {
+    "posX": 39.599998474121094,
+    "posY": 0.8119451999664307,
+    "posZ": -0.6800000071525574,
+    "rotX": 4.890754894404381e-07,
+    "rotY": 270.0,
+    "rotZ": 5.7280640675116956e-08,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Dreadblade Harrow",
+   "carpeta": "Dreadblade Harrow__05",
+   "transform_mesa": {
+    "posX": 39.0,
+    "posY": 0.8112081289291382,
+    "posZ": -13.220000267028809,
+    "rotX": 0.03916333615779877,
+    "rotY": 269.99102783203125,
+    "rotZ": 359.9228820800781,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Bladegheist Revenant",
+   "carpeta": "Bladegheist Revenant__02",
+   "transform_mesa": {
+    "posX": 39.599998474121094,
+    "posY": 0.8119453191757202,
+    "posZ": 0.6800000667572021,
+    "rotX": 1.0779868944155169e-06,
+    "rotY": 270.0,
+    "rotZ": 7.007148496995796e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Dreadscythe Harridan",
+   "carpeta": "Dreadscythe Harridan__06",
+   "transform_mesa": {
+    "posX": 38.400001525878906,
+    "posY": 0.8119449019432068,
+    "posZ": -6.2403998374938965,
+    "rotX": -5.962384079793992e-07,
+    "rotY": 270.0,
+    "rotZ": 7.548209168817266e-08,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Bladegheist Revenant",
+   "carpeta": "Bladegheist Revenant__02",
+   "transform_mesa": {
+    "posX": 36.099998474121094,
+    "posY": 0.8119453191757202,
+    "posZ": 0.6799999475479126,
+    "rotX": 1.3086702210785006e-06,
+    "rotY": 270.0000305175781,
+    "rotZ": 5.121847266309487e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Dreadscythe Harridan",
+   "carpeta": "Dreadscythe Harridan__03",
+   "transform_mesa": {
+    "posX": 39.599998474121094,
+    "posY": 0.8119452595710754,
+    "posZ": -5.560400009155273,
+    "rotX": -6.014421671807213e-08,
+    "rotY": 270.0,
+    "rotZ": -7.779332804602745e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Dreadscythe Harridan",
+   "carpeta": "Dreadscythe Harridan__03",
+   "transform_mesa": {
+    "posX": 39.599998474121094,
+    "posY": 0.8119452595710754,
+    "posZ": -6.920400142669678,
+    "rotX": 7.264595751621528e-07,
+    "rotY": 270.0,
+    "rotZ": 3.982729879226099e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Bladegheist Revenant",
+   "carpeta": "Bladegheist Revenant__01",
+   "transform_mesa": {
+    "posX": 34.900001525878906,
+    "posY": 0.8119451999664307,
+    "posZ": 1.3600001335144043,
+    "rotX": 7.695862223044969e-07,
+    "rotY": 270.0,
+    "rotZ": -2.8935286877640465e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Bladegheist Revenant",
+   "carpeta": "Bladegheist Revenant__01",
+   "transform_mesa": {
+    "posX": 36.099998474121094,
+    "posY": 0.8119451999664307,
+    "posZ": -0.6800000071525574,
+    "rotX": 6.537418784091642e-08,
+    "rotY": 270.0,
+    "rotZ": 9.655076382841798e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Chainghast",
+   "carpeta": "Chainghast__08",
+   "transform_mesa": {
+    "posX": 39.0,
+    "posY": 0.8119447827339172,
+    "posZ": 5.559999942779541,
+    "rotX": -3.487882338504278e-08,
+    "rotY": 269.99969482421875,
+    "rotZ": -1.4838241213510628e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Chainghast",
+   "carpeta": "Chainghast__08",
+   "transform_mesa": {
+    "posX": 39.0,
+    "posY": 0.8119451999664307,
+    "posZ": 6.920000076293945,
+    "rotX": -2.2585049919143785e-06,
+    "rotY": 270.00140380859375,
+    "rotZ": 3.0776695894019213e-06,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Bladegheist Revenant",
+   "carpeta": "Bladegheist Revenant__07",
+   "transform_mesa": {
+    "posX": 34.900001525878906,
+    "posY": 0.8119456171989441,
+    "posZ": 2.202796167694032e-09,
+    "rotX": 1.142587507274584e-06,
+    "rotY": 270.000244140625,
+    "rotZ": -1.1279357750026975e-06,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Dreadscythe Harridan",
+   "carpeta": "Dreadscythe Harridan__03",
+   "transform_mesa": {
+    "posX": 38.400001525878906,
+    "posY": 0.8119452595710754,
+    "posZ": -4.88040018081665,
+    "rotX": 6.907070826400741e-08,
+    "rotY": 270.0,
+    "rotZ": -1.0592546004772885e-06,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Dreadscythe Harridan",
+   "carpeta": "Dreadscythe Harridan__03",
+   "transform_mesa": {
+    "posX": 36.099998474121094,
+    "posY": 0.8119452595710754,
+    "posZ": -6.920400142669678,
+    "rotX": 1.1019999419659143e-06,
+    "rotY": 270.0,
+    "rotZ": -4.165261202615511e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Dreadscythe Harridan",
+   "carpeta": "Dreadscythe Harridan__03",
+   "transform_mesa": {
+    "posX": 38.400001525878906,
+    "posY": 0.8119453191757202,
+    "posZ": -7.600399971008301,
+    "rotX": -3.348654047385935e-07,
+    "rotY": 270.0,
+    "rotZ": -1.0058301995741203e-06,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Dreadscythe Harridan",
+   "carpeta": "Dreadscythe Harridan__03",
+   "transform_mesa": {
+    "posX": 36.099998474121094,
+    "posY": 0.8119452595710754,
+    "posZ": -5.560400009155273,
+    "rotX": 1.6924571966114854e-08,
+    "rotY": 270.0,
+    "rotZ": -7.074831387399172e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Bladegheist Revenant",
+   "carpeta": "Bladegheist Revenant__02",
+   "transform_mesa": {
+    "posX": 34.900001525878906,
+    "posY": 0.8119453191757202,
+    "posZ": -1.3600000143051147,
+    "rotX": 3.294256032404519e-07,
+    "rotY": 270.0,
+    "rotZ": 1.0011368658524589e-06,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  }
+ ],
+ "cartas": [
+  {
+   "archivo": "carta01.png",
+   "transform_mesa": {
+    "posX": 44.0,
+    "posY": 0.8119454383850098,
+    "posZ": -6.239999771118164,
+    "rotX": -2.6042448553198483e-07,
+    "rotY": 270.0,
+    "rotZ": -5.908406564003599e-08,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta02.png",
+   "transform_mesa": {
+    "posX": 44.0,
+    "posY": 0.8119453191757202,
+    "posZ": 12.479999542236328,
+    "rotX": 6.700802401837791e-08,
+    "rotY": 270.00006103515625,
+    "rotZ": 1.7820793729583784e-08,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta03.jpg",
+   "transform_mesa": {
+    "posX": 48.5,
+    "posY": 0.8119454383850098,
+    "posZ": -6.239999771118164,
+    "rotX": -2.613000731344073e-07,
+    "rotY": 270.0,
+    "rotZ": -2.253471009794339e-08,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta04.png",
+   "transform_mesa": {
+    "posX": 48.5,
+    "posY": 0.8119454383850098,
+    "posZ": 6.239999771118164,
+    "rotX": -7.654838185544577e-08,
+    "rotY": 270.0,
+    "rotZ": -4.916596574311427e-10,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta05.png",
+   "transform_mesa": {
+    "posX": 44.0,
+    "posY": 0.8119454979896545,
+    "posZ": -3.1329015826031537e-08,
+    "rotX": -3.922960800650799e-08,
+    "rotY": 270.0,
+    "rotZ": 7.256016232304319e-08,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta06.jpg",
+   "transform_mesa": {
+    "posX": 48.5,
+    "posY": 0.8119453191757202,
+    "posZ": 7.28746618605669e-09,
+    "rotX": -1.4182856489242113e-07,
+    "rotY": 270.00006103515625,
+    "rotZ": -1.751995597487621e-07,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta07.png",
+   "transform_mesa": {
+    "posX": 44.0,
+    "posY": 0.8119454383850098,
+    "posZ": 6.239999771118164,
+    "rotX": -1.0324170318654069e-07,
+    "rotY": 270.0,
+    "rotZ": 1.516043068860995e-09,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta08.png",
+   "transform_mesa": {
+    "posX": 44.0,
+    "posY": 0.8119454979896545,
+    "posZ": -12.479999542236328,
+    "rotX": -1.683414723174792e-07,
+    "rotY": 270.0,
+    "rotZ": -4.315418067335486e-08,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  }
+ ]
+}
