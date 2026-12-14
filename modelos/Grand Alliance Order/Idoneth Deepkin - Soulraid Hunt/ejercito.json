@@ -1,0 +1,331 @@
+{
+ "ejercito": "Idoneth Deepkin - Soulraid Hunt",
+ "alianza": "Grand Alliance Order",
+ "modelos": [
+  {
+   "nombre": "Namarti Thrall",
+   "carpeta": "Namarti Thrall__01",
+   "transform_mesa": {
+    "posX": 36.0,
+    "posY": 0.8119449615478516,
+    "posZ": -10.720000267028809,
+    "rotX": 3.3088889495047624e-07,
+    "rotY": 270.00006103515625,
+    "rotZ": 4.761814125231467e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Akhelian Morrsarr Guard",
+   "carpeta": "Akhelian Morrsarr Guard__02",
+   "transform_mesa": {
+    "posX": 35.0,
+    "posY": 0.8112888336181641,
+    "posZ": 4.60000467300415,
+    "rotX": 0.03259270638227463,
+    "rotY": 270.0020446777344,
+    "rotZ": 359.98773193359375,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Akhelian Morrsarr Guard",
+   "carpeta": "Akhelian Morrsarr Guard__03",
+   "transform_mesa": {
+    "posX": 35.0,
+    "posY": 0.8112989664077759,
+    "posZ": 1.6399996280670166,
+    "rotX": 0.02975410595536232,
+    "rotY": 270.0028991699219,
+    "rotZ": 0.012934301048517227,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Namarti Thrall",
+   "carpeta": "Namarti Thrall__04",
+   "transform_mesa": {
+    "posX": 34.0,
+    "posY": 0.8119457960128784,
+    "posZ": -6.639999866485596,
+    "rotX": -8.631163268546516e-07,
+    "rotY": 270.0001525878906,
+    "rotZ": 6.650221280324331e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Namarti Thrall",
+   "carpeta": "Namarti Thrall__05",
+   "transform_mesa": {
+    "posX": 34.0,
+    "posY": 0.8119449019432068,
+    "posZ": -10.720000267028809,
+    "rotX": 1.1475808037175739e-07,
+    "rotY": 270.0,
+    "rotZ": 5.039664188188908e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Namarti Thrall",
+   "carpeta": "Namarti Thrall__06",
+   "transform_mesa": {
+    "posX": 36.0,
+    "posY": 0.8119449019432068,
+    "posZ": -9.359999656677246,
+    "rotX": 3.3919263842108194e-07,
+    "rotY": 270.0,
+    "rotZ": 6.466802346949407e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Namarti Thrall",
+   "carpeta": "Namarti Thrall__07",
+   "transform_mesa": {
+    "posX": 36.0,
+    "posY": 0.8119449019432068,
+    "posZ": -12.079999923706055,
+    "rotX": -3.080783983477886e-07,
+    "rotY": 270.0,
+    "rotZ": -8.526357078153524e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Isharann Soulscryer",
+   "carpeta": "Isharann Soulscryer__08",
+   "transform_mesa": {
+    "posX": 35.0,
+    "posY": 0.8119451999664307,
+    "posZ": 9.359999656677246,
+    "rotX": 1.5691188082200824e-06,
+    "rotY": 270.0000305175781,
+    "rotZ": 8.092114853752719e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Akhelian Allopex",
+   "carpeta": "Akhelian Allopex__09",
+   "transform_mesa": {
+    "posX": 35.0,
+    "posY": 0.8107504844665527,
+    "posZ": -3.120002269744873,
+    "rotX": 0.006056847050786018,
+    "rotY": 269.99749755859375,
+    "rotZ": 359.947998046875,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Namarti Thrall",
+   "carpeta": "Namarti Thrall__10",
+   "transform_mesa": {
+    "posX": 36.0,
+    "posY": 0.8119454383850098,
+    "posZ": -8.0,
+    "rotX": -4.712392751571315e-07,
+    "rotY": 270.0000915527344,
+    "rotZ": -9.171917554340325e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Namarti Thrall",
+   "carpeta": "Namarti Thrall__11",
+   "transform_mesa": {
+    "posX": 36.0,
+    "posY": 0.811945378780365,
+    "posZ": -6.639999866485596,
+    "rotX": 3.667996963940823e-07,
+    "rotY": 270.000244140625,
+    "rotZ": 8.668437772030302e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Akhelian Morrsarr Guard",
+   "carpeta": "Akhelian Morrsarr Guard__12",
+   "transform_mesa": {
+    "posX": 35.00000762939453,
+    "posY": 0.8112999200820923,
+    "posZ": 3.119999408721924,
+    "rotX": 0.030081134289503098,
+    "rotY": 270.0169677734375,
+    "rotZ": 0.01775234378874302,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Namarti Thrall",
+   "carpeta": "Namarti Thrall__13",
+   "transform_mesa": {
+    "posX": 34.0,
+    "posY": 0.8119449615478516,
+    "posZ": -8.0,
+    "rotX": 6.679366606476833e-07,
+    "rotY": 270.0,
+    "rotZ": 3.71972987522895e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Namarti Thrall",
+   "carpeta": "Namarti Thrall__14",
+   "transform_mesa": {
+    "posX": 34.0,
+    "posY": 0.8119447827339172,
+    "posZ": -9.359999656677246,
+    "rotX": 2.694397949198901e-07,
+    "rotY": 270.0000915527344,
+    "rotZ": 6.642751486651832e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Namarti Thrall",
+   "carpeta": "Namarti Thrall__15",
+   "transform_mesa": {
+    "posX": 34.0,
+    "posY": 0.8119449019432068,
+    "posZ": -12.079999923706055,
+    "rotX": -4.5203347553979256e-07,
+    "rotY": 270.0,
+    "rotZ": -9.526293638373318e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  }
+ ],
+ "cartas": [
+  {
+   "archivo": "carta01.png",
+   "transform_mesa": {
+    "posX": 40.0,
+    "posY": 0.8119453191757202,
+    "posZ": 9.359999656677246,
+    "rotX": -1.0666049377050513e-08,
+    "rotY": 270.00006103515625,
+    "rotZ": 2.5304649486912467e-09,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta02.png",
+   "transform_mesa": {
+    "posX": 44.5,
+    "posY": 0.8119454383850098,
+    "posZ": 6.239999771118164,
+    "rotX": -9.70180877857274e-08,
+    "rotY": 270.0,
+    "rotZ": 1.2242480806889944e-07,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta03.png",
+   "transform_mesa": {
+    "posX": 40.0,
+    "posY": 0.8119454383850098,
+    "posZ": -9.359999656677246,
+    "rotX": -2.1096799684983125e-07,
+    "rotY": 270.0,
+    "rotZ": -1.4157951255810985e-08,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta04.png",
+   "transform_mesa": {
+    "posX": 44.5,
+    "posY": 0.8119454383850098,
+    "posZ": -6.239999771118164,
+    "rotX": -2.62276842022402e-07,
+    "rotY": 270.0,
+    "rotZ": -1.5611510306712262e-08,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta05.jpg",
+   "transform_mesa": {
+    "posX": 44.5,
+    "posY": 0.8119453191757202,
+    "posZ": -9.111803223049719e-08,
+    "rotX": -1.6462503538150486e-07,
+    "rotY": 270.00006103515625,
+    "rotZ": -1.89871826705712e-07,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta06.png",
+   "transform_mesa": {
+    "posX": 40.0,
+    "posY": 0.8119454383850098,
+    "posZ": -3.120000123977661,
+    "rotX": 1.2977581320683385e-07,
+    "rotY": 270.0,
+    "rotZ": -7.843953397923542e-08,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta07.png",
+   "transform_mesa": {
+    "posX": 40.0,
+    "posY": 0.8119454979896545,
+    "posZ": 3.119999885559082,
+    "rotX": -8.950685526087909e-08,
+    "rotY": 270.0,
+    "rotZ": -1.0310851905614982e-07,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  }
+ ]
+}
