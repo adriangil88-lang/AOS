@@ -1,0 +1,496 @@
+{
+ "ejercito": "Slaves to Darkness - Darkoath Raiders",
+ "alianza": "Grand Alliance Chaos",
+ "modelos": [
+  {
+   "nombre": "Darkoath Fellrider",
+   "carpeta": "Darkoath Fellrider__01",
+   "transform_mesa": {
+    "posX": 36.750099182128906,
+    "posY": 0.8112977743148804,
+    "posZ": -1.6400002241134644,
+    "rotX": 0.029280604794621468,
+    "rotY": 270.0,
+    "rotZ": 0.006112944334745407,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Darkoath Marauder",
+   "carpeta": "Darkoath Marauder__02",
+   "transform_mesa": {
+    "posX": 39.25,
+    "posY": 0.8119450211524963,
+    "posZ": -8.140000343322754,
+    "rotX": 9.99899043563346e-07,
+    "rotY": 270.0,
+    "rotZ": -1.253387882371726e-08,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Darkoath Marauder",
+   "carpeta": "Darkoath Marauder__03",
+   "transform_mesa": {
+    "posX": 36.75,
+    "posY": 0.8119449019432068,
+    "posZ": -8.140000343322754,
+    "rotX": 3.221886757387438e-08,
+    "rotY": 270.0,
+    "rotZ": 4.3894988266401924e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Darkoath Savager",
+   "carpeta": "Darkoath Savager__04",
+   "transform_mesa": {
+    "posX": 37.5,
+    "posY": 0.8119451999664307,
+    "posZ": 5.119999885559082,
+    "rotX": -5.114433676567387e-08,
+    "rotY": 270.0,
+    "rotZ": -1.1751398005799274e-06,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Darkoath Savager",
+   "carpeta": "Darkoath Savager__05",
+   "transform_mesa": {
+    "posX": 39.5,
+    "posY": 0.8119458556175232,
+    "posZ": 3.119999885559082,
+    "rotX": 7.304645919248287e-07,
+    "rotY": 270.0000305175781,
+    "rotZ": -1.1266482715655002e-06,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Darkoath Marauder",
+   "carpeta": "Darkoath Marauder__06",
+   "transform_mesa": {
+    "posX": 38.0,
+    "posY": 0.811945378780365,
+    "posZ": -11.1899995803833,
+    "rotX": 6.949611588424887e-07,
+    "rotY": 269.9818115234375,
+    "rotZ": 1.6489480003656354e-06,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Darkoath Marauder",
+   "carpeta": "Darkoath Marauder__07",
+   "transform_mesa": {
+    "posX": 39.25,
+    "posY": 0.8119454979896545,
+    "posZ": -10.579999923706055,
+    "rotX": 6.595005288545508e-07,
+    "rotY": 270.0,
+    "rotZ": -2.5371767264914524e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Darkoath Marauder",
+   "carpeta": "Darkoath Marauder__08",
+   "transform_mesa": {
+    "posX": 36.75,
+    "posY": 0.8119455575942993,
+    "posZ": -9.359999656677246,
+    "rotX": -4.980673793397727e-07,
+    "rotY": 270.0,
+    "rotZ": 3.607000564898044e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Darkoath Fellrider",
+   "carpeta": "Darkoath Fellrider__09",
+   "transform_mesa": {
+    "posX": 39.250003814697266,
+    "posY": 0.811297595500946,
+    "posZ": -3.859999656677246,
+    "rotX": 0.02931866981089115,
+    "rotY": 89.8656997680664,
+    "rotZ": 0.006696638651192188,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Darkoath Savager",
+   "carpeta": "Darkoath Savager__10",
+   "transform_mesa": {
+    "posX": 39.5,
+    "posY": 0.8119450211524963,
+    "posZ": 1.1200001239776611,
+    "rotX": -5.472202957435002e-08,
+    "rotY": 270.0,
+    "rotZ": 1.1375773283361923e-06,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Darkoath Savager",
+   "carpeta": "Darkoath Savager__11",
+   "transform_mesa": {
+    "posX": 38.5,
+    "posY": 0.8119453191757202,
+    "posZ": 2.119999885559082,
+    "rotX": 1.1602535323618213e-06,
+    "rotY": 270.0,
+    "rotZ": 9.527286124466627e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Darkoath Savager",
+   "carpeta": "Darkoath Savager__12",
+   "transform_mesa": {
+    "posX": 39.499698638916016,
+    "posY": 0.8119453191757202,
+    "posZ": 5.119999885559082,
+    "rotX": 9.605884088159655e-07,
+    "rotY": 270.0,
+    "rotZ": -5.518762122846965e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Darkoath Godspeaker",
+   "carpeta": "Darkoath Godspeaker__13",
+   "transform_mesa": {
+    "posX": 37.5,
+    "posY": 0.8119451999664307,
+    "posZ": 3.119999885559082,
+    "rotX": 8.502188393322285e-07,
+    "rotY": 270.0,
+    "rotZ": 1.6382388423608063e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Darkoath Marauder",
+   "carpeta": "Darkoath Marauder__14",
+   "transform_mesa": {
+    "posX": 36.749996185302734,
+    "posY": 0.8119450211524963,
+    "posZ": -10.579998970031738,
+    "rotX": -9.324007237410115e-07,
+    "rotY": 270.0002136230469,
+    "rotZ": 1.5301359326258535e-06,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Darkoath Marauder",
+   "carpeta": "Darkoath Marauder__02",
+   "transform_mesa": {
+    "posX": 38.0,
+    "posY": 0.8119453191757202,
+    "posZ": -9.970000267028809,
+    "rotX": 7.816192351128848e-07,
+    "rotY": 269.989990234375,
+    "rotZ": -1.3344791938152412e-08,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Darkoath Marauder",
+   "carpeta": "Darkoath Marauder__15",
+   "transform_mesa": {
+    "posX": 39.25,
+    "posY": 0.8119451403617859,
+    "posZ": -9.359999656677246,
+    "rotX": 4.031483342714637e-07,
+    "rotY": 270.0,
+    "rotZ": 1.7944722685570014e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Darkoath Savager",
+   "carpeta": "Darkoath Savager__16",
+   "transform_mesa": {
+    "posX": 36.5,
+    "posY": 0.8119451999664307,
+    "posZ": 2.119999885559082,
+    "rotX": -7.35595392598043e-07,
+    "rotY": 270.0,
+    "rotZ": -4.491616891755257e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Darkoath Fellrider",
+   "carpeta": "Darkoath Fellrider__17",
+   "transform_mesa": {
+    "posX": 36.75,
+    "posY": 0.8112963438034058,
+    "posZ": -3.119997262954712,
+    "rotX": 0.030973996967077255,
+    "rotY": 90.13372802734375,
+    "rotZ": 359.9707946777344,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Darkoath Savager",
+   "carpeta": "Darkoath Savager__18",
+   "transform_mesa": {
+    "posX": 36.5,
+    "posY": 0.8119453191757202,
+    "posZ": 4.119999885559082,
+    "rotX": 7.552076795036555e-07,
+    "rotY": 270.0,
+    "rotZ": -2.9754341213106272e-08,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Darkoath Fellrider",
+   "carpeta": "Darkoath Fellrider__19",
+   "transform_mesa": {
+    "posX": 36.75,
+    "posY": 0.8112980127334595,
+    "posZ": -4.59999942779541,
+    "rotX": 0.02944360114634037,
+    "rotY": 90.13408660888672,
+    "rotZ": 0.008617348968982697,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Darkoath Fellrider",
+   "carpeta": "Darkoath Fellrider__20",
+   "transform_mesa": {
+    "posX": 39.25,
+    "posY": 0.8113002181053162,
+    "posZ": -2.3800039291381836,
+    "rotX": 0.03319317474961281,
+    "rotY": 269.9998779296875,
+    "rotZ": 359.93023681640625,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Darkoath Savager",
+   "carpeta": "Darkoath Savager__21",
+   "transform_mesa": {
+    "posX": 38.5,
+    "posY": 0.8119453191757202,
+    "posZ": 4.119999885559082,
+    "rotX": 5.078005642644712e-07,
+    "rotY": 270.0000915527344,
+    "rotZ": 4.429935245298111e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Darkoath Savager",
+   "carpeta": "Darkoath Savager__22",
+   "transform_mesa": {
+    "posX": 37.5,
+    "posY": 0.8119456768035889,
+    "posZ": 1.1200000047683716,
+    "rotX": 1.4990822592153563e-06,
+    "rotY": 270.0,
+    "rotZ": -1.4482657206826843e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Darkoath Marauder",
+   "carpeta": "Darkoath Marauder__15",
+   "transform_mesa": {
+    "posX": 38.0,
+    "posY": 0.811944842338562,
+    "posZ": -7.519999980926514,
+    "rotX": -4.491832683584107e-08,
+    "rotY": 269.9833068847656,
+    "rotZ": 4.3420800466265064e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Darkoath Warqueen",
+   "carpeta": "Darkoath Warqueen__23",
+   "transform_mesa": {
+    "posX": 38.0,
+    "posY": 0.8119450211524963,
+    "posZ": 9.359999656677246,
+    "rotX": -6.64229105495906e-07,
+    "rotY": 270.0242004394531,
+    "rotZ": 5.898453991903807e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Darkoath Marauder",
+   "carpeta": "Darkoath Marauder__24",
+   "transform_mesa": {
+    "posX": 38.0,
+    "posY": 0.8119449615478516,
+    "posZ": -8.75,
+    "rotX": -5.796860591544828e-07,
+    "rotY": 269.9854736328125,
+    "rotZ": 1.7003705465867824e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  }
+ ],
+ "cartas": [
+  {
+   "archivo": "carta01.png",
+   "transform_mesa": {
+    "posX": 48.5,
+    "posY": 0.8119454383850098,
+    "posZ": -6.239999771118164,
+    "rotX": 8.223451430922069e-08,
+    "rotY": 270.0,
+    "rotZ": 1.4719964802623053e-08,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta02.png",
+   "transform_mesa": {
+    "posX": 44.0,
+    "posY": 0.8119453191757202,
+    "posZ": -3.120000123977661,
+    "rotX": -3.050682266803051e-07,
+    "rotY": 270.00006103515625,
+    "rotZ": -6.541220187727959e-08,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta03.png",
+   "transform_mesa": {
+    "posX": 48.5,
+    "posY": 0.8119454383850098,
+    "posZ": 6.239999771118164,
+    "rotX": -7.654838185544577e-08,
+    "rotY": 270.0,
+    "rotZ": -4.916596574311427e-10,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta04.png",
+   "transform_mesa": {
+    "posX": 44.0,
+    "posY": 0.8119454383850098,
+    "posZ": 9.359999656677246,
+    "rotX": -1.4123214953087881e-07,
+    "rotY": 270.0,
+    "rotZ": -1.4531845060616888e-08,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta05.jpg",
+   "transform_mesa": {
+    "posX": 48.5,
+    "posY": 0.8119452595710754,
+    "posZ": -0.0009000094141811132,
+    "rotX": -2.031580663697241e-07,
+    "rotY": 270.0039978027344,
+    "rotZ": 5.731832786182167e-08,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta06.png",
+   "transform_mesa": {
+    "posX": 44.0,
+    "posY": 0.8119453191757202,
+    "posZ": 3.119999885559082,
+    "rotX": -3.034166127235949e-07,
+    "rotY": 270.00006103515625,
+    "rotZ": -1.2193758891498874e-07,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta07.png",
+   "transform_mesa": {
+    "posX": 43.99919891357422,
+    "posY": 0.8119454383850098,
+    "posZ": -9.359999656677246,
+    "rotX": 1.0426411733988061e-07,
+    "rotY": 270.0,
+    "rotZ": 2.0306128334368623e-08,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  }
+ ]
+}
