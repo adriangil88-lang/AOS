@@ -1,0 +1,466 @@
+{
+ "ejercito": "Skaven - Crixxit's Kill-Pack",
+ "alianza": "Grand Alliance Chaos",
+ "modelos": [
+  {
+   "nombre": "Night Runner",
+   "carpeta": "Night Runner__01",
+   "transform_mesa": {
+    "posX": 39.19070053100586,
+    "posY": 0.8119445443153381,
+    "posZ": -8.21969985961914,
+    "rotX": 9.328569205990789e-08,
+    "rotY": 89.99510192871094,
+    "rotZ": 9.290925362392954e-08,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Bomb Rat Token",
+   "carpeta": "Bomb Rat Token__02",
+   "transform_mesa": {
+    "posX": 40.926300048828125,
+    "posY": 0.8119455575942993,
+    "posZ": 13.103100776672363,
+    "rotX": 7.397914032480912e-07,
+    "rotY": 89.99149322509766,
+    "rotZ": -1.1803718962255516e-06,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Night Runner",
+   "carpeta": "Night Runner__03",
+   "transform_mesa": {
+    "posX": 39.19060134887695,
+    "posY": 0.8119447827339172,
+    "posZ": -9.440299987792969,
+    "rotX": -5.93454956288042e-07,
+    "rotY": 89.99579620361328,
+    "rotZ": -1.594225864209875e-06,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Night Runner",
+   "carpeta": "Night Runner__03",
+   "transform_mesa": {
+    "posX": 39.19070053100586,
+    "posY": 0.8119452595710754,
+    "posZ": -11.881500244140625,
+    "rotX": 7.575692393402278e-07,
+    "rotY": 89.99690246582031,
+    "rotZ": -1.9162735043209977e-06,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Gutter Runner Saboteur",
+   "carpeta": "Gutter Runner Saboteur__04",
+   "transform_mesa": {
+    "posX": 40.92660140991211,
+    "posY": 0.811945378780365,
+    "posZ": 10.382800102233887,
+    "rotX": 1.586407847753435e-06,
+    "rotY": 89.99149322509766,
+    "rotZ": 1.0133469459105982e-06,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Bomb Rat Token",
+   "carpeta": "Bomb Rat Token__02",
+   "transform_mesa": {
+    "posX": 38.442298889160156,
+    "posY": 0.811945378780365,
+    "posZ": 13.295201301574707,
+    "rotX": -1.4848668570266454e-06,
+    "rotY": 89.99159240722656,
+    "rotZ": -1.0761874591480591e-06,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Night Runner",
+   "carpeta": "Night Runner__01",
+   "transform_mesa": {
+    "posX": 40.41120147705078,
+    "posY": 0.8119449615478516,
+    "posZ": -6.999100208282471,
+    "rotX": 6.869603339509922e-07,
+    "rotY": 89.99528503417969,
+    "rotZ": -2.599190018770514e-08,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Gutter Runner Saboteur",
+   "carpeta": "Gutter Runner Saboteur__05",
+   "transform_mesa": {
+    "posX": 38.442298889160156,
+    "posY": 0.8119454383850098,
+    "posZ": 9.214799880981445,
+    "rotX": 5.583439133260981e-07,
+    "rotY": 89.99140167236328,
+    "rotZ": 6.25722805125406e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Night Runner",
+   "carpeta": "Night Runner__06",
+   "transform_mesa": {
+    "posX": 39.19070053100586,
+    "posY": 0.8119458556175232,
+    "posZ": -6.999100208282471,
+    "rotX": -5.901170538891165e-07,
+    "rotY": 89.995361328125,
+    "rotZ": 7.93276399235765e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Gutter Runner Saboteur",
+   "carpeta": "Gutter Runner Saboteur__05",
+   "transform_mesa": {
+    "posX": 40.92649841308594,
+    "posY": 0.8119454383850098,
+    "posZ": 9.022600173950195,
+    "rotX": -1.5012579979156726e-07,
+    "rotY": 89.99140167236328,
+    "rotZ": 1.0134897365787765e-06,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Gutter Runner Saboteur",
+   "carpeta": "Gutter Runner Saboteur__04",
+   "transform_mesa": {
+    "posX": 38.442298889160156,
+    "posY": 0.8119453191757202,
+    "posZ": 10.574899673461914,
+    "rotX": -2.450435090395331e-07,
+    "rotY": 89.99149322509766,
+    "rotZ": 2.3738276411222614e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Gutter Runner Saboteur",
+   "carpeta": "Gutter Runner Saboteur__07",
+   "transform_mesa": {
+    "posX": 38.442298889160156,
+    "posY": 0.8119454383850098,
+    "posZ": 6.494500160217285,
+    "rotX": -1.8476972627468058e-06,
+    "rotY": 89.99142456054688,
+    "rotZ": 1.677500804930787e-08,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Deathmaster Crixxit",
+   "carpeta": "Deathmaster Crixxit__08",
+   "transform_mesa": {
+    "posX": 40.05500411987305,
+    "posY": 0.8119454383850098,
+    "posZ": 3.054999828338623,
+    "rotX": -1.0909495813393733e-06,
+    "rotY": 90.01788330078125,
+    "rotZ": -1.849139948717493e-06,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Gutter Runner Saboteur",
+   "carpeta": "Gutter Runner Saboteur__07",
+   "transform_mesa": {
+    "posX": 40.92649841308594,
+    "posY": 0.8119457960128784,
+    "posZ": 11.743000030517578,
+    "rotX": -1.5038202150208235e-07,
+    "rotY": 89.99159240722656,
+    "rotZ": -1.8587784325063694e-06,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Gutter Runner Saboteur",
+   "carpeta": "Gutter Runner Saboteur__04",
+   "transform_mesa": {
+    "posX": 38.44240188598633,
+    "posY": 0.8119446039199829,
+    "posZ": 7.854800224304199,
+    "rotX": -1.7172665138787124e-06,
+    "rotY": 89.99140167236328,
+    "rotZ": -9.933047522281413e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Gutter Runner Saboteur",
+   "carpeta": "Gutter Runner Saboteur__04",
+   "transform_mesa": {
+    "posX": 40.92649841308594,
+    "posY": 0.8119453191757202,
+    "posZ": 7.662499904632568,
+    "rotX": -5.977760224595841e-07,
+    "rotY": 89.99149322509766,
+    "rotZ": -1.2936109214933822e-06,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Deathmaster",
+   "carpeta": "Deathmaster__09",
+   "transform_mesa": {
+    "posX": 39.9452018737793,
+    "posY": 0.8119461536407471,
+    "posZ": -3.4834001064300537,
+    "rotX": -8.375351967515599e-08,
+    "rotY": 90.03191375732422,
+    "rotZ": -1.7721476979204454e-06,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Night Runner",
+   "carpeta": "Night Runner__01",
+   "transform_mesa": {
+    "posX": 40.41120147705078,
+    "posY": 0.8119456171989441,
+    "posZ": -8.21969985961914,
+    "rotX": 1.6807782685646089e-06,
+    "rotY": 89.99787902832031,
+    "rotZ": -1.065660285348713e-06,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Night Runner",
+   "carpeta": "Night Runner__06",
+   "transform_mesa": {
+    "posX": 39.190799713134766,
+    "posY": 0.8119456768035889,
+    "posZ": -10.660799980163574,
+    "rotX": 3.942259407807569e-09,
+    "rotY": 89.99409484863281,
+    "rotZ": 2.1365640350268222e-06,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Night Runner",
+   "carpeta": "Night Runner__06",
+   "transform_mesa": {
+    "posX": 40.41120147705078,
+    "posY": 0.8119451999664307,
+    "posZ": -9.440299987792969,
+    "rotX": -4.506321715780359e-08,
+    "rotY": 89.99822998046875,
+    "rotZ": 2.454927198414225e-06,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Night Runner",
+   "carpeta": "Night Runner__01",
+   "transform_mesa": {
+    "posX": 40.41120147705078,
+    "posY": 0.8119449615478516,
+    "posZ": -11.881500244140625,
+    "rotX": -5.690708348993212e-07,
+    "rotY": 89.99528503417969,
+    "rotZ": -3.209074520782451e-06,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Gutter Runner Saboteur",
+   "carpeta": "Gutter Runner Saboteur__07",
+   "transform_mesa": {
+    "posX": 38.44240188598633,
+    "posY": 0.8119447827339172,
+    "posZ": 11.935199737548828,
+    "rotX": -1.3471802731146454e-06,
+    "rotY": 89.99152374267578,
+    "rotZ": 1.1309031151540694e-06,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Night Runner",
+   "carpeta": "Night Runner__03",
+   "transform_mesa": {
+    "posX": 40.41130065917969,
+    "posY": 0.8119454383850098,
+    "posZ": -10.660900115966797,
+    "rotX": 3.825432415283103e-08,
+    "rotY": 89.99700164794922,
+    "rotZ": 2.5424660066164506e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Gutter Runner Saboteur",
+   "carpeta": "Gutter Runner Saboteur__07",
+   "transform_mesa": {
+    "posX": 40.92660140991211,
+    "posY": 0.811944842338562,
+    "posZ": 6.3024001121521,
+    "rotX": 3.483368118395447e-07,
+    "rotY": 89.99152374267578,
+    "rotZ": 3.615494108544226e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  }
+ ],
+ "cartas": [
+  {
+   "archivo": "carta01.jpg",
+   "transform_mesa": {
+    "posX": 48.5,
+    "posY": 0.8119454383850098,
+    "posZ": -6.239999771118164,
+    "rotX": -1.7711703037548432e-07,
+    "rotY": 270.0,
+    "rotZ": 4.719224477867101e-08,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta02.jpg",
+   "transform_mesa": {
+    "posX": 48.5,
+    "posY": 0.8119454383850098,
+    "posZ": 6.241899490356445,
+    "rotX": 7.751147990120444e-08,
+    "rotY": 270.0,
+    "rotZ": 1.4066446896165985e-09,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta03.jpg",
+   "transform_mesa": {
+    "posX": 48.5,
+    "posY": 0.8119454383850098,
+    "posZ": -3.197385112230222e-08,
+    "rotX": -1.2881055511115846e-07,
+    "rotY": 270.0,
+    "rotZ": 4.7402703984289474e-08,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta04.jpg",
+   "transform_mesa": {
+    "posX": 44.15769958496094,
+    "posY": 0.8119453191757202,
+    "posZ": 9.56760025024414,
+    "rotX": 1.0682762052738326e-07,
+    "rotY": 269.9938049316406,
+    "rotZ": 1.7460214962738974e-07,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta05.jpg",
+   "transform_mesa": {
+    "posX": 44.1968994140625,
+    "posY": 0.8119453191757202,
+    "posZ": -9.376399993896484,
+    "rotX": 3.8479384123490945e-09,
+    "rotY": 269.99993896484375,
+    "rotZ": -4.205850601124439e-08,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta06.jpg",
+   "transform_mesa": {
+    "posX": 44.16910171508789,
+    "posY": 0.8119452595710754,
+    "posZ": -3.0543997287750244,
+    "rotX": 4.1491038160756943e-08,
+    "rotY": 270.00048828125,
+    "rotZ": -1.5142028075842973e-08,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta07.jpg",
+   "transform_mesa": {
+    "posX": 44.193199157714844,
+    "posY": 0.8119453191757202,
+    "posZ": 3.2695999145507812,
+    "rotX": 3.941610415836294e-08,
+    "rotY": 270.00347900390625,
+    "rotZ": -1.1780774400449445e-07,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  }
+ ]
+}
