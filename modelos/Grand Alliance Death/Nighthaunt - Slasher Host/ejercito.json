@@ -1,0 +1,616 @@
+{
+ "ejercito": "Nighthaunt - Slasher Host",
+ "alianza": "Grand Alliance Death",
+ "modelos": [
+  {
+   "nombre": "Chainrasp Horde",
+   "carpeta": "Chainrasp Horde__01",
+   "transform_mesa": {
+    "posX": 40.20000076293945,
+    "posY": 0.8119451999664307,
+    "posZ": 9.360001564025879,
+    "rotX": 1.3677786228072364e-06,
+    "rotY": 270.0,
+    "rotZ": -2.3107793367671547e-06,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Grimghast Reaper",
+   "carpeta": "Grimghast Reaper__02",
+   "transform_mesa": {
+    "posX": 39.25,
+    "posY": 0.8119449615478516,
+    "posZ": -3.119999885559082,
+    "rotX": -4.2813564959942596e-07,
+    "rotY": 270.0,
+    "rotZ": 2.8472524604694627e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Chainrasp Horde",
+   "carpeta": "Chainrasp Horde__01",
+   "transform_mesa": {
+    "posX": 35.79999923706055,
+    "posY": 0.8119451999664307,
+    "posZ": 11.560002326965332,
+    "rotX": 7.846487619644904e-07,
+    "rotY": 270.0,
+    "rotZ": -2.5937861209968105e-06,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Grimghast Reaper",
+   "carpeta": "Grimghast Reaper__03",
+   "transform_mesa": {
+    "posX": 39.25,
+    "posY": 0.8119452595710754,
+    "posZ": -1.7599999904632568,
+    "rotX": 6.008052650940954e-07,
+    "rotY": 270.0,
+    "rotZ": -5.640450240207429e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Chainrasp Horde",
+   "carpeta": "Chainrasp Horde__04",
+   "transform_mesa": {
+    "posX": 35.79999923706055,
+    "posY": 0.8119452595710754,
+    "posZ": 8.260000228881836,
+    "rotX": 5.206825335335452e-07,
+    "rotY": 270.0,
+    "rotZ": 1.6801344600025914e-06,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Chainrasp Horde",
+   "carpeta": "Chainrasp Horde__05",
+   "transform_mesa": {
+    "posX": 40.20000457763672,
+    "posY": 0.811944842338562,
+    "posZ": 8.260000228881836,
+    "rotX": 8.866863367984479e-07,
+    "rotY": 270.0,
+    "rotZ": 3.483491752831469e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Spirit Host",
+   "carpeta": "Spirit Host__06",
+   "transform_mesa": {
+    "posX": 37.220001220703125,
+    "posY": 0.8119468092918396,
+    "posZ": -9.360000610351562,
+    "rotX": 0.00021578665473498404,
+    "rotY": 268.665283203125,
+    "rotZ": 8.475755021208897e-05,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Chainrasp Horde",
+   "carpeta": "Chainrasp Horde__05",
+   "transform_mesa": {
+    "posX": 36.90000534057617,
+    "posY": 0.8119447827339172,
+    "posZ": 11.5600004196167,
+    "rotX": 2.8015167572448263e-06,
+    "rotY": 270.0,
+    "rotZ": -1.2017095514238463e-06,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Chainrasp Horde",
+   "carpeta": "Chainrasp Horde__07",
+   "transform_mesa": {
+    "posX": 40.20000076293945,
+    "posY": 0.8119449615478516,
+    "posZ": 10.460000038146973,
+    "rotX": -1.850334115260921e-06,
+    "rotY": 269.99993896484375,
+    "rotZ": -1.2318838571445667e-06,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Grimghast Reaper",
+   "carpeta": "Grimghast Reaper__08",
+   "transform_mesa": {
+    "posX": 36.75,
+    "posY": 0.8119452595710754,
+    "posZ": -0.3999999165534973,
+    "rotX": 2.1424042984108382e-07,
+    "rotY": 270.0,
+    "rotZ": 2.1844108744062396e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Chainrasp Horde",
+   "carpeta": "Chainrasp Horde__05",
+   "transform_mesa": {
+    "posX": 39.10000228881836,
+    "posY": 0.811944842338562,
+    "posZ": 11.5600004196167,
+    "rotX": 3.776544303946139e-07,
+    "rotY": 270.0,
+    "rotZ": -9.979266906157136e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Chainrasp Horde",
+   "carpeta": "Chainrasp Horde__01",
+   "transform_mesa": {
+    "posX": 36.900001525878906,
+    "posY": 0.8119458556175232,
+    "posZ": 8.260002136230469,
+    "rotX": -8.786198577581672e-07,
+    "rotY": 269.99993896484375,
+    "rotZ": -1.154329652308661e-06,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Grimghast Reaper",
+   "carpeta": "Grimghast Reaper__09",
+   "transform_mesa": {
+    "posX": 36.75,
+    "posY": 0.811945378780365,
+    "posZ": -5.840000152587891,
+    "rotX": -6.343752261273039e-07,
+    "rotY": 270.0000305175781,
+    "rotZ": -8.090695473583764e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Chainrasp Horde",
+   "carpeta": "Chainrasp Horde__10",
+   "transform_mesa": {
+    "posX": 36.900001525878906,
+    "posY": 0.8119460344314575,
+    "posZ": 10.460001945495605,
+    "rotX": -8.791498089522065e-07,
+    "rotY": 270.0,
+    "rotZ": -4.36305299444939e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Chainrasp Horde",
+   "carpeta": "Chainrasp Horde__07",
+   "transform_mesa": {
+    "posX": 39.099998474121094,
+    "posY": 0.8119453191757202,
+    "posZ": 7.160000324249268,
+    "rotX": 1.4069844382902374e-06,
+    "rotY": 270.0,
+    "rotZ": 1.8954358438350027e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Chainrasp Horde",
+   "carpeta": "Chainrasp Horde__10",
+   "transform_mesa": {
+    "posX": 40.20000076293945,
+    "posY": 0.8119460344314575,
+    "posZ": 11.560002326965332,
+    "rotX": 2.849349556299785e-08,
+    "rotY": 270.0,
+    "rotZ": -1.0019671208283398e-06,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Chainrasp Horde",
+   "carpeta": "Chainrasp Horde__11",
+   "transform_mesa": {
+    "posX": 40.20000076293945,
+    "posY": 0.8119449615478516,
+    "posZ": 7.160000801086426,
+    "rotX": -4.364528081168828e-07,
+    "rotY": 269.99993896484375,
+    "rotZ": -1.0022564538303413e-06,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Chainrasp Horde",
+   "carpeta": "Chainrasp Horde__07",
+   "transform_mesa": {
+    "posX": 36.900001525878906,
+    "posY": 0.8119453191757202,
+    "posZ": 7.159999847412109,
+    "rotX": 2.449031399009982e-06,
+    "rotY": 270.0,
+    "rotZ": -1.6024227988964412e-06,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Chainrasp Horde",
+   "carpeta": "Chainrasp Horde__12",
+   "transform_mesa": {
+    "posX": 39.099998474121094,
+    "posY": 0.8119456171989441,
+    "posZ": 9.360000610351562,
+    "rotX": 7.958504966154578e-07,
+    "rotY": 270.0,
+    "rotZ": -2.7800133466371335e-06,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Chainrasp Horde",
+   "carpeta": "Chainrasp Horde__04",
+   "transform_mesa": {
+    "posX": 39.099998474121094,
+    "posY": 0.8119450211524963,
+    "posZ": 10.460000038146973,
+    "rotX": 1.0906072844818482e-07,
+    "rotY": 269.99993896484375,
+    "rotZ": -4.94544565299293e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Grimghast Reaper",
+   "carpeta": "Grimghast Reaper__03",
+   "transform_mesa": {
+    "posX": 36.75,
+    "posY": 0.8119452595710754,
+    "posZ": -4.480000019073486,
+    "rotX": 6.834380315012822e-07,
+    "rotY": 270.0000305175781,
+    "rotZ": -7.442545211233664e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Spirit Host",
+   "carpeta": "Spirit Host__06",
+   "transform_mesa": {
+    "posX": 38.779998779296875,
+    "posY": 0.8119468688964844,
+    "posZ": -7.800000190734863,
+    "rotX": 0.00022509736299980432,
+    "rotY": 268.6653137207031,
+    "rotZ": 9.347700688522309e-05,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Spirit Host",
+   "carpeta": "Spirit Host__06",
+   "transform_mesa": {
+    "posX": 38.779998779296875,
+    "posY": 0.8119468092918396,
+    "posZ": -10.920000076293945,
+    "rotX": 0.00022446161892730743,
+    "rotY": 268.665283203125,
+    "rotZ": 9.31255126488395e-05,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Grimghast Reaper",
+   "carpeta": "Grimghast Reaper__09",
+   "transform_mesa": {
+    "posX": 39.25,
+    "posY": 0.811945378780365,
+    "posZ": -0.40000006556510925,
+    "rotX": 6.931173857083195e-07,
+    "rotY": 270.00006103515625,
+    "rotZ": -2.4952854005277914e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Grimghast Reaper",
+   "carpeta": "Grimghast Reaper__13",
+   "transform_mesa": {
+    "posX": 39.25,
+    "posY": 0.8119454383850098,
+    "posZ": -4.480000019073486,
+    "rotX": 4.6151242827363603e-07,
+    "rotY": 270.0,
+    "rotZ": 2.1027251762006927e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Grimghast Reaper",
+   "carpeta": "Grimghast Reaper__02",
+   "transform_mesa": {
+    "posX": 36.75,
+    "posY": 0.8119449615478516,
+    "posZ": -3.119999885559082,
+    "rotX": 8.743072044126166e-07,
+    "rotY": 270.0,
+    "rotZ": -3.6356402688397793e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Knight of Shrouds",
+   "carpeta": "Knight of Shrouds__14",
+   "transform_mesa": {
+    "posX": 38.0,
+    "posY": 0.8119446635246277,
+    "posZ": 3.119999647140503,
+    "rotX": 6.442527364924899e-07,
+    "rotY": 270.00177001953125,
+    "rotZ": 1.0513882671148167e-06,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Chainrasp Horde",
+   "carpeta": "Chainrasp Horde__12",
+   "transform_mesa": {
+    "posX": 35.79999923706055,
+    "posY": 0.8119456171989441,
+    "posZ": 9.360000610351562,
+    "rotX": 1.4773170278203906e-06,
+    "rotY": 270.0,
+    "rotZ": -2.1432981611724244e-06,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Chainrasp Horde",
+   "carpeta": "Chainrasp Horde__11",
+   "transform_mesa": {
+    "posX": 36.900001525878906,
+    "posY": 0.8119451999664307,
+    "posZ": 9.359999656677246,
+    "rotX": 3.2562468277319567e-06,
+    "rotY": 270.0,
+    "rotZ": -2.0732027223857585e-06,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Grimghast Reaper",
+   "carpeta": "Grimghast Reaper__08",
+   "transform_mesa": {
+    "posX": 39.25,
+    "posY": 0.8119452595710754,
+    "posZ": -5.839900016784668,
+    "rotX": 8.883800433068245e-07,
+    "rotY": 270.0,
+    "rotZ": -1.0174935596296564e-06,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Grimghast Reaper",
+   "carpeta": "Grimghast Reaper__13",
+   "transform_mesa": {
+    "posX": 36.75,
+    "posY": 0.8119454383850098,
+    "posZ": -1.7599998712539673,
+    "rotX": -9.35719235428678e-09,
+    "rotY": 270.0000305175781,
+    "rotZ": 7.978470648595248e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Chainrasp Horde",
+   "carpeta": "Chainrasp Horde__15",
+   "transform_mesa": {
+    "posX": 39.099998474121094,
+    "posY": 0.8119449615478516,
+    "posZ": 8.260000228881836,
+    "rotX": -2.3370155304291984e-06,
+    "rotY": 269.99993896484375,
+    "rotZ": -7.281046237039845e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Chainrasp Horde",
+   "carpeta": "Chainrasp Horde__10",
+   "transform_mesa": {
+    "posX": 35.79999923706055,
+    "posY": 0.8119454383850098,
+    "posZ": 7.160000324249268,
+    "rotX": -1.2862521998613374e-06,
+    "rotY": 270.0,
+    "rotZ": -1.868813342298381e-06,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Chainrasp Horde",
+   "carpeta": "Chainrasp Horde__15",
+   "transform_mesa": {
+    "posX": 35.79999923706055,
+    "posY": 0.8119449615478516,
+    "posZ": 10.460000038146973,
+    "rotX": -5.049386686550861e-07,
+    "rotY": 269.99993896484375,
+    "rotZ": 1.1325261084493832e-06,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  }
+ ],
+ "cartas": [
+  {
+   "archivo": "carta01.png",
+   "transform_mesa": {
+    "posX": 44.0,
+    "posY": 0.8119454383850098,
+    "posZ": -3.120000123977661,
+    "rotX": -1.3615199634386954e-07,
+    "rotY": 270.0,
+    "rotZ": -3.6647701762149154e-08,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta02.png",
+   "transform_mesa": {
+    "posX": 44.0,
+    "posY": 0.8119454383850098,
+    "posZ": -9.359999656677246,
+    "rotX": -1.3327657200079557e-07,
+    "rotY": 270.0,
+    "rotZ": -2.9572804649546924e-08,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta03.jpg",
+   "transform_mesa": {
+    "posX": 48.5,
+    "posY": 0.8119454383850098,
+    "posZ": -6.23799991607666,
+    "rotX": 1.0854823528916313e-07,
+    "rotY": 270.0,
+    "rotZ": 2.2890754181048578e-08,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta04.png",
+   "transform_mesa": {
+    "posX": 44.0,
+    "posY": 0.8119454979896545,
+    "posZ": 3.119999885559082,
+    "rotX": -1.7922003436865452e-08,
+    "rotY": 270.0,
+    "rotZ": -1.0466290945032597e-07,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta05.png",
+   "transform_mesa": {
+    "posX": 48.5,
+    "posY": 0.8119454383850098,
+    "posZ": 6.239999771118164,
+    "rotX": -9.622433339018244e-08,
+    "rotY": 270.0,
+    "rotZ": -9.55341761255113e-08,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta06.png",
+   "transform_mesa": {
+    "posX": 44.0,
+    "posY": 0.8119453191757202,
+    "posZ": 9.359999656677246,
+    "rotX": 7.752066721877782e-08,
+    "rotY": 270.00006103515625,
+    "rotZ": 3.6358860366902945e-09,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta07.jpg",
+   "transform_mesa": {
+    "posX": 48.5,
+    "posY": 0.8119454979896545,
+    "posZ": -3.0988051236136016e-08,
+    "rotX": -6.121285167637325e-08,
+    "rotY": 270.0,
+    "rotZ": -2.357060679969436e-08,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  }
+ ]
+}
