@@ -1,0 +1,361 @@
+{
+ "ejercito": "Flesh-eater Courts - Charnel Watch",
+ "alianza": "Grand Alliance Death",
+ "modelos": [
+  {
+   "nombre": "Abhorrant Gorewarden",
+   "carpeta": "Abhorrant Gorewarden__01",
+   "transform_mesa": {
+    "posX": 38.5,
+    "posY": 0.8119451403617859,
+    "posZ": 9.359999656677246,
+    "rotX": -1.4145749105409777e-07,
+    "rotY": 270.0,
+    "rotZ": -3.5154334909748286e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Royal Beastflayer",
+   "carpeta": "Royal Beastflayer__02",
+   "transform_mesa": {
+    "posX": 38.5,
+    "posY": 0.811944842338562,
+    "posZ": 1.600000023841858,
+    "rotX": 4.292604387501342e-07,
+    "rotY": 270.00079345703125,
+    "rotZ": -8.210143391806923e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Crypt Flayer",
+   "carpeta": "Crypt Flayer__03",
+   "transform_mesa": {
+    "posX": 39.20000076293945,
+    "posY": 0.8119451403617859,
+    "posZ": -11.140000343322754,
+    "rotX": 9.41604582749278e-07,
+    "rotY": 270.0,
+    "rotZ": 2.4444332780149125e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Crypt Flayer",
+   "carpeta": "Crypt Flayer__03",
+   "transform_mesa": {
+    "posX": 39.20000076293945,
+    "posY": 0.8119450211524963,
+    "posZ": -7.580000400543213,
+    "rotX": 9.99914107069344e-08,
+    "rotY": 269.99993896484375,
+    "rotZ": 1.9042039056671456e-08,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Crypt Horror",
+   "carpeta": "Crypt Horror__04",
+   "transform_mesa": {
+    "posX": 39.20000076293945,
+    "posY": 0.8119451999664307,
+    "posZ": -1.3400001525878906,
+    "rotX": 2.4997444825203274e-07,
+    "rotY": 270.00048828125,
+    "rotZ": -2.5940519776668225e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Crypt Horror",
+   "carpeta": "Crypt Horror__05",
+   "transform_mesa": {
+    "posX": 37.79999923706055,
+    "posY": 0.8119452595710754,
+    "posZ": -3.119999885559082,
+    "rotX": -1.5564401678602735e-07,
+    "rotY": 270.00006103515625,
+    "rotZ": 3.820345568783523e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Royal Beastflayer",
+   "carpeta": "Royal Beastflayer__06",
+   "transform_mesa": {
+    "posX": 38.500003814697266,
+    "posY": 0.8119462728500366,
+    "posZ": 3.119999885559082,
+    "rotX": 0.00032849781564436853,
+    "rotY": 270.0,
+    "rotZ": -0.00013360021694097668,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Royal Beastflayer",
+   "carpeta": "Royal Beastflayer__07",
+   "transform_mesa": {
+    "posX": 37.20000076293945,
+    "posY": 0.8119450211524963,
+    "posZ": 3.8399999141693115,
+    "rotX": 8.808343068267277e-07,
+    "rotY": 270.0000915527344,
+    "rotZ": 3.3286704592683236e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Crypt Horror",
+   "carpeta": "Crypt Horror__08",
+   "transform_mesa": {
+    "posX": 39.20000076293945,
+    "posY": 0.8119449019432068,
+    "posZ": -4.900000095367432,
+    "rotX": -4.2448328940736246e-07,
+    "rotY": 270.00048828125,
+    "rotZ": 6.602885349593635e-08,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Crypt Flayer",
+   "carpeta": "Crypt Flayer__03",
+   "transform_mesa": {
+    "posX": 37.79999923706055,
+    "posY": 0.8119451403617859,
+    "posZ": -9.359999656677246,
+    "rotX": 9.267303653359704e-07,
+    "rotY": 270.0,
+    "rotZ": -2.368484963710671e-08,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Royal Beastflayer",
+   "carpeta": "Royal Beastflayer__09",
+   "transform_mesa": {
+    "posX": 37.20000076293945,
+    "posY": 0.8119453191757202,
+    "posZ": 2.4000000953674316,
+    "rotX": 1.4964454067012412e-06,
+    "rotY": 270.0,
+    "rotZ": -9.200341111181842e-08,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Royal Beastflayer",
+   "carpeta": "Royal Beastflayer__10",
+   "transform_mesa": {
+    "posX": 39.79999923706055,
+    "posY": 0.8119462132453918,
+    "posZ": 4.640000343322754,
+    "rotX": 0.00032230422948487103,
+    "rotY": 269.99957275390625,
+    "rotZ": -0.00012822277494706213,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Royal Beastflayer",
+   "carpeta": "Royal Beastflayer__11",
+   "transform_mesa": {
+    "posX": 37.20000076293945,
+    "posY": 0.8119465708732605,
+    "posZ": 0.800000011920929,
+    "rotX": -0.0002826893178280443,
+    "rotY": 270.0,
+    "rotZ": -0.00011564384476514533,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Royal Beastflayer",
+   "carpeta": "Royal Beastflayer__12",
+   "transform_mesa": {
+    "posX": 39.79999923706055,
+    "posY": 0.8119462132453918,
+    "posZ": 1.6000001430511475,
+    "rotX": 0.00032167547033168375,
+    "rotY": 269.9958190917969,
+    "rotZ": -0.00013125738769304007,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Royal Beastflayer",
+   "carpeta": "Royal Beastflayer__13",
+   "transform_mesa": {
+    "posX": 39.79999923706055,
+    "posY": 0.8119454979896545,
+    "posZ": 3.119999885559082,
+    "rotX": 1.1341410299792187e-06,
+    "rotY": 270.0000915527344,
+    "rotZ": -1.2107080920031876e-06,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Royal Beastflayer",
+   "carpeta": "Royal Beastflayer__14",
+   "transform_mesa": {
+    "posX": 38.5,
+    "posY": 0.8119454383850098,
+    "posZ": 4.639999866485596,
+    "rotX": 8.951579957283684e-07,
+    "rotY": 270.00030517578125,
+    "rotZ": -1.1716562084984616e-06,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Royal Beastflayer",
+   "carpeta": "Royal Beastflayer__15",
+   "transform_mesa": {
+    "posX": 37.20000076293945,
+    "posY": 0.8119465112686157,
+    "posZ": 5.440000534057617,
+    "rotX": -0.00028788403142243624,
+    "rotY": 269.99993896484375,
+    "rotZ": -0.00012025418254779652,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  }
+ ],
+ "cartas": [
+  {
+   "archivo": "carta01.png",
+   "transform_mesa": {
+    "posX": 44.0,
+    "posY": 0.8119454383850098,
+    "posZ": -3.120000123977661,
+    "rotX": -1.3797377107493958e-07,
+    "rotY": 270.0,
+    "rotZ": -5.419451554189436e-08,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta02.png",
+   "transform_mesa": {
+    "posX": 48.5,
+    "posY": 0.8119453191757202,
+    "posZ": 6.239999771118164,
+    "rotX": -2.5328102992716595e-07,
+    "rotY": 270.00006103515625,
+    "rotZ": -7.532617729566482e-08,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta03.png",
+   "transform_mesa": {
+    "posX": 44.0,
+    "posY": 0.8119453191757202,
+    "posZ": 9.359999656677246,
+    "rotX": 4.1667856720550844e-08,
+    "rotY": 270.00006103515625,
+    "rotZ": 7.160410042672538e-09,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta04.jpg",
+   "transform_mesa": {
+    "posX": 48.5,
+    "posY": 0.8119453191757202,
+    "posZ": 8.201736179103136e-09,
+    "rotX": -1.955006325715658e-07,
+    "rotY": 270.00006103515625,
+    "rotZ": -1.8574152704786684e-07,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta05.png",
+   "transform_mesa": {
+    "posX": 44.0,
+    "posY": 0.8119453191757202,
+    "posZ": 3.119999885559082,
+    "rotX": -3.034170958926552e-07,
+    "rotY": 270.00006103515625,
+    "rotZ": -1.2194088583328266e-07,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta06.png",
+   "transform_mesa": {
+    "posX": 44.0,
+    "posY": 0.8119453191757202,
+    "posZ": -9.359999656677246,
+    "rotX": -1.0666049377050513e-08,
+    "rotY": 270.00006103515625,
+    "rotZ": 2.5304649486912467e-09,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta07.png",
+   "transform_mesa": {
+    "posX": 48.5,
+    "posY": 0.8119453191757202,
+    "posZ": -6.240000247955322,
+    "rotX": -2.5665661951279617e-07,
+    "rotY": 270.00006103515625,
+    "rotZ": -2.8228008375208447e-08,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  }
+ ]
+}
