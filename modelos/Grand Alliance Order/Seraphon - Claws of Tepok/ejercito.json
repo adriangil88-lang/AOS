@@ -1,0 +1,421 @@
+{
+ "ejercito": "Seraphon - Claws of Tepok",
+ "alianza": "Grand Alliance Order",
+ "modelos": [
+  {
+   "nombre": "Skink",
+   "carpeta": "Skink__01",
+   "transform_mesa": {
+    "posX": 46.5,
+    "posY": 0.8119451999664307,
+    "posZ": -7.960000038146973,
+    "rotX": 3.7943723896205483e-07,
+    "rotY": 90.1770248413086,
+    "rotZ": -7.609035037603462e-06,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Skink",
+   "carpeta": "Skink__01",
+   "transform_mesa": {
+    "posX": 46.5,
+    "posY": 0.8119451999664307,
+    "posZ": -9.020000457763672,
+    "rotX": -1.1217172186661628e-06,
+    "rotY": 90.17696380615234,
+    "rotZ": 1.196291236738034e-06,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Skink",
+   "carpeta": "Skink__01",
+   "transform_mesa": {
+    "posX": 46.5,
+    "posY": 0.8119451999664307,
+    "posZ": -10.079999923706055,
+    "rotX": -1.3223997257227893e-06,
+    "rotY": 90.17694091796875,
+    "rotZ": -3.0595109024034173e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Skink",
+   "carpeta": "Skink__01",
+   "transform_mesa": {
+    "posX": 46.5,
+    "posY": 0.8119451999664307,
+    "posZ": -11.140000343322754,
+    "rotX": 3.7032648947388225e-07,
+    "rotY": 90.17695617675781,
+    "rotZ": 1.4498588143396773e-06,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Skink",
+   "carpeta": "Skink__01",
+   "transform_mesa": {
+    "posX": 46.5,
+    "posY": 0.8119451999664307,
+    "posZ": -12.199999809265137,
+    "rotX": -4.7165489291955964e-08,
+    "rotY": 90.17694854736328,
+    "rotZ": 8.833096671878593e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Skink",
+   "carpeta": "Skink__02",
+   "transform_mesa": {
+    "posX": 46.5,
+    "posY": 0.8119451403617859,
+    "posZ": -6.900000095367432,
+    "rotX": 2.1298599222063785e-06,
+    "rotY": 90.17687225341797,
+    "rotZ": 2.398992933194677e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Skink",
+   "carpeta": "Skink__02",
+   "transform_mesa": {
+    "posX": 45.400001525878906,
+    "posY": 0.8119451999664307,
+    "posZ": -6.900000095367432,
+    "rotX": -2.3470101950806566e-06,
+    "rotY": 90.1769027709961,
+    "rotZ": -4.5405472519632895e-06,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Skink",
+   "carpeta": "Skink__01",
+   "transform_mesa": {
+    "posX": 45.400001525878906,
+    "posY": 0.8119450211524963,
+    "posZ": -9.020000457763672,
+    "rotX": -3.119770894954854e-07,
+    "rotY": 90.17687225341797,
+    "rotZ": 1.95044754036644e-06,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Skink",
+   "carpeta": "Skink__01",
+   "transform_mesa": {
+    "posX": 45.400001525878906,
+    "posY": 0.8119449615478516,
+    "posZ": -10.079999923706055,
+    "rotX": -1.949135366885457e-06,
+    "rotY": 90.17691802978516,
+    "rotZ": 8.786598186816263e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Skink",
+   "carpeta": "Skink__01",
+   "transform_mesa": {
+    "posX": 45.400001525878906,
+    "posY": 0.8119449615478516,
+    "posZ": -11.140000343322754,
+    "rotX": 3.6089397781324806e-06,
+    "rotY": 90.17689514160156,
+    "rotZ": -3.437811528783641e-06,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Skink",
+   "carpeta": "Skink__01",
+   "transform_mesa": {
+    "posX": 45.400001525878906,
+    "posY": 0.8119449615478516,
+    "posZ": -12.199999809265137,
+    "rotX": -3.6154237932350952e-06,
+    "rotY": 90.17691040039062,
+    "rotZ": -4.174999617134745e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Skink",
+   "carpeta": "Skink__01",
+   "transform_mesa": {
+    "posX": 45.400001525878906,
+    "posY": 0.8119450211524963,
+    "posZ": -7.960000038146973,
+    "rotX": -2.5685881155368406e-06,
+    "rotY": 90.17689514160156,
+    "rotZ": -1.8598086626298027e-06,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Blot Toad Token",
+   "carpeta": "Blot Toad Token__03",
+   "transform_mesa": {
+    "posX": 46.5,
+    "posY": 0.8119450807571411,
+    "posZ": 11.0,
+    "rotX": -7.417547180921247e-07,
+    "rotY": 90.01119995117188,
+    "rotZ": 8.125157364702318e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Blot Toad Token",
+   "carpeta": "Blot Toad Token__03",
+   "transform_mesa": {
+    "posX": 45.400001525878906,
+    "posY": 0.8119449019432068,
+    "posZ": 11.0,
+    "rotX": 1.9498891106195515e-06,
+    "rotY": 90.01119995117188,
+    "rotZ": -5.057438556832494e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Terradon Rider",
+   "carpeta": "Terradon Rider__04",
+   "transform_mesa": {
+    "posX": 46.0,
+    "posY": 0.8119450211524963,
+    "posZ": 5.320000171661377,
+    "rotX": -1.2898076420242433e-06,
+    "rotY": 270.1769714355469,
+    "rotZ": -3.360516700467997e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Terradon Rider",
+   "carpeta": "Terradon Rider__04",
+   "transform_mesa": {
+    "posX": 44.0,
+    "posY": 0.8119449615478516,
+    "posZ": 3.2200000286102295,
+    "rotX": -1.2724140674436057e-07,
+    "rotY": 270.1769714355469,
+    "rotZ": 3.146287497202138e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Terradon Rider",
+   "carpeta": "Terradon Rider__04",
+   "transform_mesa": {
+    "posX": 46.0,
+    "posY": 0.8119449615478516,
+    "posZ": 1.1200000047683716,
+    "rotX": -6.75810383654607e-07,
+    "rotY": 270.1769714355469,
+    "rotZ": 8.523817882633011e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Ripperdactyl Rider",
+   "carpeta": "Ripperdactyl Rider__05",
+   "transform_mesa": {
+    "posX": 46.0,
+    "posY": 0.8119451999664307,
+    "posZ": -1.1200000047683716,
+    "rotX": 5.476135243043245e-07,
+    "rotY": 270.177001953125,
+    "rotZ": 1.8762282252282603e-06,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Ripperdactyl Rider",
+   "carpeta": "Ripperdactyl Rider__05",
+   "transform_mesa": {
+    "posX": 44.0,
+    "posY": 0.8119453191757202,
+    "posZ": -3.2200000286102295,
+    "rotX": -1.5315721384467906e-06,
+    "rotY": 270.1769714355469,
+    "rotZ": 2.019108251261059e-06,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Ripperdactyl Rider",
+   "carpeta": "Ripperdactyl Rider__05",
+   "transform_mesa": {
+    "posX": 46.0,
+    "posY": 0.8119450211524963,
+    "posZ": -5.320000171661377,
+    "rotX": -1.8151125402710022e-07,
+    "rotY": 270.1769714355469,
+    "rotZ": -3.459415665929555e-06,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Skink Starseer",
+   "carpeta": "Skink Starseer__06",
+   "transform_mesa": {
+    "posX": 46.0,
+    "posY": 0.8119450807571411,
+    "posZ": 9.359999656677246,
+    "rotX": -5.635897082356678e-08,
+    "rotY": 270.1769714355469,
+    "rotZ": 6.342407345982792e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  }
+ ],
+ "cartas": [
+  {
+   "archivo": "carta01.jpg",
+   "transform_mesa": {
+    "posX": 54.5,
+    "posY": 0.8119000196456909,
+    "posZ": 6.239999771118164,
+    "rotX": 0.0,
+    "rotY": 270.0,
+    "rotZ": 0.0,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta02.jpg",
+   "transform_mesa": {
+    "posX": 54.5,
+    "posY": 0.8119000196456909,
+    "posZ": 0.0,
+    "rotX": 0.0,
+    "rotY": 270.0,
+    "rotZ": 0.0,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta03.jpg",
+   "transform_mesa": {
+    "posX": 54.5,
+    "posY": 0.8119000196456909,
+    "posZ": -6.239999771118164,
+    "rotX": 0.0,
+    "rotY": 270.0,
+    "rotZ": 0.0,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta04.jpg",
+   "transform_mesa": {
+    "posX": 50.0,
+    "posY": 0.8119000196456909,
+    "posZ": 9.359999656677246,
+    "rotX": 0.0,
+    "rotY": 270.0,
+    "rotZ": 0.0,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta05.jpg",
+   "transform_mesa": {
+    "posX": 50.0,
+    "posY": 0.8119000196456909,
+    "posZ": 3.119999885559082,
+    "rotX": 0.0,
+    "rotY": 270.0,
+    "rotZ": 0.0,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta06.jpg",
+   "transform_mesa": {
+    "posX": 50.0,
+    "posY": 0.8119000196456909,
+    "posZ": -3.119999885559082,
+    "rotX": 0.0,
+    "rotY": 270.0,
+    "rotZ": 0.0,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta07.jpg",
+   "transform_mesa": {
+    "posX": 50.0,
+    "posY": 0.8119000196456909,
+    "posZ": -9.359999656677246,
+    "rotX": 0.0,
+    "rotY": 270.0,
+    "rotZ": 0.0,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  }
+ ]
+}
