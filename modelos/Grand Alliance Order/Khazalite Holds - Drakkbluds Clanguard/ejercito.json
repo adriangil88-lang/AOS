@@ -1,0 +1,331 @@
+{
+ "ejercito": "Khazalite Holds - Drakkblud's Clanguard",
+ "alianza": "Grand Alliance Order",
+ "modelos": [
+  {
+   "nombre": "Oathkeeper Cannon",
+   "carpeta": "Oathkeeper Cannon__01",
+   "transform_mesa": {
+    "posX": 45.4281005859375,
+    "posY": 0.811601996421814,
+    "posZ": -9.354799270629883,
+    "rotX": -0.0034462057519704103,
+    "rotY": 284.99639892578125,
+    "rotZ": 0.011084229685366154,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Gholems Of Gazul",
+   "carpeta": "Gholems Of Gazul__02",
+   "transform_mesa": {
+    "posX": 46.32680130004883,
+    "posY": 0.8119462728500366,
+    "posZ": -4.508600234985352,
+    "rotX": 0.00014331721467897296,
+    "rotY": 269.991455078125,
+    "rotZ": 6.689394649583846e-05,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Gholems Of Gazul",
+   "carpeta": "Gholems Of Gazul__03",
+   "transform_mesa": {
+    "posX": 44.46189880371094,
+    "posY": 0.8119460344314575,
+    "posZ": -3.3293001651763916,
+    "rotX": 0.0001429792755516246,
+    "rotY": 269.9881896972656,
+    "rotZ": 6.674990436295047e-05,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Gholems Of Gazul",
+   "carpeta": "Gholems Of Gazul__04",
+   "transform_mesa": {
+    "posX": 46.39110565185547,
+    "posY": 0.8119459748268127,
+    "posZ": -2.2095000743865967,
+    "rotX": 0.0001418385945726186,
+    "rotY": 269.9913024902344,
+    "rotZ": 6.636586476815864e-05,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Clanshields",
+   "carpeta": "Clanshields__05",
+   "transform_mesa": {
+    "posX": 45.85350036621094,
+    "posY": 0.8119449019432068,
+    "posZ": 0.58160001039505,
+    "rotX": -7.658566119062016e-07,
+    "rotY": 269.9914855957031,
+    "rotZ": 3.5653687291414826e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Clanshields",
+   "carpeta": "Clanshields__05",
+   "transform_mesa": {
+    "posX": 43.71730041503906,
+    "posY": 0.8119456768035889,
+    "posZ": 0.5432000160217285,
+    "rotX": 9.197503914037952e-07,
+    "rotY": 269.99163818359375,
+    "rotZ": 5.868818675480725e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Clanshields",
+   "carpeta": "Clanshields__06",
+   "transform_mesa": {
+    "posX": 45.85350036621094,
+    "posY": 0.8119454383850098,
+    "posZ": 1.8021999597549438,
+    "rotX": 6.163655257296341e-07,
+    "rotY": 269.9881896972656,
+    "rotZ": 8.29044893180253e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Clanshields",
+   "carpeta": "Clanshields__06",
+   "transform_mesa": {
+    "posX": 43.717201232910156,
+    "posY": 0.8119454383850098,
+    "posZ": 1.763700008392334,
+    "rotX": 2.490073711669538e-07,
+    "rotY": 269.9881896972656,
+    "rotZ": 7.336727776419139e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Clanshields",
+   "carpeta": "Clanshields__06",
+   "transform_mesa": {
+    "posX": 45.85350036621094,
+    "posY": 0.8119456768035889,
+    "posZ": 3.0227999687194824,
+    "rotX": 9.349911920253362e-07,
+    "rotY": 269.9914855957031,
+    "rotZ": 1.1046699910366442e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Clanshields",
+   "carpeta": "Clanshields__06",
+   "transform_mesa": {
+    "posX": 43.71730041503906,
+    "posY": 0.8119447827339172,
+    "posZ": 2.9844000339508057,
+    "rotX": -2.1111019066211156e-07,
+    "rotY": 269.9916076660156,
+    "rotZ": 3.752350039576413e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Clanshields",
+   "carpeta": "Clanshields__06",
+   "transform_mesa": {
+    "posX": 45.85350036621094,
+    "posY": 0.8119447827339172,
+    "posZ": 4.2434000968933105,
+    "rotX": 5.124201862827249e-08,
+    "rotY": 269.9916076660156,
+    "rotZ": 5.895475396755501e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Clanshields",
+   "carpeta": "Clanshields__06",
+   "transform_mesa": {
+    "posX": 43.717201232910156,
+    "posY": 0.8119447827339172,
+    "posZ": 4.204899787902832,
+    "rotX": -4.832237010532481e-08,
+    "rotY": 269.99139404296875,
+    "rotZ": 5.670061682394589e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Clanshields",
+   "carpeta": "Clanshields__07",
+   "transform_mesa": {
+    "posX": 45.85350036621094,
+    "posY": 0.8119454383850098,
+    "posZ": 5.464000225067139,
+    "rotX": -1.5934197961087193e-08,
+    "rotY": 269.98431396484375,
+    "rotZ": 8.121004952954536e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Clanshields",
+   "carpeta": "Clanshields__07",
+   "transform_mesa": {
+    "posX": 43.717201232910156,
+    "posY": 0.8119450211524963,
+    "posZ": 5.4253997802734375,
+    "rotX": 9.484146801241877e-08,
+    "rotY": 269.9841003417969,
+    "rotZ": 7.015353276074165e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Hjulda Drakkblud",
+   "carpeta": "Hjulda Drakkblud__08",
+   "transform_mesa": {
+    "posX": 46.02690124511719,
+    "posY": 0.8119449019432068,
+    "posZ": 9.195099830627441,
+    "rotX": -1.6569628087381716e-06,
+    "rotY": 285.0007019042969,
+    "rotZ": 1.5887642348388908e-06,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  }
+ ],
+ "cartas": [
+  {
+   "archivo": "carta01.jpg",
+   "transform_mesa": {
+    "posX": 50.0,
+    "posY": 0.8119454383850098,
+    "posZ": 3.119999885559082,
+    "rotX": -3.939483406156796e-08,
+    "rotY": 269.9916076660156,
+    "rotZ": -2.9070378104734118e-08,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta02.jpg",
+   "transform_mesa": {
+    "posX": 50.0,
+    "posY": 0.8119453191757202,
+    "posZ": -3.120000123977661,
+    "rotX": -5.7277240728126344e-08,
+    "rotY": 269.994384765625,
+    "rotZ": -6.60464749557832e-08,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta03.jpg",
+   "transform_mesa": {
+    "posX": 50.0,
+    "posY": 0.811945378780365,
+    "posZ": -9.359999656677246,
+    "rotX": 7.75702915234433e-08,
+    "rotY": 269.9986877441406,
+    "rotZ": -1.6353403964330937e-08,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta04.jpg",
+   "transform_mesa": {
+    "posX": 54.5,
+    "posY": 0.8119454383850098,
+    "posZ": -7.81255664605851e-08,
+    "rotX": -8.776890325634668e-08,
+    "rotY": 270.0,
+    "rotZ": -6.750129699639729e-08,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta05.jpg",
+   "transform_mesa": {
+    "posX": 54.5,
+    "posY": 0.8119454383850098,
+    "posZ": -6.239999771118164,
+    "rotX": -1.191766685337825e-07,
+    "rotY": 270.0,
+    "rotZ": 1.523503989631081e-08,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta06.jpg",
+   "transform_mesa": {
+    "posX": 54.5,
+    "posY": 0.8119454383850098,
+    "posZ": 6.239999771118164,
+    "rotX": 1.6174716677141987e-07,
+    "rotY": 270.0,
+    "rotZ": -8.981497323645726e-09,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta07.jpg",
+   "transform_mesa": {
+    "posX": 50.0,
+    "posY": 0.8119454383850098,
+    "posZ": 9.359999656677246,
+    "rotX": -6.22492208890435e-08,
+    "rotY": 270.0,
+    "rotZ": 2.0509010045799414e-09,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  }
+ ]
+}
