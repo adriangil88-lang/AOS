@@ -1,0 +1,271 @@
+{
+ "ejercito": "Gloomspite Gitz - Snarlpack Huntaz",
+ "alianza": "Grand Alliance Destruction",
+ "modelos": [
+  {
+   "nombre": "Sunsteala Wheela",
+   "carpeta": "Sunsteala Wheela__01",
+   "transform_mesa": {
+    "posX": 39.0,
+    "posY": 0.8116650581359863,
+    "posZ": -9.359999656677246,
+    "rotX": 0.007295590825378895,
+    "rotY": 270.00006103515625,
+    "rotZ": -0.001952617196366191,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Snarlpack Cavalry",
+   "carpeta": "Snarlpack Cavalry__02",
+   "transform_mesa": {
+    "posX": 39.0,
+    "posY": 0.8111468553543091,
+    "posZ": -3.1199986934661865,
+    "rotX": 0.03307320177555084,
+    "rotY": 270.00030517578125,
+    "rotZ": 0.05520579591393471,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Wolfgit Retinue",
+   "carpeta": "Wolfgit Retinue__03",
+   "transform_mesa": {
+    "posX": 39.0,
+    "posY": 0.8115034699440002,
+    "posZ": 3.7200000286102295,
+    "rotX": 8.931829853509043e-08,
+    "rotY": 270.0,
+    "rotZ": -1.0818421714020587e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Snarlpack Cavalry",
+   "carpeta": "Snarlpack Cavalry__04",
+   "transform_mesa": {
+    "posX": 38.999996185302734,
+    "posY": 0.8111470937728882,
+    "posZ": -1.3399988412857056,
+    "rotX": 0.03306879848241806,
+    "rotY": 270.0000915527344,
+    "rotZ": 0.055110178887844086,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Snarlpack Cavalry",
+   "carpeta": "Snarlpack Cavalry__05",
+   "transform_mesa": {
+    "posX": 38.999996185302734,
+    "posY": 0.8111469745635986,
+    "posZ": -4.899999141693115,
+    "rotX": 0.03307231143116951,
+    "rotY": 270.0000915527344,
+    "rotZ": 0.05520414188504219,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Sunsteala Wheela",
+   "carpeta": "Sunsteala Wheela__01",
+   "transform_mesa": {
+    "posX": 34.000003814697266,
+    "posY": 0.8116651773452759,
+    "posZ": -9.359999656677246,
+    "rotX": 0.007295664399862289,
+    "rotY": 270.0,
+    "rotZ": -0.001959641231223941,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Snarlpack Cavalry",
+   "carpeta": "Snarlpack Cavalry__06",
+   "transform_mesa": {
+    "posX": 34.49980163574219,
+    "posY": 0.8111473321914673,
+    "posZ": -1.339898705482483,
+    "rotX": 0.03306929022073746,
+    "rotY": 270.0068359375,
+    "rotZ": 0.05518294498324394,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Wolfgit Retinue",
+   "carpeta": "Wolfgit Retinue__07",
+   "transform_mesa": {
+    "posX": 39.0,
+    "posY": 0.8115034699440002,
+    "posZ": 2.5199999809265137,
+    "rotX": -2.6077336201524304e-07,
+    "rotY": 270.0,
+    "rotZ": -1.164192440228362e-06,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Snarlpack Cavalry",
+   "carpeta": "Snarlpack Cavalry__02",
+   "transform_mesa": {
+    "posX": 34.5,
+    "posY": 0.8111469745635986,
+    "posZ": -3.1199986934661865,
+    "rotX": 0.033072516322135925,
+    "rotY": 270.00030517578125,
+    "rotZ": 0.055208317935466766,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Snarlpack Cavalry",
+   "carpeta": "Snarlpack Cavalry__04",
+   "transform_mesa": {
+    "posX": 34.5,
+    "posY": 0.8111470937728882,
+    "posZ": -4.899998664855957,
+    "rotX": 0.033069439232349396,
+    "rotY": 270.0000915527344,
+    "rotZ": 0.05510865896940231,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Snarlboss",
+   "carpeta": "Snarlboss__08",
+   "transform_mesa": {
+    "posX": 39.0,
+    "posY": 0.8115032315254211,
+    "posZ": 9.359999656677246,
+    "rotX": 4.332803271722696e-08,
+    "rotY": 270.0,
+    "rotZ": -1.2350814415640343e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  }
+ ],
+ "cartas": [
+  {
+   "archivo": "carta01.png",
+   "transform_mesa": {
+    "posX": 44.0,
+    "posY": 0.8119454383850098,
+    "posZ": -3.120000123977661,
+    "rotX": -5.646736411790698e-08,
+    "rotY": 270.0,
+    "rotZ": -1.1083011841606094e-08,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta02.png",
+   "transform_mesa": {
+    "posX": 44.0,
+    "posY": 0.8119454383850098,
+    "posZ": 9.359999656677246,
+    "rotX": 2.739907642990147e-07,
+    "rotY": 270.0,
+    "rotZ": -7.089455689168744e-09,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta03.png",
+   "transform_mesa": {
+    "posX": 48.5,
+    "posY": 0.8119454383850098,
+    "posZ": 6.239999771118164,
+    "rotX": 4.467294090204632e-08,
+    "rotY": 270.0,
+    "rotZ": -1.4804721892858197e-08,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta04.jpg",
+   "transform_mesa": {
+    "posX": 48.5,
+    "posY": 0.8119453191757202,
+    "posZ": 8.220939484715473e-09,
+    "rotX": -1.7004353480842838e-07,
+    "rotY": 270.00006103515625,
+    "rotZ": -1.4301895134849474e-07,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta05.png",
+   "transform_mesa": {
+    "posX": 48.5,
+    "posY": 0.8119454383850098,
+    "posZ": -6.239999771118164,
+    "rotX": 5.054187113273656e-08,
+    "rotY": 270.0,
+    "rotZ": -6.295942256429043e-08,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta06.png",
+   "transform_mesa": {
+    "posX": 44.0,
+    "posY": 0.8119454383850098,
+    "posZ": -9.359999656677246,
+    "rotX": 1.780618248403698e-07,
+    "rotY": 270.0,
+    "rotZ": -2.2763864404584666e-10,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta07.png",
+   "transform_mesa": {
+    "posX": 44.0,
+    "posY": 0.8119454383850098,
+    "posZ": 3.119999885559082,
+    "rotX": -2.964268652760893e-08,
+    "rotY": 270.0,
+    "rotZ": -7.92337218058492e-08,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  }
+ ]
+}
