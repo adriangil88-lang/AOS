@@ -1,0 +1,645 @@
+{
+ "ejercito": "Gloomspite Gitz - Bad Moon Madmob",
+ "alianza": "Grand Alliance Destruction",
+ "modelos": [
+  {
+   "nombre": "Moonclan Stabba",
+   "carpeta": "Moonclan Stabba__01",
+   "transform_mesa": {
+    "posX": 40.15999984741211,
+    "posY": 0.8119452595710754,
+    "posZ": -7.199999809265137,
+    "rotX": 6.131426033562093e-08,
+    "rotY": 270.0,
+    "rotZ": -4.5749831656394235e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Moonclan Stabba",
+   "carpeta": "Moonclan Stabba__02",
+   "transform_mesa": {
+    "posX": 39.08000183105469,
+    "posY": 0.8119457960128784,
+    "posZ": -7.200000286102295,
+    "rotX": 0.00019479994080029428,
+    "rotY": 269.9999694824219,
+    "rotZ": -7.554387411801144e-05,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Rockgut Troggoth",
+   "carpeta": "Rockgut Troggoth__03",
+   "transform_mesa": {
+    "posX": 38.779998779296875,
+    "posY": 0.8119460940361023,
+    "posZ": -1.559999942779541,
+    "rotX": 0.00013944071542937309,
+    "rotY": 270.0000915527344,
+    "rotZ": 6.424864841392264e-05,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Moonclan Stabba",
+   "carpeta": "Moonclan Stabba__04",
+   "transform_mesa": {
+    "posX": 36.91999816894531,
+    "posY": 0.8119450211524963,
+    "posZ": -11.520000457763672,
+    "rotX": -6.55590213227697e-07,
+    "rotY": 270.0,
+    "rotZ": 1.844142616391764e-06,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Moonclan Stabba",
+   "carpeta": "Moonclan Stabba__05",
+   "transform_mesa": {
+    "posX": 39.08000183105469,
+    "posY": 0.8119466304779053,
+    "posZ": -8.279999732971191,
+    "rotX": 0.00034198869252577424,
+    "rotY": 270.0,
+    "rotZ": -0.00013737304834648967,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Moonclan Stabba",
+   "carpeta": "Moonclan Stabba__06",
+   "transform_mesa": {
+    "posX": 35.84000015258789,
+    "posY": 0.8119461536407471,
+    "posZ": -9.359999656677246,
+    "rotX": 0.00032025438849814236,
+    "rotY": 270.0,
+    "rotZ": -0.00012957661238033324,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Squig Hopper",
+   "carpeta": "Squig Hopper__07",
+   "transform_mesa": {
+    "posX": 39.0,
+    "posY": 0.8119451403617859,
+    "posZ": 3.119999885559082,
+    "rotX": -2.2361241747148597e-07,
+    "rotY": 270.0,
+    "rotZ": -5.01836211697082e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Moonclan Stabba",
+   "carpeta": "Moonclan Stabba__08",
+   "transform_mesa": {
+    "posX": 36.91999816894531,
+    "posY": 0.8119455575942993,
+    "posZ": -7.199999809265137,
+    "rotX": 1.8111273902832181e-06,
+    "rotY": 270.0,
+    "rotZ": 1.2262825066500227e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Squig Hopper",
+   "carpeta": "Squig Hopper__09",
+   "transform_mesa": {
+    "posX": 35.63999938964844,
+    "posY": 0.8119451403617859,
+    "posZ": 1.7600001096725464,
+    "rotX": 9.956431767932372e-07,
+    "rotY": 270.0000305175781,
+    "rotZ": -1.994149272377399e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Squig Hopper",
+   "carpeta": "Squig Hopper__10",
+   "transform_mesa": {
+    "posX": 37.0,
+    "posY": 0.8119452595710754,
+    "posZ": 2.440000057220459,
+    "rotX": -8.043978709793009e-07,
+    "rotY": 270.0,
+    "rotZ": 2.0520239729648893e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Moonclan Stabba",
+   "carpeta": "Moonclan Stabba__11",
+   "transform_mesa": {
+    "posX": 40.15999984741211,
+    "posY": 0.8119451403617859,
+    "posZ": -10.4399995803833,
+    "rotX": -3.2683783501852304e-07,
+    "rotY": 270.00006103515625,
+    "rotZ": 9.30546036670421e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Squig Hopper",
+   "carpeta": "Squig Hopper__12",
+   "transform_mesa": {
+    "posX": 39.0,
+    "posY": 0.8119449615478516,
+    "posZ": 1.7599999904632568,
+    "rotX": 6.541304173879325e-07,
+    "rotY": 270.0,
+    "rotZ": -6.046071803211817e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Squig Hopper",
+   "carpeta": "Squig Hopper__13",
+   "transform_mesa": {
+    "posX": 35.63999938964844,
+    "posY": 0.8119451999664307,
+    "posZ": 3.119999885559082,
+    "rotX": -3.7112928907845344e-07,
+    "rotY": 270.0000915527344,
+    "rotZ": 3.240744206323143e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Squig Hopper",
+   "carpeta": "Squig Hopper__14",
+   "transform_mesa": {
+    "posX": 40.36000061035156,
+    "posY": 0.8119451403617859,
+    "posZ": 2.440000057220459,
+    "rotX": 2.0965637759218225e-07,
+    "rotY": 270.0,
+    "rotZ": 5.24824429248838e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Moonclan Stabba",
+   "carpeta": "Moonclan Stabba__15",
+   "transform_mesa": {
+    "posX": 40.15999984741211,
+    "posY": 0.8119449615478516,
+    "posZ": -9.359999656677246,
+    "rotX": 1.170625751001353e-06,
+    "rotY": 270.0000915527344,
+    "rotZ": 3.3864776582959166e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Moonclan Stabba",
+   "carpeta": "Moonclan Stabba__16",
+   "transform_mesa": {
+    "posX": 35.84000015258789,
+    "posY": 0.8119449615478516,
+    "posZ": -11.520000457763672,
+    "rotX": -4.3391600001996267e-07,
+    "rotY": 270.0,
+    "rotZ": -2.877051429095445e-06,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Rockgut Troggoth",
+   "carpeta": "Rockgut Troggoth__17",
+   "transform_mesa": {
+    "posX": 37.220001220703125,
+    "posY": 0.8119460940361023,
+    "posZ": -3.119999885559082,
+    "rotX": 0.00014101613487582654,
+    "rotY": 269.9999084472656,
+    "rotZ": 6.485142512246966e-05,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Moonclan Stabba",
+   "carpeta": "Moonclan Stabba__18",
+   "transform_mesa": {
+    "posX": 35.84000015258789,
+    "posY": 0.8119463920593262,
+    "posZ": -7.199999809265137,
+    "rotX": 0.00034352453076280653,
+    "rotY": 270.0000915527344,
+    "rotZ": -0.0001614359498489648,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Squig Hopper",
+   "carpeta": "Squig Hopper__19",
+   "transform_mesa": {
+    "posX": 40.36000061035156,
+    "posY": 0.8119451403617859,
+    "posZ": 3.799999952316284,
+    "rotX": -3.683185809677525e-07,
+    "rotY": 270.0,
+    "rotZ": -7.072226253512781e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Moonclan Stabba",
+   "carpeta": "Moonclan Stabba__20",
+   "transform_mesa": {
+    "posX": 40.15999984741211,
+    "posY": 0.811945378780365,
+    "posZ": -11.520000457763672,
+    "rotX": -6.461555699388555e-07,
+    "rotY": 270.00006103515625,
+    "rotZ": -2.7780056370829698e-06,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Loonboss",
+   "carpeta": "Loonboss__21",
+   "transform_mesa": {
+    "posX": 38.0,
+    "posY": 0.811945378780365,
+    "posZ": 9.359999656677246,
+    "rotX": 8.947906735556899e-07,
+    "rotY": 270.0,
+    "rotZ": 2.095493300657836e-06,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Moonclan Stabba",
+   "carpeta": "Moonclan Stabba__22",
+   "transform_mesa": {
+    "posX": 35.84000015258789,
+    "posY": 0.811945378780365,
+    "posZ": -10.4399995803833,
+    "rotX": 9.647183105698787e-07,
+    "rotY": 270.0000915527344,
+    "rotZ": -7.383260367532785e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Moonclan Stabba",
+   "carpeta": "Moonclan Stabba__23",
+   "transform_mesa": {
+    "posX": 36.91999816894531,
+    "posY": 0.8119449615478516,
+    "posZ": -8.279999732971191,
+    "rotX": 1.091384206119983e-06,
+    "rotY": 270.00006103515625,
+    "rotZ": 1.927160838022246e-06,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Squig Hopper",
+   "carpeta": "Squig Hopper__24",
+   "transform_mesa": {
+    "posX": 39.0,
+    "posY": 0.8119451403617859,
+    "posZ": 4.480000019073486,
+    "rotX": -2.6947833475787775e-07,
+    "rotY": 270.0,
+    "rotZ": 7.070973424561089e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Moonclan Stabba",
+   "carpeta": "Moonclan Stabba__25",
+   "transform_mesa": {
+    "posX": 36.91999816894531,
+    "posY": 0.8119456768035889,
+    "posZ": -10.4399995803833,
+    "rotX": -5.942752068222035e-07,
+    "rotY": 269.99993896484375,
+    "rotZ": 1.3960774367660633e-06,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Moonclan Stabba",
+   "carpeta": "Moonclan Stabba__26",
+   "transform_mesa": {
+    "posX": 39.08000183105469,
+    "posY": 0.8119460344314575,
+    "posZ": -10.4399995803833,
+    "rotX": 0.0003412434016354382,
+    "rotY": 269.99981689453125,
+    "rotZ": -0.00013540762302000076,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Moonclan Stabba",
+   "carpeta": "Moonclan Stabba__27",
+   "transform_mesa": {
+    "posX": 39.08000183105469,
+    "posY": 0.811945378780365,
+    "posZ": -9.359999656677246,
+    "rotX": 1.362179432362609e-06,
+    "rotY": 269.9999084472656,
+    "rotZ": -5.698126415154547e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Moonclan Stabba",
+   "carpeta": "Moonclan Stabba__26",
+   "transform_mesa": {
+    "posX": 35.84000015258789,
+    "posY": 0.8119463324546814,
+    "posZ": -8.279999732971191,
+    "rotX": 0.0003472286625765264,
+    "rotY": 270.00006103515625,
+    "rotZ": -0.00013575563207268715,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Squig Hopper",
+   "carpeta": "Squig Hopper__28",
+   "transform_mesa": {
+    "posX": 35.63999938964844,
+    "posY": 0.8119449615478516,
+    "posZ": 4.480000019073486,
+    "rotX": 1.3537759002701932e-07,
+    "rotY": 270.0,
+    "rotZ": 9.067428550224577e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Moonclan Stabba",
+   "carpeta": "Moonclan Stabba__29",
+   "transform_mesa": {
+    "posX": 39.08000183105469,
+    "posY": 0.8119479417800903,
+    "posZ": -11.520000457763672,
+    "rotX": 0.0007986314594745636,
+    "rotY": 270.0,
+    "rotZ": -0.0002954496012534946,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Moonclan Stabba",
+   "carpeta": "Moonclan Stabba__30",
+   "transform_mesa": {
+    "posX": 36.91999816894531,
+    "posY": 0.8119447827339172,
+    "posZ": -9.359999656677246,
+    "rotX": 6.313819653769315e-07,
+    "rotY": 269.9999084472656,
+    "rotZ": 3.496452904983016e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Squig Hopper",
+   "carpeta": "Squig Hopper__31",
+   "transform_mesa": {
+    "posX": 37.0,
+    "posY": 0.8119451403617859,
+    "posZ": 3.799999952316284,
+    "rotX": 5.069999247098167e-07,
+    "rotY": 270.0,
+    "rotZ": -3.991471260178514e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Moonclan Stabba",
+   "carpeta": "Moonclan Stabba__32",
+   "transform_mesa": {
+    "posX": 40.15999984741211,
+    "posY": 0.8119456171989441,
+    "posZ": -8.279999732971191,
+    "rotX": -1.4055104884391767e-06,
+    "rotY": 270.0,
+    "rotZ": -3.395863643618213e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Rockgut Troggoth",
+   "carpeta": "Rockgut Troggoth__33",
+   "transform_mesa": {
+    "posX": 68.0,
+    "posY": 2.4269118309020996,
+    "posZ": 16.5,
+    "rotX": 0.00013998917711433023,
+    "rotY": 269.9999084472656,
+    "rotZ": 6.509929517051205e-05,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Light of the Bad Moon",
+   "carpeta": "Light of the Bad Moon__34",
+   "transform_mesa": {
+    "posX": 44.0,
+    "posY": 0.8199999928474426,
+    "posZ": -1.0,
+    "rotX": 0.0,
+    "rotY": 270.0,
+    "rotZ": 0.0,
+    "scaleX": 0.699999988079071,
+    "scaleY": 0.5500004887580872,
+    "scaleZ": 0.699999988079071
+   }
+  }
+ ],
+ "cartas": [
+  {
+   "archivo": "carta01.jpg",
+   "transform_mesa": {
+    "posX": 48.5,
+    "posY": 0.8119453191757202,
+    "posZ": 3.119999647140503,
+    "rotX": 1.5707247769114474e-07,
+    "rotY": 270.00006103515625,
+    "rotZ": -7.468597118531761e-08,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta02.png",
+   "transform_mesa": {
+    "posX": 44.0,
+    "posY": 0.8119454383850098,
+    "posZ": 9.359999656677246,
+    "rotX": -1.4123214953087881e-07,
+    "rotY": 270.0,
+    "rotZ": -1.4531845060616888e-08,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta03.png",
+   "transform_mesa": {
+    "posX": 48.5,
+    "posY": 0.8119453191757202,
+    "posZ": 9.359999656677246,
+    "rotX": -1.3912448082464834e-07,
+    "rotY": 270.00006103515625,
+    "rotZ": -8.781613303199265e-08,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta04.png",
+   "transform_mesa": {
+    "posX": 44.0,
+    "posY": 0.8119454383850098,
+    "posZ": -9.359999656677246,
+    "rotX": -1.3327654357908614e-07,
+    "rotY": 270.0,
+    "rotZ": -2.9573461901577502e-08,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta05.png",
+   "transform_mesa": {
+    "posX": 44.0,
+    "posY": 0.8119454979896545,
+    "posZ": 3.119999885559082,
+    "rotX": -1.5989849444508764e-08,
+    "rotY": 270.0,
+    "rotZ": -4.187295132851432e-08,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta06.png",
+   "transform_mesa": {
+    "posX": 44.0,
+    "posY": 0.8119454383850098,
+    "posZ": -3.120000123977661,
+    "rotX": -1.3797377107493958e-07,
+    "rotY": 270.0,
+    "rotZ": -5.419458659616794e-08,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta07.png",
+   "transform_mesa": {
+    "posX": 48.5,
+    "posY": 0.8119453191757202,
+    "posZ": -3.120000123977661,
+    "rotX": 2.3432402684875342e-08,
+    "rotY": 270.00006103515625,
+    "rotZ": 9.731898131803973e-08,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta08.png",
+   "transform_mesa": {
+    "posX": 48.5,
+    "posY": 0.8119454383850098,
+    "posZ": -9.359999656677246,
+    "rotX": 4.533497843794976e-08,
+    "rotY": 270.0,
+    "rotZ": 1.387917070161393e-08,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  }
+ ]
+}
