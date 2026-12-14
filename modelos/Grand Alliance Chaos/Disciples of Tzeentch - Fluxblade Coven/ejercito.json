@@ -1,0 +1,525 @@
+{
+ "ejercito": "Disciples of Tzeentch - Fluxblade Coven",
+ "alianza": "Grand Alliance Chaos",
+ "modelos": [
+  {
+   "nombre": "Magister on Disc of Tzeentch",
+   "carpeta": "Magister on Disc of Tzeentch__01",
+   "transform_mesa": {
+    "posX": 38.0,
+    "posY": 0.8119460344314575,
+    "posZ": 12.479999542236328,
+    "rotX": 0.00014111323980614543,
+    "rotY": 270.0000915527344,
+    "rotZ": 6.622837827308103e-05,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Flamer of Tzeentch",
+   "carpeta": "Flamer of Tzeentch__02",
+   "transform_mesa": {
+    "posX": 38.0,
+    "posY": 0.8119449615478516,
+    "posZ": -11.119999885559082,
+    "rotX": 7.614159471813764e-07,
+    "rotY": 270.00006103515625,
+    "rotZ": 6.370198093463841e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Screamer of Tzeentch",
+   "carpeta": "Screamer of Tzeentch__03",
+   "transform_mesa": {
+    "posX": 38.0,
+    "posY": 0.8119454383850098,
+    "posZ": -1.3600000143051147,
+    "rotX": 1.0215597967544454e-06,
+    "rotY": 270.0001220703125,
+    "rotZ": -1.6072775110842485e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Kairic Acolyte",
+   "carpeta": "Kairic Acolyte__04",
+   "transform_mesa": {
+    "posX": 37.320098876953125,
+    "posY": 0.8119451999664307,
+    "posZ": 3.5199999809265137,
+    "rotX": 4.019903077079334e-09,
+    "rotY": 270.0000305175781,
+    "rotZ": -2.7969656457571546e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Kairic Acolyte",
+   "carpeta": "Kairic Acolyte__04",
+   "transform_mesa": {
+    "posX": 38.68009948730469,
+    "posY": 0.8119451403617859,
+    "posZ": 4.880000114440918,
+    "rotX": 3.3619940609241894e-08,
+    "rotY": 270.0,
+    "rotZ": -5.25162988651573e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Flamer of Tzeentch",
+   "carpeta": "Flamer of Tzeentch__05",
+   "transform_mesa": {
+    "posX": 38.0,
+    "posY": 0.8119451999664307,
+    "posZ": -13.84000015258789,
+    "rotX": 1.1521287888172083e-06,
+    "rotY": 270.0,
+    "rotZ": 6.333529540825111e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Tzaangor",
+   "carpeta": "Tzaangor__06",
+   "transform_mesa": {
+    "posX": 35.75,
+    "posY": 0.8119451999664307,
+    "posZ": -4.880000114440918,
+    "rotX": 2.5261712721658114e-07,
+    "rotY": 270.0,
+    "rotZ": 3.5724553981708596e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Tzaangor",
+   "carpeta": "Tzaangor__06",
+   "transform_mesa": {
+    "posX": 39.0,
+    "posY": 0.8119451999664307,
+    "posZ": -7.599999904632568,
+    "rotX": -7.085631636982725e-07,
+    "rotY": 270.0,
+    "rotZ": -1.9291042008262593e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Kairic Acolyte",
+   "carpeta": "Kairic Acolyte__04",
+   "transform_mesa": {
+    "posX": 38.68009948730469,
+    "posY": 0.8119451403617859,
+    "posZ": 7.599999904632568,
+    "rotX": 3.585639376524341e-07,
+    "rotY": 270.0,
+    "rotZ": 8.596529710303003e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Tzaangor",
+   "carpeta": "Tzaangor__07",
+   "transform_mesa": {
+    "posX": 40.25,
+    "posY": 0.8119449019432068,
+    "posZ": -6.920000076293945,
+    "rotX": -3.154736987198703e-07,
+    "rotY": 269.9999084472656,
+    "rotZ": -6.220716954885575e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Kairic Acolyte",
+   "carpeta": "Kairic Acolyte__04",
+   "transform_mesa": {
+    "posX": 37.320098876953125,
+    "posY": 0.8119451999664307,
+    "posZ": 8.960000038146973,
+    "rotX": -4.6773513417974755e-07,
+    "rotY": 270.0,
+    "rotZ": -5.167790959603735e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Kairic Acolyte",
+   "carpeta": "Kairic Acolyte__08",
+   "transform_mesa": {
+    "posX": 38.68009948730469,
+    "posY": 0.8119451403617859,
+    "posZ": 8.960000038146973,
+    "rotX": -3.6545336001836404e-07,
+    "rotY": 270.0,
+    "rotZ": -9.206711411025026e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Kairic Acolyte",
+   "carpeta": "Kairic Acolyte__08",
+   "transform_mesa": {
+    "posX": 37.320098876953125,
+    "posY": 0.8119452595710754,
+    "posZ": 4.880000114440918,
+    "rotX": -3.8415285530390975e-07,
+    "rotY": 270.00006103515625,
+    "rotZ": -7.490173743462947e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Tzaangor",
+   "carpeta": "Tzaangor__09",
+   "transform_mesa": {
+    "posX": 40.25,
+    "posY": 0.8119453191757202,
+    "posZ": -5.559999942779541,
+    "rotX": -1.083093152942638e-07,
+    "rotY": 270.00006103515625,
+    "rotZ": -5.820716637572332e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Tzaangor",
+   "carpeta": "Tzaangor__10",
+   "transform_mesa": {
+    "posX": 39.0,
+    "posY": 0.8119451999664307,
+    "posZ": -6.239999771118164,
+    "rotX": -1.9435702824921464e-07,
+    "rotY": 270.0,
+    "rotZ": -1.0295043466612697e-06,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Kairic Acolyte",
+   "carpeta": "Kairic Acolyte__08",
+   "transform_mesa": {
+    "posX": 38.68009948730469,
+    "posY": 0.8119450807571411,
+    "posZ": 3.5199999809265137,
+    "rotX": 9.250009043171303e-07,
+    "rotY": 270.0,
+    "rotZ": -2.2316662295907008e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Screamer of Tzeentch",
+   "carpeta": "Screamer of Tzeentch__11",
+   "transform_mesa": {
+    "posX": 38.0,
+    "posY": 0.8119447827339172,
+    "posZ": 1.3600000143051147,
+    "rotX": 4.001271634024306e-07,
+    "rotY": 270.00006103515625,
+    "rotZ": -4.520078107361769e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Kairic Acolyte",
+   "carpeta": "Kairic Acolyte__08",
+   "transform_mesa": {
+    "posX": 38.68009948730469,
+    "posY": 0.8119451403617859,
+    "posZ": 6.239999771118164,
+    "rotX": 3.430870094689453e-07,
+    "rotY": 270.0,
+    "rotZ": -3.68585261867338e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Tzaangor",
+   "carpeta": "Tzaangor__12",
+   "transform_mesa": {
+    "posX": 39.0,
+    "posY": 0.8119456768035889,
+    "posZ": -4.880000114440918,
+    "rotX": -1.8653848883332103e-06,
+    "rotY": 270.0001220703125,
+    "rotZ": -3.4288612482669123e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Kairic Acolyte",
+   "carpeta": "Kairic Acolyte__08",
+   "transform_mesa": {
+    "posX": 37.320098876953125,
+    "posY": 0.8119451999664307,
+    "posZ": 7.599999904632568,
+    "rotX": -3.740128651230634e-09,
+    "rotY": 270.0,
+    "rotZ": 6.049804142094217e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Screamer of Tzeentch",
+   "carpeta": "Screamer of Tzeentch__13",
+   "transform_mesa": {
+    "posX": 38.0,
+    "posY": 0.8119449615478516,
+    "posZ": 1.359148882329464e-08,
+    "rotX": 1.1005059832314146e-06,
+    "rotY": 269.99993896484375,
+    "rotZ": 7.334667770919623e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Tzaangor",
+   "carpeta": "Tzaangor__14",
+   "transform_mesa": {
+    "posX": 35.75,
+    "posY": 0.8119451403617859,
+    "posZ": -6.239999771118164,
+    "rotX": -4.2285711288059247e-07,
+    "rotY": 270.0,
+    "rotZ": -4.894127982879581e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Tzaangor",
+   "carpeta": "Tzaangor__15",
+   "transform_mesa": {
+    "posX": 37.0,
+    "posY": 0.8119451403617859,
+    "posZ": -5.559999942779541,
+    "rotX": -7.14930479261966e-07,
+    "rotY": 270.0000915527344,
+    "rotZ": -6.961806775507284e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Tzaangor",
+   "carpeta": "Tzaangor__16",
+   "transform_mesa": {
+    "posX": 37.0,
+    "posY": 0.8119451999664307,
+    "posZ": -6.920000076293945,
+    "rotX": -2.8134650165156927e-07,
+    "rotY": 270.00006103515625,
+    "rotZ": -2.6425419719089405e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Tzaangor",
+   "carpeta": "Tzaangor__12",
+   "transform_mesa": {
+    "posX": 35.75,
+    "posY": 0.8119458556175232,
+    "posZ": -7.599999904632568,
+    "rotX": -1.756891094828461e-07,
+    "rotY": 270.00006103515625,
+    "rotZ": 8.005482641237904e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Flamer of Tzeentch",
+   "carpeta": "Flamer of Tzeentch__17",
+   "transform_mesa": {
+    "posX": 38.0,
+    "posY": 0.8119449615478516,
+    "posZ": -12.479999542236328,
+    "rotX": -8.838797072030502e-08,
+    "rotY": 270.0,
+    "rotZ": -1.1941992852371186e-06,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Kairic Acolyte",
+   "carpeta": "Kairic Acolyte__04",
+   "transform_mesa": {
+    "posX": 37.320098876953125,
+    "posY": 0.8119451999664307,
+    "posZ": 6.239999771118164,
+    "rotX": -2.6387178309050796e-07,
+    "rotY": 270.0,
+    "rotZ": -5.59655688903149e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  }
+ ],
+ "cartas": [
+  {
+   "archivo": "carta01.png",
+   "transform_mesa": {
+    "posX": 44.0,
+    "posY": 0.8119453191757202,
+    "posZ": 12.479999542236328,
+    "rotX": 5.40895008782627e-08,
+    "rotY": 270.00006103515625,
+    "rotZ": 1.1063298899216534e-07,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta02.png",
+   "transform_mesa": {
+    "posX": 44.0,
+    "posY": 0.8119453191757202,
+    "posZ": -12.479999542236328,
+    "rotX": -2.0889508789423417e-08,
+    "rotY": 270.00006103515625,
+    "rotZ": -9.003549905628461e-08,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta03.jpg",
+   "transform_mesa": {
+    "posX": 48.5,
+    "posY": 0.8119454979896545,
+    "posZ": 0.00019996306218672544,
+    "rotX": -3.148056180179992e-07,
+    "rotY": 269.97430419921875,
+    "rotZ": 6.196825808046924e-08,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta04.png",
+   "transform_mesa": {
+    "posX": 44.0,
+    "posY": 0.8119453191757202,
+    "posZ": 6.239999771118164,
+    "rotX": -3.034166127235949e-07,
+    "rotY": 270.00006103515625,
+    "rotZ": -1.2193758891498874e-07,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta05.png",
+   "transform_mesa": {
+    "posX": 44.0,
+    "posY": 0.8119454979896545,
+    "posZ": -3.133024151225072e-08,
+    "rotX": -3.934339432021261e-08,
+    "rotY": 270.0,
+    "rotZ": 8.739640122712444e-08,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta06.png",
+   "transform_mesa": {
+    "posX": 44.0,
+    "posY": 0.8119454383850098,
+    "posZ": -6.239999771118164,
+    "rotX": -1.8880116670061398e-07,
+    "rotY": 270.0,
+    "rotZ": -9.910251286271432e-09,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta07.png",
+   "transform_mesa": {
+    "posX": 48.5,
+    "posY": 0.8119454979896545,
+    "posZ": 6.238000392913818,
+    "rotX": -3.674750246318581e-07,
+    "rotY": 270.0,
+    "rotZ": -1.6024650495438664e-09,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta08.png",
+   "transform_mesa": {
+    "posX": 48.5,
+    "posY": 0.8119454383850098,
+    "posZ": -6.239999771118164,
+    "rotX": -2.556666913733352e-07,
+    "rotY": 270.0,
+    "rotZ": -1.3822943678576394e-08,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  }
+ ]
+}
