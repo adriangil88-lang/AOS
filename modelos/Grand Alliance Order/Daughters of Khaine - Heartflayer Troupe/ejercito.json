@@ -1,0 +1,421 @@
+{
+ "ejercito": "Daughters of Khaine - Heartflayer Troupe",
+ "alianza": "Grand Alliance Order",
+ "modelos": [
+  {
+   "nombre": "Doomfire Warlock",
+   "carpeta": "Doomfire Warlock__01",
+   "transform_mesa": {
+    "posX": 36.100006103515625,
+    "posY": 0.8112989068031311,
+    "posZ": -2.3396008014678955,
+    "rotX": 0.029297910630702972,
+    "rotY": 270.0001220703125,
+    "rotZ": 0.006347244139760733,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Blood Stalker",
+   "carpeta": "Blood Stalker__02",
+   "transform_mesa": {
+    "posX": 34.20000076293945,
+    "posY": 0.8119453191757202,
+    "posZ": 1.4400001764297485,
+    "rotX": -5.353200549507164e-07,
+    "rotY": 270.0001220703125,
+    "rotZ": -2.3818260785901657e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Witch Aelf",
+   "carpeta": "Witch Aelf__03",
+   "transform_mesa": {
+    "posX": 35.997798919677734,
+    "posY": 0.8119451403617859,
+    "posZ": -8.279998779296875,
+    "rotX": -1.4285955103332526e-06,
+    "rotY": 270.0,
+    "rotZ": -1.4656637858934118e-06,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Witch Aelf",
+   "carpeta": "Witch Aelf__04",
+   "transform_mesa": {
+    "posX": 33.99789810180664,
+    "posY": 0.8119449019432068,
+    "posZ": -7.199999809265137,
+    "rotX": 3.2802911391627276e-06,
+    "rotY": 270.00006103515625,
+    "rotZ": 8.107758162623213e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Witch Aelf",
+   "carpeta": "Witch Aelf__05",
+   "transform_mesa": {
+    "posX": 35.99789810180664,
+    "posY": 0.8119451999664307,
+    "posZ": -11.520000457763672,
+    "rotX": -1.3743375575359096e-06,
+    "rotY": 270.0,
+    "rotZ": 2.480056537024211e-06,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Witch Aelf",
+   "carpeta": "Witch Aelf__06",
+   "transform_mesa": {
+    "posX": 33.99789810180664,
+    "posY": 0.8119458556175232,
+    "posZ": -11.520000457763672,
+    "rotX": 3.651586837349896e-07,
+    "rotY": 270.0,
+    "rotZ": 1.789165935406345e-06,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Blood Stalker",
+   "carpeta": "Blood Stalker__07",
+   "transform_mesa": {
+    "posX": 35.79999923706055,
+    "posY": 0.8119451403617859,
+    "posZ": 2.2800002098083496,
+    "rotX": -6.131422765065508e-07,
+    "rotY": 270.00006103515625,
+    "rotZ": 1.9809168350093387e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Witch Aelf",
+   "carpeta": "Witch Aelf__08",
+   "transform_mesa": {
+    "posX": 35.99789810180664,
+    "posY": 0.8119451403617859,
+    "posZ": -7.199999809265137,
+    "rotX": 1.1007817874997272e-06,
+    "rotY": 270.0,
+    "rotZ": 1.9134160993417026e-06,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Melusai Ironscale",
+   "carpeta": "Melusai Ironscale__09",
+   "transform_mesa": {
+    "posX": 34.999698638916016,
+    "posY": 0.8119450807571411,
+    "posZ": 9.359999656677246,
+    "rotX": 3.5178234156774124e-06,
+    "rotY": 269.99993896484375,
+    "rotZ": 1.490859631303465e-06,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Witch Aelf",
+   "carpeta": "Witch Aelf__10",
+   "transform_mesa": {
+    "posX": 35.99789810180664,
+    "posY": 0.8119452595710754,
+    "posZ": -9.35999870300293,
+    "rotX": 1.7964058542929706e-06,
+    "rotY": 270.00006103515625,
+    "rotZ": 1.4975379372117459e-06,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Doomfire Warlock",
+   "carpeta": "Doomfire Warlock__11",
+   "transform_mesa": {
+    "posX": 33.90000915527344,
+    "posY": 0.8112988471984863,
+    "posZ": -4.679599761962891,
+    "rotX": 0.029296835884451866,
+    "rotY": 270.0001220703125,
+    "rotZ": 0.006318449974060059,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Doomfire Warlock",
+   "carpeta": "Doomfire Warlock__12",
+   "transform_mesa": {
+    "posX": 33.89999771118164,
+    "posY": 0.8113011717796326,
+    "posZ": -3.119605541229248,
+    "rotX": 0.03347478061914444,
+    "rotY": 269.99993896484375,
+    "rotZ": 359.9256896972656,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Blood Stalker",
+   "carpeta": "Blood Stalker__13",
+   "transform_mesa": {
+    "posX": 34.20000076293945,
+    "posY": 0.811945378780365,
+    "posZ": 4.800000190734863,
+    "rotX": -7.829352171029313e-07,
+    "rotY": 270.0000915527344,
+    "rotZ": -1.037630923406141e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Witch Aelf",
+   "carpeta": "Witch Aelf__14",
+   "transform_mesa": {
+    "posX": 33.99789810180664,
+    "posY": 0.8119456171989441,
+    "posZ": -8.279998779296875,
+    "rotX": -2.3059888007992413e-06,
+    "rotY": 270.0,
+    "rotZ": -6.572117854375392e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Blood Stalker",
+   "carpeta": "Blood Stalker__15",
+   "transform_mesa": {
+    "posX": 35.79999923706055,
+    "posY": 0.8119449615478516,
+    "posZ": 3.9600000381469727,
+    "rotX": 1.0177775099486433e-13,
+    "rotY": 270.0,
+    "rotZ": -1.8299932662557694e-06,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Witch Aelf",
+   "carpeta": "Witch Aelf__16",
+   "transform_mesa": {
+    "posX": 33.99789810180664,
+    "posY": 0.8119454383850098,
+    "posZ": -9.359999656677246,
+    "rotX": 7.478558359252929e-07,
+    "rotY": 269.9999084472656,
+    "rotZ": -9.44769965371961e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Blood Stalker",
+   "carpeta": "Blood Stalker__17",
+   "transform_mesa": {
+    "posX": 34.20000457763672,
+    "posY": 0.8119449615478516,
+    "posZ": 3.119999885559082,
+    "rotX": -1.2923144367960049e-06,
+    "rotY": 270.00006103515625,
+    "rotZ": -5.659781550093612e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Witch Aelf",
+   "carpeta": "Witch Aelf__18",
+   "transform_mesa": {
+    "posX": 35.997798919677734,
+    "posY": 0.8119454383850098,
+    "posZ": -10.4399995803833,
+    "rotX": -2.2657121689917403e-07,
+    "rotY": 269.9997863769531,
+    "rotZ": 2.05398941943713e-06,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Witch Aelf",
+   "carpeta": "Witch Aelf__19",
+   "transform_mesa": {
+    "posX": 33.99789810180664,
+    "posY": 0.8119459748268127,
+    "posZ": -10.439998626708984,
+    "rotX": -3.7251700177876046e-06,
+    "rotY": 270.0,
+    "rotZ": -2.0933013900048536e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Doomfire Warlock",
+   "carpeta": "Doomfire Warlock__20",
+   "transform_mesa": {
+    "posX": 36.099998474121094,
+    "posY": 0.811287522315979,
+    "posZ": -3.899594783782959,
+    "rotX": 0.03265845403075218,
+    "rotY": 270.000244140625,
+    "rotZ": 359.9884948730469,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Doomfire Warlock",
+   "carpeta": "Doomfire Warlock__21",
+   "transform_mesa": {
+    "posX": 33.900001525878906,
+    "posY": 0.8112993836402893,
+    "posZ": -1.5596001148223877,
+    "rotX": 0.029881233349442482,
+    "rotY": 270.0,
+    "rotZ": 0.014834726229310036,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  }
+ ],
+ "cartas": [
+  {
+   "archivo": "carta01.png",
+   "transform_mesa": {
+    "posX": 40.0,
+    "posY": 0.8119454383850098,
+    "posZ": -3.1233999729156494,
+    "rotX": -1.7024356679939956e-07,
+    "rotY": 270.0,
+    "rotZ": 4.305154011063905e-09,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta02.jpg",
+   "transform_mesa": {
+    "posX": 44.5,
+    "posY": 0.8119454979896545,
+    "posZ": -0.0031000322196632624,
+    "rotX": -6.266431995527455e-08,
+    "rotY": 270.0,
+    "rotZ": 8.051622302218675e-08,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta03.png",
+   "transform_mesa": {
+    "posX": 40.0,
+    "posY": 0.8119454979896545,
+    "posZ": 3.119999885559082,
+    "rotX": -8.950685526087909e-08,
+    "rotY": 270.0,
+    "rotZ": -1.0310851905614982e-07,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta04.png",
+   "transform_mesa": {
+    "posX": 40.0,
+    "posY": 0.8119454979896545,
+    "posZ": 9.359999656677246,
+    "rotX": 9.901226860620227e-08,
+    "rotY": 270.0,
+    "rotZ": 5.70093350305001e-09,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta05.jpg",
+   "transform_mesa": {
+    "posX": 44.5,
+    "posY": 0.8119454383850098,
+    "posZ": -6.239999771118164,
+    "rotX": -2.4775195583970344e-07,
+    "rotY": 270.0,
+    "rotZ": -2.6753106396881776e-08,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta06.png",
+   "transform_mesa": {
+    "posX": 40.0,
+    "posY": 0.8119454383850098,
+    "posZ": -9.359999656677246,
+    "rotX": -2.1096799684983125e-07,
+    "rotY": 270.0,
+    "rotZ": -1.4157951255810985e-08,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta07.png",
+   "transform_mesa": {
+    "posX": 44.5,
+    "posY": 0.8119454383850098,
+    "posZ": 6.242599964141846,
+    "rotX": -7.453250816524815e-08,
+    "rotY": 270.0,
+    "rotZ": 1.453655471550519e-07,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  }
+ ]
+}
