@@ -1,0 +1,361 @@
+{
+ "ejercito": "Slaves to Darkness - Bloodwind Legion",
+ "alianza": "Grand Alliance Chaos",
+ "modelos": [
+  {
+   "nombre": "Chaos Knight",
+   "carpeta": "Chaos Knight__01",
+   "transform_mesa": {
+    "posX": 36.600894927978516,
+    "posY": 0.8111473917961121,
+    "posZ": -4.8801984786987305,
+    "rotX": 0.033069733530282974,
+    "rotY": 269.99884033203125,
+    "rotZ": 0.05518163740634918,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Chaos Warrior",
+   "carpeta": "Chaos Warrior__02",
+   "transform_mesa": {
+    "posX": 36.63999938964844,
+    "posY": 0.8119449019432068,
+    "posZ": 12.079999923706055,
+    "rotX": -1.8865915762944496e-07,
+    "rotY": 270.0,
+    "rotZ": -7.829353876331879e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Chaos Knight",
+   "carpeta": "Chaos Knight__03",
+   "transform_mesa": {
+    "posX": 36.60079574584961,
+    "posY": 0.8111467361450195,
+    "posZ": -1.3595986366271973,
+    "rotX": 0.03305922821164131,
+    "rotY": 270.0000305175781,
+    "rotZ": 0.055150579661130905,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Chaos Warrior",
+   "carpeta": "Chaos Warrior__04",
+   "transform_mesa": {
+    "posX": 36.63999938964844,
+    "posY": 0.8119451999664307,
+    "posZ": 9.359999656677246,
+    "rotX": -9.8629664080363e-07,
+    "rotY": 270.0,
+    "rotZ": 3.7241747463667707e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Chaos Warrior",
+   "carpeta": "Chaos Warrior__05",
+   "transform_mesa": {
+    "posX": 36.63999938964844,
+    "posY": 0.8119449615478516,
+    "posZ": 10.720000267028809,
+    "rotX": -5.760736598858784e-07,
+    "rotY": 270.0,
+    "rotZ": -1.0015882025982137e-06,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Chaos Warrior",
+   "carpeta": "Chaos Warrior__06",
+   "transform_mesa": {
+    "posX": 39.36000061035156,
+    "posY": 0.8119451999664307,
+    "posZ": 8.0,
+    "rotX": -3.853510293083673e-07,
+    "rotY": 270.0,
+    "rotZ": -7.088718803061056e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Chaos Warrior",
+   "carpeta": "Chaos Warrior__07",
+   "transform_mesa": {
+    "posX": 39.36000061035156,
+    "posY": 0.8119454383850098,
+    "posZ": 6.639999866485596,
+    "rotX": 7.466773013220518e-07,
+    "rotY": 270.0000915527344,
+    "rotZ": 1.7067816315829987e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Chaos Warrior",
+   "carpeta": "Chaos Warrior__08",
+   "transform_mesa": {
+    "posX": 36.63999938964844,
+    "posY": 0.8119451999664307,
+    "posZ": 6.639999866485596,
+    "rotX": 1.0181696552535868e-06,
+    "rotY": 270.0,
+    "rotZ": 5.854328151144728e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Chaos Knight",
+   "carpeta": "Chaos Knight__09",
+   "transform_mesa": {
+    "posX": 36.60499954223633,
+    "posY": 0.8111470341682434,
+    "posZ": -3.119198799133301,
+    "rotX": 0.03307356312870979,
+    "rotY": 270.0000915527344,
+    "rotZ": 0.05520099401473999,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Chaos Warrior",
+   "carpeta": "Chaos Warrior__10",
+   "transform_mesa": {
+    "posX": 39.36009979248047,
+    "posY": 0.8119450807571411,
+    "posZ": 9.361000061035156,
+    "rotX": -1.170865857602621e-06,
+    "rotY": 270.00006103515625,
+    "rotZ": 3.5255590091765043e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Chaos Chariot",
+   "carpeta": "Chaos Chariot__11",
+   "transform_mesa": {
+    "posX": 38.0,
+    "posY": 0.811714231967926,
+    "posZ": -9.359999656677246,
+    "rotX": 5.644577640850912e-07,
+    "rotY": 269.9977111816406,
+    "rotZ": 359.9878845214844,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Chaos Knight",
+   "carpeta": "Chaos Knight__03",
+   "transform_mesa": {
+    "posX": 39.399295806884766,
+    "posY": 0.8111467361450195,
+    "posZ": -3.9974985122680664,
+    "rotX": 0.03305957466363907,
+    "rotY": 270.0001220703125,
+    "rotZ": 0.05515246465802193,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Chaos Lord",
+   "carpeta": "Chaos Lord__12",
+   "transform_mesa": {
+    "posX": 38.0,
+    "posY": 0.811944842338562,
+    "posZ": 3.119999408721924,
+    "rotX": -1.2143552794441348e-06,
+    "rotY": 269.9999084472656,
+    "rotZ": -5.60218836653803e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Chaos Knight",
+   "carpeta": "Chaos Knight__03",
+   "transform_mesa": {
+    "posX": 39.40019607543945,
+    "posY": 0.8111467361450195,
+    "posZ": -2.23939847946167,
+    "rotX": 0.03305986151099205,
+    "rotY": 270.0000305175781,
+    "rotZ": 0.05515538156032562,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Chaos Warrior",
+   "carpeta": "Chaos Warrior__13",
+   "transform_mesa": {
+    "posX": 39.36000061035156,
+    "posY": 0.8119451999664307,
+    "posZ": 10.720000267028809,
+    "rotX": -5.200645887271094e-07,
+    "rotY": 269.999755859375,
+    "rotZ": 3.8564675719499064e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Chaos Warrior",
+   "carpeta": "Chaos Warrior__14",
+   "transform_mesa": {
+    "posX": 39.36000061035156,
+    "posY": 0.8119447827339172,
+    "posZ": 12.079999923706055,
+    "rotX": 6.261134330998175e-07,
+    "rotY": 270.0000915527344,
+    "rotZ": -1.3524493169825291e-06,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Chaos Warrior",
+   "carpeta": "Chaos Warrior__15",
+   "transform_mesa": {
+    "posX": 36.63999938964844,
+    "posY": 0.8119453191757202,
+    "posZ": 7.999999523162842,
+    "rotX": -7.774830379503328e-08,
+    "rotY": 270.0,
+    "rotZ": 8.79438744050276e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  }
+ ],
+ "cartas": [
+  {
+   "archivo": "carta01.png",
+   "transform_mesa": {
+    "posX": 48.5,
+    "posY": 0.8119454383850098,
+    "posZ": -6.239999771118164,
+    "rotX": 8.223447167665654e-08,
+    "rotY": 270.0,
+    "rotZ": 1.4720638930043606e-08,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta02.png",
+   "transform_mesa": {
+    "posX": 48.5,
+    "posY": 0.8119454383850098,
+    "posZ": 6.239999771118164,
+    "rotX": -9.622433339018244e-08,
+    "rotY": 270.0,
+    "rotZ": -9.55341761255113e-08,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta03.png",
+   "transform_mesa": {
+    "posX": 44.0,
+    "posY": 0.8119454383850098,
+    "posZ": -9.359999656677246,
+    "rotX": -1.3327657200079557e-07,
+    "rotY": 270.0,
+    "rotZ": -2.9572804649546924e-08,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta04.jpg",
+   "transform_mesa": {
+    "posX": 48.5,
+    "posY": 0.8119454383850098,
+    "posZ": -3.200845455353374e-08,
+    "rotX": -4.334650895998493e-07,
+    "rotY": 270.0,
+    "rotZ": -6.704312482952446e-08,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta05.png",
+   "transform_mesa": {
+    "posX": 44.0,
+    "posY": 0.8119454383850098,
+    "posZ": 9.359999656677246,
+    "rotX": -1.4123214953087881e-07,
+    "rotY": 270.0,
+    "rotZ": -1.4531755354596498e-08,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta06.png",
+   "transform_mesa": {
+    "posX": 44.0,
+    "posY": 0.8119454979896545,
+    "posZ": 3.119999885559082,
+    "rotX": -1.7922003436865452e-08,
+    "rotY": 270.0,
+    "rotZ": -1.0466290945032597e-07,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta07.png",
+   "transform_mesa": {
+    "posX": 44.0,
+    "posY": 0.8119454383850098,
+    "posZ": -3.120000123977661,
+    "rotX": -1.3797377107493958e-07,
+    "rotY": 270.0,
+    "rotZ": -5.419451554189436e-08,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  }
+ ]
+}
