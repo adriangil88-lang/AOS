@@ -1,0 +1,360 @@
+{
+ "ejercito": "Orruk Warclans - Swampskulka Gang",
+ "alianza": "Grand Alliance Destruction",
+ "modelos": [
+  {
+   "nombre": "Killaboss on Great Gnashtoof",
+   "carpeta": "Killaboss on Great Gnashtoof__01",
+   "transform_mesa": {
+    "posX": 39.00360107421875,
+    "posY": 0.8115959763526917,
+    "posZ": 0.005600867327302694,
+    "rotX": 0.009030882269144058,
+    "rotY": 270.0,
+    "rotZ": 0.0572911873459816,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Gutrippa",
+   "carpeta": "Gutrippa__02",
+   "transform_mesa": {
+    "posX": 40.25,
+    "posY": 0.8119453191757202,
+    "posZ": 12.479999542236328,
+    "rotX": -2.0259672339761892e-07,
+    "rotY": 270.0,
+    "rotZ": -5.976293095955043e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Gutrippa",
+   "carpeta": "Gutrippa__03",
+   "transform_mesa": {
+    "posX": 40.25,
+    "posY": 0.8119456768035889,
+    "posZ": 15.199999809265137,
+    "rotX": 7.646586936971289e-07,
+    "rotY": 270.00006103515625,
+    "rotZ": 2.5410068360542937e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Beast-skewer Killbow",
+   "carpeta": "Beast-skewer Killbow__04",
+   "transform_mesa": {
+    "posX": 38.99999237060547,
+    "posY": 0.8110085725784302,
+    "posZ": -12.479997634887695,
+    "rotX": -0.003096378641203046,
+    "rotY": 270.00006103515625,
+    "rotZ": 359.9504089355469,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Man-skewer Boltboy",
+   "carpeta": "Man-skewer Boltboy__05",
+   "transform_mesa": {
+    "posX": 39.0,
+    "posY": 0.8119456768035889,
+    "posZ": -6.239999771118164,
+    "rotX": 1.609504636235215e-07,
+    "rotY": 270.0000915527344,
+    "rotZ": -7.811664204382396e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Man-skewer Boltboy",
+   "carpeta": "Man-skewer Boltboy__06",
+   "transform_mesa": {
+    "posX": 39.0,
+    "posY": 0.8119449615478516,
+    "posZ": -4.880000114440918,
+    "rotX": -9.725160907692043e-07,
+    "rotY": 270.00006103515625,
+    "rotZ": 6.593850230274256e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Gutrippa",
+   "carpeta": "Gutrippa__07",
+   "transform_mesa": {
+    "posX": 40.25,
+    "posY": 0.8119452595710754,
+    "posZ": 11.119999885559082,
+    "rotX": 3.7239445305203844e-07,
+    "rotY": 270.0,
+    "rotZ": -2.2146713263282436e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Gutrippa",
+   "carpeta": "Gutrippa__08",
+   "transform_mesa": {
+    "posX": 40.25,
+    "posY": 0.8119452595710754,
+    "posZ": 9.760000228881836,
+    "rotX": -1.2675462812694605e-07,
+    "rotY": 270.00006103515625,
+    "rotZ": -1.004904561341391e-06,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Gutrippa",
+   "carpeta": "Gutrippa__09",
+   "transform_mesa": {
+    "posX": 37.75,
+    "posY": 0.8119451403617859,
+    "posZ": 11.119999885559082,
+    "rotX": -8.288935191558267e-07,
+    "rotY": 270.00006103515625,
+    "rotZ": 2.4224399908234773e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Murknob with Belcha-banna",
+   "carpeta": "Murknob with Belcha-banna__10",
+   "transform_mesa": {
+    "posX": 39.0,
+    "posY": 0.8190151453018188,
+    "posZ": 6.239999771118164,
+    "rotX": -0.00027560818125493824,
+    "rotY": 269.99993896484375,
+    "rotZ": 0.0005332345608621836,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Gutrippa",
+   "carpeta": "Gutrippa__11",
+   "transform_mesa": {
+    "posX": 37.75,
+    "posY": 0.8119447827339172,
+    "posZ": 12.479999542236328,
+    "rotX": -8.087290552794002e-07,
+    "rotY": 270.00006103515625,
+    "rotZ": 5.869798656021885e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Gutrippa",
+   "carpeta": "Gutrippa__12",
+   "transform_mesa": {
+    "posX": 37.75,
+    "posY": 0.8119456171989441,
+    "posZ": 15.199999809265137,
+    "rotX": 7.187423989307717e-07,
+    "rotY": 270.0,
+    "rotZ": -7.858966455387417e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Man-skewer Boltboy",
+   "carpeta": "Man-skewer Boltboy__13",
+   "transform_mesa": {
+    "posX": 39.0,
+    "posY": 0.8119455575942993,
+    "posZ": -7.599999904632568,
+    "rotX": 1.0995013326464687e-06,
+    "rotY": 270.0000305175781,
+    "rotZ": -2.1339265288133902e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Gutrippa",
+   "carpeta": "Gutrippa__14",
+   "transform_mesa": {
+    "posX": 37.75,
+    "posY": 0.8119454979896545,
+    "posZ": 9.760000228881836,
+    "rotX": 2.947936366126669e-07,
+    "rotY": 270.0,
+    "rotZ": 1.1003994586644694e-06,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Gutrippa",
+   "carpeta": "Gutrippa__15",
+   "transform_mesa": {
+    "posX": 40.25,
+    "posY": 0.8119449615478516,
+    "posZ": 13.84000015258789,
+    "rotX": -2.230695059779464e-07,
+    "rotY": 270.0,
+    "rotZ": -5.724676839236054e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Gutrippa",
+   "carpeta": "Gutrippa__16",
+   "transform_mesa": {
+    "posX": 37.75,
+    "posY": 0.8119454383850098,
+    "posZ": 13.84000015258789,
+    "rotX": 4.7030968630679126e-07,
+    "rotY": 270.0,
+    "rotZ": -1.495892547609401e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  }
+ ],
+ "cartas": [
+  {
+   "archivo": "carta01.jpg",
+   "transform_mesa": {
+    "posX": 48.5,
+    "posY": 0.8119454383850098,
+    "posZ": 6.239799976348877,
+    "rotX": -1.1727924231763609e-07,
+    "rotY": 270.0,
+    "rotZ": -1.0035740416469707e-07,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta02.png",
+   "transform_mesa": {
+    "posX": 44.0,
+    "posY": 0.8119453191757202,
+    "posZ": -6.239999771118164,
+    "rotX": 1.810392546985895e-07,
+    "rotY": 270.00006103515625,
+    "rotZ": -1.2242209379564883e-07,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta03.png",
+   "transform_mesa": {
+    "posX": 44.0,
+    "posY": 0.8119454979896545,
+    "posZ": -3.1335748218452864e-08,
+    "rotX": -1.005561216516071e-07,
+    "rotY": 270.0,
+    "rotZ": 9.123569100211171e-08,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta04.png",
+   "transform_mesa": {
+    "posX": 48.5,
+    "posY": 0.8119454383850098,
+    "posZ": -6.239999771118164,
+    "rotX": -2.2560183765563124e-07,
+    "rotY": 270.0,
+    "rotZ": -7.885841313282071e-09,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta05.png",
+   "transform_mesa": {
+    "posX": 44.0,
+    "posY": 0.8119454383850098,
+    "posZ": 12.479999542236328,
+    "rotX": -7.193899698165751e-09,
+    "rotY": 270.0,
+    "rotZ": -5.564315586070734e-08,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta06.jpg",
+   "transform_mesa": {
+    "posX": 48.5,
+    "posY": 0.8119454979896545,
+    "posZ": -3.100707601788599e-08,
+    "rotX": 1.7614507896723808e-07,
+    "rotY": 270.0,
+    "rotZ": -4.529585240220513e-08,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta07.png",
+   "transform_mesa": {
+    "posX": 44.0,
+    "posY": 0.8119454383850098,
+    "posZ": 6.239999771118164,
+    "rotX": -1.0761077362531069e-07,
+    "rotY": 270.0,
+    "rotZ": -1.1534442734273398e-08,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta08.png",
+   "transform_mesa": {
+    "posX": 44.0,
+    "posY": 0.8119454979896545,
+    "posZ": -12.479999542236328,
+    "rotX": 1.4353696542457328e-07,
+    "rotY": 270.0,
+    "rotZ": -9.029371028645983e-09,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  }
+ ]
+}
