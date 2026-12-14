@@ -1,0 +1,361 @@
+{
+ "ejercito": "Disciples of Tzeentch - Tzaangor Warflock",
+ "alianza": "Grand Alliance Chaos",
+ "modelos": [
+  {
+   "nombre": "Tzaangor Shaman",
+   "carpeta": "Tzaangor Shaman__01",
+   "transform_mesa": {
+    "posX": 39.0,
+    "posY": 0.8119465112686157,
+    "posZ": 9.359999656677246,
+    "rotX": -0.00016886969387996942,
+    "rotY": 269.99993896484375,
+    "rotZ": -7.913450099295005e-05,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Tzaangor",
+   "carpeta": "Tzaangor__02",
+   "transform_mesa": {
+    "posX": 38.31999969482422,
+    "posY": 0.8138902187347412,
+    "posZ": -10.720000267028809,
+    "rotX": 0.0002261623740196228,
+    "rotY": 270.0,
+    "rotZ": -0.00016641413094475865,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Tzaangor Skyfire",
+   "carpeta": "Tzaangor Skyfire__03",
+   "transform_mesa": {
+    "posX": 39.84000015258789,
+    "posY": 0.8119457960128784,
+    "posZ": -3.119999647140503,
+    "rotX": -0.00016991108714137226,
+    "rotY": 269.9999084472656,
+    "rotZ": -7.92775463196449e-05,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Tzaangor Skyfire",
+   "carpeta": "Tzaangor Skyfire__03",
+   "transform_mesa": {
+    "posX": 38.15999984741211,
+    "posY": 0.8119457960128784,
+    "posZ": -3.9599997997283936,
+    "rotX": -0.00017026791465468705,
+    "rotY": 269.9999084472656,
+    "rotZ": -8.053732744883746e-05,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Tzaangor",
+   "carpeta": "Tzaangor__04",
+   "transform_mesa": {
+    "posX": 39.68000030517578,
+    "posY": 0.8119451403617859,
+    "posZ": -8.0,
+    "rotX": -7.753613573413531e-08,
+    "rotY": 270.0000915527344,
+    "rotZ": -2.4347900762222707e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Tzaangor",
+   "carpeta": "Tzaangor__04",
+   "transform_mesa": {
+    "posX": 38.31999969482422,
+    "posY": 0.8119451403617859,
+    "posZ": -6.639999866485596,
+    "rotX": -4.1888173996085243e-07,
+    "rotY": 270.0000915527344,
+    "rotZ": -6.321741352621757e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Tzaangor",
+   "carpeta": "Tzaangor__05",
+   "transform_mesa": {
+    "posX": 38.31999969482422,
+    "posY": 0.8119447231292725,
+    "posZ": -8.0,
+    "rotX": 6.081309038563631e-07,
+    "rotY": 270.0,
+    "rotZ": -2.638279852362757e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Tzaangor",
+   "carpeta": "Tzaangor__04",
+   "transform_mesa": {
+    "posX": 38.31999969482422,
+    "posY": 0.8119451403617859,
+    "posZ": -12.079999923706055,
+    "rotX": -7.2446778176527e-07,
+    "rotY": 270.0000915527344,
+    "rotZ": 2.1759302626378485e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Tzaangor Enlightened",
+   "carpeta": "Tzaangor Enlightened__06",
+   "transform_mesa": {
+    "posX": 38.15999984741211,
+    "posY": 0.8119460344314575,
+    "posZ": 2.2800002098083496,
+    "rotX": -0.00016946104005910456,
+    "rotY": 270.0,
+    "rotZ": -8.051296754274517e-05,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Tzaangor",
+   "carpeta": "Tzaangor__02",
+   "transform_mesa": {
+    "posX": 39.68000030517578,
+    "posY": 0.8138909339904785,
+    "posZ": -12.079999923706055,
+    "rotX": 0.00022667887969873846,
+    "rotY": 270.0000305175781,
+    "rotZ": -0.00016681806300766766,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Tzaangor",
+   "carpeta": "Tzaangor__04",
+   "transform_mesa": {
+    "posX": 39.68000030517578,
+    "posY": 0.8119451403617859,
+    "posZ": -10.720000267028809,
+    "rotX": -6.638989020757435e-07,
+    "rotY": 270.0000915527344,
+    "rotZ": -7.930135552669526e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Tzaangor",
+   "carpeta": "Tzaangor__07",
+   "transform_mesa": {
+    "posX": 38.31999969482422,
+    "posY": 0.8119456768035889,
+    "posZ": -9.359999656677246,
+    "rotX": 1.8116094224751578e-07,
+    "rotY": 270.00006103515625,
+    "rotZ": -8.500892931806447e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Tzaangor",
+   "carpeta": "Tzaangor__02",
+   "transform_mesa": {
+    "posX": 39.68000030517578,
+    "posY": 0.8138902187347412,
+    "posZ": -9.359999656677246,
+    "rotX": 0.0002284884685650468,
+    "rotY": 270.0,
+    "rotZ": -0.00016982627857942134,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Tzaangor Enlightened",
+   "carpeta": "Tzaangor Enlightened__06",
+   "transform_mesa": {
+    "posX": 38.15999984741211,
+    "posY": 0.8119457960128784,
+    "posZ": 3.9600002765655518,
+    "rotX": -0.0001692717196419835,
+    "rotY": 269.9999084472656,
+    "rotZ": -7.977662608027458e-05,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Tzaangor Skyfire",
+   "carpeta": "Tzaangor Skyfire__03",
+   "transform_mesa": {
+    "posX": 38.15999984741211,
+    "posY": 0.8119457960128784,
+    "posZ": -2.2799997329711914,
+    "rotX": -0.00017224067414645106,
+    "rotY": 269.9999084472656,
+    "rotZ": -8.247508958447725e-05,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Tzaangor Enlightened",
+   "carpeta": "Tzaangor Enlightened__06",
+   "transform_mesa": {
+    "posX": 39.84000015258789,
+    "posY": 0.8119457960128784,
+    "posZ": 3.120000123977661,
+    "rotX": -0.00017005449626594782,
+    "rotY": 269.9999084472656,
+    "rotZ": -8.055418584262952e-05,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Tzaangor",
+   "carpeta": "Tzaangor__02",
+   "transform_mesa": {
+    "posX": 39.68000030517578,
+    "posY": 0.8138905763626099,
+    "posZ": -6.639999866485596,
+    "rotX": 0.00022667294251732528,
+    "rotY": 270.0,
+    "rotZ": -0.00016930197307374328,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  }
+ ],
+ "cartas": [
+  {
+   "archivo": "carta01.png",
+   "transform_mesa": {
+    "posX": 44.0,
+    "posY": 0.8119454383850098,
+    "posZ": 9.359999656677246,
+    "rotX": -1.1208476990987037e-07,
+    "rotY": 270.0,
+    "rotZ": 1.1791011900186277e-07,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta02.jpg",
+   "transform_mesa": {
+    "posX": 48.5,
+    "posY": 0.8119454383850098,
+    "posZ": 0.00019991796580143273,
+    "rotX": 1.7443238675696193e-07,
+    "rotY": 270.0,
+    "rotZ": -5.3800018662286675e-08,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta03.png",
+   "transform_mesa": {
+    "posX": 48.5,
+    "posY": 0.8119454383850098,
+    "posZ": -6.239999771118164,
+    "rotX": 8.484499858241179e-08,
+    "rotY": 270.0,
+    "rotZ": 1.414665096177714e-08,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta04.png",
+   "transform_mesa": {
+    "posX": 44.0,
+    "posY": 0.8119454383850098,
+    "posZ": -3.120000123977661,
+    "rotX": -1.5163156774633535e-07,
+    "rotY": 270.0,
+    "rotZ": -5.8744586084458206e-08,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta05.png",
+   "transform_mesa": {
+    "posX": 48.5,
+    "posY": 0.8119454979896545,
+    "posZ": 6.238000392913818,
+    "rotX": -1.1184368275962697e-07,
+    "rotY": 270.0,
+    "rotZ": -1.497170032394024e-08,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta06.png",
+   "transform_mesa": {
+    "posX": 44.0,
+    "posY": 0.8119454979896545,
+    "posZ": 3.119999885559082,
+    "rotX": -1.166863761170589e-08,
+    "rotY": 270.0,
+    "rotZ": -5.3509964459408366e-08,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta07.png",
+   "transform_mesa": {
+    "posX": 44.0,
+    "posY": 0.8119454383850098,
+    "posZ": -9.359999656677246,
+    "rotX": -2.214740817407801e-07,
+    "rotY": 270.0,
+    "rotZ": -6.007755359860312e-08,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  }
+ ]
+}
