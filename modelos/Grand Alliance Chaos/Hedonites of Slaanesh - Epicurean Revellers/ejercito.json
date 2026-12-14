@@ -1,0 +1,571 @@
+{
+ "ejercito": "Hedonites of Slaanesh - Epicurean Revellers",
+ "alianza": "Grand Alliance Chaos",
+ "modelos": [
+  {
+   "nombre": "Daemonette",
+   "carpeta": "Daemonette__01",
+   "transform_mesa": {
+    "posX": 40.1067008972168,
+    "posY": 0.811945915222168,
+    "posZ": -5.496600151062012,
+    "rotX": 0.00025995387113653123,
+    "rotY": 89.99146270751953,
+    "rotZ": -9.843679436016828e-05,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Daemonette",
+   "carpeta": "Daemonette__02",
+   "transform_mesa": {
+    "posX": 40.1067008972168,
+    "posY": 0.8119465112686157,
+    "posZ": -1.1684002876281738,
+    "rotX": 0.00019369208894204348,
+    "rotY": 89.99169921875,
+    "rotZ": -0.00011215234553674236,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Daemonette",
+   "carpeta": "Daemonette__03",
+   "transform_mesa": {
+    "posX": 38.06019973754883,
+    "posY": 0.8119462132453918,
+    "posZ": -2.2372000217437744,
+    "rotX": 0.0003419233544263989,
+    "rotY": 89.99129486083984,
+    "rotZ": -0.0001375342981191352,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Daemonette",
+   "carpeta": "Daemonette__01",
+   "transform_mesa": {
+    "posX": 41.18870162963867,
+    "posY": 0.8119457960128784,
+    "posZ": -4.414500713348389,
+    "rotX": 0.0002617910213302821,
+    "rotY": 89.99156951904297,
+    "rotZ": -0.00010083898814627901,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Seeker",
+   "carpeta": "Seeker__04",
+   "transform_mesa": {
+    "posX": 39.71339797973633,
+    "posY": 0.8110710382461548,
+    "posZ": -12.637004852294922,
+    "rotX": 0.05080493539571762,
+    "rotY": 89.99947357177734,
+    "rotZ": 0.23523326218128204,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Daemonette",
+   "carpeta": "Daemonette__01",
+   "transform_mesa": {
+    "posX": 36.97819900512695,
+    "posY": 0.811945915222168,
+    "posZ": -5.48330020904541,
+    "rotX": 0.00026190734934061766,
+    "rotY": 89.99146270751953,
+    "rotZ": -9.875441173790023e-05,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Daemonette",
+   "carpeta": "Daemonette__05",
+   "transform_mesa": {
+    "posX": 38.06060028076172,
+    "posY": 0.811945915222168,
+    "posZ": -1.1551998853683472,
+    "rotX": 0.0003134851867798716,
+    "rotY": 89.9914779663086,
+    "rotZ": -0.0001271273213205859,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Daemonette",
+   "carpeta": "Daemonette__03",
+   "transform_mesa": {
+    "posX": 40.1068000793457,
+    "posY": 0.8119463920593262,
+    "posZ": -3.3324999809265137,
+    "rotX": 0.00033867915044538677,
+    "rotY": 89.99136352539062,
+    "rotZ": -0.00013619502715300769,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Daemonette",
+   "carpeta": "Daemonette__03",
+   "transform_mesa": {
+    "posX": 38.06060028076172,
+    "posY": 0.8119462728500366,
+    "posZ": -5.483399391174316,
+    "rotX": 0.0003438728454057127,
+    "rotY": 89.99147033691406,
+    "rotZ": -0.00013792859681416303,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Daemonette",
+   "carpeta": "Daemonette__02",
+   "transform_mesa": {
+    "posX": 36.97850036621094,
+    "posY": 0.8119462728500366,
+    "posZ": -2.2372000217437744,
+    "rotX": 0.0003429763892199844,
+    "rotY": 89.99146270751953,
+    "rotZ": -0.00014239360461942852,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Seeker",
+   "carpeta": "Seeker__06",
+   "transform_mesa": {
+    "posX": 39.71330261230469,
+    "posY": 0.8112754821777344,
+    "posZ": -6.738807201385498,
+    "rotX": 0.03373470902442932,
+    "rotY": 89.99967193603516,
+    "rotZ": 0.0025724235456436872,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Seeker",
+   "carpeta": "Seeker__07",
+   "transform_mesa": {
+    "posX": 39.71330261230469,
+    "posY": 0.8112884759902954,
+    "posZ": -9.687705039978027,
+    "rotX": 0.03258364275097847,
+    "rotY": 89.99972534179688,
+    "rotZ": 359.9876403808594,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Daemonette",
+   "carpeta": "Daemonette__05",
+   "transform_mesa": {
+    "posX": 41.188899993896484,
+    "posY": 0.8119460344314575,
+    "posZ": -1.1683999300003052,
+    "rotX": 0.0003170542186126113,
+    "rotY": 89.9915542602539,
+    "rotZ": -0.00012680959480348974,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Thricefold Discord",
+   "carpeta": "Thricefold Discord__08",
+   "transform_mesa": {
+    "posX": 40.017704010009766,
+    "posY": 0.8119451403617859,
+    "posZ": 8.980999946594238,
+    "rotX": -1.931118305265045e-07,
+    "rotY": 89.99170684814453,
+    "rotZ": -4.2889067231044464e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Seeker",
+   "carpeta": "Seeker__09",
+   "transform_mesa": {
+    "posX": 39.71340560913086,
+    "posY": 0.811288595199585,
+    "posZ": -11.162304878234863,
+    "rotX": 0.03258480876684189,
+    "rotY": 89.99952697753906,
+    "rotZ": 359.9876403808594,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Thricefold Discord",
+   "carpeta": "Thricefold Discord__10",
+   "transform_mesa": {
+    "posX": 38.868099212646484,
+    "posY": 0.8119451403617859,
+    "posZ": 9.820300102233887,
+    "rotX": 2.4709906938369386e-06,
+    "rotY": 89.99160766601562,
+    "rotZ": 6.401798486876942e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Daemonette",
+   "carpeta": "Daemonette__05",
+   "transform_mesa": {
+    "posX": 36.97840118408203,
+    "posY": 0.811945915222168,
+    "posZ": -3.3192999362945557,
+    "rotX": 0.00031568569829687476,
+    "rotY": 89.9914321899414,
+    "rotZ": -0.00012942164903506637,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Daemonette",
+   "carpeta": "Daemonette__01",
+   "transform_mesa": {
+    "posX": 38.06039810180664,
+    "posY": 0.8119460940361023,
+    "posZ": -4.401300430297852,
+    "rotX": 0.0002579030697233975,
+    "rotY": 89.9913330078125,
+    "rotZ": -9.907085041049868e-05,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Seeker",
+   "carpeta": "Seeker__11",
+   "transform_mesa": {
+    "posX": 39.713401794433594,
+    "posY": 0.8112884759902954,
+    "posZ": -8.213204383850098,
+    "rotX": 0.03258400410413742,
+    "rotY": 89.99972534179688,
+    "rotZ": 359.9876403808594,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Thricefold Discord",
+   "carpeta": "Thricefold Discord__12",
+   "transform_mesa": {
+    "posX": 38.86819839477539,
+    "posY": 0.8119449615478516,
+    "posZ": 8.14210033416748,
+    "rotX": -6.267257823822092e-09,
+    "rotY": 89.99130249023438,
+    "rotZ": -3.298731030554336e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Fiend",
+   "carpeta": "Fiend__13",
+   "transform_mesa": {
+    "posX": 39.65010070800781,
+    "posY": 0.8112292289733887,
+    "posZ": 0.9263973236083984,
+    "rotX": 0.02902815118432045,
+    "rotY": 89.99946594238281,
+    "rotZ": 0.05781681090593338,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Fiend",
+   "carpeta": "Fiend__13",
+   "transform_mesa": {
+    "posX": 39.65010070800781,
+    "posY": 0.8112293481826782,
+    "posZ": 4.448897838592529,
+    "rotX": 0.02902723103761673,
+    "rotY": 89.99946594238281,
+    "rotZ": 0.0578266903758049,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Fiend",
+   "carpeta": "Fiend__13",
+   "transform_mesa": {
+    "posX": 39.65010070800781,
+    "posY": 0.8112292289733887,
+    "posZ": 2.687697410583496,
+    "rotX": 0.029028404504060745,
+    "rotY": 89.99957275390625,
+    "rotZ": 0.05781896784901619,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Daemonette",
+   "carpeta": "Daemonette__14",
+   "transform_mesa": {
+    "posX": 36.97850036621094,
+    "posY": 0.8119460344314575,
+    "posZ": -4.401300430297852,
+    "rotX": 0.00034407421480864286,
+    "rotY": 89.99150848388672,
+    "rotZ": -0.00014311213453765959,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Daemonette",
+   "carpeta": "Daemonette__05",
+   "transform_mesa": {
+    "posX": 41.188899993896484,
+    "posY": 0.811945915222168,
+    "posZ": -5.496600151062012,
+    "rotX": 0.0003200918436050415,
+    "rotY": 89.99147033691406,
+    "rotZ": -0.00012590375263243914,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Daemonette",
+   "carpeta": "Daemonette__02",
+   "transform_mesa": {
+    "posX": 36.97809982299805,
+    "posY": 0.8119462728500366,
+    "posZ": -1.155099868774414,
+    "rotX": 0.0003389124176464975,
+    "rotY": 89.99142456054688,
+    "rotZ": -0.00014312658458948135,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Daemonette",
+   "carpeta": "Daemonette__14",
+   "transform_mesa": {
+    "posX": 40.10689926147461,
+    "posY": 0.8119460344314575,
+    "posZ": -4.414600372314453,
+    "rotX": 0.0003419519343879074,
+    "rotY": 89.99150848388672,
+    "rotZ": -0.00014297259622253478,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Daemonette",
+   "carpeta": "Daemonette__14",
+   "transform_mesa": {
+    "posX": 41.188899993896484,
+    "posY": 0.8119461536407471,
+    "posZ": -3.3324999809265137,
+    "rotX": 0.00034555222373455763,
+    "rotY": 89.9916000366211,
+    "rotZ": -0.0001416705927113071,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Daemonette",
+   "carpeta": "Daemonette__02",
+   "transform_mesa": {
+    "posX": 40.10689926147461,
+    "posY": 0.8119462728500366,
+    "posZ": -2.250499963760376,
+    "rotX": 0.0003484864719212055,
+    "rotY": 89.9913330078125,
+    "rotZ": -0.00014125053712632507,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Daemonette",
+   "carpeta": "Daemonette__03",
+   "transform_mesa": {
+    "posX": 41.188899993896484,
+    "posY": 0.8119462728500366,
+    "posZ": -2.250499963760376,
+    "rotX": 0.0003399375709705055,
+    "rotY": 89.99150085449219,
+    "rotZ": -0.00013893646246287972,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Daemonette",
+   "carpeta": "Daemonette__14",
+   "transform_mesa": {
+    "posX": 38.06039810180664,
+    "posY": 0.8119460344314575,
+    "posZ": -3.3192999362945557,
+    "rotX": 0.0003480272425804287,
+    "rotY": 89.99150848388672,
+    "rotZ": -0.00014150394417811185,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  }
+ ],
+ "cartas": [
+  {
+   "archivo": "carta01.jpg",
+   "transform_mesa": {
+    "posX": 48.5,
+    "posY": 0.8119453191757202,
+    "posZ": -1.5808468845079915e-07,
+    "rotX": 1.0178298026630728e-07,
+    "rotY": 270.00006103515625,
+    "rotZ": -1.4670321490939386e-07,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta02.jpg",
+   "transform_mesa": {
+    "posX": 44.0,
+    "posY": 0.8119454383850098,
+    "posZ": -9.359999656677246,
+    "rotX": 7.436371163294098e-08,
+    "rotY": 270.0,
+    "rotZ": -5.422730708914969e-09,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta03.jpg",
+   "transform_mesa": {
+    "posX": 44.0,
+    "posY": 0.8119454383850098,
+    "posZ": -3.119999885559082,
+    "rotX": 1.516728360684283e-07,
+    "rotY": 270.0,
+    "rotZ": 9.946382384384833e-09,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta04.jpg",
+   "transform_mesa": {
+    "posX": 48.5,
+    "posY": 0.8119454383850098,
+    "posZ": 6.239999771118164,
+    "rotX": -2.387365896083793e-07,
+    "rotY": 270.0,
+    "rotZ": -3.0544757834150005e-08,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta05.jpg",
+   "transform_mesa": {
+    "posX": 44.0,
+    "posY": 0.8119454383850098,
+    "posZ": 9.359999656677246,
+    "rotX": -9.046403448564888e-08,
+    "rotY": 270.0,
+    "rotZ": -9.720540816715584e-08,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta06.jpg",
+   "transform_mesa": {
+    "posX": 44.0,
+    "posY": 0.8119454979896545,
+    "posZ": 3.119999885559082,
+    "rotX": -1.0920609838649398e-07,
+    "rotY": 270.0,
+    "rotZ": -1.1790737630690273e-07,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta07.jpg",
+   "transform_mesa": {
+    "posX": 48.5,
+    "posY": 0.8119454383850098,
+    "posZ": -6.239999771118164,
+    "rotX": -1.8319711614367407e-07,
+    "rotY": 270.0,
+    "rotZ": -1.0942143191527975e-08,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  }
+ ]
+}
