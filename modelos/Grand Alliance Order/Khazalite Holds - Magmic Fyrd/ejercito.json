@@ -1,0 +1,346 @@
+{
+ "ejercito": "Khazalite Holds - Magmic Fyrd",
+ "alianza": "Grand Alliance Order",
+ "modelos": [
+  {
+   "nombre": "Runefather on Magmadroth",
+   "carpeta": "Runefather on Magmadroth__01",
+   "transform_mesa": {
+    "posX": 44.61580276489258,
+    "posY": 0.811623215675354,
+    "posZ": 9.589899063110352,
+    "rotX": 0.004078467842191458,
+    "rotY": 150.0,
+    "rotZ": 0.006742994301021099,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Auric Runesmiter",
+   "carpeta": "Auric Runesmiter__02",
+   "transform_mesa": {
+    "posX": 45.17620086669922,
+    "posY": 0.8119461536407471,
+    "posZ": 2.8642001152038574,
+    "rotX": 1.2034736300847726e-06,
+    "rotY": 104.9999771118164,
+    "rotZ": -2.1380990347097395e-06,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Auric Hearthguard",
+   "carpeta": "Auric Hearthguard__03",
+   "transform_mesa": {
+    "posX": 45.59159851074219,
+    "posY": 0.8119450807571411,
+    "posZ": -4.172299861907959,
+    "rotX": 2.0456350569020287e-07,
+    "rotY": 90.0000228881836,
+    "rotZ": -5.471251824928913e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Auric Hearthguard",
+   "carpeta": "Auric Hearthguard__04",
+   "transform_mesa": {
+    "posX": 44.31909942626953,
+    "posY": 0.8119451999664307,
+    "posZ": -3.553999900817871,
+    "rotX": 4.577606915745491e-08,
+    "rotY": 90.0,
+    "rotZ": -1.0140680615222664e-06,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Auric Hearthguard",
+   "carpeta": "Auric Hearthguard__05",
+   "transform_mesa": {
+    "posX": 45.59159851074219,
+    "posY": 0.8119451403617859,
+    "posZ": -2.8120999336242676,
+    "rotX": -5.00609871778579e-07,
+    "rotY": 90.0,
+    "rotZ": 8.231724990537259e-08,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Auric Hearthguard",
+   "carpeta": "Auric Hearthguard__03",
+   "transform_mesa": {
+    "posX": 44.31909942626953,
+    "posY": 0.8119449615478516,
+    "posZ": -2.1938998699188232,
+    "rotX": -2.4077160105662188e-06,
+    "rotY": 90.0,
+    "rotZ": -1.1956915386690525e-06,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Auric Hearthguard",
+   "carpeta": "Auric Hearthguard__04",
+   "transform_mesa": {
+    "posX": 45.59159851074219,
+    "posY": 0.8119454383850098,
+    "posZ": -1.4520001411437988,
+    "rotX": 1.7598338217794662e-06,
+    "rotY": 89.99996185302734,
+    "rotZ": -4.381460172453444e-08,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Vulkyn Flameseekers",
+   "carpeta": "Vulkyn Flameseekers__06",
+   "transform_mesa": {
+    "posX": 44.17380142211914,
+    "posY": 0.8119454383850098,
+    "posZ": -9.378299713134766,
+    "rotX": 1.0665136187526514e-06,
+    "rotY": 270.0,
+    "rotZ": 6.691502107969427e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Vulkyn Flameseekers",
+   "carpeta": "Vulkyn Flameseekers__07",
+   "transform_mesa": {
+    "posX": 44.17380142211914,
+    "posY": 0.8119453191757202,
+    "posZ": -10.599900245666504,
+    "rotX": 8.404174423048971e-07,
+    "rotY": 270.0,
+    "rotZ": 5.933918032496877e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Vulkyn Flameseekers",
+   "carpeta": "Vulkyn Flameseekers__08",
+   "transform_mesa": {
+    "posX": 44.17380142211914,
+    "posY": 0.8119451999664307,
+    "posZ": -11.821599960327148,
+    "rotX": 7.593529289806611e-07,
+    "rotY": 270.0,
+    "rotZ": 1.4621083721522155e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Vulkyn Flameseekers",
+   "carpeta": "Vulkyn Flameseekers__09",
+   "transform_mesa": {
+    "posX": 44.17399978637695,
+    "posY": 0.8119456768035889,
+    "posZ": -8.156200408935547,
+    "rotX": 1.2044705499647534e-06,
+    "rotY": 270.0,
+    "rotZ": 6.821205715823453e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Vulkyn Flameseekers",
+   "carpeta": "Vulkyn Flameseekers__10",
+   "transform_mesa": {
+    "posX": 44.17390060424805,
+    "posY": 0.8119454383850098,
+    "posZ": -6.9344000816345215,
+    "rotX": 9.934080935636302e-07,
+    "rotY": 270.0,
+    "rotZ": 8.177194104064256e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Vulkyn Flameseekers",
+   "carpeta": "Vulkyn Flameseekers__11",
+   "transform_mesa": {
+    "posX": 45.4098014831543,
+    "posY": 0.8119451999664307,
+    "posZ": -7.329400062561035,
+    "rotX": 8.565929761061852e-07,
+    "rotY": 270.0,
+    "rotZ": -5.150994866198744e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Vulkyn Flameseekers",
+   "carpeta": "Vulkyn Flameseekers__12",
+   "transform_mesa": {
+    "posX": 45.4098014831543,
+    "posY": 0.8119454383850098,
+    "posZ": -8.689599990844727,
+    "rotX": -6.362870408338495e-07,
+    "rotY": 270.0,
+    "rotZ": -4.833975708606886e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Kyndledroth",
+   "carpeta": "Kyndledroth__13",
+   "transform_mesa": {
+    "posX": 45.4098014831543,
+    "posY": 0.8119451403617859,
+    "posZ": -10.049699783325195,
+    "rotX": -4.925576035930135e-07,
+    "rotY": 270.0,
+    "rotZ": -7.509642614422773e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Vulkyn Flameseekers",
+   "carpeta": "Vulkyn Flameseekers__14",
+   "transform_mesa": {
+    "posX": 45.4098014831543,
+    "posY": 0.8119454979896545,
+    "posZ": -11.409899711608887,
+    "rotX": -9.266555025533307e-07,
+    "rotY": 270.0,
+    "rotZ": 1.27792858961584e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  }
+ ],
+ "cartas": [
+  {
+   "archivo": "carta01.jpg",
+   "transform_mesa": {
+    "posX": 54.5,
+    "posY": 0.8119454383850098,
+    "posZ": 6.239999771118164,
+    "rotX": 3.142359972230224e-08,
+    "rotY": 270.0,
+    "rotZ": 2.8547125552336183e-08,
+    "scaleX": 1.9999992847442627,
+    "scaleY": 1.0,
+    "scaleZ": 1.9999992847442627
+   }
+  },
+  {
+   "archivo": "carta02.jpg",
+   "transform_mesa": {
+    "posX": 54.5,
+    "posY": 0.8119454383850098,
+    "posZ": -7.810417201881137e-08,
+    "rotX": -1.640294300386813e-07,
+    "rotY": 270.0,
+    "rotZ": -2.667069765038832e-08,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta03.jpg",
+   "transform_mesa": {
+    "posX": 54.5,
+    "posY": 0.8119454383850098,
+    "posZ": -6.239999771118164,
+    "rotX": -1.9210939683489414e-07,
+    "rotY": 270.0,
+    "rotZ": 5.7571558187419214e-08,
+    "scaleX": 1.9999992847442627,
+    "scaleY": 1.0,
+    "scaleZ": 1.9999992847442627
+   }
+  },
+  {
+   "archivo": "carta04.jpg",
+   "transform_mesa": {
+    "posX": 50.0,
+    "posY": 0.8119454383850098,
+    "posZ": 9.359999656677246,
+    "rotX": -4.618671312073275e-07,
+    "rotY": 270.0,
+    "rotZ": -6.615807457421852e-09,
+    "scaleX": 1.9999991655349731,
+    "scaleY": 1.0,
+    "scaleZ": 1.9999991655349731
+   }
+  },
+  {
+   "archivo": "carta05.jpg",
+   "transform_mesa": {
+    "posX": 50.0,
+    "posY": 0.8119454979896545,
+    "posZ": 3.119999885559082,
+    "rotX": -5.04027184433653e-08,
+    "rotY": 270.0,
+    "rotZ": 1.3778183927115606e-07,
+    "scaleX": 1.9999991655349731,
+    "scaleY": 1.0,
+    "scaleZ": 1.9999991655349731
+   }
+  },
+  {
+   "archivo": "carta06.jpg",
+   "transform_mesa": {
+    "posX": 50.0,
+    "posY": 0.8119454383850098,
+    "posZ": -3.120000123977661,
+    "rotX": 1.602991801519238e-07,
+    "rotY": 270.0,
+    "rotZ": -7.602792351235621e-08,
+    "scaleX": 1.9999992847442627,
+    "scaleY": 1.0,
+    "scaleZ": 1.9999992847442627
+   }
+  },
+  {
+   "archivo": "carta07.jpg",
+   "transform_mesa": {
+    "posX": 50.0,
+    "posY": 0.8119454383850098,
+    "posZ": -9.359999656677246,
+    "rotX": 3.455270203289729e-08,
+    "rotY": 270.0,
+    "rotZ": 1.4967573847002313e-08,
+    "scaleX": 1.9999991655349731,
+    "scaleY": 1.0,
+    "scaleZ": 1.9999991655349731
+   }
+  }
+ ]
+}
