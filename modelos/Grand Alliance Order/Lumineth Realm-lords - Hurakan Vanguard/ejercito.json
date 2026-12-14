@@ -1,0 +1,361 @@
+{
+ "ejercito": "Lumineth Realm-lords - Hurakan Vanguard",
+ "alianza": "Grand Alliance Order",
+ "modelos": [
+  {
+   "nombre": "Hurakan Windcharger",
+   "carpeta": "Hurakan Windcharger__01",
+   "transform_mesa": {
+    "posX": 43.849998474121094,
+    "posY": 0.8112980127334595,
+    "posZ": -1.6400002241134644,
+    "rotX": 0.02944972924888134,
+    "rotY": 269.9956970214844,
+    "rotZ": 0.008700504899024963,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Vanari Auralan Warden",
+   "carpeta": "Vanari Auralan Warden__02",
+   "transform_mesa": {
+    "posX": 44.31999969482422,
+    "posY": 0.811945378780365,
+    "posZ": -6.639999866485596,
+    "rotX": 3.9849234667599376e-07,
+    "rotY": 269.99993896484375,
+    "rotZ": -1.0407883337393287e-06,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Hurakan Windcharger",
+   "carpeta": "Hurakan Windcharger__03",
+   "transform_mesa": {
+    "posX": 43.84999465942383,
+    "posY": 0.8112975358963013,
+    "posZ": -3.120000123977661,
+    "rotX": 0.02928251214325428,
+    "rotY": 270.0020446777344,
+    "rotZ": 0.006127845961600542,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Vanari Auralan Warden",
+   "carpeta": "Vanari Auralan Warden__04",
+   "transform_mesa": {
+    "posX": 44.31999969482422,
+    "posY": 0.8119451999664307,
+    "posZ": -9.359999656677246,
+    "rotX": 3.293059762654593e-07,
+    "rotY": 270.0,
+    "rotZ": 1.2657110914915393e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Vanari Auralan Warden",
+   "carpeta": "Vanari Auralan Warden__05",
+   "transform_mesa": {
+    "posX": 44.31999969482422,
+    "posY": 0.8119456768035889,
+    "posZ": -8.0,
+    "rotX": 8.168718181877921e-07,
+    "rotY": 270.0000305175781,
+    "rotZ": -3.339852980843716e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Vanari Auralan Warden",
+   "carpeta": "Vanari Auralan Warden__02",
+   "transform_mesa": {
+    "posX": 45.68000030517578,
+    "posY": 0.8119450807571411,
+    "posZ": -8.0,
+    "rotX": 4.5970807605044683e-07,
+    "rotY": 270.0,
+    "rotZ": 5.8761379762017896e-08,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Vanari Auralan Warden",
+   "carpeta": "Vanari Auralan Warden__02",
+   "transform_mesa": {
+    "posX": 45.68000030517578,
+    "posY": 0.8119451403617859,
+    "posZ": -10.720000267028809,
+    "rotX": -9.07510866454686e-07,
+    "rotY": 270.0,
+    "rotZ": -8.69143434556463e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Vanari Auralan Warden",
+   "carpeta": "Vanari Auralan Warden__05",
+   "transform_mesa": {
+    "posX": 45.68000030517578,
+    "posY": 0.8119456171989441,
+    "posZ": -9.359999656677246,
+    "rotX": 4.376559843422001e-07,
+    "rotY": 270.0,
+    "rotZ": -1.3618276852866984e-06,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Vanari Auralan Warden",
+   "carpeta": "Vanari Auralan Warden__05",
+   "transform_mesa": {
+    "posX": 44.31999969482422,
+    "posY": 0.8119456768035889,
+    "posZ": -10.720000267028809,
+    "rotX": -6.482255230366718e-07,
+    "rotY": 270.0,
+    "rotZ": 4.992325557395816e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Hurakan Spirit of the Wind",
+   "carpeta": "Hurakan Spirit of the Wind__06",
+   "transform_mesa": {
+    "posX": 45.00000762939453,
+    "posY": 0.8109458684921265,
+    "posZ": 3.119999647140503,
+    "rotX": -0.003597625531256199,
+    "rotY": 270.00079345703125,
+    "rotZ": 359.9920959472656,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Hurakan Windcharger",
+   "carpeta": "Hurakan Windcharger__07",
+   "transform_mesa": {
+    "posX": 43.849998474121094,
+    "posY": 0.8112977743148804,
+    "posZ": -4.599999904632568,
+    "rotX": 0.029178649187088013,
+    "rotY": 269.99664306640625,
+    "rotZ": 0.004525608383119106,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Hurakan Windcharger",
+   "carpeta": "Hurakan Windcharger__01",
+   "transform_mesa": {
+    "posX": 46.150001525878906,
+    "posY": 0.8112978935241699,
+    "posZ": -3.8600001335144043,
+    "rotX": 0.02944994904100895,
+    "rotY": 269.9974060058594,
+    "rotZ": 0.008693945594131947,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Hurakan Windcharger",
+   "carpeta": "Hurakan Windcharger__07",
+   "transform_mesa": {
+    "posX": 46.150001525878906,
+    "posY": 0.811297595500946,
+    "posZ": -2.380000352859497,
+    "rotX": 0.02918052300810814,
+    "rotY": 270.0008850097656,
+    "rotZ": 0.004567394498735666,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Hurakan Windmage",
+   "carpeta": "Hurakan Windmage__08",
+   "transform_mesa": {
+    "posX": 45.0,
+    "posY": 0.8112971186637878,
+    "posZ": 9.359999656677246,
+    "rotX": 0.029025983065366745,
+    "rotY": 270.0000915527344,
+    "rotZ": 0.0022070242557674646,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Vanari Auralan Warden",
+   "carpeta": "Vanari Auralan Warden__05",
+   "transform_mesa": {
+    "posX": 45.68000030517578,
+    "posY": 0.8119456768035889,
+    "posZ": -6.639999866485596,
+    "rotX": 7.792688734298281e-07,
+    "rotY": 270.0000305175781,
+    "rotZ": -1.893774026484607e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Vanari Auralan Warden",
+   "carpeta": "Vanari Auralan Warden__05",
+   "transform_mesa": {
+    "posX": 45.68000030517578,
+    "posY": 0.8119456768035889,
+    "posZ": -12.079999923706055,
+    "rotX": -4.872964609603514e-07,
+    "rotY": 270.0,
+    "rotZ": 2.7673138447426027e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Vanari Auralan Warden",
+   "carpeta": "Vanari Auralan Warden__02",
+   "transform_mesa": {
+    "posX": 44.31999969482422,
+    "posY": 0.8119451403617859,
+    "posZ": -12.079999923706055,
+    "rotX": 8.636785651106038e-07,
+    "rotY": 270.0,
+    "rotZ": -5.3943551847623894e-08,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  }
+ ],
+ "cartas": [
+  {
+   "archivo": "carta01.png",
+   "transform_mesa": {
+    "posX": 54.49850082397461,
+    "posY": 0.8119454383850098,
+    "posZ": 6.234099864959717,
+    "rotX": -2.329021242530871e-07,
+    "rotY": 270.0,
+    "rotZ": 5.931326541031012e-09,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta02.png",
+   "transform_mesa": {
+    "posX": 54.49850082397461,
+    "posY": 0.8119453191757202,
+    "posZ": -6.2428998947143555,
+    "rotX": 4.78531546832528e-07,
+    "rotY": 270.00006103515625,
+    "rotZ": 5.8395862367888185e-08,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta03.png",
+   "transform_mesa": {
+    "posX": 50.0,
+    "posY": 0.8119454383850098,
+    "posZ": -9.359999656677246,
+    "rotX": 2.8979056310163287e-07,
+    "rotY": 270.0,
+    "rotZ": 7.281393266111991e-08,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta04.jpg",
+   "transform_mesa": {
+    "posX": 54.49850082397461,
+    "posY": 0.8119453191757202,
+    "posZ": -0.003900157753378153,
+    "rotX": 1.057682936789206e-07,
+    "rotY": 270.00006103515625,
+    "rotZ": -9.357060548609297e-08,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta05.png",
+   "transform_mesa": {
+    "posX": 50.0,
+    "posY": 0.8119454383850098,
+    "posZ": -3.120000123977661,
+    "rotX": -2.6701867383849276e-08,
+    "rotY": 270.0,
+    "rotZ": 1.1696992174847765e-07,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta06.png",
+   "transform_mesa": {
+    "posX": 50.0,
+    "posY": 0.8119454979896545,
+    "posZ": 9.359999656677246,
+    "rotX": 1.7555372266997438e-08,
+    "rotY": 270.0,
+    "rotZ": -1.3858670655508831e-08,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta07.png",
+   "transform_mesa": {
+    "posX": 50.0,
+    "posY": 0.8119454979896545,
+    "posZ": 3.119999885559082,
+    "rotX": 1.6168013416972826e-07,
+    "rotY": 270.0,
+    "rotZ": -2.300190260484669e-08,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  }
+ ]
+}
