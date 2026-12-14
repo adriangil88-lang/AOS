@@ -1,0 +1,109 @@
+{
+ "ejercito": "Sons of Behemat - Wallsmasher Stomp",
+ "alianza": "Grand Alliance Destruction",
+ "modelos": [
+  {
+   "nombre": "Mancrusher Gargant",
+   "carpeta": "Mancrusher Gargant__01",
+   "transform_mesa": {
+    "posX": 37.5,
+    "posY": 0.8107516765594482,
+    "posZ": 3.9999969005584717,
+    "rotX": 0.006090748123824596,
+    "rotY": 269.9999084472656,
+    "rotZ": 359.9480285644531,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Mancrusher Gargant",
+   "carpeta": "Mancrusher Gargant__02",
+   "transform_mesa": {
+    "posX": 38.999996185302734,
+    "posY": 0.8107514381408691,
+    "posZ": -2.6338384486734867e-06,
+    "rotX": 0.006084496155381203,
+    "rotY": 269.9999084472656,
+    "rotZ": 359.9480285644531,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Mancrusher Gargant",
+   "carpeta": "Mancrusher Gargant__03",
+   "transform_mesa": {
+    "posX": 37.5,
+    "posY": 0.8107482194900513,
+    "posZ": -4.0009026527404785,
+    "rotX": 0.005974903237074614,
+    "rotY": 269.9999084472656,
+    "rotZ": 359.947998046875,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  }
+ ],
+ "cartas": [
+  {
+   "archivo": "carta01.png",
+   "transform_mesa": {
+    "posX": 48.5,
+    "posY": 0.8119454383850098,
+    "posZ": -6.239999771118164,
+    "rotX": 8.390927774826196e-08,
+    "rotY": 270.0,
+    "rotZ": 2.576792645925252e-08,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta02.png",
+   "transform_mesa": {
+    "posX": 44.0,
+    "posY": 0.8119454979896545,
+    "posZ": -3.136636195222309e-08,
+    "rotX": -4.8447041933741275e-08,
+    "rotY": 270.0,
+    "rotZ": -1.6152488058196468e-07,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta03.png",
+   "transform_mesa": {
+    "posX": 48.5,
+    "posY": 0.8119453191757202,
+    "posZ": 6.239999771118164,
+    "rotX": -2.7129848945151025e-07,
+    "rotY": 270.00006103515625,
+    "rotZ": -1.2432666096628964e-07,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta04.jpg",
+   "transform_mesa": {
+    "posX": 48.5,
+    "posY": 0.8119454383850098,
+    "posZ": -0.00040009061922319233,
+    "rotX": -8.772136084189697e-08,
+    "rotY": 270.0,
+    "rotZ": 4.6084068117124843e-08,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  }
+ ]
+}
