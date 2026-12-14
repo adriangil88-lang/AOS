@@ -1,0 +1,316 @@
+{
+ "ejercito": "Helsmiths of Hashut - Helforge Host",
+ "alianza": "Grand Alliance Chaos",
+ "modelos": [
+  {
+   "nombre": "Infernal Cohort",
+   "carpeta": "Infernal Cohort__01",
+   "transform_mesa": {
+    "posX": 36.75,
+    "posY": 0.8119449615478516,
+    "posZ": -11.1899995803833,
+    "rotX": 1.2472201937896443e-08,
+    "rotY": 270.0,
+    "rotZ": 9.234722710971255e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Infernal Cohort",
+   "carpeta": "Infernal Cohort__02",
+   "transform_mesa": {
+    "posX": 36.75,
+    "posY": 0.8119454383850098,
+    "posZ": -8.75,
+    "rotX": -5.911048095441629e-09,
+    "rotY": 270.0007019042969,
+    "rotZ": 6.362476483445789e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Infernal Cohort",
+   "carpeta": "Infernal Cohort__01",
+   "transform_mesa": {
+    "posX": 39.25,
+    "posY": 0.8119449615478516,
+    "posZ": -6.920000076293945,
+    "rotX": 3.5822529298457084e-07,
+    "rotY": 269.9991149902344,
+    "rotZ": 8.449514865560559e-08,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Infernal Cohort",
+   "carpeta": "Infernal Cohort__03",
+   "transform_mesa": {
+    "posX": 36.75,
+    "posY": 0.8119449019432068,
+    "posZ": -9.970000267028809,
+    "rotX": -5.512181289191176e-08,
+    "rotY": 270.0,
+    "rotZ": 7.83073801358114e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Tormentor Bombard",
+   "carpeta": "Tormentor Bombard__04",
+   "transform_mesa": {
+    "posX": 38.0,
+    "posY": 0.8114558458328247,
+    "posZ": -3.119999885559082,
+    "rotX": -0.0015430119819939137,
+    "rotY": 270.000244140625,
+    "rotZ": -0.0021175602450966835,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Dominator Engine",
+   "carpeta": "Dominator Engine__05",
+   "transform_mesa": {
+    "posX": 38.0,
+    "posY": 0.8110140562057495,
+    "posZ": 3.120000123977661,
+    "rotX": 1.6651210898999125e-05,
+    "rotY": 270.00006103515625,
+    "rotZ": 2.423533624096308e-05,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "War Despot",
+   "carpeta": "War Despot__06",
+   "transform_mesa": {
+    "posX": 38.0,
+    "posY": 0.8119452595710754,
+    "posZ": 9.359999656677246,
+    "rotX": -6.579516593774315e-07,
+    "rotY": 270.0003662109375,
+    "rotZ": -4.6294007916003466e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Infernal Cohort",
+   "carpeta": "Infernal Cohort__02",
+   "transform_mesa": {
+    "posX": 39.25,
+    "posY": 0.811945378780365,
+    "posZ": -9.359999656677246,
+    "rotX": -1.3767342466053378e-07,
+    "rotY": 270.0003967285156,
+    "rotZ": 5.153486313247413e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Infernal Cohort",
+   "carpeta": "Infernal Cohort__07",
+   "transform_mesa": {
+    "posX": 39.25,
+    "posY": 0.8119454383850098,
+    "posZ": -11.800000190734863,
+    "rotX": -1.4526480640597583e-07,
+    "rotY": 270.0036926269531,
+    "rotZ": 4.718610000509216e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Infernal Cohort",
+   "carpeta": "Infernal Cohort__08",
+   "transform_mesa": {
+    "posX": 39.25,
+    "posY": 0.8119457960128784,
+    "posZ": -10.579999923706055,
+    "rotX": -2.408556269983819e-07,
+    "rotY": 269.9994201660156,
+    "rotZ": 1.0969400818794384e-06,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Infernal Cohort",
+   "carpeta": "Infernal Cohort__08",
+   "transform_mesa": {
+    "posX": 36.75,
+    "posY": 0.8119451999664307,
+    "posZ": -7.53000020980835,
+    "rotX": -3.467225795361628e-08,
+    "rotY": 269.99951171875,
+    "rotZ": 3.5216098126511497e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Gong Carrier Token",
+   "carpeta": "Gong Carrier Token__09",
+   "transform_mesa": {
+    "posX": 36.75,
+    "posY": 0.811944842338562,
+    "posZ": -12.40999984741211,
+    "rotX": 1.0528744951443514e-06,
+    "rotY": 269.9989013671875,
+    "rotZ": -3.2352855328099395e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Infernal Cohort",
+   "carpeta": "Infernal Cohort__07",
+   "transform_mesa": {
+    "posX": 36.75,
+    "posY": 0.8119449019432068,
+    "posZ": -6.309999942779541,
+    "rotX": -1.7410867769740435e-07,
+    "rotY": 269.99859619140625,
+    "rotZ": 3.8035074112485745e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Infernal Cohort",
+   "carpeta": "Infernal Cohort__03",
+   "transform_mesa": {
+    "posX": 39.25,
+    "posY": 0.8119449615478516,
+    "posZ": -8.140000343322754,
+    "rotX": 6.717099267916637e-07,
+    "rotY": 269.99969482421875,
+    "rotZ": 6.925796469658962e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  }
+ ],
+ "cartas": [
+  {
+   "archivo": "carta01.jpg",
+   "transform_mesa": {
+    "posX": 48.5,
+    "posY": 0.8119454383850098,
+    "posZ": -8.20854282324035e-08,
+    "rotX": -1.7798285512071743e-07,
+    "rotY": 270.0,
+    "rotZ": -4.442044954089397e-08,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta02.png",
+   "transform_mesa": {
+    "posX": 44.0,
+    "posY": 0.8119454979896545,
+    "posZ": 3.119999885559082,
+    "rotX": -3.557761019123973e-08,
+    "rotY": 270.0,
+    "rotZ": -7.617573061224903e-08,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta03.png",
+   "transform_mesa": {
+    "posX": 44.0,
+    "posY": 0.8119454383850098,
+    "posZ": 9.359999656677246,
+    "rotX": -1.4123214953087881e-07,
+    "rotY": 270.0,
+    "rotZ": -1.4531755354596498e-08,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta04.png",
+   "transform_mesa": {
+    "posX": 44.0,
+    "posY": 0.8119454383850098,
+    "posZ": -3.120000123977661,
+    "rotX": -1.171454755422019e-07,
+    "rotY": 270.0,
+    "rotZ": 8.593670486334304e-08,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta05.png",
+   "transform_mesa": {
+    "posX": 48.5,
+    "posY": 0.8119454383850098,
+    "posZ": -6.239999771118164,
+    "rotX": -2.5467016939728637e-07,
+    "rotY": 270.0,
+    "rotZ": -1.2905595703216477e-08,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta06.png",
+   "transform_mesa": {
+    "posX": 48.5,
+    "posY": 0.8119454383850098,
+    "posZ": 6.239999771118164,
+    "rotX": -1.498846202707682e-08,
+    "rotY": 270.0,
+    "rotZ": -2.368200746616367e-09,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta07.png",
+   "transform_mesa": {
+    "posX": 44.0,
+    "posY": 0.8119454383850098,
+    "posZ": -9.359999656677246,
+    "rotX": -2.214740817407801e-07,
+    "rotY": 270.0,
+    "rotZ": -6.007755359860312e-08,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  }
+ ]
+}
