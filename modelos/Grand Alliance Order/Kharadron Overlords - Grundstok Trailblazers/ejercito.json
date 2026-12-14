@@ -1,0 +1,256 @@
+{
+ "ejercito": "Kharadron Overlords - Grundstok Trailblazers",
+ "alianza": "Grand Alliance Order",
+ "modelos": [
+  {
+   "nombre": "Endrinrigger w/ Aethermatic Saw",
+   "carpeta": "Endrinrigger w Aethermatic Saw__01",
+   "transform_mesa": {
+    "posX": 34.0,
+    "posY": 0.8119446039199829,
+    "posZ": -9.359999656677246,
+    "rotX": -2.906629674725991e-07,
+    "rotY": 270.00347900390625,
+    "rotZ": -4.4495084239315474e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Endrinmaster",
+   "carpeta": "Endrinmaster__02",
+   "transform_mesa": {
+    "posX": 34.0,
+    "posY": 0.8119449615478516,
+    "posZ": 9.359999656677246,
+    "rotX": -5.261147180135595e-07,
+    "rotY": 270.0,
+    "rotZ": -4.325094380419614e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Grundstok Gunhauler",
+   "carpeta": "Grundstok Gunhauler__03",
+   "transform_mesa": {
+    "posX": 34.0,
+    "posY": 0.8116657137870789,
+    "posZ": -3.2039999961853027,
+    "rotX": 0.007378378417342901,
+    "rotY": 269.99993896484375,
+    "rotZ": -0.0030734685715287924,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Thunderer w/ Aethercannon",
+   "carpeta": "Thunderer w Aethercannon__04",
+   "transform_mesa": {
+    "posX": 34.68000030517578,
+    "posY": 0.8119451999664307,
+    "posZ": 2.440000057220459,
+    "rotX": -1.5910987372080854e-07,
+    "rotY": 270.0,
+    "rotZ": 1.4157928944769083e-06,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Endrinrigger w/ Volley Gun",
+   "carpeta": "Endrinrigger w Volley Gun__05",
+   "transform_mesa": {
+    "posX": 34.0,
+    "posY": 0.8119454383850098,
+    "posZ": -10.899999618530273,
+    "rotX": -3.721436314663151e-08,
+    "rotY": 269.9985046386719,
+    "rotZ": 1.2181826036794519e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Thunderer w/ Decksweeper",
+   "carpeta": "Thunderer w Decksweeper__06",
+   "transform_mesa": {
+    "posX": 33.31999969482422,
+    "posY": 0.8119454979896545,
+    "posZ": 1.7600001096725464,
+    "rotX": 3.869260183364531e-07,
+    "rotY": 270.0000915527344,
+    "rotZ": 8.912388693715911e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Thunderer w/ Grundstok Mortar",
+   "carpeta": "Thunderer w Grundstok Mortar__07",
+   "transform_mesa": {
+    "posX": 34.68000030517578,
+    "posY": 0.8119447231292725,
+    "posZ": 3.799999952316284,
+    "rotX": 1.2083488627467887e-06,
+    "rotY": 270.0,
+    "rotZ": 6.405103931683698e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Thunderer w/ Aetheric Fumigator",
+   "carpeta": "Thunderer w Aetheric Fumigator__08",
+   "transform_mesa": {
+    "posX": 33.31999969482422,
+    "posY": 0.8119456171989441,
+    "posZ": 4.480000019073486,
+    "rotX": 5.468871222547023e-07,
+    "rotY": 270.0000305175781,
+    "rotZ": -9.235600373358466e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Endrinrigger w/ Heavy Weapon",
+   "carpeta": "Endrinrigger w Heavy Weapon__09",
+   "transform_mesa": {
+    "posX": 34.0,
+    "posY": 0.8119453191757202,
+    "posZ": -7.820000171661377,
+    "rotX": -8.404973641518154e-07,
+    "rotY": 269.9992980957031,
+    "rotZ": 4.6307664547384775e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Thunderer w/ Aethershot Rifle",
+   "carpeta": "Thunderer w Aethershot Rifle__10",
+   "transform_mesa": {
+    "posX": 33.31999969482422,
+    "posY": 0.8119449615478516,
+    "posZ": 3.119999885559082,
+    "rotX": -9.691648301668465e-07,
+    "rotY": 270.0,
+    "rotZ": 6.312366167549044e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  }
+ ],
+ "cartas": [
+  {
+   "archivo": "carta01.png",
+   "transform_mesa": {
+    "posX": 40.0,
+    "posY": 0.8119454383850098,
+    "posZ": -3.120000123977661,
+    "rotX": -2.0864156624611496e-07,
+    "rotY": 270.0,
+    "rotZ": -5.9287785347805766e-08,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta02.png",
+   "transform_mesa": {
+    "posX": 40.0,
+    "posY": 0.8119454383850098,
+    "posZ": -9.359999656677246,
+    "rotX": -2.3819660555091104e-07,
+    "rotY": 270.0,
+    "rotZ": -3.326447739482319e-08,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta03.png",
+   "transform_mesa": {
+    "posX": 44.5,
+    "posY": 0.8119454383850098,
+    "posZ": -6.237199783325195,
+    "rotX": -2.4775195583970344e-07,
+    "rotY": 270.0,
+    "rotZ": -2.6753106396881776e-08,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta04.png",
+   "transform_mesa": {
+    "posX": 40.0,
+    "posY": 0.8119454979896545,
+    "posZ": 9.359999656677246,
+    "rotX": 3.0368501047206564e-09,
+    "rotY": 270.0,
+    "rotZ": 1.071569588617649e-08,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta05.jpg",
+   "transform_mesa": {
+    "posX": 44.5,
+    "posY": 0.8119454383850098,
+    "posZ": -8.211284807657648e-08,
+    "rotX": 1.1875167160724232e-07,
+    "rotY": 270.0,
+    "rotZ": -1.8606421292588493e-08,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta06.png",
+   "transform_mesa": {
+    "posX": 44.5,
+    "posY": 0.8119454383850098,
+    "posZ": 6.239999771118164,
+    "rotX": -3.321531139022227e-08,
+    "rotY": 270.0,
+    "rotZ": 2.2248954678616428e-08,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta07.png",
+   "transform_mesa": {
+    "posX": 40.0,
+    "posY": 0.8119454979896545,
+    "posZ": 3.119999885559082,
+    "rotX": -2.0875411621545936e-08,
+    "rotY": 270.0,
+    "rotZ": -1.1260475218932697e-07,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  }
+ ]
+}
