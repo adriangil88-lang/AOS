@@ -1,0 +1,511 @@
+{
+ "ejercito": "Ogor Mawtribes - Scrapglutt",
+ "alianza": "Grand Alliance Destruction",
+ "modelos": [
+  {
+   "nombre": "Gnoblar",
+   "carpeta": "Gnoblar__01",
+   "transform_mesa": {
+    "posX": 37.000099182128906,
+    "posY": 0.8119451403617859,
+    "posZ": -4.7699995040893555,
+    "rotX": 1.8047872174520307e-07,
+    "rotY": 270.0,
+    "rotZ": -1.490268687120988e-06,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Icebrow Hunter",
+   "carpeta": "Icebrow Hunter__02",
+   "transform_mesa": {
+    "posX": 37.0,
+    "posY": 0.8119451999664307,
+    "posZ": 9.359999656677246,
+    "rotX": 1.8696873667067848e-06,
+    "rotY": 270.0,
+    "rotZ": -1.4404604087303596e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Gnoblar",
+   "carpeta": "Gnoblar__03",
+   "transform_mesa": {
+    "posX": 35.90010070800781,
+    "posY": 0.8119449019432068,
+    "posZ": -3.6700003147125244,
+    "rotX": -1.9682879610627424e-06,
+    "rotY": 269.9999084472656,
+    "rotZ": -1.601919734639523e-06,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Irongut",
+   "carpeta": "Irongut__04",
+   "transform_mesa": {
+    "posX": 34.47999954223633,
+    "posY": 0.8119449615478516,
+    "posZ": -6.840000152587891,
+    "rotX": 5.246444061413058e-07,
+    "rotY": 270.00030517578125,
+    "rotZ": -2.7382151301935664e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Gnoblar",
+   "carpeta": "Gnoblar__01",
+   "transform_mesa": {
+    "posX": 38.09980010986328,
+    "posY": 0.8119449019432068,
+    "posZ": -1.470000147819519,
+    "rotX": 3.9134661165007856e-06,
+    "rotY": 269.9999084472656,
+    "rotZ": 5.199149200052489e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Irongut",
+   "carpeta": "Irongut__05",
+   "transform_mesa": {
+    "posX": 34.480003356933594,
+    "posY": 0.8119449615478516,
+    "posZ": -8.520000457763672,
+    "rotX": 5.731192800340068e-07,
+    "rotY": 269.9992980957031,
+    "rotZ": -1.0512621884117834e-06,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Gnoblar",
+   "carpeta": "Gnoblar__06",
+   "transform_mesa": {
+    "posX": 38.100101470947266,
+    "posY": 0.8119458556175232,
+    "posZ": -3.6700000762939453,
+    "rotX": 0.0003204094828106463,
+    "rotY": 269.9999084472656,
+    "rotZ": -0.00012822258577216417,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Gnoblar Token",
+   "carpeta": "Gnoblar Token__07",
+   "transform_mesa": {
+    "posX": 37.0,
+    "posY": 0.8119451999664307,
+    "posZ": 12.90000057220459,
+    "rotX": 1.4424217624764424e-06,
+    "rotY": 270.0,
+    "rotZ": 2.7905246042791987e-06,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Gnoblar",
+   "carpeta": "Gnoblar__01",
+   "transform_mesa": {
+    "posX": 35.89979934692383,
+    "posY": 0.8119451403617859,
+    "posZ": -2.569999933242798,
+    "rotX": -2.665592830908281e-07,
+    "rotY": 270.0,
+    "rotZ": 1.916110477395705e-06,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Irongut",
+   "carpeta": "Irongut__08",
+   "transform_mesa": {
+    "posX": 37.0,
+    "posY": 0.8119458556175232,
+    "posZ": -8.519999504089355,
+    "rotX": -0.0001692334481049329,
+    "rotY": 270.0004577636719,
+    "rotZ": -7.423401984851807e-05,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Frost Sabre Token",
+   "carpeta": "Frost Sabre Token__09",
+   "transform_mesa": {
+    "posX": 37.0,
+    "posY": 0.811502993106842,
+    "posZ": 7.88040018081665,
+    "rotX": -1.2817761785299808e-07,
+    "rotY": 269.99957275390625,
+    "rotZ": -3.7176991440901475e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Gnoblar Token",
+   "carpeta": "Gnoblar Token__10",
+   "transform_mesa": {
+    "posX": 36.999996185302734,
+    "posY": 0.8119450211524963,
+    "posZ": 11.820000648498535,
+    "rotX": -9.609834705770481e-08,
+    "rotY": 270.0,
+    "rotZ": -2.5639951672928873e-06,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Irongut",
+   "carpeta": "Irongut__11",
+   "transform_mesa": {
+    "posX": 39.52000045776367,
+    "posY": 0.8119451999664307,
+    "posZ": -10.199999809265137,
+    "rotX": -1.1020521242244286e-06,
+    "rotY": 269.99957275390625,
+    "rotZ": 6.59602960695338e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Gnoblar Scraplauncher",
+   "carpeta": "Gnoblar Scraplauncher__12",
+   "transform_mesa": {
+    "posX": 37.0,
+    "posY": 0.8116287589073181,
+    "posZ": 3.1199989318847656,
+    "rotX": 0.003386162919923663,
+    "rotY": 270.00048828125,
+    "rotZ": 359.9926452636719,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Irongut",
+   "carpeta": "Irongut__13",
+   "transform_mesa": {
+    "posX": 37.0,
+    "posY": 0.811945915222168,
+    "posZ": -10.199999809265137,
+    "rotX": -0.00017872737953439355,
+    "rotY": 270.0003967285156,
+    "rotZ": -8.363403321709484e-05,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Gnoblar",
+   "carpeta": "Gnoblar__06",
+   "transform_mesa": {
+    "posX": 35.90010070800781,
+    "posY": 0.8119454979896545,
+    "posZ": -4.769999980926514,
+    "rotX": -4.546521722659236e-06,
+    "rotY": 270.0,
+    "rotZ": 5.175728801987134e-06,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Irongut",
+   "carpeta": "Irongut__14",
+   "transform_mesa": {
+    "posX": 39.52000045776367,
+    "posY": 0.8119450211524963,
+    "posZ": -8.520001411437988,
+    "rotX": -8.792097219156858e-07,
+    "rotY": 269.9997863769531,
+    "rotZ": -1.4543207953465753e-06,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Gnoblar",
+   "carpeta": "Gnoblar__06",
+   "transform_mesa": {
+    "posX": 36.99980163574219,
+    "posY": 0.8119456768035889,
+    "posZ": -2.569999933242798,
+    "rotX": 3.439872102717345e-07,
+    "rotY": 270.0,
+    "rotZ": 2.2653666746919043e-06,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Gnoblar",
+   "carpeta": "Gnoblar__03",
+   "transform_mesa": {
+    "posX": 38.10009765625,
+    "posY": 0.8119451403617859,
+    "posZ": -4.7699995040893555,
+    "rotX": -8.345181186086847e-07,
+    "rotY": 269.9999084472656,
+    "rotZ": 3.8038064076317823e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Irongut",
+   "carpeta": "Irongut__15",
+   "transform_mesa": {
+    "posX": 34.47999954223633,
+    "posY": 0.8119456171989441,
+    "posZ": -10.19999885559082,
+    "rotX": -2.440799278247141e-07,
+    "rotY": 270.00048828125,
+    "rotZ": 5.099680038256338e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Gnoblar",
+   "carpeta": "Gnoblar__03",
+   "transform_mesa": {
+    "posX": 36.99980163574219,
+    "posY": 0.8119453191757202,
+    "posZ": -1.4700000286102295,
+    "rotX": 1.9071645738222287e-06,
+    "rotY": 270.0000915527344,
+    "rotZ": -1.2212647106935037e-06,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Gnoblar",
+   "carpeta": "Gnoblar__16",
+   "transform_mesa": {
+    "posX": 35.89979934692383,
+    "posY": 0.8119451403617859,
+    "posZ": -1.470000147819519,
+    "rotX": 1.1899873015863704e-06,
+    "rotY": 270.0,
+    "rotZ": -1.4394237268788856e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Gnoblar",
+   "carpeta": "Gnoblar__16",
+   "transform_mesa": {
+    "posX": 38.09980010986328,
+    "posY": 0.8119451403617859,
+    "posZ": -2.569999933242798,
+    "rotX": 3.359776314937335e-07,
+    "rotY": 270.0,
+    "rotZ": 9.507548384135589e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Gnoblar",
+   "carpeta": "Gnoblar__16",
+   "transform_mesa": {
+    "posX": 37.000099182128906,
+    "posY": 0.8119451999664307,
+    "posZ": -3.6700000762939453,
+    "rotX": 8.805927222965693e-07,
+    "rotY": 270.0,
+    "rotZ": -1.6971696368273115e-06,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Gnoblar Token",
+   "carpeta": "Gnoblar Token__17",
+   "transform_mesa": {
+    "posX": 37.0,
+    "posY": 0.8119453191757202,
+    "posZ": 10.74000072479248,
+    "rotX": -3.1429132718585606e-07,
+    "rotY": 270.0,
+    "rotZ": -2.9826414902345277e-06,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Trap Token",
+   "carpeta": "Trap Token__18",
+   "transform_mesa": {
+    "posX": 37.0,
+    "posY": 0.8119451999664307,
+    "posZ": 6.700000286102295,
+    "rotX": 1.1875453083121101e-06,
+    "rotY": 269.9999084472656,
+    "rotZ": 5.844427732881741e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Irongut",
+   "carpeta": "Irongut__19",
+   "transform_mesa": {
+    "posX": 34.47999954223633,
+    "posY": 0.8119447827339172,
+    "posZ": -11.880000114440918,
+    "rotX": -5.508604772330727e-07,
+    "rotY": 269.99993896484375,
+    "rotZ": 1.540689140711038e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  }
+ ],
+ "cartas": [
+  {
+   "archivo": "carta01.jpg",
+   "transform_mesa": {
+    "posX": 48.5,
+    "posY": 0.8119453191757202,
+    "posZ": 7.295885673386238e-09,
+    "rotX": -1.1701498436877955e-07,
+    "rotY": 270.00006103515625,
+    "rotZ": -1.4932805925127468e-07,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta02.png",
+   "transform_mesa": {
+    "posX": 44.0,
+    "posY": 0.8119454383850098,
+    "posZ": -9.359999656677246,
+    "rotX": -1.3327654357908614e-07,
+    "rotY": 270.0,
+    "rotZ": -2.9573461901577502e-08,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta03.png",
+   "transform_mesa": {
+    "posX": 44.0,
+    "posY": 0.8119454979896545,
+    "posZ": 3.119999885559082,
+    "rotX": -1.7922019424077007e-08,
+    "rotY": 270.0,
+    "rotZ": -1.0465708299989274e-07,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta04.png",
+   "transform_mesa": {
+    "posX": 48.5,
+    "posY": 0.8119454383850098,
+    "posZ": -6.239999771118164,
+    "rotX": 8.223451430922069e-08,
+    "rotY": 270.0,
+    "rotZ": 1.4719964802623053e-08,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta05.png",
+   "transform_mesa": {
+    "posX": 48.5,
+    "posY": 0.8119454383850098,
+    "posZ": 6.239999771118164,
+    "rotX": -7.654838185544577e-08,
+    "rotY": 270.0,
+    "rotZ": -4.916596574311427e-10,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta06.png",
+   "transform_mesa": {
+    "posX": 44.0,
+    "posY": 0.8119454383850098,
+    "posZ": 9.359999656677246,
+    "rotX": -1.4123214953087881e-07,
+    "rotY": 270.0,
+    "rotZ": -1.4531845060616888e-08,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta07.png",
+   "transform_mesa": {
+    "posX": 44.0,
+    "posY": 0.8119454383850098,
+    "posZ": -3.120000123977661,
+    "rotX": -1.2131704529849685e-08,
+    "rotY": 270.0,
+    "rotZ": -6.504984639832401e-08,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  }
+ ]
+}
