@@ -1,0 +1,391 @@
+{
+ "ejercito": "Orruk Warclans - Ironjawz Bigmob",
+ "alianza": "Grand Alliance Destruction",
+ "modelos": [
+  {
+   "nombre": "Megaboss",
+   "carpeta": "Megaboss__01",
+   "transform_mesa": {
+    "posX": 38.0,
+    "posY": 0.8109933137893677,
+    "posZ": 3.119999885559082,
+    "rotX": 359.987548828125,
+    "rotY": 90.00003051757812,
+    "rotZ": -0.003401076188310981,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Brute",
+   "carpeta": "Brute__02",
+   "transform_mesa": {
+    "posX": 37.25,
+    "posY": 0.8119460344314575,
+    "posZ": -9.359999656677246,
+    "rotX": -0.00017010123701766133,
+    "rotY": 269.9999084472656,
+    "rotZ": -8.004948904272169e-05,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Ardboy",
+   "carpeta": "Ardboy__03",
+   "transform_mesa": {
+    "posX": 36.75,
+    "posY": 0.8119450211524963,
+    "posZ": 8.680000305175781,
+    "rotX": 1.5165215927481768e-07,
+    "rotY": 270.0,
+    "rotZ": 2.3725459641354973e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Brute Rager",
+   "carpeta": "Brute Rager__04",
+   "transform_mesa": {
+    "posX": 38.0,
+    "posY": 0.811945915222168,
+    "posZ": -3.119999885559082,
+    "rotX": -0.00017082849808502942,
+    "rotY": 270.0032958984375,
+    "rotZ": -8.040805550990626e-05,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Brute",
+   "carpeta": "Brute__05",
+   "transform_mesa": {
+    "posX": 37.25,
+    "posY": 0.8119461536407471,
+    "posZ": -11.039999961853027,
+    "rotX": -0.00016887823585420847,
+    "rotY": 270.0,
+    "rotZ": -7.936231122585014e-05,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Brute Rager",
+   "carpeta": "Brute Rager__06",
+   "transform_mesa": {
+    "posX": 38.0,
+    "posY": 0.8119463324546814,
+    "posZ": -1.440000057220459,
+    "rotX": -0.00017105309234466404,
+    "rotY": 270.0,
+    "rotZ": -8.165796316461638e-05,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Ardboy",
+   "carpeta": "Ardboy__07",
+   "transform_mesa": {
+    "posX": 36.75,
+    "posY": 0.8119447827339172,
+    "posZ": 10.010000228881836,
+    "rotX": 1.8185218664257263e-07,
+    "rotY": 270.00006103515625,
+    "rotZ": -9.007090966406395e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Brute",
+   "carpeta": "Brute__08",
+   "transform_mesa": {
+    "posX": 38.75,
+    "posY": 0.8119463324546814,
+    "posZ": -8.520000457763672,
+    "rotX": -0.00017030608432833105,
+    "rotY": 270.0006103515625,
+    "rotZ": -7.99866029410623e-05,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Ardboy",
+   "carpeta": "Ardboy__09",
+   "transform_mesa": {
+    "posX": 35.5,
+    "posY": 0.8119449615478516,
+    "posZ": 7.999999523162842,
+    "rotX": -5.776349780717283e-07,
+    "rotY": 270.0,
+    "rotZ": -1.0516317843212164e-06,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Brute",
+   "carpeta": "Brute__10",
+   "transform_mesa": {
+    "posX": 38.75,
+    "posY": 0.8119457960128784,
+    "posZ": -10.199999809265137,
+    "rotX": -0.00017090213077608496,
+    "rotY": 270.0003662109375,
+    "rotZ": -8.048424206208438e-05,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Ardboy",
+   "carpeta": "Ardboy__11",
+   "transform_mesa": {
+    "posX": 40.5,
+    "posY": 0.8119449615478516,
+    "posZ": 10.010000228881836,
+    "rotX": 8.739151553527336e-07,
+    "rotY": 270.0,
+    "rotZ": -1.4351746813190402e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Ardboy",
+   "carpeta": "Ardboy__12",
+   "transform_mesa": {
+    "posX": 35.5,
+    "posY": 0.8119447827339172,
+    "posZ": 9.359999656677246,
+    "rotX": 2.1362875202157738e-07,
+    "rotY": 270.0024108886719,
+    "rotZ": -6.972695700824261e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Ardboy",
+   "carpeta": "Ardboy__13",
+   "transform_mesa": {
+    "posX": 39.25,
+    "posY": 0.8119449019432068,
+    "posZ": 8.0,
+    "rotX": 8.40933296331059e-07,
+    "rotY": 270.0,
+    "rotZ": -1.0882533842959674e-06,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Ardboy",
+   "carpeta": "Ardboy__14",
+   "transform_mesa": {
+    "posX": 40.5,
+    "posY": 0.8119451999664307,
+    "posZ": 8.680000305175781,
+    "rotX": 4.5138179416426283e-07,
+    "rotY": 270.0,
+    "rotZ": 5.168228653928963e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Ardboy",
+   "carpeta": "Ardboy__15",
+   "transform_mesa": {
+    "posX": 39.25,
+    "posY": 0.8119456171989441,
+    "posZ": 9.359999656677246,
+    "rotX": 1.8058021566957905e-07,
+    "rotY": 270.0,
+    "rotZ": 7.265309136528231e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Ardboy",
+   "carpeta": "Ardboy__16",
+   "transform_mesa": {
+    "posX": 39.25,
+    "posY": 0.8119456171989441,
+    "posZ": 10.720000267028809,
+    "rotX": -1.1853830983454827e-07,
+    "rotY": 270.0,
+    "rotZ": -1.1288963150946074e-06,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Brute",
+   "carpeta": "Brute__17",
+   "transform_mesa": {
+    "posX": 37.249996185302734,
+    "posY": 0.8119461536407471,
+    "posZ": -7.680000305175781,
+    "rotX": -0.0001682012079982087,
+    "rotY": 270.0,
+    "rotZ": -7.797437865519896e-05,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Brute Rager",
+   "carpeta": "Brute Rager__18",
+   "transform_mesa": {
+    "posX": 38.0,
+    "posY": 0.8119463324546814,
+    "posZ": -4.800000190734863,
+    "rotX": -0.00016991262964438647,
+    "rotY": 269.9999084472656,
+    "rotZ": -7.955504406709224e-05,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Ardboy",
+   "carpeta": "Ardboy__19",
+   "transform_mesa": {
+    "posX": 35.5,
+    "posY": 0.8119456768035889,
+    "posZ": 10.720000267028809,
+    "rotX": 4.4244839614293596e-07,
+    "rotY": 270.0,
+    "rotZ": -2.4290091005241266e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  }
+ ],
+ "cartas": [
+  {
+   "archivo": "carta01.png",
+   "transform_mesa": {
+    "posX": 48.5,
+    "posY": 0.8119454383850098,
+    "posZ": -6.239999771118164,
+    "rotX": 8.390927774826196e-08,
+    "rotY": 270.0,
+    "rotZ": 2.576792645925252e-08,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta02.png",
+   "transform_mesa": {
+    "posX": 44.0,
+    "posY": 0.8119454383850098,
+    "posZ": -9.359999656677246,
+    "rotX": -1.3327657200079557e-07,
+    "rotY": 270.0,
+    "rotZ": -2.9572804649546924e-08,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta03.png",
+   "transform_mesa": {
+    "posX": 44.0,
+    "posY": 0.8119454383850098,
+    "posZ": -3.1200003623962402,
+    "rotX": -2.1754449619493244e-07,
+    "rotY": 270.0,
+    "rotZ": 6.723844592215755e-09,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta04.png",
+   "transform_mesa": {
+    "posX": 44.0,
+    "posY": 0.8119454979896545,
+    "posZ": 3.119999885559082,
+    "rotX": -1.7922003436865452e-08,
+    "rotY": 270.0,
+    "rotZ": -1.0466290945032597e-07,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta05.jpg",
+   "transform_mesa": {
+    "posX": 48.5,
+    "posY": 0.8119453191757202,
+    "posZ": 8.184209754347194e-09,
+    "rotX": -1.2198603371871286e-07,
+    "rotY": 270.0002136230469,
+    "rotZ": -1.6407378211624746e-07,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta06.png",
+   "transform_mesa": {
+    "posX": 44.0,
+    "posY": 0.8119454383850098,
+    "posZ": 9.359999656677246,
+    "rotX": -1.4123214953087881e-07,
+    "rotY": 270.0,
+    "rotZ": -1.4531755354596498e-08,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta07.png",
+   "transform_mesa": {
+    "posX": 48.496700286865234,
+    "posY": 0.8119454979896545,
+    "posZ": 6.239400386810303,
+    "rotX": -1.15452280624595e-07,
+    "rotY": 270.0,
+    "rotZ": -3.1915639908675075e-08,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  }
+ ]
+}
