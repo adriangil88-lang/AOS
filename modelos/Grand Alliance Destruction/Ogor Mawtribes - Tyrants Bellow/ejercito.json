@@ -1,0 +1,330 @@
+{
+ "ejercito": "Ogor Mawtribes - Tyrant's Bellow",
+ "alianza": "Grand Alliance Destruction",
+ "modelos": [
+  {
+   "nombre": "Leadbelcher",
+   "carpeta": "Leadbelcher__01",
+   "transform_mesa": {
+    "posX": 38.5,
+    "posY": 0.8119465112686157,
+    "posZ": 9.960000038146973,
+    "rotX": -0.0002569803618825972,
+    "rotY": 269.99957275390625,
+    "rotZ": -0.0001178611782961525,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Ogor Glutton",
+   "carpeta": "Ogor Glutton__02",
+   "transform_mesa": {
+    "posX": 37.25,
+    "posY": 0.8119462132453918,
+    "posZ": 7.919999599456787,
+    "rotX": -0.00023095510550774634,
+    "rotY": 269.9986877441406,
+    "rotZ": -0.00010068222763948143,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Ogor Glutton",
+   "carpeta": "Ogor Glutton__03",
+   "transform_mesa": {
+    "posX": 39.75,
+    "posY": 0.8119462132453918,
+    "posZ": 7.919999599456787,
+    "rotX": -0.00022968540724832565,
+    "rotY": 269.99969482421875,
+    "rotZ": -0.0001000462070805952,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Ogor Glutton",
+   "carpeta": "Ogor Glutton__04",
+   "transform_mesa": {
+    "posX": 39.75,
+    "posY": 0.8119461536407471,
+    "posZ": 4.559999465942383,
+    "rotX": -0.00023050753225106746,
+    "rotY": 269.9981689453125,
+    "rotZ": -0.0001014137378660962,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Leadbelcher",
+   "carpeta": "Leadbelcher__05",
+   "transform_mesa": {
+    "posX": 38.5,
+    "posY": 0.8119465112686157,
+    "posZ": 15.0,
+    "rotX": -0.00024581130128353834,
+    "rotY": 270.00006103515625,
+    "rotZ": -0.00011251139949308708,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Leadbelcher",
+   "carpeta": "Leadbelcher__06",
+   "transform_mesa": {
+    "posX": 38.5,
+    "posY": 0.8119462132453918,
+    "posZ": 11.640000343322754,
+    "rotX": -0.000247883697738871,
+    "rotY": 270.0028991699219,
+    "rotZ": -0.00011371081927791238,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Ogor Glutton",
+   "carpeta": "Ogor Glutton__07",
+   "transform_mesa": {
+    "posX": 37.25,
+    "posY": 0.8119460940361023,
+    "posZ": 6.239999771118164,
+    "rotX": -0.0001792838011169806,
+    "rotY": 269.9966125488281,
+    "rotZ": -8.423891267739236e-05,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Mournfang Pack",
+   "carpeta": "Mournfang Pack__08",
+   "transform_mesa": {
+    "posX": 38.5,
+    "posY": 0.8108190298080444,
+    "posZ": -5.169997215270996,
+    "rotX": 0.005652241874486208,
+    "rotY": 270.0010986328125,
+    "rotZ": 0.0788412019610405,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Leadbelcher",
+   "carpeta": "Leadbelcher__09",
+   "transform_mesa": {
+    "posX": 38.499996185302734,
+    "posY": 0.8119465708732605,
+    "posZ": 13.319999694824219,
+    "rotX": -0.0002527512260712683,
+    "rotY": 270.0,
+    "rotZ": -0.00011609384819166735,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Ironblaster",
+   "carpeta": "Ironblaster__10",
+   "transform_mesa": {
+    "posX": 38.499996185302734,
+    "posY": 0.8117174506187439,
+    "posZ": -12.480000495910645,
+    "rotX": -0.0006940275197848678,
+    "rotY": 270.0032958984375,
+    "rotZ": 0.00358534324914217,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Mournfang Pack",
+   "carpeta": "Mournfang Pack__11",
+   "transform_mesa": {
+    "posX": 38.5,
+    "posY": 0.811164379119873,
+    "posZ": -7.310004234313965,
+    "rotX": 0.023985417559742928,
+    "rotY": 269.999755859375,
+    "rotZ": 359.9256286621094,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Ogor Glutton",
+   "carpeta": "Ogor Glutton__12",
+   "transform_mesa": {
+    "posX": 39.75,
+    "posY": 0.8119462132453918,
+    "posZ": 6.239999294281006,
+    "rotX": -0.00022925547091290355,
+    "rotY": 270.0,
+    "rotZ": -9.987755038309842e-05,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Tyrant",
+   "carpeta": "Tyrant__13",
+   "transform_mesa": {
+    "posX": 38.5,
+    "posY": 0.8119459748268127,
+    "posZ": -6.875609415146755e-09,
+    "rotX": 0.0001487455883761868,
+    "rotY": 270.0008544921875,
+    "rotZ": 6.782895070500672e-05,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Ogor Glutton",
+   "carpeta": "Ogor Glutton__14",
+   "transform_mesa": {
+    "posX": 37.25,
+    "posY": 0.8119462728500366,
+    "posZ": 4.559999465942383,
+    "rotX": -0.00024122634204104543,
+    "rotY": 269.99615478515625,
+    "rotZ": -0.00011097441893070936,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  }
+ ],
+ "cartas": [
+  {
+   "archivo": "carta01.png",
+   "transform_mesa": {
+    "posX": 48.5,
+    "posY": 0.8119454383850098,
+    "posZ": -6.239999771118164,
+    "rotX": 8.223447167665654e-08,
+    "rotY": 270.0,
+    "rotZ": 1.4720638930043606e-08,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta02.png",
+   "transform_mesa": {
+    "posX": 48.5,
+    "posY": 0.8119454383850098,
+    "posZ": 6.239999771118164,
+    "rotX": -9.622433339018244e-08,
+    "rotY": 270.0,
+    "rotZ": -9.55341761255113e-08,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta03.jpg",
+   "transform_mesa": {
+    "posX": 48.5,
+    "posY": 0.8119454979896545,
+    "posZ": -4.240607154315512e-07,
+    "rotX": -9.381719223711116e-08,
+    "rotY": 269.98590087890625,
+    "rotZ": -2.3930077919231962e-09,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta04.png",
+   "transform_mesa": {
+    "posX": 44.0,
+    "posY": 0.8119454383850098,
+    "posZ": 6.239999771118164,
+    "rotX": -6.426068210885205e-08,
+    "rotY": 270.0,
+    "rotZ": -8.045693000724441e-09,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta05.png",
+   "transform_mesa": {
+    "posX": 44.0,
+    "posY": 0.8119454979896545,
+    "posZ": -3.1329022931458894e-08,
+    "rotX": -3.922962932279006e-08,
+    "rotY": 270.0,
+    "rotZ": 7.255498957192685e-08,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta06.png",
+   "transform_mesa": {
+    "posX": 44.0,
+    "posY": 0.8119453191757202,
+    "posZ": -12.479999542236328,
+    "rotX": 4.85309143982704e-08,
+    "rotY": 269.99993896484375,
+    "rotZ": -3.505342860421479e-08,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta07.png",
+   "transform_mesa": {
+    "posX": 44.0,
+    "posY": 0.8119453191757202,
+    "posZ": -6.239999771118164,
+    "rotX": 1.810392546985895e-07,
+    "rotY": 270.00006103515625,
+    "rotZ": -1.2242209379564883e-07,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta08.png",
+   "transform_mesa": {
+    "posX": 44.0,
+    "posY": 0.8119453191757202,
+    "posZ": 12.479999542236328,
+    "rotX": 2.2590786130649576e-08,
+    "rotY": 270.00006103515625,
+    "rotZ": 1.0271119066374013e-07,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  }
+ ]
+}
