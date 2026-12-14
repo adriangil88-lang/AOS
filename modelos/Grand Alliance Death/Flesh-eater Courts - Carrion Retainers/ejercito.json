@@ -1,0 +1,331 @@
+{
+ "ejercito": "Flesh-eater Courts - Carrion Retainers",
+ "alianza": "Grand Alliance Death",
+ "modelos": [
+  {
+   "nombre": "Cryptguard",
+   "carpeta": "Cryptguard__01",
+   "transform_mesa": {
+    "posX": 39.55000305175781,
+    "posY": 0.81194669008255,
+    "posZ": 9.359999656677246,
+    "rotX": 0.0003258683136664331,
+    "rotY": 270.0,
+    "rotZ": -0.00013094543828628957,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Morbheg Knight",
+   "carpeta": "Morbheg Knight__02",
+   "transform_mesa": {
+    "posX": 39.0,
+    "posY": 0.8111470937728882,
+    "posZ": -3.1199984550476074,
+    "rotX": 0.03307141736149788,
+    "rotY": 269.9989929199219,
+    "rotZ": 0.05519987270236015,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Cryptguard",
+   "carpeta": "Cryptguard__03",
+   "transform_mesa": {
+    "posX": 38.45000076293945,
+    "posY": 0.8119449615478516,
+    "posZ": 9.359999656677246,
+    "rotX": 2.4958994799817447e-06,
+    "rotY": 269.99981689453125,
+    "rotZ": 1.7448022617827519e-06,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Morbheg Knight",
+   "carpeta": "Morbheg Knight__04",
+   "transform_mesa": {
+    "posX": 38.999996185302734,
+    "posY": 0.8112246990203857,
+    "posZ": -4.880001544952393,
+    "rotX": 0.025248585268855095,
+    "rotY": 270.00421142578125,
+    "rotZ": 0.005946964491158724,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Cryptguard",
+   "carpeta": "Cryptguard__05",
+   "transform_mesa": {
+    "posX": 38.45000076293945,
+    "posY": 0.8119463324546814,
+    "posZ": 10.460000038146973,
+    "rotX": 0.0003280598612036556,
+    "rotY": 270.0,
+    "rotZ": -0.00012956096907146275,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Cryptguard",
+   "carpeta": "Cryptguard__06",
+   "transform_mesa": {
+    "posX": 38.45000076293945,
+    "posY": 0.8119463920593262,
+    "posZ": 8.260001182556152,
+    "rotX": 0.000343656400218606,
+    "rotY": 270.0000305175781,
+    "rotZ": -0.00012539711315184832,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Cryptguard",
+   "carpeta": "Cryptguard__07",
+   "transform_mesa": {
+    "posX": 38.45000076293945,
+    "posY": 0.811945915222168,
+    "posZ": 7.159999370574951,
+    "rotX": 0.00032005360117182136,
+    "rotY": 270.00006103515625,
+    "rotZ": -0.00013193550694268197,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Cryptguard",
+   "carpeta": "Cryptguard__01",
+   "transform_mesa": {
+    "posX": 39.55000305175781,
+    "posY": 0.8119462132453918,
+    "posZ": 7.160000324249268,
+    "rotX": 0.0003306504513602704,
+    "rotY": 270.00006103515625,
+    "rotZ": -0.00012675450125243515,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Cryptguard",
+   "carpeta": "Cryptguard__01",
+   "transform_mesa": {
+    "posX": 39.55000305175781,
+    "posY": 0.81194669008255,
+    "posZ": 11.5600004196167,
+    "rotX": 0.00032708869548514485,
+    "rotY": 270.0,
+    "rotZ": -0.0001317939313594252,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Abhorrant Archregent",
+   "carpeta": "Abhorrant Archregent__08",
+   "transform_mesa": {
+    "posX": 38.999996185302734,
+    "posY": 0.8119469881057739,
+    "posZ": 3.120000123977661,
+    "rotX": -0.0002612551616039127,
+    "rotY": 270.0,
+    "rotZ": -0.00011574707605177537,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Varghulf Courtier",
+   "carpeta": "Varghulf Courtier__09",
+   "transform_mesa": {
+    "posX": 38.99999237060547,
+    "posY": 0.8108474612236023,
+    "posZ": -9.35998821258545,
+    "rotX": 0.004017490427941084,
+    "rotY": 224.99916076660156,
+    "rotZ": 359.94342041015625,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Morbheg Knight",
+   "carpeta": "Morbheg Knight__10",
+   "transform_mesa": {
+    "posX": 39.0,
+    "posY": 0.8112251162528992,
+    "posZ": -1.3600008487701416,
+    "rotX": 0.025383444502949715,
+    "rotY": 270.00018310546875,
+    "rotZ": 0.0038376720622181892,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Cryptguard",
+   "carpeta": "Cryptguard__11",
+   "transform_mesa": {
+    "posX": 39.54999923706055,
+    "posY": 0.8119463324546814,
+    "posZ": 10.460000991821289,
+    "rotX": 0.0003182418877258897,
+    "rotY": 270.0,
+    "rotZ": -0.00013019947800785303,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Cryptguard",
+   "carpeta": "Cryptguard__12",
+   "transform_mesa": {
+    "posX": 38.45000076293945,
+    "posY": 0.8119460344314575,
+    "posZ": 11.5600004196167,
+    "rotX": 0.00032533667399547994,
+    "rotY": 269.9997863769531,
+    "rotZ": -0.0001291830703848973,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Cryptguard",
+   "carpeta": "Cryptguard__13",
+   "transform_mesa": {
+    "posX": 39.55000305175781,
+    "posY": 0.8119463920593262,
+    "posZ": 8.260000228881836,
+    "rotX": 0.00034257577499374747,
+    "rotY": 270.0000305175781,
+    "rotZ": -0.0001264756720047444,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  }
+ ],
+ "cartas": [
+  {
+   "archivo": "carta01.png",
+   "transform_mesa": {
+    "posX": 44.0,
+    "posY": 0.8119454383850098,
+    "posZ": -9.359999656677246,
+    "rotX": -2.7107918754154525e-07,
+    "rotY": 270.0,
+    "rotZ": -1.1686565493107537e-08,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta02.png",
+   "transform_mesa": {
+    "posX": 48.5,
+    "posY": 0.8119454383850098,
+    "posZ": 6.239999771118164,
+    "rotX": -7.18316854886325e-08,
+    "rotY": 270.0,
+    "rotZ": 1.3782916141735768e-07,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta03.png",
+   "transform_mesa": {
+    "posX": 44.0,
+    "posY": 0.8119454383850098,
+    "posZ": -3.120000123977661,
+    "rotX": -9.931154210107707e-08,
+    "rotY": 270.0,
+    "rotZ": 3.5583457957955034e-08,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta04.png",
+   "transform_mesa": {
+    "posX": 48.5,
+    "posY": 0.8119454383850098,
+    "posZ": -6.239999771118164,
+    "rotX": -1.6761450183366833e-07,
+    "rotY": 270.0,
+    "rotZ": -7.900383280912138e-08,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta05.png",
+   "transform_mesa": {
+    "posX": 44.0,
+    "posY": 0.8119454383850098,
+    "posZ": 9.359999656677246,
+    "rotX": -1.1208476990987037e-07,
+    "rotY": 270.0,
+    "rotZ": 1.1791011900186277e-07,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta06.png",
+   "transform_mesa": {
+    "posX": 44.0,
+    "posY": 0.8119454979896545,
+    "posZ": 3.119999885559082,
+    "rotX": -1.5989874313504515e-08,
+    "rotY": 270.0,
+    "rotZ": -4.187866764482351e-08,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta07.jpg",
+   "transform_mesa": {
+    "posX": 48.5,
+    "posY": 0.8119454979896545,
+    "posZ": -3.100531387190131e-08,
+    "rotX": -4.56775985924196e-08,
+    "rotY": 270.0,
+    "rotZ": 7.9496494720388e-08,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  }
+ ]
+}
