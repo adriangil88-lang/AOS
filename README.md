@@ -2,7 +2,7 @@
 
 Mod de Tabletop Simulator **Age of Sigmar Spearhead** (magik930, Steam Workshop 3352713596, v14.2.2). Cada ejército es una bolsa del mod; los conteos incluyen todo lo que hay dentro de las bolsas.
 
-**55 ejércitos · 1045 miniaturas · 15 tokens de miniatura** (los tokens no se suman a las miniaturas).
+**55 ejércitos (los 55 ya renderizados en 4K) · 1045 miniaturas · 15 tokens de miniatura** (los tokens no se suman a las miniaturas).
 
 | Ejército | Miniaturas | Tipos de unidad | Tokens | Render |
 |---|---:|---:|---:|---|
