@@ -1,0 +1,406 @@
+{
+ "ejercito": "Hedonites of Slaanesh - Blades of the Lurid Dream",
+ "alianza": "Grand Alliance Chaos",
+ "modelos": [
+  {
+   "nombre": "Slickblade Seeker",
+   "carpeta": "Slickblade Seeker__01",
+   "transform_mesa": {
+    "posX": 70.05500030517578,
+    "posY": 0.6269090175628662,
+    "posZ": -19.94499969482422,
+    "rotX": 0.026126138865947723,
+    "rotY": 270.00030517578125,
+    "rotZ": 359.9922790527344,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Slaangor Fiendblood",
+   "carpeta": "Slaangor Fiendblood__02",
+   "transform_mesa": {
+    "posX": 70.05500030517578,
+    "posY": 0.6269090175628662,
+    "posZ": -19.94499969482422,
+    "rotX": -0.0002331090217921883,
+    "rotY": 269.999755859375,
+    "rotZ": -0.00010047895193565637,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Blissbarb Archer",
+   "carpeta": "Blissbarb Archer__03",
+   "transform_mesa": {
+    "posX": 70.05500030517578,
+    "posY": 0.6269090175628662,
+    "posZ": -19.94499969482422,
+    "rotX": 8.337480039699585e-07,
+    "rotY": 270.0,
+    "rotZ": -9.245402452506823e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Blissbarb Archer",
+   "carpeta": "Blissbarb Archer__04",
+   "transform_mesa": {
+    "posX": 70.05500030517578,
+    "posY": 0.6269090175628662,
+    "posZ": -19.94499969482422,
+    "rotX": 6.114079553753982e-08,
+    "rotY": 270.0000915527344,
+    "rotZ": 8.611507951172825e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Blissbarb Archer",
+   "carpeta": "Blissbarb Archer__03",
+   "transform_mesa": {
+    "posX": 70.05500030517578,
+    "posY": 0.6269090175628662,
+    "posZ": -19.94499969482422,
+    "rotX": 3.6346813203635975e-07,
+    "rotY": 270.0,
+    "rotZ": 8.161671871675935e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Blissbarb Archer",
+   "carpeta": "Blissbarb Archer__03",
+   "transform_mesa": {
+    "posX": 70.05500030517578,
+    "posY": 0.6269090175628662,
+    "posZ": -19.94499969482422,
+    "rotX": 3.3136473120976007e-07,
+    "rotY": 270.0,
+    "rotZ": 1.3467432609104435e-06,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Blissbarb Archer",
+   "carpeta": "Blissbarb Archer__03",
+   "transform_mesa": {
+    "posX": 70.05500030517578,
+    "posY": 0.6269090175628662,
+    "posZ": -19.94499969482422,
+    "rotX": 2.3692003026098973e-07,
+    "rotY": 270.0,
+    "rotZ": 9.917961278915755e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Blissbarb Archer",
+   "carpeta": "Blissbarb Archer__03",
+   "transform_mesa": {
+    "posX": 70.05500030517578,
+    "posY": 0.6269090175628662,
+    "posZ": -19.94499969482422,
+    "rotX": 3.3859606674013776e-07,
+    "rotY": 270.0,
+    "rotZ": 1.0404577324152342e-06,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Slickblade Seeker",
+   "carpeta": "Slickblade Seeker__05",
+   "transform_mesa": {
+    "posX": 70.05500030517578,
+    "posY": 0.6269090175628662,
+    "posZ": -19.94499969482422,
+    "rotX": 0.026623547077178955,
+    "rotY": 270.0000915527344,
+    "rotZ": 359.98455810546875,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Slickblade Seeker",
+   "carpeta": "Slickblade Seeker__01",
+   "transform_mesa": {
+    "posX": 70.05500030517578,
+    "posY": 0.6269090175628662,
+    "posZ": -19.94499969482422,
+    "rotX": 0.026125989854335785,
+    "rotY": 270.00048828125,
+    "rotZ": 359.9922790527344,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Blissbarb Homonculus",
+   "carpeta": "Blissbarb Homonculus__06",
+   "transform_mesa": {
+    "posX": 70.05500030517578,
+    "posY": 0.6269090175628662,
+    "posZ": -19.94499969482422,
+    "rotX": 0.00026431286823935807,
+    "rotY": 269.99981689453125,
+    "rotZ": -9.58110686042346e-05,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Slaangor Fiendblood w/ Gilded Weapon",
+   "carpeta": "Slaangor Fiendblood w Gilded Weapon__07",
+   "transform_mesa": {
+    "posX": 70.05500030517578,
+    "posY": 0.6269090175628662,
+    "posZ": -19.94499969482422,
+    "rotX": -0.00023265581694431603,
+    "rotY": 269.99993896484375,
+    "rotZ": -0.00010077208571601659,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Slaangor Fiendblood",
+   "carpeta": "Slaangor Fiendblood__08",
+   "transform_mesa": {
+    "posX": 70.05500030517578,
+    "posY": 0.6269090175628662,
+    "posZ": -19.94499969482422,
+    "rotX": -0.00023248654906637967,
+    "rotY": 270.0003967285156,
+    "rotZ": -0.00010017805470852181,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Blissbarb Archer",
+   "carpeta": "Blissbarb Archer__03",
+   "transform_mesa": {
+    "posX": 70.05500030517578,
+    "posY": 0.6269090175628662,
+    "posZ": -19.94499969482422,
+    "rotX": 4.029087392609654e-07,
+    "rotY": 270.0,
+    "rotZ": 8.816681997814158e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Slickblade Seeker",
+   "carpeta": "Slickblade Seeker__05",
+   "transform_mesa": {
+    "posX": 70.05500030517578,
+    "posY": 0.6269090175628662,
+    "posZ": -19.94499969482422,
+    "rotX": 0.0268988236784935,
+    "rotY": 270.0002136230469,
+    "rotZ": 0.0436762198805809,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Blissbarb Archer",
+   "carpeta": "Blissbarb Archer__03",
+   "transform_mesa": {
+    "posX": 70.05500030517578,
+    "posY": 0.6269090175628662,
+    "posZ": -19.94499969482422,
+    "rotX": 6.378752459568204e-08,
+    "rotY": 270.0,
+    "rotZ": 1.1838682212328422e-06,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Blissbarb Archer",
+   "carpeta": "Blissbarb Archer__04",
+   "transform_mesa": {
+    "posX": 70.05500030517578,
+    "posY": 0.6269090175628662,
+    "posZ": -19.94499969482422,
+    "rotX": 1.7795031226341962e-07,
+    "rotY": 270.0,
+    "rotZ": 9.96342009784712e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Slickblade Seeker",
+   "carpeta": "Slickblade Seeker__09",
+   "transform_mesa": {
+    "posX": 70.05500030517578,
+    "posY": 0.6269090175628662,
+    "posZ": -19.94499969482422,
+    "rotX": 0.0261240117251873,
+    "rotY": 269.9999084472656,
+    "rotZ": 359.9923095703125,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Blissbarb Archer",
+   "carpeta": "Blissbarb Archer__03",
+   "transform_mesa": {
+    "posX": 70.05500030517578,
+    "posY": 0.6269090175628662,
+    "posZ": -19.94499969482422,
+    "rotX": 3.65605302476979e-07,
+    "rotY": 270.0,
+    "rotZ": 9.399010423294385e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Shardspeaker of Slaanesh",
+   "carpeta": "Shardspeaker of Slaanesh__10",
+   "transform_mesa": {
+    "posX": 70.05500030517578,
+    "posY": 0.6269090175628662,
+    "posZ": -19.94499969482422,
+    "rotX": -6.617472081416054e-07,
+    "rotY": 270.0006103515625,
+    "rotZ": 6.261688554332068e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  }
+ ],
+ "cartas": [
+  {
+   "archivo": "carta01.jpg",
+   "transform_mesa": {
+    "posX": 70.05500030517578,
+    "posY": 0.6269090175628662,
+    "posZ": -19.94499969482422,
+    "rotX": -1.6462503538150486e-07,
+    "rotY": 270.00006103515625,
+    "rotZ": -1.89871826705712e-07,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta02.png",
+   "transform_mesa": {
+    "posX": 70.05500030517578,
+    "posY": 0.6269090175628662,
+    "posZ": -19.94499969482422,
+    "rotX": -2.243281329583624e-07,
+    "rotY": 270.0,
+    "rotZ": -5.718106166341386e-08,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta03.png",
+   "transform_mesa": {
+    "posX": 70.05500030517578,
+    "posY": 0.6269090175628662,
+    "posZ": -19.94499969482422,
+    "rotX": -1.1814766054385473e-07,
+    "rotY": 270.0,
+    "rotZ": 8.677381657662409e-08,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta04.jpg",
+   "transform_mesa": {
+    "posX": 70.05500030517578,
+    "posY": 0.6269090175628662,
+    "posZ": -19.94499969482422,
+    "rotX": -7.654837475001841e-08,
+    "rotY": 270.0,
+    "rotZ": -4.915164941721173e-10,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta05.png",
+   "transform_mesa": {
+    "posX": 70.05500030517578,
+    "posY": 0.6269090175628662,
+    "posZ": -19.94499969482422,
+    "rotX": -1.4123214953087881e-07,
+    "rotY": 270.0,
+    "rotZ": -1.4531755354596498e-08,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta06.png",
+   "transform_mesa": {
+    "posX": 70.05500030517578,
+    "posY": 0.6269090175628662,
+    "posZ": -19.94499969482422,
+    "rotX": -1.7922003436865452e-08,
+    "rotY": 270.0,
+    "rotZ": -1.0466290945032597e-07,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta07.png",
+   "transform_mesa": {
+    "posX": 70.05500030517578,
+    "posY": 0.6269090175628662,
+    "posZ": -19.94499969482422,
+    "rotX": -2.21111477571867e-07,
+    "rotY": 270.0,
+    "rotZ": -2.3517578995324584e-08,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  }
+ ]
+}
