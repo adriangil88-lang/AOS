@@ -1,0 +1,361 @@
+{
+ "ejercito": "Idoneth Deepkin - Akhelian Tide Guard",
+ "alianza": "Grand Alliance Order",
+ "modelos": [
+  {
+   "nombre": "Namarti Reaver",
+   "carpeta": "Namarti Reaver__01",
+   "transform_mesa": {
+    "posX": 34.68000030517578,
+    "posY": 0.8119451999664307,
+    "posZ": -6.639999866485596,
+    "rotX": 9.204499633597152e-07,
+    "rotY": 270.0000915527344,
+    "rotZ": 2.0089315455606993e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Akhelian King",
+   "carpeta": "Akhelian King__02",
+   "transform_mesa": {
+    "posX": 34.000003814697266,
+    "posY": 0.8112852573394775,
+    "posZ": 9.359997749328613,
+    "rotX": 359.9725036621094,
+    "rotY": 269.99993896484375,
+    "rotZ": -0.001810766407288611,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Akhelian Morrsarr Guard",
+   "carpeta": "Akhelian Morrsarr Guard__03",
+   "transform_mesa": {
+    "posX": 34.000091552734375,
+    "posY": 0.8111167550086975,
+    "posZ": 1.6405951976776123,
+    "rotX": 0.037748172879219055,
+    "rotY": 269.9955749511719,
+    "rotZ": 359.97271728515625,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Namarti Reaver",
+   "carpeta": "Namarti Reaver__04",
+   "transform_mesa": {
+    "posX": 34.68000030517578,
+    "posY": 0.8119450211524963,
+    "posZ": -10.720000267028809,
+    "rotX": -7.185281702959401e-08,
+    "rotY": 270.00006103515625,
+    "rotZ": 3.047286440960306e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Akhelian Morrsarr Guard",
+   "carpeta": "Akhelian Morrsarr Guard__05",
+   "transform_mesa": {
+    "posX": 34.0,
+    "posY": 0.8113003373146057,
+    "posZ": 3.120299816131592,
+    "rotX": 0.03008207120001316,
+    "rotY": 270.00140380859375,
+    "rotZ": 0.017782630398869514,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Namarti Reaver",
+   "carpeta": "Namarti Reaver__06",
+   "transform_mesa": {
+    "posX": 33.31999969482422,
+    "posY": 0.8119449615478516,
+    "posZ": -12.080300331115723,
+    "rotX": 8.544192269255291e-07,
+    "rotY": 269.99993896484375,
+    "rotZ": -2.4009884214137855e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Namarti Reaver",
+   "carpeta": "Namarti Reaver__07",
+   "transform_mesa": {
+    "posX": 33.31999969482422,
+    "posY": 0.8119455575942993,
+    "posZ": -8.0,
+    "rotX": 1.008736830954149e-06,
+    "rotY": 270.0,
+    "rotZ": -8.60756927067996e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Namarti Reaver",
+   "carpeta": "Namarti Reaver__08",
+   "transform_mesa": {
+    "posX": 33.31999969482422,
+    "posY": 0.8119449615478516,
+    "posZ": -10.720000267028809,
+    "rotX": 3.5509830809132836e-07,
+    "rotY": 269.99993896484375,
+    "rotZ": -1.2559466995298862e-06,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Namarti Reaver",
+   "carpeta": "Namarti Reaver__09",
+   "transform_mesa": {
+    "posX": 33.31999969482422,
+    "posY": 0.8119456768035889,
+    "posZ": -9.359999656677246,
+    "rotX": -6.931011142796706e-08,
+    "rotY": 270.0,
+    "rotZ": 1.7428851251111155e-08,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Akhelian Ishlaen Guard",
+   "carpeta": "Akhelian Ishlaen Guard__10",
+   "transform_mesa": {
+    "posX": 34.000003814697266,
+    "posY": 0.8113011717796326,
+    "posZ": -1.6400035619735718,
+    "rotX": 0.03343573585152626,
+    "rotY": 270.0001220703125,
+    "rotZ": 359.92626953125,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Akhelian Ishlaen Guard",
+   "carpeta": "Akhelian Ishlaen Guard__11",
+   "transform_mesa": {
+    "posX": 34.0,
+    "posY": 0.8112883567810059,
+    "posZ": -3.119994640350342,
+    "rotX": 0.03262442722916603,
+    "rotY": 270.00006103515625,
+    "rotZ": 359.9880676269531,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Namarti Reaver",
+   "carpeta": "Namarti Reaver__12",
+   "transform_mesa": {
+    "posX": 34.68000030517578,
+    "posY": 0.8119449615478516,
+    "posZ": -8.0,
+    "rotX": 9.502965099272842e-07,
+    "rotY": 270.00006103515625,
+    "rotZ": 7.848581162761548e-08,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Akhelian Morrsarr Guard",
+   "carpeta": "Akhelian Morrsarr Guard__13",
+   "transform_mesa": {
+    "posX": 34.0,
+    "posY": 0.811301589012146,
+    "posZ": 4.600296497344971,
+    "rotX": 0.033447831869125366,
+    "rotY": 270.001220703125,
+    "rotZ": 359.9261474609375,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Akhelian Ishlaen Guard",
+   "carpeta": "Akhelian Ishlaen Guard__14",
+   "transform_mesa": {
+    "posX": 34.0,
+    "posY": 0.8112993836402893,
+    "posZ": -4.600000381469727,
+    "rotX": 0.029804427176713943,
+    "rotY": 270.00006103515625,
+    "rotZ": 0.013676884584128857,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Namarti Reaver",
+   "carpeta": "Namarti Reaver__15",
+   "transform_mesa": {
+    "posX": 34.68000030517578,
+    "posY": 0.8119451999664307,
+    "posZ": -12.080300331115723,
+    "rotX": -4.4662834852715605e-07,
+    "rotY": 270.0,
+    "rotZ": 3.469927492005809e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Namarti Reaver",
+   "carpeta": "Namarti Reaver__16",
+   "transform_mesa": {
+    "posX": 34.68000030517578,
+    "posY": 0.8119451403617859,
+    "posZ": -9.359999656677246,
+    "rotX": 6.771460903109983e-07,
+    "rotY": 269.99993896484375,
+    "rotZ": -7.048971895073919e-08,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Namarti Reaver",
+   "carpeta": "Namarti Reaver__17",
+   "transform_mesa": {
+    "posX": 33.31999969482422,
+    "posY": 0.8119449615478516,
+    "posZ": -6.639999866485596,
+    "rotX": 7.390871701318247e-07,
+    "rotY": 270.0002136230469,
+    "rotZ": -2.019964711053035e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  }
+ ],
+ "cartas": [
+  {
+   "archivo": "carta01.png",
+   "transform_mesa": {
+    "posX": 40.0,
+    "posY": 0.8119454979896545,
+    "posZ": 9.359999656677246,
+    "rotX": 1.0741391065494099e-07,
+    "rotY": 270.0,
+    "rotZ": 6.943092767386361e-09,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta02.png",
+   "transform_mesa": {
+    "posX": 44.5,
+    "posY": 0.8119454383850098,
+    "posZ": 6.239999771118164,
+    "rotX": -3.321531139022227e-08,
+    "rotY": 270.0,
+    "rotZ": 2.2248954678616428e-08,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta03.png",
+   "transform_mesa": {
+    "posX": 40.0,
+    "posY": 0.8119453191757202,
+    "posZ": 3.119999885559082,
+    "rotX": -3.377546136107412e-07,
+    "rotY": 270.00006103515625,
+    "rotZ": -1.2610912847321742e-07,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta04.png",
+   "transform_mesa": {
+    "posX": 44.5,
+    "posY": 0.8119454383850098,
+    "posZ": -6.239999771118164,
+    "rotX": -2.7975022476312006e-07,
+    "rotY": 270.0,
+    "rotZ": -3.407733828453274e-08,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta05.png",
+   "transform_mesa": {
+    "posX": 40.0,
+    "posY": 0.8119454383850098,
+    "posZ": -9.359999656677246,
+    "rotX": -2.1096799684983125e-07,
+    "rotY": 270.0,
+    "rotZ": -1.4157951255810985e-08,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta06.png",
+   "transform_mesa": {
+    "posX": 40.0,
+    "posY": 0.8119453191757202,
+    "posZ": -3.120000123977661,
+    "rotX": 1.735461374607894e-08,
+    "rotY": 270.00006103515625,
+    "rotZ": 1.4744711052117054e-07,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta07.jpg",
+   "transform_mesa": {
+    "posX": 44.5,
+    "posY": 0.8119454383850098,
+    "posZ": -8.21125780703369e-08,
+    "rotX": -8.4590034532539e-08,
+    "rotY": 270.0,
+    "rotZ": 7.31105913587271e-08,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  }
+ ]
+}
