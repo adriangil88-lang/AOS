@@ -1,0 +1,361 @@
+{
+ "ejercito": "Cities of Sigmar - Castelite Company",
+ "alianza": "Grand Alliance Order",
+ "modelos": [
+  {
+   "nombre": "Freeguild Steelhelm",
+   "carpeta": "Freeguild Steelhelm__01",
+   "transform_mesa": {
+    "posX": 43.400001525878906,
+    "posY": 0.811945915222168,
+    "posZ": 5.28000020980835,
+    "rotX": 0.00025792024098336697,
+    "rotY": 269.99993896484375,
+    "rotZ": -9.504546324023977e-05,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Freeguild Cavalier",
+   "carpeta": "Freeguild Cavalier__02",
+   "transform_mesa": {
+    "posX": 45.599998474121094,
+    "posY": 0.8119455575942993,
+    "posZ": -4.679999828338623,
+    "rotX": 3.3600983329051815e-07,
+    "rotY": 270.0,
+    "rotZ": -2.021797911311296e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Freeguild Steelhelm",
+   "carpeta": "Freeguild Steelhelm__03",
+   "transform_mesa": {
+    "posX": 45.599998474121094,
+    "posY": 0.8119460344314575,
+    "posZ": 4.199999809265137,
+    "rotX": 0.00025841922615654767,
+    "rotY": 269.99993896484375,
+    "rotZ": -9.724166011437774e-05,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Freeguild Cavalier",
+   "carpeta": "Freeguild Cavalier__04",
+   "transform_mesa": {
+    "posX": 45.599998474121094,
+    "posY": 0.8119451403617859,
+    "posZ": -1.559999942779541,
+    "rotX": 3.3431720680709986e-07,
+    "rotY": 270.0,
+    "rotZ": -3.331380753479607e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Freeguild Steelhelm",
+   "carpeta": "Freeguild Steelhelm__01",
+   "transform_mesa": {
+    "posX": 43.400001525878906,
+    "posY": 0.8119457364082336,
+    "posZ": 0.9599999785423279,
+    "rotX": 0.00025942313368432224,
+    "rotY": 270.00006103515625,
+    "rotZ": -9.61301993811503e-05,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Freeguild Steelhelm",
+   "carpeta": "Freeguild Steelhelm__01",
+   "transform_mesa": {
+    "posX": 45.599998474121094,
+    "posY": 0.811945915222168,
+    "posZ": 0.9599999785423279,
+    "rotX": 0.00025889446260407567,
+    "rotY": 269.99993896484375,
+    "rotZ": -9.602747741155326e-05,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Freeguild Cavalier",
+   "carpeta": "Freeguild Cavalier__05",
+   "transform_mesa": {
+    "posX": 43.400001525878906,
+    "posY": 0.8119451403617859,
+    "posZ": -2.3399999141693115,
+    "rotX": 3.4850344832193514e-07,
+    "rotY": 270.0,
+    "rotZ": -3.7444411304932146e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Ironweld Great Cannon",
+   "carpeta": "Ironweld Great Cannon__06",
+   "transform_mesa": {
+    "posX": 44.5,
+    "posY": 0.8113206624984741,
+    "posZ": -9.359999656677246,
+    "rotX": 0.0035760842729359865,
+    "rotY": 270.0022888183594,
+    "rotZ": 0.00808072928339243,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Freeguild Steelhelm",
+   "carpeta": "Freeguild Steelhelm__07",
+   "transform_mesa": {
+    "posX": 43.40000534057617,
+    "posY": 0.8119460940361023,
+    "posZ": 3.120000123977661,
+    "rotX": 0.00026351443375460804,
+    "rotY": 270.0,
+    "rotZ": -9.792943455977365e-05,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Freeguild Steelhelm",
+   "carpeta": "Freeguild Steelhelm__01",
+   "transform_mesa": {
+    "posX": 45.599998474121094,
+    "posY": 0.811945915222168,
+    "posZ": 5.28000020980835,
+    "rotX": 0.000261449720710516,
+    "rotY": 269.99993896484375,
+    "rotZ": -9.678006608737633e-05,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Freeguild Cavalier",
+   "carpeta": "Freeguild Cavalier__08",
+   "transform_mesa": {
+    "posX": 43.400001525878906,
+    "posY": 0.8119449615478516,
+    "posZ": -3.9000000953674316,
+    "rotX": 3.2668518201717234e-07,
+    "rotY": 270.0,
+    "rotZ": -4.5049270624986093e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Freeguild Cavalier-Marshal",
+   "carpeta": "Freeguild Cavalier-Marshal__09",
+   "transform_mesa": {
+    "posX": 44.49959945678711,
+    "posY": 0.8119451403617859,
+    "posZ": 9.359999656677246,
+    "rotX": 1.2787712933004514e-07,
+    "rotY": 225.0,
+    "rotZ": 1.2639796764801758e-08,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Freeguild Steelhelm",
+   "carpeta": "Freeguild Steelhelm__01",
+   "transform_mesa": {
+    "posX": 45.599998474121094,
+    "posY": 0.811945915222168,
+    "posZ": 2.0399999618530273,
+    "rotX": 0.0002607060596346855,
+    "rotY": 269.9999084472656,
+    "rotZ": -9.542211046209559e-05,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Freeguild Steelhelm",
+   "carpeta": "Freeguild Steelhelm__07",
+   "transform_mesa": {
+    "posX": 45.60000228881836,
+    "posY": 0.8119460940361023,
+    "posZ": 3.120000123977661,
+    "rotX": 0.0002563509624451399,
+    "rotY": 269.9999694824219,
+    "rotZ": -9.575459989719093e-05,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Freeguild Steelhelm",
+   "carpeta": "Freeguild Steelhelm__03",
+   "transform_mesa": {
+    "posX": 43.400001525878906,
+    "posY": 0.8119457960128784,
+    "posZ": 2.0399999618530273,
+    "rotX": 0.0002598147257231176,
+    "rotY": 269.9910888671875,
+    "rotZ": -9.573082934366539e-05,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Freeguild Steelhelm",
+   "carpeta": "Freeguild Steelhelm__01",
+   "transform_mesa": {
+    "posX": 43.400001525878906,
+    "posY": 0.811945915222168,
+    "posZ": 4.200000286102295,
+    "rotX": 0.00025399503647349775,
+    "rotY": 269.9998779296875,
+    "rotZ": -9.684705582913011e-05,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Freeguild Cavalier",
+   "carpeta": "Freeguild Cavalier__10",
+   "transform_mesa": {
+    "posX": 45.599998474121094,
+    "posY": 0.8119454383850098,
+    "posZ": -3.119999885559082,
+    "rotX": -4.8293413712485744e-09,
+    "rotY": 270.0,
+    "rotZ": 2.4242183371825377e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  }
+ ],
+ "cartas": [
+  {
+   "archivo": "carta01.png",
+   "transform_mesa": {
+    "posX": 50.0,
+    "posY": 0.8119454383850098,
+    "posZ": -9.359999656677246,
+    "rotX": 2.8979056310163287e-07,
+    "rotY": 270.0,
+    "rotZ": 7.281393266111991e-08,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta02.png",
+   "transform_mesa": {
+    "posX": 54.5,
+    "posY": 0.8119454383850098,
+    "posZ": 6.2480998039245605,
+    "rotX": -2.329021242530871e-07,
+    "rotY": 270.0,
+    "rotZ": 5.931326541031012e-09,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta03.png",
+   "transform_mesa": {
+    "posX": 50.0,
+    "posY": 0.8119454383850098,
+    "posZ": -3.120300054550171,
+    "rotX": -9.465403394415262e-08,
+    "rotY": 270.0,
+    "rotZ": 5.152955750986621e-08,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta04.jpg",
+   "transform_mesa": {
+    "posX": 54.5,
+    "posY": 0.8119453191757202,
+    "posZ": 0.0041000815108418465,
+    "rotX": 4.6163119549191833e-08,
+    "rotY": 270.00006103515625,
+    "rotZ": -1.603550856543734e-07,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta05.png",
+   "transform_mesa": {
+    "posX": 50.0,
+    "posY": 0.8119453191757202,
+    "posZ": 9.359999656677246,
+    "rotX": -1.0666049377050513e-08,
+    "rotY": 270.00006103515625,
+    "rotZ": 2.5304649486912467e-09,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta06.png",
+   "transform_mesa": {
+    "posX": 50.0,
+    "posY": 0.8119454979896545,
+    "posZ": 3.119999885559082,
+    "rotX": 1.6168013416972826e-07,
+    "rotY": 270.0,
+    "rotZ": -2.300190260484669e-08,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta07.png",
+   "transform_mesa": {
+    "posX": 54.5,
+    "posY": 0.8119454383850098,
+    "posZ": -6.239999771118164,
+    "rotX": 1.3020002143093734e-07,
+    "rotY": 270.0,
+    "rotZ": 5.6494634748105454e-08,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  }
+ ]
+}
