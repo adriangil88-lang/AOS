@@ -1,0 +1,376 @@
+{
+ "ejercito": "Maggotkin of Nurgle - Bleak Host",
+ "alianza": "Grand Alliance Chaos",
+ "modelos": [
+  {
+   "nombre": "Plaguebearer",
+   "carpeta": "Plaguebearer__01",
+   "transform_mesa": {
+    "posX": 40.0,
+    "posY": 0.8119451403617859,
+    "posZ": -9.359999656677246,
+    "rotX": 1.4769830158911645e-06,
+    "rotY": 270.0,
+    "rotZ": -1.6864673213490278e-08,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Plaguebearer",
+   "carpeta": "Plaguebearer__02",
+   "transform_mesa": {
+    "posX": 38.0,
+    "posY": 0.8119450211524963,
+    "posZ": -8.0,
+    "rotX": 9.86895315691072e-07,
+    "rotY": 270.0,
+    "rotZ": 6.163203352116398e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Plaguebearer",
+   "carpeta": "Plaguebearer__03",
+   "transform_mesa": {
+    "posX": 40.0,
+    "posY": 0.8119453191757202,
+    "posZ": -12.079999923706055,
+    "rotX": 4.397563770908164e-07,
+    "rotY": 270.0,
+    "rotZ": -7.946712798911904e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Pusgoyle Blightlord",
+   "carpeta": "Pusgoyle Blightlord__04",
+   "transform_mesa": {
+    "posX": 38.0,
+    "posY": 0.8109451532363892,
+    "posZ": 4.619999885559082,
+    "rotX": -0.003656007582321763,
+    "rotY": 269.9952392578125,
+    "rotZ": 359.9920349121094,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Spoilpox Scrivener",
+   "carpeta": "Spoilpox Scrivener__05",
+   "transform_mesa": {
+    "posX": 39.0,
+    "posY": 0.8119451999664307,
+    "posZ": 9.359999656677246,
+    "rotX": 5.786776569038921e-07,
+    "rotY": 270.00030517578125,
+    "rotZ": 1.1145456255690078e-06,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Plaguebearer",
+   "carpeta": "Plaguebearer__03",
+   "transform_mesa": {
+    "posX": 38.0,
+    "posY": 0.8119451403617859,
+    "posZ": -6.639999866485596,
+    "rotX": 5.163253717910266e-07,
+    "rotY": 270.0,
+    "rotZ": -2.946509027879074e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Pusgoyle Blightlord",
+   "carpeta": "Pusgoyle Blightlord__06",
+   "transform_mesa": {
+    "posX": 40.0,
+    "posY": 0.8113871812820435,
+    "posZ": 1.6200004816055298,
+    "rotX": 359.97686767578125,
+    "rotY": 270.0010681152344,
+    "rotZ": 0.030679432675242424,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Putrid Blightking",
+   "carpeta": "Putrid Blightking__07",
+   "transform_mesa": {
+    "posX": 39.75,
+    "posY": 0.8119458556175232,
+    "posZ": -3.9600000381469727,
+    "rotX": -0.0001702539302641526,
+    "rotY": 270.00115966796875,
+    "rotZ": -8.063529094215482e-05,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Putrid Blightking",
+   "carpeta": "Putrid Blightking__08",
+   "transform_mesa": {
+    "posX": 38.25,
+    "posY": 0.8119460344314575,
+    "posZ": -1.440000057220459,
+    "rotX": -0.0001696245453786105,
+    "rotY": 269.99969482421875,
+    "rotZ": -7.893424481153488e-05,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Plaguebearer",
+   "carpeta": "Plaguebearer__09",
+   "transform_mesa": {
+    "posX": 40.0,
+    "posY": 0.8119451999664307,
+    "posZ": -6.639999866485596,
+    "rotX": 1.475225985814177e-06,
+    "rotY": 270.0,
+    "rotZ": 2.8578904220921686e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Putrid Blightking",
+   "carpeta": "Putrid Blightking__10",
+   "transform_mesa": {
+    "posX": 38.249996185302734,
+    "posY": 0.8119460344314575,
+    "posZ": -4.800000190734863,
+    "rotX": -0.00017102182027883828,
+    "rotY": 270.0068054199219,
+    "rotZ": -8.06254320195876e-05,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Plaguebearer",
+   "carpeta": "Plaguebearer__09",
+   "transform_mesa": {
+    "posX": 38.0,
+    "posY": 0.8119451999664307,
+    "posZ": -12.079999923706055,
+    "rotX": -1.1599588845001563e-07,
+    "rotY": 270.0,
+    "rotZ": 4.0782794030747027e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Plaguebearer",
+   "carpeta": "Plaguebearer__11",
+   "transform_mesa": {
+    "posX": 38.0,
+    "posY": 0.8119451999664307,
+    "posZ": -10.720000267028809,
+    "rotX": 4.90734805680404e-07,
+    "rotY": 270.0,
+    "rotZ": 4.2779930709002656e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Plaguebearer",
+   "carpeta": "Plaguebearer__11",
+   "transform_mesa": {
+    "posX": 40.0,
+    "posY": 0.8119449615478516,
+    "posZ": -8.0,
+    "rotX": 3.586729349080997e-07,
+    "rotY": 269.99993896484375,
+    "rotZ": -6.233859721760382e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Plaguebearer",
+   "carpeta": "Plaguebearer__01",
+   "transform_mesa": {
+    "posX": 38.0,
+    "posY": 0.8119450807571411,
+    "posZ": -9.359999656677246,
+    "rotX": 9.140801466855919e-07,
+    "rotY": 270.0,
+    "rotZ": -1.0619859267535503e-06,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Putrid Blightking",
+   "carpeta": "Putrid Blightking__12",
+   "transform_mesa": {
+    "posX": 39.75,
+    "posY": 0.8119460344314575,
+    "posZ": -2.2799997329711914,
+    "rotX": -0.00017139222472906113,
+    "rotY": 270.00006103515625,
+    "rotZ": -8.112911746138707e-05,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Plaguebearer",
+   "carpeta": "Plaguebearer__02",
+   "transform_mesa": {
+    "posX": 40.0,
+    "posY": 0.8119449615478516,
+    "posZ": -10.720000267028809,
+    "rotX": 7.736865654806024e-07,
+    "rotY": 270.0,
+    "rotZ": 7.957214052112249e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Putrid Blightking",
+   "carpeta": "Putrid Blightking__13",
+   "transform_mesa": {
+    "posX": 38.25,
+    "posY": 0.8119460940361023,
+    "posZ": -3.119999647140503,
+    "rotX": -0.00017081851547118276,
+    "rotY": 269.9999084472656,
+    "rotZ": -8.147746848408133e-05,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  }
+ ],
+ "cartas": [
+  {
+   "archivo": "carta01.png",
+   "transform_mesa": {
+    "posX": 44.0,
+    "posY": 0.8119454979896545,
+    "posZ": 3.119999885559082,
+    "rotX": -3.557761019123973e-08,
+    "rotY": 270.0,
+    "rotZ": -7.617573061224903e-08,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta02.png",
+   "transform_mesa": {
+    "posX": 44.0,
+    "posY": 0.8119454383850098,
+    "posZ": -9.359999656677246,
+    "rotX": -1.3327657200079557e-07,
+    "rotY": 270.0,
+    "rotZ": -2.9572804649546924e-08,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta03.jpg",
+   "transform_mesa": {
+    "posX": 48.5,
+    "posY": 0.8119453191757202,
+    "posZ": -9.111803223049719e-08,
+    "rotX": -1.6462503538150486e-07,
+    "rotY": 270.00006103515625,
+    "rotZ": -1.89871826705712e-07,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta04.png",
+   "transform_mesa": {
+    "posX": 44.0,
+    "posY": 0.8119454383850098,
+    "posZ": 9.359999656677246,
+    "rotX": -1.4123214953087881e-07,
+    "rotY": 270.0,
+    "rotZ": -1.4531755354596498e-08,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta05.png",
+   "transform_mesa": {
+    "posX": 48.5,
+    "posY": 0.8119454383850098,
+    "posZ": 6.239999771118164,
+    "rotX": -7.654837475001841e-08,
+    "rotY": 270.0,
+    "rotZ": -4.915164941721173e-10,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta06.png",
+   "transform_mesa": {
+    "posX": 44.0,
+    "posY": 0.8119454383850098,
+    "posZ": -3.120000123977661,
+    "rotX": -1.1814766054385473e-07,
+    "rotY": 270.0,
+    "rotZ": 8.677381657662409e-08,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta07.png",
+   "transform_mesa": {
+    "posX": 48.5,
+    "posY": 0.8119454383850098,
+    "posZ": -6.239999771118164,
+    "rotX": -2.21111477571867e-07,
+    "rotY": 270.0,
+    "rotZ": -2.3517578995324584e-08,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  }
+ ]
+}
