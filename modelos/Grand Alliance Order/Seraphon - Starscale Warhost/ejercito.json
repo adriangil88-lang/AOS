@@ -1,0 +1,302 @@
+{
+ "ejercito": "Seraphon - Starscale Warhost",
+ "alianza": "Grand Alliance Order",
+ "modelos": [
+  {
+   "nombre": "Kroxigor",
+   "carpeta": "Kroxigor__01",
+   "transform_mesa": {
+    "posX": 44.779998779296875,
+    "posY": 0.8119449615478516,
+    "posZ": -7.800000190734863,
+    "rotX": -2.584023661711399e-07,
+    "rotY": 89.9999008178711,
+    "rotZ": -1.9679296769936627e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Saurus Warrior",
+   "carpeta": "Saurus Warrior__02",
+   "transform_mesa": {
+    "posX": 42.75,
+    "posY": 0.8119451999664307,
+    "posZ": 6.239999771118164,
+    "rotX": -6.19703257598303e-07,
+    "rotY": 270.0,
+    "rotZ": 4.1831330577224435e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Kroxigor",
+   "carpeta": "Kroxigor__03",
+   "transform_mesa": {
+    "posX": 43.220001220703125,
+    "posY": 0.8119451999664307,
+    "posZ": -6.239999294281006,
+    "rotX": 5.743285669268516e-07,
+    "rotY": 89.99980926513672,
+    "rotZ": 4.213408146824804e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Saurus Warrior",
+   "carpeta": "Saurus Warrior__04",
+   "transform_mesa": {
+    "posX": 42.75,
+    "posY": 0.8119452595710754,
+    "posZ": 8.960000038146973,
+    "rotX": -6.667630714218831e-07,
+    "rotY": 270.0002136230469,
+    "rotZ": -6.612200422750902e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Saurus Warrior",
+   "carpeta": "Saurus Warrior__05",
+   "transform_mesa": {
+    "posX": 45.25,
+    "posY": 0.8119449615478516,
+    "posZ": 8.960000038146973,
+    "rotX": -6.415796747205604e-07,
+    "rotY": 269.99993896484375,
+    "rotZ": -7.170608000706125e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Saurus Warrior",
+   "carpeta": "Saurus Warrior__06",
+   "transform_mesa": {
+    "posX": 45.25,
+    "posY": 0.8119449615478516,
+    "posZ": 4.880000114440918,
+    "rotX": -5.401605562838085e-07,
+    "rotY": 270.0,
+    "rotZ": -7.303775646505528e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Saurus Warrior",
+   "carpeta": "Saurus Warrior__07",
+   "transform_mesa": {
+    "posX": 42.75,
+    "posY": 0.8119452595710754,
+    "posZ": 4.880000114440918,
+    "rotX": -4.975547085450671e-07,
+    "rotY": 270.0002136230469,
+    "rotZ": -7.397094350380939e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Saurus Oldblood on Carnosaur",
+   "carpeta": "Saurus Oldblood on Carnosaur__08",
+   "transform_mesa": {
+    "posX": 44.0,
+    "posY": 0.8115699887275696,
+    "posZ": -2.0848892745561898e-07,
+    "rotX": 0.0014443665277212858,
+    "rotY": 270.0,
+    "rotZ": 0.005258448421955109,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Kroxigor",
+   "carpeta": "Kroxigor__09",
+   "transform_mesa": {
+    "posX": 44.779998779296875,
+    "posY": 0.8119449615478516,
+    "posZ": -4.680000305175781,
+    "rotX": 7.978592861945799e-07,
+    "rotY": 90.0000991821289,
+    "rotZ": -8.642938382763532e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Saurus Warrior",
+   "carpeta": "Saurus Warrior__10",
+   "transform_mesa": {
+    "posX": 45.25,
+    "posY": 0.8119452595710754,
+    "posZ": 7.599999904632568,
+    "rotX": -4.926412771055766e-07,
+    "rotY": 270.00006103515625,
+    "rotZ": -4.2200528582725383e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Saurus Warrior",
+   "carpeta": "Saurus Warrior__11",
+   "transform_mesa": {
+    "posX": 45.25,
+    "posY": 0.8119453191757202,
+    "posZ": 3.5199999809265137,
+    "rotX": 7.778505164424132e-07,
+    "rotY": 270.0000915527344,
+    "rotZ": -1.187219282883234e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Saurus Warrior",
+   "carpeta": "Saurus Warrior__12",
+   "transform_mesa": {
+    "posX": 42.75,
+    "posY": 0.8119451999664307,
+    "posZ": 7.600000381469727,
+    "rotX": -1.4228891132006538e-07,
+    "rotY": 270.0,
+    "rotZ": 5.455016776068078e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Saurus Warrior",
+   "carpeta": "Saurus Warrior__13",
+   "transform_mesa": {
+    "posX": 45.25,
+    "posY": 0.8119452595710754,
+    "posZ": 6.239999771118164,
+    "rotX": -4.6566924538637977e-07,
+    "rotY": 270.0,
+    "rotZ": 4.2033729386048435e-08,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Saurus Warrior",
+   "carpeta": "Saurus Warrior__14",
+   "transform_mesa": {
+    "posX": 42.75,
+    "posY": 0.811945378780365,
+    "posZ": 3.5199999809265137,
+    "rotX": 5.576545731855731e-07,
+    "rotY": 270.0000915527344,
+    "rotZ": -3.782527357998333e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  }
+ ],
+ "cartas": [
+  {
+   "archivo": "carta01.jpg",
+   "transform_mesa": {
+    "posX": 54.5,
+    "posY": 0.8119454383850098,
+    "posZ": 6.239999771118164,
+    "rotX": -6.482056846834894e-08,
+    "rotY": 270.0,
+    "rotZ": -5.653415513506843e-08,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta02.jpg",
+   "transform_mesa": {
+    "posX": 50.0,
+    "posY": 0.8119454383850098,
+    "posZ": 6.239999771118164,
+    "rotX": -2.4919810925894126e-07,
+    "rotY": 270.0,
+    "rotZ": -2.3576838259486976e-08,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta03.jpg",
+   "transform_mesa": {
+    "posX": 54.5,
+    "posY": 0.8119454383850098,
+    "posZ": -7.811203772689623e-08,
+    "rotX": -1.7822928555233375e-07,
+    "rotY": 270.0,
+    "rotZ": -5.2841798492409e-08,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta04.jpg",
+   "transform_mesa": {
+    "posX": 54.5,
+    "posY": 0.8119454383850098,
+    "posZ": -6.239999771118164,
+    "rotX": -1.2361360290924495e-07,
+    "rotY": 270.0,
+    "rotZ": 3.452970886996809e-08,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta05.jpg",
+   "transform_mesa": {
+    "posX": 50.0,
+    "posY": 0.8119453191757202,
+    "posZ": -6.239999771118164,
+    "rotX": -2.746872098668973e-07,
+    "rotY": 270.00006103515625,
+    "rotZ": 9.444845261441515e-08,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta06.jpg",
+   "transform_mesa": {
+    "posX": 50.0,
+    "posY": 0.8119454383850098,
+    "posZ": -7.811203772689623e-08,
+    "rotX": -1.7822928555233375e-07,
+    "rotY": 270.0,
+    "rotZ": -5.2841798492409e-08,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  }
+ ]
+}
