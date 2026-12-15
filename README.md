@@ -4,6 +4,10 @@ Mod de Tabletop Simulator **Age of Sigmar Spearhead** (magik930, Steam Workshop 
 
 **55 ejércitos (los 55 ya renderizados en 4K) · 1045 miniaturas · 15 tokens de miniatura** (los tokens no se suman a las miniaturas).
 
+**Renders:** 3840×2160, Cycles con denoise, texturas originales completas. Cada ejército está colocado **como en la mesa del mod** (misma posición y rotación de cada miniatura) junto con sus cartas de warscroll y de reglas.
+
+**`modelos/`:** modelos 3D y texturas extraídos del mod, por alianza y ejército: `modelos/<Alianza>/<Ejército>/<Modelo>/` con `base.obj`, `piezaN.obj` (+ `.mtl`), texturas difusa y normal, y `modelo.json` con la posición de cada pieza. `ejercito.json` guarda la posición original de cada miniatura y carta en la mesa; `cartas/` tiene las imágenes de warscroll. Las mallas están en el sistema de coordenadas del mod (Unity/TTS, X invertido respecto a un OBJ estándar).
+
 | Ejército | Miniaturas | Tipos de unidad | Tokens | Render |
 |---|---:|---:|---:|---|
 | Cities of Sigmar - Castelite Company | 17 | 4 | 0 | [ver](renders/Grand%20Alliance%20Order/Cities%20of%20Sigmar%20-%20Castelite%20Company.png) |
