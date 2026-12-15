@@ -1,0 +1,241 @@
+{
+ "ejercito": "Ossiarch Bonereapers - Mortisan Elite",
+ "alianza": "Grand Alliance Death",
+ "modelos": [
+  {
+   "nombre": "Immortis Guard",
+   "carpeta": "Immortis Guard__01",
+   "transform_mesa": {
+    "posX": 37.099998474121094,
+    "posY": 0.81194669008255,
+    "posZ": 4.170000076293945,
+    "rotX": 0.00021301163360476494,
+    "rotY": 269.999755859375,
+    "rotZ": 8.658600563649088e-05,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Immortis Guard",
+   "carpeta": "Immortis Guard__02",
+   "transform_mesa": {
+    "posX": 38.900001525878906,
+    "posY": 0.8119469881057739,
+    "posZ": 3.119999647140503,
+    "rotX": 0.0002150687505491078,
+    "rotY": 270.00079345703125,
+    "rotZ": 8.811541920294985e-05,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Necropolis Stalker",
+   "carpeta": "Necropolis Stalker__03",
+   "transform_mesa": {
+    "posX": 37.099998474121094,
+    "posY": 0.8119465112686157,
+    "posZ": -2.070000171661377,
+    "rotX": 0.00021574243146460503,
+    "rotY": 270.00006103515625,
+    "rotZ": 8.928067109081894e-05,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Necropolis Stalker",
+   "carpeta": "Necropolis Stalker__04",
+   "transform_mesa": {
+    "posX": 37.099998474121094,
+    "posY": 0.811946451663971,
+    "posZ": -4.170000076293945,
+    "rotX": 0.000214788451557979,
+    "rotY": 270.0000915527344,
+    "rotZ": 8.882618567440659e-05,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Morghast Archai",
+   "carpeta": "Morghast Archai__05",
+   "transform_mesa": {
+    "posX": 38.0,
+    "posY": 0.8112862706184387,
+    "posZ": -8.029998779296875,
+    "rotX": 359.9725036621094,
+    "rotY": 270.0,
+    "rotZ": -0.0018132770201191306,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Mortisan Ossifector",
+   "carpeta": "Mortisan Ossifector__06",
+   "transform_mesa": {
+    "posX": 38.0,
+    "posY": 0.8119450807571411,
+    "posZ": 9.354302406311035,
+    "rotX": 7.505787493755633e-07,
+    "rotY": 89.9999771118164,
+    "rotZ": 6.390042699422338e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Immortis Guard",
+   "carpeta": "Immortis Guard__07",
+   "transform_mesa": {
+    "posX": 37.099998474121094,
+    "posY": 0.8119465112686157,
+    "posZ": 2.0699996948242188,
+    "rotX": 0.00021436465613078326,
+    "rotY": 270.0248107910156,
+    "rotZ": 8.79375875229016e-05,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Necropolis Stalker",
+   "carpeta": "Necropolis Stalker__08",
+   "transform_mesa": {
+    "posX": 38.900001525878906,
+    "posY": 0.8119465112686157,
+    "posZ": -3.120000123977661,
+    "rotX": 0.00021558324806392193,
+    "rotY": 270.0003662109375,
+    "rotZ": 8.883223927114159e-05,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Morghast Archai",
+   "carpeta": "Morghast Archai__09",
+   "transform_mesa": {
+    "posX": 38.0,
+    "posY": 0.8113939762115479,
+    "posZ": -10.6899995803833,
+    "rotX": 359.979248046875,
+    "rotY": 270.0010986328125,
+    "rotZ": 0.0170594435185194,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  }
+ ],
+ "cartas": [
+  {
+   "archivo": "carta01.png",
+   "transform_mesa": {
+    "posX": 48.5,
+    "posY": 0.8119454383850098,
+    "posZ": -6.239999771118164,
+    "rotX": 8.223447167665654e-08,
+    "rotY": 270.0,
+    "rotZ": 1.4720638930043606e-08,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta02.png",
+   "transform_mesa": {
+    "posX": 44.0,
+    "posY": 0.8119454383850098,
+    "posZ": 9.359999656677246,
+    "rotX": -1.4123214953087881e-07,
+    "rotY": 270.0,
+    "rotZ": -1.4531755354596498e-08,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta03.png",
+   "transform_mesa": {
+    "posX": 44.0,
+    "posY": 0.8119454383850098,
+    "posZ": -3.120000123977661,
+    "rotX": -1.3797377107493958e-07,
+    "rotY": 270.0,
+    "rotZ": -5.419451554189436e-08,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta04.jpg",
+   "transform_mesa": {
+    "posX": 48.5,
+    "posY": 0.8119453191757202,
+    "posZ": 7.266843127240463e-09,
+    "rotX": -9.221999164310546e-08,
+    "rotY": 270.00006103515625,
+    "rotZ": -1.90093373930722e-07,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta05.png",
+   "transform_mesa": {
+    "posX": 48.5,
+    "posY": 0.8119454383850098,
+    "posZ": 6.2399001121521,
+    "rotX": 1.0831881525064091e-07,
+    "rotY": 270.0,
+    "rotZ": -4.6437708789426324e-08,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta06.png",
+   "transform_mesa": {
+    "posX": 44.0,
+    "posY": 0.8119454383850098,
+    "posZ": -9.359999656677246,
+    "rotX": -2.3688787109676923e-07,
+    "rotY": 270.0,
+    "rotZ": -5.2885646084632754e-08,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta07.png",
+   "transform_mesa": {
+    "posX": 44.0,
+    "posY": 0.8119454979896545,
+    "posZ": 3.119999885559082,
+    "rotX": -2.2648064756936037e-08,
+    "rotY": 270.0,
+    "rotZ": -6.245573302976482e-08,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  }
+ ]
+}

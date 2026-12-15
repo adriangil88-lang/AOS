@@ -1,0 +1,271 @@
+{
+ "ejercito": "Stormcast Eternals - Vigilant Brotherhood",
+ "alianza": "Grand Alliance Order",
+ "modelos": [
+  {
+   "nombre": "Liberator",
+   "carpeta": "Liberator__01",
+   "transform_mesa": {
+    "posX": 35.0,
+    "posY": 0.8119449615478516,
+    "posZ": 7.679999828338623,
+    "rotX": 4.949326921632746e-07,
+    "rotY": 270.00006103515625,
+    "rotZ": -2.815115465182316e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Liberator w/ Grandhammer",
+   "carpeta": "Liberator w Grandhammer__02",
+   "transform_mesa": {
+    "posX": 34.999900817871094,
+    "posY": 0.8119449615478516,
+    "posZ": 9.360300064086914,
+    "rotX": -5.69749659007357e-07,
+    "rotY": 269.98675537109375,
+    "rotZ": -2.4303814072368368e-08,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Prosecutor",
+   "carpeta": "Prosecutor__03",
+   "transform_mesa": {
+    "posX": 34.5,
+    "posY": 0.8119449615478516,
+    "posZ": -9.130000114440918,
+    "rotX": 2.3409823768361093e-07,
+    "rotY": 270.0289001464844,
+    "rotZ": -4.5000238202419496e-08,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Liberator",
+   "carpeta": "Liberator__04",
+   "transform_mesa": {
+    "posX": 35.0,
+    "posY": 0.8119449019432068,
+    "posZ": 6.0,
+    "rotX": 3.548804556885443e-07,
+    "rotY": 270.0,
+    "rotZ": 8.555526065379127e-09,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Lord-Veritant",
+   "carpeta": "Lord-Veritant__05",
+   "transform_mesa": {
+    "posX": 35.0,
+    "posY": 0.811945378780365,
+    "posZ": 1.779999852180481,
+    "rotX": -1.0137262052012375e-06,
+    "rotY": 89.99967956542969,
+    "rotZ": 6.403351449080219e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Gryph-crow Token",
+   "carpeta": "Gryph-crow Token__06",
+   "transform_mesa": {
+    "posX": 35.0,
+    "posY": 0.8119451403617859,
+    "posZ": 3.559999942779541,
+    "rotX": -6.669025651717675e-07,
+    "rotY": 90.00001525878906,
+    "rotZ": -3.130194556888455e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Lord-Vigilant on Gryph-stalker",
+   "carpeta": "Lord-Vigilant on Gryph-stalker__07",
+   "transform_mesa": {
+    "posX": 34.98219680786133,
+    "posY": 0.8108212351799011,
+    "posZ": -3.32669997215271,
+    "rotX": 0.005723367445170879,
+    "rotY": 180.0,
+    "rotZ": 0.07879209518432617,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Prosecutor",
+   "carpeta": "Prosecutor__08",
+   "transform_mesa": {
+    "posX": 35.5,
+    "posY": 0.8119451403617859,
+    "posZ": -10.714599609375,
+    "rotX": 3.4713724517132505e-07,
+    "rotY": 269.9578857421875,
+    "rotZ": 2.8652507921833603e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Liberator",
+   "carpeta": "Liberator__09",
+   "transform_mesa": {
+    "posX": 35.0,
+    "posY": 0.8119451999664307,
+    "posZ": 11.039999961853027,
+    "rotX": 7.109682087502733e-08,
+    "rotY": 270.0,
+    "rotZ": 3.116876712283556e-08,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Prosecutor",
+   "carpeta": "Prosecutor__10",
+   "transform_mesa": {
+    "posX": 35.5,
+    "posY": 0.811944842338562,
+    "posZ": -7.565499782562256,
+    "rotX": 3.055136517104984e-07,
+    "rotY": 269.9664611816406,
+    "rotZ": -8.977674070820285e-08,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Liberator",
+   "carpeta": "Liberator__11",
+   "transform_mesa": {
+    "posX": 35.0,
+    "posY": 0.8119451999664307,
+    "posZ": 12.720000267028809,
+    "rotX": 3.634204119862261e-07,
+    "rotY": 270.0,
+    "rotZ": 1.593900975649376e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  }
+ ],
+ "cartas": [
+  {
+   "archivo": "carta01.jpg",
+   "transform_mesa": {
+    "posX": 40.0,
+    "posY": 0.8119454979896545,
+    "posZ": 3.119999885559082,
+    "rotX": 8.138339779861781e-08,
+    "rotY": 270.0,
+    "rotZ": 1.1213901984774566e-07,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta02.jpg",
+   "transform_mesa": {
+    "posX": 40.0,
+    "posY": 0.8119454383850098,
+    "posZ": -3.120000123977661,
+    "rotX": 1.296934044603404e-07,
+    "rotY": 270.0,
+    "rotZ": 2.7046151984677635e-08,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta03.jpg",
+   "transform_mesa": {
+    "posX": 44.43539810180664,
+    "posY": 1.2786997556686401,
+    "posZ": 0.029600044712424278,
+    "rotX": -5.039739335188642e-06,
+    "rotY": 270.0,
+    "rotZ": 2.085120520689543e-08,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta04.jpg",
+   "transform_mesa": {
+    "posX": 44.5,
+    "posY": 0.8119454383850098,
+    "posZ": 6.23799991607666,
+    "rotX": 7.217777664436653e-08,
+    "rotY": 270.0,
+    "rotZ": -3.8883943176415414e-08,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta05.jpg",
+   "transform_mesa": {
+    "posX": 44.5,
+    "posY": 0.8119454383850098,
+    "posZ": -6.240000247955322,
+    "rotX": -5.078200047137216e-07,
+    "rotY": 270.0,
+    "rotZ": 2.3166394669260626e-07,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta06.jpg",
+   "transform_mesa": {
+    "posX": 40.0,
+    "posY": 0.8119454383850098,
+    "posZ": -9.361300468444824,
+    "rotX": 4.6632326444751016e-08,
+    "rotY": 270.0,
+    "rotZ": 1.1457563786620995e-08,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta07.jpg",
+   "transform_mesa": {
+    "posX": 40.0,
+    "posY": 0.8119454383850098,
+    "posZ": 9.359999656677246,
+    "rotX": -1.2841046270750667e-07,
+    "rotY": 270.0,
+    "rotZ": -6.06454335638773e-08,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  }
+ ]
+}

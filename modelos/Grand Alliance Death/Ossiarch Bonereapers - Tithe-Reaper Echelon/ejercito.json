@@ -1,0 +1,511 @@
+{
+ "ejercito": "Ossiarch Bonereapers - Tithe-Reaper Echelon",
+ "alianza": "Grand Alliance Death",
+ "modelos": [
+  {
+   "nombre": "Mortek Guard",
+   "carpeta": "Mortek Guard__01",
+   "transform_mesa": {
+    "posX": 36.900001525878906,
+    "posY": 0.8119460344314575,
+    "posZ": 11.5600004196167,
+    "rotX": 0.0003253709292039275,
+    "rotY": 269.99969482421875,
+    "rotZ": -0.00012888640048913658,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Mortek Guard",
+   "carpeta": "Mortek Guard__02",
+   "transform_mesa": {
+    "posX": 39.099998474121094,
+    "posY": 0.8119463324546814,
+    "posZ": 11.5600004196167,
+    "rotX": 0.0003224728861823678,
+    "rotY": 270.0,
+    "rotZ": -0.00012855556269641966,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Mortek Guard",
+   "carpeta": "Mortek Guard__01",
+   "transform_mesa": {
+    "posX": 36.900001525878906,
+    "posY": 0.811945915222168,
+    "posZ": 9.359999656677246,
+    "rotX": 0.0003241461527068168,
+    "rotY": 270.00006103515625,
+    "rotZ": -0.00012849527411162853,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Mortek Guard",
+   "carpeta": "Mortek Guard__02",
+   "transform_mesa": {
+    "posX": 35.79999923706055,
+    "posY": 0.8119462728500366,
+    "posZ": 7.159999847412109,
+    "rotX": 0.0003240283112972975,
+    "rotY": 269.99993896484375,
+    "rotZ": -0.00012978467566426843,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Mortek Guard",
+   "carpeta": "Mortek Guard__03",
+   "transform_mesa": {
+    "posX": 39.099998474121094,
+    "posY": 0.8119463324546814,
+    "posZ": 9.35999870300293,
+    "rotX": 0.00032229250064119697,
+    "rotY": 270.0,
+    "rotZ": -0.00013076854520477355,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Mortek Guard",
+   "carpeta": "Mortek Guard__04",
+   "transform_mesa": {
+    "posX": 39.099998474121094,
+    "posY": 0.8119462728500366,
+    "posZ": 8.25999927520752,
+    "rotX": 0.00033115484984591603,
+    "rotY": 270.0,
+    "rotZ": -0.00012753285409417003,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Mortek Guard",
+   "carpeta": "Mortek Guard__02",
+   "transform_mesa": {
+    "posX": 36.900001525878906,
+    "posY": 0.8119463324546814,
+    "posZ": 10.460000038146973,
+    "rotX": 0.0003249268338549882,
+    "rotY": 270.0,
+    "rotZ": -0.000129550535348244,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Mortek Guard",
+   "carpeta": "Mortek Guard__03",
+   "transform_mesa": {
+    "posX": 35.79999923706055,
+    "posY": 0.8119463324546814,
+    "posZ": 9.35999870300293,
+    "rotX": 0.00032207113690674305,
+    "rotY": 270.0,
+    "rotZ": -0.00013027021486777812,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Kavalos Deathrider",
+   "carpeta": "Kavalos Deathrider__05",
+   "transform_mesa": {
+    "posX": 36.84999465942383,
+    "posY": 0.8113004565238953,
+    "posZ": -4.600000381469727,
+    "rotX": 0.02989589236676693,
+    "rotY": 270.0033264160156,
+    "rotZ": 0.014997685328125954,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Mortek Guard",
+   "carpeta": "Mortek Guard__01",
+   "transform_mesa": {
+    "posX": 36.900001525878906,
+    "posY": 0.8119466304779053,
+    "posZ": 7.159999847412109,
+    "rotX": 0.0003292388573754579,
+    "rotY": 269.9999084472656,
+    "rotZ": -0.00012916720879729837,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Mortisan Soulreaper",
+   "carpeta": "Mortisan Soulreaper__06",
+   "transform_mesa": {
+    "posX": 38.0,
+    "posY": 0.8119449615478516,
+    "posZ": 3.119999885559082,
+    "rotX": 2.814777815274283e-07,
+    "rotY": 270.0000305175781,
+    "rotZ": 5.162701768313127e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Mortek Guard",
+   "carpeta": "Mortek Guard__07",
+   "transform_mesa": {
+    "posX": 35.79999923706055,
+    "posY": 0.8119460344314575,
+    "posZ": 11.559999465942383,
+    "rotX": 0.0003249622823204845,
+    "rotY": 270.0,
+    "rotZ": -0.00012833779328502715,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Kavalos Deathrider",
+   "carpeta": "Kavalos Deathrider__08",
+   "transform_mesa": {
+    "posX": 36.84999465942383,
+    "posY": 0.8113006353378296,
+    "posZ": -1.6400002241134644,
+    "rotX": 0.029898133128881454,
+    "rotY": 270.00396728515625,
+    "rotZ": 0.015050781890749931,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Mortek Guard",
+   "carpeta": "Mortek Guard__07",
+   "transform_mesa": {
+    "posX": 36.900001525878906,
+    "posY": 0.811945915222168,
+    "posZ": 8.25999927520752,
+    "rotX": 0.0003258713404648006,
+    "rotY": 269.99993896484375,
+    "rotZ": -0.0001283509045606479,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Mortek Guard",
+   "carpeta": "Mortek Guard__07",
+   "transform_mesa": {
+    "posX": 39.099998474121094,
+    "posY": 0.8119459748268127,
+    "posZ": 7.160000324249268,
+    "rotX": 0.00032362525234930217,
+    "rotY": 269.9998779296875,
+    "rotZ": -0.0001284465251956135,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Mortek Guard",
+   "carpeta": "Mortek Guard__01",
+   "transform_mesa": {
+    "posX": 40.20000076293945,
+    "posY": 0.8119466304779053,
+    "posZ": 7.159999847412109,
+    "rotX": 0.0003285052953287959,
+    "rotY": 269.9999084472656,
+    "rotZ": -0.00012953943223692477,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Mortek Guard",
+   "carpeta": "Mortek Guard__04",
+   "transform_mesa": {
+    "posX": 35.79999923706055,
+    "posY": 0.8119462728500366,
+    "posZ": 10.459999084472656,
+    "rotX": 0.00032295772689394653,
+    "rotY": 269.99993896484375,
+    "rotZ": -0.00012931638048030436,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Mortek Guard",
+   "carpeta": "Mortek Guard__01",
+   "transform_mesa": {
+    "posX": 39.099998474121094,
+    "posY": 0.8119467496871948,
+    "posZ": 10.460000038146973,
+    "rotX": 0.00033250314299948514,
+    "rotY": 269.99993896484375,
+    "rotZ": -0.00013036404561717063,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Mortek Guard",
+   "carpeta": "Mortek Guard__07",
+   "transform_mesa": {
+    "posX": 40.20050048828125,
+    "posY": 0.8119460344314575,
+    "posZ": 10.459898948669434,
+    "rotX": 0.00032354515860788524,
+    "rotY": 270.0002136230469,
+    "rotZ": -0.00012898714339826256,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Kavalos Deathrider",
+   "carpeta": "Kavalos Deathrider__05",
+   "transform_mesa": {
+    "posX": 39.14999771118164,
+    "posY": 0.81130051612854,
+    "posZ": -3.8600001335144043,
+    "rotX": 0.02989477850496769,
+    "rotY": 270.0039367675781,
+    "rotZ": 0.015036883763968945,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Kavalos Deathrider",
+   "carpeta": "Kavalos Deathrider__05",
+   "transform_mesa": {
+    "posX": 39.14999771118164,
+    "posY": 0.8113003373146057,
+    "posZ": -2.380000352859497,
+    "rotX": 0.029896482825279236,
+    "rotY": 270.00384521484375,
+    "rotZ": 0.015031338669359684,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Gothizzar Harvester",
+   "carpeta": "Gothizzar Harvester__09",
+   "transform_mesa": {
+    "posX": 38.000003814697266,
+    "posY": 0.8118991851806641,
+    "posZ": -9.359992980957031,
+    "rotX": 0.0020482009276747704,
+    "rotY": 269.9999084472656,
+    "rotZ": -0.004845934454351664,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Kavalos Deathrider",
+   "carpeta": "Kavalos Deathrider__10",
+   "transform_mesa": {
+    "posX": 36.84999465942383,
+    "posY": 0.8113003373146057,
+    "posZ": -3.120000123977661,
+    "rotX": 0.02989516220986843,
+    "rotY": 270.0035095214844,
+    "rotZ": 0.015005984343588352,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Mortek Guard",
+   "carpeta": "Mortek Guard__02",
+   "transform_mesa": {
+    "posX": 40.20000076293945,
+    "posY": 0.8119463324546814,
+    "posZ": 8.260000228881836,
+    "rotX": 0.000321821280522272,
+    "rotY": 269.99993896484375,
+    "rotZ": -0.00013043932267464697,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Mortek Guard",
+   "carpeta": "Mortek Guard__01",
+   "transform_mesa": {
+    "posX": 40.20000076293945,
+    "posY": 0.8119467496871948,
+    "posZ": 9.359999656677246,
+    "rotX": 0.0003276656789239496,
+    "rotY": 269.99993896484375,
+    "rotZ": -0.00013172968465369195,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Mortek Guard",
+   "carpeta": "Mortek Guard__01",
+   "transform_mesa": {
+    "posX": 35.79999923706055,
+    "posY": 0.8119459748268127,
+    "posZ": 8.260000228881836,
+    "rotX": 0.0003216798068024218,
+    "rotY": 270.00006103515625,
+    "rotZ": -0.0001286419719690457,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Mortek Guard",
+   "carpeta": "Mortek Guard__01",
+   "transform_mesa": {
+    "posX": 40.20000076293945,
+    "posY": 0.8119467496871948,
+    "posZ": 11.5600004196167,
+    "rotX": 0.00032902759267017245,
+    "rotY": 269.99993896484375,
+    "rotZ": -0.00013138301437720656,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  }
+ ],
+ "cartas": [
+  {
+   "archivo": "carta01.png",
+   "transform_mesa": {
+    "posX": 48.5,
+    "posY": 0.8119453191757202,
+    "posZ": 6.2399001121521,
+    "rotX": 4.50263515361371e-09,
+    "rotY": 270.00030517578125,
+    "rotZ": -4.039801382305086e-08,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta02.png",
+   "transform_mesa": {
+    "posX": 44.0,
+    "posY": 0.8119454979896545,
+    "posZ": 3.119999885559082,
+    "rotX": -3.558112027235438e-08,
+    "rotY": 270.0,
+    "rotZ": -7.6163132689544e-08,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta03.png",
+   "transform_mesa": {
+    "posX": 44.0,
+    "posY": 0.8119454383850098,
+    "posZ": -3.120000123977661,
+    "rotX": -1.181476818601368e-07,
+    "rotY": 270.0,
+    "rotZ": 8.67736460463675e-08,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta04.jpg",
+   "transform_mesa": {
+    "posX": 48.5,
+    "posY": 0.811945378780365,
+    "posZ": -6.109709960178122e-10,
+    "rotX": 8.396455974946093e-09,
+    "rotY": 270.001708984375,
+    "rotZ": -3.765711298342467e-08,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta05.png",
+   "transform_mesa": {
+    "posX": 44.0,
+    "posY": 0.8119454979896545,
+    "posZ": 9.357999801635742,
+    "rotX": -2.760235133791866e-07,
+    "rotY": 269.998291015625,
+    "rotZ": 4.30252666827613e-10,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta06.png",
+   "transform_mesa": {
+    "posX": 44.0,
+    "posY": 0.8119454383850098,
+    "posZ": -9.359999656677246,
+    "rotX": -1.3327654357908614e-07,
+    "rotY": 270.0,
+    "rotZ": -2.9573461901577502e-08,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta07.png",
+   "transform_mesa": {
+    "posX": 48.5,
+    "posY": 0.8119454383850098,
+    "posZ": -6.239999771118164,
+    "rotX": -2.2111153441528586e-07,
+    "rotY": 270.0,
+    "rotZ": -2.3518227365570965e-08,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  }
+ ]
+}

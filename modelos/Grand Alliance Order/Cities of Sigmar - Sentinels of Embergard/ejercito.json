@@ -1,0 +1,376 @@
+{
+ "ejercito": "Cities of Sigmar - Sentinels of Embergard",
+ "alianza": "Grand Alliance Order",
+ "modelos": [
+  {
+   "nombre": "Freeguild Grenadier",
+   "carpeta": "Freeguild Grenadier__01",
+   "transform_mesa": {
+    "posX": 35.169700622558594,
+    "posY": 0.8119456171989441,
+    "posZ": -9.232500076293945,
+    "rotX": -1.1855998849341631e-07,
+    "rotY": 89.99859619140625,
+    "rotZ": 6.770439426873054e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Freeguild Grenadier",
+   "carpeta": "Freeguild Grenadier__02",
+   "transform_mesa": {
+    "posX": 35.169700622558594,
+    "posY": 0.8119449019432068,
+    "posZ": -6.791399955749512,
+    "rotX": 2.170829418446374e-07,
+    "rotY": 89.99859619140625,
+    "rotZ": 5.187073952583887e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Jorvan Kreel, Heir of the Kraken",
+   "carpeta": "Jorvan Kreel Heir of the Kraken__03",
+   "transform_mesa": {
+    "posX": 36.543399810791016,
+    "posY": 0.8119461536407471,
+    "posZ": 9.630701065063477,
+    "rotX": 0.00025816477136686444,
+    "rotY": 90.00849914550781,
+    "rotZ": -9.509302617516369e-05,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Freeguild Gallant",
+   "carpeta": "Freeguild Gallant__04",
+   "transform_mesa": {
+    "posX": 36.1973991394043,
+    "posY": 0.8119451403617859,
+    "posZ": -2.0841000080108643,
+    "rotX": -6.219455173095412e-08,
+    "rotY": 90.01009368896484,
+    "rotZ": 6.115731707723171e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Freeguild Gallant",
+   "carpeta": "Freeguild Gallant__05",
+   "transform_mesa": {
+    "posX": 36.1973991394043,
+    "posY": 0.8119449615478516,
+    "posZ": -5.7459001541137695,
+    "rotX": -1.9988630128864315e-07,
+    "rotY": 90.0101089477539,
+    "rotZ": 4.4640341911872383e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Freeguild Gallant",
+   "carpeta": "Freeguild Gallant__05",
+   "transform_mesa": {
+    "posX": 36.1973991394043,
+    "posY": 0.8119449615478516,
+    "posZ": -4.525300025939941,
+    "rotX": 2.51186008881632e-07,
+    "rotY": 90.0101089477539,
+    "rotZ": 7.416767857648665e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Freeguild Grenadier",
+   "carpeta": "Freeguild Grenadier__02",
+   "transform_mesa": {
+    "posX": 35.1697998046875,
+    "posY": 0.8119450807571411,
+    "posZ": -11.673600196838379,
+    "rotX": 1.54802428653511e-08,
+    "rotY": 89.99899291992188,
+    "rotZ": 6.236055014596786e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Freeguild Gallant",
+   "carpeta": "Freeguild Gallant__05",
+   "transform_mesa": {
+    "posX": 36.1973991394043,
+    "posY": 0.8119449615478516,
+    "posZ": -0.8635000586509705,
+    "rotX": -6.361341320371139e-07,
+    "rotY": 90.0101089477539,
+    "rotZ": 7.464669238288479e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Jorvan Kreel, Heir of the Kraken",
+   "carpeta": "Jorvan Kreel Heir of the Kraken__06",
+   "transform_mesa": {
+    "posX": 36.543399810791016,
+    "posY": 0.8119449019432068,
+    "posZ": 8.270500183105469,
+    "rotX": -3.2258992632705485e-07,
+    "rotY": 90.00849914550781,
+    "rotZ": -6.436031867451675e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Freeguild Grenadier",
+   "carpeta": "Freeguild Grenadier__01",
+   "transform_mesa": {
+    "posX": 37.08919906616211,
+    "posY": 0.8119456171989441,
+    "posZ": -9.46090030670166,
+    "rotX": -1.812161087855202e-07,
+    "rotY": 89.99859619140625,
+    "rotZ": 5.450432354336954e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Freeguild Gallant",
+   "carpeta": "Freeguild Gallant__07",
+   "transform_mesa": {
+    "posX": 36.1973991394043,
+    "posY": 0.8119451403617859,
+    "posZ": -3.3046998977661133,
+    "rotX": -1.1532386423596108e-07,
+    "rotY": 90.0101089477539,
+    "rotZ": 1.617732863223864e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Freeguild Grenadier",
+   "carpeta": "Freeguild Grenadier__02",
+   "transform_mesa": {
+    "posX": 37.08919906616211,
+    "posY": 0.8119450807571411,
+    "posZ": -11.902099609375,
+    "rotX": -1.925801171864805e-07,
+    "rotY": 89.99899291992188,
+    "rotZ": 1.0964368613031183e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Freeguild Grenadier",
+   "carpeta": "Freeguild Grenadier__08",
+   "transform_mesa": {
+    "posX": 35.169700622558594,
+    "posY": 0.811944842338562,
+    "posZ": -10.453100204467773,
+    "rotX": -5.029444309911923e-07,
+    "rotY": 89.99880981445312,
+    "rotZ": 2.585877467708997e-08,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Freeguild Grenadier",
+   "carpeta": "Freeguild Grenadier__08",
+   "transform_mesa": {
+    "posX": 35.169700622558594,
+    "posY": 0.8119449615478516,
+    "posZ": -8.01200008392334,
+    "rotX": -1.9701971609720204e-07,
+    "rotY": 89.99850463867188,
+    "rotZ": 3.145323432818259e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Mallus Forgepriest",
+   "carpeta": "Mallus Forgepriest__09",
+   "transform_mesa": {
+    "posX": 36.65580368041992,
+    "posY": 0.8119451403617859,
+    "posZ": 2.884700059890747,
+    "rotX": -3.635488354802874e-08,
+    "rotY": 90.00579833984375,
+    "rotZ": 9.570948122927803e-08,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Freeguild Grenadier",
+   "carpeta": "Freeguild Grenadier__02",
+   "transform_mesa": {
+    "posX": 37.08919906616211,
+    "posY": 0.8119451999664307,
+    "posZ": -7.019800186157227,
+    "rotX": 1.5530160624166456e-07,
+    "rotY": 89.99850463867188,
+    "rotZ": 6.022516458870086e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Freeguild Grenadier",
+   "carpeta": "Freeguild Grenadier__08",
+   "transform_mesa": {
+    "posX": 37.08919906616211,
+    "posY": 0.811944842338562,
+    "posZ": -10.681500434875488,
+    "rotX": -2.992992165218311e-07,
+    "rotY": 89.99880981445312,
+    "rotZ": 9.776064189281897e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Freeguild Grenadier",
+   "carpeta": "Freeguild Grenadier__08",
+   "transform_mesa": {
+    "posX": 37.08919906616211,
+    "posY": 0.8119452595710754,
+    "posZ": -8.240400314331055,
+    "rotX": 6.130559881967201e-08,
+    "rotY": 89.99859619140625,
+    "rotZ": 6.412762445506814e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  }
+ ],
+ "cartas": [
+  {
+   "archivo": "carta01.jpg",
+   "transform_mesa": {
+    "posX": 40.0,
+    "posY": 0.8119454383850098,
+    "posZ": -9.359999656677246,
+    "rotX": 1.375676248471791e-07,
+    "rotY": 270.0,
+    "rotZ": 3.9795178707890955e-08,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta02.jpg",
+   "transform_mesa": {
+    "posX": 44.5,
+    "posY": 0.8119454383850098,
+    "posZ": 6.248099327087402,
+    "rotX": 1.2831755213937868e-07,
+    "rotY": 270.0,
+    "rotZ": -7.489200370969229e-09,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta03.jpg",
+   "transform_mesa": {
+    "posX": 40.0,
+    "posY": 0.8119454383850098,
+    "posZ": -3.120300054550171,
+    "rotX": -6.272195918199941e-08,
+    "rotY": 270.0,
+    "rotZ": -1.3427136025256914e-07,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta04.jpg",
+   "transform_mesa": {
+    "posX": 44.5,
+    "posY": 0.8119453191757202,
+    "posZ": 0.004099918529391289,
+    "rotX": -4.609671933053505e-08,
+    "rotY": 270.00006103515625,
+    "rotZ": 3.2871622579477844e-07,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta05.jpg",
+   "transform_mesa": {
+    "posX": 40.0,
+    "posY": 0.8119453191757202,
+    "posZ": 9.359999656677246,
+    "rotX": -1.5235276862313185e-07,
+    "rotY": 270.00006103515625,
+    "rotZ": -6.799935192702833e-08,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta06.jpg",
+   "transform_mesa": {
+    "posX": 40.0,
+    "posY": 0.8119454383850098,
+    "posZ": 3.119999885559082,
+    "rotX": -1.1424339874110956e-07,
+    "rotY": 270.0,
+    "rotZ": -6.603935531757088e-08,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta07.jpg",
+   "transform_mesa": {
+    "posX": 44.5,
+    "posY": 0.8119454383850098,
+    "posZ": -6.239999771118164,
+    "rotX": -2.3146566263676505e-07,
+    "rotY": 270.0,
+    "rotZ": -5.335792252481042e-08,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  }
+ ]
+}

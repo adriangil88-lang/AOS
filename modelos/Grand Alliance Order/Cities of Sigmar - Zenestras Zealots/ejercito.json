@@ -1,0 +1,405 @@
+{
+ "ejercito": "Cities of Sigmar - Zenestra's Zealots",
+ "alianza": "Grand Alliance Order",
+ "modelos": [
+  {
+   "nombre": "Freeguild Steelhelm",
+   "carpeta": "Freeguild Steelhelm__01",
+   "transform_mesa": {
+    "posX": 34.65119934082031,
+    "posY": 0.8119447231292725,
+    "posZ": -11.52929973602295,
+    "rotX": 5.516260443982901e-07,
+    "rotY": 89.99388885498047,
+    "rotZ": -1.575800325781529e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Freeguild Steelhelm",
+   "carpeta": "Freeguild Steelhelm__02",
+   "transform_mesa": {
+    "posX": 34.65119934082031,
+    "posY": 0.8119460940361023,
+    "posZ": -14.77549934387207,
+    "rotX": 0.0002958442782983184,
+    "rotY": 89.99378967285156,
+    "rotZ": -0.00011335843737469986,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Free Guild Command Corps Arch-Knight and Retinue",
+   "carpeta": "Free Guild Command Corps Arch-Knight and Retinue__03",
+   "transform_mesa": {
+    "posX": 36.27939987182617,
+    "posY": 0.8119453191757202,
+    "posZ": -7.652400016784668,
+    "rotX": -2.57050771779177e-07,
+    "rotY": 89.9996109008789,
+    "rotZ": -8.041584464990592e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Freeguild Steelhelm",
+   "carpeta": "Freeguild Steelhelm__02",
+   "transform_mesa": {
+    "posX": 36.70090103149414,
+    "posY": 0.8119461536407471,
+    "posZ": -13.6639986038208,
+    "rotX": 0.00029506231658160686,
+    "rotY": 90.00457763671875,
+    "rotZ": -0.00011420492955949157,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Freeguild Steelhelm",
+   "carpeta": "Freeguild Steelhelm__02",
+   "transform_mesa": {
+    "posX": 36.70090103149414,
+    "posY": 0.8119460940361023,
+    "posZ": -14.745999336242676,
+    "rotX": 0.00029633569647558033,
+    "rotY": 90.00069427490234,
+    "rotZ": -0.00011373806046321988,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Freeguild Steelhelm",
+   "carpeta": "Freeguild Steelhelm__02",
+   "transform_mesa": {
+    "posX": 34.65119934082031,
+    "posY": 0.8119460940361023,
+    "posZ": -13.693399429321289,
+    "rotX": 0.00029652134981006384,
+    "rotY": 89.99378967285156,
+    "rotZ": -0.00011319719487801194,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Free Guild Command Corps Arch-Knight and Retinue",
+   "carpeta": "Free Guild Command Corps Arch-Knight and Retinue__04",
+   "transform_mesa": {
+    "posX": 36.3213996887207,
+    "posY": 0.8119454979896545,
+    "posZ": -6.357999801635742,
+    "rotX": -8.018565011980172e-08,
+    "rotY": 89.9993896484375,
+    "rotZ": -1.0423411822557682e-06,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Free Guild Command Corps Arch-Knight and Retinue",
+   "carpeta": "Free Guild Command Corps Arch-Knight and Retinue__05",
+   "transform_mesa": {
+    "posX": 36.342498779296875,
+    "posY": 0.811945915222168,
+    "posZ": -4.835799694061279,
+    "rotX": -0.0001698437554296106,
+    "rotY": 89.99939727783203,
+    "rotZ": -7.907484541647136e-05,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Free Guild Command Corps Arch-Knight and Retinue",
+   "carpeta": "Free Guild Command Corps Arch-Knight and Retinue__06",
+   "transform_mesa": {
+    "posX": 35.22869873046875,
+    "posY": 0.8119456171989441,
+    "posZ": -7.003499984741211,
+    "rotX": 1.3748528999713017e-06,
+    "rotY": 89.9994888305664,
+    "rotZ": -2.12302282420751e-08,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Freeguild Steelhelm",
+   "carpeta": "Freeguild Steelhelm__02",
+   "transform_mesa": {
+    "posX": 34.65119934082031,
+    "posY": 0.8119460940361023,
+    "posZ": -10.447198867797852,
+    "rotX": 0.00029543237178586423,
+    "rotY": 89.99378967285156,
+    "rotZ": -0.00011369300773367286,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Freeguild Marshal Relic Envoy",
+   "carpeta": "Freeguild Marshal Relic Envoy__07",
+   "transform_mesa": {
+    "posX": 35.359100341796875,
+    "posY": 0.8119449019432068,
+    "posZ": 12.23490047454834,
+    "rotX": -9.350008554065425e-07,
+    "rotY": 89.99940490722656,
+    "rotZ": 3.557327943326527e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Freeguild Steelhelm",
+   "carpeta": "Freeguild Steelhelm__08",
+   "transform_mesa": {
+    "posX": 34.65119934082031,
+    "posY": 0.8119455575942993,
+    "posZ": -12.611300468444824,
+    "rotX": 0.00029309914680197835,
+    "rotY": 89.99382019042969,
+    "rotZ": -0.00010909805132541806,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Free Guild Command Corps Arch-Knight and Retinue",
+   "carpeta": "Free Guild Command Corps Arch-Knight and Retinue__09",
+   "transform_mesa": {
+    "posX": 35.218299865722656,
+    "posY": 0.8119454383850098,
+    "posZ": -5.790599822998047,
+    "rotX": 1.3772122429145384e-06,
+    "rotY": 89.99929809570312,
+    "rotZ": 1.3205290372297895e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Freeguild Steelhelm",
+   "carpeta": "Freeguild Steelhelm__08",
+   "transform_mesa": {
+    "posX": 36.70090103149414,
+    "posY": 0.8119454383850098,
+    "posZ": -12.581899642944336,
+    "rotX": -2.163727828019546e-07,
+    "rotY": 90.00469970703125,
+    "rotZ": 1.0670144234836698e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Free Guild Command Corps Whisperblade",
+   "carpeta": "Free Guild Command Corps Whisperblade__10",
+   "transform_mesa": {
+    "posX": 36.5276985168457,
+    "posY": 0.8119454383850098,
+    "posZ": 0.06450001150369644,
+    "rotX": 4.893810157113876e-08,
+    "rotY": 89.99938201904297,
+    "rotZ": 8.601673471275717e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Freeguild Marshal Relic Envoy",
+   "carpeta": "Freeguild Marshal Relic Envoy__11",
+   "transform_mesa": {
+    "posX": 36.60200119018555,
+    "posY": 0.8119452595710754,
+    "posZ": 12.2076997756958,
+    "rotX": 1.5561633404104214e-07,
+    "rotY": 89.9994888305664,
+    "rotZ": 5.716212285733491e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Freeguild Steelhelm",
+   "carpeta": "Freeguild Steelhelm__02",
+   "transform_mesa": {
+    "posX": 36.70090103149414,
+    "posY": 0.8119461536407471,
+    "posZ": -10.41779899597168,
+    "rotX": 0.0002999061834998429,
+    "rotY": 90.00457763671875,
+    "rotZ": -0.00011341635399730876,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Pontifex Zenestra - Matriarch Of The Great Wheel",
+   "carpeta": "Pontifex Zenestra - Matriarch Of The Great Wheel__12",
+   "transform_mesa": {
+    "posX": 35.48089599609375,
+    "posY": 0.8106644749641418,
+    "posZ": 6.102097511291504,
+    "rotX": 0.017248621210455894,
+    "rotY": 270.00030517578125,
+    "rotZ": 359.9560546875,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Freeguild Steelhelm",
+   "carpeta": "Freeguild Steelhelm__01",
+   "transform_mesa": {
+    "posX": 36.70090103149414,
+    "posY": 0.8119461536407471,
+    "posZ": -11.499799728393555,
+    "rotX": 0.0002913102798629552,
+    "rotY": 90.00470733642578,
+    "rotZ": -0.00011121371062472463,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  }
+ ],
+ "cartas": [
+  {
+   "archivo": "carta01.jpg",
+   "transform_mesa": {
+    "posX": 40.038700103759766,
+    "posY": 0.8119452595710754,
+    "posZ": -12.494600296020508,
+    "rotX": -2.9204356266632203e-08,
+    "rotY": 269.98388671875,
+    "rotZ": 5.813173586943776e-08,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta02.jpg",
+   "transform_mesa": {
+    "posX": 40.03559875488281,
+    "posY": 0.8119454383850098,
+    "posZ": -6.224200248718262,
+    "rotX": 1.8376277921561268e-07,
+    "rotY": 269.99798583984375,
+    "rotZ": -3.769937961806136e-08,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta03.jpg",
+   "transform_mesa": {
+    "posX": 44.5,
+    "posY": 0.8119454383850098,
+    "posZ": 6.2480998039245605,
+    "rotX": 2.8323510647965122e-08,
+    "rotY": 270.0,
+    "rotZ": -2.3475925203797487e-08,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta04.jpg",
+   "transform_mesa": {
+    "posX": 40.035499572753906,
+    "posY": 0.8119453191757202,
+    "posZ": 0.015599923208355904,
+    "rotX": -1.364367960832169e-07,
+    "rotY": 270.00006103515625,
+    "rotZ": -1.1439820468694961e-07,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta05.jpg",
+   "transform_mesa": {
+    "posX": 44.5,
+    "posY": 0.8119453191757202,
+    "posZ": 0.004099925514310598,
+    "rotX": 1.2959847595084284e-07,
+    "rotY": 270.00006103515625,
+    "rotZ": 3.1317844673139916e-07,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta06.jpg",
+   "transform_mesa": {
+    "posX": 40.035499572753906,
+    "posY": 0.8119453191757202,
+    "posZ": 12.49590015411377,
+    "rotX": -2.395697862311863e-08,
+    "rotY": 270.00006103515625,
+    "rotZ": -7.758018227832508e-08,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta07.jpg",
+   "transform_mesa": {
+    "posX": 40.035499572753906,
+    "posY": 0.8119453191757202,
+    "posZ": 6.255899906158447,
+    "rotX": -2.408226293937332e-07,
+    "rotY": 270.00006103515625,
+    "rotZ": -1.2430010087882692e-07,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta08.jpg",
+   "transform_mesa": {
+    "posX": 44.5,
+    "posY": 0.8119454383850098,
+    "posZ": -6.239999771118164,
+    "rotX": -1.875322794830936e-07,
+    "rotY": 270.0,
+    "rotZ": 1.548611372470532e-08,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  }
+ ]
+}

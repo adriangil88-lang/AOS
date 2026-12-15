@@ -1,0 +1,360 @@
+{
+ "ejercito": "Stormcast Eternals - Yndrasta's Spearhead",
+ "alianza": "Grand Alliance Order",
+ "modelos": [
+  {
+   "nombre": "Annihilator",
+   "carpeta": "Annihilator__01",
+   "transform_mesa": {
+    "posX": 44.0,
+    "posY": 0.8119460940361023,
+    "posZ": 10.800000190734863,
+    "rotX": -0.00017283452325500548,
+    "rotY": 270.01580810546875,
+    "rotZ": -8.096618694253266e-05,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Vanquisher",
+   "carpeta": "Vanquisher__02",
+   "transform_mesa": {
+    "posX": 42.5,
+    "posY": 0.8119453191757202,
+    "posZ": -13.319999694824219,
+    "rotX": -7.578052532153379e-07,
+    "rotY": 270.0,
+    "rotZ": -5.069476856078836e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Stormstrike Chariot",
+   "carpeta": "Stormstrike Chariot__03",
+   "transform_mesa": {
+    "posX": 44.0,
+    "posY": 0.8117055892944336,
+    "posZ": -6.239999771118164,
+    "rotX": -0.001497676596045494,
+    "rotY": 270.0,
+    "rotZ": 359.99176025390625,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Vanquisher",
+   "carpeta": "Vanquisher__04",
+   "transform_mesa": {
+    "posX": 41.0,
+    "posY": 0.8119463324546814,
+    "posZ": -14.15999984741211,
+    "rotX": -0.00017598037084098905,
+    "rotY": 270.0000915527344,
+    "rotZ": -8.177597919711843e-05,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Vanquisher",
+   "carpeta": "Vanquisher__02",
+   "transform_mesa": {
+    "posX": 46.5,
+    "posY": 0.811945378780365,
+    "posZ": -13.319999694824219,
+    "rotX": 8.406827873841394e-06,
+    "rotY": 270.0,
+    "rotZ": 1.629926191526465e-05,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Vanquisher",
+   "carpeta": "Vanquisher__05",
+   "transform_mesa": {
+    "posX": 46.499996185302734,
+    "posY": 0.8119461536407471,
+    "posZ": -11.64000129699707,
+    "rotX": -0.00017283984925597906,
+    "rotY": 270.0,
+    "rotZ": -8.145434549078345e-05,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Vanquisher",
+   "carpeta": "Vanquisher__06",
+   "transform_mesa": {
+    "posX": 45.000003814697266,
+    "posY": 0.8119479417800903,
+    "posZ": -12.479999542236328,
+    "rotX": -0.0003675537009257823,
+    "rotY": 270.0000915527344,
+    "rotZ": -0.0001613450876902789,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Vanquisher",
+   "carpeta": "Vanquisher__05",
+   "transform_mesa": {
+    "posX": 42.499996185302734,
+    "posY": 0.8119461536407471,
+    "posZ": -11.64000129699707,
+    "rotX": -0.00017135540838353336,
+    "rotY": 270.0,
+    "rotZ": -8.078806422417983e-05,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Yndrasta, The Celestial Spear",
+   "carpeta": "Yndrasta The Celestial Spear__07",
+   "transform_mesa": {
+    "posX": 44.000003814697266,
+    "posY": 0.8113844990730286,
+    "posZ": 4.2717147152870893e-07,
+    "rotX": 359.9769592285156,
+    "rotY": 269.9999694824219,
+    "rotZ": 0.030694182962179184,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Vanquisher",
+   "carpeta": "Vanquisher__06",
+   "transform_mesa": {
+    "posX": 41.0,
+    "posY": 0.8119457960128784,
+    "posZ": -12.479999542236328,
+    "rotX": -3.820346421434806e-07,
+    "rotY": 270.0,
+    "rotZ": -1.3677782817467232e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Vanquisher",
+   "carpeta": "Vanquisher__04",
+   "transform_mesa": {
+    "posX": 45.0,
+    "posY": 0.8119458556175232,
+    "posZ": -10.800000190734863,
+    "rotX": -0.00017607156769372523,
+    "rotY": 270.0,
+    "rotZ": -8.2109407230746e-05,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Annihilator",
+   "carpeta": "Annihilator__08",
+   "transform_mesa": {
+    "posX": 43.999996185302734,
+    "posY": 0.8119463324546814,
+    "posZ": 14.15999984741211,
+    "rotX": -0.0001706309849396348,
+    "rotY": 270.01568603515625,
+    "rotZ": -8.063346467679366e-05,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Knight-Vexillor",
+   "carpeta": "Knight-Vexillor__09",
+   "transform_mesa": {
+    "posX": 43.999996185302734,
+    "posY": 0.8119462728500366,
+    "posZ": 6.239999294281006,
+    "rotX": -0.00020761459018103778,
+    "rotY": 270.0,
+    "rotZ": -9.578219032846391e-05,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Vanquisher",
+   "carpeta": "Vanquisher__10",
+   "transform_mesa": {
+    "posX": 45.0,
+    "posY": 0.8119451999664307,
+    "posZ": -14.15999984741211,
+    "rotX": 3.1428291435986466e-07,
+    "rotY": 270.001708984375,
+    "rotZ": -4.180346024895698e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Vanquisher",
+   "carpeta": "Vanquisher__10",
+   "transform_mesa": {
+    "posX": 41.0,
+    "posY": 0.8119462728500366,
+    "posZ": -10.800000190734863,
+    "rotX": -0.0001881994539871812,
+    "rotY": 270.0,
+    "rotZ": -8.303338108817115e-05,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Annihilator",
+   "carpeta": "Annihilator__11",
+   "transform_mesa": {
+    "posX": 43.999996185302734,
+    "posY": 0.8119460940361023,
+    "posZ": 12.479999542236328,
+    "rotX": -0.0001720885920803994,
+    "rotY": 270.01580810546875,
+    "rotZ": -8.179327414836735e-05,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  }
+ ],
+ "cartas": [
+  {
+   "archivo": "carta01.png",
+   "transform_mesa": {
+    "posX": 50.0,
+    "posY": 0.8119454979896545,
+    "posZ": 12.479999542236328,
+    "rotX": 1.0865982602581425e-07,
+    "rotY": 270.0,
+    "rotZ": -2.7729745610827194e-08,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta02.png",
+   "transform_mesa": {
+    "posX": 50.0,
+    "posY": 0.8119454979896545,
+    "posZ": -3.124710801216679e-08,
+    "rotX": 1.924457961877124e-07,
+    "rotY": 270.0,
+    "rotZ": -5.1437069714665995e-08,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta03.png",
+   "transform_mesa": {
+    "posX": 50.0,
+    "posY": 0.8119453191757202,
+    "posZ": -12.479999542236328,
+    "rotX": -4.3064151356020375e-08,
+    "rotY": 270.00006103515625,
+    "rotZ": -1.8136095958354304e-09,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta04.png",
+   "transform_mesa": {
+    "posX": 50.0,
+    "posY": 0.8119454383850098,
+    "posZ": 6.239999771118164,
+    "rotX": 5.3741491257142116e-08,
+    "rotY": 270.0,
+    "rotZ": 2.8059721657314185e-08,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta05.jpg",
+   "transform_mesa": {
+    "posX": 54.5,
+    "posY": 0.8119454383850098,
+    "posZ": -7.813106606135989e-08,
+    "rotX": -1.4427081396206631e-07,
+    "rotY": 270.0,
+    "rotZ": -4.60937954471774e-08,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta06.png",
+   "transform_mesa": {
+    "posX": 54.5,
+    "posY": 0.8119454383850098,
+    "posZ": -6.239999771118164,
+    "rotX": -1.8745957675037062e-07,
+    "rotY": 270.0,
+    "rotZ": 6.12350135043016e-08,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta07.png",
+   "transform_mesa": {
+    "posX": 54.5,
+    "posY": 0.8119454383850098,
+    "posZ": 6.241799831390381,
+    "rotX": 1.470080945864538e-07,
+    "rotY": 270.0,
+    "rotZ": -1.1803571453583572e-08,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta08.png",
+   "transform_mesa": {
+    "posX": 50.0,
+    "posY": 0.8119454383850098,
+    "posZ": -6.239999771118164,
+    "rotX": -5.022379312435987e-08,
+    "rotY": 270.0,
+    "rotZ": -1.2980294172848517e-08,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  }
+ ]
+}

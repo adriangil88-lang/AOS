@@ -1,0 +1,482 @@
+{
+ "ejercito": "Fyreslayers - Saga Axeband",
+ "alianza": "Grand Alliance Order",
+ "modelos": [
+  {
+   "nombre": "Hearthguard Berzerker",
+   "carpeta": "Hearthguard Berzerker__01",
+   "transform_mesa": {
+    "posX": 34.0,
+    "posY": 0.8119456171989441,
+    "posZ": -6.239999771118164,
+    "rotX": 3.6250781931812526e-07,
+    "rotY": 270.0,
+    "rotZ": 1.564245337704051e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Vulkite Berzerker",
+   "carpeta": "Vulkite Berzerker__02",
+   "transform_mesa": {
+    "posX": 37.0,
+    "posY": 0.8119449019432068,
+    "posZ": 3.5199999809265137,
+    "rotX": 8.075497817117139e-07,
+    "rotY": 270.0033874511719,
+    "rotZ": 1.4033450668193836e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Vulkite Berzerker",
+   "carpeta": "Vulkite Berzerker__03",
+   "transform_mesa": {
+    "posX": 31.0,
+    "posY": 0.8119456171989441,
+    "posZ": 6.2403998374938965,
+    "rotX": 1.2915338629682083e-06,
+    "rotY": 270.0135498046875,
+    "rotZ": 5.089448222861392e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Vulkite Berzerker",
+   "carpeta": "Vulkite Berzerker__03",
+   "transform_mesa": {
+    "posX": 37.0,
+    "posY": 0.8119447827339172,
+    "posZ": 6.239799976348877,
+    "rotX": 7.993365898073534e-07,
+    "rotY": 270.00909423828125,
+    "rotZ": 6.363465132608326e-08,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Vulkite Berzerker",
+   "carpeta": "Vulkite Berzerker__02",
+   "transform_mesa": {
+    "posX": 31.0,
+    "posY": 0.8119452595710754,
+    "posZ": 7.599999904632568,
+    "rotX": 7.987914614204783e-07,
+    "rotY": 270.00762939453125,
+    "rotZ": 9.303784054282005e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Vulkite Berzerker",
+   "carpeta": "Vulkite Berzerker__02",
+   "transform_mesa": {
+    "posX": 37.0,
+    "posY": 0.8119449019432068,
+    "posZ": 7.599999904632568,
+    "rotX": 1.0947690043394687e-06,
+    "rotY": 270.0150146484375,
+    "rotZ": 5.052254437032389e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Battlesmith",
+   "carpeta": "Battlesmith__04",
+   "transform_mesa": {
+    "posX": 34.0,
+    "posY": 0.8119449019432068,
+    "posZ": -2.2404492483474314e-08,
+    "rotX": 1.0444741747051012e-06,
+    "rotY": 270.0,
+    "rotZ": -5.841017127750092e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Vulkite Berzerker",
+   "carpeta": "Vulkite Berzerker__05",
+   "transform_mesa": {
+    "posX": 33.0,
+    "posY": 0.8119453191757202,
+    "posZ": 4.880000114440918,
+    "rotX": 1.6098285016141745e-07,
+    "rotY": 270.0090026855469,
+    "rotZ": 4.846707923888971e-08,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Hearthguard Berzerker",
+   "carpeta": "Hearthguard Berzerker__06",
+   "transform_mesa": {
+    "posX": 34.0,
+    "posY": 0.8119450211524963,
+    "posZ": -4.880000114440918,
+    "rotX": 1.0289337524227449e-06,
+    "rotY": 270.0,
+    "rotZ": -1.0546205686523535e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Vulkite Berzerker",
+   "carpeta": "Vulkite Berzerker__05",
+   "transform_mesa": {
+    "posX": 35.0,
+    "posY": 0.8119449615478516,
+    "posZ": 8.960000038146973,
+    "rotX": 6.349765726554324e-07,
+    "rotY": 270.0108947753906,
+    "rotZ": 1.6896923682452325e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Vulkite Berzerker",
+   "carpeta": "Vulkite Berzerker__02",
+   "transform_mesa": {
+    "posX": 35.0,
+    "posY": 0.8119449019432068,
+    "posZ": 3.5199999809265137,
+    "rotX": 1.1194508715561824e-06,
+    "rotY": 270.0150146484375,
+    "rotZ": -4.707353440380757e-08,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Vulkite Berzerker",
+   "carpeta": "Vulkite Berzerker__02",
+   "transform_mesa": {
+    "posX": 33.0,
+    "posY": 0.8119449615478516,
+    "posZ": 3.5199999809265137,
+    "rotX": 9.625997563489364e-07,
+    "rotY": 270.0141906738281,
+    "rotZ": -4.34253593084577e-08,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Vulkite Berzerker",
+   "carpeta": "Vulkite Berzerker__03",
+   "transform_mesa": {
+    "posX": 33.0,
+    "posY": 0.8119451999664307,
+    "posZ": 6.239999771118164,
+    "rotX": 8.635245762889099e-07,
+    "rotY": 270.0138854980469,
+    "rotZ": 2.544281869631959e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Hearthguard Berzerker",
+   "carpeta": "Hearthguard Berzerker__07",
+   "transform_mesa": {
+    "posX": 34.0,
+    "posY": 0.8119454979896545,
+    "posZ": -7.599999904632568,
+    "rotX": 9.979622745959205e-07,
+    "rotY": 270.0014953613281,
+    "rotZ": 3.4767944612212887e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Vulkite Berzerker",
+   "carpeta": "Vulkite Berzerker__03",
+   "transform_mesa": {
+    "posX": 35.0,
+    "posY": 0.8119449615478516,
+    "posZ": 6.239999771118164,
+    "rotX": 8.391606343138847e-07,
+    "rotY": 270.013671875,
+    "rotZ": -8.292170861068371e-08,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Vulkite Berzerker",
+   "carpeta": "Vulkite Berzerker__05",
+   "transform_mesa": {
+    "posX": 37.0,
+    "posY": 0.8119451999664307,
+    "posZ": 8.960000038146973,
+    "rotX": 8.839865586196538e-07,
+    "rotY": 270.0101013183594,
+    "rotZ": 3.410666238323756e-08,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Hearthguard Berzerker",
+   "carpeta": "Hearthguard Berzerker__08",
+   "transform_mesa": {
+    "posX": 34.0,
+    "posY": 0.8119449615478516,
+    "posZ": -8.960000038146973,
+    "rotX": 9.839477570494637e-07,
+    "rotY": 269.99969482421875,
+    "rotZ": 1.3753989946962974e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Vulkite Berzerker",
+   "carpeta": "Vulkite Berzerker__02",
+   "transform_mesa": {
+    "posX": 33.0,
+    "posY": 0.8119455575942993,
+    "posZ": 7.599999904632568,
+    "rotX": 3.088771549641933e-08,
+    "rotY": 270.0078430175781,
+    "rotZ": 3.321130748190626e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Vulkite Berzerker",
+   "carpeta": "Vulkite Berzerker__05",
+   "transform_mesa": {
+    "posX": 31.0,
+    "posY": 0.8119451999664307,
+    "posZ": 4.880000114440918,
+    "rotX": 8.158460218510299e-07,
+    "rotY": 270.0086975097656,
+    "rotZ": 1.0465802091630394e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Vulkite Berzerker",
+   "carpeta": "Vulkite Berzerker__05",
+   "transform_mesa": {
+    "posX": 35.0,
+    "posY": 0.8119449615478516,
+    "posZ": 4.880000114440918,
+    "rotX": 1.0133852583749103e-06,
+    "rotY": 270.00946044921875,
+    "rotZ": 4.071736015021088e-08,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Vulkite Berzerker",
+   "carpeta": "Vulkite Berzerker__05",
+   "transform_mesa": {
+    "posX": 31.0,
+    "posY": 0.811944842338562,
+    "posZ": 8.960000038146973,
+    "rotX": 8.540656608602148e-07,
+    "rotY": 270.01123046875,
+    "rotZ": 3.8681292835462955e-08,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Hearthguard Berzerker",
+   "carpeta": "Hearthguard Berzerker__09",
+   "transform_mesa": {
+    "posX": 34.0,
+    "posY": 0.8119451999664307,
+    "posZ": -3.5199999809265137,
+    "rotX": -6.12498283203422e-08,
+    "rotY": 270.0,
+    "rotZ": 6.259189149204758e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Vulkite Berzerker",
+   "carpeta": "Vulkite Berzerker__02",
+   "transform_mesa": {
+    "posX": 31.0,
+    "posY": 0.811945378780365,
+    "posZ": 3.5199999809265137,
+    "rotX": 1.0767483900053776e-06,
+    "rotY": 270.0140380859375,
+    "rotZ": -3.801893342370022e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Vulkite Berzerker",
+   "carpeta": "Vulkite Berzerker__02",
+   "transform_mesa": {
+    "posX": 35.0,
+    "posY": 0.8119455575942993,
+    "posZ": 7.599999904632568,
+    "rotX": 3.088771549641933e-08,
+    "rotY": 270.0078430175781,
+    "rotZ": 3.321130748190626e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Vulkite Berzerker",
+   "carpeta": "Vulkite Berzerker__05",
+   "transform_mesa": {
+    "posX": 33.0,
+    "posY": 0.8119446635246277,
+    "posZ": 8.960000038146973,
+    "rotX": 4.190440847651189e-07,
+    "rotY": 270.01068115234375,
+    "rotZ": 9.29820771489176e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Vulkite Berzerker",
+   "carpeta": "Vulkite Berzerker__05",
+   "transform_mesa": {
+    "posX": 37.0,
+    "posY": 0.8119450211524963,
+    "posZ": 4.880000114440918,
+    "rotX": 7.605685254929995e-07,
+    "rotY": 270.00048828125,
+    "rotZ": 7.255598433175692e-08,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  }
+ ],
+ "cartas": [
+  {
+   "archivo": "carta01.png",
+   "transform_mesa": {
+    "posX": 44.5,
+    "posY": 0.8119454383850098,
+    "posZ": -6.239999771118164,
+    "rotX": -2.4775195583970344e-07,
+    "rotY": 270.0,
+    "rotZ": -2.6753106396881776e-08,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta02.png",
+   "transform_mesa": {
+    "posX": 40.0,
+    "posY": 0.8119454979896545,
+    "posZ": -3.138543647196457e-08,
+    "rotX": -7.217921904612012e-08,
+    "rotY": 270.0,
+    "rotZ": 5.215321863261124e-08,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta03.png",
+   "transform_mesa": {
+    "posX": 44.5,
+    "posY": 0.8119454383850098,
+    "posZ": 6.239999771118164,
+    "rotX": -9.70180877857274e-08,
+    "rotY": 270.0,
+    "rotZ": 1.2242480806889944e-07,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta04.png",
+   "transform_mesa": {
+    "posX": 40.0,
+    "posY": 0.8119453191757202,
+    "posZ": 6.239999771118164,
+    "rotX": -3.377546136107412e-07,
+    "rotY": 270.00006103515625,
+    "rotZ": -1.2610912847321742e-07,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta05.png",
+   "transform_mesa": {
+    "posX": 40.0,
+    "posY": 0.8119454979896545,
+    "posZ": -6.240000247955322,
+    "rotX": 9.220057961556449e-08,
+    "rotY": 269.99957275390625,
+    "rotZ": 1.1937135724338077e-08,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta06.jpg",
+   "transform_mesa": {
+    "posX": 44.5,
+    "posY": 0.8119453191757202,
+    "posZ": -3.1243153841842286e-08,
+    "rotX": -8.51283488145782e-08,
+    "rotY": 269.99993896484375,
+    "rotZ": -3.03587256667015e-07,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  }
+ ]
+}

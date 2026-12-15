@@ -1,0 +1,510 @@
+{
+ "ejercito": "Skaven - Gnawfeast Clawpack",
+ "alianza": "Grand Alliance Chaos",
+ "modelos": [
+  {
+   "nombre": "Rat Ogor",
+   "carpeta": "Rat Ogor__01",
+   "transform_mesa": {
+    "posX": 47.54999923706055,
+    "posY": 0.8119451403617859,
+    "posZ": -13.960000038146973,
+    "rotX": -3.169894569055032e-07,
+    "rotY": 270.00006103515625,
+    "rotZ": -3.763093303632559e-08,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Clanrat",
+   "carpeta": "Clanrat__02",
+   "transform_mesa": {
+    "posX": 47.50010299682617,
+    "posY": 0.8119465112686157,
+    "posZ": 10.319998741149902,
+    "rotX": 0.00026263101608492434,
+    "rotY": 270.00048828125,
+    "rotZ": -0.0001023316799546592,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Clanrat",
+   "carpeta": "Clanrat__03",
+   "transform_mesa": {
+    "posX": 46.500003814697266,
+    "posY": 0.811945915222168,
+    "posZ": 12.479998588562012,
+    "rotX": 0.0002606231428217143,
+    "rotY": 269.9993896484375,
+    "rotZ": -9.666629193816334e-05,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Clanrat",
+   "carpeta": "Clanrat__04",
+   "transform_mesa": {
+    "posX": 49.5,
+    "posY": 0.811948299407959,
+    "posZ": 13.560001373291016,
+    "rotX": 0.0023064464330673218,
+    "rotY": 269.9996643066406,
+    "rotZ": 0.00010465292871231213,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Rat Ogor",
+   "carpeta": "Rat Ogor__05",
+   "transform_mesa": {
+    "posX": 49.45000076293945,
+    "posY": 0.8119452595710754,
+    "posZ": -12.479999542236328,
+    "rotX": 4.032803424536269e-09,
+    "rotY": 270.0,
+    "rotZ": 3.1660016475143493e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Clanrat",
+   "carpeta": "Clanrat__06",
+   "transform_mesa": {
+    "posX": 46.5,
+    "posY": 0.8119449615478516,
+    "posZ": 14.640000343322754,
+    "rotX": -1.1401226629459416e-06,
+    "rotY": 270.0369873046875,
+    "rotZ": -2.941991112948017e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Clanrat",
+   "carpeta": "Clanrat__07",
+   "transform_mesa": {
+    "posX": 49.5,
+    "posY": 0.8119468688964844,
+    "posZ": 11.399999618530273,
+    "rotX": 0.00041271981899626553,
+    "rotY": 269.9998779296875,
+    "rotZ": -0.00017238144937437028,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Clanrat",
+   "carpeta": "Clanrat__08",
+   "transform_mesa": {
+    "posX": 49.5,
+    "posY": 0.8119449615478516,
+    "posZ": 12.479999542236328,
+    "rotX": -9.590380614099558e-07,
+    "rotY": 270.0039978027344,
+    "rotZ": 1.176879663944419e-06,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Warlock Engineer",
+   "carpeta": "Warlock Engineer__09",
+   "transform_mesa": {
+    "posX": 48.5,
+    "posY": 0.8119447827339172,
+    "posZ": -6.239999771118164,
+    "rotX": -6.228795541574073e-07,
+    "rotY": 270.00006103515625,
+    "rotZ": 5.704815180251899e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Clanrat",
+   "carpeta": "Clanrat__10",
+   "transform_mesa": {
+    "posX": 47.5,
+    "posY": 0.811946451663971,
+    "posZ": 14.640000343322754,
+    "rotX": 0.0002606997441034764,
+    "rotY": 270.0,
+    "rotZ": -0.00010266239405609667,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Clanrat",
+   "carpeta": "Clanrat__11",
+   "transform_mesa": {
+    "posX": 47.5,
+    "posY": 0.811946451663971,
+    "posZ": 13.559999465942383,
+    "rotX": 0.00026525420253165066,
+    "rotY": 270.00006103515625,
+    "rotZ": -0.00010325589391868562,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Clanrat",
+   "carpeta": "Clanrat__12",
+   "transform_mesa": {
+    "posX": 47.5,
+    "posY": 0.8119463324546814,
+    "posZ": 12.479999542236328,
+    "rotX": 3.814455169504072e-07,
+    "rotY": 269.9997863769531,
+    "rotZ": 2.0693467206456262e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Clawlord on Gnaw-Beast",
+   "carpeta": "Clawlord on Gnaw-Beast__13",
+   "transform_mesa": {
+    "posX": 48.50069808959961,
+    "posY": 0.8113241195678711,
+    "posZ": 0.0040006753988564014,
+    "rotX": 0.02291981689631939,
+    "rotY": 270.000244140625,
+    "rotZ": 359.9159851074219,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Clanrat",
+   "carpeta": "Clanrat__14",
+   "transform_mesa": {
+    "posX": 50.500003814697266,
+    "posY": 0.811946451663971,
+    "posZ": 14.639999389648438,
+    "rotX": 0.0002621293533593416,
+    "rotY": 269.9999084472656,
+    "rotZ": -0.00010207717423327267,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Clanrat",
+   "carpeta": "Clanrat__15",
+   "transform_mesa": {
+    "posX": 46.500099182128906,
+    "posY": 0.8119466304779053,
+    "posZ": 10.319999694824219,
+    "rotX": 0.0004120588127989322,
+    "rotY": 269.9996032714844,
+    "rotZ": -0.00017359746561851352,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Clanrat",
+   "carpeta": "Clanrat__16",
+   "transform_mesa": {
+    "posX": 50.499507904052734,
+    "posY": 0.8119459748268127,
+    "posZ": 11.400199890136719,
+    "rotX": 5.03309649957373e-07,
+    "rotY": 270.0187072753906,
+    "rotZ": 1.067185166903073e-06,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Clanrat",
+   "carpeta": "Clanrat__17",
+   "transform_mesa": {
+    "posX": 50.5,
+    "posY": 0.8119462728500366,
+    "posZ": 12.479999542236328,
+    "rotX": 0.00026352840359322727,
+    "rotY": 269.99993896484375,
+    "rotZ": -0.00010111909796250984,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Clanrat",
+   "carpeta": "Clanrat__18",
+   "transform_mesa": {
+    "posX": 46.5,
+    "posY": 0.811947226524353,
+    "posZ": 11.399998664855957,
+    "rotX": 0.0002698226599022746,
+    "rotY": 270.00006103515625,
+    "rotZ": -0.00010369401570642367,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Clanrat",
+   "carpeta": "Clanrat__19",
+   "transform_mesa": {
+    "posX": 49.500003814697266,
+    "posY": 0.8119465112686157,
+    "posZ": 10.319999694824219,
+    "rotX": 0.00026006801635958254,
+    "rotY": 270.00030517578125,
+    "rotZ": -0.00010228555765934289,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Clanrat",
+   "carpeta": "Clanrat__20",
+   "transform_mesa": {
+    "posX": 46.5,
+    "posY": 0.8119451999664307,
+    "posZ": 13.5600004196167,
+    "rotX": -9.54280380938144e-07,
+    "rotY": 269.9704895019531,
+    "rotZ": -2.3124859183099034e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Clanrat",
+   "carpeta": "Clanrat__21",
+   "transform_mesa": {
+    "posX": 50.50120162963867,
+    "posY": 0.8119463324546814,
+    "posZ": 10.320099830627441,
+    "rotX": 0.00026117905508726835,
+    "rotY": 270.0281066894531,
+    "rotZ": -0.00010643558925949037,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Clanrat",
+   "carpeta": "Clanrat__22",
+   "transform_mesa": {
+    "posX": 49.5,
+    "posY": 0.811946451663971,
+    "posZ": 14.639999389648438,
+    "rotX": 0.00026285284548066556,
+    "rotY": 270.0,
+    "rotZ": -0.00010191598994424567,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Grey Seer",
+   "carpeta": "Grey Seer__23",
+   "transform_mesa": {
+    "posX": 48.5,
+    "posY": 0.8119451403617859,
+    "posZ": 6.239999771118164,
+    "rotX": -6.289948260018718e-07,
+    "rotY": 269.9997863769531,
+    "rotZ": 4.821229140361538e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Clanrat",
+   "carpeta": "Clanrat__24",
+   "transform_mesa": {
+    "posX": 47.500003814697266,
+    "posY": 0.8119460344314575,
+    "posZ": 11.399998664855957,
+    "rotX": 0.0002617892751004547,
+    "rotY": 269.9986877441406,
+    "rotZ": -9.9464064987842e-05,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Rat Ogor w/ Warpfire Gun",
+   "carpeta": "Rat Ogor w Warpfire Gun__25",
+   "transform_mesa": {
+    "posX": 47.54999923706055,
+    "posY": 0.8119451403617859,
+    "posZ": -11.0,
+    "rotX": 1.7784284978006326e-07,
+    "rotY": 270.0,
+    "rotZ": 2.507302099274966e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Clanrat",
+   "carpeta": "Clanrat__26",
+   "transform_mesa": {
+    "posX": 50.5,
+    "posY": 0.811946451663971,
+    "posZ": 13.560001373291016,
+    "rotX": 0.000416491471696645,
+    "rotY": 269.99871826171875,
+    "rotZ": -0.00016967006376944482,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  }
+ ],
+ "cartas": [
+  {
+   "archivo": "carta01.png",
+   "transform_mesa": {
+    "posX": 58.5,
+    "posY": 0.8119454383850098,
+    "posZ": -6.239999771118164,
+    "rotX": 1.1854560710844453e-07,
+    "rotY": 270.0,
+    "rotZ": 8.618662405979194e-08,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta02.png",
+   "transform_mesa": {
+    "posX": 58.5,
+    "posY": 0.8119454383850098,
+    "posZ": 6.2418999671936035,
+    "rotX": -2.4569717993472295e-07,
+    "rotY": 270.0,
+    "rotZ": 3.521628855196468e-08,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta03.png",
+   "transform_mesa": {
+    "posX": 54.0,
+    "posY": 0.8119454383850098,
+    "posZ": 12.479999542236328,
+    "rotX": -3.4806691928679356e-07,
+    "rotY": 270.0,
+    "rotZ": -6.749837666575331e-08,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta04.jpg",
+   "transform_mesa": {
+    "posX": 58.5,
+    "posY": 0.8119454383850098,
+    "posZ": -7.811203772689623e-08,
+    "rotX": -1.7822928555233375e-07,
+    "rotY": 270.0,
+    "rotZ": -5.2841798492409e-08,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta05.png",
+   "transform_mesa": {
+    "posX": 54.0,
+    "posY": 0.8119454383850098,
+    "posZ": -6.239999771118164,
+    "rotX": -1.8745957675037062e-07,
+    "rotY": 270.0,
+    "rotZ": 6.12350135043016e-08,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta06.png",
+   "transform_mesa": {
+    "posX": 54.0,
+    "posY": 0.8119454383850098,
+    "posZ": -12.479999542236328,
+    "rotX": -2.493893873634079e-07,
+    "rotY": 270.0,
+    "rotZ": -2.8255167094926037e-08,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta07.png",
+   "transform_mesa": {
+    "posX": 54.0,
+    "posY": 0.8119453191757202,
+    "posZ": 6.239999771118164,
+    "rotX": -3.034170958926552e-07,
+    "rotY": 270.00006103515625,
+    "rotZ": -1.2194088583328266e-07,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta08.png",
+   "transform_mesa": {
+    "posX": 54.0,
+    "posY": 0.8119454979896545,
+    "posZ": -3.129089165554433e-08,
+    "rotX": -8.276368390625066e-08,
+    "rotY": 270.0,
+    "rotZ": -1.6324524665378704e-07,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  }
+ ]
+}

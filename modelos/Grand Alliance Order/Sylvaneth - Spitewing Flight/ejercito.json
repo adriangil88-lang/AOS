@@ -1,0 +1,286 @@
+{
+ "ejercito": "Sylvaneth - Spitewing Flight",
+ "alianza": "Grand Alliance Order",
+ "modelos": [
+  {
+   "nombre": "Revenant Seekers",
+   "carpeta": "Revenant Seekers__01",
+   "transform_mesa": {
+    "posX": 43.599998474121094,
+    "posY": 0.8113847970962524,
+    "posZ": -8.00999927520752,
+    "rotX": 359.97698974609375,
+    "rotY": 270.0003967285156,
+    "rotZ": 0.030688567087054253,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Gossamid Archer",
+   "carpeta": "Gossamid Archer__02",
+   "transform_mesa": {
+    "posX": 45.68000030517578,
+    "posY": 0.8119453191757202,
+    "posZ": 3.799999952316284,
+    "rotX": 1.0931382803391898e-06,
+    "rotY": 270.0,
+    "rotZ": -4.28519911110925e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Gossamid Archer",
+   "carpeta": "Gossamid Archer__03",
+   "transform_mesa": {
+    "posX": 44.31999969482422,
+    "posY": 0.8119449615478516,
+    "posZ": 3.119999885559082,
+    "rotX": -4.742593375794968e-07,
+    "rotY": 270.0,
+    "rotZ": 2.5172812456730753e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Revenant Seekers",
+   "carpeta": "Revenant Seekers__04",
+   "transform_mesa": {
+    "posX": 46.0,
+    "posY": 0.8109452128410339,
+    "posZ": -9.360000610351562,
+    "rotX": -0.0035903926473110914,
+    "rotY": 270.000244140625,
+    "rotZ": 359.9920959472656,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Revenant Seekers",
+   "carpeta": "Revenant Seekers__05",
+   "transform_mesa": {
+    "posX": 43.59989929199219,
+    "posY": 0.8110138177871704,
+    "posZ": -10.710000991821289,
+    "rotX": 5.6593084991618525e-06,
+    "rotY": 269.99951171875,
+    "rotZ": 2.87345264951e-05,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Arch-Revenant",
+   "carpeta": "Arch-Revenant__06",
+   "transform_mesa": {
+    "posX": 45.0,
+    "posY": 0.8119451403617859,
+    "posZ": 9.359999656677246,
+    "rotX": -2.3250943570474192e-07,
+    "rotY": 269.9984130859375,
+    "rotZ": 1.1995545037279953e-06,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Spiterider Lancers",
+   "carpeta": "Spiterider Lancers__07",
+   "transform_mesa": {
+    "posX": 43.59999465942383,
+    "posY": 0.8109451532363892,
+    "posZ": -1.7700002193450928,
+    "rotX": -0.003590339096263051,
+    "rotY": 270.0000915527344,
+    "rotZ": 359.9920959472656,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Spiterider Lancers",
+   "carpeta": "Spiterider Lancers__08",
+   "transform_mesa": {
+    "posX": 45.999996185302734,
+    "posY": 0.8113698959350586,
+    "posZ": -3.120000123977661,
+    "rotX": 359.9700012207031,
+    "rotY": 270.0,
+    "rotZ": 359.98382568359375,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Gossamid Archer",
+   "carpeta": "Gossamid Archer__02",
+   "transform_mesa": {
+    "posX": 44.31999969482422,
+    "posY": 0.8119453191757202,
+    "posZ": 1.7599999904632568,
+    "rotX": 2.9340515084186336e-07,
+    "rotY": 270.0000915527344,
+    "rotZ": 4.812024485545408e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Spiterider Lancers",
+   "carpeta": "Spiterider Lancers__09",
+   "transform_mesa": {
+    "posX": 43.60000228881836,
+    "posY": 0.8109411001205444,
+    "posZ": -4.46999979019165,
+    "rotX": -0.0035374818835407495,
+    "rotY": 269.99951171875,
+    "rotZ": 359.99188232421875,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Gossamid Archer",
+   "carpeta": "Gossamid Archer__10",
+   "transform_mesa": {
+    "posX": 44.31999969482422,
+    "posY": 0.8119452595710754,
+    "posZ": 4.480000019073486,
+    "rotX": -2.589525252005842e-07,
+    "rotY": 270.0,
+    "rotZ": -6.442758717639663e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Gossamid Archer",
+   "carpeta": "Gossamid Archer__10",
+   "transform_mesa": {
+    "posX": 45.68000030517578,
+    "posY": 0.8119452595710754,
+    "posZ": 2.440000057220459,
+    "rotX": -4.4487120476333075e-07,
+    "rotY": 270.0,
+    "rotZ": 1.442852749278245e-06,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  }
+ ],
+ "cartas": [
+  {
+   "archivo": "carta01.png",
+   "transform_mesa": {
+    "posX": 50.000099182128906,
+    "posY": 0.8119453191757202,
+    "posZ": 9.359999656677246,
+    "rotX": -1.710053680881174e-07,
+    "rotY": 269.9997863769531,
+    "rotZ": -9.320966398718156e-08,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta02.png",
+   "transform_mesa": {
+    "posX": 54.5,
+    "posY": 0.8119454979896545,
+    "posZ": 6.238399982452393,
+    "rotX": -6.18158964016402e-08,
+    "rotY": 270.00250244140625,
+    "rotZ": 3.83387082081299e-08,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta03.png",
+   "transform_mesa": {
+    "posX": 50.0,
+    "posY": 0.8119454979896545,
+    "posZ": 3.119999885559082,
+    "rotX": 8.943268348104993e-09,
+    "rotY": 270.0,
+    "rotZ": 1.322854359386838e-07,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta04.jpg",
+   "transform_mesa": {
+    "posX": 54.5,
+    "posY": 0.8119453191757202,
+    "posZ": -1.5809114017883985e-07,
+    "rotX": 1.4392608704838494e-07,
+    "rotY": 270.00006103515625,
+    "rotZ": -1.4987759300311154e-07,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta05.png",
+   "transform_mesa": {
+    "posX": 50.0,
+    "posY": 0.8119454383850098,
+    "posZ": -3.120000123977661,
+    "rotX": -2.6701867383849276e-08,
+    "rotY": 270.0,
+    "rotZ": 1.1696992174847765e-07,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta06.png",
+   "transform_mesa": {
+    "posX": 54.5,
+    "posY": 0.8119454383850098,
+    "posZ": -6.239999771118164,
+    "rotX": -1.7808183372380881e-07,
+    "rotY": 270.0,
+    "rotZ": -7.717322780820268e-09,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta07.png",
+   "transform_mesa": {
+    "posX": 50.0,
+    "posY": 0.8119454383850098,
+    "posZ": -9.359999656677246,
+    "rotX": 2.8979056310163287e-07,
+    "rotY": 270.0,
+    "rotZ": 7.281393266111991e-08,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  }
+ ]
+}

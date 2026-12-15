@@ -1,0 +1,376 @@
+{
+ "ejercito": "Maggotkin of Nurgle - Bubonic Cell",
+ "alianza": "Grand Alliance Chaos",
+ "modelos": [
+  {
+   "nombre": "Nurglings",
+   "carpeta": "Nurglings__01",
+   "transform_mesa": {
+    "posX": 47.75,
+    "posY": 0.8119460344314575,
+    "posZ": 4.800000190734863,
+    "rotX": -0.00017167803889606148,
+    "rotY": 269.9999084472656,
+    "rotZ": -8.088794129434973e-05,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Rotmire Creed",
+   "carpeta": "Rotmire Creed__02",
+   "transform_mesa": {
+    "posX": 49.60969924926758,
+    "posY": 0.8119462728500366,
+    "posZ": -12.060001373291016,
+    "rotX": 0.00032721718889661133,
+    "rotY": 269.99993896484375,
+    "rotZ": -0.00013129245780874044,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Rotmire Creed",
+   "carpeta": "Rotmire Creed__02",
+   "transform_mesa": {
+    "posX": 49.61000061035156,
+    "posY": 0.8119463324546814,
+    "posZ": -6.659999370574951,
+    "rotX": 0.0003244836116209626,
+    "rotY": 269.9998779296875,
+    "rotZ": -0.00013149915321264416,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Nurglings",
+   "carpeta": "Nurglings__01",
+   "transform_mesa": {
+    "posX": 47.75,
+    "posY": 0.8119458556175232,
+    "posZ": 1.4400001764297485,
+    "rotX": -0.00017134935478679836,
+    "rotY": 269.9997863769531,
+    "rotZ": -8.026923023862764e-05,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Nurglings",
+   "carpeta": "Nurglings__01",
+   "transform_mesa": {
+    "posX": 50.25,
+    "posY": 0.8119458556175232,
+    "posZ": 1.4400001764297485,
+    "rotX": -0.0001700158027233556,
+    "rotY": 269.9997863769531,
+    "rotZ": -7.937823829706758e-05,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Rotmire Creed",
+   "carpeta": "Rotmire Creed__02",
+   "transform_mesa": {
+    "posX": 49.60969924926758,
+    "posY": 0.8119463324546814,
+    "posZ": -10.980000495910645,
+    "rotX": 0.00031718245008960366,
+    "rotY": 269.9999694824219,
+    "rotZ": -0.00013667311577592045,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Beast of Nurgle",
+   "carpeta": "Beast of Nurgle__03",
+   "transform_mesa": {
+    "posX": 49.0,
+    "posY": 0.8113844394683838,
+    "posZ": -3.119999647140503,
+    "rotX": 359.97698974609375,
+    "rotY": 269.9999694824219,
+    "rotZ": 0.030686315149068832,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Rotmire Creed",
+   "carpeta": "Rotmire Creed__02",
+   "transform_mesa": {
+    "posX": 49.61000061035156,
+    "posY": 0.8119463324546814,
+    "posZ": -8.820000648498535,
+    "rotX": 0.00031748690526001155,
+    "rotY": 269.9999694824219,
+    "rotZ": -0.0001373717823298648,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Rotmire Creed",
+   "carpeta": "Rotmire Creed__02",
+   "transform_mesa": {
+    "posX": 49.61000061035156,
+    "posY": 0.8119463324546814,
+    "posZ": -9.90000057220459,
+    "rotX": 0.0003143412177450955,
+    "rotY": 269.9999694824219,
+    "rotZ": -0.00013721390860155225,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Nurglings",
+   "carpeta": "Nurglings__01",
+   "transform_mesa": {
+    "posX": 50.25,
+    "posY": 0.8119460344314575,
+    "posZ": 4.800000190734863,
+    "rotX": -0.00017088923777919263,
+    "rotY": 269.9999084472656,
+    "rotZ": -8.133201481541619e-05,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Rotmire Creed",
+   "carpeta": "Rotmire Creed__02",
+   "transform_mesa": {
+    "posX": 49.61000061035156,
+    "posY": 0.8119463920593262,
+    "posZ": -7.739999771118164,
+    "rotX": 0.00032671765075065196,
+    "rotY": 269.99993896484375,
+    "rotZ": -0.00012958701699972153,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Nurglings",
+   "carpeta": "Nurglings__01",
+   "transform_mesa": {
+    "posX": 50.25,
+    "posY": 0.8119458556175232,
+    "posZ": 3.119999885559082,
+    "rotX": -0.00016993620374705642,
+    "rotY": 269.9997863769531,
+    "rotZ": -7.988496508914977e-05,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Nurglings",
+   "carpeta": "Nurglings__01",
+   "transform_mesa": {
+    "posX": 47.75,
+    "posY": 0.8119457960128784,
+    "posZ": 3.119999885559082,
+    "rotX": -0.00017346275853924453,
+    "rotY": 270.00079345703125,
+    "rotZ": -8.33172962302342e-05,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Rotbringer Sorcerer",
+   "carpeta": "Rotbringer Sorcerer__04",
+   "transform_mesa": {
+    "posX": 49.0,
+    "posY": 0.8119452595710754,
+    "posZ": 9.399399757385254,
+    "rotX": -3.246435653636581e-07,
+    "rotY": 270.0,
+    "rotZ": -5.01292674925935e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Rotmire Creed Champion",
+   "carpeta": "Rotmire Creed Champion__05",
+   "transform_mesa": {
+    "posX": 48.38999938964844,
+    "posY": 0.8119453191757202,
+    "posZ": -11.303999900817871,
+    "rotX": 1.2718991229121457e-06,
+    "rotY": 90.0,
+    "rotZ": -4.91522342827011e-08,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Rotmire Creed",
+   "carpeta": "Rotmire Creed__06",
+   "transform_mesa": {
+    "posX": 48.38999938964844,
+    "posY": 0.8119449019432068,
+    "posZ": -9.920000076293945,
+    "rotX": -3.7680175068999233e-07,
+    "rotY": 104.99999237060547,
+    "rotZ": -8.416766945629206e-07,
+    "scaleX": 1.299999713897705,
+    "scaleY": 1.299999713897705,
+    "scaleZ": 1.299999713897705
+   }
+  },
+  {
+   "nombre": "Rotmire Creed",
+   "carpeta": "Rotmire Creed__07",
+   "transform_mesa": {
+    "posX": 48.38999557495117,
+    "posY": 0.8119449615478516,
+    "posZ": -8.599499702453613,
+    "rotX": -1.0091002877743449e-07,
+    "rotY": 105.0,
+    "rotZ": 4.3801055227277175e-08,
+    "scaleX": 1.1499998569488525,
+    "scaleY": 1.1499998569488525,
+    "scaleZ": 1.1499998569488525
+   }
+  },
+  {
+   "nombre": "Rotmire Creed",
+   "carpeta": "Rotmire Creed__07",
+   "transform_mesa": {
+    "posX": 48.38999938964844,
+    "posY": 0.8119451999664307,
+    "posZ": -7.352499961853027,
+    "rotX": -3.007372129104624e-08,
+    "rotY": 104.99998474121094,
+    "rotZ": 6.620452381866926e-07,
+    "scaleX": 1.1499998569488525,
+    "scaleY": 1.1499998569488525,
+    "scaleZ": 1.1499998569488525
+   }
+  }
+ ],
+ "cartas": [
+  {
+   "archivo": "carta01.png",
+   "transform_mesa": {
+    "posX": 58.5,
+    "posY": 0.8119454383850098,
+    "posZ": -6.239999771118164,
+    "rotX": 1.760188155230935e-07,
+    "rotY": 270.0,
+    "rotZ": 4.343239012882805e-08,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta02.png",
+   "transform_mesa": {
+    "posX": 54.0,
+    "posY": 0.8119454383850098,
+    "posZ": 3.120000123977661,
+    "rotX": -2.759214225989126e-07,
+    "rotY": 270.0,
+    "rotZ": -1.3822193167811747e-08,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta03.png",
+   "transform_mesa": {
+    "posX": 54.0,
+    "posY": 0.8119454383850098,
+    "posZ": -3.120000123977661,
+    "rotX": -1.1588854675892435e-07,
+    "rotY": 270.0,
+    "rotZ": -8.470691170714417e-08,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta04.jpg",
+   "transform_mesa": {
+    "posX": 54.0,
+    "posY": 0.8119453191757202,
+    "posZ": -9.359999656677246,
+    "rotX": 1.0294528607346365e-07,
+    "rotY": 270.00006103515625,
+    "rotZ": 1.2008985805778138e-08,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta05.jpg",
+   "transform_mesa": {
+    "posX": 58.5,
+    "posY": 0.8119453191757202,
+    "posZ": -1.5808437581199541e-07,
+    "rotX": 1.0178721510101241e-07,
+    "rotY": 270.00006103515625,
+    "rotZ": -1.4670753500922729e-07,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta06.png",
+   "transform_mesa": {
+    "posX": 58.5,
+    "posY": 0.8119454383850098,
+    "posZ": 6.239999771118164,
+    "rotX": 1.5108788886664115e-07,
+    "rotY": 270.0,
+    "rotZ": -5.3086093743104357e-08,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta07.png",
+   "transform_mesa": {
+    "posX": 54.0,
+    "posY": 0.8119454979896545,
+    "posZ": 9.359999656677246,
+    "rotX": -2.0872407446859143e-07,
+    "rotY": 270.0,
+    "rotZ": 5.548209891514944e-09,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  }
+ ]
+}

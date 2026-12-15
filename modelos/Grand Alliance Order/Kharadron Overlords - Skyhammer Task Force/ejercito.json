@@ -1,0 +1,331 @@
+{
+ "ejercito": "Kharadron Overlords - Skyhammer Task Force",
+ "alianza": "Grand Alliance Order",
+ "modelos": [
+  {
+   "nombre": "Arkanaut Frigate",
+   "carpeta": "Arkanaut Frigate__01",
+   "transform_mesa": {
+    "posX": 33.999996185302734,
+    "posY": 0.8115807175636292,
+    "posZ": -3.1200003623962402,
+    "rotX": 0.0015159922186285257,
+    "rotY": 270.0,
+    "rotZ": 0.0019050861010327935,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Skywarden",
+   "carpeta": "Skywarden__02",
+   "transform_mesa": {
+    "posX": 34.0,
+    "posY": 0.8119447827339172,
+    "posZ": -8.0,
+    "rotX": 4.358555827366217e-08,
+    "rotY": 270.0172119140625,
+    "rotZ": 6.473062512668548e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Skywarden",
+   "carpeta": "Skywarden__03",
+   "transform_mesa": {
+    "posX": 34.0,
+    "posY": 0.8119446039199829,
+    "posZ": -10.720000267028809,
+    "rotX": 5.390561454987619e-07,
+    "rotY": 270.0169982910156,
+    "rotZ": 9.280791459786997e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Arkanaut w/ Skypike",
+   "carpeta": "Arkanaut w Skypike__04",
+   "transform_mesa": {
+    "posX": 35.0,
+    "posY": 0.8119460344314575,
+    "posZ": 9.359999656677246,
+    "rotX": -2.1556516003329307e-06,
+    "rotY": 269.99993896484375,
+    "rotZ": -7.026804382803675e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Arkanaut",
+   "carpeta": "Arkanaut__05",
+   "transform_mesa": {
+    "posX": 33.0,
+    "posY": 0.811945915222168,
+    "posZ": 8.199999809265137,
+    "rotX": 1.3698866041522706e-06,
+    "rotY": 270.0001525878906,
+    "rotZ": 1.107793764276721e-06,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Arkanaut",
+   "carpeta": "Arkanaut__06",
+   "transform_mesa": {
+    "posX": 33.000301361083984,
+    "posY": 0.8119451403617859,
+    "posZ": 7.039899826049805,
+    "rotX": 2.7779701667896006e-06,
+    "rotY": 269.99969482421875,
+    "rotZ": -2.897370904975105e-06,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Arkanaut",
+   "carpeta": "Arkanaut__06",
+   "transform_mesa": {
+    "posX": 35.0,
+    "posY": 0.8119454383850098,
+    "posZ": 8.200000762939453,
+    "rotX": 5.409717687143711e-07,
+    "rotY": 269.99993896484375,
+    "rotZ": 1.5559268717879604e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Arkanaut",
+   "carpeta": "Arkanaut__06",
+   "transform_mesa": {
+    "posX": 35.0,
+    "posY": 0.8119454383850098,
+    "posZ": 11.680001258850098,
+    "rotX": 5.458618375087099e-07,
+    "rotY": 270.0015869140625,
+    "rotZ": -2.302891601857482e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Arkanaut w/ Volley Gun",
+   "carpeta": "Arkanaut w Volley Gun__07",
+   "transform_mesa": {
+    "posX": 33.0,
+    "posY": 0.8119451403617859,
+    "posZ": 9.359999656677246,
+    "rotX": 1.5171870018093614e-06,
+    "rotY": 269.9999084472656,
+    "rotZ": 1.1750372550523025e-06,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Arkanaut",
+   "carpeta": "Arkanaut__08",
+   "transform_mesa": {
+    "posX": 35.000003814697266,
+    "posY": 0.8119458556175232,
+    "posZ": 7.039999961853027,
+    "rotX": -1.943041979757254e-06,
+    "rotY": 269.9998779296875,
+    "rotZ": -5.021553306505666e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Arkanaut w/ Light Skyhook",
+   "carpeta": "Arkanaut w Light Skyhook__09",
+   "transform_mesa": {
+    "posX": 33.000003814697266,
+    "posY": 0.8119463324546814,
+    "posZ": 10.519999504089355,
+    "rotX": 2.0030319092256832e-07,
+    "rotY": 270.0,
+    "rotZ": 2.2074584649089957e-06,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Arkanaut",
+   "carpeta": "Arkanaut__10",
+   "transform_mesa": {
+    "posX": 33.0,
+    "posY": 0.8119449615478516,
+    "posZ": 11.680001258850098,
+    "rotX": -1.8512005226511974e-06,
+    "rotY": 270.00030517578125,
+    "rotZ": 2.304118879692396e-06,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Skywarden w/ Volley Gun",
+   "carpeta": "Skywarden w Volley Gun__11",
+   "transform_mesa": {
+    "posX": 34.0,
+    "posY": 0.8119449019432068,
+    "posZ": -9.359999656677246,
+    "rotX": 4.0249292965199857e-07,
+    "rotY": 270.0126037597656,
+    "rotZ": 3.8869765717208793e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Arkanaut",
+   "carpeta": "Arkanaut__12",
+   "transform_mesa": {
+    "posX": 35.0,
+    "posY": 0.8119444251060486,
+    "posZ": 10.520000457763672,
+    "rotX": 3.874689298299927e-07,
+    "rotY": 270.00006103515625,
+    "rotZ": 1.2768576880262117e-06,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Arkanaut Admiral",
+   "carpeta": "Arkanaut Admiral__13",
+   "transform_mesa": {
+    "posX": 34.0,
+    "posY": 0.8119453191757202,
+    "posZ": 3.119999885559082,
+    "rotX": 2.807574333019147e-07,
+    "rotY": 270.0000305175781,
+    "rotZ": -1.659488475524995e-06,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  }
+ ],
+ "cartas": [
+  {
+   "archivo": "carta01.png",
+   "transform_mesa": {
+    "posX": 44.5,
+    "posY": 0.8119454383850098,
+    "posZ": -6.237199783325195,
+    "rotX": -2.62276842022402e-07,
+    "rotY": 270.0,
+    "rotZ": -1.5611510306712262e-08,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta02.png",
+   "transform_mesa": {
+    "posX": 40.0,
+    "posY": 0.8119454383850098,
+    "posZ": -3.120000123977661,
+    "rotX": 1.9717772659078037e-07,
+    "rotY": 270.0,
+    "rotZ": 3.244437252192256e-08,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta03.png",
+   "transform_mesa": {
+    "posX": 40.0,
+    "posY": 0.8119454979896545,
+    "posZ": 9.359999656677246,
+    "rotX": -3.30310463425576e-08,
+    "rotY": 270.0,
+    "rotZ": -1.7604667945647634e-08,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta04.png",
+   "transform_mesa": {
+    "posX": 40.0,
+    "posY": 0.8119454383850098,
+    "posZ": -9.359999656677246,
+    "rotX": -2.1096799684983125e-07,
+    "rotY": 270.0,
+    "rotZ": -1.4157951255810985e-08,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta05.jpg",
+   "transform_mesa": {
+    "posX": 44.5,
+    "posY": 0.8119454979896545,
+    "posZ": -4.220719347358681e-07,
+    "rotX": -1.4176383444919338e-07,
+    "rotY": 269.99957275390625,
+    "rotZ": -1.9465604239599088e-08,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta06.png",
+   "transform_mesa": {
+    "posX": 44.5,
+    "posY": 0.8119454383850098,
+    "posZ": 6.239999771118164,
+    "rotX": -9.70180877857274e-08,
+    "rotY": 270.0,
+    "rotZ": 1.2242480806889944e-07,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta07.png",
+   "transform_mesa": {
+    "posX": 40.0,
+    "posY": 0.8119454979896545,
+    "posZ": 3.119999885559082,
+    "rotX": 3.285342486947229e-08,
+    "rotY": 270.0,
+    "rotZ": 9.183865223860721e-09,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  }
+ ]
+}

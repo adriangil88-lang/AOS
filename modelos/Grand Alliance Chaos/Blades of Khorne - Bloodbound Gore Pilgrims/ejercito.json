@@ -1,0 +1,466 @@
+{
+ "ejercito": "Blades of Khorne - Bloodbound Gore Pilgrims",
+ "alianza": "Grand Alliance Chaos",
+ "modelos": [
+  {
+   "nombre": "Bloodreaver",
+   "carpeta": "Bloodreaver__01",
+   "transform_mesa": {
+    "posX": 38.68000030517578,
+    "posY": 0.8119452595710754,
+    "posZ": -12.039999961853027,
+    "rotX": -2.8749775083269924e-05,
+    "rotY": 270.0,
+    "rotZ": -1.4599779206037056e-05,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Slaughterpriest",
+   "carpeta": "Slaughterpriest__02",
+   "transform_mesa": {
+    "posX": 38.0,
+    "posY": 0.8119451999664307,
+    "posZ": 9.359999656677246,
+    "rotX": 2.8290787668083794e-07,
+    "rotY": 269.9999084472656,
+    "rotZ": -2.4812885612846003e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Blood Warrior",
+   "carpeta": "Blood Warrior__03",
+   "transform_mesa": {
+    "posX": 39.25,
+    "posY": 0.8119451403617859,
+    "posZ": -3.1191999912261963,
+    "rotX": 2.7923252332584525e-07,
+    "rotY": 270.0,
+    "rotZ": 2.438155632944472e-08,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Blood Warrior",
+   "carpeta": "Blood Warrior__04",
+   "transform_mesa": {
+    "posX": 36.75019836425781,
+    "posY": 0.8119450807571411,
+    "posZ": -2.4400999546051025,
+    "rotX": 1.2010244972771034e-05,
+    "rotY": 270.0000915527344,
+    "rotZ": -6.741002835042309e-06,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Bloodreaver",
+   "carpeta": "Bloodreaver__05",
+   "transform_mesa": {
+    "posX": 38.68000030517578,
+    "posY": 0.8119451403617859,
+    "posZ": -9.359999656677246,
+    "rotX": -7.520616804868041e-07,
+    "rotY": 270.0,
+    "rotZ": -4.3345082190171524e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Bloodreaver",
+   "carpeta": "Bloodreaver__06",
+   "transform_mesa": {
+    "posX": 37.31999969482422,
+    "posY": 0.8119445443153381,
+    "posZ": -10.699999809265137,
+    "rotX": -7.234016408119714e-08,
+    "rotY": 269.99993896484375,
+    "rotZ": 9.069731845556817e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Blood Warrior",
+   "carpeta": "Blood Warrior__07",
+   "transform_mesa": {
+    "posX": 36.75,
+    "posY": 0.8119474053382874,
+    "posZ": -3.799999952316284,
+    "rotX": -0.0002452716580592096,
+    "rotY": 269.9999694824219,
+    "rotZ": -4.3934724089922383e-05,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Blood Warrior",
+   "carpeta": "Blood Warrior__08",
+   "transform_mesa": {
+    "posX": 35.5,
+    "posY": 0.8119451999664307,
+    "posZ": -1.7653000354766846,
+    "rotX": -7.195461648734636e-07,
+    "rotY": 270.0,
+    "rotZ": -1.8734405671239074e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Bloodreaver",
+   "carpeta": "Bloodreaver__09",
+   "transform_mesa": {
+    "posX": 37.31999969482422,
+    "posY": 0.8119447231292725,
+    "posZ": -12.039999961853027,
+    "rotX": 1.2468004797483445e-06,
+    "rotY": 269.9999694824219,
+    "rotZ": 7.84189921887446e-08,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Mighty Skullcrusher",
+   "carpeta": "Mighty Skullcrusher__10",
+   "transform_mesa": {
+    "posX": 38.0,
+    "posY": 0.8107454180717468,
+    "posZ": 3.1199967861175537,
+    "rotX": 0.005739028099924326,
+    "rotY": 269.99981689453125,
+    "rotZ": 359.9488525390625,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Bloodreaver",
+   "carpeta": "Bloodreaver__11",
+   "transform_mesa": {
+    "posX": 38.68000030517578,
+    "posY": 0.8119463324546814,
+    "posZ": -10.699999809265137,
+    "rotX": 0.00012585220974870026,
+    "rotY": 270.00006103515625,
+    "rotZ": -0.00013175750791560858,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Blood Warrior",
+   "carpeta": "Blood Warrior__07",
+   "transform_mesa": {
+    "posX": 40.5,
+    "posY": 0.8119474053382874,
+    "posZ": -2.440000295639038,
+    "rotX": -0.0002356518234591931,
+    "rotY": 270.0000305175781,
+    "rotZ": -2.3879365471657366e-05,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Bloodreaver",
+   "carpeta": "Bloodreaver__12",
+   "transform_mesa": {
+    "posX": 38.680198669433594,
+    "posY": 0.811945915222168,
+    "posZ": -6.679999351501465,
+    "rotX": -3.984680461144308e-06,
+    "rotY": 270.0,
+    "rotZ": -4.498527050600387e-05,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Bloodreaver",
+   "carpeta": "Bloodreaver__13",
+   "transform_mesa": {
+    "posX": 37.31999969482422,
+    "posY": 0.8119450807571411,
+    "posZ": -9.359999656677246,
+    "rotX": 1.9323699689266505e-06,
+    "rotY": 270.0,
+    "rotZ": -1.45020776471938e-05,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Blood Warrior",
+   "carpeta": "Blood Warrior__14",
+   "transform_mesa": {
+    "posX": 39.25,
+    "posY": 0.8119454979896545,
+    "posZ": -4.473599910736084,
+    "rotX": 8.400304523092927e-07,
+    "rotY": 270.0,
+    "rotZ": 4.038669203509926e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Blood Warrior",
+   "carpeta": "Blood Warrior__15",
+   "transform_mesa": {
+    "posX": 39.25,
+    "posY": 0.8119452595710754,
+    "posZ": -1.7648999691009521,
+    "rotX": -1.699035294677742e-07,
+    "rotY": 270.0000305175781,
+    "rotZ": -9.50112394093594e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Bloodreaver",
+   "carpeta": "Bloodreaver__16",
+   "transform_mesa": {
+    "posX": 37.31999969482422,
+    "posY": 0.8119465112686157,
+    "posZ": -8.020000457763672,
+    "rotX": -3.2744931104389252e-06,
+    "rotY": 270.0001220703125,
+    "rotZ": -1.3165553127691965e-06,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Mighty Skullcrusher",
+   "carpeta": "Mighty Skullcrusher__17",
+   "transform_mesa": {
+    "posX": 38.0,
+    "posY": 0.8107514977455139,
+    "posZ": 5.479997158050537,
+    "rotX": 0.006085183471441269,
+    "rotY": 269.99517822265625,
+    "rotZ": 359.9480285644531,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Blood Warrior",
+   "carpeta": "Blood Warrior__03",
+   "transform_mesa": {
+    "posX": 35.5,
+    "posY": 0.8119451403617859,
+    "posZ": -3.1196000576019287,
+    "rotX": 1.4254637790145352e-06,
+    "rotY": 270.0,
+    "rotZ": -3.11724676294034e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Bloodreaver",
+   "carpeta": "Bloodreaver__09",
+   "transform_mesa": {
+    "posX": 38.68000030517578,
+    "posY": 0.8119449615478516,
+    "posZ": -8.020000457763672,
+    "rotX": -2.4966914224933134e-07,
+    "rotY": 269.9999084472656,
+    "rotZ": 9.641602218835033e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Blood Warrior",
+   "carpeta": "Blood Warrior__08",
+   "transform_mesa": {
+    "posX": 40.500099182128906,
+    "posY": 0.8119449615478516,
+    "posZ": -3.799999952316284,
+    "rotX": -5.39367704277538e-07,
+    "rotY": 270.0,
+    "rotZ": -2.3299237739138334e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Mighty Skullcrusher",
+   "carpeta": "Mighty Skullcrusher__18",
+   "transform_mesa": {
+    "posX": 38.0,
+    "posY": 0.8112359046936035,
+    "posZ": 0.7600031495094299,
+    "rotX": 0.021670706570148468,
+    "rotY": 269.99981689453125,
+    "rotZ": 0.0984501764178276,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Bloodreaver",
+   "carpeta": "Bloodreaver__19",
+   "transform_mesa": {
+    "posX": 37.31999969482422,
+    "posY": 0.8119451403617859,
+    "posZ": -6.679999828338623,
+    "rotX": -1.817323038721952e-07,
+    "rotY": 270.0001220703125,
+    "rotZ": 4.7002635028547957e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Blood Warrior",
+   "carpeta": "Blood Warrior__14",
+   "transform_mesa": {
+    "posX": 35.5,
+    "posY": 0.8119455575942993,
+    "posZ": -4.473999977111816,
+    "rotX": -1.4452508878548542e-07,
+    "rotY": 270.0,
+    "rotZ": 7.983098839758895e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  }
+ ],
+ "cartas": [
+  {
+   "archivo": "carta01.png",
+   "transform_mesa": {
+    "posX": 44.0,
+    "posY": 0.8119454383850098,
+    "posZ": 9.359999656677246,
+    "rotX": -8.153467234706113e-08,
+    "rotY": 270.0,
+    "rotZ": -9.460909922154315e-08,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta02.jpg",
+   "transform_mesa": {
+    "posX": 48.50120162963867,
+    "posY": 0.8119453191757202,
+    "posZ": -9.107913001571433e-08,
+    "rotX": -1.7550360098539386e-07,
+    "rotY": 270.00006103515625,
+    "rotZ": -1.5456673452263203e-07,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta03.png",
+   "transform_mesa": {
+    "posX": 48.5,
+    "posY": 0.8119454383850098,
+    "posZ": 6.239999771118164,
+    "rotX": -5.14348563740441e-09,
+    "rotY": 270.0,
+    "rotZ": -1.4882979293417975e-08,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta04.png",
+   "transform_mesa": {
+    "posX": 48.50120162963867,
+    "posY": 0.8119454383850098,
+    "posZ": -6.23799991607666,
+    "rotX": 1.5189901603207545e-07,
+    "rotY": 270.0,
+    "rotZ": 7.058776230195463e-09,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta05.png",
+   "transform_mesa": {
+    "posX": 44.0,
+    "posY": 0.8119454979896545,
+    "posZ": 3.119999885559082,
+    "rotX": -3.067322396077543e-08,
+    "rotY": 270.0,
+    "rotZ": -1.515577885413677e-08,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta06.png",
+   "transform_mesa": {
+    "posX": 44.0,
+    "posY": 0.8119454383850098,
+    "posZ": -3.120000123977661,
+    "rotX": -1.3797377107493958e-07,
+    "rotY": 270.0,
+    "rotZ": -5.419451554189436e-08,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta07.png",
+   "transform_mesa": {
+    "posX": 44.0,
+    "posY": 0.8119453191757202,
+    "posZ": -9.359999656677246,
+    "rotX": -1.0666049377050513e-08,
+    "rotY": 270.00006103515625,
+    "rotZ": 2.5304649486912467e-09,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  }
+ ]
+}

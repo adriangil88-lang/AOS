@@ -1,0 +1,646 @@
+{
+ "ejercito": "Soulblight Gravelords - Deathrattle Tomb Host",
+ "alianza": "Grand Alliance Death",
+ "modelos": [
+  {
+   "nombre": "Barrow Guard",
+   "carpeta": "Barrow Guard__01",
+   "transform_mesa": {
+    "posX": 38.61000061035156,
+    "posY": 0.811945378780365,
+    "posZ": 4.340000152587891,
+    "rotX": 2.7049185291616595e-07,
+    "rotY": 89.99950408935547,
+    "rotZ": 8.545932814740809e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Deathrattle Skeleton",
+   "carpeta": "Deathrattle Skeleton__02",
+   "transform_mesa": {
+    "posX": 35.81999969482422,
+    "posY": 0.8119453191757202,
+    "posZ": -8.270000457763672,
+    "rotX": 4.409911866787297e-07,
+    "rotY": 269.99993896484375,
+    "rotZ": 8.183084787560801e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Barrow Guard",
+   "carpeta": "Barrow Guard__03",
+   "transform_mesa": {
+    "posX": 37.38999938964844,
+    "posY": 0.8119455575942993,
+    "posZ": 3.119999885559082,
+    "rotX": -5.106691673972819e-07,
+    "rotY": 89.99999237060547,
+    "rotZ": 5.620345859824738e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Deathrattle Skeleton",
+   "carpeta": "Deathrattle Skeleton__04",
+   "transform_mesa": {
+    "posX": 39.090003967285156,
+    "posY": 0.811945915222168,
+    "posZ": -11.540000915527344,
+    "rotX": 0.00025808074860833585,
+    "rotY": 270.0,
+    "rotZ": -9.641504584578797e-05,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Deathrattle Skeleton",
+   "carpeta": "Deathrattle Skeleton__05",
+   "transform_mesa": {
+    "posX": 40.18000411987305,
+    "posY": 0.8119460344314575,
+    "posZ": -10.450000762939453,
+    "rotX": 0.00025884679052978754,
+    "rotY": 269.9998779296875,
+    "rotZ": -9.544772910885513e-05,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Deathrattle Skeleton",
+   "carpeta": "Deathrattle Skeleton__06",
+   "transform_mesa": {
+    "posX": 39.09000015258789,
+    "posY": 0.81194669008255,
+    "posZ": -8.270000457763672,
+    "rotX": 0.00032619931153021753,
+    "rotY": 270.0,
+    "rotZ": -0.0001204571090056561,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Deathrattle Skeleton",
+   "carpeta": "Deathrattle Skeleton__07",
+   "transform_mesa": {
+    "posX": 40.18000030517578,
+    "posY": 0.8119462132453918,
+    "posZ": -9.359999656677246,
+    "rotX": 0.00026261055609211326,
+    "rotY": 270.0,
+    "rotZ": -9.739423694554716e-05,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Barrow Knight",
+   "carpeta": "Barrow Knight__08",
+   "transform_mesa": {
+    "posX": 39.10089874267578,
+    "posY": 0.8112977743148804,
+    "posZ": -2.4096996784210205,
+    "rotX": 0.029309269040822983,
+    "rotY": 90.06049346923828,
+    "rotZ": 0.00658708531409502,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Deathrattle Skeleton",
+   "carpeta": "Deathrattle Skeleton__09",
+   "transform_mesa": {
+    "posX": 36.90999984741211,
+    "posY": 0.811945915222168,
+    "posZ": -10.450000762939453,
+    "rotX": 0.00026205042377114296,
+    "rotY": 270.0,
+    "rotZ": -9.507505455985665e-05,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Deathrattle Skeleton",
+   "carpeta": "Deathrattle Skeleton__10",
+   "transform_mesa": {
+    "posX": 39.09000015258789,
+    "posY": 0.811945915222168,
+    "posZ": -9.359999656677246,
+    "rotX": 0.0002577971899881959,
+    "rotY": 270.0,
+    "rotZ": -9.579703328199685e-05,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Barrow Knight",
+   "carpeta": "Barrow Knight__11",
+   "transform_mesa": {
+    "posX": 36.599998474121094,
+    "posY": 0.8112971782684326,
+    "posZ": -1.7400000095367432,
+    "rotX": 0.029183903709053993,
+    "rotY": 89.99979400634766,
+    "rotZ": 0.004628101829439402,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Deathrattle Skeleton",
+   "carpeta": "Deathrattle Skeleton__12",
+   "transform_mesa": {
+    "posX": 35.81999969482422,
+    "posY": 0.8119451403617859,
+    "posZ": -11.539999961853027,
+    "rotX": -6.40455297684639e-08,
+    "rotY": 270.0,
+    "rotZ": 7.641246746459274e-09,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Deathrattle Skeleton",
+   "carpeta": "Deathrattle Skeleton__13",
+   "transform_mesa": {
+    "posX": 39.089900970458984,
+    "posY": 0.8119460344314575,
+    "posZ": -7.179999828338623,
+    "rotX": 0.00026021571829915047,
+    "rotY": 269.9999694824219,
+    "rotZ": -9.656951442593709e-05,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Deathrattle Skeleton",
+   "carpeta": "Deathrattle Skeleton__14",
+   "transform_mesa": {
+    "posX": 40.18000030517578,
+    "posY": 0.811945915222168,
+    "posZ": -11.539999961853027,
+    "rotX": 0.0002620068844407797,
+    "rotY": 270.0,
+    "rotZ": -9.497408609604463e-05,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Deathrattle Skeleton",
+   "carpeta": "Deathrattle Skeleton__15",
+   "transform_mesa": {
+    "posX": 36.90999984741211,
+    "posY": 0.8119451999664307,
+    "posZ": -7.179999828338623,
+    "rotX": -9.928168083206401e-07,
+    "rotY": 270.0002136230469,
+    "rotZ": -8.984908390630153e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Barrow Guard",
+   "carpeta": "Barrow Guard__16",
+   "transform_mesa": {
+    "posX": 38.61000061035156,
+    "posY": 0.8119451999664307,
+    "posZ": 5.559999942779541,
+    "rotX": 7.303167137706623e-08,
+    "rotY": 90.00000762939453,
+    "rotZ": 6.65889160700317e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Deathrattle Skeleton",
+   "carpeta": "Deathrattle Skeleton__17",
+   "transform_mesa": {
+    "posX": 36.90999984741211,
+    "posY": 0.8119456171989441,
+    "posZ": -11.539999961853027,
+    "rotX": 1.032908471643168e-06,
+    "rotY": 270.0,
+    "rotZ": -8.253834380411718e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Barrow Guard",
+   "carpeta": "Barrow Guard__18",
+   "transform_mesa": {
+    "posX": 37.38999938964844,
+    "posY": 0.8119450211524963,
+    "posZ": 0.6800000071525574,
+    "rotX": 5.085323095954664e-07,
+    "rotY": 90.0062026977539,
+    "rotZ": -6.845987172710011e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Deathrattle Skeleton",
+   "carpeta": "Deathrattle Skeleton__19",
+   "transform_mesa": {
+    "posX": 40.18000411987305,
+    "posY": 0.811945915222168,
+    "posZ": -8.270001411437988,
+    "rotX": 0.000262122048297897,
+    "rotY": 270.0,
+    "rotZ": -9.592303104000166e-05,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Wight King",
+   "carpeta": "Wight King__20",
+   "transform_mesa": {
+    "posX": 38.0,
+    "posY": 0.8119451999664307,
+    "posZ": 9.359999656677246,
+    "rotX": 1.6373985545214964e-06,
+    "rotY": 270.0,
+    "rotZ": 5.614151064037287e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Deathrattle Skeleton",
+   "carpeta": "Deathrattle Skeleton__21",
+   "transform_mesa": {
+    "posX": 36.90999984741211,
+    "posY": 0.811945915222168,
+    "posZ": -8.270001411437988,
+    "rotX": 0.0002598285209387541,
+    "rotY": 270.0,
+    "rotZ": -9.636303002480417e-05,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Deathrattle Skeleton",
+   "carpeta": "Deathrattle Skeleton__22",
+   "transform_mesa": {
+    "posX": 35.820003509521484,
+    "posY": 0.811945915222168,
+    "posZ": -9.359999656677246,
+    "rotX": 0.00025778028066270053,
+    "rotY": 270.0,
+    "rotZ": -9.568140376359224e-05,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Barrow Guard",
+   "carpeta": "Barrow Guard__23",
+   "transform_mesa": {
+    "posX": 38.61000061035156,
+    "posY": 0.8119452595710754,
+    "posZ": 1.899899959564209,
+    "rotX": -8.889091418495809e-07,
+    "rotY": 89.9889907836914,
+    "rotZ": 1.861467211483614e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Deathrattle Skeleton",
+   "carpeta": "Deathrattle Skeleton__24",
+   "transform_mesa": {
+    "posX": 35.82040023803711,
+    "posY": 0.8119457364082336,
+    "posZ": -7.180100440979004,
+    "rotX": 0.00025919792824424803,
+    "rotY": 269.9999084472656,
+    "rotZ": -9.63715065154247e-05,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Barrow Guard",
+   "carpeta": "Barrow Guard__25",
+   "transform_mesa": {
+    "posX": 37.38999938964844,
+    "posY": 0.8119450807571411,
+    "posZ": 5.559999942779541,
+    "rotX": 9.449151434637315e-07,
+    "rotY": 90.00020599365234,
+    "rotZ": 9.827978146859095e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Barrow Guard",
+   "carpeta": "Barrow Guard__01",
+   "transform_mesa": {
+    "posX": 37.38999938964844,
+    "posY": 0.8119451999664307,
+    "posZ": 1.899999976158142,
+    "rotX": -7.574294613732491e-07,
+    "rotY": 89.99978637695312,
+    "rotZ": -9.792481705517275e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Deathrattle Skeleton",
+   "carpeta": "Deathrattle Skeleton__26",
+   "transform_mesa": {
+    "posX": 36.910301208496094,
+    "posY": 0.8119451999664307,
+    "posZ": -9.360099792480469,
+    "rotX": 6.956803986213345e-07,
+    "rotY": 270.0,
+    "rotZ": 9.409373546986899e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Barrow Knight",
+   "carpeta": "Barrow Knight__08",
+   "transform_mesa": {
+    "posX": 39.099998474121094,
+    "posY": 0.8112977743148804,
+    "posZ": -3.810499668121338,
+    "rotX": 0.029310012236237526,
+    "rotY": 89.99740600585938,
+    "rotZ": 0.00658035185188055,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Barrow Guard",
+   "carpeta": "Barrow Guard__27",
+   "transform_mesa": {
+    "posX": 37.38999938964844,
+    "posY": 0.8119451999664307,
+    "posZ": 4.340000152587891,
+    "rotX": 3.0726209843123797e-07,
+    "rotY": 89.99979400634766,
+    "rotZ": 5.986740347907471e-08,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Barrow Knight",
+   "carpeta": "Barrow Knight__28",
+   "transform_mesa": {
+    "posX": 36.60000228881836,
+    "posY": 0.8112965822219849,
+    "posZ": -4.500314712524414,
+    "rotX": 0.028983591124415398,
+    "rotY": 90.00674438476562,
+    "rotZ": 0.0008623931789770722,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Deathrattle Skeleton",
+   "carpeta": "Deathrattle Skeleton__29",
+   "transform_mesa": {
+    "posX": 35.820003509521484,
+    "posY": 0.811945915222168,
+    "posZ": -10.450000762939453,
+    "rotX": 0.000254940299782902,
+    "rotY": 270.0,
+    "rotZ": -8.952232747105882e-05,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Barrow Guard",
+   "carpeta": "Barrow Guard__25",
+   "transform_mesa": {
+    "posX": 38.61000061035156,
+    "posY": 0.8119453191757202,
+    "posZ": 3.119999885559082,
+    "rotX": 7.795562595447336e-08,
+    "rotY": 89.9894027709961,
+    "rotZ": 6.496138098555093e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Deathrattle Skeleton",
+   "carpeta": "Deathrattle Skeleton__30",
+   "transform_mesa": {
+    "posX": 39.09000015258789,
+    "posY": 0.8119462132453918,
+    "posZ": -10.450000762939453,
+    "rotX": 0.0002609367365948856,
+    "rotY": 269.99993896484375,
+    "rotZ": -9.712538303574547e-05,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Deathrattle Skeleton",
+   "carpeta": "Deathrattle Skeleton__31",
+   "transform_mesa": {
+    "posX": 40.18000030517578,
+    "posY": 0.8119460940361023,
+    "posZ": -7.179999351501465,
+    "rotX": 0.0002556596009526402,
+    "rotY": 270.00006103515625,
+    "rotZ": -9.074067929759622e-05,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Barrow Guard",
+   "carpeta": "Barrow Guard__25",
+   "transform_mesa": {
+    "posX": 38.61000061035156,
+    "posY": 0.8119451403617859,
+    "posZ": 0.6800000071525574,
+    "rotX": -1.1541408184712054e-06,
+    "rotY": 89.99760437011719,
+    "rotZ": -1.819287263060687e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Barrow Knight",
+   "carpeta": "Barrow Knight__32",
+   "transform_mesa": {
+    "posX": 36.59989547729492,
+    "posY": 0.8112969398498535,
+    "posZ": -3.117985725402832,
+    "rotX": 0.029028253629803658,
+    "rotY": 89.9794692993164,
+    "rotZ": 0.003064447548240423,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  }
+ ],
+ "cartas": [
+  {
+   "archivo": "carta01.png",
+   "transform_mesa": {
+    "posX": 44.0,
+    "posY": 0.8119454383850098,
+    "posZ": 9.359999656677246,
+    "rotX": -9.376591236787135e-08,
+    "rotY": 270.0,
+    "rotZ": -8.58136530723641e-08,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta02.png",
+   "transform_mesa": {
+    "posX": 44.0,
+    "posY": 0.8119454383850098,
+    "posZ": -9.359999656677246,
+    "rotX": -2.156939302722094e-07,
+    "rotY": 270.0,
+    "rotZ": 1.2476783695092308e-07,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta03.png",
+   "transform_mesa": {
+    "posX": 44.0,
+    "posY": 0.8119454979896545,
+    "posZ": -3.120000123977661,
+    "rotX": 2.0066639194737945e-07,
+    "rotY": 270.0,
+    "rotZ": -6.8807795017278295e-09,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta04.jpg",
+   "transform_mesa": {
+    "posX": 48.5,
+    "posY": 0.8119455575942993,
+    "posZ": -2.6007873543676396e-07,
+    "rotX": 1.0792727778152766e-07,
+    "rotY": 270.0000305175781,
+    "rotZ": 1.1604520011587738e-07,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta05.png",
+   "transform_mesa": {
+    "posX": 44.0,
+    "posY": 0.8119454383850098,
+    "posZ": 3.119999885559082,
+    "rotX": -4.3204750888037324e-09,
+    "rotY": 270.0,
+    "rotZ": -8.23514199055353e-08,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta06.png",
+   "transform_mesa": {
+    "posX": 48.5,
+    "posY": 0.8119453191757202,
+    "posZ": 6.239999771118164,
+    "rotX": -2.7957850079474156e-07,
+    "rotY": 270.00006103515625,
+    "rotZ": -5.001603042842362e-08,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta07.png",
+   "transform_mesa": {
+    "posX": 48.5,
+    "posY": 0.8119454383850098,
+    "posZ": -6.239999771118164,
+    "rotX": -2.800620961806999e-07,
+    "rotY": 270.0,
+    "rotZ": 2.759078654435143e-08,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  }
+ ]
+}

@@ -1,0 +1,377 @@
+{
+ "ejercito": "Blades of Khorne - Fangs of the Blood God",
+ "alianza": "Grand Alliance Chaos",
+ "modelos": [
+  {
+   "nombre": "Claw of Karanak",
+   "carpeta": "Claw of Karanak__01",
+   "transform_mesa": {
+    "posX": 38.5,
+    "posY": 0.8112962245941162,
+    "posZ": -9.599701881408691,
+    "rotX": 0.031019294634461403,
+    "rotY": 270.0007629394531,
+    "rotZ": 359.9712219238281,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Flesh Hound",
+   "carpeta": "Flesh Hound__02",
+   "transform_mesa": {
+    "posX": 39.499996185302734,
+    "posY": 0.811281681060791,
+    "posZ": -0.7399052381515503,
+    "rotX": 0.03328438848257065,
+    "rotY": 89.99862670898438,
+    "rotZ": -0.003480228129774332,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Flesh Hound",
+   "carpeta": "Flesh Hound__02",
+   "transform_mesa": {
+    "posX": 34.000003814697266,
+    "posY": 0.811040997505188,
+    "posZ": 0.7402039170265198,
+    "rotX": 0.03554881736636162,
+    "rotY": 89.9974594116211,
+    "rotZ": 0.01960379257798195,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Flesh Hound",
+   "carpeta": "Flesh Hound__02",
+   "transform_mesa": {
+    "posX": 37.249996185302734,
+    "posY": 0.8112815618515015,
+    "posZ": -1.4799052476882935,
+    "rotX": 0.033286202698946,
+    "rotY": 89.99852752685547,
+    "rotZ": -0.003481638850644231,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Claw of Karanak",
+   "carpeta": "Claw of Karanak__03",
+   "transform_mesa": {
+    "posX": 39.25,
+    "posY": 0.8119450211524963,
+    "posZ": -6.860000133514404,
+    "rotX": 8.450739983345557e-07,
+    "rotY": 90.0,
+    "rotZ": -1.2410093859216431e-06,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Claw of Karanak",
+   "carpeta": "Claw of Karanak__04",
+   "transform_mesa": {
+    "posX": 39.25,
+    "posY": 0.8119451999664307,
+    "posZ": -8.100000381469727,
+    "rotX": 5.529065560949675e-07,
+    "rotY": 90.0,
+    "rotZ": -1.1285470691291266e-06,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Claw of Karanak",
+   "carpeta": "Claw of Karanak__05",
+   "transform_mesa": {
+    "posX": 37.75,
+    "posY": 0.8119449615478516,
+    "posZ": -4.559999942779541,
+    "rotX": 1.1546090945557808e-06,
+    "rotY": 269.9997863769531,
+    "rotZ": 4.021311212909495e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Flesh Hound",
+   "carpeta": "Flesh Hound__02",
+   "transform_mesa": {
+    "posX": 39.5,
+    "posY": 0.8112815618515015,
+    "posZ": 0.740094780921936,
+    "rotX": 0.03328583762049675,
+    "rotY": 89.99852752685547,
+    "rotZ": -0.0034815489780157804,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Claw of Karanak",
+   "carpeta": "Claw of Karanak__06",
+   "transform_mesa": {
+    "posX": 39.25,
+    "posY": 0.8119453191757202,
+    "posZ": -4.380000114440918,
+    "rotX": 6.264671128519694e-07,
+    "rotY": 90.0,
+    "rotZ": -1.215133124787826e-06,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Flesh Hound",
+   "carpeta": "Flesh Hound__02",
+   "transform_mesa": {
+    "posX": 37.25,
+    "posY": 0.811301052570343,
+    "posZ": 1.4801033735275269,
+    "rotX": 0.03352339565753937,
+    "rotY": 89.99837493896484,
+    "rotZ": 359.9245910644531,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Flesh Hound",
+   "carpeta": "Flesh Hound__02",
+   "transform_mesa": {
+    "posX": 31.75,
+    "posY": 0.8112994432449341,
+    "posZ": 2.3646862246096134e-07,
+    "rotX": 0.029682494699954987,
+    "rotY": 89.99856567382812,
+    "rotZ": 0.01199220772832632,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Flesh Hound",
+   "carpeta": "Flesh Hound__02",
+   "transform_mesa": {
+    "posX": 37.250003814697266,
+    "posY": 0.8112993836402893,
+    "posZ": 2.414453774690628e-07,
+    "rotX": 0.029682110995054245,
+    "rotY": 89.99869537353516,
+    "rotZ": 0.012002665549516678,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Flesh Hound",
+   "carpeta": "Flesh Hound__02",
+   "transform_mesa": {
+    "posX": 31.75,
+    "posY": 0.811281681060791,
+    "posZ": 1.4800947904586792,
+    "rotX": 0.03328533470630646,
+    "rotY": 89.99862670898438,
+    "rotZ": -0.003484938992187381,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Flesh Hound",
+   "carpeta": "Flesh Hound__02",
+   "transform_mesa": {
+    "posX": 33.999996185302734,
+    "posY": 0.811281681060791,
+    "posZ": -0.7399052381515503,
+    "rotX": 0.03328415006399155,
+    "rotY": 89.99871063232422,
+    "rotZ": -0.0034786879550665617,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Claw of Karanak",
+   "carpeta": "Claw of Karanak__05",
+   "transform_mesa": {
+    "posX": 37.75,
+    "posY": 0.8119449615478516,
+    "posZ": -7.920000076293945,
+    "rotX": 7.478942620764428e-07,
+    "rotY": 269.9997863769531,
+    "rotZ": 2.0005224143915257e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Karanak",
+   "carpeta": "Karanak__07",
+   "transform_mesa": {
+    "posX": 38.499996185302734,
+    "posY": 0.8112293481826782,
+    "posZ": 6.2402024269104,
+    "rotX": 0.029021434485912323,
+    "rotY": 270.0001220703125,
+    "rotZ": 0.057542357593774796,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Flesh Hound",
+   "carpeta": "Flesh Hound__02",
+   "transform_mesa": {
+    "posX": 31.75,
+    "posY": 0.8112815618515015,
+    "posZ": -1.4799052476882935,
+    "rotX": 0.033285003155469894,
+    "rotY": 89.99852752685547,
+    "rotZ": -0.0034810558427125216,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Claw of Karanak",
+   "carpeta": "Claw of Karanak__08",
+   "transform_mesa": {
+    "posX": 39.25,
+    "posY": 0.8119450211524963,
+    "posZ": -5.619999885559082,
+    "rotX": 7.819080565241165e-07,
+    "rotY": 90.0,
+    "rotZ": -1.183905055768264e-06,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Claw of Karanak",
+   "carpeta": "Claw of Karanak__09",
+   "transform_mesa": {
+    "posX": 37.75,
+    "posY": 0.8119451999664307,
+    "posZ": -6.239999294281006,
+    "rotX": 2.452534033636766e-07,
+    "rotY": 270.0,
+    "rotZ": -3.0874849699102924e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  }
+ ],
+ "cartas": [
+  {
+   "archivo": "carta01.png",
+   "transform_mesa": {
+    "posX": 48.5,
+    "posY": 0.8119454383850098,
+    "posZ": -6.239999771118164,
+    "rotX": 8.390927774826196e-08,
+    "rotY": 270.0,
+    "rotZ": 2.576792645925252e-08,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta02.jpg",
+   "transform_mesa": {
+    "posX": 48.5,
+    "posY": 0.8119454383850098,
+    "posZ": -8.20856129735148e-08,
+    "rotX": -1.7796773477130046e-07,
+    "rotY": 270.0,
+    "rotZ": -4.442580348040792e-08,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta03.png",
+   "transform_mesa": {
+    "posX": 48.5,
+    "posY": 0.8119454383850098,
+    "posZ": 6.239999771118164,
+    "rotX": -5.613339482124502e-08,
+    "rotY": 270.0,
+    "rotZ": -3.243998847324292e-08,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta04.png",
+   "transform_mesa": {
+    "posX": 44.0,
+    "posY": 0.8119454979896545,
+    "posZ": -3.1335748218452864e-08,
+    "rotX": -1.005561216516071e-07,
+    "rotY": 270.0,
+    "rotZ": 9.123569100211171e-08,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta05.png",
+   "transform_mesa": {
+    "posX": 44.0,
+    "posY": 0.8119453191757202,
+    "posZ": -6.239999771118164,
+    "rotX": 1.9257930716776173e-07,
+    "rotY": 270.00006103515625,
+    "rotZ": -1.2240695923537714e-07,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta06.png",
+   "transform_mesa": {
+    "posX": 44.0,
+    "posY": 0.8119453191757202,
+    "posZ": 6.239999771118164,
+    "rotX": -3.6820412674387626e-07,
+    "rotY": 270.00006103515625,
+    "rotZ": -6.900528859432598e-08,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  }
+ ]
+}

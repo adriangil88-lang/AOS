@@ -1,0 +1,451 @@
+{
+ "ejercito": "Cities of Sigmar - Fusil-Platoon",
+ "alianza": "Grand Alliance Order",
+ "modelos": [
+  {
+   "nombre": "Freeguild Fusilier",
+   "carpeta": "Freeguild Fusilier__01",
+   "transform_mesa": {
+    "posX": 34.0,
+    "posY": 0.8119451403617859,
+    "posZ": -3.119999885559082,
+    "rotX": -3.990536470155348e-07,
+    "rotY": 270.0,
+    "rotZ": 6.075642886571586e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Fusil-Major on Ogor Warhulk",
+   "carpeta": "Fusil-Major on Ogor Warhulk__02",
+   "transform_mesa": {
+    "posX": 35.0,
+    "posY": 0.8119447231292725,
+    "posZ": 9.359999656677246,
+    "rotX": 1.1367428243147515e-07,
+    "rotY": 269.9999084472656,
+    "rotZ": 3.943053172861255e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Wildercorps Hunter",
+   "carpeta": "Wildercorps Hunter__03",
+   "transform_mesa": {
+    "posX": 35.0,
+    "posY": 0.8119454383850098,
+    "posZ": -9.359999656677246,
+    "rotX": 1.3131890455042594e-06,
+    "rotY": 270.0,
+    "rotZ": -1.8451375183303753e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Wildercorps Hunter",
+   "carpeta": "Wildercorps Hunter__04",
+   "transform_mesa": {
+    "posX": 33.70000076293945,
+    "posY": 0.8119453191757202,
+    "posZ": -11.5600004196167,
+    "rotX": 5.620806291517511e-07,
+    "rotY": 270.0,
+    "rotZ": -8.579016963494723e-08,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Alchemite Warforger",
+   "carpeta": "Alchemite Warforger__05",
+   "transform_mesa": {
+    "posX": 35.0,
+    "posY": 0.8119452595710754,
+    "posZ": 3.119999885559082,
+    "rotX": -6.93366700943443e-07,
+    "rotY": 269.9844970703125,
+    "rotZ": 3.513424076118099e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Wildercorps Hunter",
+   "carpeta": "Wildercorps Hunter__06",
+   "transform_mesa": {
+    "posX": 36.0,
+    "posY": 0.8119456768035889,
+    "posZ": -6.840000152587891,
+    "rotX": -2.5087635435738775e-07,
+    "rotY": 270.0000305175781,
+    "rotZ": 1.3547896742238663e-06,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Freeguild Fusilier",
+   "carpeta": "Freeguild Fusilier__07",
+   "transform_mesa": {
+    "posX": 34.0,
+    "posY": 0.8119453191757202,
+    "posZ": -0.6399999856948853,
+    "rotX": -2.4385207098021056e-07,
+    "rotY": 270.0,
+    "rotZ": 8.163513598447025e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Wildercorps Hunter",
+   "carpeta": "Wildercorps Hunter__08",
+   "transform_mesa": {
+    "posX": 33.70000076293945,
+    "posY": 0.8119449019432068,
+    "posZ": -8.520000457763672,
+    "rotX": 2.761626944902673e-07,
+    "rotY": 270.0,
+    "rotZ": -5.537255987064782e-08,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Freeguild Fusilier",
+   "carpeta": "Freeguild Fusilier__09",
+   "transform_mesa": {
+    "posX": 34.0,
+    "posY": 0.8119451999664307,
+    "posZ": -1.8799999952316284,
+    "rotX": -5.178458195587154e-07,
+    "rotY": 270.0000305175781,
+    "rotZ": 2.0235806914570276e-06,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Wildercorps Hunter",
+   "carpeta": "Wildercorps Hunter__10",
+   "transform_mesa": {
+    "posX": 36.0,
+    "posY": 0.8119456171989441,
+    "posZ": -8.520000457763672,
+    "rotX": -1.1416087772886385e-06,
+    "rotY": 270.0,
+    "rotZ": 1.1004867701558396e-06,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Freeguild Fusilier",
+   "carpeta": "Freeguild Fusilier__11",
+   "transform_mesa": {
+    "posX": 36.0,
+    "posY": 0.8119451999664307,
+    "posZ": -1.8799999952316284,
+    "rotX": -5.925581945120939e-07,
+    "rotY": 270.0,
+    "rotZ": 3.2762477530923206e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Wildercorps Hunter",
+   "carpeta": "Wildercorps Hunter__12",
+   "transform_mesa": {
+    "posX": 33.70000076293945,
+    "posY": 0.8119452595710754,
+    "posZ": -7.159999847412109,
+    "rotX": -6.026407390891109e-07,
+    "rotY": 270.0,
+    "rotZ": 1.6709229839761974e-06,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Freeguild Fusilier",
+   "carpeta": "Freeguild Fusilier__01",
+   "transform_mesa": {
+    "posX": 36.0,
+    "posY": 0.8119451403617859,
+    "posZ": -3.119999885559082,
+    "rotX": -5.75193780605332e-07,
+    "rotY": 270.0,
+    "rotZ": 1.0111731398865231e-06,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Wildercorps Hunter",
+   "carpeta": "Wildercorps Hunter__13",
+   "transform_mesa": {
+    "posX": 36.0,
+    "posY": 0.8119452595710754,
+    "posZ": -11.880000114440918,
+    "rotX": 8.941409532781108e-07,
+    "rotY": 270.0,
+    "rotZ": -1.1349761734891217e-06,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Freeguild Fusilier",
+   "carpeta": "Freeguild Fusilier__07",
+   "transform_mesa": {
+    "posX": 36.0,
+    "posY": 0.8119453191757202,
+    "posZ": -0.6399999856948853,
+    "rotX": -1.9574309817471658e-07,
+    "rotY": 270.0,
+    "rotZ": 8.408318876718113e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Freeguild Fusilier",
+   "carpeta": "Freeguild Fusilier__09",
+   "transform_mesa": {
+    "posX": 36.0,
+    "posY": 0.8119451999664307,
+    "posZ": -4.360000133514404,
+    "rotX": -7.280142426679959e-07,
+    "rotY": 270.0,
+    "rotZ": 5.81656024678523e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Wildercorps Hunter",
+   "carpeta": "Wildercorps Hunter__14",
+   "transform_mesa": {
+    "posX": 36.0,
+    "posY": 0.8119451403617859,
+    "posZ": -10.199999809265137,
+    "rotX": -8.520151482116489e-07,
+    "rotY": 270.0,
+    "rotZ": 1.4180108109940193e-06,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Wildercorps Hunter",
+   "carpeta": "Wildercorps Hunter__15",
+   "transform_mesa": {
+    "posX": 35.0,
+    "posY": 0.8119451999664307,
+    "posZ": -7.679999828338623,
+    "rotX": 1.4445043916566647e-06,
+    "rotY": 270.0000915527344,
+    "rotZ": -1.354778760287445e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Wildercorps Hunter",
+   "carpeta": "Wildercorps Hunter__16",
+   "transform_mesa": {
+    "posX": 33.70000076293945,
+    "posY": 0.8119449615478516,
+    "posZ": -10.199999809265137,
+    "rotX": 5.050933395978063e-07,
+    "rotY": 270.0,
+    "rotZ": -2.4132395637366244e-08,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Wildercorps Hunter",
+   "carpeta": "Wildercorps Hunter__17",
+   "transform_mesa": {
+    "posX": 35.0,
+    "posY": 0.8119452595710754,
+    "posZ": -11.039999961853027,
+    "rotX": 1.2846783192799194e-06,
+    "rotY": 270.0,
+    "rotZ": -1.3861100001122395e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Freeguild Fusilier",
+   "carpeta": "Freeguild Fusilier__18",
+   "transform_mesa": {
+    "posX": 36.0,
+    "posY": 0.8119449615478516,
+    "posZ": -5.599999904632568,
+    "rotX": -5.665576736646472e-07,
+    "rotY": 270.0,
+    "rotZ": 4.903939725409145e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Freeguild Fusilier",
+   "carpeta": "Freeguild Fusilier__11",
+   "transform_mesa": {
+    "posX": 34.0,
+    "posY": 0.8119451999664307,
+    "posZ": -4.360000133514404,
+    "rotX": -5.665208391292254e-07,
+    "rotY": 270.0,
+    "rotZ": 1.2206373867229559e-06,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Freeguild Fusilier",
+   "carpeta": "Freeguild Fusilier__18",
+   "transform_mesa": {
+    "posX": 34.0,
+    "posY": 0.8119449615478516,
+    "posZ": -5.599999904632568,
+    "rotX": -5.862031002834556e-07,
+    "rotY": 270.0,
+    "rotZ": 4.6714893642274546e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  }
+ ],
+ "cartas": [
+  {
+   "archivo": "carta01.png",
+   "transform_mesa": {
+    "posX": 39.99959945678711,
+    "posY": 0.8119453191757202,
+    "posZ": -9.360300064086914,
+    "rotX": -5.13914351074618e-08,
+    "rotY": 270.0010986328125,
+    "rotZ": 8.967847264784723e-08,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta02.png",
+   "transform_mesa": {
+    "posX": 40.0,
+    "posY": 0.8119453191757202,
+    "posZ": 3.119999885559082,
+    "rotX": -1.523939374692418e-07,
+    "rotY": 269.9997863769531,
+    "rotZ": -1.343970552625251e-07,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta03.jpg",
+   "transform_mesa": {
+    "posX": 44.5,
+    "posY": 0.8119453191757202,
+    "posZ": 0.0041000088676810265,
+    "rotX": -1.9389429439797823e-07,
+    "rotY": 270.00006103515625,
+    "rotZ": -1.988492641658013e-07,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta04.png",
+   "transform_mesa": {
+    "posX": 40.0,
+    "posY": 0.8119453191757202,
+    "posZ": -3.119999647140503,
+    "rotX": 2.0626602292850293e-07,
+    "rotY": 270.00030517578125,
+    "rotZ": 1.3992999470247014e-07,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta05.png",
+   "transform_mesa": {
+    "posX": 40.0,
+    "posY": 0.8119453191757202,
+    "posZ": 9.359999656677246,
+    "rotX": -1.0666049377050513e-08,
+    "rotY": 270.00006103515625,
+    "rotZ": 2.5304649486912467e-09,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta06.png",
+   "transform_mesa": {
+    "posX": 44.5,
+    "posY": 0.8119454383850098,
+    "posZ": 6.244500160217285,
+    "rotX": -9.70180877857274e-08,
+    "rotY": 270.0,
+    "rotZ": 1.2242480806889944e-07,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta07.png",
+   "transform_mesa": {
+    "posX": 44.49980163574219,
+    "posY": 0.8119454383850098,
+    "posZ": -6.241099834442139,
+    "rotX": -1.6739613784011453e-07,
+    "rotY": 270.0,
+    "rotZ": -1.2988333963903642e-08,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  }
+ ]
+}

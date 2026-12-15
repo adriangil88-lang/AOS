@@ -1,0 +1,541 @@
+{
+ "ejercito": "Soulblight Gravelords - Bloodcrave Hunt",
+ "alianza": "Grand Alliance Death",
+ "modelos": [
+  {
+   "nombre": "Deathrattle Skeleton",
+   "carpeta": "Deathrattle Skeleton__01",
+   "transform_mesa": {
+    "posX": 40.20000457763672,
+    "posY": 0.8119457960128784,
+    "posZ": -10.460000991821289,
+    "rotX": 0.00013041631609667093,
+    "rotY": 270.00006103515625,
+    "rotZ": -6.712069443892688e-05,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Deathrattle Skeleton",
+   "carpeta": "Deathrattle Skeleton__02",
+   "transform_mesa": {
+    "posX": 39.099998474121094,
+    "posY": 0.811945915222168,
+    "posZ": -9.359999656677246,
+    "rotX": 0.0002617201243992895,
+    "rotY": 270.0,
+    "rotZ": -9.507015784038231e-05,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Deathrattle Skeleton",
+   "carpeta": "Deathrattle Skeleton__03",
+   "transform_mesa": {
+    "posX": 36.900001525878906,
+    "posY": 0.811945915222168,
+    "posZ": -8.260001182556152,
+    "rotX": 0.0002570396172814071,
+    "rotY": 270.0,
+    "rotZ": -9.47864682530053e-05,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Deathrattle Skeleton",
+   "carpeta": "Deathrattle Skeleton__04",
+   "transform_mesa": {
+    "posX": 36.900001525878906,
+    "posY": 0.811945915222168,
+    "posZ": -10.460000991821289,
+    "rotX": 0.00025790411746129394,
+    "rotY": 270.0,
+    "rotZ": -9.572425187798217e-05,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Vargheist",
+   "carpeta": "Vargheist__05",
+   "transform_mesa": {
+    "posX": 37.220001220703125,
+    "posY": 0.8119462728500366,
+    "posZ": -3.119999647140503,
+    "rotX": 0.00015537474246229976,
+    "rotY": 270.0,
+    "rotZ": 6.895842670928687e-05,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Blood Knight",
+   "carpeta": "Blood Knight__06",
+   "transform_mesa": {
+    "posX": 36.70000076293945,
+    "posY": 0.8111469149589539,
+    "posZ": 3.1200013160705566,
+    "rotX": 0.03306877240538597,
+    "rotY": 270.000244140625,
+    "rotZ": 0.055167056620121,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Deathrattle Skeleton",
+   "carpeta": "Deathrattle Skeleton__07",
+   "transform_mesa": {
+    "posX": 39.099998474121094,
+    "posY": 0.8119460344314575,
+    "posZ": -7.159999847412109,
+    "rotX": 0.0002578438143245876,
+    "rotY": 269.9999694824219,
+    "rotZ": -9.515361307421699e-05,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Deathrattle Skeleton",
+   "carpeta": "Deathrattle Skeleton__08",
+   "transform_mesa": {
+    "posX": 35.80000305175781,
+    "posY": 0.8119457960128784,
+    "posZ": -8.260001182556152,
+    "rotX": -1.5682294360885862e-06,
+    "rotY": 269.9999084472656,
+    "rotZ": -9.173535318041104e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Blood Knight",
+   "carpeta": "Blood Knight__09",
+   "transform_mesa": {
+    "posX": 36.70000076293945,
+    "posY": 0.8111472129821777,
+    "posZ": 4.880001068115234,
+    "rotX": 0.03306956589221954,
+    "rotY": 270.0003356933594,
+    "rotZ": 0.05520410090684891,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Blood Knight",
+   "carpeta": "Blood Knight__10",
+   "transform_mesa": {
+    "posX": 36.70000076293945,
+    "posY": 0.8111469745635986,
+    "posZ": 1.3600012063980103,
+    "rotX": 0.033068034797906876,
+    "rotY": 270.0000915527344,
+    "rotZ": 0.05520259961485863,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Deathrattle Skeleton",
+   "carpeta": "Deathrattle Skeleton__11",
+   "transform_mesa": {
+    "posX": 40.20000076293945,
+    "posY": 0.8119462132453918,
+    "posZ": -9.359999656677246,
+    "rotX": 0.0002626111381687224,
+    "rotY": 270.0,
+    "rotZ": -9.739425877342e-05,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Deathrattle Skeleton",
+   "carpeta": "Deathrattle Skeleton__12",
+   "transform_mesa": {
+    "posX": 40.20000076293945,
+    "posY": 0.8119460344314575,
+    "posZ": -7.159999370574951,
+    "rotX": 0.00025609697331674397,
+    "rotY": 269.9998779296875,
+    "rotZ": -9.582201164448634e-05,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Deathrattle Skeleton",
+   "carpeta": "Deathrattle Skeleton__13",
+   "transform_mesa": {
+    "posX": 39.099998474121094,
+    "posY": 0.8119460940361023,
+    "posZ": -8.260000228881836,
+    "rotX": 0.00032248126808553934,
+    "rotY": 270.0002136230469,
+    "rotZ": -0.00011882292164955288,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Deathrattle Skeleton",
+   "carpeta": "Deathrattle Skeleton__14",
+   "transform_mesa": {
+    "posX": 36.900001525878906,
+    "posY": 0.8119451999664307,
+    "posZ": -9.359999656677246,
+    "rotX": 4.928718908558949e-07,
+    "rotY": 270.0,
+    "rotZ": 6.53232177683094e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Deathrattle Skeleton",
+   "carpeta": "Deathrattle Skeleton__15",
+   "transform_mesa": {
+    "posX": 39.09999465942383,
+    "posY": 0.811944842338562,
+    "posZ": -11.5600004196167,
+    "rotX": -2.1927237412455725e-06,
+    "rotY": 269.99993896484375,
+    "rotZ": 2.2484678083856124e-06,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Vargheist",
+   "carpeta": "Vargheist__16",
+   "transform_mesa": {
+    "posX": 38.779998779296875,
+    "posY": 0.8119461536407471,
+    "posZ": -4.639999866485596,
+    "rotX": 0.0001542944519314915,
+    "rotY": 270.0,
+    "rotZ": 6.874323298688978e-05,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Deathrattle Skeleton",
+   "carpeta": "Deathrattle Skeleton__17",
+   "transform_mesa": {
+    "posX": 35.79999923706055,
+    "posY": 0.8119451403617859,
+    "posZ": -11.5600004196167,
+    "rotX": -2.8736439006138426e-08,
+    "rotY": 270.0,
+    "rotZ": 1.1219827911190805e-06,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Deathrattle Skeleton",
+   "carpeta": "Deathrattle Skeleton__18",
+   "transform_mesa": {
+    "posX": 40.20000457763672,
+    "posY": 0.811945915222168,
+    "posZ": -8.260001182556152,
+    "rotX": 0.00025779727729968727,
+    "rotY": 270.0,
+    "rotZ": -9.586230589775369e-05,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Blood Knight",
+   "carpeta": "Blood Knight__19",
+   "transform_mesa": {
+    "posX": 39.30000305175781,
+    "posY": 0.8111308813095093,
+    "posZ": 3.9999983310699463,
+    "rotX": 0.029459087178111076,
+    "rotY": 270.00042724609375,
+    "rotZ": 359.86663818359375,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Vampire Lord",
+   "carpeta": "Vampire Lord__20",
+   "transform_mesa": {
+    "posX": 38.000003814697266,
+    "posY": 0.8119451999664307,
+    "posZ": 9.359999656677246,
+    "rotX": 4.560988884350081e-07,
+    "rotY": 270.00006103515625,
+    "rotZ": 2.33944049909951e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Deathrattle Skeleton",
+   "carpeta": "Deathrattle Skeleton__21",
+   "transform_mesa": {
+    "posX": 35.79999923706055,
+    "posY": 0.811945915222168,
+    "posZ": -7.160000324249268,
+    "rotX": 0.00026052395696751773,
+    "rotY": 269.9999084472656,
+    "rotZ": -9.636711911298335e-05,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Deathrattle Skeleton",
+   "carpeta": "Deathrattle Skeleton__22",
+   "transform_mesa": {
+    "posX": 35.80000305175781,
+    "posY": 0.811945915222168,
+    "posZ": -10.460000991821289,
+    "rotX": 0.0002576738770585507,
+    "rotY": 270.0,
+    "rotZ": -9.50137255131267e-05,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Deathrattle Skeleton",
+   "carpeta": "Deathrattle Skeleton__23",
+   "transform_mesa": {
+    "posX": 40.20000076293945,
+    "posY": 0.811945915222168,
+    "posZ": -11.5600004196167,
+    "rotX": 0.00025948890834115446,
+    "rotY": 270.0,
+    "rotZ": -9.52735063037835e-05,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Blood Knight",
+   "carpeta": "Blood Knight__24",
+   "transform_mesa": {
+    "posX": 39.29999923706055,
+    "posY": 0.8112237453460693,
+    "posZ": 2.2399990558624268,
+    "rotX": 0.02500118315219879,
+    "rotY": 270.000244140625,
+    "rotZ": 0.009845222346484661,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Deathrattle Skeleton",
+   "carpeta": "Deathrattle Skeleton__25",
+   "transform_mesa": {
+    "posX": 36.900001525878906,
+    "posY": 0.8119456171989441,
+    "posZ": -11.5600004196167,
+    "rotX": 8.678318295096688e-07,
+    "rotY": 270.0,
+    "rotZ": -8.678318863530876e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Vargheist",
+   "carpeta": "Vargheist__26",
+   "transform_mesa": {
+    "posX": 38.779998779296875,
+    "posY": 0.8119462728500366,
+    "posZ": -1.5999999046325684,
+    "rotX": 0.00015638041077181697,
+    "rotY": 270.0,
+    "rotZ": 7.077994814608246e-05,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Deathrattle Skeleton",
+   "carpeta": "Deathrattle Skeleton__27",
+   "transform_mesa": {
+    "posX": 35.80000305175781,
+    "posY": 0.811945915222168,
+    "posZ": -9.359999656677246,
+    "rotX": 0.00025861163157969713,
+    "rotY": 270.0,
+    "rotZ": -9.613965085009113e-05,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Deathrattle Skeleton",
+   "carpeta": "Deathrattle Skeleton__28",
+   "transform_mesa": {
+    "posX": 39.099998474121094,
+    "posY": 0.8119462132453918,
+    "posZ": -10.460000991821289,
+    "rotX": 0.00026428644196130335,
+    "rotY": 269.99993896484375,
+    "rotZ": -9.588196553522721e-05,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Deathrattle Skeleton",
+   "carpeta": "Deathrattle Skeleton__29",
+   "transform_mesa": {
+    "posX": 36.900001525878906,
+    "posY": 0.8119450211524963,
+    "posZ": -7.159999847412109,
+    "rotX": 9.291462106375548e-07,
+    "rotY": 270.0,
+    "rotZ": 1.4479586525339982e-06,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  }
+ ],
+ "cartas": [
+  {
+   "archivo": "carta01.png",
+   "transform_mesa": {
+    "posX": 44.0,
+    "posY": 0.8119454383850098,
+    "posZ": 9.359999656677246,
+    "rotX": -1.1208475569901566e-07,
+    "rotY": 270.0,
+    "rotZ": 1.1790945109169115e-07,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta02.jpg",
+   "transform_mesa": {
+    "posX": 48.5,
+    "posY": 0.8119454979896545,
+    "posZ": -3.100713996673221e-08,
+    "rotX": 1.7614094360851595e-07,
+    "rotY": 270.0,
+    "rotZ": -4.528624586441765e-08,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta03.png",
+   "transform_mesa": {
+    "posX": 48.5,
+    "posY": 0.8119454383850098,
+    "posZ": -6.239999771118164,
+    "rotX": -3.1867031680121727e-07,
+    "rotY": 270.0,
+    "rotZ": -5.436259442603841e-08,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta04.png",
+   "transform_mesa": {
+    "posX": 44.0,
+    "posY": 0.8119454979896545,
+    "posZ": 3.119999885559082,
+    "rotX": -1.7922019424077007e-08,
+    "rotY": 270.0,
+    "rotZ": -1.0465708299989274e-07,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta05.png",
+   "transform_mesa": {
+    "posX": 48.5,
+    "posY": 0.8119454979896545,
+    "posZ": 6.238000392913818,
+    "rotX": -1.0296890451400031e-07,
+    "rotY": 270.0,
+    "rotZ": -1.798711046774315e-08,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta06.png",
+   "transform_mesa": {
+    "posX": 44.0,
+    "posY": 0.8119454383850098,
+    "posZ": -3.120000123977661,
+    "rotX": -1.1201044713970987e-07,
+    "rotY": 270.0,
+    "rotZ": 8.937040973933108e-08,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta07.png",
+   "transform_mesa": {
+    "posX": 44.0,
+    "posY": 0.8119454383850098,
+    "posZ": -9.359999656677246,
+    "rotX": -2.2991790160631354e-07,
+    "rotY": 270.0,
+    "rotZ": -5.337661690418827e-08,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  }
+ ]
+}

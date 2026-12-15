@@ -1,0 +1,496 @@
+{
+ "ejercito": "Lumineth Realm-lords - Glittering Phalanx",
+ "alianza": "Grand Alliance Order",
+ "modelos": [
+  {
+   "nombre": "Vanari Auralan Sentinel",
+   "carpeta": "Vanari Auralan Sentinel__01",
+   "transform_mesa": {
+    "posX": 33.0,
+    "posY": 0.8119451403617859,
+    "posZ": -2.440000057220459,
+    "rotX": 2.630311541906849e-07,
+    "rotY": 270.0,
+    "rotZ": -6.414363724616123e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Vanari Auralan Sentinel",
+   "carpeta": "Vanari Auralan Sentinel__02",
+   "transform_mesa": {
+    "posX": 31.639999389648438,
+    "posY": 0.8119451403617859,
+    "posZ": -3.119999885559082,
+    "rotX": 7.877945336076664e-07,
+    "rotY": 270.0,
+    "rotZ": 3.7828098697900714e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Vanari Auralan Warden",
+   "carpeta": "Vanari Auralan Warden__03",
+   "transform_mesa": {
+    "posX": 36.040000915527344,
+    "posY": 0.8119446039199829,
+    "posZ": -8.680000305175781,
+    "rotX": 6.765807256670087e-07,
+    "rotY": 270.0000915527344,
+    "rotZ": -1.3297744771989528e-06,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Vanari Auralan Warden",
+   "carpeta": "Vanari Auralan Warden__03",
+   "transform_mesa": {
+    "posX": 34.68000030517578,
+    "posY": 0.8119446039199829,
+    "posZ": -8.680000305175781,
+    "rotX": 6.537528065564402e-07,
+    "rotY": 270.0000915527344,
+    "rotZ": -4.018630406221746e-08,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Vanari Auralan Warden",
+   "carpeta": "Vanari Auralan Warden__04",
+   "transform_mesa": {
+    "posX": 33.31999969482422,
+    "posY": 0.8119452595710754,
+    "posZ": -8.680000305175781,
+    "rotX": 5.076136631032568e-07,
+    "rotY": 270.0002136230469,
+    "rotZ": 1.0100225154019427e-06,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Vanari Auralan Sentinel",
+   "carpeta": "Vanari Auralan Sentinel__05",
+   "transform_mesa": {
+    "posX": 35.0,
+    "posY": 0.8119449019432068,
+    "posZ": -4.480000019073486,
+    "rotX": 1.5580039303131343e-07,
+    "rotY": 270.0,
+    "rotZ": -8.202342201002466e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Vanari Auralan Warden",
+   "carpeta": "Vanari Auralan Warden__06",
+   "transform_mesa": {
+    "posX": 33.31999969482422,
+    "posY": 0.8119451403617859,
+    "posZ": -11.399999618530273,
+    "rotX": -1.9653643335004745e-07,
+    "rotY": 270.0,
+    "rotZ": -4.6539403797396517e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Vanari Auralan Warden",
+   "carpeta": "Vanari Auralan Warden__03",
+   "transform_mesa": {
+    "posX": 33.31999969482422,
+    "posY": 0.8119444847106934,
+    "posZ": -7.320000171661377,
+    "rotX": 1.0139122252894595e-07,
+    "rotY": 270.00018310546875,
+    "rotZ": -4.402766080602305e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Vanari Bladelord",
+   "carpeta": "Vanari Bladelord__07",
+   "transform_mesa": {
+    "posX": 33.31999969482422,
+    "posY": 0.8119449615478516,
+    "posZ": 1.7599999904632568,
+    "rotX": -2.0291619762247137e-07,
+    "rotY": 270.00030517578125,
+    "rotZ": -4.2988335735572036e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Vanari Auralan Sentinel",
+   "carpeta": "Vanari Auralan Sentinel__01",
+   "transform_mesa": {
+    "posX": 36.36000061035156,
+    "posY": 0.8119449615478516,
+    "posZ": -3.799999952316284,
+    "rotX": 5.761492047895445e-07,
+    "rotY": 270.0002136230469,
+    "rotZ": -1.0442197435622802e-06,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Vanari Auralan Warden",
+   "carpeta": "Vanari Auralan Warden__03",
+   "transform_mesa": {
+    "posX": 34.68000030517578,
+    "posY": 0.8119447231292725,
+    "posZ": -11.399999618530273,
+    "rotX": -6.242981953619164e-07,
+    "rotY": 269.99993896484375,
+    "rotZ": -7.923217140159977e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Vanari Auralan Sentinel",
+   "carpeta": "Vanari Auralan Sentinel__02",
+   "transform_mesa": {
+    "posX": 35.0,
+    "posY": 0.8119451403617859,
+    "posZ": -3.119999885559082,
+    "rotX": 5.614174938273209e-07,
+    "rotY": 270.0,
+    "rotZ": -4.054973317124677e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Scinari Cathallar",
+   "carpeta": "Scinari Cathallar__08",
+   "transform_mesa": {
+    "posX": 34.0,
+    "posY": 0.8119449615478516,
+    "posZ": 9.359999656677246,
+    "rotX": -7.719476258216673e-08,
+    "rotY": 269.99993896484375,
+    "rotZ": 1.1902842516064993e-06,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Vanari Auralan Sentinel",
+   "carpeta": "Vanari Auralan Sentinel__01",
+   "transform_mesa": {
+    "posX": 31.639999389648438,
+    "posY": 0.8119449615478516,
+    "posZ": -4.480000019073486,
+    "rotX": 5.144990495864477e-07,
+    "rotY": 270.0,
+    "rotZ": 3.109214219421119e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Vanari Auralan Warden",
+   "carpeta": "Vanari Auralan Warden__06",
+   "transform_mesa": {
+    "posX": 34.68000030517578,
+    "posY": 0.8119451403617859,
+    "posZ": -10.039999961853027,
+    "rotX": 7.44433179988846e-07,
+    "rotY": 270.0,
+    "rotZ": 2.4776591089903377e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Vanari Auralan Sentinel",
+   "carpeta": "Vanari Auralan Sentinel__05",
+   "transform_mesa": {
+    "posX": 36.36000061035156,
+    "posY": 0.8119449615478516,
+    "posZ": -2.440000057220459,
+    "rotX": 1.5595514923916198e-06,
+    "rotY": 270.00006103515625,
+    "rotZ": -3.4454129149708024e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Vanari Bladelord",
+   "carpeta": "Vanari Bladelord__09",
+   "transform_mesa": {
+    "posX": 34.68000030517578,
+    "posY": 0.8119451403617859,
+    "posZ": 2.440000057220459,
+    "rotX": -1.2077966857759748e-06,
+    "rotY": 269.9999084472656,
+    "rotZ": 7.11186032731348e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Vanari Auralan Sentinel",
+   "carpeta": "Vanari Auralan Sentinel__05",
+   "transform_mesa": {
+    "posX": 31.639999389648438,
+    "posY": 0.8119454979896545,
+    "posZ": -1.7599999904632568,
+    "rotX": 1.7336606106255203e-07,
+    "rotY": 270.000244140625,
+    "rotZ": 6.219490273906558e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Vanari Auralan Sentinel",
+   "carpeta": "Vanari Auralan Sentinel__01",
+   "transform_mesa": {
+    "posX": 35.0,
+    "posY": 0.8119452595710754,
+    "posZ": -1.7599998712539673,
+    "rotX": 1.2850293842348037e-06,
+    "rotY": 270.00030517578125,
+    "rotZ": 4.374269337859005e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Vanari Bladelord",
+   "carpeta": "Vanari Bladelord__07",
+   "transform_mesa": {
+    "posX": 34.68000030517578,
+    "posY": 0.8119452595710754,
+    "posZ": 3.799999952316284,
+    "rotX": 3.918288484783261e-07,
+    "rotY": 270.0000915527344,
+    "rotZ": 4.53968198144139e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Vanari Auralan Warden",
+   "carpeta": "Vanari Auralan Warden__03",
+   "transform_mesa": {
+    "posX": 33.31999969482422,
+    "posY": 0.8119446039199829,
+    "posZ": -10.039999961853027,
+    "rotX": 5.259863655737718e-07,
+    "rotY": 270.0000915527344,
+    "rotZ": 3.033737527857738e-08,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Vanari Auralan Warden",
+   "carpeta": "Vanari Auralan Warden__06",
+   "transform_mesa": {
+    "posX": 36.040000915527344,
+    "posY": 0.8119449615478516,
+    "posZ": -10.039999961853027,
+    "rotX": -6.587281404790701e-07,
+    "rotY": 270.0002136230469,
+    "rotZ": -6.260790996748256e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Vanari Bladelord",
+   "carpeta": "Vanari Bladelord__09",
+   "transform_mesa": {
+    "posX": 33.31999969482422,
+    "posY": 0.8119452595710754,
+    "posZ": 4.480000019073486,
+    "rotX": 7.501226377826242e-07,
+    "rotY": 270.0000915527344,
+    "rotZ": -1.2857173032898572e-06,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Vanari Bladelord",
+   "carpeta": "Vanari Bladelord__10",
+   "transform_mesa": {
+    "posX": 33.31999969482422,
+    "posY": 0.8119449615478516,
+    "posZ": 3.119999885559082,
+    "rotX": 5.06973663050303e-07,
+    "rotY": 270.0003967285156,
+    "rotZ": 1.722464162412507e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Vanari Auralan Warden",
+   "carpeta": "Vanari Auralan Warden__06",
+   "transform_mesa": {
+    "posX": 34.68000030517578,
+    "posY": 0.8119451403617859,
+    "posZ": -7.320000171661377,
+    "rotX": -8.567328677600017e-07,
+    "rotY": 270.0,
+    "rotZ": -8.757045293350529e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Vanari Auralan Sentinel",
+   "carpeta": "Vanari Auralan Sentinel__05",
+   "transform_mesa": {
+    "posX": 33.0,
+    "posY": 0.8119449019432068,
+    "posZ": -3.799999952316284,
+    "rotX": 4.532244801680463e-08,
+    "rotY": 270.0,
+    "rotZ": -1.1057193205488147e-06,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  }
+ ],
+ "cartas": [
+  {
+   "archivo": "carta01.png",
+   "transform_mesa": {
+    "posX": 40.0,
+    "posY": 0.8119454979896545,
+    "posZ": 3.119999885559082,
+    "rotX": 1.052442897275796e-07,
+    "rotY": 270.0,
+    "rotZ": 7.873207863440257e-09,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta02.jpg",
+   "transform_mesa": {
+    "posX": 44.49850082397461,
+    "posY": 0.8119453191757202,
+    "posZ": -0.003900157753378153,
+    "rotX": 1.4568681194759847e-07,
+    "rotY": 270.00006103515625,
+    "rotZ": -1.1524785747951682e-07,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta03.png",
+   "transform_mesa": {
+    "posX": 40.0,
+    "posY": 0.8119454979896545,
+    "posZ": 9.359999656677246,
+    "rotX": 1.0741448619455696e-07,
+    "rotY": 270.0,
+    "rotZ": 6.942074914917384e-09,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta04.png",
+   "transform_mesa": {
+    "posX": 44.49850082397461,
+    "posY": 0.8119454383850098,
+    "posZ": -6.2428998947143555,
+    "rotX": -1.8880116670061398e-07,
+    "rotY": 270.0,
+    "rotZ": -9.910251286271432e-09,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta05.png",
+   "transform_mesa": {
+    "posX": 40.0,
+    "posY": 0.8119454383850098,
+    "posZ": -9.359999656677246,
+    "rotX": -2.3819660555091104e-07,
+    "rotY": 270.0,
+    "rotZ": -3.3264491605677904e-08,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta06.png",
+   "transform_mesa": {
+    "posX": 40.0,
+    "posY": 0.8119454383850098,
+    "posZ": -3.120000123977661,
+    "rotX": 1.8631524767442897e-07,
+    "rotY": 270.0,
+    "rotZ": 2.4860637992674128e-08,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta07.png",
+   "transform_mesa": {
+    "posX": 44.49850082397461,
+    "posY": 0.8119454383850098,
+    "posZ": 6.234099864959717,
+    "rotX": 1.4628700739649503e-07,
+    "rotY": 270.0,
+    "rotZ": -4.838058487166563e-08,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  }
+ ]
+}

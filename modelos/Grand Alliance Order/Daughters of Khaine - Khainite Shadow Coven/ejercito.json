@@ -1,0 +1,450 @@
+{
+ "ejercito": "Daughters of Khaine - Khainite Shadow Coven",
+ "alianza": "Grand Alliance Order",
+ "modelos": [
+  {
+   "nombre": "Slaughter Queen on Cauldron of Blood",
+   "carpeta": "Slaughter Queen on Cauldron of Blood__01",
+   "transform_mesa": {
+    "posX": 35.0,
+    "posY": 0.8116834759712219,
+    "posZ": 12.479999542236328,
+    "rotX": 0.0008085532463155687,
+    "rotY": 270.00006103515625,
+    "rotZ": 359.9886779785156,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Hag Queen",
+   "carpeta": "Hag Queen__02",
+   "transform_mesa": {
+    "posX": 35.0,
+    "posY": 0.8119453191757202,
+    "posZ": 6.240000247955322,
+    "rotX": -1.380750177304435e-06,
+    "rotY": 270.00006103515625,
+    "rotZ": 1.8691978311835555e-06,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Bloodwrack Medusa",
+   "carpeta": "Bloodwrack Medusa__03",
+   "transform_mesa": {
+    "posX": 35.0,
+    "posY": 0.8119471073150635,
+    "posZ": -1.6385456547141075e-08,
+    "rotX": -0.00022284555598162115,
+    "rotY": 270.0,
+    "rotZ": -0.00010111243318533525,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Sister of Slaughter",
+   "carpeta": "Sister of Slaughter__04",
+   "transform_mesa": {
+    "posX": 36.93000030517578,
+    "posY": 0.8119451999664307,
+    "posZ": -5.690000534057617,
+    "rotX": 1.8494451978767756e-06,
+    "rotY": 270.00018310546875,
+    "rotZ": 2.123007561749546e-06,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Sister of Slaughter",
+   "carpeta": "Sister of Slaughter__05",
+   "transform_mesa": {
+    "posX": 36.93000030517578,
+    "posY": 0.8119452595710754,
+    "posZ": -6.789999961853027,
+    "rotX": 1.7445859157305676e-06,
+    "rotY": 269.9994201660156,
+    "rotZ": -2.6654267912817886e-06,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Sister of Slaughter",
+   "carpeta": "Sister of Slaughter__06",
+   "transform_mesa": {
+    "posX": 35.83000183105469,
+    "posY": 0.8119454979896545,
+    "posZ": -7.340000152587891,
+    "rotX": 2.0573231722664787e-06,
+    "rotY": 270.0002136230469,
+    "rotZ": 1.4815096847087261e-06,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Sister of Slaughter",
+   "carpeta": "Sister of Slaughter__07",
+   "transform_mesa": {
+    "posX": 35.83000183105469,
+    "posY": 0.8119449019432068,
+    "posZ": -6.239999771118164,
+    "rotX": -1.0116397106685326e-06,
+    "rotY": 270.0000915527344,
+    "rotZ": -1.144955717791163e-06,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Sister of Slaughter",
+   "carpeta": "Sister of Slaughter__08",
+   "transform_mesa": {
+    "posX": 35.83000183105469,
+    "posY": 0.8119451999664307,
+    "posZ": -5.1399993896484375,
+    "rotX": 5.793881427962333e-07,
+    "rotY": 269.9999084472656,
+    "rotZ": -2.213060042777215e-06,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Sister of Slaughter",
+   "carpeta": "Sister of Slaughter__05",
+   "transform_mesa": {
+    "posX": 34.16999816894531,
+    "posY": 0.8119451999664307,
+    "posZ": -5.690000057220459,
+    "rotX": -4.681757673097309e-06,
+    "rotY": 269.99969482421875,
+    "rotZ": 5.25530685990816e-06,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Sister of Slaughter",
+   "carpeta": "Sister of Slaughter__04",
+   "transform_mesa": {
+    "posX": 34.16999816894531,
+    "posY": 0.8119451999664307,
+    "posZ": -6.789999961853027,
+    "rotX": -6.072418727853801e-07,
+    "rotY": 269.99969482421875,
+    "rotZ": 1.776934482222714e-06,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Sister of Slaughter",
+   "carpeta": "Sister of Slaughter__08",
+   "transform_mesa": {
+    "posX": 33.06999969482422,
+    "posY": 0.8119450211524963,
+    "posZ": -7.339999675750732,
+    "rotX": -1.9746566977119073e-06,
+    "rotY": 270.0,
+    "rotZ": 2.3566908566863276e-06,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Sister of Slaughter",
+   "carpeta": "Sister of Slaughter__09",
+   "transform_mesa": {
+    "posX": 33.06999969482422,
+    "posY": 0.8119449019432068,
+    "posZ": -6.239999294281006,
+    "rotX": 5.018442266191414e-07,
+    "rotY": 270.0,
+    "rotZ": -1.1986301160504809e-06,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Sister of Slaughter",
+   "carpeta": "Sister of Slaughter__06",
+   "transform_mesa": {
+    "posX": 33.06999969482422,
+    "posY": 0.8119447231292725,
+    "posZ": -5.139999866485596,
+    "rotX": 4.882034332354124e-08,
+    "rotY": 269.9997863769531,
+    "rotZ": -6.667930392723065e-06,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Khainite Shadowstalker",
+   "carpeta": "Khainite Shadowstalker__10",
+   "transform_mesa": {
+    "posX": 35.72480010986328,
+    "posY": 0.8119456768035889,
+    "posZ": -10.040399551391602,
+    "rotX": -1.3013261934702314e-07,
+    "rotY": 270.0,
+    "rotZ": 7.168135880419868e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Khainite Shadowstalker",
+   "carpeta": "Khainite Shadowstalker__11",
+   "transform_mesa": {
+    "posX": 35.724998474121094,
+    "posY": 0.8119452595710754,
+    "posZ": -11.260000228881836,
+    "rotX": -6.139919150882633e-07,
+    "rotY": 270.0,
+    "rotZ": -1.0236006886543692e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Khainite Shadowstalker",
+   "carpeta": "Khainite Shadowstalker__10",
+   "transform_mesa": {
+    "posX": 35.724998474121094,
+    "posY": 0.8119456768035889,
+    "posZ": -12.479999542236328,
+    "rotX": -6.587039820260543e-07,
+    "rotY": 270.0,
+    "rotZ": -1.5673994369080901e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Khainite Shadowstalker",
+   "carpeta": "Khainite Shadowstalker__12",
+   "transform_mesa": {
+    "posX": 35.724998474121094,
+    "posY": 0.8119450211524963,
+    "posZ": -13.699999809265137,
+    "rotX": 6.200797315614182e-07,
+    "rotY": 270.0,
+    "rotZ": -5.536805929295952e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Khainite Shadowstalker",
+   "carpeta": "Khainite Shadowstalker__11",
+   "transform_mesa": {
+    "posX": 35.660701751708984,
+    "posY": 0.8119451999664307,
+    "posZ": -14.963199615478516,
+    "rotX": -5.102514819554926e-07,
+    "rotY": 270.0002136230469,
+    "rotZ": 7.497104093090456e-08,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Khainite Shadowstalker",
+   "carpeta": "Khainite Shadowstalker__12",
+   "transform_mesa": {
+    "posX": 34.49470138549805,
+    "posY": 0.8119450211524963,
+    "posZ": -14.381500244140625,
+    "rotX": 4.7164735406113323e-07,
+    "rotY": 270.0,
+    "rotZ": -4.3896372403651185e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Khainite Shadowstalker",
+   "carpeta": "Khainite Shadowstalker__10",
+   "transform_mesa": {
+    "posX": 34.527198791503906,
+    "posY": 0.8119449615478516,
+    "posZ": -13.140899658203125,
+    "rotX": 4.4503966023512476e-07,
+    "rotY": 269.99993896484375,
+    "rotZ": 5.371024371925159e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Khainite Shadowstalker",
+   "carpeta": "Khainite Shadowstalker__12",
+   "transform_mesa": {
+    "posX": 34.54309844970703,
+    "posY": 0.8119449615478516,
+    "posZ": -11.855500221252441,
+    "rotX": -9.504190643383481e-07,
+    "rotY": 270.0,
+    "rotZ": -1.316069528911612e-06,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Khainite Shadowstalker",
+   "carpeta": "Khainite Shadowstalker__11",
+   "transform_mesa": {
+    "posX": 34.48080062866211,
+    "posY": 0.8119451999664307,
+    "posZ": -10.571700096130371,
+    "rotX": -6.42274926576647e-07,
+    "rotY": 269.99993896484375,
+    "rotZ": -3.6071338627152727e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  }
+ ],
+ "cartas": [
+  {
+   "archivo": "carta01.png",
+   "transform_mesa": {
+    "posX": 44.5,
+    "posY": 0.8119454383850098,
+    "posZ": 6.239999771118164,
+    "rotX": -3.321531139022227e-08,
+    "rotY": 270.0,
+    "rotZ": 2.2248954678616428e-08,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta02.jpg",
+   "transform_mesa": {
+    "posX": 44.5,
+    "posY": 0.8119453191757202,
+    "posZ": 8.227478254241305e-09,
+    "rotX": -1.9653366223337798e-07,
+    "rotY": 270.00006103515625,
+    "rotZ": -1.5399754715872405e-07,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta03.png",
+   "transform_mesa": {
+    "posX": 44.5,
+    "posY": 0.8119454383850098,
+    "posZ": -6.239999771118164,
+    "rotX": -2.0909300246785278e-07,
+    "rotY": 270.0,
+    "rotZ": -4.268508035920604e-08,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta04.png",
+   "transform_mesa": {
+    "posX": 40.0,
+    "posY": 0.8119453191757202,
+    "posZ": 12.479999542236328,
+    "rotX": 4.4443858371323586e-08,
+    "rotY": 270.00006103515625,
+    "rotZ": -1.867461385529623e-08,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta05.png",
+   "transform_mesa": {
+    "posX": 40.000099182128906,
+    "posY": 0.8119454383850098,
+    "posZ": 6.239999771118164,
+    "rotX": -3.045909124921309e-08,
+    "rotY": 270.0,
+    "rotZ": -4.965310829163627e-09,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta06.png",
+   "transform_mesa": {
+    "posX": 40.0,
+    "posY": 0.8119454979896545,
+    "posZ": -3.13823136366409e-08,
+    "rotX": -1.9254692062986578e-08,
+    "rotY": 270.0,
+    "rotZ": 5.623791921038901e-08,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta07.png",
+   "transform_mesa": {
+    "posX": 40.0,
+    "posY": 0.8119453191757202,
+    "posZ": -6.239999771118164,
+    "rotX": 5.552555535359716e-07,
+    "rotY": 270.00006103515625,
+    "rotZ": 6.31414422969101e-08,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta08.png",
+   "transform_mesa": {
+    "posX": 40.0,
+    "posY": 0.8119453191757202,
+    "posZ": -12.479999542236328,
+    "rotX": 2.3696300033293483e-08,
+    "rotY": 270.00006103515625,
+    "rotZ": -1.0575593734074573e-08,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  }
+ ]
+}

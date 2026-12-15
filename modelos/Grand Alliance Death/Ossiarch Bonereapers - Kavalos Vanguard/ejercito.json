@@ -1,0 +1,377 @@
+{
+ "ejercito": "Ossiarch Bonereapers - Kavalos Vanguard",
+ "alianza": "Grand Alliance Death",
+ "modelos": [
+  {
+   "nombre": "Kavalos Deathrider",
+   "carpeta": "Kavalos Deathrider__01",
+   "transform_mesa": {
+    "posX": 40.0,
+    "posY": 0.8112992644309998,
+    "posZ": -5.5,
+    "rotX": 0.02959465980529785,
+    "rotY": 270.00030517578125,
+    "rotZ": 0.010734623298048973,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Kavalos Deathrider",
+   "carpeta": "Kavalos Deathrider__01",
+   "transform_mesa": {
+    "posX": 32.599998474121094,
+    "posY": 0.8112996816635132,
+    "posZ": -7.71999979019165,
+    "rotX": 0.029592148959636688,
+    "rotY": 270.0001220703125,
+    "rotZ": 0.010671380907297134,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Kavalos Deathrider",
+   "carpeta": "Kavalos Deathrider__02",
+   "transform_mesa": {
+    "posX": 37.849998474121094,
+    "posY": 0.8112799525260925,
+    "posZ": -7.719995021820068,
+    "rotX": 0.03347457945346832,
+    "rotY": 270.00048828125,
+    "rotZ": -0.0009516592253930867,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Teratic Cohort",
+   "carpeta": "Teratic Cohort__03",
+   "transform_mesa": {
+    "posX": 40.220001220703125,
+    "posY": 0.8119449615478516,
+    "posZ": -1.2200000286102295,
+    "rotX": -1.3124750175563804e-08,
+    "rotY": 270.0016784667969,
+    "rotZ": 3.226018350233062e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Kavalos Deathrider",
+   "carpeta": "Kavalos Deathrider__01",
+   "transform_mesa": {
+    "posX": 34.75,
+    "posY": 0.8112992644309998,
+    "posZ": -5.5,
+    "rotX": 0.029594209045171738,
+    "rotY": 270.00030517578125,
+    "rotZ": 0.010706708766520023,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Teratic Cohort",
+   "carpeta": "Teratic Cohort__03",
+   "transform_mesa": {
+    "posX": 40.220001220703125,
+    "posY": 0.811944842338562,
+    "posZ": 1.2200000286102295,
+    "rotX": -8.271300089290889e-07,
+    "rotY": 270.0015869140625,
+    "rotZ": -7.834004236428882e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Kavalos Deathrider",
+   "carpeta": "Kavalos Deathrider__01",
+   "transform_mesa": {
+    "posX": 34.75,
+    "posY": 0.8112993836402893,
+    "posZ": -6.980000019073486,
+    "rotX": 0.02959342859685421,
+    "rotY": 270.000244140625,
+    "rotZ": 0.010686256922781467,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Kavalos Deathrider",
+   "carpeta": "Kavalos Deathrider__04",
+   "transform_mesa": {
+    "posX": 37.85000228881836,
+    "posY": 0.8112800121307373,
+    "posZ": -6.239995002746582,
+    "rotX": 0.033463314175605774,
+    "rotY": 270.0003967285156,
+    "rotZ": -0.0010637538507580757,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Teratic Cohort",
+   "carpeta": "Teratic Cohort__05",
+   "transform_mesa": {
+    "posX": 39.0,
+    "posY": 0.8119447827339172,
+    "posZ": -1.350000023841858,
+    "rotX": -1.1937316912735696e-06,
+    "rotY": 270.0014953613281,
+    "rotZ": -1.2445208312783507e-06,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Liege-Kavalos",
+   "carpeta": "Liege-Kavalos__06",
+   "transform_mesa": {
+    "posX": 39.000003814697266,
+    "posY": 0.811009407043457,
+    "posZ": 6.239999771118164,
+    "rotX": 1.016227270156378e-05,
+    "rotY": 270.0002136230469,
+    "rotZ": -0.00024347413273062557,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Teratic Cohort",
+   "carpeta": "Teratic Cohort__07",
+   "transform_mesa": {
+    "posX": 38.34000015258789,
+    "posY": 0.8112980723381042,
+    "posZ": -3.4732511267066e-07,
+    "rotX": 0.029632728546857834,
+    "rotY": 270.00201416015625,
+    "rotZ": 0.01151998806744814,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Kavalos Deathrider",
+   "carpeta": "Kavalos Deathrider__01",
+   "transform_mesa": {
+    "posX": 40.0,
+    "posY": 0.8112993836402893,
+    "posZ": -6.980000019073486,
+    "rotX": 0.029593799263238907,
+    "rotY": 270.000244140625,
+    "rotZ": 0.010671385563910007,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Teratic Cohort",
+   "carpeta": "Teratic Cohort__03",
+   "transform_mesa": {
+    "posX": 40.220001220703125,
+    "posY": 0.811944842338562,
+    "posZ": 3.3551259548403323e-09,
+    "rotX": -1.2001036111541907e-06,
+    "rotY": 270.0015869140625,
+    "rotZ": 9.658710951043759e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Teratic Cohort",
+   "carpeta": "Teratic Cohort__08",
+   "transform_mesa": {
+    "posX": 37.709999084472656,
+    "posY": 0.8119449615478516,
+    "posZ": -1.4199998378753662,
+    "rotX": 1.2275681910978165e-06,
+    "rotY": 270.0002136230469,
+    "rotZ": -6.574650228685641e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Kavalos Deathrider",
+   "carpeta": "Kavalos Deathrider__04",
+   "transform_mesa": {
+    "posX": 32.599998474121094,
+    "posY": 0.8112993836402893,
+    "posZ": -6.239999771118164,
+    "rotX": 0.02958422526717186,
+    "rotY": 270.0000305175781,
+    "rotZ": 0.010521828196942806,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Teratic Cohort",
+   "carpeta": "Teratic Cohort__05",
+   "transform_mesa": {
+    "posX": 39.0,
+    "posY": 0.8119447827339172,
+    "posZ": 1.350000023841858,
+    "rotX": 6.421548164325941e-07,
+    "rotY": 270.0015869140625,
+    "rotZ": 8.514182923136104e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Kavalos Deathrider",
+   "carpeta": "Kavalos Deathrider__02",
+   "transform_mesa": {
+    "posX": 32.599998474121094,
+    "posY": 0.8112999796867371,
+    "posZ": -4.760000228881836,
+    "rotX": 0.029626132920384407,
+    "rotY": 270.0004577636719,
+    "rotZ": 0.011196531355381012,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Teratic Cohort",
+   "carpeta": "Teratic Cohort__08",
+   "transform_mesa": {
+    "posX": 37.709999084472656,
+    "posY": 0.8119449615478516,
+    "posZ": 1.4200000762939453,
+    "rotX": 2.9155509650991007e-07,
+    "rotY": 270.0002136230469,
+    "rotZ": 6.076380145714211e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Kavalos Deathrider",
+   "carpeta": "Kavalos Deathrider__01",
+   "transform_mesa": {
+    "posX": 37.850006103515625,
+    "posY": 0.8112796545028687,
+    "posZ": -4.759995460510254,
+    "rotX": 0.03346347436308861,
+    "rotY": 270.0004577636719,
+    "rotZ": -0.001067910809069872,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  }
+ ],
+ "cartas": [
+  {
+   "archivo": "carta01.jpg",
+   "transform_mesa": {
+    "posX": 48.5,
+    "posY": 0.8119454383850098,
+    "posZ": 6.239999771118164,
+    "rotX": -9.622433339018244e-08,
+    "rotY": 270.0,
+    "rotZ": -9.55341761255113e-08,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta02.jpg",
+   "transform_mesa": {
+    "posX": 44.0,
+    "posY": 0.8119454383850098,
+    "posZ": -6.239999771118164,
+    "rotX": -2.6042451395369426e-07,
+    "rotY": 270.0,
+    "rotZ": -5.908342970428748e-08,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta03.jpg",
+   "transform_mesa": {
+    "posX": 48.5,
+    "posY": 0.8119454383850098,
+    "posZ": -8.21066947764848e-08,
+    "rotX": -1.9290934005766758e-07,
+    "rotY": 270.0,
+    "rotZ": -5.8924165102780535e-08,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta04.jpg",
+   "transform_mesa": {
+    "posX": 44.0,
+    "posY": 0.8119454979896545,
+    "posZ": -3.1335748218452864e-08,
+    "rotX": -1.005561216516071e-07,
+    "rotY": 270.0,
+    "rotZ": 9.123569100211171e-08,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta05.jpg",
+   "transform_mesa": {
+    "posX": 44.0,
+    "posY": 0.8119454383850098,
+    "posZ": 6.239999771118164,
+    "rotX": -1.0761077362531069e-07,
+    "rotY": 270.0,
+    "rotZ": -1.1534442734273398e-08,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta06.jpg",
+   "transform_mesa": {
+    "posX": 48.5,
+    "posY": 0.8119454383850098,
+    "posZ": -6.239999771118164,
+    "rotX": 8.223447167665654e-08,
+    "rotY": 270.0,
+    "rotZ": 1.4720638930043606e-08,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  }
+ ]
+}

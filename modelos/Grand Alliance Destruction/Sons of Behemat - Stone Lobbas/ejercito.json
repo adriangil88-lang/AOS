@@ -1,0 +1,109 @@
+{
+ "ejercito": "Sons of Behemat - Stone Lobbas",
+ "alianza": "Grand Alliance Destruction",
+ "modelos": [
+  {
+   "nombre": "Rock-hurler",
+   "carpeta": "Rock-hurler__01",
+   "transform_mesa": {
+    "posX": 38.5,
+    "posY": 0.8114030957221985,
+    "posZ": -5.59060001373291,
+    "rotX": -0.0024455678649246693,
+    "rotY": 89.99998474121094,
+    "rotZ": 0.00741759454831481,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Rock-hurler",
+   "carpeta": "Rock-hurler__01",
+   "transform_mesa": {
+    "posX": 38.5,
+    "posY": 0.8114029765129089,
+    "posZ": 0.1938997358083725,
+    "rotX": -0.0024460041895508766,
+    "rotY": 84.99994659423828,
+    "rotZ": 0.007418588735163212,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Rock-hurler",
+   "carpeta": "Rock-hurler__02",
+   "transform_mesa": {
+    "posX": 38.5,
+    "posY": 0.8114030361175537,
+    "posZ": 5.706399440765381,
+    "rotX": -0.0024440402630716562,
+    "rotY": 104.99998474121094,
+    "rotZ": 0.007418654393404722,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  }
+ ],
+ "cartas": [
+  {
+   "archivo": "carta01.jpg",
+   "transform_mesa": {
+    "posX": 44.0,
+    "posY": 0.8119454383850098,
+    "posZ": -7.815262392796285e-08,
+    "rotX": -1.83428895184079e-07,
+    "rotY": 270.0,
+    "rotZ": -6.950008923922724e-08,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta02.jpg",
+   "transform_mesa": {
+    "posX": 48.5,
+    "posY": 0.8119454383850098,
+    "posZ": -7.808706925516162e-08,
+    "rotX": 2.1836747521319921e-07,
+    "rotY": 270.0,
+    "rotZ": -4.794153696252579e-08,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta03.jpg",
+   "transform_mesa": {
+    "posX": 48.5,
+    "posY": 0.8119454383850098,
+    "posZ": -6.239999771118164,
+    "rotX": 1.7109402961068554e-07,
+    "rotY": 270.0,
+    "rotZ": 2.964473289068792e-08,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta04.jpg",
+   "transform_mesa": {
+    "posX": 48.5,
+    "posY": 0.8119454383850098,
+    "posZ": 6.239999771118164,
+    "rotX": -2.261595994923482e-07,
+    "rotY": 270.0,
+    "rotZ": -5.2057544053241145e-08,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  }
+ ]
+}

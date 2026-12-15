@@ -1,0 +1,286 @@
+{
+ "ejercito": "Ogor Mawtribes - Mawseeker Mob",
+ "alianza": "Grand Alliance Destruction",
+ "modelos": [
+  {
+   "nombre": "Butcher",
+   "carpeta": "Butcher__01",
+   "transform_mesa": {
+    "posX": 32.12919616699219,
+    "posY": 0.539905309677124,
+    "posZ": -44.60283660888672,
+    "rotX": 2.442605193664349e-07,
+    "rotY": 75.01180267333984,
+    "rotZ": 7.304665814444888e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Cleavers (PROXY)",
+   "carpeta": "Cleavers PROXY__02",
+   "transform_mesa": {
+    "posX": 31.889076232910156,
+    "posY": 0.5399054884910583,
+    "posZ": -52.13694763183594,
+    "rotX": 3.4756266131807934e-07,
+    "rotY": 105.01241302490234,
+    "rotZ": 8.676537959217967e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Cleavers (PROXY)",
+   "carpeta": "Cleavers PROXY__03",
+   "transform_mesa": {
+    "posX": 31.908546447753906,
+    "posY": 0.5399054288864136,
+    "posZ": -50.454246520996094,
+    "rotX": -3.928060777980136e-06,
+    "rotY": 105.01235961914062,
+    "rotZ": 3.5861471587850247e-06,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Cleavers (PROXY)",
+   "carpeta": "Cleavers PROXY__04",
+   "transform_mesa": {
+    "posX": 31.928251266479492,
+    "posY": 0.5399053692817688,
+    "posZ": -48.770362854003906,
+    "rotX": 2.12348936656781e-06,
+    "rotY": 105.01226806640625,
+    "rotZ": -4.2015290091512725e-06,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Gutseers (PROXY)",
+   "carpeta": "Gutseers PROXY__05",
+   "transform_mesa": {
+    "posX": 31.804035186767578,
+    "posY": 0.5399054884910583,
+    "posZ": -58.16216278076172,
+    "rotX": 2.4731548364798073e-06,
+    "rotY": 90.0118408203125,
+    "rotZ": -4.6717772761439846e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Gutseers (PROXY)",
+   "carpeta": "Gutseers PROXY__05",
+   "transform_mesa": {
+    "posX": 31.804033279418945,
+    "posY": 0.5399054884910583,
+    "posZ": -56.484344482421875,
+    "rotX": -4.02325674997428e-08,
+    "rotY": 90.01182556152344,
+    "rotZ": 5.999028189762612e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Gutseers (PROXY)",
+   "carpeta": "Gutseers PROXY__05",
+   "transform_mesa": {
+    "posX": 31.80402946472168,
+    "posY": 0.5399054884910583,
+    "posZ": -54.8065185546875,
+    "rotX": -4.061481817529966e-08,
+    "rotY": 90.0118408203125,
+    "rotZ": 9.33835167415964e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Gorger Mawpack",
+   "carpeta": "Gorger Mawpack__06",
+   "transform_mesa": {
+    "posX": 30.739957809448242,
+    "posY": 0.5399056673049927,
+    "posZ": -65.19461822509766,
+    "rotX": -3.073909482509407e-08,
+    "rotY": 90.01193237304688,
+    "rotZ": 7.876484460211941e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Gorger Mawpack",
+   "carpeta": "Gorger Mawpack__07",
+   "transform_mesa": {
+    "posX": 30.739931106567383,
+    "posY": 0.5399055480957031,
+    "posZ": -63.093963623046875,
+    "rotX": 2.0094118724500731e-07,
+    "rotY": 90.0118637084961,
+    "rotZ": 9.533388833915524e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Gorger Mawpack",
+   "carpeta": "Gorger Mawpack__08",
+   "transform_mesa": {
+    "posX": 30.73994255065918,
+    "posY": 0.5399055480957031,
+    "posZ": -60.993370056152344,
+    "rotX": -1.0338690970002062e-07,
+    "rotY": 90.01175689697266,
+    "rotZ": 6.489472639259475e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Gorger Mawpack",
+   "carpeta": "Gorger Mawpack__09",
+   "transform_mesa": {
+    "posX": 32.51515579223633,
+    "posY": 0.5399056077003479,
+    "posZ": -62.04625701904297,
+    "rotX": 3.046556003027945e-07,
+    "rotY": 90.01178741455078,
+    "rotZ": 7.100821903804899e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  },
+  {
+   "nombre": "Gorger Mawpack",
+   "carpeta": "Gorger Mawpack__10",
+   "transform_mesa": {
+    "posX": 32.5151252746582,
+    "posY": 0.5399056673049927,
+    "posZ": -64.14674377441406,
+    "rotX": 2.6004468622886634e-07,
+    "rotY": 90.01187133789062,
+    "rotZ": 9.514287739875726e-07,
+    "scaleX": 1.0,
+    "scaleY": 1.0,
+    "scaleZ": 1.0
+   }
+  }
+ ],
+ "cartas": [
+  {
+   "archivo": "carta01.jpg",
+   "transform_mesa": {
+    "posX": 40.22221755981445,
+    "posY": 0.5399057865142822,
+    "posZ": -47.75835418701172,
+    "rotX": 3.977779883257426e-09,
+    "rotY": 270.0118103027344,
+    "rotZ": -8.79008325682662e-07,
+    "scaleX": 1.9999991655349731,
+    "scaleY": 1.0,
+    "scaleZ": 1.9999991655349731
+   }
+  },
+  {
+   "archivo": "carta02.jpg",
+   "transform_mesa": {
+    "posX": 40.265464782714844,
+    "posY": 0.539905846118927,
+    "posZ": -53.858253479003906,
+    "rotX": -6.377696593062865e-08,
+    "rotY": 270.01629638671875,
+    "rotZ": -9.137447705143131e-07,
+    "scaleX": 2.0,
+    "scaleY": 1.0,
+    "scaleZ": 2.0
+   }
+  },
+  {
+   "archivo": "carta03.jpg",
+   "transform_mesa": {
+    "posX": 40.22451400756836,
+    "posY": 0.5399059653282166,
+    "posZ": -59.94000244140625,
+    "rotX": -3.8006916724953044e-08,
+    "rotY": 269.97418212890625,
+    "rotZ": -7.88861768796778e-07,
+    "scaleX": 1.9999991655349731,
+    "scaleY": 1.0,
+    "scaleZ": 1.9999991655349731
+   }
+  },
+  {
+   "archivo": "carta04.jpg",
+   "transform_mesa": {
+    "posX": 35.9893798828125,
+    "posY": 0.5399056673049927,
+    "posZ": -44.62574005126953,
+    "rotX": 9.837379799648716e-09,
+    "rotY": 270.0118103027344,
+    "rotZ": -8.825748523122456e-07,
+    "scaleX": 1.9999991655349731,
+    "scaleY": 1.0,
+    "scaleZ": 1.9999991655349731
+   }
+  },
+  {
+   "archivo": "carta05.jpg",
+   "transform_mesa": {
+    "posX": 35.98919677734375,
+    "posY": 0.5399057865142822,
+    "posZ": -50.72584533691406,
+    "rotX": -4.5237868562253425e-08,
+    "rotY": 270.0118103027344,
+    "rotZ": -9.541156487102853e-07,
+    "scaleX": 1.9999991655349731,
+    "scaleY": 1.0,
+    "scaleZ": 1.9999991655349731
+   }
+  },
+  {
+   "archivo": "carta06.jpg",
+   "transform_mesa": {
+    "posX": 35.98939895629883,
+    "posY": 0.5399059057235718,
+    "posZ": -56.825721740722656,
+    "rotX": -2.044155245073398e-08,
+    "rotY": 270.0118103027344,
+    "rotZ": -9.562660352457897e-07,
+    "scaleX": 1.9999991655349731,
+    "scaleY": 1.0,
+    "scaleZ": 1.9999991655349731
+   }
+  },
+  {
+   "archivo": "carta07.jpg",
+   "transform_mesa": {
+    "posX": 35.98941421508789,
+    "posY": 0.5399060249328613,
+    "posZ": -62.925758361816406,
+    "rotX": -4.129548258902105e-08,
+    "rotY": 270.0118408203125,
+    "rotZ": -8.906650350581913e-07,
+    "scaleX": 1.9999991655349731,
+    "scaleY": 1.0,
+    "scaleZ": 1.9999991655349731
+   }
+  }
+ ]
+}
