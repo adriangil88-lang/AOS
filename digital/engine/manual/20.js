@@ -18,7 +18,7 @@ module.exports=function install(g,owner){
  // Masterwrought Armour — Passive: "Your general has WARD (6+)."
  if(enh()==='Masterwrought Armour'&&gen())g.addFx(gen(),{k:'ward',v:6,until:'battle'});
  // Flask of Vintage Gorogna — Once Per Battle, Any Hero Phase: "Heal (D6) your general."
- if(enh()==='Flask of Vintage Gorogna')A[owner].push({name:'Flask of Vintage Gorogna',phase:'hero',who:'any',oncePerBattle:true,can:()=>!!gen()&&gen().dmg>0,run(){gen().dmg=Math.max(0,gen().dmg-g.rng.d6());}});
+ if(enh()==='Flask of Vintage Gorogna')A[owner].push({name:'Flask of Vintage Gorogna',phase:'hero',who:'any',oncePerBattle:true,can:()=>!!gen()&&gen().dmg>0,run(){g.heal(gen(),g.rng.d6());}});
  // There's No Reward Without Risk — Once Per Battle, Reaction: "You declared a CHARGE ability for a unit wholly within 12" of your general. Effect: You can re-roll the charge roll for that CHARGE ability."
  if(enh()==="There's No Reward Without Risk"){let used=false;for(const u of mine())g.addFx(u,{k:'rerollCharge',flag:true,once:true,until:'battle',cond:()=>{if(used||!gen()||!wh(u,gen(),12))return false;const ag=g.agents[owner];if(ag.decide&&!ag.decide(g,"There's No Reward Without Risk",{u}))return false;used=true;return true;}});}
  // Leave No Duardin Behind — Once Per Battle, Your Hero Phase, Declare: "Pick a friendly Arkanaut Company unit wholly within 12" of your general and roll a dice for each slain model from that unit." Effect: "For each 4+, you can return 1 slain model to that unit."

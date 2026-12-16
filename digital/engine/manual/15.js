@@ -34,7 +34,7 @@ module.exports=function install(g,owner){
  // Cacophonic Choir — Your Hero Phase, Declare: "Make a casting roll of 2D6." Effect: "On a 6+, make a cacophony roll of D6. Inflict D3 mortal damage on each enemy unit (roll for each) within 6" of your general that has a Control characteristic less than the cacophony roll."
  if(enh()==='Cacophonic Choir')A[owner].push({name:'Cacophonic Choir',phase:'hero',who:'own',can:()=>!!gen(),run(){if(g.cast(owner,gen())<6)return;const c=g.rng.d6();for(const e of g.live(1-owner).filter(t=>G.unitGap(gen(),t)<=6&&t.ctl<c))g.mortal(e,g.rng.d3(),gen());}});
  // Pendant of Slaanesh — Your Hero Phase: "Heal (D3) your general."
- if(enh()==='Pendant of Slaanesh')A[owner].push({name:'Pendant of Slaanesh',phase:'hero',who:'own',can:()=>!!gen()&&gen().dmg>0,run(){gen().dmg=Math.max(0,gen().dmg-g.rng.d3());}});
+ if(enh()==='Pendant of Slaanesh')A[owner].push({name:'Pendant of Slaanesh',phase:'hero',who:'own',can:()=>!!gen()&&gen().dmg>0,run(){g.heal(gen(),g.rng.d3());}});
  // Vision of Damnation — Your Hero Phase, Declare: "Make a casting roll of 2D6." Effect: "On a 6+, roll 6 dice. For each 4+, you receive 1 depravity point."
  g.unitAbilities['Shardspeaker of Slaanesh:Vision of Damnation']={phase:'hero',run(ag,u){if(g.cast(owner,u)<6)return;let k=0;for(let i=0;i<6;i++)if(g.rng.d6()>=4)k++;g.dp[owner]+=k;}};
  // Unrivalled Velocity — Passive: "You can re-roll charge rolls for this unit."

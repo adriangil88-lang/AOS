@@ -122,3 +122,4 @@ Erratas abril 2026 aplicadas a data/*.json (script tools/apply_errata.py). Pendi
 - 2026-12-16 auditoría semillas 2-4 (300 partidas): 0 excepciones; solo INV-DEPLOY residual (franja 5"). Siguiente: invariantes PV tácticas/giros, pendientes del motor, UI.
 - Invariante PV por turno añadido (<=8); semillas 5-6 limpias salvo INV-DEPLOY. Siguiente: pendientes del motor (PROGRESO), luego UI.
 - g.heal central (respeta noHeal) usado en 24 curaciones de manuales; sweep sin excepciones. Quedan 4 curaciones con patrón distinto (10,15,20,27). Siguiente: Go Down Fighting listener, Heralds, Riders of Ruin, Stolen Animus; luego UI.
+- Curaciones 10/15/20 con g.heal; Go Down Fighting ahora caduca (turno capturado). Siguiente: Heralds (3D6), Riders of Ruin flyMove, Stolen Animus; luego UI.

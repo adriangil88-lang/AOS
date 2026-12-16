@@ -25,7 +25,7 @@ module.exports=function install(g,owner){
  // Ulguan Cloak — Passive: "Your general is not visible to enemy models that are more than 12" away from them."
  if(enh()==='Ulguan Cloak'&&gen())g.addFx(gen(),{k:'cloak',flag:true,until:'battle'});
  // Blood-river Chalice — Once Per Battle, Your Hero Phase: "Heal (2D3) your general."
- if(enh()==='Blood-river Chalice')A[owner].push({name:'Blood-river Chalice',phase:'hero',who:'own',oncePerBattle:true,can:()=>!!gen()&&gen().dmg>0,run(){gen().dmg=Math.max(0,gen().dmg-g.rng.expr('2D3'));}});
+ if(enh()==='Blood-river Chalice')A[owner].push({name:'Blood-river Chalice',phase:'hero',who:'own',oncePerBattle:true,can:()=>!!gen()&&gen().dmg>0,run(){g.heal(gen(),g.rng.expr('2D3'));}});
  // Rousing Oration — Your Hero Phase: "Roll a dice for each friendly unit wholly within 12" of your general. Do not roll a dice for your general. For each 5+, give 1 noble deeds point to your general."
  if(enh()==='Rousing Oration')A[owner].push({name:'Rousing Oration',phase:'hero',who:'own',can:()=>!!gen(),run(){const x=gen();let k=0;for(const u of g.live(owner))if(u!==x&&wh(u,x,12)&&g.rng.d6()>=5)k++;x.tokens.deeds=Math.min(6,(x.tokens.deeds||0)+k);}});
  // Crimson Victuals — Your Hero Phase, Declare: "Pick a visible enemy unit within 18" of your general to be the target, then make a casting roll of 2D6." Effect: "On a 6+, inflict D3 mortal damage on the target. Then, if your Cryptguard unit is within 6" of the target, you can return 1 slain model to your Cryptguard unit for each damage point allocated by this ability."
