@@ -95,7 +95,7 @@ class Game{
  // aplica pool de daño: wards, asignación, bajas. Devuelve {dealt, slain}
  applyDamage(tgt,pool,src){
   if(pool<=0)return{dealt:0,slain:0};
-  const ward=this.wardOf(tgt);let p=pool;
+  const ward=this.fx(tgt,'noWard',{}).has?null:this.wardOf(tgt);let p=pool;
   if(ward){let k=0;for(let i=0;i<pool;i++){if(this.rng.d6()+this.fx(tgt,'wardRoll',{}).sum>=ward)k++;}p=pool-k;}
   if(p>0&&this.fx(tgt,'ignoreFirst',{}).has){const k=this.round+'.'+this.turn+'.'+this.phase;if(tgt._ign!==k){tgt._ign=k;p--;}}
   tgt.dmg+=p;let slain=0;if(p>0&&this.emit)this.emit('damaged',{unit:tgt,src,n:p});
