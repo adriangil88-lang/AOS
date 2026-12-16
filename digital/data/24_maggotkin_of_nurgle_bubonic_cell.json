@@ -1,0 +1,29 @@
+{"page":24,"faction":"Maggotkin of Nurgle","name":"Bubonic Cell","source":"LuckyGoat Cheat Sheets 16-mar-2026 pg24",
+"traits":[
+{"n":"Cycle of Corruption","t":"Start of battle round","text":"If it is the first battle round, roll a dice to determine which CYCLE ability can be used this battle round (1-4; if you roll a 5 or 6, roll again). If it is not the first battle round, the next CYCLE ability in the sequence (1→2→3→4→1) is used this battle round instead of any previous CYCLE abilities."},
+{"n":"1. Numberless Pests","kw":["CYCLE"],"t":"Passive","text":"Effect: Subtract 1 from hit rolls for attacks that target friendly units."},
+{"n":"2. Plague of Misery","kw":["CYCLE"],"t":"Passive","text":"Effect: While enemy units are within 6\" of any friendly units, they cannot use abilities that heal or return slain models to a unit."},
+{"n":"3. Burgeoning Filth","kw":["CYCLE"],"t":"Passive","text":"Effect: Subtract 3 from the control scores of enemy units while they are in combat with any friendly units."},
+{"n":"4. Nauseous Revulsion","kw":["CYCLE"],"t":"Passive","text":"Effect: Subtract 1 from charge rolls for enemy units."}],
+"regiment":[
+{"n":"Corruption of the Land","t":"Once Per Turn (Army), End of Your Turn","text":"Declare: Pick a terrain feature, then roll a dice for each enemy unit within 3\" of that terrain feature. Effect: On a 4+, inflict D3 mortal damage on that enemy unit."},
+{"n":"Putrefied Ground","t":"Once Per Battle, Enemy Hero Phase","text":"Effect: For the rest of the turn: • Subtract 1 from the Move characteristic of enemy units. • Subtract 1 from run rolls for enemy units."}],
+"enh":[
+{"n":"Unnatural Vitality","t":"Passive","text":"Effect: Your general has WARD (4+)."},
+{"n":"Subcutaneous Suppuration","t":"Passive","text":"Effect: Subtract 1 from wound rolls for attacks that target your general."},
+{"n":"Gaseous Emanation","t":"Once Per Battle, Any Combat Phase","text":"Declare: Pick an enemy unit within your general's combat range to be the target. Effect: The target has STRIKE-LAST for the rest of the turn."},
+{"n":"Overripe Death's Heads","t":"Your Shooting Phase","text":"Declare: If your general is not in combat, pick a visible enemy unit within 7\" of them to be the target. Effect: Roll a dice. On a 4+, inflict 1 mortal damage on the target."}],
+"units":[
+{"n":"Rotbringer Sorcerer","general":true,"models":1,"mv":4,"hp":6,"sv":"5+","ctl":2,"ward":"6+","kw":["HERO","WIZARD","INFANTRY"],
+ "weapons":[{"n":"Rotwood Staf","k":"melee","a":"3","h":"4+","w":"3+","r":"1","d":"D3","ab":"-"}],
+ "abil":[{"n":"Fleshy Abundance","t":"Your Hero Phase","text":"Declare: Pick a friendly unit wholly within 12\" of this unit to be the target, then make a casting roll of 2D6. Effect: On a 6+, subtract 1 from wound rolls for attacks that target that friendly unit until the start of your next turn."}]},
+{"n":"Nurglings","models":3,"count_units":2,"mv":4,"hp":4,"sv":"6+","ctl":1,"ward":"5+","kw":["BEAST"],
+ "weapons":[{"n":"Tiny Razor-sharp Teeth","k":"melee","a":"5","h":"5+","w":"5+","r":"-","d":"1","ab":"Crit (Auto-wound)"}],
+ "abil":[{"n":"Endless Swarm","t":"End of Any Turn","text":"Declare: Heal (D3) this unit."}]},
+{"n":"Beast of Nurgle","models":1,"mv":7,"hp":8,"sv":"5+","ctl":1,"ward":"5+","kw":["BEAST"],
+ "weapons":[{"n":"Filthy Claws and Slobbering Maw","k":"melee","a":"5","h":"4+","w":"3+","r":"1","d":"D3","ab":"Companion"}],
+ "abil":[{"n":"Attention Seekers","t":"Any Charge Phase","text":"Declare: If this unit charged this phase, pick an enemy unit in combat with it to be the target. Effect: Roll a D3. On a 2+, inflict an amount of mortal damage on the target equal to the roll."}]},
+{"n":"Rotmire Creed","models":10,"mv":5,"hp":1,"sv":"6+","ctl":1,"ward":"6+","kw":["INFANTRY"],
+ "weapons":[{"n":"Contagion Blowpipes","k":"ranged","rng":"12\"","a":"2","h":"4+","w":"3+","r":"-","d":"1","ab":"Crit (Auto-wound)"},{"n":"Bilewood Weapons","k":"melee","a":"2","h":"4+","w":"4+","r":"-","d":"1","ab":"-"}],
+ "abil":[{"n":"Bilewood Stilts","t":"Passive","text":"Effect: No mortal damage is inflicted on this unit when it uses RETREAT abilities."}]}
+]}

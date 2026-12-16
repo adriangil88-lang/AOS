@@ -1,0 +1,28 @@
+{"page":22,"faction":"Lumineth Realm-lords","name":"Hurakan Vanguard","source":"LuckyGoat Cheat Sheets 16-mar-2026 pg22",
+"traits":[
+{"n":"Storm Brewing","t":"Deployment Phase","text":"Declare: Pick a battlefield edge to be the target. Effect: That battlefield edge is leeward. For the rest of the battle, each time a friendly RIDE THE HURRICANE ability is used, after that ability has been resolved, change the leeward battlefield edge to the next edge clockwise."},
+{"n":"Pulled by the Winds","kw":["RIDE THE HURRICANE"],"t":"Once Per Turn (Army), Any Movement Phase","text":"Declare: Pick a friendly unit that is not in combat to be the target. Effect: The target can move D6\" but must end that move closer to the leeward battlefield edge. It can pass through the combat ranges of enemy units but cannot end that move in combat."},
+{"n":"Gale Force","kw":["RIDE THE HURRICANE"],"t":"Once Per Turn (Army), Reaction: You declared an ATTACK ability","text":"Used By: The unit using that ATTACK ability. Effect: Add 1 to hit rolls for attacks made as part of that ATTACK ability if the target of that ability is closer to the leeward battlefield edge than the unit using this ability."}],
+"regiment":[
+{"n":"Lifted Debris","kw":["RIDE THE HURRICANE"],"t":"Your Hero Phase","text":"Declare: Pick an enemy unit that is closer to the leeward battlefield edge than the large terrain feature within friendly territory to be the target. Effect: Roll a number of dice equal to the current battle round number. For each 3+, inflict 1 mortal damage on the target."},
+{"n":"Roaring Headwind","t":"Once Per Battle (Army), Enemy Hero Phase","text":"Declare: Pick an enemy unit to be the target. Effect: For the rest of the turn, each time the target uses a MOVE ability, it must end that move closer to the leeward battlefield edge."}],
+"enh":[
+{"n":"Scattered to the Winds","t":"Passive","text":"Effect: Subtract 1 from the control scores of enemy units within 6\" of your general for each friendly RIDE THE HURRICANE ability used this battle round."},
+{"n":"Wind Whisperer","t":"Once Per Battle (Army), Any Hero Phase","text":"Declare: Pick a battlefield edge to be the target. Effect: Change the leeward battlefield edge to the target battlefield edge."},
+{"n":"Temple Guardians","t":"Passive","text":"Effect: While any friendly INFANTRY units are within your general's combat range, both your general and those INFANTRY units have WARD (5+)."},
+{"n":"Curved Shots","t":"Passive","text":"Effect: You can measure the range and visibility of your general's shooting attacks from any point on the leeward battlefield edge."}],
+"units":[
+{"n":"Hur'akan Windmage","general":true,"models":1,"mv":12,"hp":5,"sv":"5+","ctl":2,"kw":["HERO","WIZARD","INFANTRY","FLY"],
+ "weapons":[{"n":"Windblast Vortex","k":"ranged","rng":"12\"","a":"1","h":"2+","w":"3+","r":"2","d":"D3","ab":"-"},{"n":"Aspiragillum","k":"melee","a":"3","h":"3+","w":"4+","r":"1","d":"D3","ab":"-"}],
+ "abil":[{"n":"Guide the Gusts","t":"Your Hero Phase","text":"Declare: Pick a visible friendly unit wholly within 12\" of this unit to be the target, then make a casting roll of 2D6. Effect: On a 6+, for the rest of the turn: • The target can use RETREAT abilities and still use SHOOT and/or CHARGE abilities later in the turn. • No mortal damage is inflicted on the target by RETREAT abilities."}]},
+{"n":"Hurakan Spirit of the Wind","models":1,"mv":18,"hp":8,"sv":"4+","ctl":5,"ward":"5+","kw":["MONSTER","FLY"],
+ "weapons":[{"n":"Bow of the Wind's Vengeance","k":"ranged","rng":"15\"","a":"4","h":"2+","w":"3+","r":"2","d":"2","ab":"-"},{"n":"Swirling Shards","k":"melee","a":"6","h":"2+","w":"4+","r":"-","d":"1","ab":"-"}],
+ "abil":[{"n":"Eye of the Storm","t":"Passive","text":"Effect: Subtract 1 from hit rolls for attacks that target friendly units while they are wholly within 6\" of this unit."},
+ {"n":"Hurricane Winds","t":"Any Shooting Phase","text":"Declare: Pick an enemy unit that had any damage points allocated to it this turn by this unit's shooting attacks to be the target. Effect: Roll a dice. On a 3+, the target has STRIKE-LAST for the rest of the turn."}]},
+{"n":"Hurakan Windchargers","models":5,"mv":14,"hp":3,"sv":"4+","ctl":1,"kw":["CAVALRY"],
+ "weapons":[{"n":"Windcharger Bow","k":"ranged","rng":"12\"","a":"3","h":"3+","w":"4+","r":"1","d":"1","ab":"-"},{"n":"Windcharger Blade","k":"melee","a":"1","h":"4+","w":"4+","r":"-","d":"1","ab":"-"},{"n":"Treerunner's Claws","k":"melee","a":"2","h":"5+","w":"3+","r":"-","d":"1","ab":"Companion"}],
+ "abil":[{"n":"Leap into the Storm","kw":["RIDE THE HURRICANE"],"t":"End of Your Turn","text":"Effect: If this unit is not in combat, remove it from the battlefield and set it up again wholly within 3\" of the leeward battlefield edge and more than 6\" from all enemy units."}]},
+{"n":"Vanari Auralan Wardens","models":10,"reinforcement":true,"mv":6,"hp":1,"sv":"4+","ctl":1,"kw":["INFANTRY","REINFORCEMENTS"],
+ "weapons":[{"n":"Warden Pike and Blade","k":"melee","a":"2","h":"3+","w":"4+","r":"-","d":"1","ab":"Crit (Mortal), Anti-charge (+1 Rend)"}],
+ "abil":[{"n":"Wall of Blades","t":"Any Combat Phase","text":"Effect: If this unit did not charge this turn and is in combat with an enemy unit that charged this turn, roll a dice. Add 1 to the roll if that enemy unit is CAVALRY. On a 3+, this unit has STRIKE-FIRST for the rest of the turn."}]}
+]}

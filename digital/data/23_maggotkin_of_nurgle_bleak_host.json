@@ -1,0 +1,28 @@
+{"page":23,"faction":"Maggotkin of Nurgle","name":"Bleak Host","source":"LuckyGoat Cheat Sheets 16-mar-2026 pg23 (errata abril 2026 pendiente: Maggotkin Bleak Host)",
+"traits":[
+{"n":"Diseased","t":"Passive","text":"Effect: Each time an attack made by a friendly model scores a critical hit, you receive 1 disease point, to a maximum of 7."},
+{"n":"Nurgle's Embrace","t":"End of Any Turn","text":"Effect: Spend any number of your disease points. For each disease point you spend, pick an enemy unit that is in combat with any of your units and roll a dice. On a 4+, inflict 1 mortal damage on that unit (you can pick the same enemy unit more than once)."},
+{"n":"The Infectious Hosts","t":"Your Movement Phase (Daemonic Summoning)","kw":["CORE"],"text":"One of your Pusgoyle Blightlords and one of your Plaguebearers units are not set up during the deployment phase. Instead, from the third battle round onwards, they can use the following ability: DAEMONIC SUMMONING - Effect: Set up this unit anywhere on the battlefield more than 6\" from all enemy units."}],
+"regiment":[
+{"n":"Locus of Fecundity","t":"Once Per Phase, Your Hero Phase","text":"Declare: Pick a friendly unit. Effect: Heal (D3) that unit."},
+{"n":"Infested with Wonders","t":"Passive","text":"Effect: Each time a friendly model is slain, before it is removed from play, you can pick an enemy unit within 1\" of it and roll a dice. On a 4+, inflict 1 mortal damage to that unit."}],
+"enh":[
+{"n":"Summoner of Plaguebearers","t":"End of Any Turn","text":"Declare: Pick a friendly Plaguebearers unit wholly within 14\" of your general. Effect: Return 1 slain model to that unit."},
+{"n":"Gardener of Nurgle","t":"Your Movement Phase","text":"Declare: If your general is contesting an objective not contested by any enemy models, roll a dice. Effect: On a 3+, that objective is desecrated. Friendly units contesting a desecrated objective gain WARD (4+). If your opponent controls it, it is no longer desecrated."},
+{"n":"Pestilent Breath","t":"Your Shooting Phase","text":"Declare: Pick an enemy unit within 7\" of your general and a dice for each model in that unit. Effect: For each 5+, inflict 1 mortal damage on that unit."},
+{"n":"Gift of Febrile Frenzy","t":"Once Per Battle, Any Combat Phase","text":"Effect: Until the end of the phase, add 1 to the Attacks characteristic of melee weapons used by friendly units while they are wholly within 7\" of your general."}],
+"units":[
+{"n":"Spoilpox Scrivener","general":true,"models":1,"mv":4,"hp":5,"sv":"5+","ctl":2,"ward":"5+","kw":["HERO","INFANTRY"],
+ "weapons":[{"n":"Disgusting Sneezes","k":"ranged","rng":"7\"","a":"D6","h":"2+","w":"4+","r":"-","d":"1","ab":"Shoot in Combat"},{"n":"Distended Maw","k":"melee","a":"3","h":"4+","w":"3+","r":"1","d":"2","ab":"-"}],
+ "abil":[{"n":"Keep Counting, I'm Watching You","t":"Your Hero Phase","text":"Declare: Pick a friendly Plaguebearers unit wholly within 14\" of this unit to be the target. Effect: Pick one of the following. The Effect lasts until the start of your next turn. • Tally of Blows: Add 1 to the Attacks characteristic of the target unit's melee weapons. • Recorded Stamina: Add 1 to save rolls for the target unit."}]},
+{"n":"Pusgoyle Blightlord","models":1,"count_units":2,"mv":8,"hp":8,"sv":"4+","ctl":2,"ward":"5+","kw":["CAVALRY","FLY"],
+ "weapons":[{"n":"Blighted Scythe","k":"melee","a":"3","h":"3+","w":"3+","r":"2","d":"1","ab":"-"},{"n":"Rot Fly's Mouthparts and Sting","k":"melee","a":"6","h":"4+","w":"2+","r":"-","d":"1","ab":"Companion"}],
+ "abil":[{"n":"Wrack and Ruin","t":"Any Charge Phase","text":"Declare: If this unit charged this phase, pick an enemy unit within 1\" of it to be the target and roll a dice. Effect: On a 2+, inflict D3 mortal damage on the target."}]},
+{"n":"Putrid Blightkings","models":5,"mv":4,"hp":3,"sv":"3+","ctl":1,"ward":"5+","kw":["INFANTRY"],
+ "weapons":[{"n":"Blighted Weapon","k":"melee","a":"4","h":"3+","w":"3+","r":"1","d":"1","ab":"-"}],
+ "abil":[{"n":"Relentless Attackers","t":"End of Any Turn","text":"Declare: Pick an enemy INFANTRY unit in combat with this unit to be the target and roll a dice for each model in this unit that is within the target unit's combat range. Effect: For each roll that exceeds the target's Health characteristic, inflict 1 mortal damage on it."}]},
+{"n":"Plaguebearers","models":5,"count_units":2,"mv":4,"hp":2,"sv":"6+","ctl":1,"ward":"5+","kw":["INFANTRY"],
+ "weapons":[{"n":"Plaguesword","k":"melee","a":"1","h":"4+","w":"3+","r":"-","d":"1","ab":"Crit (Mortal)"}],
+ "abil":[{"n":"Cloud of Flies","t":"Passive","text":"Effect: Subtract 1 from hit rolls for shooting attacks that target this unit."}]}
+],
+"nota":"'1x | 1x' Pusgoyle Blightlord = 2 unidades de 1; 'The Infectious Hosts': una de cada (Pusgoyle y Plaguebearers) entra por Daemonic Summoning desde la ronda 3. Texto de Pestilent Breath: 'a dice for each model' (OCR visual: 'roll a dice for each model in that unit')."}
