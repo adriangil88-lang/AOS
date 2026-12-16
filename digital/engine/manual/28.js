@@ -30,7 +30,7 @@ module.exports=function install(g,owner){
  // Bully of the First Degree — Your Hero Phase, Declare: "Pick a friendly unit wholly within 12" of this unit to be the target. You cannot pick this unit." Effect: "Add 3 to the control score of the target until the start of your next turn."
  g.unitAbilities['Tyrant:Bully of the First Degree']={phase:'hero',run(ag,u){const l=g.live(owner).filter(t=>t!==u&&wh(t,u,12));if(!l.length)return;const t=ag.pickUnits?ag.pickUnits(g,owner,l,1,'Bully of the First Degree')[0]:l[0];g.addFx(t,{k:'ctl',v:3,until:'nextturn'});}};
  // Rhinox Charge — Passive: "The Damage characteristic of this unit's Rhinox's Sharp Horns is 3 if it charged in the same turn."
- for(const u of mine().filter(x=>x.name==='Ironblaster'))g.addFx(u,{k:'dmgSet',set:3,until:'battle',cond:(cx)=>cx.w&&/Rhinox/.test(cx.w.n)&&u.chargedTurn===tk()});
+ for(const u of mine().filter(x=>x.name==='Ironblaster'))g.addFx(u,{k:'dmgSet',set:3,comp:true,until:'battle',cond:(cx)=>cx.w&&/Rhinox/.test(cx.w.n)&&u.chargedTurn===tk()});
  // Firing from the Belly — Passive: "Add 1 to hit rolls for this unit's shooting attacks if it has not used a MOVE ability this turn."
  for(const u of mine().filter(x=>x.name==='Leadbelchers'))g.addFx(u,{k:'hit',v:1,until:'battle',cond:(cx)=>cx.mode==='ranged'&&u.movedTurn!==tk()});
  // Driven by Hunger — Passive: "Add 1 to charge rolls for this unit."

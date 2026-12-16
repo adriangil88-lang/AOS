@@ -28,7 +28,7 @@ class Game{
  // effect: {k:'hit'|'wound'|'save'|'rend'|'atk'|'dmg'|'move'|'ctl'|'charge'|'ward'|'sfirst'|'slast'|..., v, until:'phase'|'turn'|'nextturn'|'battle', scope:'atk'|'tgt', cond:fn, id}
  addFx(u,fx){if(!u)return fx;fx.src=this.active;fx.born={round:this.round,turn:this.turn,phase:this.phase};u.fx.push(fx);return fx;}
  expire(kind){for(const u of this.units)u.fx=u.fx.filter(f=>!(f.until===kind));}
- fx(u,k,ctx){let s=0,set=null,has=false;const _cw=ctx&&ctx.w&&ctx.att===u&&COMPK.has(k)&&this.hasAb(ctx.w,'Companion');for(const f of u.fx){if(f.k!==k)continue;if(f.cond&&!f.cond(ctx||{},this))continue;if(_cw){const v=f.set!==undefined?f.set:(f.flag?1:(typeof f.v==='function'?f.v(ctx||{},this):f.v));if(f.set!==undefined||f.flag||!(v<0))continue;} // Companion: solo se aplican modificadores negativos
+ fx(u,k,ctx){let s=0,set=null,has=false;const _cw=ctx&&ctx.w&&ctx.att===u&&COMPK.has(k)&&this.hasAb(ctx.w,'Companion');for(const f of u.fx){if(f.k!==k)continue;if(f.cond&&!f.cond(ctx||{},this))continue;if(_cw&&!f.comp){const v=f.set!==undefined?f.set:(f.flag?1:(typeof f.v==='function'?f.v(ctx||{},this):f.v));if(f.set!==undefined||f.flag||!(v<0))continue;} // Companion: solo se aplican modificadores negativos
   if(f.set!==undefined)set=f.set;else if(f.flag)has=true;else s+=(typeof f.v==='function'?f.v(ctx||{},this):f.v);}return {sum:s,set,has};}
  // ---------- distancias / combate ----------
  visible(A,B,ignoreTerrain){ // línea recta entre modelos; terrenos obscuring bloquean salvo que A tenga FLY... (simplificado a rectángulos)

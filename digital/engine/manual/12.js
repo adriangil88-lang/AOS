@@ -11,15 +11,15 @@ module.exports=function install(g,owner){
  // Awaken the Runes — Once Per Battle Round, Start of Your Turn, Declare: "Pick 1 of the ur-gold runes on the right, then make an activation roll of D6. Each ur-gold rune can only be activated once per battle." Effect: "On a 1-5, the rune's standard effect applies. On a 6, the rune's enhanced effect applies as well. The effects last until the start of your next turn."
  const RUNES={
   // Rune of Fury — Standard: "Add 1 to hit rolls for combat attacks made by friendly units." Enhanced: "In addition, add 1 to the Attacks characteristic of your units' melee weapons."
-  'Rune of Fury':[(u)=>g.addFx(u,{k:'hit',v:1,until:'nextturn'}),(u)=>g.addFx(u,{k:'atk',v:1,until:'nextturn',cond:melee})],
+  'Rune of Fury':[(u)=>g.addFx(u,{k:'hit',v:1,until:'nextturn',cond:(cx)=>cx.mode==='melee'}),(u)=>g.addFx(u,{k:'atk',v:1,until:'nextturn',cond:melee})],
   // Rune of Searing Heat — Standard: "Add 1 to the Rend characteristic of your units' melee weapons." Enhanced: "In addition, add 1 to the Damage characteristic of your units' melee weapons."
   'Rune of Searing Heat':[(u)=>g.addFx(u,{k:'rend',v:1,until:'nextturn',cond:melee}),(u)=>g.addFx(u,{k:'dmg',v:1,until:'nextturn',cond:melee})],
   // Rune of Fiery Determination — Standard: "Your units have WARD (5+)." Enhanced: "In addition, add 1 to save rolls for friendly units."
   'Rune of Fiery Determination':[(u)=>g.addFx(u,{k:'ward',v:5,until:'nextturn'}),(u)=>g.addFx(u,{k:'save',v:1,until:'nextturn'})],
   // Rune of Relentless Zeal — Standard: "Add 2" to the Move characteristic of your units." Enhanced: "In addition, add 2 to charge rolls for your units."
   'Rune of Relentless Zeal':[(u)=>g.addFx(u,{k:'move',v:2,until:'nextturn'}),(u)=>g.addFx(u,{k:'charge',v:2,until:'nextturn'})]};
- g.on('startTurn',(gg,{player})=>{if(player!==owner)return;if(g._runeRound===g.round)return;const left=Object.keys(RUNES).filter(r=>!g.runes[owner][r]);if(!left.length)return;const ag=g.agents[owner];
-  const r=ag.choose?ag.choose(g,'Awaken the Runes',left.concat([null]),{}):left[0];if(!r)return;g._runeRound=g.round;g.runes[owner][r]=true;
+ g.on('startTurn',(gg,{player})=>{if(player!==owner)return;g._runeRound=g._runeRound||[0,0];if(g._runeRound[owner]===g.round)return;const left=Object.keys(RUNES).filter(r=>!g.runes[owner][r]);if(!left.length)return;const ag=g.agents[owner];
+  const r=ag.choose?ag.choose(g,'Awaken the Runes',left.concat([null]),{}):left[0];if(!r)return;g._runeRound[owner]=g.round;g.runes[owner][r]=true;
   let roll=g.rng.d6();if(enh()==='Spirit of Grimnir'&&roll<6&&(!ag.decide||ag.decide(g,'Spirit of Grimnir',{roll,r})))roll=g.rng.d6();
   g.say(`  J${owner+1} activa ${r} (tirada ${roll})`);for(const u of mine()){RUNES[r][0](u);if(roll===6)RUNES[r][1](u);}});
  // Magmic Tunnels — Once Per Battle, Start of the First Battle Round: "Pick up to 2 friendly units. Remove them from the battlefield and set them up again anywhere on the battlefield more than 6" from all enemy units."

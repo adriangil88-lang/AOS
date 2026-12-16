@@ -28,7 +28,7 @@ module.exports=function install(g,owner){
  // Ancient Warlord — Your Hero Phase, Declare: "Pick a friendly unit wholly within 12" of this unit to be the target. You cannot pick this unit." Effect: "Until the start of your next turn, add 1 to charge rolls for the target."
  g.unitAbilities['Saurus Oldblood on Carnosaur:Ancient Warlord']={phase:'hero',run(ag,u){const l=g.live(owner).filter(t=>t!==u&&wh(t,u,12));if(!l.length)return;const t=ag.pickUnits?ag.pickUnits(g,owner,l,1,'Ancient Warlord')[0]:l[0];g.addFx(t,{k:'charge',v:1,until:'nextturn'});}};
  // Battle Damaged — Passive: "While this unit has 10 or more damage points, the Attacks characteristic of its Carnosaur's Massive Jaws is 1."
- for(const u of mine().filter(x=>x.name==='Saurus Oldblood on Carnosaur'))g.addFx(u,{k:'atk',set:1,until:'battle',cond:(cx)=>cx.w&&/Massive Jaws/.test(cx.w.n)&&u.dmg>=10});
+ for(const u of mine().filter(x=>x.name==='Saurus Oldblood on Carnosaur'))g.addFx(u,{k:'atk',set:1,comp:true,until:'battle',cond:(cx)=>cx.w&&/Massive Jaws/.test(cx.w.n)&&u.dmg>=10});
  // Ordered Cohorts — Passive: "Add 1 to save rolls for this unit while it is contesting an objective you control."
  for(const u of mine().filter(x=>x.name==='Saurus Warriors'))g.addFx(u,{k:'save',v:1,until:'battle',cond:()=>g.objectives.some(o=>o.ctrl===owner&&touching(u,o))});
  // Brutal Blows — Passive: "This unit's melee weapons have Crit (2 Hits) if the target unit has 5 or more models."

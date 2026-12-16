@@ -56,3 +56,11 @@ Fuentes: libro (reglas/pNN.txt), FAQ/errata abril 2026 (mandan sobre el libro), 
 - 08 Fluxblade Coven: OK (destiny dice enganchados en g.roll para casting/run/charge/hit/wound/save).
 - 09 Warflock: CORREGIDO Destined Quarry (+1 hit solo ataques de combate) y Mutative Aura (solo tiradas de 1 en ataques de combate; evento hitRoll ahora lleva mode).
 - 10 Carrion Retainers: OK.
+- 11 Charnel Watch: CORREGIDO Delusion of the Knightly Host y of the Hunter (solo ataques de combate).
+- 12 Saga Axeband: CORREGIDO Rune of Fury (solo ataques de combate) y límite 'una vez por ronda' por jugador.
+- 13 Bad Moon Madmob: OK.
+- 14 Snarlpack Huntaz: OK. Companion: las 3 habilidades que lo mencionan expresamente (Great Snarlin' Howl, Frenzied Artillery, Followers of Huanchi) ahora marcan `comp:true` para saltarse la regla general; Frenzied Artillery aplicaba el +3 a la unidad ENEMIGA objetivo de la carga → CORREGIDO (ahora al Scraplauncher).
+- 15 Blades of the Lurid Dream: OK.
+- 16 Helforge Host: OK.
+- 17 Akhelian Tide Guard: OK.
+- 18 Soulraid Hunt: Bloodthirsty Predators (Allopex), y en 28 Rhinox Charge y 34 Battle Damaged: son pasivas de la propia warscroll que nombran un arma Companion → marcadas `comp:true` para que la regla general de Companion no las anule. Resto OK.
