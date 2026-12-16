@@ -166,7 +166,10 @@
   {
    "n": "Blissbarb Archers",
    "models": "5 (una unidad con 5 Blissbarb Archers + 1 Blissbrew Homonculus; otra con 5)",
-   "count_units": 2,
+   "unit_sizes": [
+    6,
+    5
+   ],
    "reinforcement": true,
    "mv": 6,
    "hp": 1,
