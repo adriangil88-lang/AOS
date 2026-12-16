@@ -297,3 +297,6 @@ Añadidas 3 plantillas a `wardStrikeOracle`: Temple Guardians (general + INFANTR
 
 ## Oráculo 3 — Daemonic Resilience (aos-v053)
 Con 0/1/2/3 DPP: ward null/6+/5+/5+ y «ignorar el primer punto de daño de cada fase» solo con 3 DPP, comprobado también con daño real (`applyDamage`). Mutaciones (umbral 2→3 DPP; no restar el primer punto) detectadas. Sin cubrir: Staying Useful (fichas) y pasivas sin plantilla.
+
+## Oráculo 3 — Pasivas «Add N to the Rend…» y Control del general (aos-v054)
+`rendPassiveOracle`: 15 comprobaciones con ataques reales (2500 por caso, condición cumplida y NO cumplida: «si cargó», «wholly within 12" del general») para Heirloom Blade, Blade of Realities, Mark of Khorne, Frenzied Fervour, Impaling Charge, Fuelled by Revenge, Eternal Conflagration, Way of the Cresting Wave; incluye el bonus de armas con Charge (+1 Damage/Rend). Control del general (Trophy Skulls) comprobado. Mutaciones detectadas: Impaling Charge +1→+2, Frenzied Fervour sin condición de carga. Falso positivo del oráculo corregido (Charge +1 Damage). Sin cubrir aún: Health del general (Massive Bulk), Move del general (Longstrider), resto de pasivas por familias (Attacks/Damage/Crit/Ignore…).
