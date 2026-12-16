@@ -61,12 +61,13 @@ class Game{
     for(let i=0;i<A;i++){
      this.stats.attacks++;
      // HIT
-     const hitNeed=parseInt(w.h)||6;const hr=this.roll(att.owner,'hit');if(this.emit)this.emit('hitRoll',{att,roll:hr});let hmod=this.fx(att,'hit',ctx).sum+this.fx(tgt,'hit_against',ctx).sum;
+     const hitNeed=parseInt(w.h)||6;let hr=this.roll(att.owner,'hit');if(this.emit)this.emit('hitRoll',{att,roll:hr});let hmod=this.fx(att,'hit',ctx).sum+this.fx(tgt,'hit_against',ctx).sum;
      if(this.cover(att,tgt,mode))hmod-=1;
      if(tgt.guardedHero&&mode==='ranged')hmod-=1;
      hmod=Math.max(-1,Math.min(1,hmod));
-     const critHit=hr===6||(att.fx.some(f=>f.k==='crit5'&&(!f.cond||f.cond(ctx,this)))&&hr>=5);
-     const hit=(hr!==1)&&(hr+hmod>=hitNeed||critHit&&hr+hmod>=hitNeed);
+     let critHit=hr===6||(att.fx.some(f=>f.k==='crit5'&&(!f.cond||f.cond(ctx,this)))&&hr>=5);
+     let hit=(hr!==1)&&(hr+hmod>=hitNeed||critHit&&hr+hmod>=hitNeed);
+     if(!hit&&this.failHook&&this.failHook('hit',att,att,tgt)){hr=6;hit=true;critHit=true;}
      if(critHit&&critMortal){const d=this.dmgVal(att,tgt,w,mode,ctx);pool+=d;continue;}
      if(!hit)continue;
      let hits=(critHit&&crit2)?2:1;
@@ -74,11 +75,13 @@ class Game{
       // WOUND
       let wn;const wneed=parseInt(w.w)||6;const wr=this.roll(att.owner,'wound');let wmod=this.fx(att,'wound',ctx).sum+this.fx(tgt,'wound_against',ctx).sum;wmod=Math.max(-1,Math.min(1,wmod));
       wn=(critHit&&critAW)?true:(wr!==1&&wr+wmod>=wneed);
+      if(!wn&&this.failHook&&this.failHook('wound',att,att,tgt))wn=true;
       if(!wn)continue;
       // SAVE
       const sr=this.roll(tgt.owner,'save');let smod=this.fx(tgt,'save',ctx).sum;smod=Math.min(1,smod);
       const svNeed=tgt.sv;
-      const saved=sr!==1&&(sr+smod-rend>=svNeed);
+      let saved=sr!==1&&(sr+smod-rend>=svNeed);
+      if(!saved&&this.failHook&&this.failHook('save',tgt,att,tgt))saved=true;
       if(saved)continue;
       pool+=this.dmgVal(att,tgt,w,mode,ctx);
      }
@@ -96,7 +99,7 @@ class Game{
   tgt.dmg+=p;let slain=0;if(p>0&&this.emit)this.emit('damaged',{unit:tgt,src,n:p});
   while(tgt.dmg>=tgt.hp&&tgt.models.length>0){tgt.dmg-=tgt.hp;if(tgt.models.length===1&&this.emit)this.emit('beforeDestroy',{unit:tgt,src});this.removeModel(tgt);slain++;if(this.emit)this.emit('modelSlain',{unit:tgt,src});}
   if(tgt.models.length===0)this.destroy(tgt,src);
-  if(src!==undefined)this.stats.dmg[src.owner]+=p;
+  if(src)this.stats.dmg[src.owner]+=p;
   return{dealt:p,slain};}
  wardOf(u){let best=u.ward||null;for(const f of u.fx)if(f.k==='ward'&&(!f.cond||f.cond({},this))){best=best===null?f.v:Math.min(best,f.v);}return best;}
  removeModel(u){ // el comandante elige: quita el más alejado del centro para mantener coherencia

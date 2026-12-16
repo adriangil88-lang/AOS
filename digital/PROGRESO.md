@@ -79,3 +79,4 @@ Erratas abril 2026 aplicadas a data/*.json (script tools/apply_errata.py). Pendi
 - manual/12.js (Saga Axeband) hecho (runas ur-gold: IA elige runa con ag.choose, re-roll Spirit con ag.decide). Siguiente: 13.
 - manual/13.js (Bad Moon Madmob) hecho; motor: fx shootInCombat y noShootTarget en shootTargets. Siguiente: 14.
 - manual/14.js (Snarlpack Huntaz) hecho; motor: evento beforeDestroy, noShootTarget con ctx att. NOTA: g.translate no emite 'moved' (las habilidades que mueven deben emitirlo). Siguiente: 15.
+- manual/15.js (Blades of the Lurid Dream) hecho; motor: g.failHook(kind,unit,att,tgt) (tiradas fallidas sustituibles: tentaciones), separación noShootT/noChargeT (runThenShoot/Charge, retreatThenShoot/Charge), rerollCharge, evento endRound, mortal sin src. Agentes: decide('Offer temptation'|'Accept temptation') -> popup humano / autoaprendizaje. A VERIFICAR en reglas: 6 natural siempre acierta/hiere? (motor: hr+hmod>=need). Siguiente: 16.

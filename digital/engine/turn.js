@@ -25,17 +25,18 @@ P.doMove=function(u,kind,dest){
  const inC=this.inCombat(u);
  if((kind==='normal'||kind==='run')&&inC)return false;if(kind==='retreat'&&!inC)return false;
  let max=this.maxMove(u);
- if(kind==='run'){const r=this.roll(u.owner,'run')+this.fx(u,'run',{}).sum;max+=r;u.ranTurn=tk(this);}
- if(kind==='retreat'){if(!this.fx(u,'noRetreatMortal',{}).has)this.mortal(u,this.rng.d3(),u);if(!this.fx(u,'retreatThenCharge',{}).has)u.ranTurn=tk(this);}
+ if(kind==='run'){const r=this.roll(u.owner,'run')+this.fx(u,'run',{}).sum;max+=r;u.ranTurn=tk(this);if(!this.fx(u,'runThenShoot',{}).has)u.noShootT=tk(this);if(!this.fx(u,'runThenCharge',{}).has)u.noChargeT=tk(this);}
+ if(kind==='retreat'){if(!this.fx(u,'noRetreatMortal',{}).has)this.mortal(u,this.rng.d3(),u);if(!this.fx(u,'retreatThenCharge',{}).has)u.noChargeT=tk(this);if(!this.fx(u,'retreatThenShoot',{}).has)u.noShootT=tk(this);}
  if(u.destroyed)return false;
  const rule=kind==='retreat'?'retreat':'noCombat';
  const from=u.models.map(m=>({x:m.x,y:m.y,r:m.r}));const d=this.translate(u,dest,max,rule);u.movedTurn=tk(this);this.emit('moved',{unit:u,from,kind});this.say(`  ${u.name} J${u.owner+1} ${kind} ${d.toFixed(1)}"`);return d>0;};
 P.doCharge=function(u,target){
- if(this.inCombat(u)||u.ranTurn===tk(this))return false;
- const xd=this.fx(u,'chargeDice',{target}).sum;let raw;if(this.fx(u,'chargeKeep',{target}).has){const d=[this.rng.d6(),this.rng.d6(),this.rng.d6()].sort((a,b)=>a-b);raw=d[1]+d[2];}else raw=this.roll(u.owner,'charge',2+Math.min(1,xd));const r=raw+this.fx(u,'charge',{}).sum;if(xd>0)u._mustQuarry=target;this.emit('chargeRoll',{unit:u,raw});
+ if(this.inCombat(u)||u.noChargeT===tk(this))return false;
+ const xd=this.fx(u,'chargeDice',{target}).sum;let raw;if(this.fx(u,'chargeKeep',{target}).has){const d=[this.rng.d6(),this.rng.d6(),this.rng.d6()].sort((a,b)=>a-b);raw=d[1]+d[2];}else raw=this.roll(u.owner,'charge',2+Math.min(1,xd));let r=raw+this.fx(u,'charge',{}).sum;if(xd>0)u._mustQuarry=target;this.emit('chargeRoll',{unit:u,raw});
  // par de modelos más cercano (unidad cargadora / objetivo)
  let best=null;for(const a of u.models)for(const b of target.models){const g=G.gap(a,b);if(!best||g<best.g)best={a,b,g};}
  const need=best.g-0.3; // acabar a ≤½" (queda 0,3")
+ if(need>r+1e-9&&this.fx(u,'rerollCharge',{}).has){raw=this.roll(u.owner,'charge',2);r=raw+this.fx(u,'charge',{}).sum;}
  if(need>r+1e-9){this.say(`  ${u.name} J${u.owner+1} falla la carga a ${target.name} (tirada ${r}, necesita ${need.toFixed(1)})`);return false;}
  const L=Math.hypot(best.b.x-best.a.x,best.b.y-best.a.y);const dx=(best.b.x-best.a.x)/L,dy=(best.b.y-best.a.y)/L;
  let moved=false;
@@ -53,6 +54,7 @@ P.pileIn=function(u){
  const g=G.unitGap(u,t);if(g<=0.05)return;this.translate(u,tc,Math.min(3,g),'x');};
 // ---------- disparo ----------
 P.shootTargets=function(u){
+ if(u.noShootT===tk(this))return [];
  const inC=this.inCombat(u);
  return this.live(1-u.owner).filter(e=>{
   const rw=u.weapons.filter(w=>w.k==='ranged');if(!rw.length)return false;
@@ -62,7 +64,7 @@ P.shootTargets=function(u){
   const maxr=Math.max(...rw.map(w=>parseInt(w.rng)||0));
   return G.unitGap(u,e)<=maxr;});};
 P.doShoot=function(u,t){
- if(u.ranTurn===tk(this))return;
+ if(u.noShootT===tk(this))return;
  this.emit('shot',{unit:u,target:t});const pool=this.attack(u,t,'ranged');const r=this.applyDamage(t,pool,u);
  this.say(`  ${u.name} J${u.owner+1} dispara a ${t.name}: ${r.dealt} daño, ${r.slain} bajas`);};
 // ---------- combate ----------
@@ -118,7 +120,7 @@ P.runTurn=function(p){
  this.expire('phase');this.phase='shooting';
  for(const u of this.live(p).slice()){if(u.destroyed)continue;const ts=this.shootTargets(u);if(!ts.length)continue;const t=ag.shootTarget?ag.shootTarget(this,u,ts):ts[0];if(t)this.doShoot(u,t);}
  this.expire('phase');this.phase='charge';
- for(const u of this.live(p).slice()){if(u.destroyed)continue;if(this.inCombat(u)||u.ranTurn===tk(this))continue;const ts=this.live(1-p);const t=ag.chargeTarget?ag.chargeTarget(this,u,ts):null;if(t)this.doCharge(u,t);}
+ for(const u of this.live(p).slice()){if(u.destroyed)continue;if(this.inCombat(u)||u.noChargeT===tk(this))continue;const ts=this.live(1-p);const t=ag.chargeTarget?ag.chargeTarget(this,u,ts):null;if(t)this.doCharge(u,t);}
  this.expire('phase');this.phase='combat';this.fightPhase();
  this.expire('phase');this.phase='end';this.scoreTurn();this.emit('endTurn',{player:p});
  for(const u of this.units){u.fx=u.fx.filter(f=>!(f.until==='turn'));}
@@ -135,7 +137,7 @@ P.runBattle=function(){
   else{let a,b;do{a=this.rng.d6();b=this.rng.d6();}while(a===b);const w=a>b?0:1;this.firstPlayer=this.agents[w].goFirst?(this.agents[w].goFirst(this)?w:1-w):w;}
   this.underdog=this.vp[0]===this.vp[1]?null:(this.vp[0]<this.vp[1]?0:1);
   for(const p of [this.firstPlayer,1-this.firstPlayer]){if(this.live(0).length===0||this.live(1).length===0)break;this.runTurn(p);}
-  if(this.hooks.endRound)this.hooks.endRound(this);
+  this.emit('endRound',{round:this.round});if(this.hooks.endRound)this.hooks.endRound(this);
  }
  this.round=4;this.over=true;this.say(`FIN: VP ${this.vp.join(' - ')}`);return this.vp[0]===this.vp[1]?-1:(this.vp[0]>this.vp[1]?0:1);};
 module.exports={Game,makeUnit,OBJ_R};
