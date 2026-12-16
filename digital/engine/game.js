@@ -42,10 +42,14 @@ class Game{
  // resuelve ataques de una unidad contra una unidad objetivo. mode:'melee'|'ranged'. Devuelve puntos de daño (pool) antes de wards.
  attack(att,tgt,mode,opts={}){
   let pool=0;const rng=this.rng;const ctxBase={att,tgt,mode};
-  const ws=att.weapons.filter(w=>w.k===mode);
+  let ws=att.weapons.filter(w=>w.k===mode);
+  {const groups={};for(const w of ws){const i=w.n.indexOf(': ');if(i>0)(groups[w.n.slice(0,i)]=groups[w.n.slice(0,i)]||[]).push(w);}
+   for(const gname in groups){if(groups[gname].length<2)continue;let opts=groups[gname].map(w=>w.n);this.emit('chooseProfile',{unit:att,mode,group:gname,options:opts,target:tgt});if(!opts.length)opts=groups[gname].map(w=>w.n);
+    const ag=this.agents[att.owner];const pick=(att._chosen&&att._chosen[gname]&&opts.includes(att._chosen[gname]))?att._chosen[gname]:(ag.chooseProfile?ag.chooseProfile(this,att,opts,tgt):opts[0]);
+    ws=ws.filter(w=>!(groups[gname].includes(w)&&w.n!==pick));}}
   for(const w of ws){
    // modelos que atacan: los que alcanzan (simplificación: todos los modelos con el objetivo en alcance/visible)
-   let models=att.models.filter(m=>{if(mode==='ranged'){const rng2=parseInt(w.rng)||0;return tgt.models.some(t=>Math.max(0,G.dist(m,t)-m.r-t.r)<=rng2);}return tgt.models.some(t=>Math.max(0,G.dist(m,t)-m.r-t.r)<=3);});
+   let models=att.models.filter(m=>{if(mode==='ranged'){const rng2=(parseInt(w.rng)||0)+this.fx(att,'range',{w}).sum;return tgt.models.some(t=>Math.max(0,G.dist(m,t)-m.r-t.r)<=rng2);}return tgt.models.some(t=>Math.max(0,G.dist(m,t)-m.r-t.r)<=3);});
    if(opts.models)models=models.filter(m=>opts.models.includes(m));
    if(w.damagedOnly&&!att.dmg)continue;
    const comp=this.hasAb(w,'Companion');
@@ -60,6 +64,7 @@ class Game{
     let dmgChar=w.d;
     for(let i=0;i<A;i++){
      this.stats.attacks++;
+     if(w.noSequence){if(this.rng.d6()>=w.noSequence.roll)pool+=w.noSequence.mortal;continue;}
      // HIT
      const hitNeed=parseInt(w.h)||6;let hr=this.roll(att.owner,'hit');if(this.emit)this.emit('hitRoll',{att,roll:hr});let hmod=this.fx(att,'hit',ctx).sum+this.fx(tgt,'hit_against',ctx).sum;
      if(this.cover(att,tgt,mode))hmod-=1;

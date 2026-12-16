@@ -62,7 +62,7 @@ P.shootTargets=function(u){
   if(inC&&!rw.some(w=>this.hasAb(w,'Shoot in Combat'))&&!this.fx(u,'shootInCombat',{}).has)return false;if(this.fx(e,'noShootTarget',{att:u}).has)return false;
   if(!this.visible(u,e))return false;
   if(inC&&!this.enemiesInCombat(u).includes(e))return false;
-  const maxr=Math.max(...rw.map(w=>parseInt(w.rng)||0));
+  const maxr=Math.max(...rw.map(w=>(parseInt(w.rng)||0)+this.fx(u,'range',{w}).sum));
   return G.unitGap(u,e)<=maxr;});};
 P.doShoot=function(u,t){
  if(u.noShootT===tk(this))return;
@@ -77,6 +77,7 @@ P.doFight=function(u){
  const ag=this.agents[u.owner];let t=ag.fightTarget?ag.fightTarget(this,u,tg):tg[0];if(u._forceTarget&&tg.includes(u._forceTarget)&&u._forceTurn===this.round*10+this.turn)t=u._forceTarget;
  const pool=this.attack(u,t,'melee');const r=this.applyDamage(t,pool,u);
  this.say(`  ${u.name} J${u.owner+1} lucha vs ${t.name}: ${r.dealt} daño, ${r.slain} bajas`);this.emit('afterFight',{unit:u});};
+function allowed2(elig){return (x)=>true;}
 P.fightPhase=function(){
  const act=this.active;let pickP=act;
  for(const u of this.units)u.fought=false;
@@ -92,6 +93,7 @@ P.fightPhase=function(){
   if(!mine.length){pickP=1-pickP;mine=elig(pickP).filter(allowed);if(!mine.length)break;}
   const ag=this.agents[pickP];const u=ag.pickFighter?ag.pickFighter(this,mine):mine[0];
   this.doFight(u);
+  if(this.fightDouble&&this.fightDouble[pickP]&&this.fightDouble[pickP]()){const m2=elig(pickP).filter(x=>x!==u).filter(allowed2(elig));const ag2=this.agents[pickP];if(m2.length&&(!ag2.decide||ag2.decide(this,'Lightning Reactions',{m2}))){const u2=ag2.pickFighter?ag2.pickFighter(this,m2):m2[0];this.emit('lightning',{unit:u2});this.doFight(u2);}}
   if(eff(u)===0)lastNonSL=pickP;
   // siguiente: alterna; si se agotaron no-strike-last, elige primero quien NO eligió la última no-strike-last (FAQ 19.0)
   const next=1-pickP;
