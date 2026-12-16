@@ -80,7 +80,8 @@ P.doFight=function(u){
  // todos los ataques melee: reparto simple — el agente elige objetivos; aquí todo al elegido por agente
  const ag=this.agents[u.owner];let t=ag.fightTarget?ag.fightTarget(this,u,tg):tg[0];if(u._forceTarget&&tg.includes(u._forceTarget)&&u._forceTurn===this.round*10+this.turn)t=u._forceTarget;
  const pool=this.attack(u,t,'melee');const r=this.applyDamage(t,pool,u);
- this.say(`  ${u.name} J${u.owner+1} lucha vs ${t.name}: ${r.dealt} daño, ${r.slain} bajas`);this.emit('afterFight',{unit:u,dealt:r.dealt,slain:r.slain});};
+ this.say(`  ${u.name} J${u.owner+1} lucha vs ${t.name}: ${r.dealt} daño, ${r.slain} bajas`);this.emit('afterFight',{unit:u,dealt:r.dealt,slain:r.slain});this._twoFights(u);};
+P._twoFights=function(u){const k=this.round*10+this.turn;if(u.destroyed||!this.fx(u,'twoFights',{}).has||u._tf===k)return;u._tf=k;u.fought=false;this.addFx(u,{k:'slast',flag:true,until:'phase'});};
 function allowed2(elig){return (x)=>true;}
 P.fightPhase=function(){
  const act=this.active;let pickP=act;
