@@ -18,6 +18,8 @@ function replacement(g,p,mode){ // FINAL BREATH / LAST-DITCH EFFORT
  const ag=g.agents[p];let n=Math.max(1,Math.floor(4/u.hp)),dmg=0;if(u.hp>4){n=1;dmg=u.hp-4;}
  n=Math.min(n,u.n0);for(let i=0;i<3000;i++){const pt=ag.deployPoint?ag.deployPoint(g,u,i):{x:g.rng.next()*g.W,y:g.rng.next()*g.H};const ms=G.formation(n,u.r,pt.x,pt.y);if(farFromEnemy(g,u,ms,6,p)&&!g.overlapAny(u,ms)){u.models=ms;u.destroyed=false;u.dmg=dmg;u.replaced=true;if(!g.units.includes(u))g.units.push(u);return true;}}return false;}
 const own=(g,p)=>g.live(p);
+// «a terrain feature within friendly territory»: alguna parte del elemento dentro del territorio (no «wholly»)
+const monTF=(g,p)=>(g.terrain||[]).filter(T=>{const t=g.cfg.territory(p);for(let i=0;i<=4;i++)for(let k=0;k<=4;k++)if(t({x:T.x0+(T.x1-T.x0)*i/4,y:T.y0+(T.y1-T.y0)*k/4}))return true;return false;});
 const pickRelic=(g,p,l,n)=>{const ag=g.agents[p];const r=ag.choose?ag.choose(g,n,l,{}):null;return r&&l.includes(r)?r:l[Math.floor(g.rng.next()*l.length)];};
 const CMD={
  // ---- Fire and Jade ----
@@ -43,7 +45,9 @@ const CMD={
  'AURA OF ENDING':{w:{phase:'hero',side:'own'},can:(g,p)=>own(g,p).some(h=>h.kw.includes('HERO')&&g.objectives.some(o=>g.touchObj&&g.touchObj(h,o))),run(g,p){const h=pickU(g,p,own(g,p).filter(x=>x.kw.includes('HERO')&&g.objectives.some(o=>g.touchObj(x,o))),'Aura of Ending');const o=g.objectives.find(o=>g.touchObj(h,o));for(const e of g.live(1-p).filter(e=>g.touchObj(e,o)))if(g.rng.d6()>=4)g.mortal(e,2,h);}},
  'TRANSLUCENT FLESH':{w:{react:'attack'},can:(g,p,c)=>c.tgt.owner===p,run(g,p,ag,c){g.addFx(c.tgt,{k:'failLow',flag:true,until:'phase'});}},
  'DETERMINED EFFORT':{w:{phase:'charge',side:'any'},can:(g,p)=>own(g,p).some(u=>!g.inCombat(u)),run(g,p){const u=pickU(g,p,own(g,p).filter(x=>!g.inCombat(x)),'Determined Effort');g.addFx(u,{k:'charge',v:()=>g.rng.d3(),until:'turn'});}},
- 'MONUMENT OF LIVING BONE':{w:{phase:'hero',side:'any'},can:(g,p)=>(g.terrain||[]).some(T=>g.cfg.territory(p)({x:(T.x0+T.x1)/2,y:(T.y0+T.y1)/2})),run(g,p){const l=g.terrain.filter(T=>g.cfg.territory(p)({x:(T.x0+T.x1)/2,y:(T.y0+T.y1)/2}));const T=l[Math.floor(g.rng.next()*l.length)];const o={x:(T.x0+T.x1)/2,y:(T.y0+T.y1)/2,ctrl:null,id:g.objectives.length,temp:true};g.objectives.push(o);const rm=()=>{const i=g.objectives.indexOf(o);if(i>=0)g.objectives.splice(i,1);};g.on('endTurn',()=>{});g._tempObj=(g._tempObj||[]).concat([{o,t:tk(g)}]);}},
+ 'MONUMENT OF LIVING BONE':{w:{phase:'hero',side:'any'},can:(g,p)=>monTF(g,p).length>0,run(g,p){const l=monTF(g,p);const ag=g.agents[p];let T=ag&&ag.choose?ag.choose(g,'Monument of Living Bone: elige el elemento de terreno',l,{}):null;if(!T||!l.includes(T))T=l[0];
+  // «the target is also treated as an objective for the rest of the turn» (errata abril 2026): el objetivo ES la huella del elemento de terreno
+  const o={x:(T.x0+T.x1)/2,y:(T.y0+T.y1)/2,w:T.x1-T.x0,h:T.y1-T.y0,rot:0,ctrl:null,id:g.objectives.length,temp:true};g.objectives.push(o);g._tempObj=(g._tempObj||[]).concat([{o,t:tk(g)}]);}},
  'RE-FORM THE LINE':{w:{phase:'movement',side:'enemy'},can:(g,p)=>own(g,p).length>0,run(g,p,ag){const u=pickU(g,p,own(g,p),'Re-form the Line');if(g.inCombat(u)){const dest=ag.retreatDest?ag.retreatDest(g,u):g.centroid(u);g.doMove(u,'retreat',dest);}else if(u.dmg===0){let k=0;for(let i=0;i<u.n0-u.models.length;i++)if(g.rng.d6()>=5)k++;g.returnModels(u,k);}else{let k=0;for(let i=0;i<u.dmg;i++)if(g.rng.d6()>=5)k++;heal(g,u,k);}}},
  // ---- City of Ash ----
  'GO DOWN FIGHTING':{w:{phase:'hero',side:'any'},can:(g,p)=>own(g,p).length>0,run(g,p){const u=pickU(g,p,own(g,p),'Go Down Fighting');const t0=tk(g);const pend=new Map();

@@ -379,6 +379,29 @@ function commandEffectOracle2(){
  probe('STEEL DEFENCE','melee',W('melee','3+','3+','-2'),{rSet:0});
  probe('FIGHT TO THE LAST','melee',W('melee','3+','3+','-1'),{},4/6);
  probe('TRANSLUCENT FLESH','melee',W('melee','2+','2+','-1'),{h:0,w:0,hSet:4,wSet:4});
+
+ // UNLEASH BLOODLUST: +1 Ataques en armas cuerpo a cuerpo; control máximo 1 el resto de la ronda
+ {const {g,me,foe}=mk({n:1,hp:100000});me.ctl=3;me.models=[{x:15,y:4,r:.5}];foe.models=[{x:15,y:5.2,r:.5}];const w0=W('melee','3+','3+','-1');w0.a='3';me.weapons=[w0];CMD['UNLEASH BLOODLUST'].run(g,0);
+  foe.sv=4;foe.owner=1;const exp=expEnum(w0,{a:1},4);let s1=0,s2=0;for(let i=0;i<N;i++){const x=g.attack(me,foe,'melee',{});s1+=x;s2+=x*x;}const m=s1/N,se=Math.sqrt(Math.max(1e-9,s2/N-m*m)/N);cov.cmdEff++;
+  if(Math.abs(m-exp)>5*se+0.02*exp+0.01)V('COMMAND-EFECTO',`UNLEASH BLOODLUST (+1 Ataques): esperado ${exp.toFixed(3)} obs ${m.toFixed(3)}±${se.toFixed(3)}`);
+  if(g.ctlOf(me)!==1)V('COMMAND-EFECTO',`UNLEASH BLOODLUST: control máximo 1 no aplicado (control ${g.ctlOf(me)})`);}
+ // COVETOUS FRENZY: +1 a las tiradas de impacto de unidades amigas a ≤3" de la reliquia (no más lejos)
+ for(const [dy,near] of [[0,true],[9,false]]){const {g,me,foe}=mk({n:1,hp:100000,foeY:12});g.relics=[{name:'Relic',x:15,y:4,x0:14.25,x1:15.75,y0:3.25,y1:4.75}];me.models=[{x:15,y:4+dy,r:.5}];foe.models=[{x:15,y:5.2+dy,r:.5}];if(dy)foe.models=[{x:15,y:13.2,r:.5}];const w0=W('melee','4+','3+','-1');me.weapons=[w0];CMD['COVETOUS FRENZY'].run(g,0,g.agents[0]);foe.sv=4;foe.owner=1;
+  const exp=expEnum(w0,near?{h:1}:{},4);let s1=0,s2=0;for(let i=0;i<N;i++){const x=g.attack(me,foe,'melee',{});s1+=x;s2+=x*x;}const m=s1/N,se=Math.sqrt(Math.max(1e-9,s2/N-m*m)/N);cov.cmdEff++;
+  if(Math.abs(m-exp)>5*se+0.02*exp+0.01)V('COMMAND-EFECTO',`COVETOUS FRENZY (${near?'a ≤3"':'lejos'} de la reliquia): esperado ${exp.toFixed(3)} obs ${m.toFixed(3)}±${se.toFixed(3)}`);}
+ // GRIND THEM TO DUST: tras la 1ª FIGHT, D3 mortales a la propia unidad (una sola vez) y STRIKE-LAST
+ chk('GRIND THEM TO DUST (D3 mortales tras la 1ª lucha)',2,()=>{const {g,me}=mk({n:1,hp:100000});me.models=[{x:15,y:4,r:.5}];g.canFight=()=>true;CMD['GRIND THEM TO DUST'].run(g,0);me.dmg=0;g.emit('afterFight',{unit:me,dealt:0,slain:0});const d1=me.dmg;g.emit('afterFight',{unit:me,dealt:0,slain:0});if(me.dmg!==d1)throw new Error('GRIND: mortales también tras la 2ª lucha');if(!me.fx.some(f=>f.k==='slast'))throw new Error('GRIND: sin STRIKE-LAST');return d1;});
+ // FOOL'S GOLD: la reliquia vuelve a >3" de todo enemigo y >6" de las demás reliquias
+ {let bad=0;for(let i=0;i<100;i++){const {g,me,foe}=mk({n:1,hp:100000});const r1={name:'R1',x:15,y:9,x0:14.25,x1:15.75,y0:8.25,y1:9.75},r2={name:'R2',x:5,y:15,x0:4.25,x1:5.75,y0:14.25,y1:15.75};g.relics=[r1,r2];CMD["FOOL'S GOLD"].run(g,0,g.agents[0]);
+   const moved=g.relics.find(r=>r.name==='R1')||g.relics[0];const rg=(m,R)=>Math.max(0,Math.hypot(Math.max(R.x0-m.x,0,m.x-R.x1),Math.max(R.y0-m.y,0,m.y-R.y1))-m.r);
+   for(const R of g.relics){const others=g.relics.filter(o=>o!==R);if(g.live(1).some(u=>u.models.some(m=>rg(m,R)<=3)))bad++;if(others.some(o=>Math.hypot(Math.max(R.x0-o.x1,0,o.x0-R.x1),Math.max(R.y0-o.y1,0,o.y0-R.y1))<=6))bad++;}}
+  cov.cmdEff++;if(bad)V('COMMAND-EFECTO',`FOOL'S GOLD: ${bad} incumplimientos de «>3" de enemigos y >6" de otras reliquias»`);}
+ // MONUMENT OF LIVING BONE: el elemento de terreno (alguna parte en territorio amigo) pasa a ser objetivo con su huella; desaparece al acabar el turno
+ {const {g,me}=mk({n:1,hp:100000});g.terrain=[{x0:10,x1:16,y0:9,y1:13,large:true},{x0:2,x1:5,y0:15,y1:18}];g.objectives=[];cov.cmdEff++;
+  CMD['MONUMENT OF LIVING BONE'].run(g,0,g.agents[0]);const o=g.objectives[0];
+  if(!o)V('COMMAND-EFECTO','MONUMENT OF LIVING BONE: no crea objetivo (terreno 10-16×9-13 tiene parte en territorio amigo)');
+  else{if(!(o.w>=5.99&&o.h>=3.99))V('COMMAND-EFECTO',`MONUMENT OF LIVING BONE: el objetivo debe ser la huella del terreno (6×4), es ${o.w||'círculo'}×${o.h||''}`);
+   if(g.objectives.some(x=>x.temp&&Math.abs(x.y-15)<3&&x.x<6))V('COMMAND-EFECTO','MONUMENT OF LIVING BONE: eligió un terreno fuera del territorio amigo');}}
  probe('GO TO GROUND','ranged',W('ranged','2+','3+','-1'),{hSet:6});
 }
 
