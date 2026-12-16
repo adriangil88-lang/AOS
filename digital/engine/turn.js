@@ -17,6 +17,7 @@ P.translate=function(u,dest,maxD,rule){
   const tmp={models:nm};
   if(rule==='noCombat'&&enemies.some(e=>G.within(tmp,e,3)&&this.visible(tmp,e,true)))continue;     // Normal/Run: no puede entrar en combate
   if(rule==='retreat'&&enemies.some(e=>G.within(tmp,e,3)))continue;                                  // Retreat: no acabar en combat range
+  if(rule==='mustCombat'&&!enemies.some(e=>G.within(tmp,e,3)&&this.visible(tmp,e,true)))continue;
   if(rule==='charge'&&!enemies.some(e=>G.unitGap(tmp,e)<=0.5+1e-9))continue;                         // Charge: acabar a ≤½"
   u.models=nm;return d;}
  return 0;};
@@ -105,11 +106,11 @@ P.fightPhase=function(){
   if(!remNorm&&lastNonSL!==null){pickP=1-lastNonSL;lastNonSL=null;}
  }};
 // ---------- objetivos y VP ----------
-P.contested=function(o){const res={};for(const u of this.live()){let sc=0;for(const m of u.models){if(Math.max(0,Math.hypot(m.x-o.x,m.y-o.y)-m.r-OBJ_R)<=3)sc+=this.ctlOf(u);}if(sc>0){sc=Math.max(1,sc);res[u.owner]=(res[u.owner]||0)+sc;}}return res;};
+P.contested=function(o){const res={};for(const u of this.live()){if(this.fx(u,'noContest',{}).has)continue;let sc=0;for(const m of u.models){if(Math.max(0,Math.hypot(m.x-o.x,m.y-o.y)-m.r-OBJ_R)<=3)sc+=this.ctlOf(u);}if(sc>0){sc=Math.max(1,sc);res[u.owner]=(res[u.owner]||0)+sc;}}return res;};
 P.updateControl=function(){
  // cada unidad disputa UN objetivo al determinar control (Core 32.2): el jugador activo elige primero; aquí: el más cercano
  const assign=new Map();for(const u of this.live()){let best=null,bd=1e9;for(const o of this.objectives){const near=u.models.some(m=>Math.max(0,Math.hypot(m.x-o.x,m.y-o.y)-m.r-OBJ_R)<=3);if(near){const d=Math.hypot(this.centroid(u).x-o.x,this.centroid(u).y-o.y);if(d<bd){bd=d;best=o;}}}if(best)assign.set(u,best);}
- for(const o of this.objectives){const sc=[0,0];for(const [u,ob] of assign){if(ob!==o)continue;let s=0;for(const m of u.models)if(Math.max(0,Math.hypot(m.x-o.x,m.y-o.y)-m.r-OBJ_R)<=3)s+=this.ctlOf(u);sc[u.owner]+=Math.max(1,s);}
+ for(const o of this.objectives){const sc=[0,0];for(const [u,ob] of assign){if(ob!==o)continue;if(this.fx(u,'noContest',{}).has)continue;let s=0;for(const m of u.models)if(Math.max(0,Math.hypot(m.x-o.x,m.y-o.y)-m.r-OBJ_R)<=3)s+=this.ctlOf(u);sc[u.owner]+=Math.max(1,s);}
   if(sc[0]>sc[1])o.ctrl=0;else if(sc[1]>sc[0])o.ctrl=1;}};
 P.scoreTurn=function(){
  this.updateControl();const p=this.active;const mine=this.objectives.filter(o=>o.ctrl===p).length,theirs=this.objectives.filter(o=>o.ctrl===1-p).length;
