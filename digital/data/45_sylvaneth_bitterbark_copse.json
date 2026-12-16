@@ -1,28 +1,218 @@
-{"page":45,"faction":"Sylvaneth","name":"Bitterbark Copse","source":"LuckyGoat Cheat Sheets 16-mar-2026 pg45",
-"traits":[
-{"n":"Ley Lines","t":"Once Per Turn, End of Any Turn","text":"Effect: Heal (1) each friendly unit that is within 3\" of any terrain features."},
-{"n":"Strike and Fade","t":"Once Per Turn, End of Any Turn","text":"Declare: Pick a friendly unit that used a FIGHT ability this turn and is within 3\" of any terrain features, then roll a dice. Effect: On a 2+, remove that unit from the battlefield and set it up again so that each model in the unit is within 3\" of any terrain features and more than 6\" from all enemy units."}],
-"regiment":[
-{"n":"Vengeful Spirits of the Land","t":"Once Per Turn, End of Any Turn","text":"Declare: Pick an enemy unit that is contesting an objective and roll a dice. Effect: On a 4+, inflict D3 mortal damage on that enemy unit."},
-{"n":"Walkers of the Hidden Paths","t":"Once Per Turn, Your Movement Phase","text":"Declare: Pick a friendly unit that is within 3\" of any terrain features and not in combat. Effect: Remove that unit from the battlefield and set it up again more than 6\" from all enemy units. That unit cannot use MOVE abilities for the rest of the phase."}],
-"enh":[
-{"n":"Regrowth","t":"Your Hero Phase","text":"Declare: Pick a visible friendly unit wholly within 18\" of your general to be the target, then make a casting roll of 2D6. Effect: On a 5+, Heal (D6) the target."},
-{"n":"Gnarled Warrior","t":"Passive","text":"Effect: Ignore negative modifiers to save rolls for your general."},
-{"n":"Treesong","t":"Your Hero Phase","text":"Declare: Pick a visible friendly unit wholly within 12\" of your general to be the target, then make a casting roll of 2D6. Effect: On a 7+, add 1 to the Rend characteristic of the target unit's melee weapons until the start of your next turn."},
-{"n":"Seed of Rebirth","t":"Passive","text":"Effect: If your general would be destroyed, roll a dice. On a 3+, it is not destroyed, ignore remaining damage, and Heal (1). This ability can only be used once per battle."}],
-"units":[
-{"n":"Branchwych","general":true,"models":1,"mv":6,"hp":5,"sv":"5+","ctl":2,"kw":["HERO","WIZARD","INFANTRY"],
- "weapons":[{"n":"Greenwood Scythe and Bittergrub","k":"melee","a":"3","h":"3+","w":"4+","r":"1","d":"D3","ab":"-"}],
- "abil":[{"n":"Verdurous Harmony","t":"Your Hero Phase (End of Any Turn)","text":"Declare: Pick a visible friendly unit wholly within 18\" of this unit to be the target, then make a casting roll of 2D6. Effect: On a 7+, you can return 1 slain model to the target unit. If you picked a Tree-Revenants unit, you can return D3 slain models instead of 1."}]},
-{"n":"Treelord","models":1,"mv":5,"hp":14,"sv":"3+","ctl":5,"kw":["MONSTER"],
- "weapons":[{"n":"Strangleroots","k":"ranged","rng":"10\"","a":"3","h":"3+","w":"2+","r":"1","d":"2","ab":"Shoot in Combat"},{"n":"Sweeping Blows","k":"melee","a":"5","h":"4+","w":"2+","r":"1","d":"2","ab":"-"},{"n":"Massive Impaling Talons","k":"melee","a":"2","h":"4+","w":"2+","r":"2","d":"3","ab":"-"}],
- "abil":[
- {"n":"Groundshaker","t":"Any Combat Phase","text":"Declare: Pick an enemy unit in combat with this unit to be the target, then roll a dice. Effect: On a 4+, the target has STRIKE-LAST this phase."},
- {"n":"Battle Damaged","t":"Passive","damaged":true,"text":"Effect: While this unit has 10 or more damage points, the Attacks characteristic of Massive Impaling Talons is 1."}]},
-{"n":"Kurnoth Hunters","models":3,"mv":5,"hp":5,"sv":"4+","ctl":2,"kw":["INFANTRY"],
- "weapons":[{"n":"Kurnoth Greatbow","k":"ranged","rng":"18\"","a":"2","h":"3+","w":"3+","r":"1","d":"2","ab":"-"},{"n":"Vicious Claws","k":"melee","a":"3","h":"3+","w":"3+","r":"-","d":"1","ab":"-"}],
- "abil":[{"n":"Envoys of the Everqueen","t":"Passive","text":"Effect: While this unit is contesting an objective, friendly units contesting that objective have WARD (6+)."}]},
-{"n":"Tree-Revenants","models":5,"reinforcement":true,"mv":6,"hp":2,"sv":"5+","ctl":1,"kw":["INFANTRY","REINFORCEMENTS"],
- "weapons":[{"n":"Enchanted Blade","k":"melee","a":"2","h":"3+","w":"4+","r":"1","d":"1","ab":"-"}],
- "abil":[{"n":"Martial Memories","t":"Any Combat Phase","text":"Effect: Pick 1 of the following effects to apply to this unit this phase: • Memories of War: Add 1 to hit rolls for attacks made by this unit. • Memories of Peace: Add 1 to save rolls for this unit."}]}
-]}
+{
+ "page": 45,
+ "faction": "Sylvaneth",
+ "name": "Bitterbark Copse",
+ "source": "LuckyGoat Cheat Sheets 16-mar-2026 pg45",
+ "traits": [
+  {
+   "n": "Ley Lines",
+   "t": "Once Per Turn, End of Any Turn",
+   "text": "Effect: Heal (1) each friendly unit that is within 3\" of any terrain features."
+  },
+  {
+   "n": "Strike and Fade",
+   "t": "Once Per Turn, End of Any Turn",
+   "text": "Declare: Pick a friendly unit that used a FIGHT ability this turn and is within 3\" of any terrain features, then roll a dice. Effect: On a 2+, remove that unit from the battlefield and set it up again so that each model in the unit is within 3\" of any terrain features and more than 6\" from all enemy units."
+  }
+ ],
+ "regiment": [
+  {
+   "n": "Vengeful Spirits of the Land",
+   "t": "Once Per Turn, End of Any Turn",
+   "text": "Declare: Pick an enemy unit that is contesting an objective and roll a dice. Effect: On a 4+, inflict D3 mortal damage on that enemy unit."
+  },
+  {
+   "n": "Walkers of the Hidden Paths",
+   "t": "Once Per Turn, Your Movement Phase",
+   "text": "Declare: Pick a friendly unit that is within 3\" of any terrain features and not in combat. Effect: Remove that unit from the battlefield and set it up again more than 6\" from all enemy units. That unit cannot use MOVE abilities for the rest of the phase."
+  }
+ ],
+ "enh": [
+  {
+   "n": "Regrowth",
+   "t": "Your Hero Phase",
+   "text": "Declare: Pick a visible friendly unit wholly within 18\" of your general to be the target, then make a casting roll of 2D6. Effect: On a 5+, Heal (D6) the target."
+  },
+  {
+   "n": "Gnarled Warrior",
+   "t": "Passive",
+   "text": "Effect: Ignore negative modifiers to save rolls for your general."
+  },
+  {
+   "n": "Treesong",
+   "t": "Your Hero Phase",
+   "text": "Declare: Pick a visible friendly unit wholly within 12\" of your general to be the target, then make a casting roll of 2D6. Effect: On a 7+, add 1 to the Rend characteristic of the target unit's melee weapons until the start of your next turn."
+  },
+  {
+   "n": "Seed of Rebirth",
+   "t": "Passive",
+   "text": "Effect: If your general would be destroyed, roll a dice. On a 3+, it is not destroyed, ignore remaining damage, and Heal (1). This ability can only be used once per battle. This unit cannot use this ability again for the rest of the battle."
+  }
+ ],
+ "units": [
+  {
+   "n": "Branchwych",
+   "general": true,
+   "models": 1,
+   "mv": 6,
+   "hp": 5,
+   "sv": "5+",
+   "ctl": 2,
+   "kw": [
+    "HERO",
+    "WIZARD",
+    "INFANTRY"
+   ],
+   "weapons": [
+    {
+     "n": "Greenwood Scythe and Bittergrub",
+     "k": "melee",
+     "a": "3",
+     "h": "3+",
+     "w": "4+",
+     "r": "1",
+     "d": "D3",
+     "ab": "-"
+    }
+   ],
+   "abil": [
+    {
+     "n": "Verdurous Harmony",
+     "t": "Your Hero Phase (End of Any Turn)",
+     "text": "Declare: Pick a visible friendly unit wholly within 18\" of this unit to be the target, then make a casting roll of 2D6. Effect: On a 7+, you can return 1 slain model to the target unit. If you picked a Tree-Revenants unit, you can return D3 slain models instead of 1."
+    }
+   ]
+  },
+  {
+   "n": "Treelord",
+   "models": 1,
+   "mv": 5,
+   "hp": 14,
+   "sv": "3+",
+   "ctl": 5,
+   "kw": [
+    "MONSTER"
+   ],
+   "weapons": [
+    {
+     "n": "Strangleroots",
+     "k": "ranged",
+     "rng": "10\"",
+     "a": "3",
+     "h": "3+",
+     "w": "2+",
+     "r": "1",
+     "d": "2",
+     "ab": "Shoot in Combat"
+    },
+    {
+     "n": "Sweeping Blows",
+     "k": "melee",
+     "a": "5",
+     "h": "4+",
+     "w": "2+",
+     "r": "1",
+     "d": "2",
+     "ab": "-"
+    },
+    {
+     "n": "Massive Impaling Talons",
+     "k": "melee",
+     "a": "2",
+     "h": "4+",
+     "w": "2+",
+     "r": "2",
+     "d": "3",
+     "ab": "-"
+    }
+   ],
+   "abil": [
+    {
+     "n": "Groundshaker",
+     "t": "Any Combat Phase",
+     "text": "Declare: Pick an enemy unit in combat with this unit to be the target, then roll a dice. Effect: On a 4+, the target has STRIKE-LAST this phase."
+    },
+    {
+     "n": "Battle Damaged",
+     "t": "Passive",
+     "damaged": true,
+     "text": "Effect: While this unit has 10 or more damage points, the Attacks characteristic of Massive Impaling Talons is 1."
+    }
+   ]
+  },
+  {
+   "n": "Kurnoth Hunters",
+   "models": 3,
+   "mv": 5,
+   "hp": 5,
+   "sv": "4+",
+   "ctl": 2,
+   "kw": [
+    "INFANTRY"
+   ],
+   "weapons": [
+    {
+     "n": "Kurnoth Greatbow",
+     "k": "ranged",
+     "rng": "18\"",
+     "a": "2",
+     "h": "3+",
+     "w": "3+",
+     "r": "1",
+     "d": "2",
+     "ab": "-"
+    },
+    {
+     "n": "Vicious Claws",
+     "k": "melee",
+     "a": "3",
+     "h": "3+",
+     "w": "3+",
+     "r": "-",
+     "d": "1",
+     "ab": "-"
+    }
+   ],
+   "abil": [
+    {
+     "n": "Envoys of the Everqueen",
+     "t": "Passive",
+     "text": "Effect: While this unit is contesting an objective, friendly units contesting that objective have WARD (6+)."
+    }
+   ]
+  },
+  {
+   "n": "Tree-Revenants",
+   "models": 5,
+   "reinforcement": true,
+   "mv": 6,
+   "hp": 2,
+   "sv": "5+",
+   "ctl": 1,
+   "kw": [
+    "INFANTRY",
+    "REINFORCEMENTS"
+   ],
+   "weapons": [
+    {
+     "n": "Enchanted Blade",
+     "k": "melee",
+     "a": "2",
+     "h": "3+",
+     "w": "4+",
+     "r": "1",
+     "d": "1",
+     "ab": "-"
+    }
+   ],
+   "abil": [
+    {
+     "n": "Martial Memories",
+     "t": "Any Combat Phase",
+     "text": "Effect: Pick 1 of the following effects to apply to this unit this phase: • Memories of War: Add 1 to hit rolls for attacks made by this unit. • Memories of Peace: Add 1 to save rolls for this unit."
+    }
+   ]
+  }
+ ],
+ "errata": "Abril 2026 aplicada"
+}

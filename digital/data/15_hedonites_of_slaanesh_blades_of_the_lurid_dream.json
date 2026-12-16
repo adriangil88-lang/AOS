@@ -1,26 +1,213 @@
-{"page":15,"faction":"Hedonites of Slaanesh","name":"Blades of the Lurid Dream","source":"LuckyGoat Cheat Sheets 16-mar-2026 pg15 (errata abril 2026 pendiente: Blades of the Lurid Dream)",
-"traits":[{"n":"Temptations of Slaanesh","t":"Start of Battle Round / Passive","text":"You receive 6 temptation dice at the start of the battle round. Each time your opponent makes a failed hit roll, a failed wound roll or a failed save roll, you can offer them a temptation dice. If they accept your offer, that roll is replaced with a 6. Rolls replaced in this way cannot be re-rolled or modified. Each time your opponent accepts your offer of a temptation dice, you gain D6 depravity points. Each time your opponent rejects your offer of a temptation dice, inflict D3 mortal damage on the unit for which the roll was made. You cannot offer your opponent a temptation dice for the same enemy unit more than once per phase. At the end of the battle round, all remaining temptation dice are lost. All friendly units gain passive abilities from the table below based on the number of depravity points you have. These abilities are cumulative. • 12+ DP: TANTALISING TORMENT: This unit can use a RUN ability and still use CHARGE abilities later in the turn. • 18+ DP: SADISTIC SPITE: This unit's melee weapons have Crit (Mortal). • 24+ DP: OBLIVIOUS INDULGENCE: This unit has WARD (5+)."}],
-"regiment":[
-{"n":"Unparalleled Speed","t":"Once Per Battle, Any Combat Phase","text":"Declare: Pick a friendly unit to use this ability. Effect: That unit has STRIKE-FIRST this phase."},
-{"n":"Locus of Diversion","t":"Once Per Turn, Your Movement Phase","text":"Declare: Pick a friendly unit to use this ability. Effect: For the rest of the turn, that unit can use a RETREAT ability and still use SHOOT and/or CHARGE abilities later in the turn."}],
-"enh":[
-{"n":"Sceptre of Domination","t":"Any Combat Phase","text":"Declare: Roll a dice for each enemy unit in combat with your general. Effect: On a 5+, the unit being rolled for has STRIKE-LAST this phase."},
-{"n":"Twisted Mirror","t":"Once Per Turn, Your Shooting Phase","text":"Declare: Pick an enemy unit within 9\" of your general and roll a dice. Effect: On a 4+, subtract 1 from save rolls for that unit until the start of your next turn."},
-{"n":"Cacophonic Choir","t":"Your Hero Phase","text":"Declare: Make a casting roll of 2D6. Effect: On a 6+, make a cacophony roll of D6. Inflict D3 mortal damage on each enemy unit (roll for each) within 6\" of your general that has a Control characteristic less than the cacophony roll."},
-{"n":"Pendant of Slaanesh","t":"Your Hero Phase","text":"Effect: Heal (D3) your general."}],
-"units":[
-{"n":"Shardspeaker of Slaanesh","general":true,"models":1,"mv":6,"hp":5,"sv":"5+","ctl":2,"kw":["HERO","WIZARD","INFANTRY"],
- "weapons":[{"n":"Haze Staff","k":"melee","a":"3","h":"3+","w":"4+","r":"1","d":"D3","ab":"-"}],
- "abil":[{"n":"Vision of Damnation","t":"Your Hero Phase","text":"Declare: Make a casting roll of 2D6. Effect: On a 6+, roll 6 dice. For each 4+, you receive 1 depravity point."}]},
-{"n":"Slickblade Seekers","models":5,"mv":12,"hp":4,"sv":"5+","ctl":1,"kw":["CAVALRY"],
- "weapons":[{"n":"Slickblade Glaive","k":"melee","a":"3","h":"3+","w":"4+","r":"1","d":"1","ab":"Charge (+1 Damage)"},{"n":"Exalted Steed's Poisoned Tongue","k":"melee","a":"3","h":"3+","w":"4+","r":"-","d":"1","ab":"Companion"}],
- "abil":[{"n":"Unrivalled Velocity","t":"Passive","text":"Effect: You can re-roll charge rolls for this unit."}]},
-{"n":"Slaangor Fiendbloods","models":3,"reinforcement":true,"mv":6,"hp":3,"sv":"5+","ctl":1,"kw":["INFANTRY","REINFORCEMENTS"],
- "weapons":[{"n":"Razor-sharp Claws","k":"melee","a":"4","h":"4+","w":"3+","r":"1","d":"2","ab":"-"},{"n":"Razor-sharp Claw and Gilded Weapon","k":"melee","a":"5","h":"4+","w":"3+","r":"1","d":"2","ab":"-"}],
- "loadout":"2 Slaangor Fiendbloods armed with Razorsharp Claws. 1 Slaangor Fiendblood armed with a Razor-sharp Claw and Gilded Weapon.",
- "abil":[{"n":"Slaughter at Any Cost","t":"Enemy Shooting Phase","text":"Declare: This unit can use this ability if any damage points were allocated to it this turn. Effect: This unit can use the 'Normal Move' ability as if it were your movement phase."}]},
-{"n":"Blissbarb Archers","models":"5 (una unidad con 5 Blissbarb Archers + 1 Blissbrew Homonculus; otra con 5)","count_units":2,"reinforcement":true,"mv":6,"hp":1,"sv":"6+","ctl":1,"kw":["INFANTRY","REINFORCEMENTS"],
- "weapons":[{"n":"Blissbarb Bow","k":"ranged","rng":"18\"","a":"2","h":"3+","w":"4+","r":"1","d":"1","ab":"-"},{"n":"Sybarite Blade","k":"melee","a":"1","h":"3+","w":"4+","r":"-","d":"1","ab":"-"}],
- "loadout":"One unit has 5 Blissbarb Archers and 1 Blissbrew Homonculus. The other unit has 5 Blissbarb Archers. The Blissbarb Archers are each armed with a Blissbarb Bow and Sybarite Blade. The Blissbrew Homonculus is armed with a Sybarite Blade.",
- "abil":[{"n":"Light-footed Killers","t":"Passive","text":"Effect: This unit can use SHOOT abilities even if it used a RUN ability in the same turn."}]}
-]}
+{
+ "page": 15,
+ "faction": "Hedonites of Slaanesh",
+ "name": "Blades of the Lurid Dream",
+ "source": "LuckyGoat Cheat Sheets 16-mar-2026 pg15 (errata abril 2026 pendiente: Blades of the Lurid Dream)",
+ "traits": [
+  {
+   "n": "Temptations of Slaanesh",
+   "t": "Start of Battle Round / Passive",
+   "text": "You receive 6 temptation dice at the start of the battle round. Each time your opponent makes a failed hit roll, a failed wound roll or a failed save roll, you can offer them a temptation dice. If they accept your offer, that roll is replaced with a 6. Rolls replaced in this way cannot be re-rolled or modified. Each time your opponent accepts your offer of a temptation dice, you gain D6 depravity points. Each time your opponent rejects your offer of a temptation dice, inflict D3 mortal damage on the unit for which the roll was made. You cannot offer your opponent a temptation dice for the same enemy unit more than once per phase. At the end of the battle round, all remaining temptation dice are lost. All friendly units gain passive abilities from the table below based on the number of depravity points you have. These abilities are cumulative. • 12+ DP: TANTALISING TORMENT: This unit can use a RUN ability and still use CHARGE abilities later in the turn. • 18+ DP: SADISTIC SPITE: This unit's melee weapons have Crit (Mortal). • 24+ DP: OBLIVIOUS INDULGENCE: This unit has WARD (5+)."
+  }
+ ],
+ "regiment": [
+  {
+   "n": "Unparalleled Speed",
+   "t": "Once Per Battle, Any Combat Phase",
+   "text": "Declare: Pick a friendly unit to use this ability. Effect: That unit has STRIKE-FIRST this phase."
+  },
+  {
+   "n": "Locus of Diversion",
+   "t": "Once Per Turn, Your Movement Phase",
+   "text": "Declare: Pick a friendly unit to use this ability. Effect: For the rest of the turn, that unit can use a RETREAT ability and still use SHOOT and/or CHARGE abilities later in the turn."
+  }
+ ],
+ "enh": [
+  {
+   "n": "Sceptre of Domination",
+   "t": "Any Combat Phase",
+   "text": "Declare: Roll a dice for each enemy unit in combat with your general. Effect: On a 5+, the unit being rolled for has STRIKE-LAST this phase."
+  },
+  {
+   "n": "Twisted Mirror",
+   "t": "Once Per Turn, Your Shooting Phase",
+   "text": "Declare: Pick an enemy unit within 9\" of your general and roll a dice. Effect: On a 4+, subtract 1 from save rolls for that unit until the start of your next turn."
+  },
+  {
+   "n": "Cacophonic Choir",
+   "t": "Your Hero Phase",
+   "text": "Declare: Make a casting roll of 2D6. Effect: On a 6+, make a cacophony roll of D6. Inflict D3 mortal damage on each enemy unit (roll for each) within 6\" of your general that has a Control characteristic less than the cacophony roll."
+  },
+  {
+   "n": "Pendant of Slaanesh",
+   "t": "Your Hero Phase",
+   "text": "Effect: Heal (D3) your general."
+  }
+ ],
+ "units": [
+  {
+   "n": "Shardspeaker of Slaanesh",
+   "general": true,
+   "models": 1,
+   "mv": 6,
+   "hp": 5,
+   "sv": "5+",
+   "ctl": 2,
+   "kw": [
+    "HERO",
+    "WIZARD",
+    "INFANTRY"
+   ],
+   "weapons": [
+    {
+     "n": "Haze Staff",
+     "k": "melee",
+     "a": "3",
+     "h": "3+",
+     "w": "4+",
+     "r": "1",
+     "d": "D3",
+     "ab": "-"
+    }
+   ],
+   "abil": [
+    {
+     "n": "Vision of Damnation",
+     "t": "Your Hero Phase",
+     "text": "Declare: Make a casting roll of 2D6. Effect: On a 6+, roll 6 dice. For each 4+, you receive 1 depravity point."
+    }
+   ]
+  },
+  {
+   "n": "Slickblade Seekers",
+   "models": 5,
+   "mv": 12,
+   "hp": 4,
+   "sv": "5+",
+   "ctl": 1,
+   "kw": [
+    "CAVALRY",
+    "REINFORCEMENTS"
+   ],
+   "weapons": [
+    {
+     "n": "Slickblade Glaive",
+     "k": "melee",
+     "a": "3",
+     "h": "3+",
+     "w": "4+",
+     "r": "1",
+     "d": "1",
+     "ab": "Charge (+1 Damage)"
+    },
+    {
+     "n": "Exalted Steed's Poisoned Tongue",
+     "k": "melee",
+     "a": "3",
+     "h": "3+",
+     "w": "4+",
+     "r": "-",
+     "d": "1",
+     "ab": "Companion"
+    }
+   ],
+   "abil": [
+    {
+     "n": "Unrivalled Velocity",
+     "t": "Passive",
+     "text": "Effect: You can re-roll charge rolls for this unit."
+    }
+   ],
+   "reinforcement": true
+  },
+  {
+   "n": "Slaangor Fiendbloods",
+   "models": 3,
+   "reinforcement": true,
+   "mv": 6,
+   "hp": 3,
+   "sv": "5+",
+   "ctl": 1,
+   "kw": [
+    "INFANTRY",
+    "REINFORCEMENTS"
+   ],
+   "weapons": [
+    {
+     "n": "Razor-sharp Claws",
+     "k": "melee",
+     "a": "4",
+     "h": "4+",
+     "w": "3+",
+     "r": "1",
+     "d": "2",
+     "ab": "-"
+    },
+    {
+     "n": "Razor-sharp Claw and Gilded Weapon",
+     "k": "melee",
+     "a": "5",
+     "h": "4+",
+     "w": "3+",
+     "r": "1",
+     "d": "2",
+     "ab": "-"
+    }
+   ],
+   "loadout": "2 Slaangor Fiendbloods armed with Razorsharp Claws. 1 Slaangor Fiendblood armed with a Razor-sharp Claw and Gilded Weapon.",
+   "abil": [
+    {
+     "n": "Slaughter at Any Cost",
+     "t": "Enemy Shooting Phase",
+     "text": "Declare: This unit can use this ability if any damage points were allocated to it this turn. Effect: This unit can use the 'Normal Move' ability as if it were your movement phase."
+    }
+   ]
+  },
+  {
+   "n": "Blissbarb Archers",
+   "models": "5 (una unidad con 5 Blissbarb Archers + 1 Blissbrew Homonculus; otra con 5)",
+   "count_units": 2,
+   "reinforcement": true,
+   "mv": 6,
+   "hp": 1,
+   "sv": "6+",
+   "ctl": 1,
+   "kw": [
+    "INFANTRY",
+    "REINFORCEMENTS"
+   ],
+   "weapons": [
+    {
+     "n": "Blissbarb Bow",
+     "k": "ranged",
+     "rng": "18\"",
+     "a": "2",
+     "h": "3+",
+     "w": "4+",
+     "r": "1",
+     "d": "1",
+     "ab": "-"
+    },
+    {
+     "n": "Sybarite Blade",
+     "k": "melee",
+     "a": "1",
+     "h": "3+",
+     "w": "4+",
+     "r": "-",
+     "d": "1",
+     "ab": "-"
+    }
+   ],
+   "loadout": "One unit has 5 Blissbarb Archers and 1 Blissbrew Homonculus. The other unit has 5 Blissbarb Archers. The Blissbarb Archers are each armed with a Blissbarb Bow and Sybarite Blade. The Blissbrew Homonculus is armed with a Sybarite Blade.",
+   "abil": [
+    {
+     "n": "Light-footed Killers",
+     "t": "Passive",
+     "text": "Effect: This unit can use SHOOT abilities even if it used a RUN ability in the same turn."
+    }
+   ]
+  }
+ ],
+ "errata": "Abril 2026 aplicada"
+}

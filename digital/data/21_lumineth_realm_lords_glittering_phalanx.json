@@ -1,29 +1,228 @@
-{"page":21,"faction":"Lumineth Realm-lords","name":"Glittering Phalanx","source":"LuckyGoat Cheat Sheets 16-mar-2026 pg21 (errata abril 2026 pendiente: Glittering Phalanx)",
-"traits":[
-{"n":"Facets of War","t":"Once Per Battle Round, Start of Battle Round","text":"Effect: You must use this ability at the start of the battle round. Pick 1 FACET OF WAR ability. That FACET OF WAR ability can be used this battle round but the other two cannot."},
-{"n":"Shining Company","kw":["FACET OF WAR"],"t":"Once Per Phase (Army), Reaction: Opponent declared an ATTACK ability","text":"Declare: A friendly unit targeted by that ATTACK ability and that has not made a pile-in move this turn. Effect: Subtract 1 from hit rolls for the attacks that target that friendly unit."},
-{"n":"Power of Hysh","kw":["FACET OF WAR"],"t":"Once Per Turn (Army), Your Hero Phase","text":"Declare: Pick a friendly unit. Effect: Roll a dice. On a 2+, until the start of your next turn, attacks made by that unit score critical hits on unmodified hit rolls of 5+."},
-{"n":"Lightning Reactions","t":"Passive","text":"Effect: When players are alternating picking units to use a FIGHT ability, when it is your turn to pick a unit, you can pick 2 units instead of 1. Resolve the second FIGHT ability immediately after the first."}],
-"regiment":[
-{"n":"Arcane Prowess","t":"Passive","text":"Effect: Add 1 to casting rolls for your general."},
-{"n":"Heightened Reflexes","t":"Passive","text":"Effect: Add 1 to save rolls for friendly units that use a FIGHT ability immediately after another friendly unit because of the 'Lightning Reactions' ability, until the end of the phase."}],
-"enh":[
-{"n":"Overwhelming Heat","t":"Your Hero Phase","text":"Declare: Pick a visible enemy unit within 24\" of your general, then make a casting roll of 2D6. Effect: On a 7+, halve the Move characteristic of that unit until the start of your next turn and roll a dice. If the roll equals or exceeds that unit's Save characteristic, inflict D3 mortal damage on it."},
-{"n":"Protection of Hysh","t":"Your Hero Phase","text":"Declare: Pick a visible friendly unit wholly within 12\" of your general to be the target, then make a casting roll of 2D6. Effect: On a 7+, the target has WARD (5+) until the start of your next turn."},
-{"n":"Waystone","kw":["CORE"],"t":"Your Movement Phase","text":"Effect: Remove your general from the battlefield and set them up again anywhere on the battlefield more than 6\" from all enemy units."},
-{"n":"Speed of Hysh","t":"Your Hero Phase","text":"Declare: Pick a visible friendly unit wholly within 18\" of your general, then make a casting roll of 2D6. Effect: On a 5+, double the Move characteristic of that unit until the start of your next turn."}],
-"units":[
-{"n":"Scinari Cathallar","general":true,"models":1,"mv":6,"hp":5,"sv":"6+","ctl":2,"kw":["HERO","WIZARD","INFANTRY"],
- "weapons":[{"n":"Despairing Touch","k":"melee","a":"3","h":"3+","w":"4+","r":"-","d":"D3","ab":"-"}],
- "abil":[{"n":"Darkness of the Soul","t":"Your Hero Phase","text":"Declare: Pick an enemy unit within 12\" of this unit to be the target, then roll a dice. Effect: On a 3+, subtract D6 from the control score of the target unit this turn."}]},
-{"n":"Vanari Bladelords","models":5,"mv":6,"hp":2,"sv":"4+","ctl":1,"kw":["INFANTRY"],
- "weapons":[{"n":"Sunmetal Greatblade: Perfect Strike","k":"melee","a":"1","h":"see","w":"below","r":"","d":"","ab":"-"},{"n":"Sunmetal Greatblade: Flurry of Blows","k":"melee","a":"3","h":"3+","w":"4+","r":"1","d":"1","ab":"Crit (Mortal), Anti-INFANTRY (+1 Rend)"}],
- "abil":[{"n":"Swordmasters","t":"Passive","text":"Effect: Each time this unit uses a FIGHT ability, you must pick either the Perfect Strike or Flurry of Blows weapon characteristics for all the attacks it makes with its Sunmetal Greatblade. In addition: Do not use the attack sequence for an attack made with Perfect Strike. Instead, roll a dice. On a 2+, inflict 1 mortal damage on the target unit."},
- {"n":"Guardians","t":"Passive","text":"Effect: While your general is wholly within this unit's combat range, both this unit and your general have WARD (5+)."}]},
-{"n":"Vanari Auralan Sentinels","models":5,"count_units":2,"reinforcement":true,"mv":6,"hp":1,"sv":"5+","ctl":1,"kw":["INFANTRY","REINFORCEMENTS"],
- "weapons":[{"n":"Auralan Bow","k":"ranged","rng":"18\"","a":"2","h":"3+","w":"4+","r":"1","d":"1","ab":"Crit (Auto-wound)"},{"n":"Vanari Dagger","k":"melee","a":"1","h":"3+","w":"4+","r":"-","d":"1","ab":"-"}],
- "abil":[{"n":"Lofted Shots","t":"Your Shooting Phase","text":"Effect: Until the end of the phase, add 6\" to the Range characteristic of this unit's Auralan Bows but subtract 1 from hit rolls for this unit's shooting attacks."}]},
-{"n":"Vanari Auralan Wardens","models":10,"reinforcement":true,"mv":6,"hp":1,"sv":"4+","ctl":1,"kw":["INFANTRY","REINFORCEMENTS"],
- "weapons":[{"n":"Warden's Pike","k":"melee","a":"2","h":"3+","w":"4+","r":"-","d":"1","ab":"Crit (Mortal), Anti-charge (+1 Rend)"}],
- "abil":[{"n":"Moonfire Flask","t":"Once Per Battle, Any Combat Phase","text":"Declare: Pick an enemy unit in combat with this unit and that charged this turn to be the target, then roll a dice. Effect: On a 2+, inflict D3 mortal damage on the target."}]}
-]}
+{
+ "page": 21,
+ "faction": "Lumineth Realm-lords",
+ "name": "Glittering Phalanx",
+ "source": "LuckyGoat Cheat Sheets 16-mar-2026 pg21 (errata abril 2026 pendiente: Glittering Phalanx)",
+ "traits": [
+  {
+   "n": "Facets of War",
+   "t": "Once Per Battle Round, Start of Battle Round",
+   "text": "Effect: You must use this ability at the start of the battle round. Pick 1 FACET OF WAR ability. That FACET OF WAR ability can be used this battle round but the other two cannot."
+  },
+  {
+   "n": "Shining Company",
+   "kw": [
+    "FACET OF WAR"
+   ],
+   "t": "Passive",
+   "text": "Effect: Subtract 1 from hit rolls for attacks that target friendly units."
+  },
+  {
+   "n": "Power of Hysh",
+   "kw": [
+    "FACET OF WAR"
+   ],
+   "t": "Once Per Turn (Army), Your Hero Phase",
+   "text": "Declare: Pick a friendly unit. Effect: Roll a dice. On a 2+, until the start of your next turn, attacks made by that unit score critical hits on unmodified hit rolls of 5+."
+  },
+  {
+   "n": "Lightning Reactions",
+   "t": "Passive",
+   "text": "Effect: When players are alternating picking units to use a FIGHT ability, when it is your turn to pick a unit, you can pick 2 units instead of 1. Resolve the second FIGHT ability immediately after the first."
+  }
+ ],
+ "regiment": [
+  {
+   "n": "Arcane Prowess",
+   "t": "Passive",
+   "text": "Effect: Add 1 to casting rolls for your general."
+  },
+  {
+   "n": "Heightened Reflexes",
+   "t": "Passive",
+   "text": "Effect: Add 1 to save rolls for friendly units that use a FIGHT ability immediately after another friendly unit because of the 'Lightning Reactions' ability, until the end of the phase."
+  }
+ ],
+ "enh": [
+  {
+   "n": "Overwhelming Heat",
+   "t": "Your Hero Phase",
+   "text": "Declare: Pick a visible enemy unit within 24\" of your general, then make a casting roll of 2D6. Effect: On a 7+, halve the Move characteristic of that unit until the start of your next turn and roll a dice. If the roll equals or exceeds that unit's Save characteristic, inflict D3 mortal damage on it."
+  },
+  {
+   "n": "Protection of Hysh",
+   "t": "Your Hero Phase",
+   "text": "Declare: Pick a visible friendly unit wholly within 12\" of your general to be the target, then make a casting roll of 2D6. Effect: On a 7+, the target has WARD (5+) until the start of your next turn."
+  },
+  {
+   "n": "Waystone",
+   "kw": [
+    "CORE"
+   ],
+   "t": "Your Movement Phase",
+   "text": "Effect: Remove your general from the battlefield and set them up again anywhere on the battlefield more than 6\" from all enemy units."
+  },
+  {
+   "n": "Speed of Hysh",
+   "t": "Your Hero Phase",
+   "text": "Declare: Pick a visible friendly unit wholly within 18\" of your general, then make a casting roll of 2D6. Effect: On a 5+, double the Move characteristic of that unit until the start of your next turn."
+  }
+ ],
+ "units": [
+  {
+   "n": "Scinari Cathallar",
+   "general": true,
+   "models": 1,
+   "mv": 6,
+   "hp": 5,
+   "sv": "6+",
+   "ctl": 2,
+   "kw": [
+    "HERO",
+    "WIZARD",
+    "INFANTRY"
+   ],
+   "weapons": [
+    {
+     "n": "Despairing Touch",
+     "k": "melee",
+     "a": "3",
+     "h": "3+",
+     "w": "4+",
+     "r": "-",
+     "d": "D3",
+     "ab": "-"
+    }
+   ],
+   "abil": [
+    {
+     "n": "Darkness of the Soul",
+     "t": "Your Hero Phase",
+     "text": "Declare: Pick an enemy unit within 12\" of this unit to be the target, then roll a dice. Effect: On a 3+, subtract D6 from the control score of the target unit this turn."
+    }
+   ]
+  },
+  {
+   "n": "Vanari Bladelords",
+   "models": 5,
+   "mv": 6,
+   "hp": 2,
+   "sv": "4+",
+   "ctl": 1,
+   "kw": [
+    "INFANTRY"
+   ],
+   "weapons": [
+    {
+     "n": "Sunmetal Greatblade: Perfect Strike",
+     "k": "melee",
+     "a": "1",
+     "h": "see",
+     "w": "below",
+     "r": "",
+     "d": "",
+     "ab": "-"
+    },
+    {
+     "n": "Sunmetal Greatblade: Flurry of Blows",
+     "k": "melee",
+     "a": "3",
+     "h": "3+",
+     "w": "4+",
+     "r": "1",
+     "d": "1",
+     "ab": "Crit (Mortal), Anti-INFANTRY (+1 Rend)"
+    }
+   ],
+   "abil": [
+    {
+     "n": "Swordmasters",
+     "t": "Passive",
+     "text": "Effect: Each time this unit uses a FIGHT ability, you must pick either the Perfect Strike or Flurry of Blows weapon characteristics for all the attacks it makes with its Sunmetal Greatblade. In addition: Do not use the attack sequence for an attack made with Perfect Strike. Instead, roll a dice. On a 2+, inflict 1 mortal damage on the target unit."
+    },
+    {
+     "n": "Guardians",
+     "t": "Passive",
+     "text": "Effect: While your general is wholly within this unit's combat range, both this unit and your general have WARD (5+)."
+    }
+   ]
+  },
+  {
+   "n": "Vanari Auralan Sentinels",
+   "models": 5,
+   "count_units": 2,
+   "reinforcement": true,
+   "mv": 6,
+   "hp": 1,
+   "sv": "5+",
+   "ctl": 1,
+   "kw": [
+    "INFANTRY",
+    "REINFORCEMENTS"
+   ],
+   "weapons": [
+    {
+     "n": "Auralan Bow",
+     "k": "ranged",
+     "rng": "18\"",
+     "a": "2",
+     "h": "3+",
+     "w": "4+",
+     "r": "1",
+     "d": "1",
+     "ab": "Crit (Auto-wound)"
+    },
+    {
+     "n": "Vanari Dagger",
+     "k": "melee",
+     "a": "1",
+     "h": "3+",
+     "w": "4+",
+     "r": "-",
+     "d": "1",
+     "ab": "-"
+    }
+   ],
+   "abil": [
+    {
+     "n": "Lofted Shots",
+     "t": "Your Shooting Phase",
+     "text": "Effect: Until the end of the phase, add 6\" to the Range characteristic of this unit's Auralan Bows but subtract 1 from hit rolls for this unit's shooting attacks."
+    }
+   ]
+  },
+  {
+   "n": "Vanari Auralan Wardens",
+   "models": 10,
+   "reinforcement": true,
+   "mv": 6,
+   "hp": 1,
+   "sv": "4+",
+   "ctl": 1,
+   "kw": [
+    "INFANTRY",
+    "REINFORCEMENTS"
+   ],
+   "weapons": [
+    {
+     "n": "Warden's Pike",
+     "k": "melee",
+     "a": "2",
+     "h": "3+",
+     "w": "4+",
+     "r": "-",
+     "d": "1",
+     "ab": "Crit (Mortal), Anti-charge (+1 Rend)"
+    }
+   ],
+   "abil": [
+    {
+     "n": "Moonfire Flask",
+     "t": "Once Per Battle, Any Combat Phase",
+     "text": "Declare: Pick an enemy unit in combat with this unit and that charged this turn to be the target, then roll a dice. Effect: On a 2+, inflict D3 mortal damage on the target."
+    }
+   ]
+  }
+ ],
+ "errata": "Abril 2026 aplicada"
+}

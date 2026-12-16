@@ -1,25 +1,227 @@
-{"page":7,"faction":"Daughters of Khaine","name":"Heartflayers Troupe","source":"LuckyGoat Cheat Sheets 16-mar-2026 pg7 (errata abril 2026 pendiente: Heartflayer)",
-"traits":[{"n":"Blood Rites","t":"Start of each battle round","text":"At the start of each battle round, all friendly units gain the Blood Rites passive ability that corresponds to the current battle round number (units keep all Blood Rites abilities gained in previous battle rounds). Round 1: QUICKENING BLOODLUST - Add 1 to run rolls for this unit. Round 2: HEADLONG FURY - Add 1 to charge rolls for this unit. Round 3: ZEALOT'S RAGE - Add 1 to hit rolls for combat attacks made by this unit. Round 4: SLAUGHTERER'S STRENGTH - Add 1 to wound rolls for combat attacks made by this unit."}],
-"regiment":[
-{"n":"Murderous Epiphany","t":"Once Per Battle, Your Hero Phase","text":"Effect: All friendly units gain the Blood Rites passive ability they would have gained at the start of the next battle round (they keep this ability for the rest of the battle, but they do not gain it for a second time at the start of the next battle round)."},
-{"n":"Blessing of Khaine","t":"Any Combat Phase","text":"Declare: Pick a friendly unit wholly within 12\" of your general. You cannot pick your general. Effect: Add 1 to ward rolls for that unit this phase."}],
-"enh":[
-{"n":"Bathed in Blood","t":"Passive","text":"Effect: Each time a model is slain by your general, Heal (1) your general."},
-{"n":"Fuelled by Revenge","t":"Passive","text":"Effect: Add 1 to the Rend characteristic of melee weapons used by friendly Blood Stalkers units while they are wholly within 12\" of your general."},
-{"n":"Flask of Shademist","t":"Once Per Battle, Any Combat Phase","text":"Effect: Until the end of the phase, subtract 1 from hit rolls for attacks that target friendly units while they are wholly within 12\" of your general."},
-{"n":"Zealous Orator","t":"Your Hero Phase","text":"Declare: Pick a friendly unit wholly within 9\" of your general that is not in combat. Roll a dice for each slain model from that unit. Effect: For each 5+, you can return 1 slain model to that unit."}],
-"units":[
-{"n":"Melusai Ironscale","general":true,"models":1,"mv":8,"hp":6,"sv":"5+","ctl":2,"ward":"6+","kw":["HERO","INFANTRY"],
- "weapons":[{"n":"Keldrisaith (ranged)","k":"ranged","rng":"12\"","a":"2","h":"3+","w":"3+","r":"1","d":"D3","ab":"-"},{"n":"Keldrisaith (melee)","k":"melee","a":"6","h":"3+","w":"4+","r":"1","d":"2","ab":"-"}],
- "abil":[{"n":"All-out Slaughter","t":"Your Hero Phase","text":"Declare: Pick a friendly unit wholly within 12\" of this unit to be the target. You cannot pick this unit. Effect: Add 1 to the Attacks characteristic of the target's melee weapons for the rest of the turn."},
- {"n":"Turned to Crystal","t":"End of Any Turn","text":"Declare: Pick an enemy unit within 1\" of this unit to be the target and roll a dice. Effect: On a 2+, inflict 1 mortal damage on the target."}]},
-{"n":"Blood Stalkers","models":5,"mv":8,"hp":2,"sv":"5+","ctl":1,"ward":"6+","kw":["INFANTRY"],
- "weapons":[{"n":"Heartseeker Bow","k":"ranged","rng":"18\"","a":"3","h":"3+","w":"4+","r":"1","d":"1","ab":"Crit (Auto-wound)"},{"n":"Scianlar","k":"melee","a":"2","h":"3+","w":"4+","r":"-","d":"1","ab":"-"}],
- "abil":[{"n":"Heartseekers","t":"Passive","text":"Effect: Shooting attacks made by this unit score critical hits on unmodified hit rolls of 5+ if this unit did not use a MOVE ability in the same turn."}]},
-{"n":"Doomfire Warlocks","models":5,"reinforcement":true,"mv":14,"hp":3,"sv":"5+","ctl":1,"ward":"6+","kw":["CAVALRY","REINFORCEMENT"],
- "weapons":[{"n":"Doomfire Crossbow","k":"ranged","rng":"10\"","a":"2","h":"3+","w":"4+","r":"-","d":"1","ab":"-"},{"n":"Cursed Scimitar","k":"melee","a":"2","h":"3+","w":"4+","r":"1","d":"1","ab":"-"},{"n":"Dark Steed's Vicious Bite","k":"melee","a":"2","h":"5+","w":"3+","r":"-","d":"1","ab":"Companion"}],
- "abil":[{"n":"Doomfire","t":"Your Hero Phase","text":"Declare: Pick a visible enemy unit within 12\" of this unit to be the target, then make a casting roll of 2D6. Effect: On a 6+, inflict D3 mortal damage on the target."}]},
-{"n":"Witch Aelves","models":5,"count_units":2,"reinforcement":true,"mv":6,"hp":1,"sv":"6+","ctl":1,"ward":"6+","kw":["INFANTRY","REINFORCEMENT"],
- "weapons":[{"n":"Paired Sciansá","k":"melee","a":"3","h":"3+","w":"4+","r":"-","d":"1","ab":"Crit (Auto-wound)"}],
- "abil":[{"n":"Frenzied Fervour","t":"Passive","text":"Effect: Add 1 to the Rend characteristic of this unit's melee weapons if it charged in the same turn."}]}
-]}
+{
+ "page": 7,
+ "faction": "Daughters of Khaine",
+ "name": "Heartflayers Troupe",
+ "source": "LuckyGoat Cheat Sheets 16-mar-2026 pg7 (errata abril 2026 pendiente: Heartflayer)",
+ "traits": [
+  {
+   "n": "Blood Rites",
+   "t": "Start of each battle round",
+   "text": "At the start of each battle round, all friendly units gain the Blood Rites passive ability that corresponds to the current battle round number (units keep all Blood Rites abilities gained in previous battle rounds). Round 1: QUICKENING BLOODLUST - Add 1 to run rolls for this unit. Round 2: HEADLONG FURY - Add 1 to charge rolls for this unit. Round 3: ZEALOT'S RAGE - Add 1 to hit rolls for combat attacks made by this unit. Round 4: SLAUGHTERER'S STRENGTH - Add 1 to wound rolls for combat attacks made by this unit."
+  }
+ ],
+ "regiment": [
+  {
+   "n": "Murderous Epiphany",
+   "t": "Once Per Battle, Your Hero Phase",
+   "text": "Effect: All friendly units gain the Blood Rites passive ability they would have gained at the start of the next battle round (they keep this ability for the rest of the battle, but they do not gain it for a second time at the start of the next battle round)."
+  },
+  {
+   "n": "Blessing of Khaine",
+   "t": "Any Combat Phase",
+   "text": "Declare: Pick a friendly unit wholly within 12\" of your general. You cannot pick your general. Effect: Add 1 to ward rolls for that unit this phase."
+  }
+ ],
+ "enh": [
+  {
+   "n": "Bathed in Blood",
+   "t": "Passive",
+   "text": "Effect: Each time a model is slain by your general, Heal (1) your general."
+  },
+  {
+   "n": "Fuelled by Revenge",
+   "t": "Passive",
+   "text": "Effect: Add 1 to the Rend characteristic of melee weapons used by friendly Blood Stalkers units while they are wholly within 12\" of your general."
+  },
+  {
+   "n": "Flask of Shademist",
+   "t": "Once Per Battle, Any Combat Phase",
+   "text": "Effect: Until the end of the phase, subtract 1 from hit rolls for attacks that target friendly units while they are wholly within 12\" of your general."
+  },
+  {
+   "n": "Zealous Orator",
+   "t": "Your Hero Phase",
+   "text": "Declare: Pick a friendly unit wholly within 9\" of your general that is not in combat. Roll a dice for each slain model from that unit. Effect: For each 5+, you can return 1 slain model to that unit."
+  }
+ ],
+ "units": [
+  {
+   "n": "Melusai Ironscale",
+   "general": true,
+   "models": 1,
+   "mv": 8,
+   "hp": 6,
+   "sv": "5+",
+   "ctl": 2,
+   "ward": "6+",
+   "kw": [
+    "HERO",
+    "INFANTRY"
+   ],
+   "weapons": [
+    {
+     "n": "Keldrisaith (ranged)",
+     "k": "ranged",
+     "rng": "12\"",
+     "a": "2",
+     "h": "3+",
+     "w": "3+",
+     "r": "1",
+     "d": "D3",
+     "ab": "-"
+    },
+    {
+     "n": "Keldrisaith (melee)",
+     "k": "melee",
+     "a": "6",
+     "h": "3+",
+     "w": "4+",
+     "r": "1",
+     "d": "2",
+     "ab": "-"
+    }
+   ],
+   "abil": [
+    {
+     "n": "All-out Slaughter",
+     "t": "Your Hero Phase",
+     "text": "Declare: Pick a friendly unit wholly within 12\" of this unit to be the target. You cannot pick this unit. Effect: Add 1 to the Attacks characteristic of the target's melee weapons for the rest of the turn."
+    },
+    {
+     "n": "Turned to Crystal",
+     "t": "End of Any Turn",
+     "text": "Declare: Pick an enemy unit within 1\" of this unit to be the target and roll a dice. Effect: On a 2+, inflict 1 mortal damage on the target."
+    }
+   ]
+  },
+  {
+   "n": "Blood Stalkers",
+   "models": 5,
+   "mv": 8,
+   "hp": 2,
+   "sv": "5+",
+   "ctl": 1,
+   "ward": "6+",
+   "kw": [
+    "INFANTRY"
+   ],
+   "weapons": [
+    {
+     "n": "Heartseeker Bow",
+     "k": "ranged",
+     "rng": "18\"",
+     "a": "3",
+     "h": "3+",
+     "w": "4+",
+     "r": "1",
+     "d": "1",
+     "ab": "Crit (Auto-wound)"
+    },
+    {
+     "n": "Scianlar",
+     "k": "melee",
+     "a": "2",
+     "h": "3+",
+     "w": "4+",
+     "r": "-",
+     "d": "1",
+     "ab": "-"
+    }
+   ],
+   "abil": [
+    {
+     "n": "Heartseekers",
+     "t": "Passive",
+     "text": "Effect: Shooting attacks made by this unit score critical hits on unmodified hit rolls of 5+ if this unit did not use a MOVE ability in the same turn."
+    }
+   ]
+  },
+  {
+   "n": "Doomfire Warlocks",
+   "models": 5,
+   "mv": 14,
+   "hp": 3,
+   "sv": "5+",
+   "ctl": 1,
+   "ward": "6+",
+   "kw": [
+    "CAVALRY"
+   ],
+   "weapons": [
+    {
+     "n": "Doomfire Crossbow",
+     "k": "ranged",
+     "rng": "10\"",
+     "a": "2",
+     "h": "3+",
+     "w": "4+",
+     "r": "-",
+     "d": "1",
+     "ab": "-"
+    },
+    {
+     "n": "Cursed Scimitar",
+     "k": "melee",
+     "a": "2",
+     "h": "3+",
+     "w": "4+",
+     "r": "1",
+     "d": "1",
+     "ab": "-"
+    },
+    {
+     "n": "Dark Steed's Vicious Bite",
+     "k": "melee",
+     "a": "2",
+     "h": "5+",
+     "w": "3+",
+     "r": "-",
+     "d": "1",
+     "ab": "Companion"
+    }
+   ],
+   "abil": [
+    {
+     "n": "Doomfire",
+     "t": "Your Hero Phase",
+     "text": "Declare: Pick a visible enemy unit within 12\" of this unit to be the target, then make a casting roll of 2D6. Effect: On a 6+, inflict D3 mortal damage on the target."
+    }
+   ]
+  },
+  {
+   "n": "Witch Aelves",
+   "models": 5,
+   "count_units": 2,
+   "reinforcement": true,
+   "mv": 6,
+   "hp": 1,
+   "sv": "6+",
+   "ctl": 1,
+   "ward": "6+",
+   "kw": [
+    "INFANTRY",
+    "REINFORCEMENT"
+   ],
+   "weapons": [
+    {
+     "n": "Paired Sciansá",
+     "k": "melee",
+     "a": "3",
+     "h": "3+",
+     "w": "4+",
+     "r": "-",
+     "d": "1",
+     "ab": "Crit (Auto-wound)"
+    }
+   ],
+   "abil": [
+    {
+     "n": "Frenzied Fervour",
+     "t": "Passive",
+     "text": "Effect: Add 1 to the Rend characteristic of this unit's melee weapons if it charged in the same turn."
+    }
+   ]
+  }
+ ],
+ "errata": "Abril 2026 aplicada"
+}

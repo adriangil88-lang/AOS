@@ -1,28 +1,199 @@
-{"page":3,"faction":"Blades of Khorne","name":"Bloodbound Gore Pilgrims","source":"LuckyGoat Cheat Sheets 16-mar-2026 pg3 (transcrito a mano de la imagen)",
-"traits":[
-{"n":"The Blood Tithe","t":"Passive","text":"Each time a unit is destroyed during the battle, you receive 1 blood tithe point."},
-{"n":"Heads Must Roll","t":"Once Per Turn, Any Hero Phase","text":"Declare: Spend 3 blood tithe points and pick up to 3 friendly units. Effect: Add 1 to the Rend characteristic of those units' melee weapons until the start of your next turn."},
-{"n":"Murderlust","t":"Once Per Turn, Any Hero Phase","text":"Declare: Spend 1 blood tithe points and pick up to D3 friendly units. Effect: Each of those units can move D6\" (roll for each)."}],
-"regiment":[
-{"n":"Favoured of Khorne","t":"Once Per Turn, Start of Your Turn","text":"Effect: Roll a dice. On a 2+, you receive 1 blood tithe point."},
-{"n":"Blood-woken Runes","t":"Passive","text":"Effect: Friendly units have WARD (5+) if they have used a FIGHT ability in the same phase."}],
-"enh":[
-{"n":"Resanguination","t":"Your Hero Phase","text":"Declare: Pick a visible friendly unit wholly within 16\" of your general, then make a chanting roll of D6. Effect: On a 3+, Heal (D3) that unit."},
-{"n":"The Crimson Plate","t":"Passive","text":"Effect: Your general has WARD (5+)."},
-{"n":"Headhunter","t":"Any Combat Phase","text":"Declare: Pick an enemy HERO in combat with your general. Effect: Your general has STRIKE-FIRST this phase, but all attacks made by them this phase must target that enemy HERO."},
-{"n":"Unholy Flames","t":"Your Hero Phase","text":"Declare: Pick a visible friendly unit wholly within 16\" of your general, then make a chanting roll of D6. Effect: On a 4+, add 1 to the Rend characteristic of that unit's melee weapons until the start of your next turn."}],
-"units":[
-{"n":"Slaughterpriest","general":true,"models":1,"mv":5,"hp":6,"sv":"5+","ctl":2,"kw":["HERO","PRIEST","INFANTRY"],
- "weapons":[{"n":"Hackblade and Wrath-hammer","k":"melee","a":"4","h":"3+","w":"3+","r":"1","d":"2","ab":""}],
- "abil":[{"n":"Blood Boil","t":"Your Hero Phase","text":"Declare: Pick a visible enemy unit within 16\" of this unit to be the target, then make a chanting roll of D6. Effect: On a 4+, inflict D3 mortal damage on the target."},
- {"n":"Blood Sacrifice","t":"Your Hero Phase","text":"Declare: Pick a friendly unit within this unit's combat range to be the target. Effect: Roll a dice. On a 2+, inflict D3 mortal damage on the target and you gain 1 blood tithe point."}]},
-{"n":"Mighty Skullcrushers","models":3,"mv":8,"hp":5,"sv":"2+","ctl":2,"kw":["CAVALRY"],
- "weapons":[{"n":"Bloodglaive","k":"melee","a":"3","h":"3+","w":"3+","r":"1","d":"1","ab":"Charge (+1 Damage)"},{"n":"Juggernaut's Brazen Hooves","k":"melee","a":"2","h":"4+","w":"3+","r":"1","d":"D3","ab":"Companion"}],
- "abil":[{"n":"Brass Stampede","t":"Your Charge Phase","text":"Declare: If this unit charged this phase, pick an enemy unit within 1\" of it to be the target, then roll a dice. Effect: On a 2+, inflict 1 mortal damage on the target."}]},
-{"n":"Blood Warriors","models":5,"count_units":2,"mv":5,"hp":2,"sv":"3+","ctl":1,"kw":["INFANTRY"],
- "weapons":[{"n":"Goreaxe and Gorefist","k":"melee","a":"3","h":"4+","w":"3+","r":"1","d":"1","ab":""}],
- "abil":[{"n":"No Respite","t":"Passive","text":"Effect: Each time a model in this unit is slain, you can pick an enemy unit in combat with this unit and roll a dice. On a 4+, inflict 1 mortal damage on that enemy unit."}]},
-{"n":"Bloodreavers","models":10,"reinforcement":true,"mv":5,"hp":1,"sv":"6+","ctl":1,"kw":["INFANTRY","REINFORCEMENT"],
- "weapons":[{"n":"Reaver Blades","k":"melee","a":"2","h":"4+","w":"3+","r":"-","d":"1","ab":""}],
- "abil":[{"n":"Frenzied Devotion","t":"End of Any Turn","text":"Effect: If this unit is within 8\" of your general, you can return D3 slain models to this unit."}]}
-]}
+{
+ "page": 3,
+ "faction": "Blades of Khorne",
+ "name": "Bloodbound Gore Pilgrims",
+ "source": "LuckyGoat Cheat Sheets 16-mar-2026 pg3 (transcrito a mano de la imagen)",
+ "traits": [
+  {
+   "n": "The Blood Tithe",
+   "t": "Passive",
+   "text": "Each time a unit is destroyed during the battle, you receive 1 blood tithe point."
+  },
+  {
+   "n": "Heads Must Roll",
+   "t": "Once Per Turn, Any Hero Phase",
+   "text": "Declare: Spend 3 blood tithe points and pick up to 3 friendly units. Effect: Add 1 to the Rend characteristic of those units' melee weapons until the start of your next turn."
+  },
+  {
+   "n": "Murderlust",
+   "t": "Once Per Turn, Any Hero Phase",
+   "text": "Declare: Spend 1 blood tithe points and pick up to D3 friendly units. Effect: Each of those units can move D6\" (roll for each)."
+  }
+ ],
+ "regiment": [
+  {
+   "n": "Favoured of Khorne",
+   "t": "Once Per Turn, Start of Your Turn",
+   "text": "Effect: Roll a dice. On a 2+, you receive 1 blood tithe point."
+  },
+  {
+   "n": "Blood-woken Runes",
+   "t": "Passive",
+   "text": "Effect: Friendly units have WARD (5+) if they have used a FIGHT ability in the same phase."
+  }
+ ],
+ "enh": [
+  {
+   "n": "Resanguination",
+   "t": "Your Hero Phase",
+   "text": "Declare: Pick a visible friendly unit wholly within 16\" of your general, then make a chanting roll of D6. Effect: On a 3+, Heal (D3) that unit."
+  },
+  {
+   "n": "The Crimson Plate",
+   "t": "Passive",
+   "text": "Effect: Your general has WARD (5+)."
+  },
+  {
+   "n": "Headhunter",
+   "t": "Any Combat Phase",
+   "text": "Declare: Pick an enemy HERO in combat with your general. Effect: Your general has STRIKE-FIRST this phase, but all attacks made by them this phase must target that enemy HERO."
+  },
+  {
+   "n": "Unholy Flames",
+   "t": "Your Hero Phase",
+   "text": "Declare: Pick a visible friendly unit wholly within 16\" of your general, then make a chanting roll of D6. Effect: On a 4+, add 1 to the Rend characteristic of that unit's melee weapons until the start of your next turn."
+  }
+ ],
+ "units": [
+  {
+   "n": "Slaughterpriest",
+   "general": true,
+   "models": 1,
+   "mv": 5,
+   "hp": 6,
+   "sv": "5+",
+   "ctl": 2,
+   "kw": [
+    "HERO",
+    "PRIEST",
+    "INFANTRY"
+   ],
+   "weapons": [
+    {
+     "n": "Hackblade and Wrath-hammer",
+     "k": "melee",
+     "a": "4",
+     "h": "3+",
+     "w": "3+",
+     "r": "1",
+     "d": "2",
+     "ab": ""
+    }
+   ],
+   "abil": [
+    {
+     "n": "Blood Boil",
+     "t": "Your Hero Phase",
+     "text": "Declare: Pick a visible enemy unit within 16\" of this unit to be the target, then make a chanting roll of D6. Effect: On a 4+, inflict D3 mortal damage on the target."
+    },
+    {
+     "n": "Blood Sacrifice",
+     "t": "Your Hero Phase",
+     "text": "Declare: Pick a friendly unit within this unit's combat range to be the target. Effect: Roll a dice. On a 2+, inflict D3 mortal damage on the target and you gain 1 blood tithe point."
+    }
+   ]
+  },
+  {
+   "n": "Mighty Skullcrushers",
+   "models": 3,
+   "mv": 8,
+   "hp": 5,
+   "sv": "2+",
+   "ctl": 2,
+   "kw": [
+    "CAVALRY"
+   ],
+   "weapons": [
+    {
+     "n": "Bloodglaive",
+     "k": "melee",
+     "a": "3",
+     "h": "3+",
+     "w": "3+",
+     "r": "1",
+     "d": "1",
+     "ab": "Charge (+1 Damage)"
+    },
+    {
+     "n": "Juggernaut's Brazen Hooves",
+     "k": "melee",
+     "a": "2",
+     "h": "4+",
+     "w": "3+",
+     "r": "1",
+     "d": "D3",
+     "ab": "Companion"
+    }
+   ],
+   "abil": [
+    {
+     "n": "Brass Stampede",
+     "t": "Your Charge Phase",
+     "text": "Declare: If this unit charged this phase, pick an enemy unit within 1\" of it to be the target, then roll a dice. Effect: On a 2+, inflict 1 mortal damage on the target."
+    }
+   ]
+  },
+  {
+   "n": "Blood Warriors",
+   "models": 5,
+   "count_units": 2,
+   "mv": 5,
+   "hp": 2,
+   "sv": "3+",
+   "ctl": 1,
+   "kw": [
+    "INFANTRY"
+   ],
+   "weapons": [
+    {
+     "n": "Goreaxe and Gorefist",
+     "k": "melee",
+     "a": "3",
+     "h": "4+",
+     "w": "3+",
+     "r": "1",
+     "d": "1",
+     "ab": ""
+    }
+   ],
+   "abil": [
+    {
+     "n": "No Respite",
+     "t": "Passive",
+     "text": "Effect: Each time a model in this unit is slain, you can pick an enemy unit in combat with this unit and roll a dice. On a 4+, inflict 1 mortal damage on that enemy unit."
+    }
+   ]
+  },
+  {
+   "n": "Bloodreavers",
+   "models": 10,
+   "mv": 5,
+   "hp": 1,
+   "sv": "6+",
+   "ctl": 1,
+   "kw": [
+    "INFANTRY"
+   ],
+   "weapons": [
+    {
+     "n": "Reaver Blades",
+     "k": "melee",
+     "a": "2",
+     "h": "4+",
+     "w": "3+",
+     "r": "-",
+     "d": "1",
+     "ab": ""
+    }
+   ],
+   "abil": [
+    {
+     "n": "Frenzied Devotion",
+     "t": "End of Any Turn",
+     "text": "Effect: If this unit is within 8\" of your general, you can return D3 slain models to this unit."
+    }
+   ]
+  }
+ ],
+ "errata": "Abril 2026 aplicada"
+}

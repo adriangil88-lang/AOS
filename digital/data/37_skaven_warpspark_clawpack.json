@@ -1,26 +1,225 @@
-{"page":37,"faction":"Skaven","name":"Warpspark Clawpack","source":"LuckyGoat Cheat Sheets 16-mar-2026 pg37",
-"traits":[{"n":"Always Three Clawsteps Ahead","t":"Once Per Phase, Enemy Movement Phase","text":"Declare: Pick a friendly unit that is not in combat. Effect: That unit can use the 'Normal Move' ability as if it were your movement phase."}],
-"regiment":[
-{"n":"Warpstone-laced Armour","t":"Once Per Battle, Reaction","text":"Reaction: Opponent declared an ATTACK ability and targeted your Stormfiends unit. Used By: Your Stormfiends unit. Effect: Your Stormfiends unit has WARD (4+) this phase."},
-{"n":"Endless Swarm of Rats","t":"Passive","text":"Effect: When a friendly Clanrats unit uses its 'Seething Swarm' ability, you can return D6 slain models to that unit instead of D3."}],
-"enh":[
-{"n":"Skilled Manipulator","t":"Passive","text":"Effect: Your general has WARD (4+) while they are within 1\" of any friendly Clanrats unit."},
-{"n":"Skitterleap","t":"Your Hero Phase","text":"Declare: Make a casting roll of 2D6. Effect: On a 6+, remove your general from the battlefield and set them up again on the battlefield more than 6\" from all enemy units. They cannot use MOVE abilities in the following movement phase."},
-{"n":"Cage Warp of Lightning","t":"Once Per Battle, Any Combat Phase","text":"Declare: Pick a visible enemy unit within 6\" of your general and roll a dice. Effect: On a 2+, the enemy unit has STRIKE-LAST this phase. On a 1, inflict 1 mortal damage on your general."},
-{"n":"Scurry Away","t":"Any Combat Phase","text":"Effect: Roll a dice. On a 3+, this unit can immediately use the 'Retreat' ability as if it were your movement phase. If it does so, no mortal damage is inflicted on it."}],
-"units":[
-{"n":"Grey Seer","general":true,"models":1,"mv":6,"hp":5,"sv":"6+","ctl":2,"kw":["HERO","WIZARD","INFANTRY"],
- "weapons":[{"n":"Warpstone Staff","k":"melee","a":"3","h":"4+","w":"4+","r":"1","d":"D3","ab":"-"}],
- "abil":[
- {"n":"Will of the Horned Rat","t":"Your Hero Phase","text":"Declare: Pick a friendly unit wholly within 13\" of this unit to be the target, then roll a dice. Effect: On a 3+, add the roll to the target's control score until the start of your next turn."},
- {"n":"Wither","t":"Your Hero Phase","text":"Declare: Pick a visible enemy unit wholly within 13\" of this unit to be the target, then make a casting roll of 2D6. Effect: On a 6+, inflict D3 mortal damage on the target."}]},
-{"n":"Stormfiends","models":3,"mv":6,"hp":6,"sv":"4+","ctl":2,"kw":["INFANTRY"],
- "weapons":[{"n":"Ratling Cannons","k":"ranged","rng":"15\"","a":"3D6","h":"4+","w":"3+","r":"1","d":"1","ab":"-"},{"n":"Windlaunchers","k":"ranged","rng":"15\"","a":"3","h":"4+","w":"3+","r":"2","d":"D3","ab":"-"},{"n":"Shock Gauntlets","k":"melee","a":"4","h":"4+","w":"2+","r":"1","d":"2","ab":"-"},{"n":"Clubbing Blows","k":"melee","a":"4","h":"4+","w":"2+","r":"-","d":"2","ab":"-"}],
- "abil":[{"n":"Shock Gauntlets","t":"Passive","text":"Effect: Each time an attack made with this unit's Shock Gauntlets scores a critical hit, that attack scores D6 hits instead of 1 (make a wound roll for each hit)."}]},
-{"n":"Warp Lightning Cannon","models":1,"mv":3,"hp":8,"sv":"4+","ctl":2,"kw":["WAR MACHINE"],
- "weapons":[{"n":"Warp Lightning Blast","k":"ranged","rng":"20\"","a":"2D6","h":"4+","w":"-","r":"-","d":"-","ab":"-","nota":"Wound/Rend/Damage: See Warp Lightning Blast ability"},{"n":"Crew's Teeth and Knives","k":"melee","a":"D6","h":"4+","w":"5+","r":"-","d":"1","ab":"-"}],
- "abil":[{"n":"Warp Lightning Blast","t":"Passive","text":"Effect: Each attack made with this weapon in a single phase must target the same enemy unit. Each hit inflicts 1 mortal damage on the target and the attack sequence ends."}]},
-{"n":"Clanrats","models":10,"count_units":2,"reinforcement":true,"mv":6,"hp":1,"sv":"5+","ctl":1,"kw":["INFANTRY","REINFORCEMENTS"],
- "weapons":[{"n":"Rusty Blade","k":"melee","a":"2","h":"4+","w":"5+","r":"-","d":"1","ab":"-"}],
- "abil":[{"n":"Seething Swarm","t":"End of Any Turn","text":"Effect: You can return D3 slain models to this unit."}]}
-]}
+{
+ "page": 37,
+ "faction": "Skaven",
+ "name": "Warpspark Clawpack",
+ "source": "LuckyGoat Cheat Sheets 16-mar-2026 pg37",
+ "traits": [
+  {
+   "n": "Always Three Clawsteps Ahead",
+   "t": "Once Per Phase, Enemy Movement Phase",
+   "text": "Declare: Pick a friendly unit that is not in combat. Effect: That unit can use the 'Normal Move' ability as if it were your movement phase."
+  }
+ ],
+ "regiment": [
+  {
+   "n": "Warpstone-laced Armour",
+   "t": "Once Per Battle, Reaction",
+   "text": "Reaction: Opponent declared an ATTACK ability and targeted your Stormfiends unit. Used By: Your Stormfiends unit. Effect: Your Stormfiends unit has WARD (5+) for the rest of the turn."
+  },
+  {
+   "n": "Endless Swarm of Rats",
+   "t": "Passive",
+   "text": "Effect: When a friendly Clanrats unit uses its 'Seething Swarm' ability, you can return D6 slain models to that unit instead of D3."
+  }
+ ],
+ "enh": [
+  {
+   "n": "Skilled Manipulator",
+   "t": "Passive",
+   "text": "Effect: Your general has WARD (4+) while they are within 1\" of any friendly Clanrats unit."
+  },
+  {
+   "n": "Skitterleap",
+   "t": "Your Hero Phase",
+   "text": "Declare: Make a casting roll of 2D6. Effect: On a 6+, remove your general from the battlefield and set them up again on the battlefield more than 6\" from all enemy units. They cannot use MOVE abilities in the following movement phase."
+  },
+  {
+   "n": "Cage Warp of Lightning",
+   "t": "Once Per Battle, Any Combat Phase",
+   "text": "Declare: Pick a visible enemy unit within 6\" of your general and roll a dice. Effect: On a 2+, the enemy unit has STRIKE-LAST this phase. On a 1, inflict 1 mortal damage on your general."
+  },
+  {
+   "n": "Scurry Away",
+   "t": "Any Combat Phase",
+   "text": "Effect: Roll a dice. On a 3+, this unit can immediately use the 'Retreat' ability as if it were your movement phase. If it does so, no mortal damage is inflicted on it."
+  }
+ ],
+ "units": [
+  {
+   "n": "Grey Seer",
+   "general": true,
+   "models": 1,
+   "mv": 6,
+   "hp": 5,
+   "sv": "6+",
+   "ctl": 2,
+   "kw": [
+    "HERO",
+    "WIZARD",
+    "INFANTRY"
+   ],
+   "weapons": [
+    {
+     "n": "Warpstone Staff",
+     "k": "melee",
+     "a": "3",
+     "h": "4+",
+     "w": "4+",
+     "r": "1",
+     "d": "D3",
+     "ab": "-"
+    }
+   ],
+   "abil": [
+    {
+     "n": "Will of the Horned Rat",
+     "t": "Your Hero Phase",
+     "text": "Declare: Pick a friendly unit wholly within 13\" of this unit to be the target, then roll a dice. Effect: On a 3+, add the roll to the target's control score until the start of your next turn."
+    },
+    {
+     "n": "Wither",
+     "t": "Your Hero Phase",
+     "text": "Declare: Pick a visible enemy unit wholly within 13\" of this unit to be the target, then make a casting roll of 2D6. Effect: On a 6+, inflict D3 mortal damage on the target."
+    }
+   ]
+  },
+  {
+   "n": "Stormfiends",
+   "models": 3,
+   "mv": 6,
+   "hp": 6,
+   "sv": "4+",
+   "ctl": 2,
+   "kw": [
+    "INFANTRY"
+   ],
+   "weapons": [
+    {
+     "n": "Ratling Cannons",
+     "k": "ranged",
+     "rng": "15\"",
+     "a": "3D6",
+     "h": "4+",
+     "w": "3+",
+     "r": "1",
+     "d": "1",
+     "ab": "-"
+    },
+    {
+     "n": "Windlaunchers",
+     "k": "ranged",
+     "rng": "15\"",
+     "a": "3",
+     "h": "4+",
+     "w": "3+",
+     "r": "2",
+     "d": "D3",
+     "ab": "-"
+    },
+    {
+     "n": "Shock Gauntlets",
+     "k": "melee",
+     "a": "4",
+     "h": "4+",
+     "w": "2+",
+     "r": "1",
+     "d": "2",
+     "ab": "-"
+    },
+    {
+     "n": "Clubbing Blows",
+     "k": "melee",
+     "a": "4",
+     "h": "4+",
+     "w": "2+",
+     "r": "-",
+     "d": "2",
+     "ab": "-"
+    }
+   ],
+   "abil": [
+    {
+     "n": "Shock Gauntlets",
+     "t": "Passive",
+     "text": "Effect: Each time an attack made with this unit's Shock Gauntlets scores a critical hit, that attack scores D6 hits instead of 1 (make a wound roll for each hit)."
+    }
+   ]
+  },
+  {
+   "n": "Warp Lightning Cannon",
+   "models": 1,
+   "mv": 3,
+   "hp": 8,
+   "sv": "4+",
+   "ctl": 2,
+   "kw": [
+    "WAR MACHINE"
+   ],
+   "weapons": [
+    {
+     "n": "Warp Lightning Blast",
+     "k": "ranged",
+     "rng": "20\"",
+     "a": "2D6",
+     "h": "4+",
+     "w": "-",
+     "r": "-",
+     "d": "-",
+     "ab": "-",
+     "nota": "Wound/Rend/Damage: See Warp Lightning Blast ability"
+    },
+    {
+     "n": "Crew's Teeth and Knives",
+     "k": "melee",
+     "a": "D6",
+     "h": "4+",
+     "w": "5+",
+     "r": "-",
+     "d": "1",
+     "ab": "-"
+    }
+   ],
+   "abil": [
+    {
+     "n": "Warp Lightning Blast",
+     "t": "Passive",
+     "text": "Effect: Each attack made with this weapon in a single phase must target the same enemy unit. Each hit inflicts 1 mortal damage on the target and the attack sequence ends."
+    }
+   ]
+  },
+  {
+   "n": "Clanrats",
+   "models": 10,
+   "count_units": 2,
+   "reinforcement": true,
+   "mv": 6,
+   "hp": 1,
+   "sv": "5+",
+   "ctl": 1,
+   "kw": [
+    "INFANTRY",
+    "REINFORCEMENTS"
+   ],
+   "weapons": [
+    {
+     "n": "Rusty Blade",
+     "k": "melee",
+     "a": "2",
+     "h": "4+",
+     "w": "5+",
+     "r": "-",
+     "d": "1",
+     "ab": "-"
+    }
+   ],
+   "abil": [
+    {
+     "n": "Seething Swarm",
+     "t": "End of Any Turn",
+     "text": "Effect: You can return D3 slain models to this unit."
+    }
+   ]
+  }
+ ],
+ "errata": "Abril 2026 aplicada"
+}

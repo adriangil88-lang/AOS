@@ -51,3 +51,4 @@ Hechas: 03-42
 Hechas: 03-43
 Hechas: 03-44
 Hechas: 03-45 (COMPLETO: 43 ejércitos)
+Erratas abril 2026 aplicadas a data/*.json (script tools/apply_errata.py). Pendiente: Dolorum Survivor's Grief + Monument of Living Bone en cartas; mapas despliegue; motor.

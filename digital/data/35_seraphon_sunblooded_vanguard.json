@@ -1,32 +1,256 @@
-{"page":35,"faction":"Seraphon","name":"Sunblooded Vanguard","source":"LuckyGoat Cheat Sheets 16-mar-2026 pg35",
-"traits":[
-{"n":"Vengeance of Azyr","t":"Once Per Turn (Army), End of Any Turn","text":"Declare: Pick each enemy unit in combat with a friendly SAURUS unit to be the targets. Effect: Roll a dice for each target. On a 4+, inflict 1 mortal damage on the target."},
-{"n":"Hidden Hunters","t":"Setup","text":"Your 2 Hunters of Huanchi units and the Spawn of Chotec are not set up during the deployment phase. Instead, from the third battle round onwards, they can use the following ability: CHAMELEON AMBUSH (Your Movement Phase) - Effect: Set up this unit anywhere on the battlefield more than 6\" from all enemy units."},
-{"n":"Sunblood Pack composition","t":"Note","text":"The models in Sunblood Pack unit are 1 Sunblood and 2 Saurus Bodyguard. Each model is armed with Celestite Weapons. Sunblood Pack unit's Venomites are a token. Designer's Note: Even though the Sunblood Pack is a unit of three models, it is referred to as your 'general'."}],
-"regiment":[
-{"n":"Scaled Aegis","t":"Your Hero Phase","text":"Declare: Pick a friendly SAURUS unit to be the target. Effect: Roll a dice. On a 3+, that unit has WARD (6+) until the start of your next turn."},
-{"n":"Followers of Huanchi","t":"Your Shooting Phase","text":"Declare: Pick a friendly SKINK unit to be the target. Effect: Roll a dice. On a 3+, the target's ranged weapons have Crit (Auto-wound) for the rest of the turn, including Companion weapons."}],
-"enh":[
-{"n":"Instinctive Commander","t":"Your Hero Phase","text":"Declare: Pick a visible friendly unit wholly within 12\" of your general and not in combat to be the target. Effect: Roll a dice. On a 3+, the target can immediately use the 'Normal Move' ability as if it were your movement phase."},
-{"n":"Savage Mauling","t":"Any Combat Phase","text":"Declare: Pick an enemy unit in combat with your general to be the target. Effect: Ward rolls cannot be made for the target for the rest of the turn."},
-{"n":"Venomite Swarm","t":"Any Combat Phase","text":"Declare: Pick an enemy unit in combat with your general to be the target. Effect: If your general's Venomites token is on the battlefield, roll a D3. On a 1, remove that token from the battlefield. On a 2+, inflict an amount of mortal damage on the target equal to the roll."},
-{"n":"Blessed by the Old Ones","t":"End of Any Turn","text":"Declare: Your general must use this ability if it has been destroyed. Roll a dice. Effect: On a 2+, you can set up a replacement unit with 1 Sunblood model anywhere on the battlefield more than 6\" from all enemy units."}],
-"units":[
-{"n":"Sunblood Pack","general":true,"models":3,"mv":5,"hp":3,"sv":"4+","ctl":1,"kw":["HERO","INFANTRY","SAURUS"],
- "weapons":[{"n":"Celestite Weapons","k":"melee","a":"3","h":"3+","w":"3+","r":"1","d":"2","ab":"-"}],
- "abil":[
- {"n":"Scaled Protectors","t":"Passive","text":"Effect: While this unit includes a Sunblood, ignore the first damage point that would be allocated to this unit each phase and add 1 to this unit's control score."},
- {"n":"Savage Bellow","t":"Your Hero Phase","text":"Declare: Pick a visible friendly unit wholly within 12\" of this unit to be the target and roll a dice. Effect: On a 3+, the target's weapons have Crit (2 Hits) for the rest of the turn, including Companion weapons."}]},
-{"n":"Spawn of Chotec","models":1,"mv":5,"hp":8,"sv":"5+","ctl":1,"kw":["BEAST","SKINK"],
- "weapons":[{"n":"Glob of Flame Acid","k":"ranged","rng":"16\"","a":"1","h":"4+","w":"2+","r":"2","d":"D3+3","ab":"Companion"},{"n":"Fiery Maw","k":"melee","a":"3","h":"3+","w":"3+","r":"2","d":"3","ab":"Companion"}],
- "abil":[{"n":"Sun Acolytes","t":"Passive","text":"Effect: This unit has a crew of 3 Sun Acolytes that are tokens. Add 1 to this unit's control score for each Sun Acolyte it has. If this unit has no Sun Acolytes, it has a maximum control score of 1. Each time you make an unmodified save roll of 1 for this unit, remove 1 of its Sun Acolytes from the battlefield after the ATTACK ability has been resolved (the damage point is still inflicted)."}]},
-{"n":"Saurus Warriors","models":10,"mv":5,"hp":2,"sv":"4+","ctl":1,"kw":["INFANTRY","SAURUS"],
- "weapons":[{"n":"Celestite Club","k":"melee","a":"2","h":"3+","w":"3+","r":"1","d":"1","ab":"-"}],
- "abil":[{"n":"Ordered Cohorts","t":"Passive","text":"Effect: Add 1 to save rolls for this unit while it is contesting an objective you control."}]},
-{"n":"Hunters of Huanchi","models":5,"count_units":2,"reserve":true,"mv":8,"hp":1,"sv":"6+","ctl":1,"kw":["INFANTRY","SKINK"],
- "weapons":[{"n":"Dartpipe","k":"ranged","rng":"10\"","a":"2","h":"3+","w":"3+","r":"-","d":"1","ab":"-"},{"n":"Feeble Claws","k":"melee","a":"1","h":"4+","w":"5+","r":"-","d":"1","ab":"-"}],
- "abil":[{"n":"Star-venom","t":"Any Shooting Phase","text":"Declare: Pick an enemy unit that had any damage points allocated to it this turn by attacks made with this unit's Dartpipes to be the target. Effect: Roll a dice. On a 2+, subtract 1 from wound rolls for the target's combat attacks for the rest of the turn."}]},
-{"n":"Terrawings","models":3,"mv":12,"hp":2,"sv":"5+","ctl":1,"kw":["BEAST","FLY"],
- "weapons":[{"n":"Snapping Beaks","k":"melee","a":"3","h":"4+","w":"4+","r":"-","d":"1","ab":"Companion"}],
- "abil":[{"n":"Nerve-shredding Screeches","t":"Any Combat Phase","text":"Declare: Pick an enemy unit in combat with this unit to be the target. Effect: Roll a dice. On a 4+, subtract 1 from hit rolls for the target's combat attacks for the rest of the turn."}]}
-]}
+{
+ "page": 35,
+ "faction": "Seraphon",
+ "name": "Sunblooded Vanguard",
+ "source": "LuckyGoat Cheat Sheets 16-mar-2026 pg35",
+ "traits": [
+  {
+   "n": "Vengeance of Azyr",
+   "t": "Once Per Turn (Army), End of Any Turn",
+   "text": "Declare: Pick each enemy unit in combat with a friendly SAURUS unit to be the targets. Effect: Roll a dice for each target. On a 4+, inflict 1 mortal damage on the target."
+  },
+  {
+   "n": "Hidden Hunters",
+   "t": "Setup",
+   "text": "Your 2 Hunters of Huanchi units and the Spawn of Chotec are not set up during the deployment phase. Instead, from the third battle round onwards, they can use the following ability: CHAMELEON AMBUSH (Your Movement Phase) - Effect: Set up this unit anywhere on the battlefield more than 6\" from all enemy units."
+  },
+  {
+   "n": "Sunblood Pack composition",
+   "t": "Note",
+   "text": "The models in Sunblood Pack unit are 1 Sunblood and 2 Saurus Bodyguard. Each model is armed with Celestite Weapons. Sunblood Pack unit's Venomites are a token. Designer's Note: Even though the Sunblood Pack is a unit of three models, it is referred to as your 'general'."
+  }
+ ],
+ "regiment": [
+  {
+   "n": "Scaled Aegis",
+   "t": "Your Hero Phase",
+   "text": "Declare: Pick a friendly SAURUS unit to be the target. Effect: Roll a dice. On a 3+, that unit has WARD (6+) until the start of your next turn."
+  },
+  {
+   "n": "Followers of Huanchi",
+   "t": "Your Shooting Phase",
+   "text": "Declare: Pick a friendly SKINK unit to be the target. Effect: Roll a dice. On a 3+, the target's ranged weapons have Crit (Auto-wound) for the rest of the turn, including Companion weapons."
+  }
+ ],
+ "enh": [
+  {
+   "n": "Instinctive Commander",
+   "t": "Your Hero Phase",
+   "text": "Declare: Pick a visible friendly unit wholly within 12\" of your general and not in combat to be the target. Effect: Roll a dice. On a 3+, the target can immediately use the 'Normal Move' ability as if it were your movement phase."
+  },
+  {
+   "n": "Savage Mauling",
+   "t": "Any Combat Phase",
+   "text": "Declare: Pick an enemy unit in combat with your general to be the target. Effect: Ward rolls cannot be made for the target for the rest of the turn."
+  },
+  {
+   "n": "Venomite Swarm",
+   "t": "Any Combat Phase",
+   "text": "Declare: Pick an enemy unit in combat with your general to be the target. Effect: If your general's Venomites token is on the battlefield, roll a D3. On a 1, remove that token from the battlefield. On a 2+, inflict an amount of mortal damage on the target equal to the roll."
+  },
+  {
+   "n": "Blessed by the Old Ones",
+   "t": "End of Any Turn",
+   "text": "Declare: Your general must use this ability if it has been destroyed. Roll a dice. Effect: On a 2+, you can set up a replacement unit with 1 Sunblood model anywhere on the battlefield more than 6\" from all enemy units."
+  }
+ ],
+ "units": [
+  {
+   "n": "Sunblood Pack",
+   "general": true,
+   "models": 3,
+   "mv": 5,
+   "hp": 3,
+   "sv": "4+",
+   "ctl": 1,
+   "kw": [
+    "HERO",
+    "INFANTRY",
+    "SAURUS"
+   ],
+   "weapons": [
+    {
+     "n": "Celestite Weapons",
+     "k": "melee",
+     "a": "3",
+     "h": "3+",
+     "w": "3+",
+     "r": "1",
+     "d": "2",
+     "ab": "-"
+    }
+   ],
+   "abil": [
+    {
+     "n": "Scaled Protectors",
+     "t": "Passive",
+     "text": "Effect: While this unit includes a Sunblood, ignore the first damage point that would be allocated to this unit each phase and add 1 to this unit's control score."
+    },
+    {
+     "n": "Savage Bellow",
+     "t": "Your Hero Phase",
+     "text": "Declare: Pick a visible friendly unit wholly within 12\" of this unit to be the target and roll a dice. Effect: On a 3+, the target's weapons have Crit (2 Hits) for the rest of the turn, including Companion weapons."
+    }
+   ]
+  },
+  {
+   "n": "Spawn of Chotec",
+   "models": 1,
+   "mv": 5,
+   "hp": 8,
+   "sv": "5+",
+   "ctl": 1,
+   "kw": [
+    "BEAST",
+    "SKINK"
+   ],
+   "weapons": [
+    {
+     "n": "Glob of Flame Acid",
+     "k": "ranged",
+     "rng": "16\"",
+     "a": "1",
+     "h": "4+",
+     "w": "2+",
+     "r": "2",
+     "d": "D3+3",
+     "ab": "Companion"
+    },
+    {
+     "n": "Fiery Maw",
+     "k": "melee",
+     "a": "3",
+     "h": "3+",
+     "w": "3+",
+     "r": "2",
+     "d": "3",
+     "ab": "Companion"
+    }
+   ],
+   "abil": [
+    {
+     "n": "Sun Acolytes",
+     "t": "Passive",
+     "text": "Effect: This unit has a crew of 3 Sun Acolytes that are tokens. Add 1 to this unit's control score for each Sun Acolyte it has. If this unit has no Sun Acolytes, it has a maximum control score of 1. Each time you make an unmodified save roll of 1 for this unit, remove 1 of its Sun Acolytes from the battlefield after the ATTACK ability has been resolved (the damage point is still inflicted)."
+    }
+   ]
+  },
+  {
+   "n": "Saurus Warriors",
+   "models": 10,
+   "mv": 5,
+   "hp": 2,
+   "sv": "4+",
+   "ctl": 1,
+   "kw": [
+    "INFANTRY",
+    "SAURUS"
+   ],
+   "weapons": [
+    {
+     "n": "Celestite Club",
+     "k": "melee",
+     "a": "2",
+     "h": "3+",
+     "w": "3+",
+     "r": "1",
+     "d": "1",
+     "ab": "-"
+    }
+   ],
+   "abil": [
+    {
+     "n": "Ordered Cohorts",
+     "t": "Passive",
+     "text": "Effect: Add 1 to save rolls for this unit while it is contesting an objective you control."
+    }
+   ]
+  },
+  {
+   "n": "Hunters of Huanchi",
+   "models": 5,
+   "count_units": 2,
+   "reserve": true,
+   "mv": 8,
+   "hp": 1,
+   "sv": "6+",
+   "ctl": 1,
+   "kw": [
+    "INFANTRY",
+    "SKINK"
+   ],
+   "weapons": [
+    {
+     "n": "Dartpipe",
+     "k": "ranged",
+     "rng": "10\"",
+     "a": "2",
+     "h": "3+",
+     "w": "3+",
+     "r": "-",
+     "d": "1",
+     "ab": "-"
+    },
+    {
+     "n": "Feeble Claws",
+     "k": "melee",
+     "a": "1",
+     "h": "4+",
+     "w": "5+",
+     "r": "-",
+     "d": "1",
+     "ab": "-"
+    }
+   ],
+   "abil": [
+    {
+     "n": "Star-venom",
+     "t": "Any Shooting Phase",
+     "text": "Declare: Pick an enemy unit that had any damage points allocated to it this turn by attacks made with this unit's Dartpipes to be the target. Effect: Roll a dice. On a 2+, subtract 1 from wound rolls for the target's combat attacks for the rest of the turn."
+    }
+   ]
+  },
+  {
+   "n": "Terrawings",
+   "models": 3,
+   "mv": 12,
+   "hp": 2,
+   "sv": "5+",
+   "ctl": 1,
+   "kw": [
+    "BEAST",
+    "FLY",
+    "REINFORCEMENTS"
+   ],
+   "weapons": [
+    {
+     "n": "Snapping Beaks",
+     "k": "melee",
+     "a": "3",
+     "h": "4+",
+     "w": "4+",
+     "r": "-",
+     "d": "1",
+     "ab": "Companion"
+    }
+   ],
+   "abil": [
+    {
+     "n": "Nerve-shredding Screeches",
+     "t": "Any Combat Phase",
+     "text": "Declare: Pick an enemy unit in combat with this unit to be the target. Effect: Roll a dice. On a 4+, subtract 1 from hit rolls for the target's combat attacks for the rest of the turn."
+    }
+   ],
+   "reinforcement": true
+  }
+ ],
+ "composition_errata": [
+  "5 Saurus Warriors",
+  "5 Saurus Warriors",
+  "5 Hunters of Huanchi",
+  "5 Hunters of Huanchi",
+  "3 Terrawings",
+  "1 Spawn of Chotec"
+ ],
+ "errata": "Abril 2026 aplicada"
+}
