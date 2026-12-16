@@ -33,3 +33,5 @@ Fuentes: libro (reglas/pNN.txt), FAQ/errata abril 2026 (mandan sobre el libro), 
 - CHARGE (p58): termina a ≤½" de unidad enemiga (sin exigir visibilidad) → OK; no tras Run/Retreat → OK.
 - Core 18.2 bajas: tras retirar un modelo la unidad debe quedar en un único grupo coherente; si no, se retiran modelos adicionales (cuentan como bajas) → CORREGIDO (`removeModel` prefiere el que mantiene coherencia; `fixCoherence`).
 - Ward (18.1): una tirada por punto, solo el valor menor → OK. Retirada: D3 mortales, no acabar en combat range → OK.
+- Movimiento (Core 15.1): las unidades se trasladan rígidamente → la coherencia se conserva por construcción → OK.
+- Control (Core 32.2): puntuación de unidad = suma de Control de modelos que disputan; mínimo 1 tras modificadores (ctlOf) → CORREGIDO (antes podía ser 0/negativo); control persiste hasta que el rival supere → OK; cada unidad disputa un solo objetivo → OK.

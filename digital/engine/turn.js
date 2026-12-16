@@ -25,7 +25,7 @@ P.translate=function(u,dest,maxD,rule){
   if(rule==='charge'&&!enemies.some(e=>G.unitGap(tmp,e)<=0.5+1e-9))continue;                         // Charge: acabar a ≤½"
   u.models=nm;return d;}
  return 0;};
-P.ctlOf=function(u){const x=this.fx(u,'ctl',{}).sum;let v=u.ctl+(this.fx(u,'ignoreNegCtl',{}).has?Math.max(0,x):x);const cm=this.fx(u,'ctlMax',{});if(cm.set!==null&&cm.set!==undefined)v=Math.min(v,cm.set);return v;};
+P.ctlOf=function(u){const x=this.fx(u,'ctl',{}).sum;let v=u.ctl+(this.fx(u,'ignoreNegCtl',{}).has?Math.max(0,x):x);const cm=this.fx(u,'ctlMax',{});if(cm.set!==null&&cm.set!==undefined)v=Math.min(v,cm.set);return u.ctl>0?Math.max(1,v):Math.max(0,v);};
 P.doMove=function(u,kind,dest){
  if(u.placedTurn===tk(this)&&kind!=='none')return false;
  const inC=this.inCombat(u);
