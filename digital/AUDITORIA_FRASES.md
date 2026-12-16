@@ -195,3 +195,7 @@ Método distinto de `tools/audit.js`: calcula analíticamente (desde spec_01_cor
 - 41 Skeleton Legion: «Your Combat Phase» (solo propio), antes también en el turno rival.
 - Revisados sin cambios: 37, 38, 40, 42, 44, 45.
 - Pasada completa 03–45 terminada.
+
+## Oráculo 2 ampliado (16-dic)
+- Nuevos bloques en `tools/oracle2.js`: **DESTINO** (los dados del destino cuentan como sin modificar en hit/wound/save: +1/−1 no los alteran; 6 es crítico; 1 nunca acierta), **SPLIT** (120 reparticiones entre 2 objetivos: ataques generados = asignados + perdidos, ninguno asignado fuera de alcance, ninguno obligatorio perdido, `_tgtLog` completo), **CARTAS** (conservación de cartas por jugador, sin duplicados, mano ≤3 al empezar la ronda, táctica puntuada va al descarte, juramento cumplido queda apartado y no en el descarte, máximo 1 apartada).
+- Pruebas de mutación: romper el destino, el reparto obligatorio o el apartado de juramentos hace saltar el oráculo. Sin mutación: 0 violaciones en 800 pruebas × varias semillas.

@@ -118,6 +118,62 @@ function gameOracle(){
   const mk=k=>{const b=AI.loadBrain(['easy','medium','hard'][(i+k)%3]);let q=SEED*131+i*17+k;b.rng=()=>{q=(q*16807)%2147483647;return q/2147483647;};return b;};
   try{S.run(SEED*1000+i,fa,fb,false,{agents:[AI.makeAgent(mk(0),null,0),AI.makeAgent(mk(1),null,1)],deploy:true,onGame:()=>{}});}catch(e){V('PARTIDA',`${cur.tag}: excepción ${e.message}`);}}
  T.Game.prototype.runBattle=origRun;}
+
+// ---------- NUEVOS BLOQUES: dados del destino, ataques divididos, cartas/juramentos ----------
+function mkU(n,o,extra){return makeUnit({n,models:1,mv:5,hp:100000,sv:'-',ctl:1,kw:['INFANTRY'],weapons:[],abil:[],...extra},o);}
+// A) Dados del destino (rollHooks): «count as unmodified rolls and cannot be re-rolled or modified»
+function destinyOracle(){
+ const wp=(h,w,sv)=>({n:'T',k:'melee',a:'1',h,w,r:'-',d:'1',ab:''});
+ const run=(kind,hookVal,mods,svTgt,w)=>{const g=bench(SEED*53+1);const att=mkU('A',0,{weapons:[w]});const tgt=mkU('B',1,{sv:svTgt});g.place(att,15,8);g.place(tgt,15,9.2);g.units.push(att,tgt);
+  if(mods.hit)g.addFx(att,{k:'hit',v:mods.hit,until:'battle'});if(mods.wound)g.addFx(att,{k:'wound',v:mods.wound,until:'battle'});if(mods.save)g.addFx(tgt,{k:'save',v:mods.save,until:'battle'});
+  const hk=(k)=>k===kind?hookVal:null;g.rollHooks=kind==='save'?[null,hk]:[hk,null];let s=0;for(let i=0;i<300;i++)s+=g.attack(att,tgt,'melee',{});return s;};
+ // golpear: dado de destino 2 contra 3+ con +1 al hit: NO se modifica → siempre falla
+ if(run('hit',2,{hit:1},'-',wp('3+','2+'))!==0)V('DESTINO','hit: un dado de destino de 2 con +1 impactó (debe contarse sin modificar)');
+ // golpear: dado de destino 3 contra 3+ con -1 al hit: sin modificar → siempre acierta
+ const rh=run('hit',3,{hit:-1},'-',wp('3+','2+'));if(rh===0)V('DESTINO','hit: un dado de destino de 3 con -1 falló (debe contarse sin modificar)');
+ // herir: destino 2 contra 3+ con +1 al wound → falla; destino 3 con -1 → hiere
+ if(run('wound',2,{wound:1},'-',wp('2+','3+'))!==0)V('DESTINO','wound: destino 2 con +1 hirió');
+ if(run('wound',3,{wound:-1},'-',wp('2+','3+'))===0)V('DESTINO','wound: destino 3 con -1 no hirió');
+ // salvar: destino 3 contra 4+ con +1 al save → no salva (daño pasa); destino 4 con -1 → salva
+ if(run('save',3,{save:1},'4+',wp('2+','2+'))===0)V('DESTINO','save: destino 3 con +1 salvó (debe contarse sin modificar)');
+ if(run('save',4,{save:-1},'4+',wp('2+','2+'))!==0)V('DESTINO','save: destino 4 con -1 no salvó');
+ // un 6 de destino en hit es crítico (Crit Mortal) y un 1 nunca acierta
+ const wm={...wp('3+','2+'),ab:'Crit (Mortal)'};if(run('hit',6,{},'-',wm)!==300)V('DESTINO','hit: destino 6 con Crit (Mortal) no inflige 300 mortales en 300 ataques');
+ if(run('hit',1,{hit:1},'-',wp('2+','2+'))!==0)V('DESTINO','hit: un 1 de destino impactó');
+}
+// B) Ataques divididos (Core 16.0 PICKING TARGETS): conservación y alcance
+function splitOracle(){
+ const P=require(E+'/game.js').Game.prototype;let calls=0;
+ for(let t=0;t<120;t++){const g=bench(SEED*71+t);const nm=2+(t%5);const w={n:'R',k:'ranged',rng:'12"',a:String(1+(t%3)),h:'3+',w:'3+',r:'-',d:'1',ab:''};
+  const att=mkU('A',0,{models:nm,weapons:[w]});const t1=mkU('B1',1,{models:2}),t2=mkU('B2',1,{models:2});
+  g.place(att,15,5,Math.min(nm,6));g.place(t1,10+(t%4),12);g.place(t2,20-(t%4),12+(t%3));g.units.push(att,t1,t2);
+  const rndAg={...heur,splitCounts:(gg,a,mode,tg,i,n,rows)=>rows.map(r=>r.min+Math.floor(g.rng.next()*(r.max-r.min+1)))};g.agents=[rndAg,heur];
+  const origPrep=g.prepPlan;let plan=null;g.prepPlan=function(){plan=origPrep.apply(this,arguments);plan.total=plan.entries.reduce((a,e)=>a+e.left,0);plan.reachOk=true;return plan;};
+  const takes=[];const origAtk=g.attack;g.attack=function(a,tg,mode,o){if(o&&o.plan){const i=[t1,t2].indexOf(tg);let sum=0;for(const e of o.plan.entries){if(e.take>0&&!e.R.includes(i))V('SPLIT',`ataque asignado a un objetivo fuera de alcance (modelo ${e.m&&e.m.id}) (#${t})`);sum+=e.take;}takes.push(sum);}return origAtk.apply(this,arguments);};
+  g.stats=g.stats||{};const lost0=g.stats.splitLost||0;
+  try{g.attackSplit(att,[t1,t2],'ranged');}catch(e){V('SPLIT',`excepción: ${e.message} (#${t})`);continue;}calls++;
+  const used=takes.reduce((a,b)=>a+b,0),lost=(g.stats.splitLost||0)-lost0;
+  if(plan&&used+lost!==plan.total)V('SPLIT',`ataques generados ${plan.total} ≠ asignados ${used} + perdidos ${lost} (#${t})`);
+  if(lost!==0)V('SPLIT',`se perdieron ${lost} ataques que tenían un objetivo alcanzable (obligatorios) (#${t})`);
+  const tl=att._tgtLog||{};const k1='ranged:'+t1.id,k2='ranged:'+t2.id;
+  if(takes.length>=1&&!(k1 in tl||k2 in tl))V('SPLIT',`_tgtLog vacío tras dividir (#${t})`);
+  g.attack=origAtk;}
+ if(calls<100)V('SPLIT',`solo ${calls} pruebas ejecutadas`);
+}
+// C) Cartas y juramentos: conservación de cartas, mano ≤3 al terminar de robar, juramentos coherentes
+const cardStats={oath:0,ful:0,turns:0};
+function cardsAttach(g,c){
+ const ctx=()=>`${c.tag} R${g.round}T${g.turn}`;let tot0=null;
+ const snapshot=p=>[...g.hand[p],...g.deck[p],...g.discard[p],...(g.aside?g.aside[p]:[])];
+ g.on('startRound',()=>{if(!g.hand)return;if(tot0===null){tot0=[snapshot(0).length,snapshot(1).length];}
+  for(const p of [0,1]){if(g.hand[p].length>3)V('CARTAS',`mano de ${g.hand[p].length}>3 al empezar la ronda (J${p+1}) (${ctx()})`);}});
+ g.on('tacticScored',(gg,{player:p,card})=>{const oa=g.oath&&g.oath[p];const fulfilled=oa&&oa.card===card&&oa.fulfilled;if(fulfilled){cardStats.ful++;if(!g.aside[p].includes(card))V('CARTAS',`J${p+1}: juramento cumplido (${card}) no quedó apartado (${ctx()})`);if(g.discard[p].includes(card))V('CARTAS',`J${p+1}: juramento cumplido (${card}) también está en el descarte (${ctx()})`);}
+  else if(!g.discard[p].includes(card))V('CARTAS',`J${p+1}: táctica puntuada (${card}) no está en el descarte (${ctx()})`);});
+ g.on('endTurn',()=>{if(!g.hand||tot0===null)return;cardStats.turns++;for(const p of [0,1]){const all=snapshot(p);if(all.length!==tot0[p])V('CARTAS',`J${p+1}: ${all.length} cartas ≠ ${tot0[p]} (se perdieron o duplicaron) (${ctx()})`);
+   if(new Set(all).size!==all.length)V('CARTAS',`J${p+1}: carta duplicada entre mazo/mano/descarte (${ctx()})`);
+   const oa=g.oath&&g.oath[p];if(oa)cardStats.oath++;if(oa&&oa.fulfilled&&!(g.aside&&g.aside[p].includes(oa.card))&&!g.discard[p].includes(oa.card))V('CARTAS',`J${p+1}: juramento cumplido (${oa.card}) sin apartar ni descartar (${ctx()})`);
+   if(g.aside&&g.aside[p].length>1)V('CARTAS',`J${p+1}: más de una carta apartada por juramento (${g.aside[p].length}) (${ctx()})`);}});
+}
 let chargeN=0;const chargeHist=new Array(13).fill(0);
 function attach(g,c){
  const ctx=()=>`${c.tag} R${g.round}T${g.turn}/${g.phase}`;
@@ -152,6 +208,7 @@ function attach(g,c){
  // 4) Salvaciones: el 1 sin modificar nunca salva (se vigila vía eventos: toda saveRoll es 1..6)
  g.on('saveRoll',(gg,{roll})=>{if(!(roll>=1&&roll<=6))V('DADOS',`salvación con valor ${roll}`);});
  g.on('hitRoll',(gg,{roll})=>{if(!(roll>=1&&roll<=6))V('DADOS',`hit roll con valor ${roll}`);});
+ cardsAttach(g,c);
 }
 function chargeDistribution(){
  if(chargeN<400)return;let chi=0;const pr=[0,0,1,2,3,4,5,6,5,4,3,2,1].map(x=>x/36);
@@ -160,6 +217,7 @@ function chargeDistribution(){
 }
 
 const t0=Date.now();
-dataOracle();rngOracle();weaponOracle();gameOracle();chargeDistribution();
+dataOracle();rngOracle();weaponOracle();destinyOracle();splitOracle();gameOracle();chargeDistribution();
+console.log(`Cartas vigiladas: ${cardStats.turns} fin de turno, ${cardStats.oath} juramentos activos, ${cardStats.ful} cumplidos`);
 console.log(`Oráculo 2: ${files.length} ejércitos, ${uChecked} unidades revisadas, ${wTested} pruebas de arma (${wSkipped} armas con habilidades de contexto omitidas ${JSON.stringify(skipTypes)}), ${NG} partidas, ${chargeN} tiradas de carga, ${((Date.now()-t0)/1000).toFixed(0)} s`);
 const ids=Object.keys(viol);if(!ids.length){console.log('Sin violaciones.');}else{for(const id of ids){console.log(`\n${id}: ${viol[id].n}`);for(const e of viol[id].ex)console.log('  '+e);}process.exitCode=1;}
