@@ -110,16 +110,17 @@ P.scoreTurn=function(){
 // ---------- turno ----------
 P.runTurn=function(p){
  this.active=p;this.turn=p===this.firstPlayer?1:2;const ag=this.agents[p];
+ for(const u of this.units)u.fx=u.fx.filter(f=>!(f.until==='nextturn'&&f.src===p));
  this.say(`— Turno de J${p+1} (ronda ${this.round}) —`);
  this.phase='hero';if(this.hooks.phase)this.hooks.phase(this,'hero');
  this.phase='movement';
  for(const u of this.live(p).slice()){if(u.destroyed)continue;const a=ag.moveOrder?ag.moveOrder(this,u):{kind:'normal',dest:this.centroid(u)};if(a.kind!=='none')this.doMove(u,a.kind,a.dest);}
- this.phase='shooting';
+ this.expire('phase');this.phase='shooting';
  for(const u of this.live(p).slice()){if(u.destroyed)continue;const ts=this.shootTargets(u);if(!ts.length)continue;const t=ag.shootTarget?ag.shootTarget(this,u,ts):ts[0];if(t)this.doShoot(u,t);}
- this.phase='charge';
+ this.expire('phase');this.phase='charge';
  for(const u of this.live(p).slice()){if(u.destroyed)continue;if(this.inCombat(u)||u.ranTurn===tk(this))continue;const ts=this.live(1-p);const t=ag.chargeTarget?ag.chargeTarget(this,u,ts):null;if(t)this.doCharge(u,t);}
- this.phase='combat';this.fightPhase();
- this.phase='end';this.scoreTurn();
+ this.expire('phase');this.phase='combat';this.fightPhase();
+ this.expire('phase');this.phase='end';this.scoreTurn();
  for(const u of this.units){u.fx=u.fx.filter(f=>!(f.until==='turn'));}
 };
 P.deploy=function(order){ // order: lista de [unit,x,y] ya validada por el agente

@@ -20,7 +20,7 @@ class Game{
  live(p){return this.units.filter(u=>!u.destroyed&&!u.reserve&&(p===undefined||u.owner===p));}
  // ---------- modificadores ----------
  // effect: {k:'hit'|'wound'|'save'|'rend'|'atk'|'dmg'|'move'|'ctl'|'charge'|'ward'|'sfirst'|'slast'|..., v, until:'phase'|'turn'|'nextturn'|'battle', scope:'atk'|'tgt', cond:fn, id}
- addFx(u,fx){fx.born={round:this.round,turn:this.turn,phase:this.phase};u.fx.push(fx);return fx;}
+ addFx(u,fx){fx.src=this.active;fx.born={round:this.round,turn:this.turn,phase:this.phase};u.fx.push(fx);return fx;}
  expire(kind){for(const u of this.units)u.fx=u.fx.filter(f=>!(f.until===kind));}
  fx(u,k,ctx){let s=0,set=null,has=false;for(const f of u.fx){if(f.k!==k)continue;if(f.cond&&!f.cond(ctx||{},this))continue;if(f.set!==undefined)set=f.set;else if(f.flag)has=true;else s+=f.v;}return {sum:s,set,has};}
  // ---------- distancias / combate ----------
