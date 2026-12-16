@@ -78,3 +78,4 @@ Erratas abril 2026 aplicadas a data/*.json (script tools/apply_errata.py). Pendi
 - manual/11.js (Charnel Watch) hecho; motor: turn.js ahora carga abilities.js (returnModels no estaba cargado: corregido), evento chargeRoll(raw), fx chargeKeep, _forceTarget en doFight (desafío). returnModels coloca modelos junto al centroide (TODO: colocación legal ≤1" coherencia). Siguiente: 12.
 - manual/12.js (Saga Axeband) hecho (runas ur-gold: IA elige runa con ag.choose, re-roll Spirit con ag.decide). Siguiente: 13.
 - manual/13.js (Bad Moon Madmob) hecho; motor: fx shootInCombat y noShootTarget en shootTargets. Siguiente: 14.
+- manual/14.js (Snarlpack Huntaz) hecho; motor: evento beforeDestroy, noShootTarget con ctx att. NOTA: g.translate no emite 'moved' (las habilidades que mueven deben emitirlo). Siguiente: 15.
