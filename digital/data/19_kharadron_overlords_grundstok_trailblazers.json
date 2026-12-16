@@ -1,0 +1,26 @@
+{"page":19,"faction":"Kharadron Overlords","name":"Grundstok Trailblazers","source":"LuckyGoat Cheat Sheets 16-mar-2026 pg19",
+"traits":[{"n":"Gunhauler Escort","t":"Passive","text":"Effect: Subtract 1 from hit rolls for attacks that target friendly KHARADRON OVERLORDS INFANTRY units while they are wholly within 6\" of a friendly Grundstok Gunhauler."}],
+"regiment":[
+{"n":"Rapid Relocation","t":"Once Per Battle (Army), Your Movement Phase","text":"Declare: Pick a friendly unit with FLY to be the target. Effect: Remove the target from the battlefield and set it up again anywhere on the battlefield more than 6\" from all enemy units. The target cannot use CHARGE abilities this turn."},
+{"n":"Propeller Downdraught","t":"Passive","text":"Effect: Subtract 1 from charge rolls for enemy units while they are within 9\" of a friendly Grundstok Gunhauler."}],
+"enh":[
+{"n":"Emergency Fuel Injection Pods","t":"Once Per Battle (Army), Any Combat Phase","text":"Effect: Your general has STRIKE-FIRST for the rest of the turn."},
+{"n":"Prospector and Pioneer","t":"Passive","text":"Effect: Add 2 to your general's control score."},
+{"n":"Celestium-burst Bomblets","t":"Any Combat Phase","text":"Declare: Pick an enemy unit in combat with your general to be the target. Effect: Roll a dice. On a 3+, ward rolls cannot be made for the target for the rest of the turn."},
+{"n":"Extraction Fail-safes","t":"Passive","text":"Effect: Subtract 1 from the number of damage points inflicted on this unit when it uses a RETREAT ability."}],
+"units":[
+{"n":"Endrinmaster with Dirigible Suit","general":true,"models":1,"mv":12,"hp":8,"sv":"3+","ctl":2,"kw":["HERO","INFANTRY","FLY"],
+ "weapons":[{"n":"Aethercannon","k":"ranged","rng":"18\"","a":"1","h":"3+","w":"3+","r":"2","d":"3","ab":"-"},{"n":"Dirigible Suit Weapon Battery","k":"ranged","rng":"12\"","a":"6","h":"3+","w":"3+","r":"1","d":"1","ab":"-"},{"n":"Upgraded Aethermatic Saw","k":"melee","a":"4","h":"3+","w":"3+","r":"2","d":"2","ab":"-"}],
+ "abil":[{"n":"Endrinmaster Extraordinaire","t":"Your Hero Phase","text":"Declare: Pick a friendly unit with the FLY keyword that is wholly within 12\" of this unit to be the target. Effect: Roll a D3. On a 2+, Heal (X) the target where X is equal to the roll."}]},
+{"n":"Grundstok Thunderers","models":5,"mv":4,"hp":2,"sv":"3+","ctl":1,"kw":["INFANTRY"],
+ "weapons":[{"n":"Aethershot Rifle","k":"ranged","rng":"18\"","a":"2","h":"3+","w":"4+","r":"1","d":"1","ab":"-"},{"n":"Aetheric Fumigator / Decksweeper","k":"ranged","rng":"10\"","a":"5","h":"3+","w":"4+","r":"-","d":"1","ab":"Shoot in Combat"},{"n":"Grundstok Mortar / Aethercannon","k":"ranged","rng":"18\"","a":"2","h":"4+","w":"3+","r":"1","d":"2","ab":"-"},{"n":"Gun Butt","k":"melee","a":"1","h":"4+","w":"5+","r":"-","d":"1","ab":"-"}],
+ "loadout":"1 model is armed with an Aethershot Rifle. 1 model with an Aetheric Fumigator. 1 model with a Decksweeper. 1 model with a Grundstok Mortar. 1 model with an Aethercannon. Every model is also armed with a Gun Butt.",
+ "abil":[{"n":"Bewilderblast Rounds","t":"Once Per Battle (Army), Any Shooting Phase","text":"Declare: Pick an enemy unit that had any damage points allocated to it this phase by this unit's shooting attacks to be the target. Effect: Subtract D6 from the target's control score for the rest of the turn."}]},
+{"n":"Grundstok Gunhauler","models":1,"mv":14,"hp":10,"sv":"2+","ctl":2,"kw":["WAR MACHINE","FLY"],
+ "weapons":[{"n":"Sky Ordnance","k":"ranged","rng":"15\"","a":"3","h":"4+","w":"3+","r":"2","d":"3","ab":"-"},{"n":"Boarding Weapons","k":"melee","a":"4","h":"4+","w":"4+","r":"-","d":"1","ab":"-"}],
+ "abil":[{"n":"Gunhauler Overwatch","t":"Any Combat Phase","text":"Declare: Pick an enemy unit that charged this turn and is in combat with this unit to be the target. Effect: Roll a D3. On a 2+, inflict an amount of mortal damage on the target equal to the roll."}]},
+{"n":"Endrinriggers","models":3,"reinforcement":true,"mv":12,"hp":2,"sv":"3+","ctl":1,"kw":["INFANTRY","FLY","REINFORCEMENTS"],
+ "weapons":[{"n":"Rapid Fire Rivet Gun","k":"ranged","rng":"10\"","a":"3","h":"3+","w":"4+","r":"1","d":"1","ab":"Shoot in Combat"},{"n":"Aethermatic Volley Gun","k":"ranged","rng":"15\"","a":"2D6","h":"4+","w":"4+","r":"-","d":"1","ab":"Crit (2 Hits)"},{"n":"Skyrigger Heavy Weapon","k":"ranged","rng":"15\"","a":"1","h":"4+","w":"3+","r":"1","d":"D3","ab":"Anti-MONSTER (+1 Rend)"},{"n":"Aethermatic Saw","k":"melee","a":"3","h":"4+","w":"3+","r":"1","d":"2","ab":"Anti-charge (+1 Rend)"},{"n":"Gun Butt","k":"melee","a":"1","h":"4+","w":"5+","r":"-","d":"1","ab":"-"}],
+ "loadout":"1 model is armed with a Rapid Fire Rivet Gun and Aethermatic Saw. 1 model with an Aethermatic Volley Gun and Gun Butt. 1 model with a Skyrigger Heavy Weapon and Gun Butt.",
+ "abil":[{"n":"Cloudweaving Skyfarers","t":"Enemy Movement Phase","text":"Effect: Roll a dice. On a 3+, this unit can use the 'Normal Move' ability as if it were your movement phase."}]}
+]}
