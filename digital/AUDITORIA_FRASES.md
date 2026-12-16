@@ -398,3 +398,11 @@ Con 0/1/2/3 DPP: ward null/6+/5+/5+ y «ignorar el primer punto de daño de cada
 - 11 mutaciones detectadas (valores, orden, filtro de melé, repetición, repetición de tirada 5+, vuelta del ciclo, ronda de inicio).
 - Las llegadas desde reserva / set-up (Fated Arrival, Squigalanche, 'Ere We Go!, On the Mawpath, Spectral Procession, Infectious Hosts) ya están en el bloque S (setupOracle, v045).
 - No cubierto: Gale Force, Storm Brewing, Great Snarlin' Howl (arma Companion), Ironweld Discipline (disparo fuera de fase), Flask of Stonehorn Blood, Savagery Upon Savagery.
+
+## v077 — última tanda de «otras» del oráculo (oracle3.js)
+Nuevas sondas (todas con mutaciones detectadas): Savagery Upon Savagery (04; arma enemiga con más Ataques que ALGUNA arma propia, HERO D3, +1 si no) · Great Snarlin' Howl (14; 3+, rango de combate 3", ambas unidades, solo armas Companion melé) · Ironweld Discipline (05; 3+, sin objetivos no dispara; el mutante «sin guarda de objetivos» es equivalente) · Flask of Stonehorn Blood (28; bloque propio `flaskOracle`, partida nueva por caso porque «una vez por batalla» es por partida: ataque al general ⇒ WARD 3+ esa fase; no ante ataque a otra unidad ni propio; solo una vez).
+Sin sonda, y por qué (honestidad de cobertura):
+- Gale Force / Storm Brewing (22): dependen de la decisión del agente (borde elegido por autoaprendizaje; Gale Force se activa dentro del flujo real de ataque con `ag.decide`). Se vigilan solo con las partidas IA vs IA de `audit.js` (invariantes), no con valor esperado exacto.
+- Las ~280 líneas restantes de `DBGS=1` son habilidades cuyo efecto se resuelve dentro del flujo de combate/disparo ya cubierto por oráculos de ataque reales (pasivas, mods, rend, mortales, movimiento, retorno/cura, ward) o por el audit de partidas; no tienen sonda individual de valor esperado.
+- Banner of the Reforged (+3 control hasta el próximo turno) y Verdurous Harmony (Tree-Revenants D3) siguen sin probar; texto OCR dañado en INVINCIBLE REDOUBTS «Dissent in the Ranks».
+Regresión: oracle3 semillas 1,4,5,6 sin violaciones; `efectos-concedidos` 136+Flask 5.
