@@ -124,3 +124,6 @@ Petición del usuario: «todo exacto frase a frase al 100 %; haz los cambios nec
 4. **Carreteras de Shattered Crossroads**: dos franjas de 4" giradas 14,5° (medidas a ojo sobre la imagen).
 5. **Altura por zonas** de las mallas: Unstable se aplica a toda la huella del elemento.
 6. Las decisiones de colocación de reliquias por la IA son aleatorias (aún sin autoaprendizaje).
+
+### Identidad de modelo (Sunblood / Godspeaker)
+No se modela la identidad por modelo: el motor retira siempre antes otros modelos (el dueño protegería al líder), así que Scaled Protectors y Visions of Glory se mantienen mientras la unidad viva. Es exacto salvo que un jugador quisiera sacrificar al líder o una regla obligue a retirarlo; la elección de bajas no se pregunta al jugador en ninguna parte del motor (pendiente general, no solo de estas dos).
