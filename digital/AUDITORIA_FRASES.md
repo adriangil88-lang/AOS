@@ -273,3 +273,6 @@ Independiente de `audit.js` y `oracle2.js`. Bloques: **(T)** temporización de l
 
 ## Oráculo 3 — Set-up / teletransportes (aos-v045)
 `setupOracle`: para ~80 habilidades que "quitan y vuelven a colocar" o colocan desde reserva, se leen del texto las restricciones (más de N" de enemigos, wholly en territorio, within N" de un borde / esquina / del general) y se verifica sobre colocaciones reales (25 iteraciones por habilidad, posiciones aleatorias de enemigos): distancia, coherencia, dentro del tablero, mismo número de modelos. Mutación Skitterleap 6"→3" detectada. Límite: no cubre las que dependen de estado previo (unidades destruidas, túneles) ni "no puede usar MOVE".
+
+## Oráculo 3 — Modificadores de tirada de habilidades activas (aos-v046)
+`modFxOracle`: ejecuta las habilidades activas cuyo Effect (sin «Pick 1») dice «Add/Subtract N to/from hit|wound|save rolls» y compara los fx creados (clave, signo, magnitud) con el texto. Solo ~5 habilidades entran en esta forma simple (el resto son condicionales, ya cubiertas por el motor con `cond` y por la auditoría manual). Mutación Glare of Frazzlegit −1→+1 detectada. Límite: no verifica las condiciones `cond` de cada fx.

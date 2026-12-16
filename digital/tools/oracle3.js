@@ -498,6 +498,34 @@ function setupOracle(){let _sd=SEED*7777+3;const rr=()=>{_sd=(_sd*1103515245+123
  cov.setup=n;cov.setupPlaced=placed;
 }
 
+
+// ================= (F) Modificadores de tirada (hit/wound/save/ward) concedidos por habilidades activas: clave, signo y magnitud leídos del texto =================
+function modFxOracle(){
+ const seen=new Set();let ran=0,got=0,noFx=0;
+ const RE=/(Add|Subtract) (\d) (?:to|from) (hit|wound|save) rolls/g;
+ for(const f of files){const nn=f.slice(0,2);const d0=JSON.parse(fs.readFileSync(path.join(dd,f)));const nI=Math.max(d0.regiment.length,d0.enh.length);
+  for(let i=0;i<nI;i++){const L=loadArmy(nn,i,i);if(!L)continue;const {d,reg,enh}=L;
+   const defs=[];for(const a of d.traits||[])defs.push({a,unit:null});if(reg)for(const a of [reg].concat(reg.abilities||[]))defs.push({a,unit:null});if(enh)defs.push({a:enh,unit:null});for(const ud of d.units)for(const a of ud.abil||[])defs.push({a,unit:ud.n});
+   for(const {a,unit} of defs){if(!a||!a.n||!a.t||/^\s*Passive/i.test(a.t))continue;const key=nn+'|'+(unit||'')+'|'+a.n;if(seen.has(key))continue;
+    const txt=a.text||'';const eff=(txt.match(/Effect:(.*)$/s)||[,''])[1];if(/Pick 1|Pick one|•/.test(eff))continue;
+    const exp=[];let m;RE.lastIndex=0;while(m=RE.exec(eff))exp.push({k:m[3],v:(m[1]==='Add'?1:-1)*+m[2]});if(!exp.length)continue;
+    const L2=loadArmy(nn,i,i);const g=L2.g;g.round=2;g.turn=1;g.active=0;const own=g.units.filter(u=>u.owner===0);const gen=own.find(u=>u.general);
+    const src=unit?own.find(u=>u.name===unit):gen;if(!src||!gen)continue;seen.add(key);cov.modfxCand=(cov.modfxCand||0)+1;
+    own.forEach((u,ix)=>{u.reserve=false;u.models=GEO.formation(u.models.length,u.r,3+ix*3,6);});
+    src.models=GEO.formation(src.models.length,src.r,15,8);
+    const foe=makeUnit({n:'Foe',models:3,mv:5,hp:100000,sv:'-',ctl:1,kw:['DUMMYKW'],weapons:[],abil:[]},1);g.place(foe,15,8+src.r*2+1,3);g.units.push(foe);
+    const ent=unit?g.unitAbilities[unit+':'+a.n]:(g.abilities[0]||[]).find(x=>x.name.replace(/^'|'$/g,'')===a.n.replace(/^'|'$/g,''));if(!ent){cov.modfxNoEnt=(cov.modfxNoEnt||0)+1;if(process.env.DBGM&&cov.modfxNoEnt<8)console.log('NOENT',nn,unit,a.n,'|',a.t);continue;}
+    const nb=new Map(g.units.map(u=>[u,u.fx.length]));
+    const ag={pickUnits:(gg,o,l,k)=>l.slice(0,Math.max(1,k||1)),pickTarget:(gg,u,l)=>l.find(x=>x.owner!==u.owner)||l[0],choose:(gg,nm,l)=>l[0],decide:()=>true};
+    try{ran++;if(ent.can&&!ent.can(unit?src:undefined)){noFx++;continue;}if(unit)ent.run(ag,src);else ent.run(ag);}catch(e){V('MODFX',`${nn} ${a.n}: excepción ${e.message}`);continue;}
+    const add=[];for(const u of g.units)for(const x of u.fx.slice(nb.get(u))){if(['hit','wound','save'].includes(x.k))add.push(x);}
+    if(!add.length){noFx++;continue;}got++;
+    for(const x of add){if(!exp.some(e=>e.k===x.k&&e.v===x.v))V('MODFX',`${nn} ${unit?unit+': ':''}${a.n}: fx ${x.k} ${x.v>0?'+':''}${x.v} no figura en el texto (${exp.map(e=>e.k+(e.v>0?'+':'')+e.v).join(', ')})`);}
+    for(const e of exp)if(!add.some(x=>x.k===e.k&&x.v===e.v)&&!/Pick|if |If |unless|for each|that /.test(eff.slice(0,0)))V('MODFX',`${nn} ${unit?unit+': ':''}${a.n}: el texto da ${e.k} ${e.v>0?'+':''}${e.v} y el motor no lo aplica`);
+   }}}
+ cov.modfx=got;cov.modfxRan=ran;cov.modfxNone=noFx;
+}
+
 // ================= (G) PARTIDAS: reglas con geometría PROPIA =================
 const dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y),gapM=(a,b)=>Math.max(0,dist(a,b)-a.r-b.r);
 const gapU=(A,B)=>{let m=1e9;for(const a of A.models)for(const b of B.models){const x=gapM(a,b);if(x<m)m=x;}return m;};
@@ -571,6 +599,6 @@ function gameOracle(){
   const mk=k=>{const b=AI.loadBrain(['easy','medium','hard'][(i+k)%3]);let q=SEED*131+i*17+k;b.rng=()=>{q=(q*16807)%2147483647;return q/2147483647;};return b;};
   try{S.run(SEED*1000+i,fa,fb,false,{agents:[AI.makeAgent(mk(0),null,0),AI.makeAgent(mk(1),null,1)],deploy:true,onGame:()=>{}});}catch(e){V('PARTIDA',`${cur.tag}: excepción ${e.message}`);}}
  T.Game.prototype.runBattle=origRun;}
-timingOracle();chargeWeapons();passiveOracle();modOracle();abilityEffectOracle();commandOracle();tacticOracle();commandEffectOracle();commandEffectOracle2();twistOracle();setupOracle();dispatchOracle();gameOracle();
-console.log(`Oráculo 3: armas Charge/Anti-charge ${cov.weapC} pruebas; pasivas plantilla ${cov.passive}+${cov.mod||0} con ataques reales (${cov.passiveSkipped} sin plantilla); partidas ${NG}: ${cov.mv} movimientos, ${cov.chg} cargas, ${cov.shot} disparos, ${cov.pile} combates, ${cov.ctl} controles de objetivo; commands ${cov.cmd||0}; condiciones táctica ${cov.tactic||0}; efectos de command ${cov.cmdEff||0}; comprobaciones de twist ${cov.twist||0}; set-up ${cov.setupPlaced||0}/${cov.setup||0} colocaciones; efectos probados ${cov.eff||0} (${cov.effSkipped||0} sin sondeo); temporización ${cov.timing} habilidades activas comprobadas (${cov.once} «Once Per Battle»), ${cov.timingSkipped} pasivas/disparadas omitidas`);
+timingOracle();chargeWeapons();passiveOracle();modOracle();abilityEffectOracle();commandOracle();tacticOracle();commandEffectOracle();commandEffectOracle2();twistOracle();setupOracle();modFxOracle();dispatchOracle();gameOracle();
+console.log(`Oráculo 3: armas Charge/Anti-charge ${cov.weapC} pruebas; pasivas plantilla ${cov.passive}+${cov.mod||0} con ataques reales (${cov.passiveSkipped} sin plantilla); partidas ${NG}: ${cov.mv} movimientos, ${cov.chg} cargas, ${cov.shot} disparos, ${cov.pile} combates, ${cov.ctl} controles de objetivo; commands ${cov.cmd||0}; condiciones táctica ${cov.tactic||0}; efectos de command ${cov.cmdEff||0}; comprobaciones de twist ${cov.twist||0}; set-up ${cov.setupPlaced||0}/${cov.setup||0} colocaciones; mod-fx ${cov.modfx||0}/${cov.modfxRan||0}/${cov.modfxCand||0} (sin fx: ${cov.modfxNone||0}); efectos probados ${cov.eff||0} (${cov.effSkipped||0} sin sondeo); temporización ${cov.timing} habilidades activas comprobadas (${cov.once} «Once Per Battle»), ${cov.timingSkipped} pasivas/disparadas omitidas`);
 const ids=Object.keys(viol);if(!ids.length)console.log('Sin violaciones.');else{for(const id of ids){console.log(`\n${id}: ${viol[id].n}`);for(const e of viol[id].ex)console.log('  '+e);}process.exitCode=1;}
