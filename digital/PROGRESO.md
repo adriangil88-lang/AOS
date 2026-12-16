@@ -136,3 +136,4 @@ Erratas abril 2026 aplicadas a data/*.json (script tools/apply_errata.py). Pendi
 - IA: eval 60 partidas vs heurística: easy 21, medium 22, hard 19 (ruido); hard>easy 44/80, hard<medium 35/80. train_best hard 6x1200: sin mejora (46 mejor, oscila 23/40). Niveles solo difieren en temperatura. Idea: aprendizaje más estable (lr menor, baseline por contexto), features de lookahead; o easy con X% decisiones aleatorias.
 - IA: añadido eps (decisiones aleatorias) easy .45 / medium .12 / hard 0. Eval 150: hard>easy 82-61, medium>easy 88-53, hard≈medium 77-72. UI v011.
 - Fix addFx(undefined) (Roaring Headwind), oráculo INV-VP afinado (twists por unidad pueden dar >2; falso positivo). Audit 21-23: 0 excepciones. UI v012.
+- Mapa: data_maps.json ya tiene nombres de objetivos (Dracothion, Vulcatrix, Nagendra, Ignax, Behemat) y coordenadas estimadas (VERIFICAR). Sin fuente adicional en proyecto/mods para reliquias/tamaños. CIERRE de ciclo automático; pendientes: ver lista.
