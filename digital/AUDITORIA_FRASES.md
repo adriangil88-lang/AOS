@@ -28,3 +28,6 @@ Fuentes: libro (reglas/pNN.txt), FAQ/errata abril 2026 (mandan sobre el libro), 
 - Seizing the Initiative: el texto solo dice que no se roba carta; descarte previo ambiguo → pendiente de revisar.
 - Visibilidad Core 6.0: el motor usa obscuring rectangular y FLY; aceptable. Combate (in combat) exige visibilidad mutua → OK.
 - Secuencia de ataque (Core 17.0): 1 sin modificar falla; 6 = crítico; mods hit/wound ±1; save máx +1 sin tope inferior; Rend resta → OK.
+- Seizing the Initiative (p57): "no roba" pero el descarte previo sigue permitido → CORREGIDO (cards.js); excepción underdog con ≥5 VP → OK.
+- Companion (p58): el motor NO lo aplicaba → CORREGIDO: en `fx()` las armas Companion ignoran modificadores positivos/fijos/flags de habilidades amigas sobre hit/wound/ataques/rend/crit/daño; solo cuentan los negativos.
+- CHARGE (p58): termina a ≤½" de unidad enemiga (sin exigir visibilidad) → OK; no tras Run/Retreat → OK.

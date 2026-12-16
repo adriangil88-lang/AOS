@@ -28,9 +28,9 @@ P.initCards=function(cfg){
 };
 P.drawCards=function(){
  for(let p=0;p<2;p++){
-  if(this.round>1&&this.noDraw&&this.noDraw[p])continue;
+  const nd=this.round>1&&this.noDraw&&this.noDraw[p]; // Seizing the Initiative: no roba, pero el descarte previo sigue permitido
   if(this.round>1){const ag=this.agents[p];const dis=ag.discardCards?ag.discardCards(this,p,this.hand[p].slice()):[];for(const c of dis){const i=this.hand[p].indexOf(c);if(i>=0){this.hand[p].splice(i,1);this.discard[p].push(c);}}}
-  while(this.hand[p].length<3&&this.deck[p].length)this.hand[p].push(this.deck[p].shift());
+  while(!nd&&this.hand[p].length<3&&this.deck[p].length)this.hand[p].push(this.deck[p].shift());
  }
 };
 // ---- condiciones de táctica (al final del turno del jugador p) ----
