@@ -42,7 +42,7 @@ class Game{
  hasAb(w,name){return this.weaponAbils(w).some(a=>a.toLowerCase().startsWith(name.toLowerCase()));}
  // resuelve ataques de una unidad contra una unidad objetivo. mode:'melee'|'ranged'. Devuelve puntos de daño (pool) antes de wards.
  attack(att,tgt,mode,opts={}){
-  let pool=0;const rng=this.rng;const ctxBase={att,tgt,mode};if(this.fx(tgt,'oneAttacker',{}).has){const k=this.round*10+this.turn+'.'+this.phase;if(!tgt._oa||tgt._oa.k!==k)tgt._oa={k,u:att};}
+  let pool=0;const rng=this.rng;const ctxBase={att,tgt,mode};if(this.emit)this.emit('attackDeclared',{att,tgt,mode});if(this.fx(tgt,'oneAttacker',{}).has){const k=this.round*10+this.turn+'.'+this.phase;if(!tgt._oa||tgt._oa.k!==k)tgt._oa={k,u:att};}
   let ws=att.weapons.filter(w=>w.k===mode);
   {const groups={};for(const w of ws){const i=w.n.indexOf(': ');if(i>0)(groups[w.n.slice(0,i)]=groups[w.n.slice(0,i)]||[]).push(w);}
    for(const gname in groups){if(groups[gname].length<2)continue;let opts=groups[gname].map(w=>w.n);this.emit('chooseProfile',{unit:att,mode,group:gname,options:opts,target:tgt});if(!opts.length)opts=groups[gname].map(w=>w.n);
@@ -97,7 +97,7 @@ class Game{
    }
   }
   return pool;}
- dmgVal(att,tgt,w,mode,ctx){let d=this.rng.expr(w.d);if(this.hasAb(w,'Charge (+1 Damage)')&&att.chargedTurn===this.round*10+this.turn)d+=1;d+=this.fx(att,'dmg',{...ctx,w}).sum;return Math.max(1,d);}
+ dmgVal(att,tgt,w,mode,ctx){let d=this.rng.expr(w.d);if(this.hasAb(w,'Charge (+1 Damage)')&&att.chargedTurn===this.round*10+this.turn)d+=1;{const ds=this.fx(att,'dmgSet',{...ctx,w}).set;if(ds!==null&&ds!==undefined)d=ds;}d+=this.fx(att,'dmg',{...ctx,w}).sum;return Math.max(1,d);}
  cover(att,tgt,mode){return false;}
  // aplica pool de daño: wards, asignación, bajas. Devuelve {dealt, slain}
  applyDamage(tgt,pool,src){
