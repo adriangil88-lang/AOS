@@ -572,6 +572,9 @@ function wardStrikeOracle(){
   {id:'cargó',re:/^Effect: (This unit|Friendly (\w+) units?) (?:has|have) STRIKE-FIRST if (?:it|they) charged in the same turn\.$/},
   {id:'general cerca 1"',re:/^Effect: Your general has WARD \((\d)\+\) while they are within 1" of this unit\.$/},
   {id:'general en rango',re:/^Effect: While your general is (wholly )?within this unit's combat range, both this unit and your general have WARD \((\d)\+\)\.$/},
+  {id:'templo',re:/^Effect: While any friendly INFANTRY units are within your general's combat range, both your general and those INFANTRY units have WARD \((\d)\+\)\.$/},
+  {id:'snarlboss',re:/^Effect: While a friendly Snarlboss is within this unit's combat range, both this unit and that Snarlboss have WARD \((\d)\+\)\.$/},
+  {id:'luchó',re:/^Effect: Friendly units have WARD \((\d)\+\) if they have used a FIGHT ability in the same phase\.$/},
   {id:'ronda',re:/^Effect: Your general has WARD \(4\+\) in the first battle round, WARD \(5\+\) in the second battle round, and WARD \(6\+\) in the third and fourth battle rounds\.$/}];
  for(const f of files){const nn=f.slice(0,2);const d0=JSON.parse(fs.readFileSync(path.join(dd,f)));const nI=Math.max(d0.regiment.length,d0.enh.length);
   for(let i=0;i<nI;i++){const L=loadArmy(nn,i,i);if(!L)continue;const {d,reg,enh}=L;
@@ -588,6 +591,11 @@ function wardStrikeOracle(){
      for(const u of O){u.chargedTurn=g.round*10+g.turn;if(g.fx(u,'sfirst',{}).has&&!/FIRST/.test(''))V('WARD-STRIKE',`${tag}: ${u.name} (sin ${kw}) tiene STRIKE-FIRST por la habilidad`);u.chargedTurn=null;}}
     else if(fam.id==='general cerca 1"'){const w=+m[1];for(const [gap,exp] of [[0.5,true],[2.5,false]]){place(gen,src,gap);const got=g.wardOf(gen);const ok=exp?got===w:(got===null||got>w||got!==w);if(exp&&got!==w)V('WARD-STRIKE',`${tag}: general a ${gap}" y ward=${got} (esperado ${w}+)`);if(!exp&&got===w&&!/Crate/.test(''))V('WARD-STRIKE',`${tag}: general a ${gap}" tiene ward ${got} (no debería)`);}}
     else if(fam.id==='general en rango'){const w=+m[2];const base=(()=>{place(gen,src,40);return [g.wardOf(src),g.wardOf(gen)];})();for(const [gap,exp] of [[1,true],[9,false]]){place(gen,src,gap);const a1=g.wardOf(src),a2=g.wardOf(gen);if(exp&&(a1!==w||a2!==w))V('WARD-STRIKE',`${tag}: general a ${gap}" y wards ${a1}/${a2} (esperado ${w}+ ambos)`);if(!exp&&(a1!==base[0]||a2!==base[1]))V('WARD-STRIKE',`${tag}: general a ${gap}" y el ward cambió (${a1}/${a2})`);}}
+    else if(fam.id==='templo'){const w=+m[1];const inf=own.filter(u=>u!==gen&&u.kw.includes('INFANTRY'));if(!inf.length)continue;const I=inf[0];const base=()=>{return g.wardOf(I);};
+     place(I,gen,40);const b0=g.wardOf(I),bg=g.wardOf(gen);place(I,gen,1);if(g.wardOf(I)!==w||g.wardOf(gen)!==w)V('WARD-STRIKE',`${tag}: INFANTRY a 1" del general: wards ${g.wardOf(I)}/${g.wardOf(gen)} (esperado ${w}+)`);
+     place(I,gen,4.5);if(g.wardOf(I)!==b0)V('WARD-STRIKE',`${tag}: INFANTRY a 9" del general tiene ward ${g.wardOf(I)}`);const non=own.find(u=>u!==gen&&!u.kw.includes('INFANTRY'));if(non){place(non,gen,1);const wn=g.wardOf(non);place(non,gen,40);if(wn!==g.wardOf(non))V('WARD-STRIKE',`${tag}: unidad no INFANTRY recibe ward ${wn}`);}}
+    else if(fam.id==='snarlboss'){const w=+m[1];const sb=own.find(u=>u!==src&&/Snarlboss/.test(u.name));if(!sb)continue;place(sb,src,40);const b0=[g.wardOf(src),g.wardOf(sb)];place(sb,src,1);if(g.wardOf(src)!==w||g.wardOf(sb)!==w)V('WARD-STRIKE',`${tag}: Snarlboss a 1": wards ${g.wardOf(src)}/${g.wardOf(sb)} (esperado ${w}+)`);place(sb,src,9);if(g.wardOf(src)!==b0[0]||g.wardOf(sb)!==b0[1])V('WARD-STRIKE',`${tag}: Snarlboss a 9": el ward cambió`);}
+    else if(fam.id==='luchó'){const w=+m[1];g.regimentPick=g.regimentPick||[];g.regimentPick[0]=a.n;const u1=own[0],u2=own[own.length-1];if(u1===u2)continue;g.emit('fought',{unit:u1});if(g.wardOf(u1)!==w)V('WARD-STRIKE',`${tag}: unidad que luchó tiene ward ${g.wardOf(u1)} (esperado ${w}+)`);if(g.wardOf(u2)===w&&u2.def&&u2.def.ward!==w)V('WARD-STRIKE',`${tag}: unidad que no luchó tiene ward ${w}+`);}
     else if(fam.id==='ronda'){for(const [r,w] of [[1,4],[2,5],[3,6],[4,6]]){g.round=r;const got=g.wardOf(gen);if(got!==w)V('WARD-STRIKE',`${tag}: ronda ${r} ward ${got} (esperado ${w}+)`);}}
    }}}
  cov.wardCondN=n;

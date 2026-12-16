@@ -291,3 +291,6 @@ Cargas reales a una reliquia (necesita 6 y 8): probabilidad 2D6 ≥ distancia−
 
 ## Oráculo 3 — Pasivas condicionales de WARD / STRIKE (aos-v051)
 `wardStrikeOracle`: 4 plantillas con condición cumplida y NO cumplida sobre el motor real: «STRIKE-FIRST si cargó» (Brute Ragerz, For Sigmar Charge!, filtro por keyword), «general WARD mientras está a ≤1" de esta unidad» (Drawn to War), «mientras el general está (wholly) en rango de combate, ambos WARD» (Duty Unto Death, Guardians, Guardians of the King…) y WARD por ronda (Hallucinogenic Fungus Brew). 7 habilidades cubiertas. Mutaciones detectadas: Drawn to War 1"→3", Hallucinogenic ronda 2→3. Sin cubrir: las que dependen de fichas/DPP/otros estados (Staying Useful, Daemonic Resilience, Temple Guardians con INFANTRY en rango, Wolfgit Retinue con Snarlboss, Blood-woken Runes) y el resto de pasivas sin plantilla.
+
+## Oráculo 3 — WARD condicionales (resto) (aos-v052)
+Añadidas 3 plantillas a `wardStrikeOracle`: Temple Guardians (general + INFANTRY a ≤3" del general; INFANTRY a 4,5" y no-INFANTRY sin ward), I Got Dis, Boss (Snarlboss a ≤3"), Blood-woken Runes (ward 5+ solo a la unidad que usó FIGHT). Total 10 habilidades. Mutaciones Temple Guardians 3"→6" y Blood-woken 5+→4+ detectadas. Sin cubrir: Staying Useful (fichas) y Daemonic Resilience (DPP), pasivas sin plantilla.
