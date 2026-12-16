@@ -25,7 +25,7 @@ Fuentes: libro (reglas/pNN.txt), FAQ/errata abril 2026 (mandan sobre el libro), 
 - Priority roll, empate: Core 12.0 decide quien fue primero la ronda anterior → CORREGIDO (antes se repetía la tirada).
 - Orden inicio de ronda: robo de twist → robo de táctica → habilidades Start of Battle Round (primero el jugador activo) → CORREGIDO con prioridades en el bus de eventos.
 - Underdog: menos VP, empate ninguno → OK.
-- Seizing the Initiative: el texto solo dice que no se roba carta; descarte previo ambiguo → pendiente de revisar.
+- Seizing the Initiative: VERIFICADO con Wahapedia (Spearhead Doubles/Spearhead): quien lo toma no roba cartas salvo que sea el underdog con diferencia de PV >= 5; motor idéntico (turn.js).
 - Visibilidad Core 6.0: el motor usa obscuring rectangular y FLY; aceptable. Combate (in combat) exige visibilidad mutua → OK.
 - Secuencia de ataque (Core 17.0): 1 sin modificar falla; 6 = crítico; mods hit/wound ±1; save máx +1 sin tope inferior; Rend resta → OK.
 - Seizing the Initiative (p57): "no roba" pero el descarte previo sigue permitido → CORREGIDO (cards.js); excepción underdog con ≥5 VP → OK.
