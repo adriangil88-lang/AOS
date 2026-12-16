@@ -69,3 +69,4 @@ Erratas abril 2026 aplicadas a data/*.json (script tools/apply_errata.py). Pendi
 - PENDIENTES_HABILIDADES.md: lista por ejército de lo que falta codificar.
 - engine/events.js (bus de eventos) + engine/manual/03.js (Gore Pilgrims completo, texto citado). Patrón para el resto de ejércitos: manual/NN.js con install(g,owner). Faltan los demás 42.
 - manual/04.js (Fangs of the Blood God) codificado + eventos startRound/startFight/damaged/endTurn en motor; test_manual.js (node test_manual.js NN seed, ENH/REG env). Sin errores; falta cablear activas de fase héroe/carga (g.abilities) en turn.js. Siguiente: 05.
+- manual/05.js (Castelite Company) hecho. Motor TODO detectado: evento 'beforeShoot' (opts.choose perfil arma), fx 'rerollOne' (Glimmering), fx 'sfirst' con cond, g.cards.officar (Officar's Order), g.choose para opciones. Siguiente: 06.
