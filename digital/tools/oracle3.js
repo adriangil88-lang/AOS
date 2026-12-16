@@ -674,6 +674,36 @@ function familyPassiveOracle(){
  cov.famPas=n;
 }
 
+
+// ================= (X) Pasivas con estado: Bloodthirsty Predators, Feeding Frenzy, Bred for Toughness (fx de Attacks/Health con condición sí/no) =================
+function statePassiveOracle(){
+ let n=0;const seen=new Set();
+ for(const f of files){const nn=f.slice(0,2);const d0=JSON.parse(fs.readFileSync(path.join(dd,f)));const nI=Math.max(d0.regiment.length,d0.enh.length);
+  for(let i=0;i<nI;i++){const L=loadArmy(nn,i,i);if(!L)continue;const {g,d,reg,enh}=L;const own=g.units.filter(u=>u.owner===0);
+   const mkFoe=(x,y)=>{const T=makeUnit({n:'Foe',models:1,mv:5,hp:100000,sv:'4+',ctl:1,kw:['DUMMYKW'],weapons:[],abil:[]},1);T.models=[{x,y,r:.5}];g.units.push(T);return T;};
+   const pos=(u,x,y)=>{u.reserve=false;u.models=GEO.formation(u.models.length,u.r,x,y);};
+   // Bloodthirsty Predators
+   const A=own.find(u=>u.name==='Akhelian Allopex');if(A&&!seen.has(nn+'BP')&&(d.units.find(u=>u.n==='Akhelian Allopex')||{abil:[]}).abil.some(x=>x.n==='Bloodthirsty Predators')){seen.add(nn+'BP');
+    const w=A.weapons.find(x=>/Ferocious Bite/i.test(x.n)),w2=A.weapons.find(x=>!/Ferocious Bite/i.test(x.n));
+    const foes=[];for(const [lab,dmg,slain,gap,exp] of [['dañada a 4"',5,false,4,1],['dañada a 8"',5,false,8,0],['sin daño a 4"',0,false,4,0],['con bajas este turno a 4"',0,true,4,1],['bajas en otro turno a 4"',0,'old',4,0]]){
+     pos(A,5,3);const c=g.centroid(A);const R=Math.max(...A.models.map(q=>Math.hypot(q.x-c.x,q.y-c.y)+q.r));const T=mkFoe(c.x,c.y+R+gap+.5);T.dmg=dmg;T._slainT=slain===true?g.round*10+g.turn:(slain==='old'?3:undefined);
+     const s1=g.fx(A,'atk',{w,tgt:T,mode:'melee'}).sum,s2=g.fx(A,'atk',{w:w2,tgt:T,mode:'melee'}).sum;n++;
+     if(s1!==exp)V('PASIVA-ESTADO',`${nn} Bloodthirsty Predators (${lab}): +${s1} Attacks a Ferocious Bite (esperado +${exp})`);if(s2!==0)V('PASIVA-ESTADO',`${nn} Bloodthirsty Predators (${lab}): +${s2} Attacks a otra arma`);
+     g.units=g.units.filter(u=>u!==T);}}
+   // Feeding Frenzy: el HEROE debe tener 6 puntos de hazañas; wholly within 12"
+   if(((reg&&[reg].concat(reg.abilities||[]).some(x=>x.n==='Feeding Frenzy'))||(d.traits||[]).some(x=>x.n==='Feeding Frenzy'))&&!seen.has(nn+'FF')){seen.add(nn+'FF');
+    const hero=own.find(u=>u.kw.includes('HERO'));const U=own.find(u=>u!==hero&&u.weapons.some(w=>w.k==='melee'));if(hero&&U){const w=U.weapons.find(x=>x.k==='melee');
+     for(const [lab,deeds,gap,exp] of [['6 puntos y a 5"',6,5,1],['5 puntos y a 5"',5,5,0],['6 puntos y a 14"',6,14,0]]){own.forEach(u=>{u.reserve=false;});pos(hero,5,3);hero.tokens=hero.tokens||{};hero.tokens.deeds=deeds;own.filter(u=>u!==hero&&u.kw.includes('HERO')).forEach(h=>{h.tokens=h.tokens||{};h.tokens.deeds=0;pos(h,25,20);});
+      const c=g.centroid(hero);const Rh=Math.max(...hero.models.map(q=>Math.hypot(q.x-c.x,q.y-c.y)+q.r));const Ru=Math.max(...U.models.map(q=>q.r));const T=mkFoe(28,21);
+      U.models=GEO.formation(U.models.length,U.r,c.x,c.y+Rh+gap+Ru+(U.models.length>1?3:0));const sum=g.fx(U,'atk',{w,tgt:T,mode:'melee'}).sum;n++;
+      if(sum!==exp)V('PASIVA-ESTADO',`${nn} Feeding Frenzy (${lab}): +${sum} Attacks (esperado +${exp})`);g.units=g.units.filter(u=>u!==T);}}}
+   // Bred for Toughness
+   if(reg&&[reg].concat(reg.abilities||[]).some(x=>x.n==='Bred for Toughness')&&!seen.has(nn+'BT')){seen.add(nn+'BT');
+    for(const u of own.filter(x=>x.name==='Ironblaster'||x.name==='Mournfang Pack')){const base=(d.units.find(x=>x.n===u.name)||{}).hp;n++;if(base!=null&&u.hp!==(+base)+1)V('PASIVA-ESTADO',`${nn} Bred for Toughness: ${u.name} Health ${u.hp} (esperado ${(+base)+1})`);}}
+  }}
+ cov.statePas=n;
+}
+
 // ================= (G) PARTIDAS: reglas con geometría PROPIA =================
 const dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y),gapM=(a,b)=>Math.max(0,dist(a,b)-a.r-b.r);
 const gapU=(A,B)=>{let m=1e9;for(const a of A.models)for(const b of B.models){const x=gapM(a,b);if(x<m)m=x;}return m;};
@@ -747,6 +777,6 @@ function gameOracle(){
   const mk=k=>{const b=AI.loadBrain(['easy','medium','hard'][(i+k)%3]);let q=SEED*131+i*17+k;b.rng=()=>{q=(q*16807)%2147483647;return q/2147483647;};return b;};
   try{S.run(SEED*1000+i,fa,fb,false,{agents:[AI.makeAgent(mk(0),null,0),AI.makeAgent(mk(1),null,1)],deploy:true,onGame:()=>{}});}catch(e){V('PARTIDA',`${cur.tag}: excepción ${e.message}`);}}
  T.Game.prototype.runBattle=origRun;}
-timingOracle();chargeWeapons();passiveOracle();modOracle();abilityEffectOracle();commandOracle();tacticOracle();commandEffectOracle();commandEffectOracle2();twistOracle();setupOracle();modFxOracle();twistRoundOracle();wardStrikeOracle();rendPassiveOracle();familyPassiveOracle();dispatchOracle();gameOracle();
-console.log(`Oráculo 3: armas Charge/Anti-charge ${cov.weapC} pruebas; pasivas plantilla ${cov.passive}+${cov.mod||0} con ataques reales (${cov.passiveSkipped} sin plantilla); partidas ${NG}: ${cov.mv} movimientos, ${cov.chg} cargas, ${cov.shot} disparos, ${cov.pile} combates, ${cov.ctl} controles de objetivo; commands ${cov.cmd||0}; condiciones táctica ${cov.tactic||0}; efectos de command ${cov.cmdEff||0}; comprobaciones de twist ${cov.twist||0}; set-up ${cov.setupPlaced||0}/${cov.setup||0} colocaciones; twists-ronda ${cov.twistRound||0}; ward/strike condicionales ${cov.wardCondN||0}; rend/control pasivas ${cov.rendPas||0}; familias ${cov.famPas||0}; mod-fx ${cov.modfx||0}/${cov.modfxRan||0}/${cov.modfxCand||0} (sin fx: ${cov.modfxNone||0}); efectos probados ${cov.eff||0} (${cov.effSkipped||0} sin sondeo); temporización ${cov.timing} habilidades activas comprobadas (${cov.once} «Once Per Battle»), ${cov.timingSkipped} pasivas/disparadas omitidas`);
+timingOracle();chargeWeapons();passiveOracle();modOracle();abilityEffectOracle();commandOracle();tacticOracle();commandEffectOracle();commandEffectOracle2();twistOracle();setupOracle();modFxOracle();twistRoundOracle();wardStrikeOracle();rendPassiveOracle();familyPassiveOracle();statePassiveOracle();dispatchOracle();gameOracle();
+console.log(`Oráculo 3: armas Charge/Anti-charge ${cov.weapC} pruebas; pasivas plantilla ${cov.passive}+${cov.mod||0} con ataques reales (${cov.passiveSkipped} sin plantilla); partidas ${NG}: ${cov.mv} movimientos, ${cov.chg} cargas, ${cov.shot} disparos, ${cov.pile} combates, ${cov.ctl} controles de objetivo; commands ${cov.cmd||0}; condiciones táctica ${cov.tactic||0}; efectos de command ${cov.cmdEff||0}; comprobaciones de twist ${cov.twist||0}; set-up ${cov.setupPlaced||0}/${cov.setup||0} colocaciones; twists-ronda ${cov.twistRound||0}; ward/strike condicionales ${cov.wardCondN||0}; rend/control pasivas ${cov.rendPas||0}; familias ${cov.famPas||0}; estado ${cov.statePas||0}; mod-fx ${cov.modfx||0}/${cov.modfxRan||0}/${cov.modfxCand||0} (sin fx: ${cov.modfxNone||0}); efectos probados ${cov.eff||0} (${cov.effSkipped||0} sin sondeo); temporización ${cov.timing} habilidades activas comprobadas (${cov.once} «Once Per Battle»), ${cov.timingSkipped} pasivas/disparadas omitidas`);
 const ids=Object.keys(viol);if(!ids.length)console.log('Sin violaciones.');else{for(const id of ids){console.log(`\n${id}: ${viol[id].n}`);for(const e of viol[id].ex)console.log('  '+e);}process.exitCode=1;}
