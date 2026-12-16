@@ -8,6 +8,9 @@ P.maxMove=function(u){let m=u.mv;if(typeof m==='object')m=this.rng.d6()+m.add;m+
 P.overlapAny=function(u,models){for(const m of models)for(const o of this.units){if(o===u||o.destroyed||o.reserve)continue;for(const b of o.models)if(G.dist(m,b)<m.r+b.r-1e-6)return true;}return false;};
 P.inBoard=function(models){return models.every(m=>m.x-m.r>=-1e-6&&m.y-m.r>=-1e-6&&m.x+m.r<=this.W+1e-6&&m.y+m.r<=this.H+1e-6);};
 // traslada rígidamente la unidad hacia dest hasta maxD; devuelve distancia realmente movida (0 si imposible)
+P.retreatDest=function(u,dest,max){const c=this.centroid(u),keep=u.models;const base=Math.atan2(dest.y-c.y,dest.x-c.x);const L=Math.hypot(dest.x-c.x,dest.y-c.y);
+ const cand=[dest];for(let k=1;k<=8;k++)for(const sg of [1,-1]){const a=base+sg*k*Math.PI/8;cand.push({x:c.x+Math.cos(a)*Math.max(L,Math.min(max,6)),y:c.y+Math.sin(a)*Math.max(L,Math.min(max,6))});}
+ const foes=this.live(1-u.owner);for(const q of cand){const d=this.translate(u,q,max,'retreat');const ok=d>0&&!foes.some(e=>G.within(u,e,3));u.models=keep;if(ok)return q;}return null;};
 P.translate=function(u,dest,maxD,rule){
  const c=this.centroid(u);let dx=dest.x-c.x,dy=dest.y-c.y;const L=Math.hypot(dx,dy);if(L<1e-6||maxD<=0)return 0;
  const fly=u.kw.includes('FLY')||this.fx(u,'flyMove',{}).has;const enemies=this.live(1-u.owner);
@@ -34,6 +37,7 @@ P.doMove=function(u,kind,dest){
  const bm={unit:u,kind};this.emit('beforeMove',bm);if(bm.cancel)return false;
  let max=this.maxMove(u);
  if(kind==='run'){let r0=this.roll(u.owner,'run');let repR=this._rep;if(!repR&&r0<4&&this.rerollHook('run',u,r0)){r0=this.roll(u.owner,'run');repR=this._rep;}const r=r0+(repR?0:this.fx(u,'run',{}).sum);max+=r;u.ranTurn=tk(this);if(!this.fx(u,'runThenShoot',{}).has)u.noShootT=tk(this);if(!this.fx(u,'runThenCharge',{}).has){if(u.noChargeT!==tk(this))u.noChargeBy='run';u.noChargeT=tk(this);}}
+ if(kind==='retreat'){const nd=this.retreatDest(u,dest,max);if(!nd)return false;dest=nd;} // Retreat (Core 14.0): no puede terminar en combat range enemigo; si no hay destino legal, la habilidad no puede usarse (ni sufre mortales)
  if(kind==='retreat'){if(!this.fx(u,'noRetreatMortal',{}).has)this.mortal(u,Math.max(0,this.rng.d3()+this.fx(u,'retreatMortalMod',{}).sum),u);if(!this.fx(u,'retreatThenCharge',{}).has)u.noChargeT=tk(this);if(!this.fx(u,'retreatThenShoot',{}).has)u.noShootT=tk(this);}
  if(u.destroyed)return false;
  const rule=kind==='retreat'?'retreat':'noCombat';
@@ -48,7 +52,7 @@ P.doCharge=function(u,target){
  // par de modelos más cercano (unidad cargadora / objetivo)
  let best=null;for(const a of u.models)for(const b of target.models){const g=G.gap(a,b);if(!best||g<best.g)best={a,b,g};}
  const need=best.g-0.3; // acabar a ≤½" (queda 0,3")
- if(need>r+1e-9&&!repC&&this.fx(u,'rerollCharge',{}).has){raw=this.roll(u.owner,'charge',2);r=raw+this.fx(u,'charge',{}).sum;u.fx=u.fx.filter(f=>!(f.k==='rerollCharge'&&f.once));}
+ if(need>r+1e-9&&!repC&&this.fx(u,'rerollCharge',{}).has){raw=this.roll(u.owner,'charge',2);r=raw+this.fx(u,'charge',{}).sum;u.fx=u.fx.filter(f=>!(f.k==='rerollCharge'&&f.once));this.emit('chargeRoll',{unit:u,raw,target,reroll:true});}
  if(need>r+1e-9){this.say(`  ${u.name} J${u.owner+1} falla la carga a ${target.name} (tirada ${r}, necesita ${need.toFixed(1)})`);return false;}
  const L=Math.hypot(best.b.x-best.a.x,best.b.y-best.a.y);const dx=(best.b.x-best.a.x)/L,dy=(best.b.y-best.a.y)/L;
  let moved=false;
@@ -119,8 +123,15 @@ P.fightPhase=function(){
 // ---------- objetivos y VP ----------
 P.contested=function(o){const res={};for(const u of this.live()){if(this.fx(u,'noContest',{}).has)continue;let sc=0;for(const m of u.models){if(OD(o,m.x,m.y)-m.r<=0)sc+=this.ctlOf(u);}if(sc>0){sc=Math.max(1,sc);res[u.owner]=(res[u.owner]||0)+sc;}}return res;};
 P.updateControl=function(){
- // cada unidad disputa UN objetivo al determinar control (Core 32.2): el jugador activo elige primero; aquí: el más cercano
- const assign=new Map();for(const u of this.live()){let best=null,bd=1e9;for(const o of this.objectives){const near=u.models.some(m=>OD(o,m.x,m.y)-m.r<=0);if(near){const d=Math.hypot(this.centroid(u).x-o.x,this.centroid(u).y-o.y);if(d<bd){bd=d;best=o;}}}if(best)assign.set(u,best);}
+ // Core 32.2: «cada unidad cuenta como disputando UN solo objetivo; si disputa 2 o más, el jugador activo elige uno para cada una de sus unidades, luego el rival»
+ const assign=new Map();const multi=[];
+ for(const u of this.live()){const near=this.objectives.filter(o=>u.models.some(m=>OD(o,m.x,m.y)-m.r<=0));if(near.length===1)assign.set(u,near[0]);else if(near.length>1)multi.push({u,near});}
+ const tally=()=>{const r=new Map();for(const o of this.objectives)r.set(o,[0,0]);for(const [u,ob] of assign){if(this.fx(u,'noContest',{}).has)continue;let s=0;for(const m of u.models)if(OD(ob,m.x,m.y)-m.r<=0)s+=this.ctlOf(u);r.get(ob)[u.owner]+=Math.max(1,s);}return r;};
+ for(const pl of [this.active,1-this.active])for(const {u,near} of multi.filter(x=>x.u.owner===pl)){const ag=this.agents[pl];let pick=null;
+  if(ag&&ag.choose)pick=ag.choose(this,'Objetivo que disputa '+u.name+' para el control',near,{u});
+  if(!pick||!near.includes(pick)){ // sin decisión del agente: el objetivo donde su ejército obtiene más objetivos ganados/empatados (a igualdad, el más cercano)
+   let bestV=-1e9;for(const o of near){assign.set(u,o);const t=tally();let v=0;for(const [ob,sc] of t){const d=sc[pl]-sc[1-pl];v+=d>0?2:d===0?1:0;}v-=Math.hypot(this.centroid(u).x-o.x,this.centroid(u).y-o.y)*1e-3;if(v>bestV){bestV=v;pick=o;}}}
+  assign.set(u,pick);}
  for(const o of this.objectives){if(o.lockRound===this.round){o.ctrl=null;continue;}const sc=[0,0];for(const [u,ob] of assign){if(ob!==o)continue;if(this.fx(u,'noContest',{}).has)continue;let s=0;for(const m of u.models)if(OD(o,m.x,m.y)-m.r<=0)s+=this.ctlOf(u);sc[u.owner]+=Math.max(1,s);}
   if(o.phantom&&o.phantom.round===this.round)sc[o.phantom.p]+=1; // Darkened Skies: unidad amiga ficticia con control score 1 no modificable
   if(sc[0]>sc[1])o.ctrl=0;else if(sc[1]>sc[0])o.ctrl=1;}};

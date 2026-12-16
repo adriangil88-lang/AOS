@@ -16,9 +16,17 @@ function coherent(U){const M=U.models;const CR=(U.coh||0.5)+1e-9;if(M.length<=1)
  const seen=new Set([0]),q=[0];while(q.length){const i=q.pop();M.forEach((o,j)=>{if(!seen.has(j)&&gap(M[i],o)<=CR){seen.add(j);q.push(j);}});}
  return seen.size===M.length;}
 // disposición compacta (anillos) de n modelos de radio r alrededor de (cx,cy)
-function formation(n,r,cx,cy,cols){const out=[];if(n===0)return out;if(cols){const st=2*r+0.05;const c=Math.min(n,cols),rows=Math.ceil(n/c);for(let i=0;i<n;i++)out.push({x:cx+((i%c)-(c-1)/2)*st,y:cy+(Math.floor(i/c)-(rows-1)/2)*st,r});return out;}const step=2*r+0.05;let ring=0,placed=0;out.push({x:cx,y:cy,r});placed=1;
- while(placed<n){ring++;const R=ring*step;const cnt=Math.max(1,Math.floor(2*Math.PI*R/step));for(let k=0;k<cnt&&placed<n;k++){const a=2*Math.PI*k/cnt;out.push({x:cx+R*Math.cos(a),y:cy+R*Math.sin(a),r});placed++;}}
- return out;}
+function formation(n,r,cx,cy,cols){const out=[];if(n===0)return out;if(cols){const st=2*r+0.05;const c=Math.min(n,cols),rows=Math.ceil(n/c);for(let i=0;i<n;i++)out.push({x:cx+((i%c)-(c-1)/2)*st,y:cy+(Math.floor(i/c)-(rows-1)/2)*st,r});if(coherent({models:out}))return out;out.length=0;} // la cuadrícula debe ser coherente (Core 15.1); si no, retícula hexagonal
+ // Coherencia (Core 15.1): cada modelo a ≤½" de otro (≥7 modelos: de al menos 2). Retícula hexagonal compacta; cada modelo nuevo toca a ≥2 ya colocados (el primero y el segundo, a 1).
+ const step=2*r+0.05,h=step*Math.sqrt(3)/2;const key=(a,b)=>a+','+b;const pos=(a,b)=>({x:(a+b/2)*step,y:b*h});const placed=[{a:0,b:0}],set=new Set([key(0,0)]);
+ const NB=[[1,0],[-1,0],[0,1],[0,-1],[1,-1],[-1,1]];
+ while(placed.length<n){let best=null;const seen=new Set();
+  for(const q of placed)for(const [da,db] of NB){const a=q.a+da,b=q.b+db,k=key(a,b);if(set.has(k)||seen.has(k))continue;seen.add(k);
+   const cnt=NB.reduce((c,[x,y])=>c+(set.has(key(a+x,b+y))?1:0),0);const p=pos(a,b);const d=Math.hypot(p.x,p.y);
+   const need=placed.length>=2?2:1;if(cnt<need)continue;const sc=cnt*100-d;if(!best||sc>best.sc)best={a,b,sc};}
+  if(!best){const q=placed[placed.length-1];best={a:q.a+1,b:q.b};}placed.push(best);set.add(key(best.a,best.b));}
+ const P=placed.map(q=>pos(q.a,q.b));const mx=P.reduce((s,q)=>s+q.x,0)/n,my=P.reduce((s,q)=>s+q.y,0)/n;
+ for(const q of P)out.push({x:cx+q.x-mx,y:cy+q.y-my,r});return out;}
 
 // ---- Objetivos con forma (círculo {x,y,r} o rectángulo girado {x,y,w,h,rot}) ----
 // distancia de un punto a la forma del objetivo (0 si está dentro). Un modelo está sobre el objetivo (total o parcialmente) si objDist(o,m.x,m.y)-m.r<=0.

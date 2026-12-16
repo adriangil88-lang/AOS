@@ -36,9 +36,13 @@ P.returnModels=function(u,n){if(this.fx(u,'noHeal',{}).has)return;const have=u.m
  // Regla: el modelo devuelto se coloca a 1" o menos (borde a borde) de otro modelo de la unidad, sin solapar nada, dentro del tablero y a más de 1/2" de modelos enemigos.
  const foes=this.units.filter(o=>o.owner!==u.owner&&!o.destroyed&&!o.reserve).flatMap(o=>o.models);
  const okPos=(x,y,r)=>{if(x<r||y<r||x>this.W-r||y>this.H-r)return false;if(this.unstableHit&&this.unstableHit([{x,y,r}]))return false;for(const o of this.units){if(o.destroyed||o.reserve)continue;for(const b of o.models)if(Math.hypot(x-b.x,y-b.y)<r+b.r+0.001)return false;}for(const f of foes)if(Math.hypot(x-f.x,y-f.y)-r-f.r<=0.5)return false;return true;};
+ const G2=require('./geom.js');const wasIn=this.inCombat(u);
  for(let k=0;k<n;k++){let placed=false;const base=u.models.slice();
-  for(let ring=0;ring<4&&!placed;ring++){const gap=[0.05,0.5,0.95,1.0][ring];
-   for(const b of base){for(let a=0;a<16&&!placed;a++){const ang=a*Math.PI/8,d=b.r+u.r+gap*0.999;const x=b.x+Math.cos(ang)*d,y=b.y+Math.sin(ang)*d;if(okPos(x,y,u.r)){u.models.push({x,y,r:u.r});placed=true;}}if(placed)break;}}
+  // Glosario: «Return slain model: colocar el modelo EN COHERENCIA, sin daño asignado; solo en combate si su unidad ya está en combate»
+  for(const gap of [0.05,0.2,0.35,0.5]){if(placed)break;
+   for(const b of base){if(placed)break;for(let a=0;a<24&&!placed;a++){const ang=a*Math.PI/12,d=b.r+u.r+gap*0.999;const x=b.x+Math.cos(ang)*d,y=b.y+Math.sin(ang)*d;
+    if(!okPos(x,y,u.r))continue;if(!wasIn&&foes.some(f=>Math.hypot(x-f.x,y-f.y)-u.r-f.r<=3))continue;
+    const cand=base.concat([{x,y,r:u.r}]);if(!G2.coherent({models:cand,coh:u.coh}))continue;u.models.push({x,y,r:u.r});placed=true;}}}
   if(!placed)break;}};
 P.heal=function(u,n){if(!u||this.fx(u,'noHeal',{}).has)return 0;const b=u.dmg;u.dmg=Math.max(0,u.dmg-n);return b-u.dmg;};
 module.exports={};

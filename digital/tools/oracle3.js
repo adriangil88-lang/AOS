@@ -1,0 +1,250 @@
+// TERCER ORÁCULO (independiente de audit.js y oracle2.js). uso: node tools/oracle3.js [semilla] [partidas]
+// Bloques: (T) TEMPORIZACIÓN: cada habilidad del JSON (fase, quién, límites «Once Per …») frente a cómo la registra el motor;
+// (C) ARMAS con Charge/Anti-charge; (P) PASIVAS con texto plantilla; (G) partidas: movimiento, carga, disparo, pile-in y control con geometría PROPIA.
+const fs=require('fs'),path=require('path');const root=path.join(__dirname,'..');const E=root+'/engine';
+const {Game,makeUnit}=require(E+'/turn.js');const T=require(E+'/turn.js');const S=require(E+'/sim_test.js');const AI=require(E+'/ai.js');
+const SEED=+process.argv[2]||1,NG=+process.argv[3]||20;
+const viol={};const V=(id,msg)=>{const v=viol[id]=viol[id]||{n:0,ex:[]};v.n++;if(v.ex.length<8)v.ex.push(msg);};
+const dd=path.join(root,'data');const files=fs.readdirSync(dd).filter(f=>/^\d\d_/.test(f)&&+f.slice(0,2)>=3).sort();
+const maps=JSON.parse(fs.readFileSync(root+'/data_maps.json'));
+const cov={timing:0,timingSkipped:0,once:0,passive:0,passiveSkipped:0,weapC:0,mv:0,chg:0,shot:0,pile:0,ctl:0};
+function bench(seed){require(E+'/game.js').resetIds();const terr=p=>pt=>p===0?pt.y<11:pt.y>11;
+ return new Game({seed,agents:[S.heur,S.heur],map:maps.maps.horizontal,territory:terr,attacker:0,defender:1,attackerFirst:true});}
+// Habilidades «Effect:» sin Declare cuyo efecto es continuo y condicional (se aplican con fx condicionado, no se «usan»): lista explícita revisada a mano
+const EFFECT_ONLY=new Set(['14|Frazzleburned Scrap','44|Strike with the Tempest\'s Rage']);
+const PH={hero:'hero',movement:'movement',shooting:'shooting',charge:'charge',combat:'combat'};
+// ---- análisis independiente del texto de temporización «t» ----
+function parseT(t){t=String(t||'');const o={passive:/^\s*Passive/i.test(t),battle:/Once Per Battle/i.test(t),army:/\(Army\)/i.test(t),turn:/Once Per Turn/i.test(t),phaseOnce:/Once Per Phase/i.test(t)};
+ const m=t.replace(/Once Per (Battle|Turn|Phase)( \(Army\))?,?\s*/gi,'').match(/^\s*(Your|Any|Enemy)\s+(Hero|Movement|Shooting|Charge|Combat)\s+Phase\s*$/i);
+ if(m){o.who={your:'own',any:'any',enemy:'enemy'}[m[1].toLowerCase()];o.phase=m[2].toLowerCase();}return o;}
+function loadArmy(nn,regIdx,enhIdx){const f=files.find(x=>x.startsWith(nn+'_'));const d=JSON.parse(fs.readFileSync(path.join(dd,f)));
+ const g=bench(SEED*7+regIdx*3+enhIdx);const own=[];
+ for(const ud of d.units){const n=(ud.unit_sizes&&ud.unit_sizes[0])||ud.models||1;const u=makeUnit({...ud,models:n},0);g.place(u,5+own.length*3,5);g.units.push(u);own.push(u);}
+ g.units[0].general=true;const reg=d.regiment[regIdx%d.regiment.length],enh=d.enh[enhIdx%d.enh.length];
+ g.regimentPick=[reg.n,null];g.enhPick=[enh.n,null];
+ try{require(E+'/manual/'+nn+'.js')(g,0);}catch(e){V('TEMPORIZACION',`${nn}: excepción al cargar el manual: ${e.message}`);return null;}
+ return {g,d,reg,enh};}
+function timingOracle(){
+ for(const f of files){const nn=f.slice(0,2);const d0=JSON.parse(fs.readFileSync(path.join(dd,f)));const n=Math.max(d0.regiment.length,d0.enh.length);
+  const seenKey=new Set();
+  for(let i=0;i<n;i++){const L=loadArmy(nn,i,i);if(!L)continue;const {g,d,reg,enh}=L;
+   const defs=[];
+   for(const a of d.traits||[])defs.push({a,scope:'army',src:'trait'});
+   if(reg)for(const a of [reg].concat(reg.abilities||[]))if(a.t)defs.push({a,scope:'army',src:'regiment'});
+   if(enh&&enh.t)defs.push({a:enh,scope:'army',src:'enh'});
+   for(const ud of d.units)for(const a of ud.abil||[])defs.push({a,scope:'unit',unit:ud.n,src:'unit'});
+   for(const {a,scope,unit,src} of defs){if(!a||!a.n||!a.t)continue;const k=nn+'|'+src+'|'+(unit||'')+'|'+a.n;if(seenKey.has(k))continue;seenKey.add(k);
+    const p=parseT(a.t);if(p.passive||!p.phase){cov.timingSkipped++;continue;}
+    const qn=x=>String(x).replace(/^'|'$/g,'');let ent;if(scope==='unit'){ent=g.unitAbilities&&g.unitAbilities[unit+':'+a.n];}else ent=(g.abilities[0]||[]).find(x=>qn(x.name)===qn(a.n));
+    const tag=`${nn} ${unit?unit+': ':''}${a.n} [${a.t}]`;
+    if(!ent&&EFFECT_ONLY.has(nn+'|'+a.n)){cov.timingSkipped++;continue;}
+    if(!ent){V('TEMPORIZACION',`${tag}: no está registrada como habilidad activa`);continue;}
+    cov.timing++;
+    if(ent.phase!==p.phase)V('TEMPORIZACION',`${tag}: fase del motor ${ent.phase} ≠ ${p.phase}`);
+    const w=ent.who||(scope==='unit'?'own':'own');
+    if(scope==='army'&&w!==p.who&&!(p.who==='own'&&w==='own'))V('TEMPORIZACION',`${tag}: «quién» del motor ${w} ≠ ${p.who}`);
+    if(scope==='unit'){const wu=ent.who||'own';if(wu!==p.who)V('TEMPORIZACION',`${tag}: «quién» del motor ${wu} ≠ ${p.who}`);}
+    if(p.battle){cov.once++;const flag=scope==='unit'?(p.army?ent.oncePerBattleArmy:ent.oncePerBattle):(ent.oncePerBattle||ent.oncePerBattleArmy);
+     if(!flag)V('LIMITE',`${tag}: «Once Per Battle${p.army?' (Army)':''}» ${scope==='unit'?(p.army?'requiere oncePerBattleArmy':'requiere oncePerBattle (por unidad)'):'sin límite'} en el motor`);}
+   }}}
+}
+
+// ================= (C) ARMAS con Charge / Anti-charge =================
+function meanExpr(s){s=String(s).replace(/\s/g,'');let t=0;for(const x of s.split(/(?=[+-])/)){const m=x.match(/^([+-]?)(\d*)D(\d+)$/i);if(m){const n=m[2]===''?1:+m[2];t+=(m[1]==='-'?-1:1)*n*(+m[3]+1)/2;}else if(x!=='')t+=parseFloat(x);}return t;}
+const need=x=>{const n=parseInt(x);return isNaN(n)?7:Math.max(2,Math.min(7,n));};
+const pRoll=n=>{let c=0;for(let r=2;r<=6;r++)if(r>=n)c++;return c/6;};
+const pSave=(sv,rend)=>{if(!(sv>=1)||sv>=7)return 0;let c=0;for(let r=2;r<=6;r++)if(r-rend>=sv)c++;return c/6;};
+function expMean(w,dmgBonus,rendBonus,sv){const A=meanExpr(w.a),D=meanExpr(w.d)+dmgBonus,h=need(w.h),wn=need(w.w),rend=(parseInt(w.r)||0)+rendBonus;
+ const ab=(w.ab||'').split(/,\s*/);const mort=ab.includes('Crit (Mortal)');const pHit=pRoll(h),pCrit=h<=6?1/6:0,pNon=pHit-pCrit,pW=pRoll(wn),pF=1-pSave(sv,rend);
+ return A*(mort?pCrit*D+pNon*pW*pF*D:pHit*pW*pF*D);}
+function chargeWeapons(){
+ const seed0=SEED*911;let k=0;
+ for(const f of files){const d=JSON.parse(fs.readFileSync(path.join(dd,f)));
+  for(const ud of d.units||[])for(const w of ud.weapons||[]){const ab=(w.ab||'').split(/,\s*/).map(x=>x.trim());
+   const ch=ab.some(a=>/^Charge \(\+1 Damage\)$/i.test(a)),ac=ab.some(a=>/^Anti-charge \(\+1 Rend\)$/i.test(a));if(!ch&&!ac)continue;
+   if(!/^\d+$|^D\d+$/i.test(String(w.a))||!/^\d+$|^D\d+$/i.test(String(w.d))){V('ARMA-CHARGE',`${d.name}/${ud.n}/${w.n}: perfil textual (${w.a}/${w.d}) sin cubrir`);continue;}
+   const wm={...w,ab:ab.filter(a=>!/^(Charge|Anti-charge)/i.test(a)).join(', ')};
+   for(const charged of [false,true]){k++;
+    const g=bench(seed0+k);const att=makeUnit({...ud,models:1,general:false,weapons:[w]},0);const tgt=makeUnit({n:'D',models:1,mv:5,hp:100000,sv:'4+',ctl:1,kw:['DUMMYKW'],weapons:[],abil:[]},1);
+    g.place(att,15,8);g.place(tgt,15,9.2);g.units.push(att,tgt);
+    // Charge (+1 Damage): la unidad ATACANTE cargó este turno; Anti-charge (+1 Rend): el objetivo cargó este turno (Core, glosario)
+    if(charged){if(ch)att.chargedTurn=g.round*10+g.turn;if(ac)tgt.chargedTurn=g.round*10+g.turn;}
+    const N=3000;let s=0,s2=0;for(let i=0;i<N;i++){const p=g.attack(att,tgt,'melee',{});s+=p;s2+=p*p;}const m=s/N,se=Math.sqrt(Math.max(1e-9,s2/N-m*m)/N);
+    const e=expMean(wm,ch&&charged?1:0,ac&&charged?1:0,4);cov.weapC++;
+    if(Math.abs(m-e)>5*se+0.01*Math.max(1,e)+0.02)V('ARMA-CHARGE',`${d.name}/${ud.n}/${w.n} [${w.ab}] ${charged?'tras cargar':'sin cargar'}: esperado ${e.toFixed(3)} obs ${m.toFixed(3)}±${se.toFixed(3)}`);}}}
+}
+// ================= (P) PASIVAS con texto plantilla =================
+const TPL=[
+ [/^Effect: This unit has WARD \((\d)\+\)\.$/,(g,u,m)=>{const w=g.wardOf(u);return w===+m[1]?null:`ward ${w} ≠ ${m[1]}+`;}],
+ [/^Effect: Your general has WARD \((\d)\+\)\.$/,(g,u,m,gen)=>{const w=gen&&g.wardOf(gen);return w===+m[1]?null:`ward del general ${w} ≠ ${m[1]}+`;}],
+ [/^Effect: This unit has a coherency range of (\d)"\.$/,(g,u,m)=>u.coh===+m[1]?null:`coherencia ${u.coh} ≠ ${m[1]}"`],
+ [/^Effect: When you make a charge roll for this unit, roll 1 additional dice\.$/,(g,u)=>g.fx(u,'chargeDice',{}).sum===1?null:`chargeDice ${g.fx(u,'chargeDice',{}).sum} ≠ 1`],
+ [/^Effect: Add (\d) to this unit's control score\.$/,(g,u,m)=>g.ctlOf(u)===u.ctl+(+m[1])?null:`control ${g.ctlOf(u)} ≠ ${u.ctl}+${m[1]}`],
+ [/^Effect: This unit has STRIKE-FIRST\.$/,(g,u)=>g.fx(u,'sfirst',{}).has?null:'sin STRIKE-FIRST'],
+ [/^Effect: Add 1 to charge rolls for this unit\.$/,(g,u)=>g.fx(u,'charge',{}).sum===1?null:`charge ${g.fx(u,'charge',{}).sum} ≠ 1`],
+ [/^Effect: This unit can use SHOOT abilities even if it used a RUN ability in the same turn\.$/,(g,u)=>g.fx(u,'runThenShoot',{}).has?null:'sin runThenShoot'],
+ [/^Effect: Ignore negative modifiers to save rolls for friendly units\.$/,(g,u,m,gen)=>g.units.filter(x=>x.owner===0).every(x=>g.fx(x,'ignoreNegSave',{}).has||g.fx(x,'ignoreSaveMods',{}).has)?null:'alguna unidad amiga sin ignoreNegSave'],
+ [/^Effect: Ignore negative modifiers to save rolls for your general\.$/,(g,u,m,gen)=>gen&&g.fx(gen,'ignoreNegSave',{}).has?null:'general sin ignoreNegSave']];
+function passiveOracle(){
+ for(const f of files){const nn=f.slice(0,2);const d0=JSON.parse(fs.readFileSync(path.join(dd,f)));const n=Math.max(d0.regiment.length,d0.enh.length);const seen=new Set();
+  for(let i=0;i<n;i++){const L=loadArmy(nn,i,i);if(!L)continue;const {g,d,reg,enh}=L;const gen=g.units.find(u=>u.general);
+   const defs=[];for(const a of d.traits||[])defs.push({a,unit:null});if(reg)for(const a of [reg].concat(reg.abilities||[]))defs.push({a,unit:null});if(enh)defs.push({a:enh,unit:null});
+   for(const ud of d.units)for(const a of ud.abil||[])defs.push({a,unit:ud.n});
+   for(const {a,unit} of defs){if(!a||!a.n||!/^\s*Passive/i.test(a.t||''))continue;const key=nn+'|'+(unit||'')+'|'+a.n;if(seen.has(key))continue;seen.add(key);
+    const tpl=TPL.find(([re])=>re.test(a.text||''));if(!tpl){cov.passiveSkipped++;continue;}
+    const m=(a.text||'').match(tpl[0]);const targets=unit?g.units.filter(u=>u.name===unit):[gen];
+    if(!targets.length||!targets[0]){V('PASIVA',`${nn} ${unit||''} ${a.n}: unidad no encontrada`);continue;}
+    // pasivas del regimiento/mejora solo existen si están elegidas: cargamos la elegida; si no es esta, se omite
+    if(!unit&&((reg&&a.n!==reg.n&&(reg.abilities||[]).every(x=>x.n!==a.n)&&!(d.traits||[]).some(x=>x.n===a.n)&&(enh&&a.n!==enh.n))))continue;
+    const r=tpl[1](g,targets[0],m,gen);cov.passive++;if(r)V('PASIVA',`${nn} ${unit||'(ejército)'}: ${a.n}: ${r}`);}}}
+}
+
+
+// ================= (M) PASIVAS que modifican ataques: probadas con ataques reales contra la expectativa analítica =================
+// expectativa por enumeración de dados: Hit (modificadores ±1 máx.), Wound, Save (1 siempre falla), Rend, Crit; arma sonda salvo que el texto nombre un arma concreta
+function expEnum(w,mods,sv){const A=meanExpr(String(mods.aSet!=null?mods.aSet:w.a))+(mods.a||0),D=mods.dSet!=null?meanExpr(mods.dSet):meanExpr(w.d)+(mods.d||0);
+ const hn=need(w.h),wn=need(w.w),rend=mods.rSet!=null?mods.rSet:Math.max(0,(parseInt(w.r)||0)+(mods.r||0));const hm=Math.max(-1,Math.min(1,mods.h||0)),wm=Math.max(-1,Math.min(1,mods.w||0));
+ const ab=(w.ab||'').split(/,\s*/);const mort=ab.includes('Crit (Mortal)'),c2=ab.includes('Crit (2 Hits)'),caw=ab.includes('Crit (Auto-wound)');
+ let tot=0;for(let h=1;h<=6;h++){const hit=h!==1&&h+hm>=hn,crit=h===6&&hit;if(!hit)continue;
+  const one=(auto)=>{let q=0;for(let r=1;r<=6;r++){const wd=auto||(r!==1&&r+wm>=wn);if(!wd)continue;for(let sv2=1;sv2<=6;sv2++){const saved=sv2!==1&&sv2-rend>=sv;if(!saved)q+=1/36;}}return q*6/6;};
+  // (wound y save independientes: 6x6 combinaciones; one() devuelve P(herida y no salvada) sobre 36 casos)
+  let pw=0;for(let r=1;r<=6;r++){const wd=(caw&&crit)||(r!==1&&r+wm>=wn);if(!wd)continue;for(let q=1;q<=6;q++){const saved=q!==1&&q-rend>=sv;if(!saved)pw+=1/36;}}
+  if(crit&&mort)tot+=D/6;else if(crit&&c2)tot+=2*pw*D/6;else tot+=pw*D/6;}
+ return A*tot;}
+function runProbe(g,att,tgt,mode,w,N){att.weapons=[w];let s=0,s2=0;for(let i=0;i<N;i++){const p=g.attack(att,tgt,mode,{});s+=p;s2+=p*p;}const m=s/N;return{m,se:Math.sqrt(Math.max(1e-9,s2/N-m*m)/N)};}
+const PROBE=(k)=>({n:'Sonda',k,rng:k==='ranged'?'30"':undefined,a:'4',h:'4+',w:'4+',r:'1',d:'1',ab:''});
+// plantillas: regex → escenarios [{att,tgt,mode,w,cases:[{label,setup,undo,mods}]}]
+const MODT=[
+ [/^Effect: Subtract 1 from hit rolls for attacks that target your general\.$/,(g,u,gen,m)=>[{att:'foe',tgt:gen,mode:'melee',cases:[{l:'siempre',mods:{h:-1}}]},{att:'foe',tgt:gen,mode:'ranged',cases:[{l:'siempre',mods:{h:-1}}]}]],
+ [/^Effect: Subtract 1 from wound rolls for attacks that target your general\.$/,(g,u,gen)=>[{att:'foe',tgt:gen,mode:'melee',cases:[{l:'siempre',mods:{w:-1}}]}]],
+ [/^Effect: Subtract 1 from hit rolls and wound rolls for shooting attacks that target your general\.$/,(g,u,gen)=>[{att:'foe',tgt:gen,mode:'ranged',cases:[{l:'siempre',mods:{h:-1,w:-1}}]},{att:'foe',tgt:gen,mode:'melee',cases:[{l:'siempre',mods:{}}]}]],
+ [/^Effect: Subtract 1 from hit rolls for shooting attacks that target this unit\.$/,(g,u)=>[{att:'foe',tgt:u,mode:'ranged',cases:[{l:'siempre',mods:{h:-1}}]},{att:'foe',tgt:u,mode:'melee',cases:[{l:'siempre',mods:{}}]}]],
+ [/^Effect: Add 1 to hit rolls for attacks made by this unit if the target unit has 5 or more models\.$/,(g,u)=>[{att:u,tgt:'foe',mode:'melee',cases:[{l:'objetivo 5+ modelos',setup:t=>{t.models=Array.from({length:5},(_,i)=>({x:13+i*1.1,y:9.2,r:.5}));},mods:{h:1}},{l:'objetivo 4 modelos',setup:t=>{t.models=Array.from({length:4},(_,i)=>({x:13+i*1.1,y:9.2,r:.5}));},mods:{}}]}]],
+ [/^Effect: Add 1 to wound rolls for combat attacks made by this unit if it charged in the same turn\.$/,(g,u)=>[{att:u,tgt:'foe',mode:'melee',cases:[{l:'cargó',setup:(t,a)=>{a.chargedTurn=11;},mods:{w:1}},{l:'no cargó',setup:(t,a)=>{a.chargedTurn=null;},mods:{}}]}]],
+ [/^Effect: Add 1 to the Rend characteristic of this unit's melee weapons if it charged in the same turn\.$/,(g,u)=>[{att:u,tgt:'foe',mode:'melee',cases:[{l:'cargó',setup:(t,a)=>{a.chargedTurn=11;},mods:{r:1}},{l:'no cargó',setup:(t,a)=>{a.chargedTurn=null;},mods:{}}]}]],
+ [/^Effect: Add 1 to the Rend characteristic of your general's (?!melee weapons)([^.]+?)\.$/,(g,u,gen,m)=>[{att:gen,tgt:'foe',mode:'melee',wname:m[1],cases:[{l:'siempre',mods:{r:1}}]}]],
+ [/^Effect: Add 1 to the Rend characteristic of your general's melee weapons if they charged in the same turn\.$/,(g,u,gen)=>[{att:gen,tgt:'foe',mode:'melee',cases:[{l:'cargó',setup:(t,a)=>{a.chargedTurn=11;},mods:{r:1}},{l:'no cargó',setup:(t,a)=>{a.chargedTurn=null;},mods:{}}]}]],
+ [/^Effect: The Rend characteristic of your general's melee weapons is (\d)\.$/,(g,u,gen,m)=>[{att:gen,tgt:'foe',mode:'melee',cases:[{l:'siempre',mods:{rSet:+m[1]}}]}]],
+ [/^Effect: While this unit has 10 or more damage points, the Attacks characteristic of its ([^.]+?) is 1\.$/,(g,u,gen,m)=>[{att:u,tgt:'foe',mode:'ranged',wname:m[1],cases:[{l:'≥10 daño',setup:(t,a)=>{a.dmg=10;},mods:{aSet:'1'}},{l:'<10 daño',setup:(t,a)=>{a.dmg=0;},mods:{}}]}]],
+ [/^Effect: The Damage characteristic of this unit's ([^.]+?) is (\d) if it charged in the same turn\.$/,(g,u,gen,m)=>[{att:u,tgt:'foe',mode:'melee',wname:m[1],cases:[{l:'cargó',setup:(t,a)=>{a.chargedTurn=11;},mods:{dSet:m[2]}},{l:'no cargó',setup:(t,a)=>{a.chargedTurn=null;},mods:{}}]}]],
+ [/^Effect: Add 1 to the Damage characteristic of this unit's ([^.]+?) for attacks that target an enemy MONSTER\.$/,(g,u,gen,m)=>[{att:u,tgt:'foe',mode:'melee',wname:m[1],cases:[{l:'MONSTER',setup:t=>{t.kw=['MONSTER'];},mods:{d:1}},{l:'no MONSTER',setup:t=>{t.kw=['DUMMYKW'];},mods:{}}]}]]];
+function modOracle(){
+ const N=2500;let k=0;
+ for(const f of files){const nn=f.slice(0,2);const d0=JSON.parse(fs.readFileSync(path.join(dd,f)));const n=Math.max(d0.regiment.length,d0.enh.length);const seen=new Set();
+  for(let i=0;i<n;i++){const L=loadArmy(nn,i,i);if(!L)continue;const {g,d,reg,enh}=L;const gen=g.units.find(u=>u.general);
+   const defs=[];for(const a of d.traits||[])defs.push({a,unit:null,pk:null});if(reg)for(const a of [reg].concat(reg.abilities||[]))defs.push({a,unit:null,pk:'reg'});if(enh)defs.push({a:enh,unit:null,pk:'enh'});
+   for(const ud of d.units)for(const a of ud.abil||[])defs.push({a,unit:ud.n,pk:null});
+   for(const {a,unit,pk} of defs){if(!a||!a.n||!/^\s*Passive/i.test(a.t||''))continue;const key=nn+'|'+(unit||'')+'|'+a.n;if(seen.has(key))continue;
+    const tpl=MODT.find(([re])=>re.test(a.text||''));if(!tpl)continue;seen.add(key);
+    const m=a.text.match(tpl[0]);const us=unit?g.units.filter(u=>u.name===unit):[null];if(unit&&!us.length)continue;
+    const scs=tpl[1](g,us[0],gen,m);
+    for(const sc of scs){for(const cs of sc.cases){k++;
+     const att=sc.att==='foe'?makeUnit({n:'Foe',models:1,mv:5,hp:100000,sv:'-',ctl:1,kw:['DUMMYKW'],weapons:[],abil:[]},1):sc.att;
+     const tgt=sc.tgt==='foe'?makeUnit({n:'Foe',models:1,mv:5,hp:100000,sv:'4+',ctl:1,kw:['DUMMYKW'],weapons:[],abil:[]},1):sc.tgt;
+     if(sc.att==='foe')att.owner=1;if(sc.tgt==='foe')tgt.owner=1;
+     // el escenario va en una partida nueva con la misma configuración del ejército para no ensuciar
+     const L2=loadArmy(nn,i,i);const g2=L2.g;const rep=x=>x===unit||x===gen||x===sc.att||x===sc.tgt;
+     const au=sc.att==='foe'?att:(sc.att===gen?L2.g.units.find(u=>u.general):L2.g.units.find(u=>u.name===(unit)));const tu=sc.tgt==='foe'?tgt:(sc.tgt===gen?L2.g.units.find(u=>u.general):L2.g.units.find(u=>u.name===(unit)));
+     if(!au||!tu)continue;au.models=[{x:15,y:8,r:au.r||.5}];tu.models=[{x:15,y:9.2,r:tu.r||.5}];au.owner=sc.att==='foe'?1:0;tu.owner=sc.tgt==='foe'?1:0;
+     if(sc.att==='foe'||sc.tgt==='foe'){g2.units.push(sc.att==='foe'?au:tu);}
+     g2.round=1;g2.turn=1;if(cs.setup)cs.setup(tu,au);
+     let w;if(sc.wname){w=(au.weapons||[]).find(x=>x.n===sc.wname||x.n.includes(sc.wname));if(!w){V('PASIVA-MOD',`${nn} ${a.n}: arma «${sc.wname}» no encontrada en ${au.name}`);continue;}}else {let md=sc.mode;if(sc.att!=='foe'&&md==='melee'&&!(au.weapons||[]).some(x=>x.k==='melee'))md='ranged';w=PROBE(md);}
+     const mode=w.k;
+     g2.round=1;g2.turn=1;
+     let obs;try{obs=runProbe(g2,au,tu,mode,w,N);}catch(e){V('PASIVA-MOD',`${nn} ${a.n}: excepción ${e.message}`);continue;}
+     const exp=expEnum(w,cs.mods,tu.sv>=7?7:tu.sv);cov.mod=(cov.mod||0)+1;const tol=5*obs.se+0.01*Math.max(1,exp)+0.02;
+     if(Math.abs(obs.m-exp)>tol)V('PASIVA-MOD',`${nn} ${unit||'(ejército)'} ${a.n} [${cs.l}]: esperado ${exp.toFixed(3)} obs ${obs.m.toFixed(3)}±${obs.se.toFixed(3)}`);}}}}}
+}
+
+
+// ================= (D) DESPACHO: «Your/Any/Enemy» y «Once Per …» con habilidades de prueba =================
+function dispatchOracle(){
+ const mk=(who,extra)=>{const g=bench(SEED+5);const ua=[makeUnit({n:'UA',models:1,mv:5,hp:2,sv:'4+',ctl:1,kw:['INFANTRY'],weapons:[],abil:[]},0),makeUnit({n:'UB',models:1,mv:5,hp:2,sv:'4+',ctl:1,kw:['INFANTRY'],weapons:[],abil:[]},1)];
+  g.place(ua[0],5,5);g.place(ua[1],25,18);g.units.push(...ua);g.active=0;g.round=1;g.turn=1;g.agents=[{...S.heur,decide:()=>true},{...S.heur,decide:()=>true}];const c={UA:0,UB:0};
+  g.abilities=[[],[]];g.unitAbilities=g.unitAbilities||{};for(const n of ['UA','UB'])g.unitAbilities[n+':T']={phase:'charge',who,run(ag,u){c[u.name]++;},...extra};return {g,c};};
+ for(const [who,expA,expB] of [['own',1,0],['any',1,1],['enemy',0,1]]){const {g,c}=mk(who);g.useAbilities('charge','pre');g.useAbilities('charge','post');
+  if(c.UA!==expA||c.UB!==expB)V('DESPACHO',`habilidad de unidad «${who}» (turno de J1): usos UA=${c.UA} UB=${c.UB}, esperado ${expA}/${expB}`);}
+ {const {g,c}=mk('own',{oncePerPhase:true});g.useAbilities('charge','pre');g.useAbilities('charge','post');if(c.UA!==1)V('DESPACHO',`«Once Per Phase» ejecutada ${c.UA} veces en la fase de carga (antes+después)`);}
+ {const {g,c}=mk('own',{oncePerBattle:true});for(let t=1;t<=3;t++){g.turn=t;g.useAbilities('charge','pre');}if(c.UA!==1)V('DESPACHO',`«Once Per Battle» ejecutada ${c.UA} veces`);}
+ {const {g,c}=mk('own',{can:(u)=>false});g.useAbilities('charge','pre');if(c.UA!==0)V('DESPACHO',`habilidad con can()=false ejecutada`);}
+ // armada: «Enemy» solo en el turno del rival
+ for(const [who,expA,expB] of [['own',1,0],['any',1,1],['enemy',0,1]]){const g=bench(SEED+9);g.active=0;g.round=1;g.turn=1;g.agents=[{...S.heur,decide:()=>true},{...S.heur,decide:()=>true}];const c=[0,0];g.abilities=[[{name:'X',phase:'hero',who,run(){c[0]++;}}],[{name:'X',phase:'hero',who,run(){c[1]++;}}]];g.useAbilities('hero');
+  if(c[0]!==expA||c[1]!==expB)V('DESPACHO',`habilidad de ejército «${who}» (turno de J1): usos ${c[0]}/${c[1]}, esperado ${expA}/${expB}`);}
+}
+
+// ================= (G) PARTIDAS: reglas con geometría PROPIA =================
+const dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y),gapM=(a,b)=>Math.max(0,dist(a,b)-a.r-b.r);
+const gapU=(A,B)=>{let m=1e9;for(const a of A.models)for(const b of B.models){const x=gapM(a,b);if(x<m)m=x;}return m;};
+function coherentOwn(u){const M=u.models;if(M.length<=1)return true;const cr=(u.coh||0.5)+1e-6,need=M.length>=7?2:1;
+ const adj=M.map((m,i)=>M.filter((o,j)=>i!==j&&gapM(m,o)<=cr).length);if(adj.some(c=>c<need))return false;
+ const seen=new Set([0]),st=[0];while(st.length){const i=st.pop();M.forEach((o,j)=>{if(!seen.has(j)&&gapM(M[i],o)<=cr){seen.add(j);st.push(j);}});}return seen.size===M.length;}
+const ORD=['hero','movement','shooting','charge','combat','end'];
+function attachG(g,c){
+ const ctx=()=>`${c.tag} R${g.round}T${g.turn}/${g.phase}`;const tk=()=>g.round*10+g.turn;
+ const inCombatOwn=u=>g.live(1-u.owner).some(e=>gapU(u,e)<=3+1e-6&&(!g.visible||(g.visible(u,e,true)&&g.visible(e,u,true))));
+ const flags=new Map(); // unit.id -> {ran,retreated,turn}
+ const st=u=>{const k=u.id||u.name;let f=flags.get(k);if(!f||f.t!==tk()){f={t:tk(),ran:false,retreat:false,roll:0};flags.set(k,f);}return f;};
+ g.on('beforeMove',(gg,{unit,kind})=>{if(kind==='charge'){const f=st(unit);
+   if(inCombatOwn(unit)&&!g.fx(unit,'chargeInCombat',{}).has)V('CARGA',`${unit.name} declara carga estando en combate (${ctx()})`);
+   if((f.ran&&!g.fx(unit,'runThenCharge',{}).has&&!g.fx(unit,'roadCharge',{}).has)||(f.retreat&&!g.fx(unit,'retreatThenCharge',{}).has))V('CARGA',`${unit.name} carga tras ${f.ran?'correr':'retirarse'} sin habilidad que lo permita (${ctx()})`);}
+  if(kind==='normal'||kind==='run'){if(inCombatOwn(unit))V('MOVIMIENTO',`${unit.name} usa ${kind} estando en combate (${ctx()})`);}
+  if(kind==='retreat'&&!inCombatOwn(unit))V('MOVIMIENTO',`${unit.name} se retira sin estar en combate (${ctx()})`);});
+ g.on('moved',(gg,{unit,from,kind})=>{if(kind==='teleport'||!from)return;const f=st(unit);if(kind==='run')f.ran=true;if(kind==='retreat')f.retreat=true;cov.mv++;
+  const mvb=typeof unit.mv==='object'?6+(unit.mv.add||0):unit.mv;const allow=mvb+g.fx(unit,'move',{}).sum+(kind==='run'?6+g.fx(unit,'run',{}).sum:0)+1e-4;
+  if((kind==='normal'||kind==='run'||kind==='retreat')&&from.length===unit.models.length)unit.models.forEach((m,i)=>{const d=dist(m,from[i]);if(d>allow)V('MOVIMIENTO',`${unit.name} ${kind}: un modelo avanza ${d.toFixed(2)}" > máximo ${allow.toFixed(2)}" (${ctx()})`);});
+  if(!coherentOwn(unit)&&unit.models.length>0)V('COHERENCIA',`${unit.name} termina ${kind} sin coherencia (${ctx()})`);
+  if(unit.models.some(m=>m.x<m.r-1e-6||m.y<m.r-1e-6||m.x>g.W-m.r+1e-6||m.y>g.H-m.r+1e-6))V('MOVIMIENTO',`${unit.name} termina fuera del campo (${ctx()})`);
+  for(const o of g.live())if(o!==unit&&o.models.some(a=>unit.models.some(b=>gapM(a,b)<-0.02)))V('MOVIMIENTO',`${unit.name} termina encima de ${o.name} (${ctx()})`);
+  if((kind==='normal'||kind==='run'||kind==='retreat')&&inCombatOwn(unit)&&!g.fx(unit,'endInCombat',{}).has)V('MOVIMIENTO',`${unit.name} termina ${kind} dentro del combat range enemigo (${ctx()})`);});
+ g.on('chargeRoll',(gg,{unit,raw})=>{const f=st(unit);f.roll=Array.isArray(raw)?raw.reduce((a,b)=>a+b,0):+raw;});
+ g.on('charged',(gg,{unit,from,target})=>{cov.chg++;const f=st(unit);const c0=g.centroid(unit);
+  const moved=Math.hypot(c0.x-from.x,c0.y-from.y);const lim=f.roll+g.fx(unit,'charge',{}).sum+1e-3;
+  if(moved>lim+0.01)V('CARGA',`${unit.name} avanza ${moved.toFixed(2)}" con tirada ${f.roll} (+${g.fx(unit,'charge',{}).sum}) (${ctx()})`);
+  if(!g.live(1-unit.owner).some(e=>gapU(unit,e)<=0.5+1e-4))V('CARGA',`${unit.name} carga y no termina a ≤½" de ninguna unidad enemiga (${ctx()})`);
+  if(!coherentOwn(unit))V('COHERENCIA',`${unit.name} termina la carga sin coherencia (${ctx()})`);
+  for(const o of g.live())if(o!==unit&&o.models.some(a=>unit.models.some(b=>gapM(a,b)<-0.02)))V('CARGA',`${unit.name} termina la carga encima de ${o.name} (${ctx()})`);});
+ g.on('shot',(gg,{unit,target})=>{cov.shot++;const f=st(unit);
+  if((f.ran&&!g.fx(unit,'runThenShoot',{}).has)||(f.retreat&&!g.fx(unit,'retreatThenShoot',{}).has))V('DISPARO',`${unit.name} dispara tras ${f.ran?'correr':'retirarse'} (${ctx()})`);
+  const rw=(unit.weapons||[]).filter(w=>w.k==='ranged');if(!rw.length){V('DISPARO',`${unit.name} dispara sin armas a distancia (${ctx()})`);return;}
+  if(!target.pseudo&&!(unit.general&&g.curvedShots&&g.curvedShots[unit.owner])){const best=Math.max(...rw.map(w=>(parseInt(w.rng)||0)+g.fx(unit,'range',{w}).sum));if(gapU(unit,target)>best+1e-4)V('DISPARO',`${unit.name} dispara a ${target.name} a ${gapU(unit,target).toFixed(1)}" (alcance máximo ${best}") (${ctx()})`);}
+  if(inCombatOwn(unit)){const shootIn=rw.some(w=>/Shoot in Combat/i.test(w.ab||''))||g.fx(unit,'shootInCombat',{}).has;if(!shootIn)V('DISPARO',`${unit.name} dispara en combate sin Shoot in Combat (${ctx()})`);else if(gapU(unit,target)>3+1e-4)V('DISPARO',`${unit.name} en combate dispara a una unidad con la que no está en combate (${ctx()})`);}});
+ // pile-in: ≤3" por modelo (posiciones antes/después de la pelea; las bajas no cuentan)
+ let snap=null;g.on('startFight',(gg,{unit})=>{snap=new Map(unit.models.map(m=>[m,{x:m.x,y:m.y}]));snap.unit=unit;});
+ g.on('afterFight',(gg,{unit})=>{if(!snap||snap.unit!==unit)return;cov.pile++;for(const m of unit.models){const o=snap.get(m);if(!o)continue;const d=dist(m,o);const lim=3+(g.fx(unit,'pileIn',{}).sum||0)+1e-4;if(d>lim)V('PILE-IN',`${unit.name}: un modelo se desplaza ${d.toFixed(2)}" (máx ${lim}") (${ctx()})`);}
+  if(!coherentOwn(unit)&&unit.models.length)V('COHERENCIA',`${unit.name} termina pile-in/combate sin coherencia (${ctx()})`);snap=null;});
+ // control de objetivos (Core 32.2): recalculado por separado; las unidades que disputan 2+ objetivos eligen UNO: el resultado del motor debe ser alcanzable con alguna asignación
+ g.updateControl=(function(orig){return function(){const before=g.objectives.map(o=>o.ctrl);const r=orig.apply(this,arguments);
+  if(g.objectives.some(o=>o.phantom||o.lockRound===g.round||o.w))return r; // objetivos con forma/efectos especiales: los cubre audit.js
+  const units=[];for(const u of g.live()){if(g.fx(u,'noContest',{}).has)continue;if(u.fx.some(x=>x.k==='ctl'||x.k==='ctlMax'||x.k==='ignoreNegCtl'))return r;
+   const tch=g.objectives.map((o,i)=>u.models.some(m=>Math.max(0,dist(m,o)-(o.r||2))-m.r<=0)?i:-1).filter(i=>i>=0);if(tch.length)units.push({u,tch});}
+  const multi=units.filter(x=>x.tch.length>1),fixed=units.filter(x=>x.tch.length===1);if(multi.length>8)return r;
+  const score=(asg)=>{const sc=g.objectives.map(()=>[0,0]);const add=(x,i)=>{let s=0;for(const m of x.u.models)if(Math.max(0,dist(m,g.objectives[i])-(g.objectives[i].r||2))-m.r<=0)s+=x.u.ctl;sc[i][x.u.owner]+=Math.max(1,s);};
+   fixed.forEach(x=>add(x,x.tch[0]));multi.forEach((x,k)=>add(x,asg[k]));return sc.map((q,i)=>q[0]>q[1]?0:q[1]>q[0]?1:before[i]);};
+  const seen=new Set();const rec=(k,asg)=>{if(k===multi.length){seen.add(score(asg).join());return;}for(const i of multi[k].tch)rec(k+1,asg.concat([i]));};rec(0,[]);cov.ctl++;
+  const got=g.objectives.map(o=>o.ctrl).join();if(!seen.has(got))V('CONTROL',`control ${got} no es alcanzable con ninguna asignación válida (alcanzables: ${[...seen].join(' | ')}) (${ctx()})`);
+  return r;};})(g.updateControl);
+ // límites y fase de uso de habilidades (JSON de cada ejército)
+ const used={};g.on('abilityUsed',(gg,{owner,name,phase,unit})=>{const bare=String(name).includes(':')?String(name).split(':').slice(1).join(':'):String(name);const info=ABIL[c.nn[owner]+'|'+bare.replace(/^'|'$/g,'')];if(!info)return;const p=info;
+  if(p.phase&&p.phase!==phase)V('USO-HABILIDAD',`${bare}: usada en fase ${phase}, debería ser ${p.phase} (${ctx()})`);
+  if(p.who==='own'&&owner!==g.active)V('USO-HABILIDAD',`${bare}: usada fuera de su turno (${ctx()})`);if(p.who==='enemy'&&owner===g.active)V('USO-HABILIDAD',`${bare}: «Enemy» usada en su propio turno (${ctx()})`);
+  const k=owner+'|'+bare+'|'+(unit?unit.id||unit.name:'');
+  if(p.battle){const kk=p.army||!unit?owner+'|'+bare:k;used['B'+kk]=(used['B'+kk]||0)+1;if(used['B'+kk]>1)V('LIMITE',`${bare}: «Once Per Battle» usada ${used['B'+kk]} veces (${ctx()})`);}
+  if(p.turn||p.phaseOnce){const kk='T'+k+'|'+tk()+(p.phaseOnce?'|'+phase:'');used[kk]=(used[kk]||0)+1;if(used[kk]>1)V('LIMITE',`${bare}: «Once Per ${p.phaseOnce?'Phase':'Turn'}» usada ${used[kk]} veces (${ctx()})`);}});
+}
+const ABIL={};
+for(const f of files){const d=JSON.parse(fs.readFileSync(path.join(dd,f)));const add=a=>{if(a&&a.n&&a.t){const p=parseT(a.t);if(p.phase)ABIL[f.slice(0,2)+'|'+a.n.replace(/^'|'$/g,'')]=p;}};
+ (d.traits||[]).forEach(add);(d.regiment||[]).forEach(r=>{add(r);(r.abilities||[]).forEach(add);});(d.enh||[]).forEach(add);(d.units||[]).forEach(u=>(u.abil||[]).forEach(add));}
+function gameOracle(){
+ const origRun=T.Game.prototype.runBattle;let cur=null;
+ T.Game.prototype.runBattle=function(){const g=this;const c=cur;g.regimentPick=[c.regs[0],c.regs[1]];g.enhPick=[c.enhs[0],c.enhs[1]];
+  for(const p of [0,1]){g._curOwner=p;require(E+'/manual/'+c.nn[p]+'.js')(g,p);}g._curOwner=undefined;attachG(g,c);return origRun.call(this);};
+ const D=fs.readdirSync(dd).filter(f=>/^\d\d_/.test(f)&&+f.slice(0,2)>=3).sort();
+ for(let i=0;i<NG;i++){const fa=D[(i*7+SEED)%D.length],fb=D[(i*11+3+SEED)%D.length];
+  const dA=JSON.parse(fs.readFileSync(path.join(dd,fa))),dB=JSON.parse(fs.readFileSync(path.join(dd,fb)));
+  cur={tag:`#${i} ${fa.slice(0,2)}v${fb.slice(0,2)}`,nn:[fa.slice(0,2),fb.slice(0,2)],regs:[dA.regiment[i%dA.regiment.length].n,dB.regiment[(i+1)%dB.regiment.length].n],enhs:[dA.enh[i%dA.enh.length].n,dB.enh[(i+2)%dB.enh.length].n]};
+  const mk=k=>{const b=AI.loadBrain(['easy','medium','hard'][(i+k)%3]);let q=SEED*131+i*17+k;b.rng=()=>{q=(q*16807)%2147483647;return q/2147483647;};return b;};
+  try{S.run(SEED*1000+i,fa,fb,false,{agents:[AI.makeAgent(mk(0),null,0),AI.makeAgent(mk(1),null,1)],deploy:true,onGame:()=>{}});}catch(e){V('PARTIDA',`${cur.tag}: excepción ${e.message}`);}}
+ T.Game.prototype.runBattle=origRun;}
+timingOracle();chargeWeapons();passiveOracle();modOracle();dispatchOracle();gameOracle();
+console.log(`Oráculo 3: armas Charge/Anti-charge ${cov.weapC} pruebas; pasivas plantilla ${cov.passive}+${cov.mod||0} con ataques reales (${cov.passiveSkipped} sin plantilla); partidas ${NG}: ${cov.mv} movimientos, ${cov.chg} cargas, ${cov.shot} disparos, ${cov.pile} combates, ${cov.ctl} controles de objetivo; temporización ${cov.timing} habilidades activas comprobadas (${cov.once} «Once Per Battle»), ${cov.timingSkipped} pasivas/disparadas omitidas`);
+const ids=Object.keys(viol);if(!ids.length)console.log('Sin violaciones.');else{for(const id of ids){console.log(`\n${id}: ${viol[id].n}`);for(const e of viol[id].ex)console.log('  '+e);}process.exitCode=1;}

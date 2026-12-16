@@ -9,7 +9,7 @@ function withDefaults(ag){const x=Object.create(ag);if(!ag.pickUnits)x.pickUnits
 P.abilityLog=function(){return this._ab=this._ab||{battle:{},turn:{},phase:{}};};
 P.useAbilities=function(phase,tag){
  const L=this.abilityLog(),order=[this.active,1-this.active];if(this.useCommands&&tag!=='post')this.useCommands({phase},{});
- const phKey=this.round+'.'+this.turn+'.'+phase+(tag||'');
+ const phKey=this.round+'.'+this.turn+'.'+phase; // el límite por defecto es una vez por fase (antes y después de las cargas es la misma fase)
  for(const o of order){
   const ag=withDefaults(this.agents[o]);if(!this.abilities||!this.abilities[o])continue;
   // habilidades de ejército
@@ -21,27 +21,30 @@ P.useAbilities=function(phase,tag){
    if((a.oncePerBattle||a.oncePerBattleArmy)&&L.battle[kb])continue;
    if((a.oncePerTurn||a.oncePerTurnArmy)&&L.turn[kt])continue;
    if(L.phase[kb+':'+phKey])continue; // una vez por fase por defecto
+   const kop=kb+':OP:'+this.round+'.'+this.turn+'.'+phase;if(a.oncePerPhase&&L.phase[kop])continue; // «Once Per Phase»: una sola vez en toda la fase (antes y después de las cargas cuentan como la misma fase)
    if(a.can&&!a.can())continue;
    if(!a.trait&&ag.decide&&!ag.decide(this,a.name,{phase,owner:o}))continue;
    const before=this.snapshotKey?this.snapshotKey():null;
    if(!this.human(o)||a.trait)this.note('auto',{owner:o,name:a.name,trait:!!a.trait,text:(this.human(o)?'Se aplica automáticamente: ':`La IA (J${o+1}) usa `)+a.name});
    a.run(ag);
-   L.phase[kb+':'+phKey]=true;if(a.oncePerBattle||a.oncePerBattleArmy)L.battle[kb]=true;if(a.oncePerTurn||a.oncePerTurnArmy)L.turn[kt]=true;
+   L.phase[kop]=true;L.phase[kb+':'+phKey]=true;if(a.oncePerBattle||a.oncePerBattleArmy)L.battle[kb]=true;if(a.oncePerTurn||a.oncePerTurnArmy)L.turn[kt]=true;
    this.emit('abilityUsed',{owner:o,name:a.name,phase});this.say(`  ${'J'+(o+1)} usa ${a.name}`);
   }
   // habilidades de unidad
   for(const key of Object.keys(this.unitAbilities||{})){
    const ua=this.unitAbilities[key];if(ua.phase!==phase)continue;
    const i=key.indexOf(':'),un=key.slice(0,i);
-   if(ua.who!=='any'&&o!==this.active)continue;
+   if(ua.who==='enemy'){if(o===this.active)continue;}else if(ua.who!=='any'&&o!==this.active)continue; // «Enemy X Phase» = solo en el turno del rival; «Any» = ambos; «Your» = solo propio
    for(const u of this.live(o).filter(x=>x.name===un&&!this.fx(x,'noAbilities',{}).has)){
     const ku=(u.id||u.name)+':'+key,kb=o+':'+key;
     if(L.phase[ku+':'+phKey])continue;
+    const kuo=ku+':OP:'+this.round+'.'+this.turn+'.'+phase;if(ua.oncePerPhase&&L.phase[kuo])continue;
+    if(ua.can&&!ua.can(u))continue;
     if((ua.oncePerBattle||ua.oncePerBattleArmy)&&L.battle[ua.oncePerBattleArmy?kb:ku])continue;
     if(ag.decide&&!ag.decide(this,key.slice(i+1),{phase,owner:o,unit:u}))continue;
     if(!this.human(o))this.note('auto',{owner:o,name:key,text:`La IA (J${o+1}) usa ${key.slice(i+1)} con ${u.name}`});
     ua.run(ag,u);
-    L.phase[ku+':'+phKey]=true;if(ua.oncePerBattle)L.battle[ku]=true;if(ua.oncePerBattleArmy)L.battle[kb]=true;
+    L.phase[kuo]=true;L.phase[ku+':'+phKey]=true;if(ua.oncePerBattle)L.battle[ku]=true;if(ua.oncePerBattleArmy)L.battle[kb]=true;
     this.emit('abilityUsed',{owner:o,name:key,phase,unit:u});this.say(`  J${o+1} usa ${key}`);
    }
   }

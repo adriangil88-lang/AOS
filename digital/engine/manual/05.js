@@ -31,7 +31,7 @@ module.exports=function install(g,owner){ if(!g._replay)(g._installs=g._installs
  for(const u of g.units.filter(x=>x.owner===owner))g.addFx(u,{k:'ward',v:6,until:'battle',cond:()=>g.consecrated.some(o=>o.ctrl===owner&&touching(u,o))});
  g.on('endTurn',()=>{g.consecrated=g.consecrated.filter(o=>o.ctrl===owner);});
  // Devastating Charge — Any Charge Phase, Declare: "If this unit charged this phase, pick an enemy unit in combat with it to be the target and roll a dice." Effect: "On a 2+, inflict D3 mortal damage on the target."
- g.unitAbilities['Freeguild Cavaliers:Devastating Charge']={phase:'charge',run(ag,u){if(u.chargedTurn!==tk())return;const ts=g.enemiesInCombat(u);if(!ts.length)return;const t=ag.pickTarget?ag.pickTarget(g,u,ts,'Devastating Charge'):ts[0];if(g.rng.d6()>=2)g.mortal(t,g.rng.d3(),u);}};
+ g.unitAbilities['Freeguild Cavaliers:Devastating Charge']={phase:'charge',who:'any',run(ag,u){if(u.chargedTurn!==tk())return;const ts=g.enemiesInCombat(u);if(!ts.length)return;const t=ag.pickTarget?ag.pickTarget(g,u,ts,'Devastating Charge'):ts[0];if(g.rng.d6()>=2)g.mortal(t,g.rng.d3(),u);}};
  // Shoot and Shell — Passive: "Each time this unit uses a SHOOT ability, choose either the Cannonball or Grapeshot... The Cannonball can only be chosen if this unit has not used a MOVE ability that turn."
  g.on('chooseProfile',(gg,{unit,mode,group,options})=>{if(unit.owner!==owner||unit.name!=='Ironweld Great Cannon'||mode!=='ranged'||group!=='Great Cannon')return;if(unit.movedTurn===tk()){const k=options.findIndex(n=>/Cannonball/.test(n));if(k>=0&&options.length>1)options.splice(k,1);}});
 };
