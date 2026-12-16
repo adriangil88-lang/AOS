@@ -25,7 +25,7 @@ class Game{
  // effect: {k:'hit'|'wound'|'save'|'rend'|'atk'|'dmg'|'move'|'ctl'|'charge'|'ward'|'sfirst'|'slast'|..., v, until:'phase'|'turn'|'nextturn'|'battle', scope:'atk'|'tgt', cond:fn, id}
  addFx(u,fx){fx.src=this.active;fx.born={round:this.round,turn:this.turn,phase:this.phase};u.fx.push(fx);return fx;}
  expire(kind){for(const u of this.units)u.fx=u.fx.filter(f=>!(f.until===kind));}
- fx(u,k,ctx){let s=0,set=null,has=false;for(const f of u.fx){if(f.k!==k)continue;if(f.cond&&!f.cond(ctx||{},this))continue;if(f.set!==undefined)set=f.set;else if(f.flag)has=true;else s+=f.v;}return {sum:s,set,has};}
+ fx(u,k,ctx){let s=0,set=null,has=false;for(const f of u.fx){if(f.k!==k)continue;if(f.cond&&!f.cond(ctx||{},this))continue;if(f.set!==undefined)set=f.set;else if(f.flag)has=true;else s+=(typeof f.v==='function'?f.v(ctx||{},this):f.v);}return {sum:s,set,has};}
  // ---------- distancias / combate ----------
  visible(A,B,ignoreTerrain){ // línea recta entre modelos; terrenos obscuring bloquean salvo que A tenga FLY... (simplificado a rectángulos)
   for(const a of A.models)for(const b of B.models){let ok=true;if(B.fx&&B.fx.some(f=>f.k==='cloak')&&Math.hypot(a.x-b.x,a.y-b.y)-a.r-b.r>12)continue;if(!ignoreTerrain)for(const T of this.terrain){if(T.obscuring&&G.segHitsRect(a,b,T)&&!A.kw.includes('FLY')){ok=false;break;}}if(ok)return true;}return false;}
@@ -96,6 +96,7 @@ class Game{
   if(pool<=0)return{dealt:0,slain:0};
   const ward=this.wardOf(tgt);let p=pool;
   if(ward){let k=0;for(let i=0;i<pool;i++){if(this.rng.d6()+this.fx(tgt,'wardRoll',{}).sum>=ward)k++;}p=pool-k;}
+  if(p>0&&this.fx(tgt,'ignoreFirst',{}).has){const k=this.round+'.'+this.turn+'.'+this.phase;if(tgt._ign!==k){tgt._ign=k;p--;}}
   tgt.dmg+=p;let slain=0;if(p>0&&this.emit)this.emit('damaged',{unit:tgt,src,n:p});
   while(tgt.dmg>=tgt.hp&&tgt.models.length>0){tgt.dmg-=tgt.hp;if(tgt.models.length===1&&this.emit)this.emit('beforeDestroy',{unit:tgt,src});this.removeModel(tgt);slain++;if(this.emit)this.emit('modelSlain',{unit:tgt,src});}
   if(tgt.models.length===0)this.destroy(tgt,src);
