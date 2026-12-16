@@ -8,7 +8,7 @@ const tk=g=>g.round*10+g.turn;
 function withDefaults(ag){const x=Object.create(ag);if(!ag.pickUnits)x.pickUnits=(g,o,l,n)=>l.slice(0,Math.max(1,n));if(!ag.pickTarget)x.pickTarget=(g,u,l)=>l[0];return x;}
 P.abilityLog=function(){return this._ab=this._ab||{battle:{},turn:{},phase:{}};};
 P.useAbilities=function(phase,tag){
- const L=this.abilityLog(),order=[this.active,1-this.active];
+ const L=this.abilityLog(),order=[this.active,1-this.active];if(this.useCommands&&tag!=='post')this.useCommands({phase},{});
  const phKey=this.round+'.'+this.turn+'.'+phase+(tag||'');
  for(const o of order){
   const ag=withDefaults(this.agents[o]);if(!this.abilities||!this.abilities[o])continue;

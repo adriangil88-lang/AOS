@@ -17,7 +17,7 @@ const anyIn=(g,u,p)=>u.models.some(m=>g.cfg.territory(p)({x:m.x,y:m.y}));
 P.initCards=function(cfg){
  if(this._cardsInit)return;this._cardsInit=true;
  this.hand=[[],[]];this.deck=[[],[]];this.discard=[[],[]];this.tt=null;
- const names=(cfg&&cfg.decks)||['Fire and Jade','Fire and Jade'];
+ const names=(cfg&&cfg.decks)||['Fire and Jade','Fire and Jade'];this.deckFiles=names.map(n=>FILES[n]);if(this.initCommands)this.initCommands();
  for(let p=0;p<2;p++){this.deck[p]=this.deckList(names[p]).slice();for(let i=this.deck[p].length-1;i>0;i--){const j=Math.floor(this.rng.next()*(i+1));[this.deck[p][i],this.deck[p][j]]=[this.deck[p][j],this.deck[p][i]];}}
  this.on('startTurn',()=>{this.updateControl();this.tt={ctrl0:this.objectives.map(o=>o.ctrl),destroyed:[[],[]],fought:[[],[]],slainGen:[false,false],slainT:[0,0],atk:new Map(),killedNear:[[],[]]};});
  this.on('destroyed',(g,{unit,src})=>{if(!this.tt)return;this.tt.destroyed[unit.owner].push(unit);if(unit.general)this.tt.slainGen[unit.owner]=true;if(src&&src.owner!==unit.owner&&this.relics)this.tt.killedNear[src.owner].push({src,rel:this.relics.some(r=>nearPt(src,r,3))});});

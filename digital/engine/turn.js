@@ -1,5 +1,5 @@
 'use strict';
-const {Game,makeUnit}=require('./game.js');require('./events.js');require('./abilities.js');require('./dispatch.js');require('./cards.js');const G=require('./geom.js');
+const {Game,makeUnit}=require('./game.js');require('./events.js');require('./abilities.js');require('./dispatch.js');require('./cards.js');require('./commands.js');const G=require('./geom.js');
 const OBJ_R=0.79; // marcador 40mm
 const P=Game.prototype;
 const tk=(g)=>g.round*10+g.turn;
@@ -21,7 +21,7 @@ P.translate=function(u,dest,maxD,rule){
   if(rule==='charge'&&!enemies.some(e=>G.unitGap(tmp,e)<=0.5+1e-9))continue;                         // Charge: acabar a ≤½"
   u.models=nm;return d;}
  return 0;};
-P.ctlOf=function(u){const x=this.fx(u,'ctl',{}).sum;return u.ctl+(this.fx(u,'ignoreNegCtl',{}).has?Math.max(0,x):x);};
+P.ctlOf=function(u){const x=this.fx(u,'ctl',{}).sum;let v=u.ctl+(this.fx(u,'ignoreNegCtl',{}).has?Math.max(0,x):x);const cm=this.fx(u,'ctlMax',{});if(cm.set!==null&&cm.set!==undefined)v=Math.min(v,cm.set);return v;};
 P.doMove=function(u,kind,dest){
  if(u.placedTurn===tk(this)&&kind!=='none')return false;
  const inC=this.inCombat(u);
@@ -131,7 +131,7 @@ P.runTurn=function(p){
  this.expire('phase');this.phase='charge';this.useAbilities('charge','pre');
  for(const u of this.live(p).slice()){if(u.destroyed)continue;if(this.inCombat(u)||u.noChargeT===tk(this)||this.fx(u,'noCharge',{}).has)continue;const ts=this.live(1-p);const t=ag.chargeTarget?ag.chargeTarget(this,u,ts):null;if(t)this.doCharge(u,t);}
  this.useAbilities('charge','post');this.expire('phase');this.phase='combat';this.useAbilities('combat');this.fightPhase();
- this.expire('phase');this.phase='end';this.emit('endTurn',{player:p});this.scoreTurn(); // habilidades de 'End of Your/Any Turn' antes de puntuar (orden fijo; TODO: dejar elegir al jugador activo)
+ this.expire('phase');this.phase='end';this.emit('endTurn',{player:p});this.scoreTurn();this.objectives=this.objectives.filter(o=>!o.temp); // habilidades de 'End of Your/Any Turn' antes de puntuar (orden fijo; TODO: dejar elegir al jugador activo)
  for(const u of this.units){u.fx=u.fx.filter(f=>!(f.until==='turn'));}
 };
 P.deploy=function(order){ // order: lista de [unit,x,y] ya validada por el agente

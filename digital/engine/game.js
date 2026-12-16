@@ -75,6 +75,7 @@ class Game{
      hmod=Math.max(-1,Math.min(1,hmod));
      let critHit=hr===6||(att.fx.some(f=>f.k==='crit5'&&(!f.cond||f.cond(ctx,this)))&&hr>=5);
      let hit=(hr!==1)&&(hr+hmod>=hitNeed||critHit&&hr+hmod>=hitNeed);
+     if(hit&&hr<=3&&this.fx(tgt,'failLow',ctx).has)hit=false;
      if(hit&&att.fx.some(f=>f.k==='hitOnly6'&&(!f.cond||f.cond(ctx,this)))&&hr!==6)hit=false;
      if(critHit&&hit&&this.emit)this.emit('crit',{att});
      if(!hit&&this.rerollHook('hit',att)){hr=this.roll(att.owner,'hit');critHit=hr===6;hit=(hr!==1)&&(hr+hmod>=hitNeed);}
@@ -86,7 +87,7 @@ class Game{
      for(let h=0;h<hits;h++){
       // WOUND
       let wn;const wneed=parseInt(w.w)||6;const wr=this.roll(att.owner,'wound');let wmod=this.fx(att,'wound',ctx).sum+this.fx(tgt,'wound_against',ctx).sum;wmod=Math.max(-1,Math.min(1,wmod));
-      wn=(critHit&&critAW)?true:(wr!==1&&wr+wmod>=wneed);
+      wn=(critHit&&critAW)?true:(wr!==1&&wr+wmod>=wneed);if(wn&&wr<=3&&this.fx(tgt,'failLow',ctx).has)wn=false;
       if(!wn&&this.rerollHook('wound',att)){const w2=this.roll(att.owner,'wound');wn=w2!==1&&w2+wmod>=wneed;}
       if(!wn&&this.failHook&&this.failHook('wound',att,att,tgt))wn=true;
       if(!wn)continue;
