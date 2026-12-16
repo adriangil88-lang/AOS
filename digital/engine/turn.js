@@ -1,5 +1,5 @@
 'use strict';
-const {Game,makeUnit}=require('./game.js');require('./events.js');require('./abilities.js');require('./dispatch.js');require('./cards.js');require('./commands.js');const G=require('./geom.js');
+const {Game,makeUnit}=require('./game.js');require('./events.js');require('./abilities.js');require('./dispatch.js');require('./cards.js');require('./commands.js');require('./twists.js');const G=require('./geom.js');
 const OBJ_R=0.79; // marcador 40mm
 const P=Game.prototype;
 const tk=(g)=>g.round*10+g.turn;
@@ -112,11 +112,11 @@ P.contested=function(o){const res={};for(const u of this.live()){if(this.fx(u,'n
 P.updateControl=function(){
  // cada unidad disputa UN objetivo al determinar control (Core 32.2): el jugador activo elige primero; aquí: el más cercano
  const assign=new Map();for(const u of this.live()){let best=null,bd=1e9;for(const o of this.objectives){const near=u.models.some(m=>Math.max(0,Math.hypot(m.x-o.x,m.y-o.y)-m.r-OBJ_R)<=3);if(near){const d=Math.hypot(this.centroid(u).x-o.x,this.centroid(u).y-o.y);if(d<bd){bd=d;best=o;}}}if(best)assign.set(u,best);}
- for(const o of this.objectives){const sc=[0,0];for(const [u,ob] of assign){if(ob!==o)continue;if(this.fx(u,'noContest',{}).has)continue;let s=0;for(const m of u.models)if(Math.max(0,Math.hypot(m.x-o.x,m.y-o.y)-m.r-OBJ_R)<=3)s+=this.ctlOf(u);sc[u.owner]+=Math.max(1,s);}
+ for(const o of this.objectives){if(o.lockRound===this.round){o.ctrl=null;continue;}const sc=[0,0];for(const [u,ob] of assign){if(ob!==o)continue;if(this.fx(u,'noContest',{}).has)continue;let s=0;for(const m of u.models)if(Math.max(0,Math.hypot(m.x-o.x,m.y-o.y)-m.r-OBJ_R)<=3)s+=this.ctlOf(u);sc[u.owner]+=Math.max(1,s);}
   if(sc[0]>sc[1])o.ctrl=0;else if(sc[1]>sc[0])o.ctrl=1;}};
 P.scoreTurn=function(){
  this.updateControl();const p=this.active;const mine=this.objectives.filter(o=>o.ctrl===p).length,theirs=this.objectives.filter(o=>o.ctrl===1-p).length;
- let s=0;if(mine>=1)s++;if(mine>=2)s++;if(mine>theirs)s++;if(this.scoreTactics)s+=this.scoreTactics(p);
+ let s=0;if(mine>=1)s++;if(mine>=2)s++;if(mine>theirs)s++;if(this.twistScore)s+=this.twistScore(p);if(this.scoreTactics)s+=this.scoreTactics(p);
  this.vp[p]+=s;this.say(`  VP J${p+1}: +${s} (obj ${mine} vs ${theirs}) → ${this.vp.join('-')}`);return s;};
 // ---------- turno ----------
 P.runTurn=function(p){
@@ -131,23 +131,24 @@ P.runTurn=function(p){
  this.expire('phase');this.phase='charge';this.useAbilities('charge','pre');
  for(const u of this.live(p).slice()){if(u.destroyed)continue;if(this.inCombat(u)||u.noChargeT===tk(this)||this.fx(u,'noCharge',{}).has)continue;const ts=this.live(1-p);const t=ag.chargeTarget?ag.chargeTarget(this,u,ts):null;if(t)this.doCharge(u,t);}
  this.useAbilities('charge','post');this.expire('phase');this.phase='combat';this.useAbilities('combat');this.fightPhase();
- this.expire('phase');this.phase='end';this.emit('endTurn',{player:p});this.scoreTurn();this.objectives=this.objectives.filter(o=>!o.temp); // habilidades de 'End of Your/Any Turn' antes de puntuar (orden fijo; TODO: dejar elegir al jugador activo)
+ this.expire('phase');this.phase='end';this.emit('endTurn',{player:p});this.scoreTurn();if(this.twistAfter)this.twistAfter(p);this.objectives=this.objectives.filter(o=>!o.temp); // habilidades de 'End of Your/Any Turn' antes de puntuar (orden fijo; TODO: dejar elegir al jugador activo)
  for(const u of this.units){u.fx=u.fx.filter(f=>!(f.until==='turn'));}
 };
 P.deploy=function(order){ // order: lista de [unit,x,y] ya validada por el agente
  for(const [u,x,y] of order){this.place(u,x,y);this.units.push(u);}};
 P.runBattle=function(){
- this.initCards(this.cfg);
+ this.initCards(this.cfg);this.initTwists(this.cfg);
  this.units.forEach(u=>{if(!u.models.length&&!u.reserve)u.destroyed=false;});
  this.updateControl();
  for(this.round=1;this.round<=4&&!this.over;this.round++){
-  this.say(`===== RONDA ${this.round} =====`);this.underdogP=this.vp[0]===this.vp[1]?-1:(this.vp[0]<this.vp[1]?0:1);this.emit('startRound',{round:this.round});
+  this.say(`===== RONDA ${this.round} =====`);this.underdogP=this.vp[0]===this.vp[1]?-1:(this.vp[0]<this.vp[1]?0:1);
   // priority roll (ronda 1: el atacante decide)
   if(this.round===1)this.firstPlayer=this.cfg.attackerFirst?this.cfg.attacker:1-this.cfg.attacker;
   else{let a,b;do{a=this.rng.d6();b=this.rng.d6();}while(a===b);const w=a>b?0:1;this.firstPlayer=this.agents[w].goFirst?(this.agents[w].goFirst(this)?w:1-w):w;}
-  this.underdog=this.vp[0]===this.vp[1]?null:(this.vp[0]<this.vp[1]?0:1);
+  this.underdog=this.vp[0]===this.vp[1]?null:(this.vp[0]<this.vp[1]?0:1);this.active=this.firstPlayer;
+  this.emit('startRound',{round:this.round});
   for(const p of [this.firstPlayer,1-this.firstPlayer]){if(this.live(0).length===0||this.live(1).length===0)break;this.runTurn(p);}
-  this.emit('endRound',{round:this.round});if(this.hooks.endRound)this.hooks.endRound(this);
+  this.emit('endRound',{round:this.round});if(this.hooks.endRound)this.hooks.endRound(this);this.expire('round');
  }
  this.round=4;this.over=true;this.say(`FIN: VP ${this.vp.join(' - ')}`);return this.vp[0]===this.vp[1]?-1:(this.vp[0]>this.vp[1]?0:1);};
 module.exports={Game,makeUnit,OBJ_R};
