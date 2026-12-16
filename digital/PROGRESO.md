@@ -123,3 +123,4 @@ Erratas abril 2026 aplicadas a data/*.json (script tools/apply_errata.py). Pendi
 - Invariante PV por turno añadido (<=8); semillas 5-6 limpias salvo INV-DEPLOY. Siguiente: pendientes del motor (PROGRESO), luego UI.
 - g.heal central (respeta noHeal) usado en 24 curaciones de manuales; sweep sin excepciones. Quedan 4 curaciones con patrón distinto (10,15,20,27). Siguiente: Go Down Fighting listener, Heralds, Riders of Ruin, Stolen Animus; luego UI.
 - Curaciones 10/15/20 con g.heal; Go Down Fighting ahora caduca (turno capturado). Siguiente: Heralds (3D6), Riders of Ruin flyMove, Stolen Animus; luego UI.
+- Heralds: lectura literal (3D6 suma) ya en engine; Stolen Animus ok; Riders of Ruin: translate ahora bloquea el paso por modelos enemigos sin FLY y flyMove recibe blockers. Motor: pendientes menores restantes (chanting, curvedShots, moveTowardEdge, moved event). Siguiente: UI (3D, popups, dados, cozy, PWA).

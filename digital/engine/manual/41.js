@@ -25,7 +25,7 @@ module.exports=function install(g,owner){
   const cross=e=>e.models.some(m=>{const dx=c.x-a.x,dy=c.y-a.y,L=dx*dx+dy*dy||1e-9;let s=((m.x-a.x)*dx+(m.y-a.y)*dy)/L;s=Math.max(0,Math.min(1,s));return Math.hypot(m.x-(a.x+s*dx),m.y-(a.y+s*dy))<=m.r+u.r;});
   for(const e of g.live(1-owner).filter(cross))g.mortal(e,g.rng.d3(),u);}});
  // Riders of Ruin — Passive: "Models in this unit can pass across enemy INFANTRY models as if this unit had FLY."
- for(const u of mine())if(u.name==='Blood Knights')g.addFx(u,{k:'flyMove',flag:true,until:'battle',cond:(cx)=>!cx||!cx.blockers||cx.blockers.every(b=>b.kw&&b.kw.includes('INFANTRY'))});
+ for(const u of mine())if(u.name==='Blood Knights')g.addFx(u,{k:'flyMove',flag:true,until:'battle',cond:(cx)=>!!cx&&!!cx.blockers&&cx.blockers.every(b=>b.kw&&b.kw.includes('INFANTRY'))});
  // The Scent of Gore — Passive: "Add 1 to wound rolls for attacks made by this unit that target a damaged unit."
  for(const u of mine())if(u.name==='Vargheists')g.addFx(u,{k:'wound',v:1,until:'battle',cond:(cx)=>cx.tgt&&cx.tgt.dmg>0});
  // Skeleton Legion — Your Combat Phase, Effect: "For each slain model from this unit, make a legion roll of D6. For each 6, return 1 slain model to this unit."

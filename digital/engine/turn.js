@@ -13,7 +13,10 @@ P.translate=function(u,dest,maxD,rule){
  const fly=u.kw.includes('FLY')||this.fx(u,'flyMove',{}).has;const enemies=this.live(1-u.owner);
  for(let d=Math.min(maxD,L);d>0.05;d-=0.25){
   const nm=u.models.map(m=>({x:m.x+dx/L*d,y:m.y+dy/L*d,r:m.r}));
-  if(!this.inBoard(nm))continue;if(!fly&&this.overlapAny(u,nm))continue;if(fly&&this.overlapAny(u,nm))continue;
+  if(!this.inBoard(nm))continue;if(this.overlapAny(u,nm))continue;
+  if(!u.kw.includes('FLY')){ // no se puede atravesar modelos enemigos sin FLY (Riders of Ruin: solo INFANTRY)
+   const bl=new Set();for(const e of enemies)for(const b of e.models)for(const m of u.models){const ex=dx/L*d,ey=dy/L*d,t=Math.max(0,Math.min(1,((b.x-m.x)*ex+(b.y-m.y)*ey)/(ex*ex+ey*ey||1)));if(Math.hypot(m.x+ex*t-b.x,m.y+ey*t-b.y)<m.r+b.r-1e-6)bl.add(e);}
+   if(bl.size&&!this.fx(u,'flyMove',{blockers:[...bl]}).has)continue;}
   const tmp={models:nm};
   if(rule==='noCombat'&&enemies.some(e=>G.within(tmp,e,3)&&this.visible(tmp,e,true)))continue;     // Normal/Run: no puede entrar en combate
   if(rule==='retreat'&&enemies.some(e=>G.within(tmp,e,3)))continue;                                  // Retreat: no acabar en combat range
