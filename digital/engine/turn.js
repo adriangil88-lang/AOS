@@ -26,7 +26,7 @@ P.doMove=function(u,kind,dest){
  if((kind==='normal'||kind==='run')&&inC)return false;if(kind==='retreat'&&!inC)return false;
  let max=this.maxMove(u);
  if(kind==='run'){const r=this.roll(u.owner,'run')+this.fx(u,'run',{}).sum;max+=r;u.ranTurn=tk(this);}
- if(kind==='retreat'){this.mortal(u,this.rng.d3(),u);u.ranTurn=tk(this);}
+ if(kind==='retreat'){if(!this.fx(u,'noRetreatMortal',{}).has)this.mortal(u,this.rng.d3(),u);if(!this.fx(u,'retreatThenCharge',{}).has)u.ranTurn=tk(this);}
  if(u.destroyed)return false;
  const rule=kind==='retreat'?'retreat':'noCombat';
  const from=u.models.map(m=>({x:m.x,y:m.y,r:m.r}));const d=this.translate(u,dest,max,rule);u.movedTurn=tk(this);this.emit('moved',{unit:u,from,kind});this.say(`  ${u.name} J${u.owner+1} ${kind} ${d.toFixed(1)}"`);return d>0;};
