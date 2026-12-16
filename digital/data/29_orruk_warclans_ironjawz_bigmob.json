@@ -1,0 +1,26 @@
+{"page":29,"faction":"Orruk Warclans","name":"Ironjawz Bigmob","source":"LuckyGoat Cheat Sheets 16-mar-2026 pg29",
+"traits":[
+{"n":"Mighty Destroyers","t":"Once Per Turn (Army), Any Hero Phase","text":"Declare: Pick a friendly unit that was not set up this turn to be the target. Effect: The target can move up to 3\". It can move into combat. If it was in combat at the start of the move, it must end that move in combat."},
+{"n":"'Ere We Go!","t":"Setup / Your Movement Phase","kw":["CORE"],"text":"Your Brutes are not set up during the deployment phase. Instead, from the third battle round onwards, they can use the following ability: 'ERE WE GO! - Your Movement Phase. Effect: Set up this unit anywhere on the battlefield more than 6\" from all enemy units."}],
+"regiment":[
+{"n":"Natural Disaster","t":"Passive","text":"Effect: If you make an unmodified charge roll of 8+ for a friendly unit, add 1 to the Attacks characteristic of that unit's melee weapons for the rest of the turn."},
+{"n":"A Proper Ruckus","t":"Once Per Battle, Reaction: You declared the 'Mighty Destroyers' ability","text":"Effect: All friendly units on the battlefield that were not set up this turn are the targets of that ability instead."}],
+"enh":[
+{"n":"Amberbone Whetstone","t":"Passive","text":"Effect: The Rend characteristic of your general's melee weapons is 2."},
+{"n":"Trophy Skulls","t":"Passive","text":"Effect: Your general's Control characteristic is 5."},
+{"n":"Armour of Gork","t":"Passive","text":"Effect: Your general has WARD (6+)."},
+{"n":"Mega Bossy","t":"Passive","text":"Effect: If this unit charged this turn, for the rest of the turn, add 1 to charge rolls for friendly units while they are wholly within 12\" of this unit."}],
+"units":[
+{"n":"Megaboss","general":true,"models":1,"mv":4,"hp":8,"sv":"3+","ctl":2,"kw":["HERO","INFANTRY"],
+ "weapons":[{"n":"Boss-choppa","k":"melee","a":"8","h":"4+","w":"2+","r":"1","d":"2","ab":"-"}],
+ "abil":[{"n":"Get Stuck In, Ladz!","t":"Your Hero Phase","text":"Declare: Pick a friendly unit wholly within 12\" of this unit to be the target. Effect: Roll a dice. On a 2+, add 1 to the Attacks characteristic of the target's melee weapons until the start of your next turn."}]},
+{"n":"Ardboyz","models":5,"count_units":2,"mv":4,"hp":2,"sv":"3+","ctl":1,"kw":["INFANTRY"],
+ "weapons":[{"n":"Choppa or Stikka","k":"melee","a":"2","h":"4+","w":"3+","r":"1","d":"1","ab":"Anti-charge (+1 Rend)"}],
+ "abil":[{"n":"Shield Bash","t":"Any Combat Phase","text":"Declare: Pick an enemy unit within 1\" of this unit to be the target. Effect: Make a shield bash roll of D6 for each model in this unit that is within 3\" of the target. For each 6, inflict 1 mortal damage on the target."}]},
+{"n":"Brute Ragerz","models":3,"mv":4,"hp":3,"sv":"5+","ctl":1,"kw":["INFANTRY","BRUTE"],
+ "weapons":[{"n":"Rager Weapons","k":"melee","a":"3","h":"4+","w":"2+","r":"1","d":"2","ab":"-"}],
+ "abil":[{"n":"Unleashed Rage","t":"Passive","text":"Effect: This unit has STRIKE-FIRST if it charged in the same turn."}]},
+{"n":"Brutes","models":5,"mv":4,"hp":3,"sv":"3+","ctl":1,"kw":["INFANTRY","BRUTE"],
+ "weapons":[{"n":"Brute Weapons","k":"melee","a":"3","h":"4+","w":"3+","r":"1","d":"2","ab":"-"}],
+ "abil":[{"n":"You Messin'?","t":"Passive","text":"Effect: Enemy units with a Health characteristic of 1 or 2 cannot contest objectives while they are in combat with this unit."}]}
+]}
