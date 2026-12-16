@@ -355,3 +355,8 @@ Con 0/1/2/3 DPP: ward null/6+/5+/5+ y «ignorar el primer punto de daño de cada
 - Mutaciones detectadas: umbrales de dado, distancias (3"→6", 12"→24", 7"→12"), condición de melé, bono de Spirit Torment, objetivo concreto, −1→−2, +1→+2, ronda 1.
 - Falso negativo corregido en el propio oráculo: el caso negativo de Raiders' Resolve ahora busca la distancia exacta donde deja de ser «completamente a ≤3"» (la función de la ficha mide cada modelo contra el modelo más cercano).
 - No cubierto aquí: Shield of Fate, Heads Must Roll, Unholy Flames, Well Provisioned, Choirmaster, Mark Targets, Destined Quarry, Bewilderblast Rounds, Celestium-burst Bomblets, Deranged Transformation, Sound the Pursuit!, Flask of Stonehorn Blood.
+
+## v069 — Concesión de efectos (3ª parte, +18 comprobaciones; total bloque T = 52)
+- Nuevas: Shield of Fate (conjuro 6+ ⇒ WARD 6+, o +1 tirada de ward si ya tenía ward; completamente a ≤18"), Deranged Transformation (6+ ⇒ +2 Movimiento y +1 herir, ≤18"), Sound the Pursuit! (6+ ⇒ conservar la carga, ≤12"), All-out Slaughter (+1 Ataques melé, ≤12", no a sí mismo), Gestalt Sorcery (6+ ⇒ +1 Perforación solo Sorcerous Bolts), Celestium-burst Bomblets (3+ ⇒ sin tiradas de ward; solo enemigo en combate con el general), Mark Targets (+1 impactar solo disparos contra el objetivo marcado), Destined Quarry (+1 impactar solo melé contra el marcado), Bewilderblast Rounds (−D6 control, media 3,5).
+- 15 mutaciones detectadas (umbral de conjuro, valor de ward, distancias, +2→+3, condición de modo/arma/objetivo, D6→D3).
+- No cubierto aquí: Heads Must Roll, Unholy Flames, Well Provisioned, Choirmaster, Flask of Stonehorn Blood, Blood Rites, Savagery Upon Savagery.
