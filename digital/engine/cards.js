@@ -1,4 +1,4 @@
-'use strict';
+'use strict';const OD=require('./geom.js').objDist;
 // Sistema de cartas de táctica de batalla (mazos Fire and Jade / Sand and Bone / City of Ash).
 // Fase 1: mano (3 cartas), descarte/robo por ronda, y puntuación de tácticas al final del turno.
 // Condiciones que dependen de reliquias, objetivos con nombre o terreno grande requieren g.relics / g.objNames / g.largeTerrain (si no existen, la táctica no se puede completar).
@@ -10,7 +10,7 @@ P.deckList=function(name){const f=FILES[name];return cards.filter(c=>c.file===f&
 const tk=g=>g.round*10+g.turn;
 const OBJ_R=2;
 const nearPt=(u,p,r)=>u.models.some(m=>Math.max(0,Math.hypot(m.x-p.x,m.y-p.y)-m.r)<=r);
-const contest=(g,u,o)=>u.models.some(m=>Math.max(0,Math.hypot(m.x-o.x,m.y-o.y)-m.r-(o.r||OBJ_R))<=0);
+const contest=(g,u,o)=>u.models.some(m=>OD(o,m.x,m.y)-m.r<=0);
 const whollyIn=(g,u,p)=>u.models.every(m=>g.cfg.territory(p)({x:m.x,y:m.y}));
 const anyIn=(g,u,p)=>u.models.some(m=>g.cfg.territory(p)({x:m.x,y:m.y}));
 // ---- seguimiento por turno ----
@@ -34,7 +34,7 @@ P.drawCards=function(){
  }
 };
 // ---- condiciones de táctica (al final del turno del jugador p) ----
-const whollyObj=(g,o,p)=>{const t=g.cfg.territory(p);if(o.x===undefined||!t({x:o.x,y:o.y}))return false;for(let i=0;i<16;i++){const a=i*Math.PI/8;if(!t({x:o.x+(o.r||2)*Math.cos(a),y:o.y+(o.r||2)*Math.sin(a)}))return false;}return true;}; // objetivo (círculo de 2") wholly within territorio
+const whollyObj=(g,o,p)=>{const t=g.cfg.territory(p);if(o.x===undefined||!t({x:o.x,y:o.y}))return false;for(const q of require('./geom.js').objOutline(o))if(!t(q))return false;return true;}; // objetivo (círculo de 2") wholly within territorio
 const T={
  'WAR OF ATTRITION':(g,p)=>g.tt.destroyed[1-p].length>0&&g.tt.destroyed[1-p].length>g.tt.destroyed[p].length,
  'RAID':(g,p)=>g.live(p).some(u=>whollyIn(g,u,1-p)&&!g.inCombat(u)),

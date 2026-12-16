@@ -19,4 +19,29 @@ function coherent(U){const M=U.models;const CR=(U.coh||0.5)+1e-9;if(M.length<=1)
 function formation(n,r,cx,cy,cols){const out=[];if(n===0)return out;if(cols){const st=2*r+0.05;const c=Math.min(n,cols),rows=Math.ceil(n/c);for(let i=0;i<n;i++)out.push({x:cx+((i%c)-(c-1)/2)*st,y:cy+(Math.floor(i/c)-(rows-1)/2)*st,r});return out;}const step=2*r+0.05;let ring=0,placed=0;out.push({x:cx,y:cy,r});placed=1;
  while(placed<n){ring++;const R=ring*step;const cnt=Math.max(1,Math.floor(2*Math.PI*R/step));for(let k=0;k<cnt&&placed<n;k++){const a=2*Math.PI*k/cnt;out.push({x:cx+R*Math.cos(a),y:cy+R*Math.sin(a),r});placed++;}}
  return out;}
-module.exports={dist,gap,unitGap,within,modelWithinPoint,segHitsRect,coherent,formation};
+
+// ---- Objetivos con forma (círculo {x,y,r} o rectángulo girado {x,y,w,h,rot}) ----
+// distancia de un punto a la forma del objetivo (0 si está dentro). Un modelo está sobre el objetivo (total o parcialmente) si objDist(o,m.x,m.y)-m.r<=0.
+function objDist(o,px,py){
+ if(!o.w){return Math.max(0,Math.hypot(px-o.x,py-o.y)-(o.r||2));}
+ const c=Math.cos(o.rot||0),s=Math.sin(o.rot||0),dx=px-o.x,dy=py-o.y,lx=dx*c+dy*s,ly=-dx*s+dy*c;
+ return Math.hypot(Math.max(Math.abs(lx)-o.w/2,0),Math.max(Math.abs(ly)-o.h/2,0));}
+// esquinas de un objetivo rectangular (orden horario en coordenadas de tablero)
+function objCorners(o){if(!o.w)return [];const c=Math.cos(o.rot||0),s=Math.sin(o.rot||0);
+ return [[-1,-1],[1,-1],[1,1],[-1,1]].map(([a,b])=>({x:o.x+a*o.w/2*c-b*o.h/2*s,y:o.y+a*o.w/2*s+b*o.h/2*c}));}
+// puntos del contorno del objetivo (para comprobar «wholly within»): circulo en 16 puntos, rectángulo en esquinas y aristas
+function objOutline(o){if(!o.w){const out=[];for(let i=0;i<16;i++){const a=i*Math.PI/8;out.push({x:o.x+(o.r||2)*Math.cos(a),y:o.y+(o.r||2)*Math.sin(a)});}return out;}
+ const K=objCorners(o),out=[];for(let i=0;i<4;i++){const a=K[i],b=K[(i+1)%4];for(let t=0;t<8;t++)out.push({x:a.x+(b.x-a.x)*t/8,y:a.y+(b.y-a.y)*t/8});}return out;}
+const _segD=(p,a,b)=>{const dx=b.x-a.x,dy=b.y-a.y,L=dx*dx+dy*dy;let t=L?((p.x-a.x)*dx+(p.y-a.y)*dy)/L:0;t=Math.max(0,Math.min(1,t));return Math.hypot(p.x-(a.x+t*dx),p.y-(a.y+t*dy));};
+const _inPoly=(p,P)=>{let c=false;for(let i=0,j=P.length-1;i<P.length;j=i++){if((P[i].y>p.y)!==(P[j].y>p.y)&&p.x<(P[j].x-P[i].x)*(p.y-P[i].y)/(P[j].y-P[i].y)+P[i].x)c=!c;}return c;};
+// distancia entre un rectángulo alineado R={x0,y0,x1,y1} y la forma del objetivo (0 si se tocan o solapan)
+function rectObjDist(R,o){
+ if(!o.w){const dx=Math.max(R.x0-o.x,0,o.x-R.x1),dy=Math.max(R.y0-o.y,0,o.y-R.y1);return Math.max(0,Math.hypot(dx,dy)-(o.r||2));}
+ const A=[{x:R.x0,y:R.y0},{x:R.x1,y:R.y0},{x:R.x1,y:R.y1},{x:R.x0,y:R.y1}],B=objCorners(o);
+ if(A.some(p=>_inPoly(p,B))||B.some(p=>_inPoly(p,A)))return 0;
+ let m=1e9;for(const p of A)for(let i=0;i<4;i++)m=Math.min(m,_segD(p,B[i],B[(i+1)%4]));for(const p of B)for(let i=0;i<4;i++)m=Math.min(m,_segD(p,A[i],A[(i+1)%4]));
+ // aristas que se cruzan sin vértice dentro
+ const cross=(a,b,c,d)=>{const o1=(b.x-a.x)*(c.y-a.y)-(b.y-a.y)*(c.x-a.x),o2=(b.x-a.x)*(d.y-a.y)-(b.y-a.y)*(d.x-a.x),o3=(d.x-c.x)*(a.y-c.y)-(d.y-c.y)*(a.x-c.x),o4=(d.x-c.x)*(b.y-c.y)-(d.y-c.y)*(b.x-c.x);return o1*o2<0&&o3*o4<0;};
+ for(let i=0;i<4;i++)for(let j=0;j<4;j++)if(cross(A[i],A[(i+1)%4],B[j],B[(j+1)%4]))return 0;
+ return m;}
+module.exports={dist,gap,unitGap,within,modelWithinPoint,segHitsRect,coherent,formation,objDist,objCorners,objOutline,rectObjDist};

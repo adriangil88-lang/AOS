@@ -1,4 +1,4 @@
-'use strict';
+'use strict';const OD=require('./geom.js').objDist;
 const {Game,makeUnit}=require('./game.js');require('./events.js');require('./abilities.js');require('./dispatch.js');require('./cards.js');require('./commands.js');require('./twists.js');require('./relics.js');require('./prebattle.js');require('./reinforce.js');require('./terrain.js');const G=require('./geom.js');
 const OBJ_R=2; // Spearhead 6.0/6.1: el objetivo es todo el círculo impreso (radio 2"); un modelo sobre él (total o parcialmente) lo disputa
 const P=Game.prototype;
@@ -115,11 +115,11 @@ P.fightPhase=function(){
   if(!remNorm&&lastNonSL!==null){pickP=1-lastNonSL;lastNonSL=null;}
  }};
 // ---------- objetivos y VP ----------
-P.contested=function(o){const res={};for(const u of this.live()){if(this.fx(u,'noContest',{}).has)continue;let sc=0;for(const m of u.models){if(Math.max(0,Math.hypot(m.x-o.x,m.y-o.y)-m.r-(o.r||OBJ_R))<=0)sc+=this.ctlOf(u);}if(sc>0){sc=Math.max(1,sc);res[u.owner]=(res[u.owner]||0)+sc;}}return res;};
+P.contested=function(o){const res={};for(const u of this.live()){if(this.fx(u,'noContest',{}).has)continue;let sc=0;for(const m of u.models){if(OD(o,m.x,m.y)-m.r<=0)sc+=this.ctlOf(u);}if(sc>0){sc=Math.max(1,sc);res[u.owner]=(res[u.owner]||0)+sc;}}return res;};
 P.updateControl=function(){
  // cada unidad disputa UN objetivo al determinar control (Core 32.2): el jugador activo elige primero; aquí: el más cercano
- const assign=new Map();for(const u of this.live()){let best=null,bd=1e9;for(const o of this.objectives){const near=u.models.some(m=>Math.max(0,Math.hypot(m.x-o.x,m.y-o.y)-m.r-(o.r||OBJ_R))<=0);if(near){const d=Math.hypot(this.centroid(u).x-o.x,this.centroid(u).y-o.y);if(d<bd){bd=d;best=o;}}}if(best)assign.set(u,best);}
- for(const o of this.objectives){if(o.lockRound===this.round){o.ctrl=null;continue;}const sc=[0,0];for(const [u,ob] of assign){if(ob!==o)continue;if(this.fx(u,'noContest',{}).has)continue;let s=0;for(const m of u.models)if(Math.max(0,Math.hypot(m.x-o.x,m.y-o.y)-m.r-(o.r||OBJ_R))<=0)s+=this.ctlOf(u);sc[u.owner]+=Math.max(1,s);}
+ const assign=new Map();for(const u of this.live()){let best=null,bd=1e9;for(const o of this.objectives){const near=u.models.some(m=>OD(o,m.x,m.y)-m.r<=0);if(near){const d=Math.hypot(this.centroid(u).x-o.x,this.centroid(u).y-o.y);if(d<bd){bd=d;best=o;}}}if(best)assign.set(u,best);}
+ for(const o of this.objectives){if(o.lockRound===this.round){o.ctrl=null;continue;}const sc=[0,0];for(const [u,ob] of assign){if(ob!==o)continue;if(this.fx(u,'noContest',{}).has)continue;let s=0;for(const m of u.models)if(OD(o,m.x,m.y)-m.r<=0)s+=this.ctlOf(u);sc[u.owner]+=Math.max(1,s);}
   if(o.phantom&&o.phantom.round===this.round)sc[o.phantom.p]+=1; // Darkened Skies: unidad amiga ficticia con control score 1 no modificable
   if(sc[0]>sc[1])o.ctrl=0;else if(sc[1]>sc[0])o.ctrl=1;}};
 P.scoreTurn=function(){

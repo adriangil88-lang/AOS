@@ -36,8 +36,11 @@ function hooks(g,c){
  g.on('moved',(gg,{unit,kind,from})=>{if(kind==='teleport')return;const U=[...(g.terrain||[]),...(g.extraTF||[]),...(g.icons||[]),...(g.relics||[]).filter(r=>r.name==='Battered Barricade')];
   const was=m0=>(from||[]).some(f=>Math.abs(f.x-m0.x)<1e-6&&Math.abs(f.y-m0.y)<1e-6);
   for(const m of unit.models)if(!was(m))for(const R of U){const dx=Math.max(R.x0-m.x,0,m.x-R.x1),dy=Math.max(R.y0-m.y,0,m.y-R.y1);if(Math.hypot(dx,dy)<m.r-1e-6)V('INV-UNSTABLE',`${unit.name} acabó un movimiento (${kind}) sobre terreno inestable`,ctx());}});
- // INV-RELIC: reliquias colocadas dentro del tablero y sin tocar objetivos
- g.on('relicPlaced',(gg,{relic})=>{for(const o of g.objectives){if(o.temp)continue;const dx=Math.max(relic.x0-o.x,0,o.x-relic.x1),dy=Math.max(relic.y0-o.y,0,o.y-relic.y1);if(Math.hypot(dx,dy)<=(o.r||2))V('INV-RELIC',`${relic.name} colocada tocando un objetivo`,ctx());}if(relic.x0<0||relic.x1>30||relic.y0<0||relic.y1>22)V('INV-RELIC',`${relic.name} fuera del tablero`,ctx());});
+ // INV-RELIC (oráculo, City of Ash): «wholly on the battlefield, more than 3" from all enemy units and more than 6" from all other relics»
+ g.on('relicPlaced',(gg,{relic,owner})=>{const rg=(m,R)=>Math.max(0,Math.hypot(Math.max(R.x0-m.x,0,m.x-R.x1),Math.max(R.y0-m.y,0,m.y-R.y1))-m.r);
+  if(relic.x0<0||relic.x1>30||relic.y0<0||relic.y1>22)V('INV-RELIC',`${relic.name} fuera del tablero`,ctx());
+  for(const u of g.units)if(!u.destroyed&&!u.reserve&&u.owner!==owner&&u.models.some(m=>rg(m,relic)<=3))V('INV-RELIC',`${relic.name} colocada a ≤3" de una unidad enemiga`,ctx());
+  for(const r of g.relics||[])if(r!==relic&&Math.hypot(Math.max(relic.x0-r.x1,0,r.x0-relic.x1),Math.max(relic.y0-r.y1,0,r.y0-relic.y1))<=6)V('INV-RELIC',`${relic.name} a ≤6" de ${r.name}`,ctx());});
  // INV-BARRICADE (oráculo): «Units wholly within 3" of this relic cannot be targeted by shooting attacks unless the attacking model is within their combat range»
  g.on('attackDeclared',(gg,{att,tgt,mode})=>{if(mode!=='ranged')return;const b=(g.relics||[]).find(r=>r.name==='Battered Barricade');if(!b)return;
   const gapR=m=>Math.max(0,Math.hypot(Math.max(b.x0-m.x,0,m.x-b.x1),Math.max(b.y0-m.y,0,m.y-b.y1))-m.r);
@@ -56,8 +59,8 @@ function hooks(g,c){
   if(this.vp[1-p]!==vp0[1-p])V('INV-VP',`el rival cambió de VP en mi puntuación`,ctx());
   if(noMods){ // control esperado: cada unidad disputa UN objetivo (el más cercano); control base; modelo sobre el círculo (radio 2") la disputa
    const sc=this.objectives.map(()=>[0,0]);const L=this.units.filter(u=>!u.destroyed&&!u.reserve&&u.models.length);
-   for(const u of L){let best=-1,bd=1e9;this.objectives.forEach((o,i)=>{if(u.models.some(m=>Math.hypot(m.x-o.x,m.y-o.y)-m.r<=(o.r||2))){const c=this.centroid(u),dd=Math.hypot(c.x-o.x,c.y-o.y);if(dd<bd){bd=dd;best=i;}}});if(best<0)continue;
-    let s=0;for(const m of u.models)if(Math.hypot(m.x-this.objectives[best].x,m.y-this.objectives[best].y)-m.r<=(this.objectives[best].r||2))s+=u.ctl;sc[best][u.owner]+=Math.max(1,s);}
+   for(const u of L){let best=-1,bd=1e9;this.objectives.forEach((o,i)=>{if(u.models.some(m=>oDist(o,m.x,m.y)-m.r<=0)){const c=this.centroid(u),dd=Math.hypot(c.x-o.x,c.y-o.y);if(dd<bd){bd=dd;best=i;}}});if(best<0)continue;
+    let s=0;for(const m of u.models)if(oDist(this.objectives[best],m.x,m.y)-m.r<=0)s+=u.ctl;sc[best][u.owner]+=Math.max(1,s);}
    this.objectives.forEach((o,i)=>{const exp=sc[i][0]>sc[i][1]?0:sc[i][1]>sc[i][0]?1:o.prevCtrl;if(sc[i][0]!==sc[i][1]&&o.ctrl!==exp)V('INV-CONTROL',`objetivo ${i}: control motor ${o.ctrl} vs esperado ${exp} (${sc[i]})`,ctx());});}
   return r;};
 }
@@ -71,13 +74,22 @@ function preBattle(g,c){
  const dep=g.deployUnits;g.deployUnits=function(){const r=dep.apply(this,arguments);chkDeploy(g,c,'trasDespliegue');return r;};
  g.on('startRound',()=>{if(g.round!==1)return;
   // (a la ronda 1 algunas habilidades —Magmic Tunnels, Flankin' Force— recolocan unidades en cualquier parte: no se vuelve a comprobar)
-  const Ts=g.terrain||[];if(Ts.length!==4)V('INV-TERRAIN',`terrenos colocados: ${Ts.length} (deben ser 4: 1 grande+1 pequeño por jugador) ${g.cfg.twist} ${g.cfg.mapName} own${g.cfg.terrOwner}`,c.tag);
+  const Ts=g.terrain||[];const coa=g.cfg.twist==='Shattered Crossroads'||g.cfg.twist==='Ashen Bastion';
+  if(coa){ // City of Ash: 2 terrenos grandes (1 por jugador), wholly en su territorio y sobre una esquina de un objetivo rectangular
+   if(Ts.length!==2)V('INV-TERRAIN',`City of Ash: terrenos colocados ${Ts.length} (deben ser 2)`,c.tag);
+   for(const t of Ts){const cs=[{x:t.x0,y:t.y0},{x:t.x1,y:t.y0},{x:t.x0,y:t.y1},{x:t.x1,y:t.y1}];if(!cs.every(q=>g.cfg.territory(t.owner)(q)))V('INV-TERRAIN',`City of Ash: terreno de J${t.owner+1} no wholly en su territorio`,c.tag);
+    const hit=g.objectives.filter(o=>o.w).some(o=>{const cr=[[-1,-1],[1,-1],[1,1],[-1,1]].map(([a,b])=>{const cc=Math.cos(o.rot||0),ss=Math.sin(o.rot||0);return {x:o.x+a*o.w/2*cc-b*o.h/2*ss,y:o.y+a*o.w/2*ss+b*o.h/2*cc};});return cr.some(k=>k.x>=t.x0-1e-9&&k.x<=t.x1+1e-9&&k.y>=t.y0-1e-9&&k.y<=t.y1+1e-9);});
+    if(!hit)V('INV-TERRAIN',`City of Ash: terreno de J${t.owner+1} no cubre ninguna esquina de un objetivo rectangular`,c.tag);}
+   if(Ts.length===2&&Math.hypot(Math.max(Ts[0].x0-Ts[1].x1,0,Ts[1].x0-Ts[0].x1),Math.max(Ts[0].y0-Ts[1].y1,0,Ts[1].y0-Ts[0].y1))<=0)V('INV-TERRAIN','City of Ash: los dos terrenos se solapan',c.tag);
+  }else{
+  if(Ts.length!==4)V('INV-TERRAIN',`terrenos colocados: ${Ts.length} (deben ser 4: 1 grande+1 pequeño por jugador) ${g.cfg.twist} ${g.cfg.mapName} own${g.cfg.terrOwner}`,c.tag);
   for(let i=0;i<Ts.length;i++)for(let j=i+1;j<Ts.length;j++){const a=Ts[i],b=Ts[j];const dx=Math.max(a.x0-b.x1,0,b.x0-a.x1),dy=Math.max(a.y0-b.y1,0,b.y0-a.y1);if(Math.hypot(dx,dy)<=6)V('INV-TERRAIN',`terrenos a ${Math.hypot(dx,dy).toFixed(1)}" (<6")`,c.tag);}
-  for(const t of Ts){if(t.y0<=3||t.y1>=19)V('INV-TERRAIN',`terreno a <=3" de un borde largo`,c.tag);for(const o of g.objectives){const dx=Math.max(t.x0-o.x,0,o.x-t.x1),dy=Math.max(t.y0-o.y,0,o.y-t.y1);if(Math.hypot(dx,dy)<=(o.r||2))V("INV-TERRAIN",`terreno sobre un objetivo (${JSON.stringify(t)} obj ${o.x},${o.y} r${o.r} ${g.cfg.twist})`,c.tag);}}
+  for(const t of Ts){if(t.y0<=3||t.y1>=19)V('INV-TERRAIN',`terreno a <=3" de un borde largo`,c.tag);for(const o of g.objectives){if(require('../engine/geom.js').rectObjDist(t,o)<=0)V("INV-TERRAIN",`terreno sobre un objetivo (${JSON.stringify(t)} obj ${o.x},${o.y} r${o.r} ${g.cfg.twist})`,c.tag);}}}
  });}
 const origEmitInit=T.Game.prototype.initCards;
 T.Game.prototype.initCards=function(cfg){origEmitInit.call(this,cfg);preBattle(this,cur);};
 // bucle de partidas
+const oDist=(o,px,py)=>{if(!o.w)return Math.hypot(px-o.x,py-o.y)-(o.r||2);const c=Math.cos(o.rot||0),s=Math.sin(o.rot||0),dx=px-o.x,dy=py-o.y,lx=dx*c+dy*s,ly=-dx*s+dy*c;const ex=Math.abs(lx)-o.w/2,ey=Math.abs(ly)-o.h/2;return ex>0||ey>0?Math.hypot(Math.max(ex,0),Math.max(ey,0)):Math.max(ex,ey);}; // oráculo: distancia con signo a la forma del objetivo (independiente del motor)
 const levels=['easy','medium','hard'];const twists=['Aqshy','Ghyran','Ossia','Dolorum','Shattered Crossroads','Ashen Bastion'];const decks=['Fire and Jade','Sand and Bone','City of Ash'];
 let rs=SEED;const rnd=()=>{rs=(rs*16807)%2147483647;return rs/2147483647;};const pick=a=>a[Math.floor(rnd()*a.length)];
 let exc=0,games=0,t0=Date.now(),slow=0;

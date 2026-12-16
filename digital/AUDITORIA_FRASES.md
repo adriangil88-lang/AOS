@@ -127,3 +127,13 @@ Petición del usuario: «todo exacto frase a frase al 100 %; haz los cambios nec
 
 ### Identidad de modelo (Sunblood / Godspeaker)
 No se modela la identidad por modelo: el motor retira siempre antes otros modelos (el dueño protegería al líder), así que Scaled Protectors y Visions of Glory se mantienen mientras la unidad viva. Es exacto salvo que un jugador quisiera sacrificar al líder o una regla obligue a retirarlo; la elección de bajas no se pregunta al jugador en ninguna parte del motor (pendiente general, no solo de estas dos).
+
+
+## Actualización: datos oficiales de City of Ash (sustituyen las inferencias anteriores)
+Fuentes: Wahapedia (reglas City of Ash), FAQ abril 2026 (9.1.1), script Lua del mod (REALM_DIAGONAL, zoneSetByRealm) y medición de las imágenes de tablero (50 px/pulgada).
+- Reliquias de inicio fijas por tablero (Ashen Bastion: Barricade/Manhole; Shattered Crossroads: Barrel/Crate), elegidas por el defensor, colocadas en el territorio propio; colocación: a >3" de enemigos y >6" de otras reliquias.
+- Objetivos con su forma real (círculo, rectángulos rotados, rectángulo "ruina", glorieta circular); control por distancia a la forma.
+- 2 ruinas grandes (Cover + Unstable, sin Obscuring) sobre la esquina de un objetivo rectangular; objetivos fortificados dan Cover.
+- Diagonal del campo según reino (Sand and Bone / Ashen Bastion: tl-br).
+- Selector de battlepack en el menú (mazo y lados del campo).
+Siguen inferidos: correspondencia nombre de objetivo↔emblema, ancho/ángulo de carreteras (medidos de la imagen), huellas de las ruinas como cajas alineadas, Sand and Bone sin verificar contra su página oficial.

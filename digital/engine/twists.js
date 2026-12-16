@@ -1,4 +1,4 @@
-'use strict';
+'use strict';const OD=require('./geom.js').objDist;
 // Twist cards (Spearhead): se roba 1 por ronda tras determinar el underdog; la regla se aplica esa ronda. Texto exacto en cards.json.
 // Las twists que dependen de datos de mapa aún inexistentes (reliquias, objetos colocables, carreteras, terreno grande) se marcan como 'sinDatos' y no tienen efecto.
 const {Game}=require('./game.js');const G=require('./geom.js');const P=Game.prototype;
@@ -6,7 +6,7 @@ const cards=require('../cards.json');
 const tk=g=>g.round*10+g.turn;
 const DECKS={'Aqshy':/^Twist Aqshy/,'Ghyran':/^Twist Ghyran/,'Ossia':/^Ossia/,'Dolorum':/^Dolorum/,'Shattered Crossroads':/^Shattered/,'Ashen Bastion':/^Ashen/};
 const OBJ_R=2;
-const contest=(u,o)=>u.models.some(m=>Math.max(0,Math.hypot(m.x-o.x,m.y-o.y)-m.r-(o.r||OBJ_R))<=0);
+const contest=(u,o)=>u.models.some(m=>OD(o,m.x,m.y)-m.r<=0);
 const rollOff=g=>{let a,b;do{a=g.rng.d6();b=g.rng.d6();}while(a===b);return a>b?0:1;};
 // quién decide: underdog, o ganador de tirada enfrentada si no hay
 const decider=g=>g.underdogP>=0?g.underdogP:rollOff(g);

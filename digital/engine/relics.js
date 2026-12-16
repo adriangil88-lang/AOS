@@ -37,21 +37,30 @@ P.tfCtl=function(T){const sc=this.tfScore(T);return sc[0]>sc[1]?0:sc[1]>sc[0]?1:
 P.relicCtrl=function(r){return this.tfCtl(r);};
 P.relicCount=function(p){return (this.relics||[]).filter(r=>this.relicCtrl(r)===p).length;};
 // ---- colocación ----
-// legalidad inferida de «Haunted Locus» (único texto con condiciones): no tocar un objetivo, >3" de otros terrain features y de todas las unidades.
+// Colocación de una reliquia (City of Ash, texto oficial de la sección de reliquias): «wholly on the battlefield, more than 3" from all enemy units and more than 6" from all other relics».
+// Las reliquias son objetos físicos: además no se colocan encima de otro terreno ni de una unidad. Icon of Nulahmia (Haunted Locus) usa las condiciones de su carta.
 P.relicSpotOk=function(R,opt){
  opt=opt||{};
  if(R.x0<0||R.x1>this.W||R.y0<0||R.y1>this.H)return false;
- for(const o of this.objectives){if(o.temp)continue;const dx=Math.max(R.x0-o.x,0,o.x-R.x1),dy=Math.max(R.y0-o.y,0,o.y-R.y1);if(Math.hypot(dx,dy)<=(o.r||2))return false;}
- if(!opt.loose){for(const T of this.features())if(rr(R,T)<=3)return false;
-  for(const u of this.live())if(u.models.some(m=>rgap(m,R)<=3))return false;}
+ if(opt.icon){ // Haunted Locus: >3" de cualquier otro terrain feature (las reliquias no lo son) y de todas las unidades, sin tocar un objetivo
+  for(const o of this.objectives){if(o.temp)continue;if(G.rectObjDist(R,o)<=0)return false;}
+  if(!opt.loose){for(const T of [...(this.terrain||[]),...(this.extraTF||[]),...(this.icons||[])])if(rr(R,T)<=3)return false;
+   for(const u of this.live())if(u.models.some(m=>rgap(m,R)<=3))return false;}
+  for(const r of this.relics||[])if(rr(R,r)<=0)return false;
+  return true;}
+ const enemies=opt.p===undefined?this.live():this.live(1-opt.p);
+ if(!opt.loose){if(enemies.some(u=>u.models.some(m=>rgap(m,R)<=3)))return false;
+  if((this.relics||[]).some(o=>o!==opt.self&&rr(R,o)<=6))return false;}
+ for(const T of [...(this.terrain||[]),...(this.extraTF||[]),...(this.icons||[])])if(rr(R,T)<=0)return false;
+ if(this.live().some(u=>u.models.some(m=>rgap(m,R)<=0)))return false;
  if(opt.terr!==undefined){const t=this.cfg.territory(opt.terr);if(![{x:R.x0,y:R.y0},{x:R.x1,y:R.y0},{x:R.x0,y:R.y1},{x:R.x1,y:R.y1}].every(t))return false;}
  return true;};
 P.pickSpot=function(p,name,d,opt){
  const ag=this.agents[p];let R=null;
  for(let i=0;i<3000&&!R;i++){
   const c=(ag.relicPoint&&i<1000)?ag.relicPoint(this,p,name,i):{x:this.rng.next()*this.W,y:this.rng.next()*this.H};
-  const cand=mk(name,d,c.x,c.y,this.rng.next()<0.5);if(this.relicSpotOk(cand,opt))R=cand;}
- if(!R)for(let i=0;i<3000&&!R;i++){const cand=mk(name,d,this.rng.next()*this.W,this.rng.next()*this.H,this.rng.next()<0.5);if(this.relicSpotOk(cand,{...opt,loose:true}))R=cand;}
+  const cand=mk(name,d,c.x,c.y,this.rng.next()<0.5);if(this.relicSpotOk(cand,{...opt,p}))R=cand;}
+ if(!R)for(let i=0;i<3000&&!R;i++){const cand=mk(name,d,this.rng.next()*this.W,this.rng.next()*this.H,this.rng.next()<0.5);if(this.relicSpotOk(cand,{...opt,p,loose:true}))R=cand;}
  return R;};
 P.placeRelic=function(p,name,opt){
  this.relics=this.relics||[];if(this.relics.some(r=>r.name===name))return null;
@@ -77,7 +86,7 @@ P.relicAsTarget=function(r,p){const w=r.x1-r.x0,h=r.y1-r.y0;const rad=Math.min(w
  for(let i=0;i<n;i++){const t=n===1?0.5:i/(n-1);const off=(t-0.5)*(L-2*rad);models.push(w>=h?{x:r.x+off,y:r.y,r:rad}:{x:r.x,y:r.y+off,r:rad});}
  return {pseudo:true,relic:r,name:r.name,owner:1-p,models,kw:[],fx:[],abil:[],weapons:[],destroyed:false,def:{},coh:0.5,n0:n,r:rad};};
 P.placeIcon=function(p){
- this.icons=this.icons||[];const R=this.pickSpot(p,'Icon of Nulahmia',ICON,{});if(!R)return null;
+ this.icons=this.icons||[];const R=this.pickSpot(p,'Icon of Nulahmia',ICON,{icon:true});if(!R)return null;
  R.unstable=true;R.cover=true;R.kind='icon';R.placedBy=p;this.icons.push(R);this.say(`  J${p+1} coloca el Icon of Nulahmia en (${R.x.toFixed(1)}, ${R.y.toFixed(1)})`);this.installIcon();return R;};
 P.setupCrypt=function(){ // Sand and Bone, errata abril 2026 (paso 4 pre-batalla): «if you are fighting on the Ossia realm battlefield, set up a Crypt of Blood terrain feature in the middle of the battlefield»
  this.extraTF=this.extraTF||[];if(this.extraTF.some(t=>t.kind==='crypt'))return;
@@ -91,9 +100,23 @@ P.place=function(u,x,y,cols){op.call(this,u,x,y,cols);
   const ms=G.formation(n,u.r,x+Math.cos(a)*rad,y+Math.sin(a)*rad,cols);
   if(this.inBoard(ms)&&!this.unstableHit(ms)&&!this.overlapAny(u,ms)){u.models=ms;return;}}
  u.models=saved;};
-// Carreteras (Shattered Crossroads): dos franjas en cruz que pasan por el centro de la junction, giradas ≈14,5° (medido sobre la imagen del tablero). Anchura estimada 4". INFERIDO.
-P.onRoads=function(u){if(!this.cfg.board||!this.cfg.board.roads)return false;const th=-14.5*Math.PI/180,c=Math.cos(th),s=Math.sin(th),cx=15,cy=11.1,hw=2;
- return u.models.length>0&&u.models.every(m=>{const dx=m.x-cx,dy=m.y-cy;const a=dx*c+dy*s,b=-dx*s+dy*c;return Math.abs(a)+0>=0&&(Math.abs(b)+m.r<=hw||Math.abs(a)+m.r<=hw);});};
+// Carreteras (Shattered Crossroads): «The Shattered Crossroads realm battlefield is split by straight roads»; la junction (círculo grande central) cuenta como parte de las carreteras, pero las carreteras no son la junction.
+// Geometría (data_maps.json › boards › Shattered Crossroads › roads): dos franjas perpendiculares de 4" que se cruzan en el centro de la junction, giradas ≈18,3° (medido sobre la imagen del tablero; el texto no da medidas).
+P.onRoads=function(u){const rd=this.cfg.board&&this.cfg.board.roads;if(!rd)return false;
+ const J=this.objectives.find(o=>o.junction),c=Math.cos(rd.ang),s=Math.sin(rd.ang),hw=rd.width/2;
+ const inRoad=(x,y)=>{if(J&&Math.hypot(x-J.x,y-J.y)<=J.r)return true;const dx=x-rd.cx,dy=y-rd.cy;return Math.abs(dx*c+dy*s)<=hw||Math.abs(-dx*s+dy*c)<=hw;};
+ return u.models.length>0&&u.models.every(m=>{if(!inRoad(m.x,m.y))return false;for(let i=0;i<12;i++){const a=i*Math.PI/6;if(!inRoad(m.x+m.r*Math.cos(a),m.y+m.r*Math.sin(a)))return false;}return true;});};
+// ---- City of Ash: reliquias iniciales (battleplan, paso 6 de la secuencia pre-batalla) ----
+// «The defender picks a starting relic and sets it up in their territory. The attacker sets up the other starting relic in their territory.»
+// Ashen Bastion: Battered Barricade e Inconspicuous Manhole. Shattered Crossroads: Barrel of Emberstone y Crate of Aqua Ghyranis.
+P.isCoA=function(){const t=this.cfg&&this.cfg.twist;return t==='Shattered Crossroads'||t==='Ashen Bastion';};
+P.setupStartRelics=function(){
+ if(!this.isCoA()||(this.relics||[]).some(r=>r.startRelic))return;this.relics=this.relics||[];
+ const names=this.cfg.twist==='Ashen Bastion'?['Battered Barricade','Inconspicuous Manhole']:['Barrel of Emberstone','Crate of Aqua Ghyranis'];
+ const def=this.cfg.defender,ag=this.agents[def];
+ const pick=ag&&ag.choose?ag.choose(this,'Defensor: elige tu reliquia inicial (la otra la coloca el atacante)',names,{}):names[0];
+ const mine=names.includes(pick)?pick:names[0],other=names.find(n=>n!==mine);
+ for(const [p,nm] of [[def,mine],[1-def,other]]){const R=this.placeRelic(p,nm,{terr:p});if(R){R.startRelic=true;R.startOwner=p;}}};
 // ---- habilidades ----
 const live=(g,p)=>g.live(p);
 const abil=(g,p,a)=>{g.abilities=g.abilities||[[],[]];g.abilities[p].push(a);};
@@ -151,17 +174,10 @@ P.installCrypt=function(){
 // Cover del Icon / Crypt: se evalúa en cover() (terrain.js) a través de extraTF/icons
 // ---- inicialización ----
 P.initRelics=function(cfg){
- this.relics=[];this.icons=[];this.extraTF=this.extraTF||[];
+ this.relics=this.relics||[];this.icons=this.icons||[];this.extraTF=this.extraTF||[];
  // Battleplan Sand and Bone (errata abril 2026): Crypt of Blood en el centro si el campo es Ossia (se monta al inicio del primer round, antes del twist)
  this.on('startRound',()=>{if(this.round!==1)return;
   if(this.extraTF.some(t=>t.kind==='crypt'))this.installCrypt();
-  // Battleplan City of Ash: los textos de «We'll Have That!» («the relic that was placed in enemy territory at the start of the battle») y de las tácticas con «a relic»
-  // indican reliquias colocadas al inicio de la batalla. La hoja del battleplan no está en los textos disponibles: se coloca 1 reliquia genérica por jugador
-  // wholly en su propio territorio (el defensor primero). INFERIDO — ver AUDITORIA_FRASES.md.
-  if((cfg&&cfg.twist)==='Shattered Crossroads'||(cfg&&cfg.twist)==='Ashen Bastion'){
-   const def=this.cfg.defender!==undefined?this.cfg.defender:0;
-   for(const p of [def,1-def]){this.relics=this.relics||[];const key='Relic'+p;const d={...DEF.Relic};const R=this.pickSpot(p,'Relic',d,{terr:p});
-    if(R){R.name='Relic';R.startRelic=true;R.startOwner=p;R.id=this.relics.length;R.placedBy=p;this.relics.push(R);this.say(`  Reliquia inicial de J${p+1} en (${R.x.toFixed(1)}, ${R.y.toFixed(1)})`);}}}
  },-5);
 };
 module.exports={DEF,ICON,CRYPT,mk,rgap,within,wholly};

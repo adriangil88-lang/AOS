@@ -12,6 +12,7 @@ P.cover=function(att,tgt,mode,am){
  // al punto más cercano de un modelo de la unidad objetivo sin pasar por encima de un terreno). Se evalúa por modelo atacante (am) y contra su modelo objetivo más cercano.
  const TF=[...(this.terrain||[]),...(this.extraTF||[]),...(this.icons||[])];if(!TF.length)return false;
  if(tgt.kw.includes('FLY')||tgt.chargedTurn===this.round*10+this.turn)return false;
+ if(this.isCoA&&this.isCoA()&&tgt.models.length&&this.objectives.some(o=>this.fortified(o)&&tgt.models.every(m=>G.objDist(o,m.x,m.y)-m.r<=0)))return true; // fortified objective: la unidad está en Cover
  for(const T of TF){
   const on=tgt.models.every(m=>m.x>=T.x0-m.r&&m.x<=T.x1+m.r&&m.y>=T.y0-m.r&&m.y<=T.y1+m.r);
   if(on)return true;}
@@ -25,14 +26,43 @@ function rectOk(g,p,R,others){
  const cs=[{x:R.x0,y:R.y0},{x:R.x1,y:R.y0},{x:R.x0,y:R.y1},{x:R.x1,y:R.y1}];
  if(!cs.every(q=>g.cfg.territory(p)(q)))return false; // wholly en territorio propio
  const dt=g.cfg.distTo(1-p);if(!cs.every(q=>dt(q)>3))return false; // >3" del territorio enemigo (el mínimo de una distancia a un semiplano está en una esquina)
- for(const o of g.objectives){const dx=Math.max(R.x0-o.x,0,o.x-R.x1),dy=Math.max(R.y0-o.y,0,o.y-R.y1);if(Math.hypot(dx,dy)<=(o.r||2))return false;} // no sobre objetivos
+ for(const o of g.objectives){if(require('./geom.js').rectObjDist(R,o)<=0)return false;} // no sobre objetivos
  for(const T of [...others,...(g.extraTF||[]),...(g.icons||[])]){const dx=Math.max(R.x0-T.x1,0,T.x0-R.x1),dy=Math.max(R.y0-T.y1,0,T.y0-R.y1);if(Math.hypot(dx,dy)<=6)return false;} // >6" de otros terrenos
  return true;}
 // defender coloca 1 grande y 1 pequeño, luego el atacante igual. ag.terrainPoint(g,p,kind,i) opcional (autoaprendizaje).
 P._rectOk=rectOk;
 P.setupTerrain=function(defender){
+ if(this.isCoA&&this.isCoA()){this._setupTerrainCoA(defender);this.setupStartRelics();return;}
  for(let tr=0;tr<800;tr++){this._tfree=tr>=10;this._setupTerrain(defender);if(this.terrain.length===4)return;}
 };
+// City of Ash (Spearhead: City of Ash, 4.0 y battleplan paso 5): «In every City of Ash Spearhead battle, the armies fight around 2 large terrain features. Before the armies are deployed, each player will set up
+// 1 large terrain feature wholly within their territory and on a corner of a rectangular objective.» El defensor primero. Los terrenos grandes (Ruined Manor) tienen Cover y Unstable (sin Obscuring).
+// Huellas medidas de las mallas del mod: Ruined Manor 1 = 6,16×4,35", Ruined Manor 2 = 5,51×4,89" (se pueden girar 90°). «On a corner» se interpreta como: una esquina del objetivo rectangular queda dentro de la huella del terreno (que así solapa el objetivo y lo fortifica).
+const MANOR=[{n:'Ruined Manor 1',w:6.16,h:4.35},{n:'Ruined Manor 2',w:5.51,h:4.89}];
+P._setupTerrainCoA=function(defender){
+ const rects=this.objectives.filter(o=>o.w);let chosen=null;
+ for(let tr=0;tr<50;tr++){this.terrain=[];let ok=true;
+  for(const [k,p] of [defender,1-defender].entries()){
+   const ag=this.agents[p];let man;
+   if(k===0){const pick=ag&&ag.choose?ag.choose(this,'Defensor: elige tu terreno grande',MANOR.map(m=>m.n),{}):MANOR[0].n;man=MANOR.find(m=>m.n===pick)||MANOR[0];chosen=man;}
+   else man=MANOR.find(m=>m!==chosen);
+   const cands=[];
+   for(const o of rects)for(const K of G.objCorners(o))for(const [w,h] of [[man.w,man.h],[man.h,man.w]])for(const u of [0.2,0.4,0.6,0.8])for(const v of [0.2,0.4,0.6,0.8]){
+    const R={x0:K.x-u*w,x1:K.x+(1-u)*w,y0:K.y-v*h,y1:K.y+(1-v)*h,large:true,obscuring:false,owner:p,kind:'large',manor:man.n};
+    if(R.x0<0||R.x1>this.W||R.y0<0||R.y1>this.H)continue;
+    const cs=[{x:R.x0,y:R.y0},{x:R.x1,y:R.y0},{x:R.x0,y:R.y1},{x:R.x1,y:R.y1}];
+    if(!cs.every(q=>this.cfg.territory(p)(q)))continue;
+    if(this.terrain.some(T=>Math.hypot(Math.max(R.x0-T.x1,0,T.x0-R.x1),Math.max(R.y0-T.y1,0,T.y0-R.y1))<=0))continue;
+    cands.push(R);}
+   if(!cands.length){ok=false;break;}
+   let pickR=cands[Math.floor(this.rng.next()*cands.length)];
+   if(ag&&ag.terrainPoint){const c=ag.terrainPoint(this,p,'large',0);if(c){let bd=1e9;for(const R of cands){const d=Math.hypot((R.x0+R.x1)/2-c.x,(R.y0+R.y1)/2-c.y);if(d<bd){bd=d;pickR=R;}}}}
+   this.terrain.push(pickR);}
+  if(ok&&this.terrain.length===2)return;}
+ // sin hueco legal (no debería ocurrir): sin terreno
+ this.terrain=this.terrain||[];};
+// Fortified objectives (City of Ash): «Objectives with terrain features on them are fortified objectives. While every model in a unit is contesting a fortified objective, that unit is in Cover.»
+P.fortified=function(o){if(!this.isCoA||!this.isCoA())return false;return [...(this.terrain||[]),...(this.extraTF||[]),...(this.icons||[])].some(T=>G.rectObjDist(T,o)<=0);};
 P._setupTerrain=function(defender){
  this.terrain=[];if((this.cfg.twist)==='Ossia')this.setupCrypt(); // Sand and Bone (errata abril 2026): Crypt of Blood en el centro antes de colocar el terreno
  for(const p of [defender,1-defender])for(const kind of ['large','small']){

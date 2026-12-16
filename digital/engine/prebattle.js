@@ -7,20 +7,27 @@
 // 5. (terreno y despliegue: terrain.js) · Ronda 1: el atacante decide quién juega primero (turn.js).
 const fs=require('fs'),path=require('path');const {Game}=require('./game.js');const P=Game.prototype;
 const MAPDATA=JSON.parse(fs.readFileSync(path.join(__dirname,'..','data_maps.json')));const MAPS=MAPDATA.maps,BOARDS=MAPDATA.boards||{};
-// Territorio A/B de cada mapa (Spearhead p55): horizontal = mitad superior/inferior; diagonal = lado superior-izquierdo/inferior-derecho de la diagonal (0,22)-(30,0).
-const TERR={horizontal:{A:pt=>pt.y<11,B:pt=>pt.y>11},diagonal:{A:pt=>pt.x/30+pt.y/22<1,B:pt=>pt.x/30+pt.y/22>1}};
-// distancia con signo a la frontera entre territorios (positivo hacia B): horizontal y=11; diagonal x/30+y/22=1
-const SD={horizontal:pt=>pt.y-11,diagonal:pt=>(pt.x/30+pt.y/22-1)/Math.sqrt(1/900+1/484)};
+// Territorio A/B de cada mapa (Spearhead p55): horizontal = mitad superior/inferior; diagonal = dos lados de la diagonal impresa en el tablero.
+// El script del mod fija la diagonal por tablero (REALM_DIAGONAL): Aqshy, Ghyran y Shattered Crossroads "bl-tr" (de abajo-izquierda a arriba-derecha, (0,22)-(30,0));
+// Ossia, Dolorum y Ashen Bastion "tl-br" (de arriba-izquierda a abajo-derecha, (0,0)-(30,22)). Ashen Bastion usa las zonas de Sand and Bone y Shattered Crossroads las de Fire and Jade.
+const REALM_DIAG={Aqshy:'bl-tr',Ghyran:'bl-tr','Shattered Crossroads':'bl-tr',Ossia:'tl-br',Dolorum:'tl-br','Ashen Bastion':'tl-br'};
+const GEO=(flip)=>{const fx=pt=>flip?{x:30-pt.x,y:pt.y}:pt,fp=a=>flip?a.map(([x,y])=>[30-x,y]):a;
+ const dg=pt=>{const q=fx(pt);return q.x/30+q.y/22-1;};
+ return {TERR:{horizontal:{A:pt=>pt.y<11,B:pt=>pt.y>11},diagonal:{A:pt=>dg(pt)<0,B:pt=>dg(pt)>0}},
+  // distancia con signo a la frontera entre territorios (positivo hacia B)
+  SD:{horizontal:pt=>pt.y-11,diagonal:pt=>dg(pt)/Math.sqrt(1/900+1/484)},
+  TN:{horizontal:{A:'Territorio A (arriba)',B:'Territorio B (abajo)'},diagonal:flip?{A:'Territorio A (arriba-derecha)',B:'Territorio B (abajo-izquierda)'}:{A:'Territorio A (arriba-izquierda)',B:'Territorio B (abajo-derecha)'}},
+  POLY:{horizontal:{A:[[0,0],[30,0],[30,11],[0,11]],B:[[0,11],[30,11],[30,22],[0,22]]},diagonal:{A:fp([[0,0],[30,0],[0,22]]),B:fp([[30,0],[30,22],[0,22]])}}};};
+const GEOS={false:GEO(false),true:GEO(true)};
+const geoOf=cfg=>GEOS[REALM_DIAG[cfg.twist||'Aqshy']==='tl-br'];
+const TERR=GEOS.false.TERR,POLY=GEOS.false.POLY;
 const NAMES={horizontal:'Mapa horizontal',diagonal:'Mapa diagonal'};
-const TN={horizontal:{A:'Territorio A (arriba)',B:'Territorio B (abajo)'},diagonal:{A:'Territorio A (arriba-izquierda)',B:'Territorio B (abajo-derecha)'}};
-// polígonos (para dibujar): territorio A/B de cada mapa
-const POLY={horizontal:{A:[[0,0],[30,0],[30,11],[0,11]],B:[[0,11],[30,11],[30,22],[0,22]]},diagonal:{A:[[0,0],[30,0],[0,22]],B:[[30,0],[30,22],[0,22]]}};
 P.setMap=function(mapName,own){ // own: 'A'|'B' = territorio del DEFENSOR
- const cfg=this.cfg,def=cfg.defender;const t=TERR[mapName];
+ const cfg=this.cfg,def=cfg.defender;const GE=geoOf(cfg),t=GE.TERR[mapName],SDm=GE.SD,POLYm=GE.POLY;
  cfg.mapName=mapName;cfg.terrOwner=own;const bd=BOARDS[cfg.twist||'Aqshy'];cfg.board=bd||null;cfg.map=bd?{...MAPS[mapName],objectives:bd.objectives.map(o=>({...o}))}:MAPS[mapName];
  cfg.territory=p=>t[p===def?own:(own==='A'?'B':'A')];
- const side=q=>q===def?own:(own==='A'?'B':'A');cfg.distTo=q=>{const A=side(q)==='A',sd=SD[mapName];return pt=>{const v=sd(pt);return Math.max(0,A?v:-v);};};
- cfg.terrPoly=[0,1].map(p=>POLY[mapName][p===def?own:(own==='A'?'B':'A')]);
+ const side=q=>q===def?own:(own==='A'?'B':'A');cfg.distTo=q=>{const A=side(q)==='A',sd=SDm[mapName];return pt=>{const v=sd(pt);return Math.max(0,A?v:-v);};};
+ cfg.terrPoly=[0,1].map(p=>POLYm[mapName][p===def?own:(own==='A'?'B':'A')]);
  this.objectives=cfg.map.objectives.map((o,i)=>({...o,id:i,ctrl:null}));};
 P.prebattle=function(info){ // info[p]={regs:[nombres],enhs:[nombres]}; cfg.pre={reg:[..],enh:[..],attacker,map,own,realm} fuerza decisiones (tests)
  const cfg=this.cfg,ag=this.agents,F=cfg.pre||{};
@@ -40,12 +47,15 @@ P.prebattle=function(info){ // info[p]={regs:[nombres],enhs:[nombres]}; cfg.pre=
   if(F.enh&&F.enh[p])this.enhPick[p]=F.enh[p];else this.enhPick[p]=ch(p,'Elige la mejora de tu general',info[p].enhs);
   this.say(`  J${p+1}: regimiento «${this.regimentPick[p]}», mejora «${this.enhPick[p]}»`);}
  // 3. lado del campo (mazo de twists)
- if(!cfg.twist||F.realm){cfg.twist=F.realm||ch(def,'Defensor: ¿en qué lado del campo se lucha?',['Aqshy','Ghyran']);}
+ const PACK_REALMS={'Fire and Jade':['Aqshy','Ghyran'],'Sand and Bone':['Ossia','Dolorum'],'City of Ash':['Shattered Crossroads','Ashen Bastion']};
+ // «This battle uses the [battlepack] Spearhead deck»: el battlepack decide el mazo de tácticas de ambos jugadores y los dos lados del campo
+ const pack=cfg.pack||(cfg.twist&&Object.keys(PACK_REALMS).find(k=>PACK_REALMS[k].includes(cfg.twist)))||'Fire and Jade';cfg.pack=pack;if(!cfg.decks)cfg.decks=[pack,pack];
+ if(!cfg.twist||F.realm){cfg.twist=F.realm||ch(def,'Defensor: ¿en qué lado del campo se lucha?',PACK_REALMS[pack]);}
  this.say(`  Lado del campo: ${cfg.twist}`);
  // 4. mapa y territorio
  const mn=F.map||ch(def,'Defensor: elige el mapa de despliegue',['horizontal','diagonal'].map(m=>NAMES[m]));
  const mapName=mn==='horizontal'||mn==='diagonal'?mn:(mn===NAMES.diagonal?'diagonal':'horizontal');
- let own=F.own;if(!own){const t=ch(def,'Defensor: elige tu territorio',[TN[mapName].A,TN[mapName].B]);own=t===TN[mapName].B?'B':'A';}
+ let own=F.own;if(!own){const t=ch(def,'Defensor: elige tu territorio',[geoOf(cfg).TN[mapName].A,geoOf(cfg).TN[mapName].B]);own=t===geoOf(cfg).TN[mapName].B?'B':'A';}
  this.setMap(mapName,own);this.say(`  Mapa ${mapName}; el defensor (J${def+1}) toma el territorio ${own}`);};
 // Geometría genérica para la IA: profundidad (distancia al territorio enemigo) de cada punto de MI territorio, en cuadrícula de 1".
 P.depthGrid=function(p){const key=this.cfg.mapName+this.cfg.terrOwner+'/'+this.cfg.defender+'/'+p;this._dg=this._dg||{};if(this._dg[key])return this._dg[key];

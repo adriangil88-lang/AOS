@@ -1,4 +1,4 @@
-'use strict';
+'use strict';const OD=require('./geom.js').objDist;
 // IA con autoaprendizaje (REINFORCE sobre decisiones opcionales). Una sola política compartida por ambos jugadores en self-play.
 // Todas las decisiones opcionales pasan por Brain.select(nombre, opciones[features]): movimiento, ataque, retirada, objetivos, despliegue,
 // sacrificar/arriesgar unidades, comandos, tácticas, descartes, terreno, ir primero… Los pesos se aprenden jugando contra sí misma.
@@ -32,7 +32,7 @@ const cent=(g,u)=>g.centroid(u);
 function unitF(g,me,u){ // features de una unidad (propia o enemiga) vista desde el jugador me
  const c=cent(g,u);const own=u.owner===me;const mine=g.live(me),foes=g.live(1-me);
  const near=(own?foes:mine).reduce((m,e)=>Math.min(m,G.unitGap(u,e)),30);
- const onObj=g.objectives.some(o=>u.models.some(m=>Math.hypot(m.x-o.x,m.y-o.y)-m.r<=(o.r||2)));
+ const onObj=g.objectives.some(o=>u.models.some(m=>OD(o,m.x,m.y)-m.r<=0));
  return [1,clamp(near/24),u.models.length/Math.max(1,u.n0),clamp(u.dmg/Math.max(1,u.hp)),u.kw.includes('HERO')?1:0,u.general?1:0,onObj?1:0,g.inCombat(u)?1:0,clamp(u.models.length/10),g.round/4];}
 function ctxF(g,me,extra){const vd=g.vp[me]-g.vp[1-me];return [1,g.round/4,clamp(vd/10),clamp(g.live(me).length/6),clamp(g.live(1-me).length/6),g.isUnderdog&&g.isUnderdog(me)?1:0,extra||0,0,0,0];}
 function hash(s){let h=0;for(const ch of String(s))h=(h*31+ch.charCodeAt(0))>>>0;return h;}

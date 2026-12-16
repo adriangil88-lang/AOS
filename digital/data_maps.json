@@ -1,283 +1,322 @@
 {
-"board": {
-"w": 30,
-"h": 22,
-"unit": "in"
-},
-"source": "Libro Spearhead p.55 Fire and Jade (mapas); coordenadas de objetivos estimadas midiendo la imagen del mapa (simetría rotacional 180° respecto al centro). VERIFICAR contra tablero físico/mod.",
-"maps": {
-"horizontal": {
-"territoryA": {
-"type": "rect",
-"x0": 0,
-"y0": 0,
-"x1": 30,
-"y1": 11
-},
-"territoryB": {
-"type": "rect",
-"x0": 0,
-"y0": 11,
-"x1": 30,
-"y1": 22
-},
-"objectives": [
-{
-"x": 4,
-"y": 4
-},
-{
-"x": 25,
-"y": 4
-},
-{
-"x": 15,
-"y": 11
-},
-{
-"x": 5,
-"y": 18
-},
-{
-"x": 26,
-"y": 18
-}
-]
-},
-"diagonal": {
-"territoryA": {
-"type": "halfplane",
-"desc": "lado superior-izquierdo de la diagonal (0,22)-(30,0)"
-},
-"territoryB": {
-"type": "halfplane",
-"desc": "lado inferior-derecho"
-},
-"objectives": [
-{
-"x": 7.5,
-"y": 3.5
-},
-{
-"x": 1.5,
-"y": 11
-},
-{
-"x": 15,
-"y": 11
-},
-{
-"x": 28.5,
-"y": 11
-},
-{
-"x": 22.5,
-"y": 18.5
-}
-]
-}
-},
-"objective_names": [
-"Dracothion",
-"Vulcatrix",
-"Nagendra",
-"Ignax",
-"Behemat"
-],
-"objective_radius_in": 2.0,
-"boards_source": "Medido sobre las imágenes de tablero del mod (9000x6720 px ≈300 px/in, mapeadas a 30x22). Nombres Fire and Jade: emblemas del libro Spearhead p.52. Radio = disco impreso completo (6.0: el objetivo es todo el círculo). nameInferred = nombre deducido por emblema, no impreso en el texto.",
-"boards": {
-"Aqshy": {
-"objectives": [
-{
-"x": 3.5,
-"y": 3.45,
-"r": 3.0,
-"name": "Vulcatrix"
-},
-{
-"x": 25.2,
-"y": 3.5,
-"r": 3.0,
-"name": "Ignax"
-},
-{
-"x": 15,
-"y": 11,
-"r": 3.0,
-"name": "Dracothion"
-},
-{
-"x": 4.7,
-"y": 18.5,
-"r": 3.0,
-"name": "Behemat"
-},
-{
-"x": 26.4,
-"y": 18.5,
-"r": 3.0,
-"name": "Nagendra"
-}
-]
-},
-"Ghyran": {
-"objectives": [
-{
-"x": 7.55,
-"y": 3.6,
-"r": 3.0,
-"name": "Vulcatrix"
-},
-{
-"x": 0.75,
-"y": 11,
-"r": 3.0,
-"name": "Behemat"
-},
-{
-"x": 15,
-"y": 11,
-"r": 3.0,
-"name": "Dracothion"
-},
-{
-"x": 22.5,
-"y": 18.4,
-"r": 3.0,
-"name": "Nagendra"
-},
-{
-"x": 29.25,
-"y": 11,
-"r": 3.0,
-"name": "Ignax"
-}
-]
-},
-"Ossia": {
-"objectives": [
-{
-"x": 2.43,
-"y": 4.81,
-"r": 2.45,
-"name": "Dais of Blood",
-"nameInferred": true
-},
-{
-"x": 17.45,
-"y": 8.65,
-"r": 2.45,
-"name": "Dais of the Necropolis",
-"nameInferred": true
-},
-{
-"x": 12.55,
-"y": 13.35,
-"r": 2.45
-},
-{
-"x": 27.55,
-"y": 17.19,
-"r": 2.45
-}
-],
-"crypt": {
-"x": 15,
-"y": 11
-}
-},
-"Dolorum": {
-"objectives": [
-{
-"x": 7.45,
-"y": 2.4,
-"r": 2.45,
-"name": "Dais of Blood",
-"nameInferred": true
-},
-{
-"x": 27.55,
-"y": 4.78,
-"r": 2.45,
-"name": "Dais of the Necropolis",
-"nameInferred": true
-},
-{
-"x": 15,
-"y": 11,
-"r": 3.4
-},
-{
-"x": 2.45,
-"y": 17.25,
-"r": 2.45
-},
-{
-"x": 22.55,
-"y": 19.6,
-"r": 2.45
-}
-]
-},
-"Shattered Crossroads": {
-"objectives": [
-{
-"x": 15,
-"y": 11.1,
-"r": 3.4,
-"name": "Junction"
-},
-{
-"x": 20.6,
-"y": 2.95,
-"r": 1.9,
-"name": "Ghal Maraz",
-"nameInferred": true
-},
-{
-"x": 6.6,
-"y": 6.4,
-"r": 1.9
-},
-{
-"x": 23.4,
-"y": 15.6,
-"r": 1.9
-},
-{
-"x": 9.4,
-"y": 19.0,
-"r": 1.9,
-"name": "Twin-Tailed Comet",
-"nameInferred": true
-}
-],
-"roads": true
-},
-"Ashen Bastion": {
-"objectives": [
-{
-"x": 3.1,
-"y": 2.2,
-"r": 2.1
-},
-{
-"x": 22.5,
-"y": 5.6,
-"r": 2.1
-},
-{
-"x": 7.5,
-"y": 16.4,
-"r": 2.1
-},
-{
-"x": 26.9,
-"y": 19.8,
-"r": 2.1
-}
-]
-}
-}
+ "board": {
+  "w": 30,
+  "h": 22,
+  "unit": "in"
+ },
+ "source": "Libro Spearhead p.55 Fire and Jade (mapas); coordenadas de objetivos estimadas midiendo la imagen del mapa (simetría rotacional 180° respecto al centro). VERIFICAR contra tablero físico/mod.",
+ "maps": {
+  "horizontal": {
+   "territoryA": {
+    "type": "rect",
+    "x0": 0,
+    "y0": 0,
+    "x1": 30,
+    "y1": 11
+   },
+   "territoryB": {
+    "type": "rect",
+    "x0": 0,
+    "y0": 11,
+    "x1": 30,
+    "y1": 22
+   },
+   "objectives": [
+    {
+     "x": 4,
+     "y": 4
+    },
+    {
+     "x": 25,
+     "y": 4
+    },
+    {
+     "x": 15,
+     "y": 11
+    },
+    {
+     "x": 5,
+     "y": 18
+    },
+    {
+     "x": 26,
+     "y": 18
+    }
+   ]
+  },
+  "diagonal": {
+   "territoryA": {
+    "type": "halfplane",
+    "desc": "lado superior-izquierdo de la diagonal (0,22)-(30,0)"
+   },
+   "territoryB": {
+    "type": "halfplane",
+    "desc": "lado inferior-derecho"
+   },
+   "objectives": [
+    {
+     "x": 7.5,
+     "y": 3.5
+    },
+    {
+     "x": 1.5,
+     "y": 11
+    },
+    {
+     "x": 15,
+     "y": 11
+    },
+    {
+     "x": 28.5,
+     "y": 11
+    },
+    {
+     "x": 22.5,
+     "y": 18.5
+    }
+   ]
+  }
+ },
+ "objective_names": [
+  "Dracothion",
+  "Vulcatrix",
+  "Nagendra",
+  "Ignax",
+  "Behemat"
+ ],
+ "objective_radius_in": 2.0,
+ "boards_source": "Medido sobre las imágenes de tablero del mod (1500x1120 px = 30x22,4 in, 50 px/in; el campo de 30x22 se toma con y=(py-10)/50). Formas y tamaños de City of Ash: Wahapedia (City of Ash, abril 2026: 4 objetivos pequeños rectangulares + junction circular en Shattered Crossroads; 4 circulares de 4\" + ruin rectangular 10 3/4\"x7\" en Ashen Bastion; los nombres Ghal Maraz, Twin-Tailed Comet, High Star y Great Wheel son de los 4 pequeños, asignados por emblema = nameInferred). Nombres Fire and Jade: emblemas del libro Spearhead p.52. Radio = disco impreso completo (el objetivo es todo el círculo/rectángulo).",
+ "boards": {
+  "Aqshy": {
+   "objectives": [
+    {
+     "x": 3.5,
+     "y": 3.31,
+     "r": 3.0,
+     "name": "Vulcatrix"
+    },
+    {
+     "x": 25.2,
+     "y": 3.36,
+     "r": 3.0,
+     "name": "Ignax"
+    },
+    {
+     "x": 15,
+     "y": 11.0,
+     "r": 3.0,
+     "name": "Dracothion"
+    },
+    {
+     "x": 4.7,
+     "y": 18.63,
+     "r": 3.0,
+     "name": "Behemat"
+    },
+    {
+     "x": 26.4,
+     "y": 18.63,
+     "r": 3.0,
+     "name": "Nagendra"
+    }
+   ]
+  },
+  "Ghyran": {
+   "objectives": [
+    {
+     "x": 7.55,
+     "y": 3.46,
+     "r": 3.0,
+     "name": "Vulcatrix"
+    },
+    {
+     "x": 0.75,
+     "y": 11.0,
+     "r": 3.0,
+     "name": "Behemat"
+    },
+    {
+     "x": 15,
+     "y": 11.0,
+     "r": 3.0,
+     "name": "Dracothion"
+    },
+    {
+     "x": 22.5,
+     "y": 18.53,
+     "r": 3.0,
+     "name": "Nagendra"
+    },
+    {
+     "x": 29.25,
+     "y": 11.0,
+     "r": 3.0,
+     "name": "Ignax"
+    }
+   ]
+  },
+  "Ossia": {
+   "objectives": [
+    {
+     "x": 2.43,
+     "y": 4.7,
+     "r": 2.45,
+     "name": "Dais of Blood",
+     "nameInferred": true
+    },
+    {
+     "x": 17.45,
+     "y": 8.61,
+     "r": 2.45,
+     "name": "Dais of the Necropolis",
+     "nameInferred": true
+    },
+    {
+     "x": 12.55,
+     "y": 13.39,
+     "r": 2.45
+    },
+    {
+     "x": 27.55,
+     "y": 17.3,
+     "r": 2.45
+    }
+   ],
+   "crypt": {
+    "x": 15,
+    "y": 11.0
+   }
+  },
+  "Dolorum": {
+   "objectives": [
+    {
+     "x": 7.45,
+     "y": 2.24,
+     "r": 2.45,
+     "name": "Dais of Blood",
+     "nameInferred": true
+    },
+    {
+     "x": 27.55,
+     "y": 4.67,
+     "r": 2.45,
+     "name": "Dais of the Necropolis",
+     "nameInferred": true
+    },
+    {
+     "x": 15,
+     "y": 11.0,
+     "r": 3.4
+    },
+    {
+     "x": 2.45,
+     "y": 17.36,
+     "r": 2.45
+    },
+    {
+     "x": 22.55,
+     "y": 19.75,
+     "r": 2.45
+    }
+   ]
+  },
+  "Shattered Crossroads": {
+   "objectives": [
+    {
+     "name": "Junction",
+     "x": 15.05,
+     "y": 11.13,
+     "r": 3.5,
+     "junction": true
+    },
+    {
+     "name": "Great Wheel",
+     "shape": "rect",
+     "x": 6.16,
+     "y": 6.33,
+     "w": 4.0,
+     "h": 5.25,
+     "rot": -0.323,
+     "nameInferred": true
+    },
+    {
+     "name": "Ghal Maraz",
+     "shape": "rect",
+     "x": 19.94,
+     "y": 2.97,
+     "w": 5.25,
+     "h": 4.0,
+     "rot": -0.323,
+     "nameInferred": true
+    },
+    {
+     "name": "High Star",
+     "shape": "rect",
+     "x": 23.84,
+     "y": 15.67,
+     "w": 4.0,
+     "h": 5.25,
+     "rot": -0.323,
+     "nameInferred": true
+    },
+    {
+     "name": "Twin-Tailed Comet",
+     "shape": "rect",
+     "x": 10.06,
+     "y": 19.03,
+     "w": 5.25,
+     "h": 4.0,
+     "rot": -0.323,
+     "nameInferred": true
+    }
+   ],
+   "roads": {
+    "cx": 15.05,
+    "cy": 11.25,
+    "ang": -0.3194,
+    "width": 4.0
+   }
+  },
+  "Ashen Bastion": {
+   "objectives": [
+    {
+     "name": "High Star",
+     "x": 3.05,
+     "y": 2.06,
+     "r": 2.0,
+     "nameInferred": true
+    },
+    {
+     "name": "Twin-Tailed Comet",
+     "x": 22.51,
+     "y": 5.72,
+     "r": 2.0,
+     "nameInferred": true
+    },
+    {
+     "name": "Ghal Maraz",
+     "x": 7.49,
+     "y": 16.28,
+     "r": 2.0,
+     "nameInferred": true
+    },
+    {
+     "name": "Great Wheel",
+     "x": 26.95,
+     "y": 19.94,
+     "r": 2.0,
+     "nameInferred": true
+    },
+    {
+     "name": "The Ruin",
+     "shape": "rect",
+     "x": 15.0,
+     "y": 11.0,
+     "w": 10.75,
+     "h": 7.0,
+     "rot": 0
+    }
+   ]
+  }
+ }
 }
