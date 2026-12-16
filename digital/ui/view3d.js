@@ -38,5 +38,14 @@ async function setFrame(f,o,nn){cur=f;ctx3=nn;hl=o&&o.hl;const token=f;if(!ready
   for(const m of u.m){const grp=new THREE.Group();grp.position.set(m[0],0,m[1]);grp.rotation.y=yaw;
    if(g){const me=new THREE.Mesh(g,mat);grp.add(me);}else{const cy=new THREE.Mesh(new THREE.CylinderGeometry(m[2]*.8,m[2]*.8,1.2,12),new THREE.MeshLambertMaterial({color:u.o?0xb33b3b:0x3b6bd0}));cy.position.y=.6;grp.add(cy);}
    const ring=new THREE.Mesh(new THREE.RingGeometry(m[2]*.95,m[2]*1.12,24),isHl?new THREE.MeshBasicMaterial({color:0xffffff}):teamMat[u.o]);ring.rotation.x=-Math.PI/2;ring.position.y=0.05;grp.add(ring);root.add(grp);}}}
-export const View3D={init,setFrame,show(v){on=v;cvs.style.display=v?'block':'none';},tap(cb){tapCb=cb;},get ready(){return ready;}};
+let CR,CS,CC,CG,cvis=true,coverOn=false;
+async function initCover(canvas){try{CR=new THREE.WebGLRenderer({canvas,alpha:true,antialias:true});}catch(e){return false;}CR.setPixelRatio(Math.min(devicePixelRatio||1,2));CS=new THREE.Scene();CC=new THREE.PerspectiveCamera(34,1,0.1,100);
+ CS.add(new THREE.HemisphereLight(0xfff1d6,0x4a2a3a,1.2));const dl=new THREE.DirectionalLight(0xffb866,1.4);dl.position.set(-4,6,5);CS.add(dl);const bl=new THREE.DirectionalLight(0x6a9bff,.6);bl.position.set(5,3,-5);CS.add(bl);
+ CG=new THREE.Group();CS.add(CG);const ix=await idx();const files=[];for(const nn of Object.keys(ix)){const u=Object.values(ix[nn]);if(u.length)files.push(u[Math.floor(u.length*0.37)]);}
+ const pick=[];const seedF=files.slice().sort(()=>0.5-Math.random());for(const f of seedF){if(pick.length>=9)break;pick.push(f);}
+ let k=0;const want=5;for(const f of pick){if(k>=want)break;const g=await geo(f).catch(()=>null);if(!g)continue;g.computeBoundingBox();const bb=g.boundingBox;if(Math.max(bb.max.x-bb.min.x,bb.max.z-bb.min.z)>3.2)continue;const m=new THREE.Mesh(g,mat);const a=k/want*Math.PI*2;m.position.set(Math.cos(a)*1.9,0,Math.sin(a)*1.9);m.rotation.y=-a+Math.PI/2;m.scale.setScalar(Math.max(0.9,Math.min(2.2,2.4/Math.max(bb.max.y,0.8))));CG.add(m);k++;}
+ const plat=new THREE.Mesh(new THREE.CylinderGeometry(3.2,3.4,0.25,48),new THREE.MeshLambertMaterial({color:0x3a2230}));plat.position.y=-0.15;CS.add(plat);const rim=new THREE.Mesh(new THREE.TorusGeometry(3.3,0.06,8,64),new THREE.MeshBasicMaterial({color:0xe9c46a}));rim.rotation.x=Math.PI/2;rim.position.y=0;CS.add(rim);
+ coverOn=true;(function lp(){requestAnimationFrame(lp);if(!cvis)return;const w=canvas.clientWidth,h=canvas.clientHeight;if(!w||!h)return;if(canvas.width!==Math.floor(w*CR.getPixelRatio())){CR.setSize(w,h,false);CC.aspect=w/h;CC.updateProjectionMatrix();}
+  CG.rotation.y+=0.004;const d=w/h<1.2?13:10.5;CC.position.set(0,d*0.45,d);CC.lookAt(0,0.5,0);CR.render(CS,CC);})();return true;}
+export const View3D={init,setFrame,coverInit:initCover,coverVisible(v){cvis=v;},get coverOn(){return coverOn;},show(v){on=v;cvs.style.display=v?'block':'none';},tap(cb){tapCb=cb;},get ready(){return ready;}};
 globalThis.View3D=View3D;

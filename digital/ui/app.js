@@ -6,11 +6,11 @@ $('a1').onchange=()=>opts(1);$('a2').onchange=()=>opts(2);opts(1);opts(2);
 let ci=0;setInterval(()=>{const im=document.querySelectorAll('#cover img');if(!im.length)return;im[ci].classList.remove('on');ci=(ci+1)%im.length;im[ci].classList.add('on');},3500);
 let R=null,fi=0,playing=true,timer=null,L=null,cur=null,H=null;const cv=$('cv'),cx=cv.getContext('2d');
 const gameOpts=()=>{const a=A[+$('a1').value],b=A[+$('a2').value];return{nnA:a.nn,nnB:b.nn,seed:+$('seed').value||1,levelA:$('l1').value,levelB:$('l2').value,regA:a.regiments[+$('r1').value],regB:b.regiments[+$('r2').value],enhA:a.enhs[+$('e1').value],enhB:b.enhs[+$('e2').value]};};
-function showGame(){$('menu').style.display='none';$('game').style.display='flex';}
+function showGame(){View3D.coverVisible(false);$('menu').style.display='none';$('game').style.display='flex';}
 $('start').onclick=()=>{const m=$('mode').value;const o=gameOpts();NN=[o.nnA,o.nnB];
  if(m==='spec'){R=AOS.play(o);showGame();$('sl').style.display='';$('pp').style.display='';$('sl').max=R.frames.length-1;fi=0;playing=true;$('pp').textContent='⏸';H=null;drawFrame(R.frames[0]);tick();return;}
  H={o:{...o,seat:m==='human1'?1:0},answers:[],fast:$('fast').checked};showGame();$('sl').style.display='none';$('pp').style.display='none';R=null;step();};
-$('back').onclick=()=>{clearTimeout(timer);H=null;setTimeout(()=>refreshCont(),0);hidePop();$('hint').style.display='none';$('game').style.display='none';$('menu').style.display='flex';};
+$('back').onclick=()=>{View3D.coverVisible(true);clearTimeout(timer);H=null;setTimeout(()=>refreshCont(),0);hidePop();$('hint').style.display='none';$('game').style.display='none';$('menu').style.display='flex';};
 $('pp').onclick=()=>{playing=!playing;$('pp').textContent=playing?'⏸':'▶';if(playing)tick();};
 $('sl').oninput=e=>{fi=+e.target.value;drawFrame(R.frames[fi]);};
 function tick(){clearTimeout(timer);if(!playing||!R)return;if(fi<R.frames.length-1){fi++;$('sl').value=fi;drawFrame(R.frames[fi]);timer=setTimeout(tick,450);}else{playing=false;$('pp').textContent='▶';}}
@@ -86,3 +86,6 @@ fetch('sw.js',{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/V\
 function refreshCont(){let sv=null;try{sv=JSON.parse(localStorage.getItem(SAVE));}catch(e){}$('cont').style.display=sv?'block':'none';if(sv)$('cont').textContent=`↩ Continuar partida guardada (${sv.answers.length} decisiones)`;}
 $('cont').onclick=()=>{let sv=null;try{sv=JSON.parse(localStorage.getItem(SAVE));}catch(e){}if(!sv)return;H={o:sv.o,answers:sv.answers,fast:sv.fast};NN=[sv.o.nnA,sv.o.nnB];showGame();$('sl').style.display='none';$('pp').style.display='none';R=null;step();};
 refreshCont();
+
+// carátula 3D: piezas del propio juego girando; si falla WebGL se queda el carrusel de imágenes
+(async()=>{try{const ok=await View3D.coverInit($('cc'));if(ok&&View3D.coverOn){$('cc').style.display='block';document.querySelector('#cover .pl').style.display='none';}}catch(e){console.warn('cover3d',e);}})();

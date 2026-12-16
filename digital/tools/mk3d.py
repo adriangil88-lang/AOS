@@ -5,7 +5,7 @@ import sys,os,re,json,glob,struct,math,time
 import numpy as np,trimesh,fast_simplification
 from PIL import Image
 from scipy.spatial import cKDTree
-ROOT='/home/claude/work/digital';MOD='/home/claude/aos/modelos';OUT=ROOT+'/ui/models'
+ROOT='/home/claude/work/digital';MOD=os.environ.get('MOD','/tmp/mwt/modelos');OUT=ROOT+'/ui/models'
 os.makedirs(OUT,exist_ok=True)
 def norm(s):
     s=s.lower();s=re.sub(r'[^a-z0-9 ]','',s);w=s.split()
@@ -71,7 +71,7 @@ for nn in sys.argv[1:]:
             b=max(folders,key=lambda kk:sim(kk,u['n']),default=None)
             if b and sim(b,u['n'])>=0.5:fs=folders[b]
         if not fs:print(nn,'sin modelo:',u['n']);continue
-        t=time.time();parts=load_model(ad+'/'+fs[0]);kw=u.get('kw',[]);bud=6000 if 'MONSTER' in kw else 2500
+        t=time.time();parts=load_model(ad+'/'+fs[0]);kw=u.get('kw',[]);bud=12000 if 'MONSTER' in kw else 5000
         V,F,C=build(parts,bud);slug=re.sub(r'[^a-z0-9]+','_',u['n'].lower()).strip('_');fn=f'{nn}_{slug}.bin'
         write(OUT+'/'+fn,V,F,C);idx[nn][u['n']]=fn;print(nn,u['n'],len(F),'caras',os.path.getsize(OUT+'/'+fn)//1024,'KB',round(time.time()-t,1),'s')
 json.dump(idx,open(OUT+'/index.json','w'),indent=0)
