@@ -29,7 +29,7 @@ module.exports=function install(g,owner){
  // Timed Charges — End of Any Turn, Declare: "Pick an enemy unit in combat with this unit to be the target, then roll a dice." Effect: "On a 2+, inflict 1 mortal damage on the target, and this unit can immediately use the 'Retreat' ability without any mortal damage being inflicted on it."
  g.unitAbilities['Skywardens:Timed Charges']={phase:'end',who:'any',run(ag,u){const l=g.enemiesInCombat(u);if(!l.length)return;const t=ag.pickTarget?ag.pickTarget(g,u,l,'Timed Charges'):l[0];if(g.rng.d6()<2)return;g.mortal(t,1,u);if(u.destroyed||!g.inCombat(u))return;const c=g.centroid(u),f=g.centroid(t);g.addFx(u,{k:'noRetreatMortal',flag:true,until:'turn'});g.doMove(u,'retreat',ag.retreatDest?ag.retreatDest(g,u):{x:c.x+(c.x-f.x)*3,y:c.y+(c.y-f.y)*3});}};
  // Glory-Seekers — Passive: "Add 1 to hit rolls for attacks made by this unit that target a unit contesting an objective."
- const contesting=(t)=>t.models.some(m=>g.objectives.some(o=>Math.max(0,Math.hypot(m.x-o.x,m.y-o.y)-m.r-OBJ_R)<=0));
+ const contesting=(t)=>t.models.some(m=>g.objectives.some(o=>Math.max(0,Math.hypot(m.x-o.x,m.y-o.y)-m.r-(o.r||OBJ_R))<=0));
  for(const u of mine().filter(x=>x.name==='Arkanaut Company'))g.addFx(u,{k:'hit',v:1,until:'battle',cond:(cx)=>cx.tgt&&contesting(cx.tgt)});
  // Battle Damaged — Passive: "While this unit has 10 or more damage points, the Attacks characteristic of its Heavy Skyhook is 1."
  for(const u of mine().filter(x=>x.name==='Arkanaut Frigate'))g.addFx(u,{k:'atk',set:1,until:'battle',cond:(cx)=>cx.w&&/Heavy Skyhook/i.test(cx.w.n)&&u.dmg>=10});

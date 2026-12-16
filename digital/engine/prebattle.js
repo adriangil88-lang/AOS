@@ -6,7 +6,7 @@
 // 4. El defensor elige 1 de los mapas de despliegue y qué territorio es de cada jugador.
 // 5. (terreno y despliegue: terrain.js) · Ronda 1: el atacante decide quién juega primero (turn.js).
 const fs=require('fs'),path=require('path');const {Game}=require('./game.js');const P=Game.prototype;
-const MAPS=JSON.parse(fs.readFileSync(path.join(__dirname,'..','data_maps.json'))).maps;
+const MAPDATA=JSON.parse(fs.readFileSync(path.join(__dirname,'..','data_maps.json')));const MAPS=MAPDATA.maps,BOARDS=MAPDATA.boards||{};
 // Territorio A/B de cada mapa (Spearhead p55): horizontal = mitad superior/inferior; diagonal = lado superior-izquierdo/inferior-derecho de la diagonal (0,22)-(30,0).
 const TERR={horizontal:{A:pt=>pt.y<11,B:pt=>pt.y>11},diagonal:{A:pt=>pt.x/30+pt.y/22<1,B:pt=>pt.x/30+pt.y/22>1}};
 // distancia con signo a la frontera entre territorios (positivo hacia B): horizontal y=11; diagonal x/30+y/22=1
@@ -17,7 +17,7 @@ const TN={horizontal:{A:'Territorio A (arriba)',B:'Territorio B (abajo)'},diagon
 const POLY={horizontal:{A:[[0,0],[30,0],[30,11],[0,11]],B:[[0,11],[30,11],[30,22],[0,22]]},diagonal:{A:[[0,0],[30,0],[0,22]],B:[[30,0],[30,22],[0,22]]}};
 P.setMap=function(mapName,own){ // own: 'A'|'B' = territorio del DEFENSOR
  const cfg=this.cfg,def=cfg.defender;const t=TERR[mapName];
- cfg.mapName=mapName;cfg.map=MAPS[mapName];cfg.terrOwner=own;
+ cfg.mapName=mapName;cfg.terrOwner=own;const bd=BOARDS[cfg.twist||'Aqshy'];cfg.board=bd||null;cfg.map=bd?{...MAPS[mapName],objectives:bd.objectives.map(o=>({...o}))}:MAPS[mapName];
  cfg.territory=p=>t[p===def?own:(own==='A'?'B':'A')];
  const side=q=>q===def?own:(own==='A'?'B':'A');cfg.distTo=q=>{const A=side(q)==='A',sd=SD[mapName];return pt=>{const v=sd(pt);return Math.max(0,A?v:-v);};};
  cfg.terrPoly=[0,1].map(p=>POLY[mapName][p===def?own:(own==='A'?'B':'A')]);

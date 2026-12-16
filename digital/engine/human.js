@@ -20,6 +20,7 @@ function makeHuman(session,me,ai){ // ai: agente IA para hooks que el humano no 
   moveDest(g,u,d){const r=slot(()=>({type:'tap',text:'Destino para '+u.name,unit:uref(g,u)}));return r.a;},
   retreatDest(g,u){const r=slot(()=>({type:'tap',text:'Destino de la retirada de '+u.name,unit:uref(g,u)}));return r.a;},
   deployPoint(g,u,i){const r=slot(()=>({type:'tap',text:(i?'Posición no válida. ':'')+'Despliega '+u.name,unit:{id:u.id,name:u.name,o:u.owner,n:u.n0,r:u.r},zone:'deploy'}));return r.a;},
+  relicPoint(g,p,name,i){const r=slot(()=>({type:'tap',text:(i?'Posición no válida. ':'')+'Coloca '+name+' (no sobre un objetivo, a más de 3" de terreno y de unidades)',zone:'free',kind:'relic'}));return r.a;},
   terrainPoint(g,p,kind,i){const r=slot(()=>({type:'tap',text:(i?'Posición no válida. ':'')+'Coloca el terreno '+(kind==='large'||kind===1?'grande':'pequeño'),zone:'terrain',kind}));return r.a;},
   goFirst(g){return !!slot(()=>({type:'yn',text:'¿Quieres ir primero?'})).a;},
   discardCards(g,p,hand){const r=slot(()=>({type:'units',text:'Descarta cartas (opcional)',n:hand.length,items:hand.map(String),units:hand.map(()=>null),optional:true}));return hand.filter((c,i)=>(r.a||[]).includes(i));},

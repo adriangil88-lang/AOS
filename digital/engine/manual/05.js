@@ -5,7 +5,7 @@ module.exports=function install(g,owner){
  const A=g.abilities=g.abilities||[[],[]];g.unitAbilities=g.unitAbilities||{};g.consecrated=g.consecrated||[];
  const pick=()=>g.regimentPick&&g.regimentPick[owner],enh=()=>g.enhPick&&g.enhPick[owner];
  const gen=()=>g.live(owner).find(u=>u.general),tk=()=>g.round*10+g.turn;
- const touching=(u,o)=>u.models.some(m=>Math.max(0,Math.hypot(m.x-o.x,m.y-o.y)-m.r-OBJ_R)<=0);
+ const touching=(u,o)=>u.models.some(m=>Math.max(0,Math.hypot(m.x-o.x,m.y-o.y)-m.r-(o.r||OBJ_R))<=0);
  // The Officar's Order — Once Per Battle Round, Start of Battle Round: "Pick a battle tactic card in your hand and place it face-down separately... When you use the command on that card, it is not discarded but returns to your hand... you cannot use the command on it in the same phase it went back into your hand." (depende del sistema de cartas: g.cards.officar(owner))
  g.on('startRound',()=>{if(g.cards&&g.cards.officar)g.cards.officar(owner);});
  // For Sigmar, Charge! — Passive: "Friendly CAVALRY units have STRIKE-FIRST if they charged in the same turn."

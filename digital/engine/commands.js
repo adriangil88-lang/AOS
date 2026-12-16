@@ -18,6 +18,7 @@ function replacement(g,p,mode){ // FINAL BREATH / LAST-DITCH EFFORT
  const ag=g.agents[p];let n=Math.max(1,Math.floor(4/u.hp)),dmg=0;if(u.hp>4){n=1;dmg=u.hp-4;}
  n=Math.min(n,u.n0);for(let i=0;i<3000;i++){const pt=ag.deployPoint?ag.deployPoint(g,u,i):{x:g.rng.next()*g.W,y:g.rng.next()*g.H};const ms=G.formation(n,u.r,pt.x,pt.y);if(farFromEnemy(g,u,ms,6,p)&&!g.overlapAny(u,ms)){u.models=ms;u.destroyed=false;u.dmg=dmg;u.replaced=true;if(!g.units.includes(u))g.units.push(u);return true;}}return false;}
 const own=(g,p)=>g.live(p);
+const pickRelic=(g,p,l,n)=>{const ag=g.agents[p];const r=ag.choose?ag.choose(g,n,l,{}):null;return r&&l.includes(r)?r:l[Math.floor(g.rng.next()*l.length)];};
 const CMD={
  // ---- Fire and Jade ----
  'STAND GUARD':{w:{phase:'hero',side:'enemy'},can:(g,p)=>own(g,p).length>0,run(g,p){const u=pickU(g,p,own(g,p),'Stand Guard');g.addFx(u,{k:'sfirst',flag:true,until:'turn'});}},
@@ -49,12 +50,12 @@ const CMD={
  'PREPARED RIPOSTE':{w:{phase:'movement',side:'enemy'},can:(g,p)=>own(g,p).length>0,run(g,p){const u=pickU(g,p,own(g,p),'Prepared Riposte');g.addFx(u,{k:'sfirst',flag:true,until:'turn',cond:()=>g.enemiesInCombat(u).some(e=>e.chargedTurn===tk(g))});}},
  'SLIP AWAY':{w:{phase:'combat',side:'any'},can:(g,p)=>own(g,p).some(u=>g.inCombat(u)),run(g,p,ag){const u=pickU(g,p,own(g,p).filter(x=>g.inCombat(x)),'Slip Away');const dest=ag.moveDest?ag.moveDest(g,u,5):g.centroid(u);g.translate(u,dest,5,'retreat');}},
  'LAST-DITCH EFFORT':{w:{phase:'hero',side:'own'},can:(g,p)=>g.units.some(u=>u.owner===p&&u.destroyed&&!u.replaced),run(g,p){replacement(g,p);}},
- // dependen de reliquias (g.relics): RIGGED EXPLOSIONS, RACE FOR THE LOOT, FOOL'S GOLD, COVETOUS FRENZY, MOTIVATED BY GREED
- 'RIGGED EXPLOSIONS':{w:{end:true},can:(g)=>!!g.relics&&g.relics.length>0,run(g,p,ag){const r=g.relics[Math.floor(g.rng.next()*g.relics.length)];for(const u of g.live().filter(u=>u.models.some(m=>Math.max(0,Math.hypot(m.x-r.x,m.y-r.y)-m.r)<=3)))g.mortal(u,g.rng.d3(),null);}},
- 'MOTIVATED BY GREED':{w:{phase:'hero',side:'any'},can:(g,p)=>!!g.relics&&own(g,p).some(u=>g.relics.some(r=>u.models.some(m=>Math.max(0,Math.hypot(m.x-r.x,m.y-r.y)-m.r)<=6))),run(g,p){const u=pickU(g,p,own(g,p).filter(x=>g.relics.some(r=>x.models.some(m=>Math.max(0,Math.hypot(m.x-r.x,m.y-r.y)-m.r)<=6))),'Motivated by Greed');g.addFx(u,{k:'ctl',v:g.rng.d6(),until:'nextturn'});}},
- 'COVETOUS FRENZY':{w:{phase:'combat',side:'any'},can:(g)=>!!g.relics&&g.relics.length>0,run(g,p){const r=g.relics[0];for(const u of own(g,p))g.addFx(u,{k:'hit',v:1,until:'turn',cond:()=>u.models.some(m=>Math.max(0,Math.hypot(m.x-r.x,m.y-r.y)-m.r)<=3)});}},
- 'RACE FOR THE LOOT':{w:{phase:'charge',side:'any'},can:()=>false,run(){}},
- 'FOOL\'S GOLD':{w:{end:true},can:()=>false,run(){}},
+ // ---- City of Ash: reliquias (textos exactos de las cartas) ----
+ 'RIGGED EXPLOSIONS':{w:{end:true},can:(g)=>(g.relics||[]).length>0,run(g,p,ag){const r=pickRelic(g,p,g.relics,'Rigged Explosions');for(const u of g.live().filter(u=>g.tfWithin(u,r,3)))g.mortal(u,g.rng.d3(),null);}},
+ 'MOTIVATED BY GREED':{w:{phase:'hero',side:'any'},can:(g,p)=>(g.relics||[]).length>0&&own(g,p).some(u=>g.relics.some(r=>g.tfWithin(u,r,6))),run(g,p){const u=pickU(g,p,own(g,p).filter(x=>g.relics.some(r=>g.tfWithin(x,r,6))),'Motivated by Greed');g.addFx(u,{k:'ctl',v:g.rng.d6(),until:'nextturn'});}},
+ 'COVETOUS FRENZY':{w:{phase:'combat',side:'any'},can:(g)=>(g.relics||[]).length>0,run(g,p){const r=pickRelic(g,p,g.relics,'Covetous Frenzy');for(const u of own(g,p))g.addFx(u,{k:'hit',v:1,until:'turn',cond:()=>g.tfWithin(u,r,3)});}},
+ 'RACE FOR THE LOOT':{w:{phase:'charge',side:'any'},can:(g)=>(g.relics||[]).length>0,run(g,p){const r=pickRelic(g,p,g.relics,'Race for the Loot');g.raceLoot={p,r,k:tk(g)};}},
+ 'FOOL\'S GOLD':{w:{end:true},can:(g)=>(g.relics||[]).length>0,run(g,p){const r=pickRelic(g,p,g.relics,"Fool's Gold");g.moveRelic(p,r);}},
 };
 CMD['COUNTER-CHARGE (igual F&J).']=CMD['COUNTER-CHARGE'];
 const norm=n=>n&&n.replace(/\s*\(igual.*$/,'').trim();

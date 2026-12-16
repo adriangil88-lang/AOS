@@ -7,7 +7,7 @@ module.exports=function install(g,owner){
  const gen=()=>g.live(owner).find(u=>u.general),tk=()=>g.round*10+g.turn;
  const wh=(u,c,r)=>u.models.every(m=>c.models.some(mm=>Math.hypot(m.x-mm.x,m.y-mm.y)-m.r-mm.r<=r));
  const mine=()=>g.units.filter(u=>u.owner===owner);
- const touching=(u,o)=>u.models.some(m=>Math.max(0,Math.hypot(m.x-o.x,m.y-o.y)-m.r-OBJ_R)<=0);
+ const touching=(u,o)=>u.models.some(m=>Math.max(0,Math.hypot(m.x-o.x,m.y-o.y)-m.r-(o.r||OBJ_R))<=0);
  // Noble Deeds — Passive: "Each time a friendly HERO uses a FIGHT ability, after its attacks have been resolved, give that HERO a number of noble deeds points equal to the number of damage points allocated by that ability. Each HERO can have a maximum of 6 noble deeds points at any time."
  g.on('damaged',(gg,{unit,src,n})=>{if(src&&src.owner===owner&&src.kw.includes('HERO')&&g.phase==='combat')src._fightDmg=(src._fightDmg||0)+n;});
  g.on('afterFight',(gg,{unit})=>{if(unit.owner!==owner||!unit.kw.includes('HERO'))return;unit.tokens.deeds=Math.min(6,(unit.tokens.deeds||0)+(unit._fightDmg||0));unit._fightDmg=0;});

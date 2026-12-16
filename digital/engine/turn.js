@@ -1,5 +1,5 @@
 'use strict';
-const {Game,makeUnit}=require('./game.js');require('./events.js');require('./abilities.js');require('./dispatch.js');require('./cards.js');require('./commands.js');require('./twists.js');require('./prebattle.js');require('./reinforce.js');require('./terrain.js');const G=require('./geom.js');
+const {Game,makeUnit}=require('./game.js');require('./events.js');require('./abilities.js');require('./dispatch.js');require('./cards.js');require('./commands.js');require('./twists.js');require('./relics.js');require('./prebattle.js');require('./reinforce.js');require('./terrain.js');const G=require('./geom.js');
 const OBJ_R=2; // Spearhead 6.0/6.1: el objetivo es todo el círculo impreso (radio 2"); un modelo sobre él (total o parcialmente) lo disputa
 const P=Game.prototype;
 const tk=(g)=>g.round*10+g.turn;
@@ -14,7 +14,7 @@ P.translate=function(u,dest,maxD,rule){
  for(let d=Math.min(maxD,L);d>0.05;d-=0.25){
   const nm=u.models.map(m=>({x:m.x+dx/L*d,y:m.y+dy/L*d,r:m.r}));
   {const te=u.fx.find(f=>f.k==='moveTowardEdge'&&(!f.cond||f.cond({},this)));if(te){const de=(p,e)=>e==='top'?p.y:e==='bottom'?this.H-p.y:e==='left'?p.x:this.W-p.x;const c1={x:c.x+dx/L*d,y:c.y+dy/L*d};if(de(c1,te.edge)>=de(c,te.edge))continue;}}
-  if(!this.inBoard(nm))continue;if(this.overlapAny(u,nm))continue;
+  if(!this.inBoard(nm))continue;if(this.overlapAny(u,nm))continue;if(this.unstableHit&&this.unstableHit(nm))continue; // UNSTABLE: no se puede acabar un movimiento sobre el terreno inestable
   if(!u.kw.includes('FLY')){ // no se puede atravesar modelos enemigos sin FLY (Riders of Ruin: solo INFANTRY)
    const bl=new Set();for(const e of enemies)for(const b of e.models)for(const m of u.models){const ex=dx/L*d,ey=dy/L*d,t=Math.max(0,Math.min(1,((b.x-m.x)*ex+(b.y-m.y)*ey)/(ex*ex+ey*ey||1)));if(Math.hypot(m.x+ex*t-b.x,m.y+ey*t-b.y)<m.r+b.r-1e-6)bl.add(e);}
    if(bl.size&&!this.fx(u,'flyMove',{blockers:[...bl]}).has)continue;}
@@ -32,13 +32,14 @@ P.doMove=function(u,kind,dest){
  if((kind==='normal'||kind==='run')&&inC)return false;if(kind==='retreat'&&!inC)return false;
  const bm={unit:u,kind};this.emit('beforeMove',bm);if(bm.cancel)return false;
  let max=this.maxMove(u);
- if(kind==='run'){let r0=this.roll(u.owner,'run');if(r0<4&&this.rerollHook('run',u,r0))r0=this.roll(u.owner,'run');const r=r0+this.fx(u,'run',{}).sum;max+=r;u.ranTurn=tk(this);if(!this.fx(u,'runThenShoot',{}).has)u.noShootT=tk(this);if(!this.fx(u,'runThenCharge',{}).has)u.noChargeT=tk(this);}
+ if(kind==='run'){let r0=this.roll(u.owner,'run');if(r0<4&&this.rerollHook('run',u,r0))r0=this.roll(u.owner,'run');const r=r0+this.fx(u,'run',{}).sum;max+=r;u.ranTurn=tk(this);if(!this.fx(u,'runThenShoot',{}).has)u.noShootT=tk(this);if(!this.fx(u,'runThenCharge',{}).has){if(u.noChargeT!==tk(this))u.noChargeBy='run';u.noChargeT=tk(this);}}
  if(kind==='retreat'){if(!this.fx(u,'noRetreatMortal',{}).has)this.mortal(u,Math.max(0,this.rng.d3()+this.fx(u,'retreatMortalMod',{}).sum),u);if(!this.fx(u,'retreatThenCharge',{}).has)u.noChargeT=tk(this);if(!this.fx(u,'retreatThenShoot',{}).has)u.noShootT=tk(this);}
  if(u.destroyed)return false;
  const rule=kind==='retreat'?'retreat':'noCombat';
  const from=u.models.map(m=>({x:m.x,y:m.y,r:m.r}));const d=this.translate(u,dest,max,rule);u.movedTurn=tk(this);this.emit('moved',{unit:u,from,kind});this.say(`  ${u.name} J${u.owner+1} ${kind} ${d.toFixed(1)}"`);return d>0;};
+P.chargeLocked=function(u){return u.noChargeT===tk(this)&&!(u.noChargeBy==='run'&&this.fx(u,'roadCharge',{}).has);};
 P.doCharge=function(u,target){
- if(this.inCombat(u)||u.noChargeT===tk(this)||this.fx(u,'noCharge',{}).has)return false;
+ if(this.inCombat(u)||this.chargeLocked(u)||this.fx(u,'noCharge',{}).has)return false;
  {const bc={unit:u,kind:'charge'};this.emit('beforeMove',bc);if(bc.cancel)return false;}
  const _fc=this.centroid(u);
  const _hv=this.human(u.owner)||this.human(target.owner);let _b0=null;if(_hv){for(const a of u.models)for(const b of target.models){const g=G.gap(a,b);if(_b0===null||g<_b0)_b0=g;}}
@@ -52,8 +53,8 @@ P.doCharge=function(u,target){
  let moved=false;
  for(let d=Math.max(0,need);d>=0;d-=0.1){
   const nm=u.models.map(m=>({x:m.x+dx*d,y:m.y+dy*d,r:m.r}));
-  if(!this.inBoard(nm)||this.overlapAny(u,nm))continue;
-  const tmp={models:nm};if(!this.live(1-u.owner).some(e=>G.unitGap(tmp,e)<=0.5+1e-9))continue;if(raw<7&&this.live(1-u.owner).some(e=>this.fx(e,'noChargeEndNear',{}).has&&G.unitGap(tmp,e)<=0.5+1e-9))continue;
+  if(!this.inBoard(nm)||this.overlapAny(u,nm)||this.unstableHit(nm))continue;
+  const tmp={models:nm};if(!(target.pseudo?[target]:this.live(1-u.owner)).some(e=>G.unitGap(tmp,e)<=0.5+1e-9))continue;if(raw<7&&this.live(1-u.owner).some(e=>this.fx(e,'noChargeEndNear',{}).has&&G.unitGap(tmp,e)<=0.5+1e-9))continue;
   u.models=nm;moved=true;break;}
  if(moved){u.chargedTurn=tk(this);this.emit('charged',{unit:u,from:_fc,target});this.say(`  ${u.name} J${u.owner+1} CARGA a ${target.name} (tirada ${r})`);return true;}
  this.say(`  ${u.name} J${u.owner+1} falla la carga: sitio bloqueado`);return false;};
@@ -68,7 +69,7 @@ P.shootTargets=function(u){
  const inC=this.inCombat(u);
  return this.live(1-u.owner).filter(e=>{
   const rw=u.weapons.filter(w=>w.k==='ranged');if(!rw.length)return false;
-  if(inC&&!rw.some(w=>this.hasAb(w,'Shoot in Combat'))&&!this.fx(u,'shootInCombat',{}).has)return false;if(this.fx(e,'noShootTarget',{att:u}).has||this.oaBlocked(u,e))return false;
+  if(inC&&!rw.some(w=>this.hasAb(w,'Shoot in Combat'))&&!this.fx(u,'shootInCombat',{}).has)return false;if(this.fx(e,'noShootTarget',{att:u}).has||this.oaBlocked(u,e)||this.barricadeBlocks(u,e))return false;
   const maxr=Math.max(...rw.map(w=>(parseInt(w.rng)||0)+this.fx(u,'range',{w}).sum));
   if(u.general&&this.curvedShots&&this.curvedShots[u.owner]&&this.leeward&&this.leeward[u.owner]&&!inC){const v={models:[this.edgePt(u.owner,e)],kw:[],fx:[]};if(this.visible(v,e)&&G.unitGap(v,e)<=maxr)return true;}
   if(!this.visible(u,e))return false;
@@ -114,11 +115,12 @@ P.fightPhase=function(){
   if(!remNorm&&lastNonSL!==null){pickP=1-lastNonSL;lastNonSL=null;}
  }};
 // ---------- objetivos y VP ----------
-P.contested=function(o){const res={};for(const u of this.live()){if(this.fx(u,'noContest',{}).has)continue;let sc=0;for(const m of u.models){if(Math.max(0,Math.hypot(m.x-o.x,m.y-o.y)-m.r-OBJ_R)<=0)sc+=this.ctlOf(u);}if(sc>0){sc=Math.max(1,sc);res[u.owner]=(res[u.owner]||0)+sc;}}return res;};
+P.contested=function(o){const res={};for(const u of this.live()){if(this.fx(u,'noContest',{}).has)continue;let sc=0;for(const m of u.models){if(Math.max(0,Math.hypot(m.x-o.x,m.y-o.y)-m.r-(o.r||OBJ_R))<=0)sc+=this.ctlOf(u);}if(sc>0){sc=Math.max(1,sc);res[u.owner]=(res[u.owner]||0)+sc;}}return res;};
 P.updateControl=function(){
  // cada unidad disputa UN objetivo al determinar control (Core 32.2): el jugador activo elige primero; aquí: el más cercano
- const assign=new Map();for(const u of this.live()){let best=null,bd=1e9;for(const o of this.objectives){const near=u.models.some(m=>Math.max(0,Math.hypot(m.x-o.x,m.y-o.y)-m.r-OBJ_R)<=0);if(near){const d=Math.hypot(this.centroid(u).x-o.x,this.centroid(u).y-o.y);if(d<bd){bd=d;best=o;}}}if(best)assign.set(u,best);}
- for(const o of this.objectives){if(o.lockRound===this.round){o.ctrl=null;continue;}const sc=[0,0];for(const [u,ob] of assign){if(ob!==o)continue;if(this.fx(u,'noContest',{}).has)continue;let s=0;for(const m of u.models)if(Math.max(0,Math.hypot(m.x-o.x,m.y-o.y)-m.r-OBJ_R)<=0)s+=this.ctlOf(u);sc[u.owner]+=Math.max(1,s);}
+ const assign=new Map();for(const u of this.live()){let best=null,bd=1e9;for(const o of this.objectives){const near=u.models.some(m=>Math.max(0,Math.hypot(m.x-o.x,m.y-o.y)-m.r-(o.r||OBJ_R))<=0);if(near){const d=Math.hypot(this.centroid(u).x-o.x,this.centroid(u).y-o.y);if(d<bd){bd=d;best=o;}}}if(best)assign.set(u,best);}
+ for(const o of this.objectives){if(o.lockRound===this.round){o.ctrl=null;continue;}const sc=[0,0];for(const [u,ob] of assign){if(ob!==o)continue;if(this.fx(u,'noContest',{}).has)continue;let s=0;for(const m of u.models)if(Math.max(0,Math.hypot(m.x-o.x,m.y-o.y)-m.r-(o.r||OBJ_R))<=0)s+=this.ctlOf(u);sc[u.owner]+=Math.max(1,s);}
+  if(o.phantom&&o.phantom.round===this.round)sc[o.phantom.p]+=1; // Darkened Skies: unidad amiga ficticia con control score 1 no modificable
   if(sc[0]>sc[1])o.ctrl=0;else if(sc[1]>sc[0])o.ctrl=1;}};
 P.scoreTurn=function(){
  this.updateControl();const p=this.active;const mine=this.objectives.filter(o=>o.ctrl===p).length,theirs=this.objectives.filter(o=>o.ctrl===1-p).length;
@@ -135,9 +137,9 @@ P.runTurn=function(p){
  this.expire('phase');this.phase='shooting';this.useAbilities('shooting');
  for(const u of this.live(p).slice()){if(u.destroyed)continue;const ts=this.shootTargets(u);if(!ts.length)continue;const t=ag.shootTarget?ag.shootTarget(this,u,ts):ts[0];if(t)this.doShoot(u,t);}
  this.expire('phase');this.phase='charge';this.useAbilities('charge','pre');
- for(const u of this.live(p).slice()){if(u.destroyed)continue;if(this.inCombat(u)||u.noChargeT===tk(this)||this.fx(u,'noCharge',{}).has)continue;const ts=this.live(1-p);const t=ag.chargeTarget?ag.chargeTarget(this,u,ts):null;if(t)this.doCharge(u,t);}
+ for(const u of this.live(p).slice()){if(u.destroyed)continue;if(this.inCombat(u)||this.chargeLocked(u)||this.fx(u,'noCharge',{}).has)continue;const ts=this.live(1-p);let t=ag.chargeTarget?ag.chargeTarget(this,u,ts):null;if(t)this.doCharge(u,t);else if(u.models.length&&this.raceLoot&&this.raceLoot.p===p&&this.raceLoot.k===tk(this)&&this.relics.includes(this.raceLoot.r)&&(!ag.decide||ag.decide(this,'Race for the Loot: cargar a la reliquia',{owner:p,unit:u})))this.doCharge(u,this.relicAsTarget(this.raceLoot.r,p));}
  this.useAbilities('charge','post');this.expire('phase');this.phase='combat';this.useAbilities('combat');this.fightPhase();
- this.expire('phase');this.phase='end';this.emit('endTurn',{player:p});this.scoreTurn();if(this.twistAfter)this.twistAfter(p);this.objectives=this.objectives.filter(o=>!o.temp); // habilidades de 'End of Your/Any Turn' antes de puntuar (orden fijo; TODO: dejar elegir al jugador activo)
+ this.expire('phase');this.phase='end';this.useAbilities('end');this.emit('endTurn',{player:p});this.scoreTurn();if(this.twistAfter)this.twistAfter(p);this.objectives=this.objectives.filter(o=>!o.temp); // habilidades de 'End of Your/Any Turn' antes de puntuar (orden fijo; TODO: dejar elegir al jugador activo)
  for(const u of this.units){u.fx=u.fx.filter(f=>!(f.until==='turn'));}
 };
 P.deploy=function(order){ // order: lista de [unit,x,y] ya validada por el agente

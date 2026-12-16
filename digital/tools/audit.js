@@ -32,22 +32,32 @@ function hooks(g,c){
  const ovU=(u,kind)=>{if(!u||u.destroyed||u.reserve)return;for(const o of g.units){if(o===u||o.destroyed||o.reserve)continue;for(const m of u.models)for(const n of o.models)if(Math.hypot(m.x-n.x,m.y-n.y)<m.r+n.r-0.06){V('INV-OVERLAP-'+kind,`${u.name} solapa con ${o.name} tras ${kind}`,ctx());return;}}};
  for(const ev of ['moved','charged','afterFight','reinforced','shot'])g.on(ev,(gg,e)=>ovU(e&&(e.unit||e.att),ev));
  const rm=g.returnModels;g.returnModels=function(u,n){const r=rm.apply(this,arguments);ovU(u,'returnModels');return r;};
- g.on('charged',(gg,{unit})=>{const gap=Math.min(...g.live(1-unit.owner).map(e=>geom.unitGap(unit,e)));if(gap>0.5+0.05)V('INV-CHARGE',`${unit.name} acabó la carga a ${gap.toFixed(2)}" (>½")`,ctx());});
+ // INV-UNSTABLE (oráculo): tras un movimiento normal/run/retreat/carga ningún modelo acaba sobre un terrain feature inestable (Core Terrain: UNSTABLE); se recalcula a partir de las huellas, sin reutilizar unstableHit
+ g.on('moved',(gg,{unit,kind,from})=>{if(kind==='teleport')return;const U=[...(g.terrain||[]),...(g.extraTF||[]),...(g.icons||[]),...(g.relics||[]).filter(r=>r.name==='Battered Barricade')];
+  const was=m0=>(from||[]).some(f=>Math.abs(f.x-m0.x)<1e-6&&Math.abs(f.y-m0.y)<1e-6);
+  for(const m of unit.models)if(!was(m))for(const R of U){const dx=Math.max(R.x0-m.x,0,m.x-R.x1),dy=Math.max(R.y0-m.y,0,m.y-R.y1);if(Math.hypot(dx,dy)<m.r-1e-6)V('INV-UNSTABLE',`${unit.name} acabó un movimiento (${kind}) sobre terreno inestable`,ctx());}});
+ // INV-RELIC: reliquias colocadas dentro del tablero y sin tocar objetivos
+ g.on('relicPlaced',(gg,{relic})=>{for(const o of g.objectives){if(o.temp)continue;const dx=Math.max(relic.x0-o.x,0,o.x-relic.x1),dy=Math.max(relic.y0-o.y,0,o.y-relic.y1);if(Math.hypot(dx,dy)<=(o.r||2))V('INV-RELIC',`${relic.name} colocada tocando un objetivo`,ctx());}if(relic.x0<0||relic.x1>30||relic.y0<0||relic.y1>22)V('INV-RELIC',`${relic.name} fuera del tablero`,ctx());});
+ // INV-BARRICADE (oráculo): «Units wholly within 3" of this relic cannot be targeted by shooting attacks unless the attacking model is within their combat range»
+ g.on('attackDeclared',(gg,{att,tgt,mode})=>{if(mode!=='ranged')return;const b=(g.relics||[]).find(r=>r.name==='Battered Barricade');if(!b)return;
+  const gapR=m=>Math.max(0,Math.hypot(Math.max(b.x0-m.x,0,m.x-b.x1),Math.max(b.y0-m.y,0,m.y-b.y1))-m.r);
+  if(tgt.models.length&&tgt.models.every(m=>gapR(m)<=3)&&!att.models.some(m=>tgt.models.some(t=>Math.max(0,Math.hypot(m.x-t.x,m.y-t.y)-m.r-t.r)<=3)))V('INV-BARRICADE',`${att.name} disparó a ${tgt.name} protegida por Battered Barricade`,ctx());});
+ g.on('charged',(gg,{unit,target})=>{const gap=target&&target.pseudo?geom.unitGap(unit,target):Math.min(...g.live(1-unit.owner).map(e=>geom.unitGap(unit,e)));if(gap>0.5+0.05)V('INV-CHARGE',`${unit.name} acabó la carga a ${gap.toFixed(2)}" (>½")`,ctx());});
  g.on('moved',(gg,{unit,kind})=>{if((kind==='normal'||kind==='run')&&g.live(1-unit.owner).some(e=>geom.unitGap(unit,e)<=3-0.01&&!unit.flags.allowCombat))V('INV-MOVE-COMBAT',`${unit.name} acabó un movimiento ${kind} en combate`,ctx());});
  g.on('reinforced',(gg,{old,unit})=>{if(old.replacement)V('INV-REINF',`se reemplazó un reemplazo`,ctx());const alt=g.reinfAlt&&g.reinfAlt[unit.owner];if(!alt&&unit.models.some(m=>Math.min(m.x,m.y,30-m.x,22-m.y)-m.r>6.01))V('INV-REINF',`reemplazo a más de 6" del borde`,ctx());if(!alt&&!unit.models.every(m=>g.cfg.territory(unit.owner)({x:m.x,y:m.y})))V('INV-REINF',`reemplazo fuera del territorio propio`,ctx());});
  g.on('startTurn',()=>{ if(g.hand&&g.round===1&&g.turn===1){for(const p of [0,1])if(g.hand[p].length!==3&&g.deck[p].length>=3)V('INV-HAND',`J${p+1} debería tener 3 cartas en la ronda 1 (tiene ${g.hand[p].length})`,ctx());}});
  // VP: recalcular control de objetivos con números base (solo si no hay modificadores de control activos ni objetivos bloqueados)
  g.on('endTurn',()=>{check('end');});
  const sT=g.scoreTurn;g.scoreTurn=function(){
-  const vp0=this.vp.slice(),p=this.active;const noMods=!this.units.some(u=>u.fx.some(f=>f.k==='ctl'||f.k==='ctlMax'||f.k==='noContest'||f.k==='ignoreNegCtl'))&&!this.objectives.some(o=>o.lockRound===this.round);
+  const vp0=this.vp.slice(),p=this.active;const noMods=!this.units.some(u=>u.fx.some(f=>f.k==='ctl'||f.k==='ctlMax'||f.k==='noContest'||f.k==='ignoreNegCtl'))&&!this.objectives.some(o=>o.lockRound===this.round||(o.phantom&&o.phantom.round===this.round));
   const r=sT.call(this);
   const d=this.vp[p]-vp0[p];if(d<0)V('INV-VP',`VP negativos (${d})`,ctx());
   if(this._vpParts&&(this._vpParts.obj>3||this._vpParts.tact>3||this._vpParts.twist>7))V('INV-VP',`ganó ${d} PV en un turno (máx. esperado 3 objetivos + 3 tácticas + giro) ${JSON.stringify(this._vpParts)}`,ctx());
   if(this.vp[1-p]!==vp0[1-p])V('INV-VP',`el rival cambió de VP en mi puntuación`,ctx());
   if(noMods){ // control esperado: cada unidad disputa UN objetivo (el más cercano); control base; modelo sobre el círculo (radio 2") la disputa
    const sc=this.objectives.map(()=>[0,0]);const L=this.units.filter(u=>!u.destroyed&&!u.reserve&&u.models.length);
-   for(const u of L){let best=-1,bd=1e9;this.objectives.forEach((o,i)=>{if(u.models.some(m=>Math.hypot(m.x-o.x,m.y-o.y)-m.r<=2)){const c=this.centroid(u),dd=Math.hypot(c.x-o.x,c.y-o.y);if(dd<bd){bd=dd;best=i;}}});if(best<0)continue;
-    let s=0;for(const m of u.models)if(Math.hypot(m.x-this.objectives[best].x,m.y-this.objectives[best].y)-m.r<=2)s+=u.ctl;sc[best][u.owner]+=Math.max(1,s);}
+   for(const u of L){let best=-1,bd=1e9;this.objectives.forEach((o,i)=>{if(u.models.some(m=>Math.hypot(m.x-o.x,m.y-o.y)-m.r<=(o.r||2))){const c=this.centroid(u),dd=Math.hypot(c.x-o.x,c.y-o.y);if(dd<bd){bd=dd;best=i;}}});if(best<0)continue;
+    let s=0;for(const m of u.models)if(Math.hypot(m.x-this.objectives[best].x,m.y-this.objectives[best].y)-m.r<=(this.objectives[best].r||2))s+=u.ctl;sc[best][u.owner]+=Math.max(1,s);}
    this.objectives.forEach((o,i)=>{const exp=sc[i][0]>sc[i][1]?0:sc[i][1]>sc[i][0]?1:o.prevCtrl;if(sc[i][0]!==sc[i][1]&&o.ctrl!==exp)V('INV-CONTROL',`objetivo ${i}: control motor ${o.ctrl} vs esperado ${exp} (${sc[i]})`,ctx());});}
   return r;};
 }
@@ -61,9 +71,9 @@ function preBattle(g,c){
  const dep=g.deployUnits;g.deployUnits=function(){const r=dep.apply(this,arguments);chkDeploy(g,c,'trasDespliegue');return r;};
  g.on('startRound',()=>{if(g.round!==1)return;
   // (a la ronda 1 algunas habilidades —Magmic Tunnels, Flankin' Force— recolocan unidades en cualquier parte: no se vuelve a comprobar)
-  const Ts=g.terrain||[];if(Ts.length!==4)V('INV-TERRAIN',`terrenos colocados: ${Ts.length} (deben ser 4: 1 grande+1 pequeño por jugador)`,c.tag);
+  const Ts=g.terrain||[];if(Ts.length!==4)V('INV-TERRAIN',`terrenos colocados: ${Ts.length} (deben ser 4: 1 grande+1 pequeño por jugador) ${g.cfg.twist} ${g.cfg.mapName} own${g.cfg.terrOwner}`,c.tag);
   for(let i=0;i<Ts.length;i++)for(let j=i+1;j<Ts.length;j++){const a=Ts[i],b=Ts[j];const dx=Math.max(a.x0-b.x1,0,b.x0-a.x1),dy=Math.max(a.y0-b.y1,0,b.y0-a.y1);if(Math.hypot(dx,dy)<=6)V('INV-TERRAIN',`terrenos a ${Math.hypot(dx,dy).toFixed(1)}" (<6")`,c.tag);}
-  for(const t of Ts){if(t.y0<=3||t.y1>=19)V('INV-TERRAIN',`terreno a <=3" de un borde largo`,c.tag);for(const o of g.objectives){const dx=Math.max(t.x0-o.x,0,o.x-t.x1),dy=Math.max(t.y0-o.y,0,o.y-t.y1);if(Math.hypot(dx,dy)<=2)V('INV-TERRAIN',`terreno sobre un objetivo`,c.tag);}}
+  for(const t of Ts){if(t.y0<=3||t.y1>=19)V('INV-TERRAIN',`terreno a <=3" de un borde largo`,c.tag);for(const o of g.objectives){const dx=Math.max(t.x0-o.x,0,o.x-t.x1),dy=Math.max(t.y0-o.y,0,o.y-t.y1);if(Math.hypot(dx,dy)<=(o.r||2))V("INV-TERRAIN",`terreno sobre un objetivo (${JSON.stringify(t)} obj ${o.x},${o.y} r${o.r} ${g.cfg.twist})`,c.tag);}}
  });}
 const origEmitInit=T.Game.prototype.initCards;
 T.Game.prototype.initCards=function(cfg){origEmitInit.call(this,cfg);preBattle(this,cur);};

@@ -10,7 +10,7 @@ P.reinfSpot=function(p,u,n,ag){
   const ms=G.formation(n,u.r,pt.x,pt.y),t={models:ms};
   if(!ms.every(m=>m.x>=m.r&&m.y>=m.r&&m.x<=this.W-m.r&&m.y<=this.H-m.r))continue;
   if(f.some(e=>G.unitGap(t,e)<=3))continue; // no en combate (combat range 3")
-  if(this.overlapAny(u,ms))continue;
+  if(this.overlapAny(u,ms)||this.unstableHit(ms))continue;
   if(alt){const c=alt.from();if(!c||!ms.every(m=>c.models.some(mm=>Math.hypot(m.x-mm.x,m.y-mm.y)-m.r-mm.r<=alt.r)))continue;}
   else{if(!ms.every(m=>this.cfg.territory(p)({x:m.x,y:m.y})))continue;if(!ms.every(m=>edgeD(m)<=6))continue;}
   return ms;}

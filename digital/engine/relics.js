@@ -1,0 +1,167 @@
+'use strict';
+// Reliquias, Icon of Nulahmia, Crypt of Blood y terreno inestable (UNSTABLE).
+// Textos exactos tomados del mod (descripciones de los objetos) — ver AUDITORIA_FRASES.md.
+// Medidas de huella (ancho × fondo) y altura medidas sobre las mallas OBJ del mod (1 unidad TTS = 1").
+//  Inconspicuous Manhole 2.46×2.39 (h 0.31) · Ulguan Steel Caltrops 0.78×2.22 (h 0.37) · Crate of Aqua Ghyranis 1.70×1.31 (h 0.49)
+//  Barrel of Emberstone 2.05×1.61 (h 0.78) · Battered Barricade 4.94×0.93 (h 1.69) · Icon of Nulahmia 1.73×1.97 (h 4.93) · Crypt of Blood 4.61×2.03 (h 1.17)
+// UNSTABLE: «cannot be set up on or end any type of move on any part of this terrain feature that is more than 1" tall».
+//  Solo es efectivo en los elementos con partes de más de 1" (Barricade, Icon, Crypt y los terrenos grandes/pequeños); se aplica a toda la huella (aproximación: la altura por zonas de cada malla no se modela).
+const {Game}=require('./game.js');const G=require('./geom.js');const P=Game.prototype;
+const DEF={
+ 'Inconspicuous Manhole':{w:2.46,h:2.39,tall:0.31},
+ 'Ulguan Steel Caltrops':{w:2.22,h:0.78,tall:0.37},
+ 'Crate of Aqua Ghyranis':{w:1.70,h:1.31,tall:0.49},
+ 'Barrel of Emberstone':{w:2.05,h:1.61,tall:0.78},
+ 'Battered Barricade':{w:4.94,h:0.93,tall:1.69},
+ 'Relic':{w:1.5,h:1.5,tall:0.5}
+};
+const ICON={w:1.73,h:1.97,tall:4.93},CRYPT={w:4.61,h:2.03,tall:1.17};
+// distancia mínima del borde de un modelo (círculo) al rectángulo R (0 si se solapan)
+const rgap=(m,R)=>Math.max(0,Math.hypot(Math.max(R.x0-m.x,0,m.x-R.x1),Math.max(R.y0-m.y,0,m.y-R.y1))-m.r);
+const within=(u,R,d)=>u.models.some(m=>rgap(m,R)<=d+1e-9);
+const wholly=(u,R,d)=>u.models.length>0&&u.models.every(m=>rgap(m,R)<=d+1e-9);
+const rr=(a,b)=>Math.hypot(Math.max(a.x0-b.x1,0,b.x0-a.x1),Math.max(a.y0-b.y1,0,b.y0-a.y1)); // distancia entre rectángulos
+const mk=(name,d,x,y,rot)=>{const w=rot?d.h:d.w,h=rot?d.w:d.h;return{name,x,y,x0:x-w/2,x1:x+w/2,y0:y-h/2,y1:y+h/2,unstable:d.tall>1};};
+P.tfWithin=within;P.tfWholly=wholly;P.tfGap=rgap;
+// ---- elementos de terreno (terrain features) ----
+// todas las terrain features: terrenos de los jugadores + Crypt + Icon + reliquias
+P.features=function(){return [...(this.terrain||[]),...(this.extraTF||[]),...(this.icons||[]),...(this.relics||[])];};
+P.unstableRects=function(){return [...(this.terrain||[]),...(this.extraTF||[]),...(this.icons||[]),...(this.relics||[]).filter(r=>r.unstable)];};
+// ¿algún modelo de la lista queda sobre un elemento inestable? (set up / acabar un movimiento)
+P.unstableHit=function(models){const U=this.unstableRects();if(!U.length)return false;return models.some(m=>U.some(R=>rgap(m,R)<=0));};
+// Cada unidad disputa solo 1 terrain feature (Core 32.3): la más cercana dentro de 3" (empate: la primera de la lista)
+P.tfPick=function(u){let best=null,bd=1e9;for(const T of this.features()){let d=1e9;for(const m of u.models)d=Math.min(d,rgap(m,T));if(d<=3+1e-9&&d<bd-1e-9){bd=d;best=T;}}return best;};
+P.tfScore=function(T){const sc=[0,0];for(const u of this.live())if(this.fx(u,'noContest',{}).has?false:this.tfPick(u)===T)sc[u.owner]+=this.ctlOf(u);return sc;};
+P.tfCtl=function(T){const sc=this.tfScore(T);return sc[0]>sc[1]?0:sc[1]>sc[0]?1:-1;};
+// ---- reliquias: control y recuento ----
+P.relicCtrl=function(r){return this.tfCtl(r);};
+P.relicCount=function(p){return (this.relics||[]).filter(r=>this.relicCtrl(r)===p).length;};
+// ---- colocación ----
+// legalidad inferida de «Haunted Locus» (único texto con condiciones): no tocar un objetivo, >3" de otros terrain features y de todas las unidades.
+P.relicSpotOk=function(R,opt){
+ opt=opt||{};
+ if(R.x0<0||R.x1>this.W||R.y0<0||R.y1>this.H)return false;
+ for(const o of this.objectives){if(o.temp)continue;const dx=Math.max(R.x0-o.x,0,o.x-R.x1),dy=Math.max(R.y0-o.y,0,o.y-R.y1);if(Math.hypot(dx,dy)<=(o.r||2))return false;}
+ if(!opt.loose){for(const T of this.features())if(rr(R,T)<=3)return false;
+  for(const u of this.live())if(u.models.some(m=>rgap(m,R)<=3))return false;}
+ if(opt.terr!==undefined){const t=this.cfg.territory(opt.terr);if(![{x:R.x0,y:R.y0},{x:R.x1,y:R.y0},{x:R.x0,y:R.y1},{x:R.x1,y:R.y1}].every(t))return false;}
+ return true;};
+P.pickSpot=function(p,name,d,opt){
+ const ag=this.agents[p];let R=null;
+ for(let i=0;i<3000&&!R;i++){
+  const c=(ag.relicPoint&&i<1000)?ag.relicPoint(this,p,name,i):{x:this.rng.next()*this.W,y:this.rng.next()*this.H};
+  const cand=mk(name,d,c.x,c.y,this.rng.next()<0.5);if(this.relicSpotOk(cand,opt))R=cand;}
+ if(!R)for(let i=0;i<3000&&!R;i++){const cand=mk(name,d,this.rng.next()*this.W,this.rng.next()*this.H,this.rng.next()<0.5);if(this.relicSpotOk(cand,{...opt,loose:true}))R=cand;}
+ return R;};
+P.placeRelic=function(p,name,opt){
+ this.relics=this.relics||[];if(this.relics.some(r=>r.name===name))return null;
+ const d=DEF[name];if(!d)return null;const R=this.pickSpot(p,name,d,opt);if(!R)return null;
+ R.placedBy=p;R.terrOwner=this.cfg.territory(0)({x:R.x,y:R.y})?0:1;R.id=this.relics.length;this.relics.push(R);
+ this.say(`  J${p+1} coloca ${name} en (${R.x.toFixed(1)}, ${R.y.toFixed(1)})`);
+ if(this.humanSeats&&this.humanSeats.length)this.note('auto',{text:`J${p+1} coloca ${name}`});
+ this.emit('relicPlaced',{relic:R,owner:p});this.installRelic(R);return R;};
+// FOOL'S GOLD: «Remove the target from the battlefield, then set it up again more than 3" from all enemy units and more than 6" away from all other relics.»
+P.moveRelic=function(p,r){const ag=this.agents[p];const d={w:r.x1-r.x0,h:r.y1-r.y0};let R=null;
+ const ok=c=>{if(c.x0<0||c.x1>this.W||c.y0<0||c.y1>this.H)return false;
+  if(this.live(1-p).some(u=>u.models.some(m=>rgap(m,c)<=3)))return false;
+  if((this.relics||[]).some(o=>o!==r&&rr(c,o)<=6))return false;
+  if(this.live().some(u=>u.models.some(m=>rgap(m,c)<=0)))return false;
+  if(r.unstable&&false)return false;
+  for(const T of [...(this.terrain||[]),...(this.extraTF||[]),...(this.icons||[])])if(rr(c,T)<=0)return false;
+  return true;};
+ for(let i=0;i<3000&&!R;i++){const c=(ag.relicPoint&&i<1000)?ag.relicPoint(this,p,r.name,i):{x:this.rng.next()*this.W,y:this.rng.next()*this.H};const rot=this.rng.next()<0.5;
+  const w=rot?d.h:d.w,h=rot?d.w:d.h;const cand={x:c.x,y:c.y,x0:c.x-w/2,x1:c.x+w/2,y0:c.y-h/2,y1:c.y+h/2};if(ok(cand))R=cand;}
+ if(R){Object.assign(r,R);r.terrOwner=this.cfg.territory(0)({x:r.x,y:r.y})?0:1;this.say(`  Fool's Gold: ${r.name} se recoloca en (${r.x.toFixed(1)}, ${r.y.toFixed(1)})`);}};
+// RACE FOR THE LOOT: la reliquia se trata como una unidad enemiga a efectos de acabar un movimiento de carga a ½". Pseudo-unidad con círculos a lo largo de la huella.
+P.relicAsTarget=function(r,p){const w=r.x1-r.x0,h=r.y1-r.y0;const rad=Math.min(w,h)/2,L=Math.max(w,h);const n=Math.max(1,Math.ceil(L/(2*rad)));const models=[];
+ for(let i=0;i<n;i++){const t=n===1?0.5:i/(n-1);const off=(t-0.5)*(L-2*rad);models.push(w>=h?{x:r.x+off,y:r.y,r:rad}:{x:r.x,y:r.y+off,r:rad});}
+ return {pseudo:true,relic:r,name:r.name,owner:1-p,models,kw:[],fx:[],abil:[],weapons:[],destroyed:false,def:{},coh:0.5,n0:n,r:rad};};
+P.placeIcon=function(p){
+ this.icons=this.icons||[];const R=this.pickSpot(p,'Icon of Nulahmia',ICON,{});if(!R)return null;
+ R.unstable=true;R.cover=true;R.kind='icon';R.placedBy=p;this.icons.push(R);this.say(`  J${p+1} coloca el Icon of Nulahmia en (${R.x.toFixed(1)}, ${R.y.toFixed(1)})`);this.installIcon();return R;};
+P.setupCrypt=function(){ // Sand and Bone, errata abril 2026 (paso 4 pre-batalla): «if you are fighting on the Ossia realm battlefield, set up a Crypt of Blood terrain feature in the middle of the battlefield»
+ this.extraTF=this.extraTF||[];if(this.extraTF.some(t=>t.kind==='crypt'))return;
+ const R=mk('Crypt of Blood',CRYPT,this.W/2,this.H/2,false);R.unstable=true;R.cover=true;R.kind='crypt';this.extraTF.push(R);};
+// UNSTABLE al colocar una unidad (set up): si el punto elegido cae sobre terreno inestable, se desplaza al hueco legal más cercano (los generadores de posiciones de las habilidades no conocen este terreno).
+const op=P.place;
+P.place=function(u,x,y,cols){op.call(this,u,x,y,cols);
+ if(!this.unstableHit||!this.unstableHit(u.models))return;
+ const n=u.models.length||u.n0,saved=u.models;
+ for(let rad=0.5;rad<=14;rad+=0.5)for(let k=0;k<Math.max(8,Math.round(rad*8));k++){const a=2*Math.PI*k/Math.max(8,Math.round(rad*8));
+  const ms=G.formation(n,u.r,x+Math.cos(a)*rad,y+Math.sin(a)*rad,cols);
+  if(this.inBoard(ms)&&!this.unstableHit(ms)&&!this.overlapAny(u,ms)){u.models=ms;return;}}
+ u.models=saved;};
+// Carreteras (Shattered Crossroads): dos franjas en cruz que pasan por el centro de la junction, giradas ≈14,5° (medido sobre la imagen del tablero). Anchura estimada 4". INFERIDO.
+P.onRoads=function(u){if(!this.cfg.board||!this.cfg.board.roads)return false;const th=-14.5*Math.PI/180,c=Math.cos(th),s=Math.sin(th),cx=15,cy=11.1,hw=2;
+ return u.models.length>0&&u.models.every(m=>{const dx=m.x-cx,dy=m.y-cy;const a=dx*c+dy*s,b=-dx*s+dy*c;return Math.abs(a)+0>=0&&(Math.abs(b)+m.r<=hw||Math.abs(a)+m.r<=hw);});};
+// ---- habilidades ----
+const live=(g,p)=>g.live(p);
+const abil=(g,p,a)=>{g.abilities=g.abilities||[[],[]];g.abilities[p].push(a);};
+const relicOf=(g,n)=>(g.relics||[]).find(r=>r.name===n);
+const tkey=g=>g.round*10+g.turn;
+P.installRelic=function(R){
+ const g=this;
+ if(R.name==='Inconspicuous Manhole')for(const p of [0,1])abil(g,p,{name:'Inconspicuous Manhole',phase:'movement',who:'own',oncePerTurnArmy:true,
+  can:()=>{const r=relicOf(g,R.name);return !!r&&live(g,p).some(u=>wholly(u,r,3))&&!g.noRelic;},
+  run(ag){const r=relicOf(g,R.name);const l=live(g,p).filter(u=>wholly(u,r,3));if(!l.length)return;
+   const u=ag.pickUnits?ag.pickUnits(g,p,l,1,'Inconspicuous Manhole')[0]:l[0];
+   // «Remove the target from the battlefield and set it up again wholly within friendly territory and more than 6" from all enemy units.»
+   const old=u.models;const terr=g.cfg.territory(p);const foes=g.live(1-p);
+   const ok=ms=>g.inBoard(ms)&&ms.every(m=>terr({x:m.x,y:m.y}))&&!g.overlapAny(u,ms)&&!g.unstableHit(ms)&&!foes.some(e=>G.unitGap({models:ms},e)<=6);
+   const cols=[0,Math.ceil(Math.sqrt(u.n0)*1.8),Math.ceil(u.n0/2),u.n0];let done=false;
+   for(let i=0;i<2000&&!done;i++){const pt=ag.deployPoint?ag.deployPoint(g,u,i):{x:g.rng.next()*g.W,y:g.rng.next()*g.H};
+    for(const c of cols){const ms=G.formation(u.models.length,u.r,pt.x,pt.y,c);if(ok(ms)){u.models=ms;done=true;break;}}}
+   if(!done)u.models=old;else{u.movedTurn=tkey(g);g.emit('moved',{unit:u,from:old.map(m=>({...m})),kind:'teleport'});}}});
+ if(R.name==='Ulguan Steel Caltrops')for(const p of [0,1])abil(g,p,{name:'Ulguan Steel Caltrops',phase:'combat',who:'own',oncePerTurnArmy:true,trait:true,
+  can:()=>{const r=relicOf(g,R.name);return !!r&&g.live().some(u=>u.chargedTurn===tkey(g)&&within(u,r,3));},
+  run(){const r=relicOf(g,R.name);const ts=g.live().filter(u=>u.chargedTurn===tkey(g)&&within(u,r,3));
+   for(const u of ts){const d=g.rng.d3();if(d>=2)g.mortal(u,d,null);}}});
+ if(R.name==='Barrel of Emberstone')for(const p of [0,1])abil(g,p,{name:'Barrel of Emberstone',phase:'hero',who:'own',oncePerTurnArmy:true,
+  can:()=>{const r=relicOf(g,R.name);return !!r&&live(g,p).some(u=>within(u,r,3));},
+  run(ag){const r=relicOf(g,R.name);const l=live(g,p).filter(u=>within(u,r,3));if(!l.length)return;
+   const u=ag.pickUnits?ag.pickUnits(g,p,l,1,'Barrel of Emberstone')[0]:l[0];g.addFx(u,{k:'wound',v:1,until:'turn'});}});
+};
+// Crate of Aqua Ghyranis (pasiva): WARD (5+) para unidades wholly within 6" — se integra en wardOf. Battered Barricade (pasiva): ver shootTargets.
+const ow=P.wardOf;
+P.wardOf=function(t){let e=ow.call(this,t);const c=(this.relics||[]).find(r=>r.name==='Crate of Aqua Ghyranis');if(c&&wholly(t,c,6))e=e===null?5:Math.min(e,5);return e;};
+// Battered Barricade: «Units wholly within 3" of this relic cannot be targeted by shooting attacks unless the attacking model is within their combat range.»
+P.barricadeBlocks=function(att,tgt){const b=(this.relics||[]).find(r=>r.name==='Battered Barricade');if(!b||!wholly(tgt,b,3))return false;
+ // el atacante debe tener un modelo dentro del combat range (3") de la unidad objetivo
+ return !att.models.some(m=>tgt.models.some(t=>Math.max(0,Math.hypot(m.x-t.x,m.y-t.y)-m.r-t.r)<=3));};
+P.installIcon=function(){
+ const g=this;if(g._iconInstalled)return;g._iconInstalled=true;
+ // INSPIRING — Veiled Promises (Once Per Turn (Army), End of Any Turn)
+ for(const p of [0,1])abil(g,p,{name:'Veiled Promises',phase:'end',who:'any',oncePerTurnArmy:true,
+  can:()=>(g.icons||[]).length>0&&live(g,p).some(u=>(g.icons||[]).some(I=>within(u,I,6))),
+  run(ag){const l=live(g,p).filter(u=>g.icons.some(I=>within(u,I,6)));if(!l.length)return;
+   const u=ag.pickUnits?ag.pickUnits(g,p,l,1,'Veiled Promises')[0]:l[0];
+   const r=g.roll(p,'veiled')+(g.isUnderdog&&g.isUnderdog(p)?1:0);
+   g.addFx(u,{k:'ctl',v:r>=4?3:-3,until:'turn'});g.say(`  Veiled Promises (J${p+1}): tirada ${r} → control ${r>=4?'+3':'-3'} para ${u.name}`);}});
+};
+P.installCrypt=function(){
+ const g=this;if(g._cryptInstalled)return;g._cryptInstalled=true;
+ // UNHOLY — Unholy Draught (Once Per Turn (Army), Any Combat Phase)
+ for(const p of [0,1])abil(g,p,{name:'Unholy Draught',phase:'combat',who:'any',oncePerTurnArmy:true,
+  can:()=>(g.extraTF||[]).some(T=>T.kind==='crypt')&&live(g,p).some(u=>(g.extraTF||[]).some(T=>T.kind==='crypt'&&within(u,T,6))),
+  run(ag){const l=live(g,p).filter(u=>g.extraTF.some(T=>T.kind==='crypt'&&within(u,T,6)));if(!l.length)return;
+   const u=ag.pickUnits?ag.pickUnits(g,p,l,1,'Unholy Draught')[0]:l[0];
+   const r=g.roll(p,'draught')+(g.isUnderdog&&g.isUnderdog(p)?1:0);
+   if(r>=4)g.addFx(u,{k:'hit',v:1,until:'turn',cond:c=>c.w&&c.w.k==='melee'});else g.mortal(u,g.rng.d3(),null);}});
+};
+// Cover del Icon / Crypt: se evalúa en cover() (terrain.js) a través de extraTF/icons
+// ---- inicialización ----
+P.initRelics=function(cfg){
+ this.relics=[];this.icons=[];this.extraTF=this.extraTF||[];
+ // Battleplan Sand and Bone (errata abril 2026): Crypt of Blood en el centro si el campo es Ossia (se monta al inicio del primer round, antes del twist)
+ this.on('startRound',()=>{if(this.round!==1)return;
+  if(this.extraTF.some(t=>t.kind==='crypt'))this.installCrypt();
+  // Battleplan City of Ash: los textos de «We'll Have That!» («the relic that was placed in enemy territory at the start of the battle») y de las tácticas con «a relic»
+  // indican reliquias colocadas al inicio de la batalla. La hoja del battleplan no está en los textos disponibles: se coloca 1 reliquia genérica por jugador
+  // wholly en su propio territorio (el defensor primero). INFERIDO — ver AUDITORIA_FRASES.md.
+  if((cfg&&cfg.twist)==='Shattered Crossroads'||(cfg&&cfg.twist)==='Ashen Bastion'){
+   const def=this.cfg.defender!==undefined?this.cfg.defender:0;
+   for(const p of [def,1-def]){this.relics=this.relics||[];const key='Relic'+p;const d={...DEF.Relic};const R=this.pickSpot(p,'Relic',d,{terr:p});
+    if(R){R.name='Relic';R.startRelic=true;R.startOwner=p;R.id=this.relics.length;R.placedBy=p;this.relics.push(R);this.say(`  Reliquia inicial de J${p+1} en (${R.x.toFixed(1)}, ${R.y.toFixed(1)})`);}}}
+ },-5);
+};
+module.exports={DEF,ICON,CRYPT,mk,rgap,within,wholly};

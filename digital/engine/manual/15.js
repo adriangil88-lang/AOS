@@ -41,7 +41,7 @@ module.exports=function install(g,owner){
  for(const u of mine().filter(x=>x.name==='Slickblade Seekers'))g.addFx(u,{k:'rerollCharge',flag:true,until:'battle'});
  // Slaughter at Any Cost — Enemy Shooting Phase, Declare: "This unit can use this ability if any damage points were allocated to it this turn." Effect: "This unit can use the 'Normal Move' ability as if it were your movement phase."
  g.on('damaged',(gg,{unit})=>{if(unit.owner===owner)unit._dmgT=tk();});
- g.unitAbilities['Slaangor Fiendbloods:Slaughter at Any Cost']={phase:'shooting',who:'enemy',can:(u)=>u._dmgT===tk(),run(ag,u){if(u._dmgT!==tk())return;const a=ag.moveOrder?ag.moveOrder(g,u):{dest:g.centroid(u)};g.doMove(u,'normal',a.dest);}};
+ g.unitAbilities['Slaangor Fiendbloods:Slaughter at Any Cost']={phase:'shooting',who:'enemy',can:(u)=>u._dmgT===tk(),run(ag,u){if(u._dmgT!==tk())return;const a=ag.moveOrder?ag.moveOrder(g,u):null;g.doMove(u,'normal',a&&a.dest?a.dest:g.centroid(u));}};
  // Light-footed Killers — Passive: "This unit can use SHOOT abilities even if it used a RUN ability in the same turn."
  for(const u of mine().filter(x=>x.name==='Blissbarb Archers'))g.addFx(u,{k:'runThenShoot',flag:true,until:'battle'});
 };

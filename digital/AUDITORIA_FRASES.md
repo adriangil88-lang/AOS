@@ -95,3 +95,32 @@ Fuentes: libro (reglas/pNN.txt), FAQ/errata abril 2026 (mandan sobre el libro), 
 ## Twists (revisión final)
 - Implementadas con datos reales de terreno: SECURED SUPPLY LINES (control de terrain feature según Core 32.3 + FAQ: control score de unidades a ≤3", empate = nadie, no persiste; ward 5+ del underdog) y EQUIVALENT ESCALADES (gran terreno en territorio enemigo). Sin implementar el objeto "Barrel of Emberstone" (efecto no incluido en el texto disponible).
 - SIN EFECTO por falta de datos del mapa (reliquias, objetos colocables, carreteras, icono): TAKE THE LAND, DARKENED SKIES, HAUNTED LOCUS, CRUX POINT, STOCKPILING DRIVE, RAPID MANOEUVRES, CURSED TREASURE, WE'LL HAVE THAT! y las tácticas/comandos con reliquias (COMB THE AREA, TAKE WHAT'S THEIRS, MATERIAL GAINS, RIGGED EXPLOSIONS, RACE FOR THE LOOT, FOOL'S GOLD, COVETOUS FRENZY, MOTIVATED BY GREED, PROTECT THE LOOT). Las reglas de reliquias no están en el reglamento Core/Spearhead: están en las cartas de mapa del mod (imágenes).
+
+## Motor exacto: mapas por tablero, reliquias, Icon, Crypt, Unstable (UI v025)
+Petición del usuario: «todo exacto frase a frase al 100 %; haz los cambios necesarios en el motor».
+
+### Datos medidos / textos exactos (fuente: mod `mod.json`, imágenes de tablero, mallas OBJ, libro p.52)
+- **Objetivos por tablero** (`data_maps.json › boards`): Aqshy, Ghyran, Ossia, Dolorum, Shattered Crossroads, Ashen Bastion; coordenadas medidas sobre las imágenes 9000×6720 (300 px/in) escaladas a 30×22; **radio propio por objetivo** (6.0: «el objetivo es todo el círculo»; disco completo medido: 3,0" F&J, 2,45" Ossia/Dolorum, 3,4" centro Dolorum/junction, 1,9" paneles SC, 2,1" AB). Antes: radio 2 y una sola lista de coordenadas estimadas.
+- Nombres Fire and Jade por emblema del libro p.52 (Dracothion = centro; Ignax = fénix; Behemat = calavera; Vulcatrix = dragón; Nagendra = serpiente).
+- Reliquias (textos exactos del mod): Inconspicuous Manhole, Ulguan Steel Caltrops, Crate of Aqua Ghyranis, Barrel of Emberstone, Battered Barricade; Icon of Nulahmia (Cover, Inspiring/Veiled Promises, Unstable); Crypt of Blood (Unholy Draught, Cover, Unstable). Huellas y alturas medidas en las mallas del mod.
+- Errata abril 2026 Sand and Bone: «si el campo es Ossia, Crypt of Blood en el centro» → `setupCrypt` (antes de colocar el terreno).
+
+### Implementado (engine/relics.js + twists/commands/turn)
+- Reliquias con huella, colocación (agente / popup `relicPoint` en humanos), control como terrain feature (Core 32.3: **cada unidad disputa solo 1 terrain feature**, la más cercana ≤3"), `relicCount`.
+- Habilidades: Manhole (teleport a territorio propio, >6" de enemigos), Caltrops (obligatoria, D3 mortal a 2+ a unidades que cargaron), Crate (ward 5+ wholly 6"), Barrel (+1 herir), Barricade (no objetivo de disparo wholly 3" salvo atacante a ≤3"), Veiled Promises, Unholy Draught.
+- Twists nuevos: TAKE THE LAND, DARKENED SKIES (unidad ficticia control 1), HAUNTED LOCUS, CRUX POINT, STOCKPILING DRIVE, CURSED TREASURE, WE'LL HAVE THAT!, RAPID MANOEUVRES; y las cláusulas de colocación que faltaban en GOT YOUR BACK (Crate), EQUIVALENT ESCALADES (Barrel), ASSASSINATE (Manhole).
+- Commands de City of Ash con reliquias: RIGGED EXPLOSIONS, MOTIVATED BY GREED, COVETOUS FRENZY, RACE FOR THE LOOT (la reliquia cuenta como objetivo de carga a ½"), FOOL'S GOLD. Tácticas COMB THE AREA, TAKE WHAT'S THEIRS, MATERIAL GAINS, PROTECT THE LOOT ya evaluables (g.relics existe).
+- **UNSTABLE** aplicado a movimiento normal/run/retreat/carga, despliegue, refuerzos, devolver modelos, colocación genérica (`place`).
+- **Fallo encontrado y corregido**: las habilidades con `phase:'end'` (End of Your/Any Turn; 9 ejércitos + Veiled Promises) **nunca se ejecutaban** (faltaba `useAbilities('end')`). Ahora se ejecutan antes de puntuar.
+- Fallo corregido: los twists cuyo nombre lleva paréntesis (Survivor's Grief «con errata…») no se encontraban en la tabla → sin efecto. Ahora normalizado.
+- Fallo corregido: Slaangor «Slaughter at Any Cost» (dest indefinido → excepción).
+- Colocación de terreno: 800 reintentos (el mapa diagonal de Ossia con Crypt solo cabe en ~4 % de los intentos).
+- Oráculo (`tools/audit.js`): radios de objetivo, INV-UNSTABLE, INV-RELIC, INV-BARRICADE, carga contra reliquia.
+
+### Lo que NO se puede dar por exacto con los archivos disponibles (INFERIDO, documentado)
+1. **Hoja del battleplan City of Ash / mapas de despliegue de Sand and Bone y City of Ash**: no está en ningún texto. Se usan los mismos territorios horizontal/diagonal; reliquia inicial genérica (1 por jugador, wholly en su territorio) para «the relic placed in enemy territory at the start of the battle».
+2. **Reglas de colocación de reliquias**: no hay texto; se copian las condiciones de Haunted Locus (>3" de terrain features y unidades, sin tocar objetivo).
+3. **Nombres de objetivos Sand and Bone / City of Ash** (Dais of Blood, Dais of the Necropolis, Ghal Maraz, Twin-Tailed Comet): asignados por emblema (marcados `nameInferred`).
+4. **Carreteras de Shattered Crossroads**: dos franjas de 4" giradas 14,5° (medidas a ojo sobre la imagen).
+5. **Altura por zonas** de las mallas: Unstable se aplica a toda la huella del elemento.
+6. Las decisiones de colocación de reliquias por la IA son aleatorias (aún sin autoaprendizaje).

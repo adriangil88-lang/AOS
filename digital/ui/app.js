@@ -29,7 +29,8 @@ function drawFrame(f,o){lastF=f;ov=o||null;if(is3){$('st').textContent=`R${f.rou
   if(ov&&ov.zone){const seat=ov.seat!==undefined?ov.seat:0;draw(mp[seat],'#f0a24b30');}}
  cx.strokeStyle='#e9c46a';cx.strokeRect(ox,oy,bw*sc,bh*sc);
  for(const t of f.terrain){const [x1,y1]=P(t.x0,t.y0),[x2,y2]=P(t.x1,t.y1);cx.fillStyle=t.large?'#5b4a3a':'#6f6a45';cx.fillRect(Math.min(x1,x2),Math.min(y1,y2),Math.abs(x2-x1),Math.abs(y2-y1));}
- for(const o of f.obj){const [x,y]=P(o.x,o.y);cx.beginPath();cx.arc(x,y,2*sc,0,7);cx.fillStyle=o.ctrl===0?'#3b82f655':o.ctrl===1?'#ef444455':'#ffffff22';cx.fill();cx.strokeStyle='#fff8';cx.stroke();}
+ for(const t of (f.extra||[])){const [x1,y1]=P(t.x0,t.y0),[x2,y2]=P(t.x1,t.y1);cx.fillStyle=t.kind==='crypt'?'#6a3c5a':t.kind==='icon'?'#4a6a8a':'#c8a24a';cx.fillRect(Math.min(x1,x2),Math.min(y1,y2),Math.abs(x2-x1),Math.abs(y2-y1));cx.strokeStyle='#fff9';cx.strokeRect(Math.min(x1,x2),Math.min(y1,y2),Math.abs(x2-x1),Math.abs(y2-y1));cx.fillStyle='#fff';cx.font='10px sans-serif';cx.fillText(t.name||'',Math.min(x1,x2),Math.min(y1,y2)-2);}
+ for(const o of f.obj){const [x,y]=P(o.x,o.y);cx.beginPath();cx.arc(x,y,(o.r||2)*sc,0,7);cx.fillStyle=o.ctrl===0?'#3b82f655':o.ctrl===1?'#ef444455':'#ffffff22';cx.fill();cx.strokeStyle='#fff8';cx.stroke();}
  for(const u of f.units){const hl=ov&&ov.hl&&(ov.hl.includes?ov.hl.includes(u.id):ov.hl===u.id);cx.fillStyle=u.o?'#ef4444':'#3b82f6';for(const m of u.m){const [x,y]=P(m[0],m[1]);cx.beginPath();cx.arc(x,y,m[2]*sc,0,7);cx.fill();cx.strokeStyle=hl?'#fff':u.gen?'#fde047':'#0008';cx.lineWidth=hl?3:u.gen?2:1;cx.stroke();}}
  cx.lineWidth=1;$('st').textContent=`R${f.round} T${f.turn} · ${f.label} · PV ${f.vp[0]}–${f.vp[1]}`;}
 cv.addEventListener('pointerdown',e=>{if(!H||!H.tap||!L)return;const r=cv.getBoundingClientRect();const p=L.inv(e.clientX-r.left,e.clientY-r.top);const cb=H.tap;H.tap=null;$('hint').style.display='none';cb(p);});
