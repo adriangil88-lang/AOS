@@ -242,5 +242,42 @@
    ]
   }
  ],
- "errata": "Abril 2026 aplicada"
+ "errata": "Abril 2026 aplicada",
+ "tables": {
+  "Eye of the Gods": {
+   "source": "LuckyGoat pg38 (leída de la imagen)",
+   "rows": [
+    [
+     1,
+     "Snubbed by the Gods",
+     "No effect."
+    ],
+    [
+     2,
+     "Ward of Tzeentch",
+     "This unit has WARD (6+)."
+    ],
+    [
+     3,
+     "Grace of Slaanesh",
+     "Add 1 to run rolls for this unit."
+    ],
+    [
+     4,
+     "Blessing of Nurgle",
+     "Subtract 1 from wound rolls for attacks that target this unit."
+    ],
+    [
+     5,
+     "Fury of Khorne",
+     "Add 1 to the Rend characteristic of this unit's melee weapons."
+    ],
+    [
+     6,
+     "Champion of Chaos",
+     "Pick any ability from the table."
+    ]
+   ]
+  }
+ }
 }
