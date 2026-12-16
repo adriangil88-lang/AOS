@@ -59,7 +59,7 @@ P.shootTargets=function(u){
  const inC=this.inCombat(u);
  return this.live(1-u.owner).filter(e=>{
   const rw=u.weapons.filter(w=>w.k==='ranged');if(!rw.length)return false;
-  if(inC&&!rw.some(w=>this.hasAb(w,'Shoot in Combat'))&&!this.fx(u,'shootInCombat',{}).has)return false;if(this.fx(e,'noShootTarget',{att:u}).has)return false;
+  if(inC&&!rw.some(w=>this.hasAb(w,'Shoot in Combat'))&&!this.fx(u,'shootInCombat',{}).has)return false;if(this.fx(e,'noShootTarget',{att:u}).has||this.oaBlocked(u,e))return false;
   if(!this.visible(u,e))return false;
   if(inC&&!this.enemiesInCombat(u).includes(e))return false;
   const maxr=Math.max(...rw.map(w=>(parseInt(w.rng)||0)+this.fx(u,'range',{w}).sum));
@@ -72,7 +72,7 @@ P.doShoot=function(u,t){
 P.canFight=function(u){return !u.destroyed&&!u.reserve&&!u.fought&&(this.inCombat(u)||u.chargedTurn===tk(this));};
 P.doFight=function(u){
  u.fought=true;this.emit('startFight',{unit:u});this.emit('fought',{unit:u});this.pileIn(u);
- const tg=this.enemiesInCombat(u);if(!tg.length)return;
+ const tg=this.enemiesInCombat(u).filter(e=>!this.oaBlocked(u,e));if(!tg.length)return;
  // todos los ataques melee: reparto simple — el agente elige objetivos; aquí todo al elegido por agente
  const ag=this.agents[u.owner];let t=ag.fightTarget?ag.fightTarget(this,u,tg):tg[0];if(u._forceTarget&&tg.includes(u._forceTarget)&&u._forceTurn===this.round*10+this.turn)t=u._forceTarget;
  const pool=this.attack(u,t,'melee');const r=this.applyDamage(t,pool,u);

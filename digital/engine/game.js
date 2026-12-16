@@ -29,6 +29,7 @@ class Game{
  // ---------- distancias / combate ----------
  visible(A,B,ignoreTerrain){ // línea recta entre modelos; terrenos obscuring bloquean salvo que A tenga FLY... (simplificado a rectángulos)
   for(const a of A.models)for(const b of B.models){let ok=true;if(B.fx&&B.fx.some(f=>f.k==='cloak')&&Math.hypot(a.x-b.x,a.y-b.y)-a.r-b.r>12)continue;if(!ignoreTerrain)for(const T of this.terrain){if(T.obscuring&&G.segHitsRect(a,b,T)&&!A.kw.includes('FLY')){ok=false;break;}}if(ok)return true;}return false;}
+ oaBlocked(att,tgt){if(!this.fx(tgt,'oneAttacker',{}).has)return false;const k=this.round*10+this.turn+'.'+this.phase;return !!(tgt._oa&&tgt._oa.k===k&&tgt._oa.u!==att);}
  inCombatRange(A,B){return G.within(A,B,3);}
  enemiesInCombat(u){return this.live(1-u.owner).filter(e=>this.inCombatRange(u,e)&&this.visible(u,e,true)&&this.visible(e,u,true));}
  inCombat(u){return this.enemiesInCombat(u).length>0;}
@@ -41,7 +42,7 @@ class Game{
  hasAb(w,name){return this.weaponAbils(w).some(a=>a.toLowerCase().startsWith(name.toLowerCase()));}
  // resuelve ataques de una unidad contra una unidad objetivo. mode:'melee'|'ranged'. Devuelve puntos de daño (pool) antes de wards.
  attack(att,tgt,mode,opts={}){
-  let pool=0;const rng=this.rng;const ctxBase={att,tgt,mode};
+  let pool=0;const rng=this.rng;const ctxBase={att,tgt,mode};if(this.fx(tgt,'oneAttacker',{}).has){const k=this.round*10+this.turn+'.'+this.phase;if(!tgt._oa||tgt._oa.k!==k)tgt._oa={k,u:att};}
   let ws=att.weapons.filter(w=>w.k===mode);
   {const groups={};for(const w of ws){const i=w.n.indexOf(': ');if(i>0)(groups[w.n.slice(0,i)]=groups[w.n.slice(0,i)]||[]).push(w);}
    for(const gname in groups){if(groups[gname].length<2)continue;let opts=groups[gname].map(w=>w.n);this.emit('chooseProfile',{unit:att,mode,group:gname,options:opts,target:tgt});if(!opts.length)opts=groups[gname].map(w=>w.n);
