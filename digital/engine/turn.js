@@ -32,7 +32,7 @@ P.doMove=function(u,kind,dest){
  const d=this.translate(u,dest,max,rule);u.movedTurn=tk(this);this.say(`  ${u.name} J${u.owner+1} ${kind} ${d.toFixed(1)}"`);return d>0;};
 P.doCharge=function(u,target){
  if(this.inCombat(u)||u.ranTurn===tk(this))return false;
- const r=this.rng.nd6(2)+this.fx(u,'charge',{}).sum;
+ const xd=this.fx(u,'chargeDice',{target}).sum;const r=this.rng.nd6(2+Math.min(1,xd))+this.fx(u,'charge',{}).sum;if(xd>0)u._mustQuarry=target;
  // par de modelos más cercano (unidad cargadora / objetivo)
  let best=null;for(const a of u.models)for(const b of target.models){const g=G.gap(a,b);if(!best||g<best.g)best={a,b,g};}
  const need=best.g-0.3; // acabar a ≤½" (queda 0,3")
@@ -68,7 +68,7 @@ P.doShoot=function(u,t){
 // ---------- combate ----------
 P.canFight=function(u){return !u.destroyed&&!u.reserve&&!u.fought&&(this.inCombat(u)||u.chargedTurn===tk(this));};
 P.doFight=function(u){
- u.fought=true;this.emit('fought',{unit:u});this.pileIn(u);
+ u.fought=true;this.emit('startFight',{unit:u});this.emit('fought',{unit:u});this.pileIn(u);
  const tg=this.enemiesInCombat(u);if(!tg.length)return;
  // todos los ataques melee: reparto simple — el agente elige objetivos; aquí todo al elegido por agente
  const ag=this.agents[u.owner];const t=ag.fightTarget?ag.fightTarget(this,u,tg):tg[0];
@@ -120,7 +120,7 @@ P.runTurn=function(p){
  this.expire('phase');this.phase='charge';
  for(const u of this.live(p).slice()){if(u.destroyed)continue;if(this.inCombat(u)||u.ranTurn===tk(this))continue;const ts=this.live(1-p);const t=ag.chargeTarget?ag.chargeTarget(this,u,ts):null;if(t)this.doCharge(u,t);}
  this.expire('phase');this.phase='combat';this.fightPhase();
- this.expire('phase');this.phase='end';this.scoreTurn();
+ this.expire('phase');this.phase='end';this.scoreTurn();this.emit('endTurn',{player:p});
  for(const u of this.units){u.fx=u.fx.filter(f=>!(f.until==='turn'));}
 };
 P.deploy=function(order){ // order: lista de [unit,x,y] ya validada por el agente
@@ -129,7 +129,7 @@ P.runBattle=function(){
  this.units.forEach(u=>{if(!u.models.length&&!u.reserve)u.destroyed=false;});
  this.updateControl();
  for(this.round=1;this.round<=4&&!this.over;this.round++){
-  this.say(`===== RONDA ${this.round} =====`);
+  this.say(`===== RONDA ${this.round} =====`);this.emit('startRound',{round:this.round});
   // priority roll (ronda 1: el atacante decide)
   if(this.round===1)this.firstPlayer=this.cfg.attackerFirst?this.cfg.attacker:1-this.cfg.attacker;
   else{let a,b;do{a=this.rng.d6();b=this.rng.d6();}while(a===b);const w=a>b?0:1;this.firstPlayer=this.agents[w].goFirst?(this.agents[w].goFirst(this)?w:1-w):w;}

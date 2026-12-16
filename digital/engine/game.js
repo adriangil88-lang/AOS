@@ -62,7 +62,7 @@ class Game{
      if(this.cover(att,tgt,mode))hmod-=1;
      if(tgt.guardedHero&&mode==='ranged')hmod-=1;
      hmod=Math.max(-1,Math.min(1,hmod));
-     const critHit=hr===6||(att.fx.some(f=>f.k==='crit5')&&hr>=5);
+     const critHit=hr===6||(att.fx.some(f=>f.k==='crit5'&&(!f.cond||f.cond(ctx,this)))&&hr>=5);
      const hit=(hr!==1)&&(hr+hmod>=hitNeed||critHit&&hr+hmod>=hitNeed);
      if(critHit&&critMortal){const d=this.dmgVal(att,tgt,w,mode,ctx);pool+=d;continue;}
      if(!hit)continue;
@@ -90,7 +90,7 @@ class Game{
   if(pool<=0)return{dealt:0,slain:0};
   const ward=this.wardOf(tgt);let p=pool;
   if(ward){let k=0;for(let i=0;i<pool;i++){if(this.rng.d6()>=ward)k++;}p=pool-k;}
-  tgt.dmg+=p;let slain=0;
+  tgt.dmg+=p;let slain=0;if(p>0&&this.emit)this.emit('damaged',{unit:tgt,src,n:p});
   while(tgt.dmg>=tgt.hp&&tgt.models.length>0){tgt.dmg-=tgt.hp;this.removeModel(tgt);slain++;if(this.emit)this.emit('modelSlain',{unit:tgt,src});}
   if(tgt.models.length===0)this.destroy(tgt,src);
   if(src!==undefined)this.stats.dmg[src.owner]+=p;
