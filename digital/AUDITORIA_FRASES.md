@@ -386,3 +386,9 @@ Con 0/1/2/3 DPP: ward null/6+/5+/5+ y «ignorar el primer punto de daño de cada
 - Mutaciones detectadas: 4+→3+, D3→D6, conjuro 7+→6+, límite de 6 dados, valor del dado, D3→D6, 2+→3+, «completamente»→«alguno». Corruption of the Land: el cambio 3"→6" solo se detecta si se aplica a la vez en la lista de terrenos candidatos y en el reparto del daño (mutaciones por separado son equivalentes).
 - Ayuda de la sonda corregida: `slain` ya no recoloca la unidad (conservaba mal las posiciones).
 - No cubierto: Gale Force, Storm Brewing, Great Snarlin' Howl (arma Companion), Consecrate the Land, Gardener of Nurgle, Ironweld Discipline, Cycle of Corruption, Flask of Stonehorn Blood, Blood Rites, Savagery Upon Savagery, llegadas desde reserva.
+
+## v075 — Objetivos consagrado / desecrado (+9; total bloque T = 119)
+- Nuevas: Consecrate the Land (objetivo controlado y no disputado, 3+ ⇒ consagrado; WARD 6+ solo mientras se dispute un objetivo consagrado propio) y Gardener of Nurgle (general disputando objetivo sin enemigos, 3+ ⇒ desecrado; WARD 4+ solo mientras se dispute). Casos negativos: objetivo del rival, enemigo disputando, objetivo consagrado/desecrado pero unidad lejos.
+- 9 mutaciones detectadas (umbral, control, disputa, valor de ward, condición de tocar el objetivo).
+- Ayuda de la sonda: las fx permanentes de la carga del ejército (`until:'battle'`) se conservan entre iteraciones (línea base por unidad).
+- No cubierto: Gale Force, Storm Brewing, Great Snarlin' Howl, Ironweld Discipline, Cycle of Corruption, Flask of Stonehorn Blood, Blood Rites, Savagery Upon Savagery, llegadas desde reserva.
