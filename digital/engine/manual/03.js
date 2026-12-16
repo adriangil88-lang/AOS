@@ -35,5 +35,5 @@ module.exports=function install(g,owner){ if(!g._replay)(g._installs=g._installs
  // No Respite — pasiva: "Each time a model in this unit is slain, you can pick an enemy unit in combat with this unit and roll a dice. On a 4+, inflict 1 mortal damage on that enemy unit."
  g.on('modelSlain',(gg,{unit,src})=>{if(unit.owner!==owner||unit.name!=='Blood Warriors')return;const ts=g.enemiesInCombat(unit);if(!ts.length)return;const t=g.agents[owner].pickTarget?g.agents[owner].pickTarget(g,unit,ts,'No Respite'):ts[0];if(g.rng.d6()>=4)g.mortal(t,1,unit);});
  // Frenzied Devotion — End of Any Turn: "If this unit is within 8" of your general, you can return D3 slain models to this unit."
- g.on('endTurn',()=>{const gen=g.live(owner).find(u=>u.general);if(!gen)return;for(const u of g.live(owner))if(u.name==='Bloodreavers'&&require('../geom.js').unitGap(u,gen)<=8)g.returnModels(u,g.rng.d3());});
+ g.on('endTurn',()=>{const gen=g.live(owner).find(u=>u.general);if(!gen)return;for(const u of g.live(owner))if(u.name==='Bloodreavers'&&require('../geom.js').unitGap(u,gen)<=8&&u.n0>u.models.length&&(!g.agents[owner].decide||g.agents[owner].decide(g,'Frenzied Devotion: devolver D3 modelos caídos',{unit:u,owner})))g.returnModels(u,g.rng.d3());});
 };

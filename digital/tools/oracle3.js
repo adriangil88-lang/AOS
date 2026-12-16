@@ -780,22 +780,26 @@ function returnHealOracle(){
  const SPEC=[
   {nn:'03',unit:'Bloodreavers',name:'Frenzied Devotion',emit:'endTurn',cases:[{lab:'a 5" del general',exp:2,prep:(c)=>{c.pos(c.gen,3,3);c.pos(c.src,3,3+c.R(c.gen)+5+c.R(c.src));slainSet(c.src,8,...c.xy(c.src));},m:(c)=>c.src.models.length-c.l0},{lab:'a 12" del general',exp:0,prep:(c)=>{c.pos(c.gen,3,3);c.pos(c.src,3,3+c.R(c.gen)+9.5+c.R(c.src));slainSet(c.src,8,...c.xy(c.src));},m:(c)=>c.src.models.length-c.l0}]},
   {nn:'17',name:'Dutiful Souls',cases:[{lab:'objetivo INFANTRY',exp:2,prep:(c)=>{c.pos(c.gen,3,3);c.tgt.kw=['INFANTRY'];c.pos(c.tgt,3,3+c.R(c.gen)+4+c.R(c.tgt));slainSet(c.tgt,8,...c.xy(c.tgt));},m:(c)=>c.tgt.models.length-c.l0},{lab:'objetivo no INFANTRY',exp:1,prep:(c)=>{c.pos(c.gen,3,3);c.tgt.kw=['CAVALRY'];c.pos(c.tgt,3,3+c.R(c.gen)+4+c.R(c.tgt));slainSet(c.tgt,8,...c.xy(c.tgt));},m:(c)=>c.tgt.models.length-c.l0}],tgtPick:true},
+  {nn:'17',enh:true,name:'Soul Stealer',emit:'endTurn',cases:[{lab:'general en combate',exp:2,prep:(c)=>{c.pos(c.gen,3,3);c.gen.dmg=5;c.foe.models=[{x:c.gen.models[0].x,y:c.gen.models[0].y+c.gen.models[0].r+.9,r:.5}];},m:(c)=>5-c.gen.dmg},{lab:'general sin combate',exp:0,prep:(c)=>{c.pos(c.gen,3,3);c.gen.dmg=5;c.foe.models=[{x:28,y:20.5,r:.5}];},m:(c)=>5-c.gen.dmg}]},
+  {nn:'26',enh:true,name:'Soulfire Ring',emit:'endTurn',cases:[{lab:'el general mató modelos',exp:3.5,prep:(c)=>{c.gen.dmg=5;c.g.emit('modelSlain',{src:c.gen,unit:c.foe,attacker:c.gen});},m:(c)=>5-c.gen.dmg},{lab:'sin bajas del general',exp:0,prep:(c)=>{c.gen.dmg=5;},m:(c)=>5-c.gen.dmg}]},
+  {nn:'18',name:'Delicious Morsels',cases:[{lab:'CAVALRY a 2" del general',exp:1,prep:(c)=>{c.pos(c.gen,3,3);c.tgt.kw=['CAVALRY'];c.tgt.dmg=5;c.pos(c.tgt,3,3+c.R(c.gen)+2+c.R(c.tgt));},m:(c)=>5-c.tgt.dmg},{lab:'CAVALRY a 4.5" del general',exp:0,prep:(c)=>{c.pos(c.gen,3,3);c.tgt.kw=['CAVALRY'];c.tgt.dmg=5;c.pos(c.tgt,3,3+c.R(c.gen)+4.5+c.R(c.tgt));},m:(c)=>5-c.tgt.dmg},{lab:'no CAVALRY a 2"',exp:0,prep:(c)=>{c.pos(c.gen,3,3);c.tgt.kw=['INFANTRY'];c.tgt.dmg=5;c.pos(c.tgt,3,3+c.R(c.gen)+2+c.R(c.tgt));},m:(c)=>5-c.tgt.dmg}],tgtPick:true,tgtAny:true},
+  {nn:'12',name:'Horn of Grimnir',cases:[{lab:'general fuera de combate',exp:2/3,prep:(c)=>{c.pos(c.gen,3,3);c.foe.models=[{x:28,y:20.5,r:.5}];for(const u of c.own)if(u!==c.gen&&u.models.length>=2)slainSet(u,1,...c.xy(u));},m:(c)=>{const L=c.own.filter(u=>u!==c.gen&&c.lAll.get(u)<c.base.get(u));return L.length?L.reduce((a,u)=>a+u.models.length-c.lAll.get(u),0)/L.length:NaN;}}]},
   {nn:'24',unit:'Nurglings',name:'Endless Swarm',cases:[{lab:'unidad dañada',exp:2,prep:(c)=>{c.src.dmg=5;},m:(c)=>5-c.src.dmg}]},
   {nn:'26',name:'Beacon of Nagashizzar',cases:[{lab:'una baja en cada unidad',exp:1,prep:(c)=>{for(const u of c.own){slainSet(u,1,...c.xy(u));}},m:(c)=>{const L=c.own.filter(u=>c.lAll.get(u)<(c.base.get(u)));return L.reduce((a,u)=>a+u.models.length-c.lAll.get(u),0)/Math.max(1,L.length);}}]},
   {nn:'41',unit:'Deathrattle Skeletons',name:'Skeleton Legion',cases:[{lab:'6 bajas (cada 6 devuelve 1)',exp:1,prep:(c)=>{slainSet(c.src,6,...c.xy(c.src));},m:(c)=>c.src.models.length-c.l0}]}];
  for(const sp of SPEC){let found=false;
-  for(let i=0;i<30&&!found;i++){const L=loadArmy(sp.nn,i,i);if(!L)break;const g=L.g;const own=g.units.filter(u=>u.owner===0);const gen=own.find(u=>u.general);const src=sp.unit?own.find(u=>u.name===sp.unit):gen;if(!src||!gen)continue;
-   const ent=sp.emit?{run:()=>g.emit(sp.emit,{})}:(sp.unit?g.unitAbilities[sp.unit+':'+sp.name]:(g.abilities[0]||[]).find(x=>x.name===sp.name));if(!ent)continue;found=true;
-   const tgt=sp.tgtPick?own.find(u=>u!==gen&&u.models.length>=10)||own.find(u=>u!==gen):null;
+  for(let i=0;i<30&&!found;i++){const L=loadArmy(sp.nn,i,i);if(!L)break;const g=L.g;const own=g.units.filter(u=>u.owner===0);const gen=own.find(u=>u.general);const src=sp.unit?own.find(u=>u.name===sp.unit):gen;if(!src||!gen)continue;if(sp.enh&&L.enh.n!==sp.name)continue;
+   const ent=sp.emit?{run:()=>{g.emit(sp.emit,{});}}:(sp.unit?g.unitAbilities[sp.unit+':'+sp.name]:(g.abilities[0]||[]).find(x=>x.name===sp.name));if(!ent)continue;found=true;
+   const tgt=sp.tgtPick?(sp.tgtAny?own.find(u=>u!==gen):own.find(u=>u!==gen&&u.models.length>=10)||own.find(u=>u!==gen)):null;
    const foe=makeUnit({n:'Foe',models:1,mv:5,hp:100000,sv:'-',ctl:1,kw:['DUMMYKW'],weapons:[],abil:[]},1);foe.models=[{x:28,y:20.5,r:.5}];g.units.push(foe);
    const ag={pickUnits:(gg,o,l)=>sp.tgtPick&&tgt?[l.find(u=>u===tgt)||l[0]]:[l[0]],pickTarget:(gg,u,l)=>l.find(u2=>u2===tgt)||l[0],choose:(gg,nm,l)=>l[0],decide:()=>true};
    const base=new Map(own.map(u=>[u,u.models.length]));
    for(const cs of sp.cases){let s1=0,s2=0,cnt=0;
     for(let k=0;k<N;k++){own.forEach((u,ix)=>{u.reserve=false;u.dmg=0;u.n0=base.get(u);u.models=GEO.formation(base.get(u),u.r,3+ix*5,12);});g.round=2+(k%60);g.turn=1;
-     const c={g,own,gen,src,tgt,pos:(u,x,y)=>{u.models=GEO.formation(u.models.length,u.r,x,y);},xy:(u)=>{const m=u.models[0];return [m.x,m.y];},R:(u)=>Math.max(...u.models.map(q=>Math.hypot(q.x-g.centroid(u).x,q.y-g.centroid(u).y)+q.r)),l0:0,lAll:null,base};
+     const c={g,own,gen,src,tgt,foe,pos:(u,x,y)=>{u.models=GEO.formation(u.models.length,u.r,x,y);},xy:(u)=>{const m=u.models[0];return [m.x,m.y];},R:(u)=>Math.max(...u.models.map(q=>Math.hypot(q.x-g.centroid(u).x,q.y-g.centroid(u).y)+q.r)),l0:0,lAll:null,base};
      cs.prep(c);c.l0=(sp.tgtPick?tgt:src).models.length;c.lAll=new Map(own.map(u=>[u,u.models.length]));
      try{if(ent.can&&!ent.can(sp.unit?src:undefined)){cnt++;const x=0;s1+=x;continue;}if(sp.unit)ent.run(ag,src);else ent.run(ag);}catch(e){V('RETORNO-CURA',`${sp.name}: excepción ${e.message}`);break;}
-     const x=cs.m(c);s1+=x;s2+=x*x;cnt++;}
+     const x=cs.m(c);if(Number.isNaN(x))continue;s1+=x;s2+=x*x;cnt++;}
     const mm=s1/cnt,se=Math.sqrt(Math.max(1e-9,s2/cnt-mm*mm)/cnt);n++;
     if(Math.abs(mm-cs.exp)>5*se+0.02*Math.max(1,cs.exp)+0.01)V('RETORNO-CURA',`${sp.nn} ${sp.name} (${cs.lab}): esperado ${cs.exp.toFixed(3)} obs ${mm.toFixed(3)}±${se.toFixed(3)}`);}}
   if(!found)V('RETORNO-CURA',`${sp.name}: no montable`);}

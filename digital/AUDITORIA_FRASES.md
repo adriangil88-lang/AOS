@@ -318,3 +318,8 @@ Con 0/1/2/3 DPP: ward null/6+/5+/5+ y «ignorar el primer punto de daño de cada
 
 ## Oráculo 3 — Retorno de modelos y curación con condiciones (aos-v060)
 `returnHealOracle` (7 casos, 2000 ejecuciones cada uno): Frenzied Devotion (D3 a ≤8" del general; a 9,5" → 0), Dutiful Souls (D3 si INFANTRY, 1 si no), Endless Swarm (Heal D3), Beacon of Nagashizzar (1 modelo a cada unidad), Skeleton Legion (cada 6 devuelve 1). Mutaciones detectadas: Dutiful Souls 1→2, Frenzied 8"→12", Skeleton 6→5+. Observación: Frenzied Devotion devuelve modelos siempre («you can return»): la decisión opcional no pasa por el agente; devolver modelos es estrictamente beneficioso, pero queda anotado por la norma de decisiones opcionales. Sin cubrir: Soul Stealer, Delicious Morsels, Ley Lines, Soulfire Ring, Blubbergrub, Horn of Grimnir, Dazzling Radiance, Reknit Construct, Banner of the Reforged, Verdurous Harmony, Repair Construct, Delusion of the Great Feast y el resto de grupos.
+
+## v061 — Curación y retorno (2ª parte) + Frenzied Devotion como decisión
+- Oráculo: Soul Stealer (D3 si el general está en combate), Soulfire Ring (D6 si el general mató modelos), Delicious Morsels (1 a CAVALRY a ≤3" del general), Horn of Grimnir (3+ por unidad con bajas, general fuera de combate). Mutaciones detectadas (D3→D6, D6→D3, 3"→6", 3+→2+).
+- Motor: «you can return» de Frenzied Devotion pasa ahora por `ag.decide` (decisión del jugador/IA, no automática).
+- Pendiente: Ley Lines, Blubbergrub, Dazzling Radiance, Reknit/Repair Construct, Banner of the Reforged, Verdurous Harmony, Delusion of the Great Feast; ward/strike activas y modificadores restantes; «otras».
