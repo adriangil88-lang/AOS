@@ -24,7 +24,7 @@ P.runOps=function(ops,ctx){
   if(op.heal){const t=tgt(op.to);if(t)t.dmg=Math.max(0,t.dmg-this.rng.expr(op.heal));continue;}
   if(op.ward){const t=tgt(op.to);if(t)this.addFx(t,{k:'ward',v:op.ward,until:op.until||'turn'});continue;}
   if(op.flag){const t=tgt(op.to);if(t)this.addFx(t,{k:op.flag==='strikefirst'?'sfirst':'slast',flag:true,until:op.until||'turn'});continue;}
-  if(op.fx){const t=op.ctx&&/this unit|its|that unit's|the target's|target/i.test(op.ctx)?(/this unit/i.test(op.ctx)?ctx.user:ctx.target):ctx.target||ctx.user;
+  if(op.fx){const t=op.on==='self'?ctx.user:op.on==='target'?ctx.target:(op.ctx&&/this unit/i.test(op.ctx)?ctx.user:ctx.target||ctx.user);
    const v=op.fx.v==='roll'?ctx.roll:op.fx.v;if(t)this.addFx(t,{k:KEY[op.fx.k]||op.fx.k,v,until:op.until||'turn'});continue;}
   if(op.ret){const t=tgt('target')||ctx.user;this.returnModels(t,this.rng.expr(op.ret));continue;}
   if(op.useAbility){ctx.pending=ctx.pending||[];ctx.pending.push(op);continue;}

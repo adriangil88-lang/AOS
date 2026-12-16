@@ -25,6 +25,7 @@ function duration(s){
  if(/for the rest of the phase|this phase|until the end of the phase/i.test(s))return 'phase';
  return null;}
 const WHO='(the target|that unit|this unit|your general|that enemy unit|the target unit|that target|them|each of those units|those units)';
+function against(o){if(o.fx&&/attacks that target/i.test(o.ctx||'')){if(['hit','wound'].includes(o.fx.k))o.fx.k=o.fx.k+'_against';o.on=/that unit|the target/i.test(o.ctx)?'target':'self';}return o;}
 function who(w){w=w.toLowerCase();if(/general/.test(w))return 'general';if(/this unit/.test(w))return 'self';return 'target';}
 function num(x){return /^\d+$/.test(x)?+x:x;}
 // reglas de frase → ops. Cada regla: [regex, fn(match, sentence) → op|ops]
@@ -63,7 +64,9 @@ rule(/^Designer's Note:.*$/i,()=>({note:true}));
 function sub(s){const o=parseSentence(s.trim().replace(/^,?\s*/,''));return o?o:[{todo:s}];}
 function parseSentence(s){
  s=s.replace(/\s+/g,' ').trim();if(!s)return null;
- for(const [re,fn] of R){const m=s.match(re);if(m)return [fn(m,s)];}
+ const pre=s.match(/^(until the start of your next turn|until the end of the phase|until the end of the turn|for the rest of the turn|for the rest of the phase|for the rest of the battle),\s*(.*)$/i);
+ if(pre){const r=parseSentence(pre[2]);if(r){const d=duration(pre[1]);r.forEach(o=>{if(o&&(o.fx||o.ward||o.flag)&&!o.until)o.until=d;});return r;}}
+ for(const [re,fn] of R){const m=s.match(re);if(m)return [against(fn(m,s))];}
  return null;}
 function splitSent(e){return e.split(/(?<=[.!])\s+(?=[A-Z•])/).map(x=>x.trim()).filter(Boolean);}
 // declare

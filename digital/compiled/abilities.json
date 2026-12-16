@@ -438,11 +438,12 @@
     "ops": [
      {
       "fx": {
-       "k": "hit",
+       "k": "hit_against",
        "v": 1
       },
       "ctx": " combat attacks that target an enemy unit that had any damage points allocated to it this phase.",
-      "until": "phase"
+      "until": "phase",
+      "on": "self"
      }
     ],
     "status": "ok"
@@ -467,13 +468,18 @@
     },
     "ops": [
      {
-      "todo": "For the rest of the turn, add 1 to the Attacks characteristic of the target's melee weapons."
+      "fx": {
+       "k": "atk",
+       "v": 1
+      },
+      "ctx": "the target's melee weapons.",
+      "until": "turn"
      },
      {
       "todo": "If the target is a HERO, add D3 to the Attacks characteristic of its melee weapons instead."
      }
     ],
-    "status": "todo"
+    "status": "partial"
    }
   ],
   "enh": [
@@ -507,11 +513,12 @@
     "ops": [
      {
       "fx": {
-       "k": "hit",
+       "k": "hit_against",
        "v": -1
       },
       "ctx": " and wound rolls for shooting attacks that target your general.",
-      "until": null
+      "until": null,
+      "on": "self"
      }
     ],
     "status": "ok"
@@ -1380,10 +1387,16 @@
     "declare": null,
     "ops": [
      {
-      "todo": "Until the end of the phase, subtract 1 from hit rolls for attacks that target friendly units while they are wholly within 12\" of your general."
+      "fx": {
+       "k": "hit_against",
+       "v": -1
+      },
+      "ctx": " for attacks that target friendly units while they are wholly within 12\" of your general.",
+      "until": "phase",
+      "on": "self"
      }
     ],
-    "status": "todo"
+    "status": "ok"
    },
    {
     "n": "Zealous Orator",
@@ -1671,7 +1684,9 @@
       },
       "then": [
        {
-        "todo": "until the start of your next turn, that unit has WARD (6+)."
+        "ward": 6,
+        "to": "target",
+        "until": "nextturn"
        }
       ]
      },
@@ -1679,7 +1694,7 @@
       "todo": "If that unit already has a ward save, add 1 to ward rolls for that unit until the start of your next turn instead."
      }
     ],
-    "status": "todo"
+    "status": "partial"
    },
    {
     "n": "Daemonheart",
@@ -2481,12 +2496,17 @@
        },
        "then": [
         {
-         "todo": "until the start of your next turn, add 2\" to the target's Move characteristic and add 1 to wound rolls for its attacks."
+         "fx": {
+          "k": "move",
+          "v": 2
+         },
+         "ctx": "the target's  and add 1 to wound rolls for its attacks.",
+         "until": "nextturn"
         }
        ]
       }
      ],
-     "status": "todo"
+     "status": "ok"
     }
    ],
    "Cryptguard": [
@@ -2774,10 +2794,16 @@
     },
     "ops": [
      {
-      "todo": "For the rest of the turn, add 1 to the Damage characteristic of friendly units' ranged weapons for attacks that target that enemy unit."
+      "fx": {
+       "k": "dmg",
+       "v": 1
+      },
+      "ctx": "friendly units' ranged weapons for attacks that target that enemy unit.",
+      "until": "turn",
+      "on": "self"
      }
     ],
-    "status": "todo"
+    "status": "ok"
    }
   ],
   "units": {
@@ -3397,11 +3423,12 @@
     "ops": [
      {
       "fx": {
-       "k": "hit",
+       "k": "hit_against",
        "v": -1
       },
       "ctx": " for attacks that target your general.",
-      "until": null
+      "until": null,
+      "on": "self"
      }
     ],
     "status": "ok"
@@ -3661,10 +3688,15 @@
     "declare": null,
     "ops": [
      {
-      "todo": "For the rest of the turn, add 1 to the Rend characteristic of melee weapons used by friendly units while they are wholly within 12\" of the bearer."
+      "fx": {
+       "k": "rend",
+       "v": 1
+      },
+      "ctx": "melee weapons used by friendly units while they are wholly within 12\" of the bearer.",
+      "until": "turn"
      }
     ],
-    "status": "todo"
+    "status": "ok"
    },
    {
     "n": "Glare of Frazzlegit",
@@ -4295,10 +4327,12 @@
     "declare": null,
     "ops": [
      {
-      "todo": "For the rest of the turn, your general has WARD (2+) but cannot use abilities or be picked to be the target of friendly abilities."
+      "ward": 2,
+      "to": "general",
+      "until": "turn"
      }
     ],
-    "status": "todo"
+    "status": "ok"
    },
    {
     "n": "Chalice of Darkness",
@@ -4425,11 +4459,12 @@
      "ops": [
       {
        "fx": {
-        "k": "hit",
+        "k": "hit_against",
         "v": 1
        },
        "ctx": " this unit's shooting attacks that target an enemy unit with 5 or more models that is more than 12\" from this unit.",
-       "until": null
+       "until": null,
+       "on": "self"
       }
      ],
      "status": "ok"
@@ -5039,12 +5074,18 @@
        },
        "then": [
         {
-         "todo": "until the start of your next turn, subtract 1 from wound rolls for attacks that target that unit."
+         "fx": {
+          "k": "wound_against",
+          "v": -1
+         },
+         "ctx": " for attacks that target that unit.",
+         "until": "nextturn",
+         "on": "target"
         }
        ]
       }
      ],
-     "status": "todo"
+     "status": "ok"
     }
    ],
    "Akhelian Morrsarr Guard": [
@@ -5125,7 +5166,8 @@
         "v": 1
        },
        "ctx": "this unit's Lanmari for attacks that target an enemy MONSTER.",
-       "until": null
+       "until": null,
+       "on": "self"
       }
      ],
      "status": "ok"
@@ -5147,11 +5189,12 @@
     "ops": [
      {
       "fx": {
-       "k": "hit",
+       "k": "hit_against",
        "v": -1
       },
       "ctx": " for attacks that target friendly KHARADRON OVERLORDS INFANTRY units while they are wholly within 6\" of a friendly Grundstok Gunhauler.",
-      "until": null
+      "until": null,
+      "on": "self"
      }
     ],
     "status": "ok"
@@ -5767,11 +5810,12 @@
     "ops": [
      {
       "fx": {
-       "k": "hit",
+       "k": "hit_against",
        "v": -1
       },
       "ctx": " for attacks that target friendly units.",
-      "until": null
+      "until": null,
+      "on": "self"
      }
     ],
     "status": "ok"
@@ -6398,11 +6442,12 @@
      "ops": [
       {
        "fx": {
-        "k": "hit",
+        "k": "hit_against",
         "v": -1
        },
        "ctx": " for attacks that target friendly units while they are wholly within 6\" of this unit.",
-       "until": null
+       "until": null,
+       "on": "self"
       }
      ],
      "status": "ok"
@@ -6727,10 +6772,15 @@
     "declare": null,
     "ops": [
      {
-      "todo": "Until the end of the phase, add 1 to the Attacks characteristic of melee weapons used by friendly units while they are wholly within 7\" of your general."
+      "fx": {
+       "k": "atk",
+       "v": 1
+      },
+      "ctx": "melee weapons used by friendly units while they are wholly within 7\" of your general.",
+      "until": "phase"
      }
     ],
-    "status": "todo"
+    "status": "ok"
    }
   ],
   "units": {
@@ -6841,11 +6891,12 @@
      "ops": [
       {
        "fx": {
-        "k": "hit",
+        "k": "hit_against",
         "v": -1
        },
        "ctx": " for shooting attacks that target this unit.",
-       "until": null
+       "until": null,
+       "on": "self"
       }
      ],
      "status": "ok"
@@ -6889,11 +6940,12 @@
     "ops": [
      {
       "fx": {
-       "k": "hit",
+       "k": "hit_against",
        "v": -1
       },
       "ctx": " for attacks that target friendly units.",
-      "until": null
+      "until": null,
+      "on": "self"
      }
     ],
     "status": "ok"
@@ -7046,11 +7098,12 @@
     "ops": [
      {
       "fx": {
-       "k": "wound",
+       "k": "wound_against",
        "v": -1
       },
       "ctx": " for attacks that target your general.",
-      "until": null
+      "until": null,
+      "on": "self"
      }
     ],
     "status": "ok"
@@ -7146,11 +7199,12 @@
        "then": [
         {
          "fx": {
-          "k": "wound",
+          "k": "wound_against",
           "v": -1
          },
          "ctx": " for attacks that target that friendly unit until the start of your next turn.",
-         "until": "nextturn"
+         "until": "nextturn",
+         "on": "self"
         }
        ]
       }
@@ -7546,7 +7600,12 @@
        },
        "then": [
         {
-         "todo": "for the rest of the turn, add 1 to hit rolls for combat attacks made by friendly units while they are wholly within 12\" of this unit."
+         "fx": {
+          "k": "hit",
+          "v": 1
+         },
+         "ctx": " combat attacks made by friendly units while they are wholly within 12\" of this unit.",
+         "until": "turn"
         }
        ]
       }
@@ -7681,7 +7740,8 @@
        "v": 1
       },
       "ctx": "melee weapons used for attacks that target that unit.",
-      "until": null
+      "until": null,
+      "on": "target"
      }
     ],
     "status": "ok"
@@ -7698,11 +7758,12 @@
     "ops": [
      {
       "fx": {
-       "k": "hit",
+       "k": "hit_against",
        "v": -1
       },
       "ctx": " for combat attacks that target a friendly unit that charged in the same turn.",
-      "until": null
+      "until": null,
+      "on": "self"
      }
     ],
     "status": "ok"
@@ -7802,10 +7863,12 @@
      },
      "ops": [
       {
-       "todo": "Until the start of your next turn, the target has WARD (5+)."
+       "ward": 5,
+       "to": "target",
+       "until": "nextturn"
       }
      ],
-     "status": "todo"
+     "status": "ok"
     }
    ],
    "Spirit Hosts": [
@@ -8046,10 +8109,16 @@
     },
     "ops": [
      {
-      "todo": "For the rest of the turn, add 1 to the Rend characteristic of your general's combat attacks that target that unit."
+      "fx": {
+       "k": "rend",
+       "v": 1
+      },
+      "ctx": "your general's combat attacks that target that unit.",
+      "until": "turn",
+      "on": "target"
      }
     ],
-    "status": "todo"
+    "status": "ok"
    }
   ],
   "units": {
@@ -8456,11 +8525,12 @@
      "ops": [
       {
        "fx": {
-        "k": "wound",
+        "k": "wound_against",
         "v": -1
        },
        "ctx": " for shooting attacks that target this unit.",
-       "until": null
+       "until": null,
+       "on": "self"
       }
      ],
      "status": "ok"
@@ -9064,11 +9134,12 @@
        "then": [
         {
          "fx": {
-          "k": "hit",
+          "k": "hit_against",
           "v": -1
          },
          "ctx": " for attacks that target this unit this phase.",
-         "until": "phase"
+         "until": "phase",
+         "on": "self"
         }
        ]
       },
@@ -9868,12 +9939,17 @@
       },
       "then": [
        {
-        "todo": "until the start of your next turn, add 1 to the Rend characteristic of that unit's melee weapons."
+        "fx": {
+         "k": "rend",
+         "v": 1
+        },
+        "ctx": "that unit's melee weapons.",
+        "until": "nextturn"
        }
       ]
      }
     ],
-    "status": "todo"
+    "status": "ok"
    },
    {
     "n": "Unstoppable Commander",
@@ -10319,10 +10395,15 @@
      },
      "ops": [
       {
-       "todo": "Until the start of your next turn, add 1 to charge rolls for the target."
+       "fx": {
+        "k": "charge",
+        "v": 1
+       },
+       "ctx": " the target.",
+       "until": "nextturn"
       }
      ],
-     "status": "todo"
+     "status": "ok"
     },
     {
      "n": "Battle Damaged",
@@ -11687,11 +11768,12 @@
     "ops": [
      {
       "fx": {
-       "k": "wound",
+       "k": "wound_against",
        "v": -1
       },
       "ctx": " for combat attacks that target your general.",
-      "until": null
+      "until": null,
+      "on": "self"
      }
     ],
     "status": "ok"
@@ -11933,13 +12015,18 @@
     },
     "ops": [
      {
-      "todo": "For the rest of the turn, add 1 to the Rend characteristic of the target's melee weapons."
+      "fx": {
+       "k": "rend",
+       "v": 1
+      },
+      "ctx": "the target's melee weapons.",
+      "until": "turn"
      },
      {
       "note": true
      }
     ],
-    "status": "partial"
+    "status": "ok"
    },
    {
     "n": "Fearless Invaders",
@@ -12064,10 +12151,15 @@
      },
      "ops": [
       {
-       "todo": "Until the start of your next turn, add 1 to hit rolls for attacks made by the target."
+       "fx": {
+        "k": "hit",
+        "v": 1
+       },
+       "ctx": " attacks made by the target.",
+       "until": "nextturn"
       }
      ],
-     "status": "todo"
+     "status": "ok"
     }
    ],
    "Darkoath Savagers": [
@@ -12106,11 +12198,12 @@
      "ops": [
       {
        "fx": {
-        "k": "hit",
+        "k": "hit_against",
         "v": -1
        },
        "ctx": " for shooting attacks that target this unit.",
-       "until": null
+       "until": null,
+       "on": "self"
       }
      ],
      "status": "ok"
@@ -12795,10 +12888,15 @@
     },
     "ops": [
      {
-      "todo": "For the rest of the turn, add 1\" to the target's Move characteristic and add 3 to its control score."
+      "fx": {
+       "k": "move",
+       "v": 1
+      },
+      "ctx": "the target's  and add 3 to its control score.",
+      "until": "turn"
      }
     ],
-    "status": "todo"
+    "status": "ok"
    }
   ],
   "enh": [
@@ -13021,10 +13119,12 @@
     },
     "ops": [
      {
-      "todo": "Until the start of your next turn, that unit has WARD (5+)."
+      "ward": 5,
+      "to": "target",
+      "until": "nextturn"
      }
     ],
-    "status": "todo"
+    "status": "ok"
    },
    {
     "n": "Storm Charge",
@@ -13245,10 +13345,15 @@
      },
      "ops": [
       {
-       "todo": "For the rest of the turn, add 1 to hit rolls for combat attacks made by friendly units that target enemy units contesting that objective."
+       "fx": {
+        "k": "hit",
+        "v": 1
+       },
+       "ctx": " combat attacks made by friendly units that target enemy units contesting that objective.",
+       "until": "turn"
       }
      ],
-     "status": "todo"
+     "status": "ok"
     }
    ],
    "Lord-Veritant": [
@@ -13524,10 +13629,15 @@
     "declare": null,
     "ops": [
      {
-      "todo": "Until the end of the phase, add 1 to hit rolls for attacks made by friendly units while they are wholly within 12\" of your general."
+      "fx": {
+       "k": "hit",
+       "v": 1
+      },
+      "ctx": " attacks made by friendly units while they are wholly within 12\" of your general.",
+      "until": "phase"
      }
     ],
-    "status": "todo"
+    "status": "ok"
    }
   ],
   "units": {
@@ -13572,7 +13682,8 @@
         "v": 1
        },
        "ctx": "this unit's Celestial Greatsword for attacks that target an enemy unit that has 5 or more models.",
-       "until": null
+       "until": null,
+       "on": "self"
       }
      ],
      "status": "ok"

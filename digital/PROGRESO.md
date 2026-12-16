@@ -64,3 +64,4 @@ Erratas abril 2026 aplicadas a data/*.json (script tools/apply_errata.py). Pendi
 - Plan inmediato: (1) mazos twist/táctica → JSON, (2) cortar una rebanada jugable de extremo a extremo (motor + IA básica + UI cozy en HTML/PWA GitHub Pages) con stats base y reglas Core, (3) ir completando habilidades por ejército con el informe de cobertura, (4) IA 3 niveles autoaprendida + auditoría IA vs IA.
 - cards.json: /home/claude/work/digital cartas (twists+tácticas) parseadas desde md (texto OCR; 'verify' marca dudosas).
 - engine/abilities.js: intérprete de ops compiladas (objetivos legales, roll/ifroll/mortal/heal/ward/flags/fx/return/teleport). Falta: frases 'until..., subtract 1 from wound rolls for attacks that target that unit' (fx contra objetivo) y manuales.
+- Compilador v1.2: 215 ok/71 parciales/251 pendientes. TODO motor: expirar fx 'nextturn' al inicio del siguiente turno del dueño; 'phase' al acabar fase.
