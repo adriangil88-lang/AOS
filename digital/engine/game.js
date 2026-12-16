@@ -75,7 +75,7 @@ class Game{
      this.stats.attacks++;
      if(w.noSequence){if(this.rng.d6()>=w.noSequence.roll)pool+=w.noSequence.mortal;continue;}
      // HIT
-     const hitNeed=parseInt(w.h)||6;let hr=this.roll(att.owner,'hit');if(this.emit)this.emit('hitRoll',{att,roll:hr});let hmod=this.fx(att,'hit',ctx).sum+this.fx(tgt,'hit_against',ctx).sum;
+     const hitNeed=parseInt(w.h)||6;let hr=this.roll(att.owner,'hit');if(this.emit)this.emit('hitRoll',{att,roll:hr,mode});let hmod=this.fx(att,'hit',ctx).sum+this.fx(tgt,'hit_against',ctx).sum;
      if(this.cover(att,tgt,mode,m))hmod-=1;
      if(tgt.guardedHero&&mode==='ranged')hmod-=1;
      hmod=Math.max(-1,Math.min(1,hmod));

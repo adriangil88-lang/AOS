@@ -49,3 +49,10 @@ Fuentes: libro (reglas/pNN.txt), FAQ/errata abril 2026 (mandan sobre el libro), 
 - Errata abril 2026: aplicada a los datos de 18 ejércitos (tools/apply_errata.py). Verificación semántica habilidad por habilidad: PENDIENTE (se hace al tocar cada ejército / con partidas del oráculo).
 - Skirmishers (Stormcast, coherency range 2"): `G.coherent` ignoraba `u.coh` → CORREGIDO (usa el rango de la unidad, también al retirar bajas).
 - Comprobación mecánica Bloque 6: las 43 `manual/NN.js` se ejecutan sin errores (test_manual); 18 habilidades sin cita literal revisadas a mano: todas implementadas con su texto citado.
+
+## Verificación profunda ejércitos (texto data vs manual/NN.js, palabra por palabra)
+- 03 Gore Pilgrims: OK. 04 Fangs of the Blood God: OK (Killing Pounce: 3D6 suma, solo contra la presa). 05 Castelite Company: OK (errata Cavaliers/Cannon/Steelhelms 5+5 coherente). 06 Fusil Platoon: OK.
+- 07 Heartflayers: CORREGIDO Blood Rites R3/R4 (Zealot's Rage / Slaughterer's Strength) aplicaban a todos los ataques; ahora solo combat attacks (melee).
+- 08 Fluxblade Coven: OK (destiny dice enganchados en g.roll para casting/run/charge/hit/wound/save).
+- 09 Warflock: CORREGIDO Destined Quarry (+1 hit solo ataques de combate) y Mutative Aura (solo tiradas de 1 en ataques de combate; evento hitRoll ahora lleva mode).
+- 10 Carrion Retainers: OK.

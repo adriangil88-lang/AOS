@@ -9,7 +9,7 @@ module.exports=function install(g,owner){
  // Blood Rites — Start of each battle round: "all friendly units gain the Blood Rites passive ability that corresponds to the current battle round number (units keep all ... previous battle rounds). R1 Quickening Bloodlust: Add 1 to run rolls. R2 Headlong Fury: Add 1 to charge rolls. R3 Zealot's Rage: Add 1 to hit rolls for combat attacks made by this unit. R4 Slaughterer's Strength: Add 1 to wound rolls for combat attacks made by this unit."
  g.rites=g.rites||{};g.rites[owner]=g.rites[owner]||[];
  const RITE=[null,{k:'run',v:1},{k:'charge',v:1},{k:'hit',v:1},{k:'wound',v:1}];
- function grant(n){if(g.rites[owner].includes(n))return;g.rites[owner].push(n);for(const u of g.units.filter(x=>x.owner===owner))g.addFx(u,{...RITE[n],until:'battle'});}
+ function grant(n){if(g.rites[owner].includes(n))return;g.rites[owner].push(n);for(const u of g.units.filter(x=>x.owner===owner))g.addFx(u,{...RITE[n],until:'battle',...((RITE[n].k==='hit'||RITE[n].k==='wound')?{cond:(cx)=>cx.mode==='melee'}:{})});}
  g.on('startRound',(gg,{round})=>grant(round));
  // Murderous Epiphany — Once Per Battle, Your Hero Phase: "All friendly units gain the Blood Rites passive ability they would have gained at the start of the next battle round (...they do not gain it for a second time at the start of the next battle round)."
  if(pick()==='Murderous Epiphany')A[owner].push({name:'Murderous Epiphany',phase:'hero',who:'own',oncePerBattle:true,can:()=>g.round<4,run(){grant(g.round+1);}});
