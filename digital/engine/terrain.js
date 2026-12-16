@@ -38,3 +38,19 @@ P._setupTerrain=function(defender){
    if(rectOk(this,p,R,this.terrain)){this.terrain.push(R);ok=true;}}
  }
 };
+// Despliegue (Spearhead p55): el atacante coloca todas sus unidades primero, luego el defensor; cada unidad wholly en territorio propio y a más de 6" del territorio enemigo.
+P.deployUnits=function(armyA,armyB,attacker){
+ const order=[[attacker,attacker===0?armyA:armyB],[1-attacker,attacker===0?armyB:armyA]];
+ for(const [p,arm] of order){const ag=this.agents[p];
+  for(const u of arm.units){let ok=false;
+   for(let i=0;i<6000&&!ok;i++){const pt=ag.deployPoint?ag.deployPoint(this,u,i):{x:this.rng.next()*this.W,y:this.rng.next()*this.H};
+    const ms=G.formation(u.n0,u.r,pt.x,pt.y);
+    if(!ms.every(m=>m.x>=m.r&&m.y>=m.r&&m.x<=this.W-m.r&&m.y<=this.H-m.r))continue;
+    if(!ms.every(m=>this.cfg.territory(p)({x:m.x,y:m.y})))continue;
+    if(!ms.every(m=>{for(let k=0;k<8;k++){const a=k*Math.PI/4,d=6+m.r;if(this.cfg.territory(1-p)({x:m.x+Math.cos(a)*d,y:m.y+Math.sin(a)*d}))return false;}return true;}))continue;
+    if(this.terrain.some(T=>ms.some(m=>m.x>=T.x0-m.r&&m.x<=T.x1+m.r&&m.y>=T.y0-m.r&&m.y<=T.y1+m.r)&&T.large))continue;
+    if(this.overlapAny(u,ms))continue;
+    this.place(u,pt.x,pt.y);this.units.push(u);ok=true;}
+   if(!ok){this.place(u,p===0?5+Math.random()*20:5+Math.random()*20,p===0?4:18);this.units.push(u);this.say('  (despliegue forzado: sin hueco legal para '+u.name+')');}
+  }}
+};
