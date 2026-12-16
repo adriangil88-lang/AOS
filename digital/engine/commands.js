@@ -46,7 +46,10 @@ const CMD={
  'MONUMENT OF LIVING BONE':{w:{phase:'hero',side:'any'},can:(g,p)=>(g.terrain||[]).some(T=>g.cfg.territory(p)({x:(T.x0+T.x1)/2,y:(T.y0+T.y1)/2})),run(g,p){const l=g.terrain.filter(T=>g.cfg.territory(p)({x:(T.x0+T.x1)/2,y:(T.y0+T.y1)/2}));const T=l[Math.floor(g.rng.next()*l.length)];const o={x:(T.x0+T.x1)/2,y:(T.y0+T.y1)/2,ctrl:null,id:g.objectives.length,temp:true};g.objectives.push(o);const rm=()=>{const i=g.objectives.indexOf(o);if(i>=0)g.objectives.splice(i,1);};g.on('endTurn',()=>{});g._tempObj=(g._tempObj||[]).concat([{o,t:tk(g)}]);}},
  'RE-FORM THE LINE':{w:{phase:'movement',side:'enemy'},can:(g,p)=>own(g,p).length>0,run(g,p,ag){const u=pickU(g,p,own(g,p),'Re-form the Line');if(g.inCombat(u)){const dest=ag.retreatDest?ag.retreatDest(g,u):g.centroid(u);g.doMove(u,'retreat',dest);}else if(u.dmg===0){let k=0;for(let i=0;i<u.n0-u.models.length;i++)if(g.rng.d6()>=5)k++;g.returnModels(u,k);}else{let k=0;for(let i=0;i<u.dmg;i++)if(g.rng.d6()>=5)k++;heal(g,u,k);}}},
  // ---- City of Ash ----
- 'GO DOWN FIGHTING':{w:{phase:'hero',side:'any'},can:(g,p)=>own(g,p).length>0,run(g,p){const u=pickU(g,p,own(g,p),'Go Down Fighting');const t0=tk(g);let off=false;g.on('saveRoll',(gg,e)=>{if(off||e.unit!==u||e.roll<5||!e.att||tk(g)!==t0)return;g.mortal(e.att,1,u);});}},
+ 'GO DOWN FIGHTING':{w:{phase:'hero',side:'any'},can:(g,p)=>own(g,p).length>0,run(g,p){const u=pickU(g,p,own(g,p),'Go Down Fighting');const t0=tk(g);const pend=new Map();
+  // «each time you make an unmodified save roll of 5+ for a combat attack that targets this unit, inflict 1 mortal damage on the attacking unit after the FIGHT ability has been resolved»
+  g.on('saveRoll',(gg,e)=>{if(e.unit!==u||e.roll<5||!e.att||e.mode!=='melee'||tk(g)!==t0)return;pend.set(e.att,(pend.get(e.att)||0)+1);});
+  g.on('afterFight',(gg,e)=>{if(tk(g)!==t0)return;const n=pend.get(e.unit);if(!n)return;pend.delete(e.unit);if(!e.unit.destroyed)g.mortal(e.unit,n,u);});}},
  'PREPARED RIPOSTE':{w:{phase:'movement',side:'enemy'},can:(g,p)=>own(g,p).length>0,run(g,p){const u=pickU(g,p,own(g,p),'Prepared Riposte');g.addFx(u,{k:'sfirst',flag:true,until:'turn',cond:()=>g.enemiesInCombat(u).some(e=>e.chargedTurn===tk(g))});}},
  'SLIP AWAY':{w:{phase:'combat',side:'any'},can:(g,p)=>own(g,p).some(u=>g.inCombat(u)),run(g,p,ag){const u=pickU(g,p,own(g,p).filter(x=>g.inCombat(x)),'Slip Away');const dest=ag.moveDest?ag.moveDest(g,u,5):g.centroid(u);g.translate(u,dest,5,'retreat');}},
  'LAST-DITCH EFFORT':{w:{phase:'hero',side:'own'},can:(g,p)=>g.units.some(u=>u.owner===p&&u.destroyed&&!u.replaced),run(g,p){replacement(g,p);}},
@@ -89,4 +92,8 @@ P.initCommands=function(){
  this.on('moved',(g,e)=>{const u=e.unit;if(e.kind==='retreat'&&u._rally){u._rally=false;let k=0;for(let i=0;i<u.n0-u.models.length;i++)if(this.rng.d6()>=5)k++;this.returnModels(u,k);}});
  this.on('endTurn',()=>{this.useCommands({end:true});});
 };
+
+
+// «contesting an objective»: algún modelo de la unidad dentro del rango del objetivo (misma medida que el control, Core 32.2)
+P.touchObj=function(u,o){return u.models.some(m=>G.objDist(o,m.x,m.y)-m.r<=0);};
 Game.CMD=CMD;

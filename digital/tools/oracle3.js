@@ -306,6 +306,42 @@ function tacticOracle(){
  cov.tactic=n;
 }
 
+
+// ================= (K2) EFECTO de Commands con números: ejecutados 3000 veces contra la esperanza del texto =================
+function commandEffectOracle(){
+ const {Game}=require(E+'/game.js');require(E+'/commands.js');const CMD=Game.CMD;const N=3000;
+ let _mk=0;const mk=()=>{const g=bench(SEED*1000003+(++_mk));g.units=[];g.round=1;g.turn=1;g.active=0;
+  const me=makeUnit({n:'Heroe',models:1,mv:5,hp:100000,sv:'4+',ctl:1,kw:['HERO','INFANTRY'],weapons:[],abil:[]},0);g.place(me,15,8,1);g.units.push(me);
+  const foe=makeUnit({n:'Foe',models:1,mv:5,hp:100000,sv:'-',ctl:1,kw:['INFANTRY'],weapons:[],abil:[]},1);g.place(foe,15,9.2,1);g.units.push(foe);
+  g.objectives=[{x:15,y:8.6,r:2,ctrl:null}];g.relics=[{name:'Relic',x:15,y:8.6,x0:14.25,x1:15.75,y0:7.85,y1:9.35}];
+  g.agents=[{pickUnits:(gg,o,l)=>[l[0]],pickTarget:(gg,u,l)=>l[0],choose:(gg,n,l)=>l[0],decide:()=>true},{}];return {g,me,foe};};
+ const meanOf=(f)=>{let t=0,t2=0;for(let i=0;i<N;i++){const x=f();t+=x;t2+=x*x;}const m=t/N;return {m,se:Math.sqrt(Math.max(1e-9,t2/N-m*m)/N)};};
+ const chk=(name,exp,f)=>{const {m,se}=meanOf(f);cov.cmdEff=(cov.cmdEff||0)+1;if(Math.abs(m-exp)>5*se+0.02)V('COMMAND-EFECTO',`${name}: esperado ${exp.toFixed(3)} obs ${m.toFixed(3)}±${se.toFixed(3)}`);};
+ // INSPIRING PRESENCE: «Roll a dice. For the rest of the turn, add the number rolled to the control score of that HERO.»
+ chk('INSPIRING PRESENCE (control +D6)',3.5,()=>{const {g,me}=mk();CMD['INSPIRING PRESENCE'].run(g,0);return g.ctlOf(me)-1;});
+ // TERRIFYING ASSAULT: «Roll a dice. Subtract the roll from the target's control score»
+ chk('TERRIFYING ASSAULT (control −D6)',3.5,()=>{const {g,foe}=mk();CMD['TERRIFYING ASSAULT'].run(g,0);return -(foe.fx.filter(f=>f.k==='ctl').reduce((a,f)=>a+f.v,0));});
+ // DETERMINED EFFORT: «Add D3 to charge rolls for that unit for the rest of the turn.»
+ chk('DETERMINED EFFORT (+D3 a la carga)',2,()=>{const {g,me}=mk();me.models=me.models.map(m=>({...m,y:2}));CMD['DETERMINED EFFORT'].run(g,0);const f=me.fx.find(f=>f.k==='charge');return f?(typeof f.v==='function'?f.v():f.v):0;});
+ // AURA OF ENDING: «Roll a dice for each of those enemy units. On a 4+, inflict 2 mortal damage» → media 1 por unidad enemiga
+ chk('AURA OF ENDING (2 mortales con 4+)',1,()=>{const {g,foe}=mk();foe.dmg=0;CMD['AURA OF ENDING'].run(g,0);return foe.dmg;});
+ // RIGGED EXPLOSIONS: D3 mortales a CADA unidad (amiga y enemiga) a ≤3" de la reliquia → media 2 cada una
+ chk('RIGGED EXPLOSIONS (D3 a cada unidad)',2,()=>{const {g,foe}=mk();foe.dmg=0;CMD['RIGGED EXPLOSIONS'].run(g,0);return foe.dmg;});
+ chk('RIGGED EXPLOSIONS (también a la propia)',2,()=>{const {g,me}=mk();me.dmg=0;CMD['RIGGED EXPLOSIONS'].run(g,0);return me.dmg;});
+ // MOTIVATED BY GREED: «Add D6 to the target's control score until the start of your next turn»
+ chk('MOTIVATED BY GREED (+D6)',3.5,()=>{const {g,me}=mk();CMD['MOTIVATED BY GREED'].run(g,0);return me.fx.filter(f=>f.k==='ctl').reduce((a,f)=>a+f.v,0);});
+ // RISE TO THE CHALLENGE: Heal (D6) a un HERO dañado (daño 50) → media 3.5
+ chk('RISE TO THE CHALLENGE (Heal D6)',3.5,()=>{const {g,me}=mk();me.dmg=50;CMD['RISE TO THE CHALLENGE'].run(g,0);return 50-me.dmg;});
+ // SCROLL OF ARCANE BOLT: 2+ → D3 mortales → media 5/6·2
+ chk('SCROLL OF ARCANE BOLT (2+: D3)',(5/6)*2,()=>{const {g,foe}=mk();foe.dmg=0;CMD['SCROLL OF ARCANE BOLT'].run(g,0);return foe.dmg;});
+ // GRIND THEM TO DUST / ventana: tras la 1ª lucha D3 mortales a la propia unidad → se prueba en partidas (audit)
+ // GO DOWN FIGHTING: por cada salvación sin modificar de 5+ contra ataque cuerpo a cuerpo, 1 mortal al atacante TRAS la lucha
+ {const {g,me,foe}=mk();let calls=0;const ev=[];g.on('afterFight',()=>ev.push('after'));CMD['GO DOWN FIGHTING'].run(g,0);
+  g.emit('saveRoll',{unit:me,roll:6,att:foe,mode:'melee'});g.emit('saveRoll',{unit:me,roll:5,att:foe,mode:'melee'});g.emit('saveRoll',{unit:me,roll:4,att:foe,mode:'melee'});g.emit('saveRoll',{unit:me,roll:6,att:foe,mode:'ranged'});
+  cov.cmdEff++;if(foe.dmg!==0)V('COMMAND-EFECTO',`GO DOWN FIGHTING: daño ${foe.dmg} antes de resolver la FIGHT (debe ser después) o por ataque a distancia`);
+  g.emit('afterFight',{unit:foe,dealt:0,slain:0});if(foe.dmg!==2)V('COMMAND-EFECTO',`GO DOWN FIGHTING: tras la FIGHT daño ${foe.dmg}, esperado 2 (dos salvaciones 5+/6 sin modificar en melee)`);}
+}
+
 // ================= (G) PARTIDAS: reglas con geometría PROPIA =================
 const dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y),gapM=(a,b)=>Math.max(0,dist(a,b)-a.r-b.r);
 const gapU=(A,B)=>{let m=1e9;for(const a of A.models)for(const b of B.models){const x=gapM(a,b);if(x<m)m=x;}return m;};
@@ -379,6 +415,6 @@ function gameOracle(){
   const mk=k=>{const b=AI.loadBrain(['easy','medium','hard'][(i+k)%3]);let q=SEED*131+i*17+k;b.rng=()=>{q=(q*16807)%2147483647;return q/2147483647;};return b;};
   try{S.run(SEED*1000+i,fa,fb,false,{agents:[AI.makeAgent(mk(0),null,0),AI.makeAgent(mk(1),null,1)],deploy:true,onGame:()=>{}});}catch(e){V('PARTIDA',`${cur.tag}: excepción ${e.message}`);}}
  T.Game.prototype.runBattle=origRun;}
-timingOracle();chargeWeapons();passiveOracle();modOracle();abilityEffectOracle();commandOracle();tacticOracle();dispatchOracle();gameOracle();
-console.log(`Oráculo 3: armas Charge/Anti-charge ${cov.weapC} pruebas; pasivas plantilla ${cov.passive}+${cov.mod||0} con ataques reales (${cov.passiveSkipped} sin plantilla); partidas ${NG}: ${cov.mv} movimientos, ${cov.chg} cargas, ${cov.shot} disparos, ${cov.pile} combates, ${cov.ctl} controles de objetivo; commands ${cov.cmd||0}; condiciones táctica ${cov.tactic||0}; efectos probados ${cov.eff||0} (${cov.effSkipped||0} sin sondeo); temporización ${cov.timing} habilidades activas comprobadas (${cov.once} «Once Per Battle»), ${cov.timingSkipped} pasivas/disparadas omitidas`);
+timingOracle();chargeWeapons();passiveOracle();modOracle();abilityEffectOracle();commandOracle();tacticOracle();commandEffectOracle();dispatchOracle();gameOracle();
+console.log(`Oráculo 3: armas Charge/Anti-charge ${cov.weapC} pruebas; pasivas plantilla ${cov.passive}+${cov.mod||0} con ataques reales (${cov.passiveSkipped} sin plantilla); partidas ${NG}: ${cov.mv} movimientos, ${cov.chg} cargas, ${cov.shot} disparos, ${cov.pile} combates, ${cov.ctl} controles de objetivo; commands ${cov.cmd||0}; condiciones táctica ${cov.tactic||0}; efectos de command ${cov.cmdEff||0}; efectos probados ${cov.eff||0} (${cov.effSkipped||0} sin sondeo); temporización ${cov.timing} habilidades activas comprobadas (${cov.once} «Once Per Battle»), ${cov.timingSkipped} pasivas/disparadas omitidas`);
 const ids=Object.keys(viol);if(!ids.length)console.log('Sin violaciones.');else{for(const id of ids){console.log(`\n${id}: ${viol[id].n}`);for(const e of viol[id].ex)console.log('  '+e);}process.exitCode=1;}

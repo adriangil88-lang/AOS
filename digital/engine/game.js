@@ -108,7 +108,7 @@ class Game{
       if(!wn&&this.failHook&&this.failHook('wound',att,att,tgt))wn=true;
       if(!wn)continue;
       // SAVE
-      const sr=this.roll(tgt.owner,'save');const repS=this._rep;if(this.emit)this.emit('saveRoll',{unit:tgt,roll:sr,att});let smod=this.fx(tgt,'save',ctx).sum;smod=Math.min(1,smod);if(this.fx(tgt,'ignoreSaveMods',ctx).has)smod=0;if(smod<0&&this.fx(tgt,'ignoreNegSave',ctx).has)smod=0;if(repS)smod=0;
+      const sr=this.roll(tgt.owner,'save');const repS=this._rep;if(this.emit)this.emit('saveRoll',{unit:tgt,roll:sr,att,mode});let smod=this.fx(tgt,'save',ctx).sum;smod=Math.min(1,smod);if(this.fx(tgt,'ignoreSaveMods',ctx).has)smod=0;if(smod<0&&this.fx(tgt,'ignoreNegSave',ctx).has)smod=0;if(repS)smod=0;
       const svNeed=tgt.sv;
       let saved=sr!==1&&(sr+smod-rend>=svNeed);
       if(!saved&&!repS&&this.rerollHook('save',tgt)){const s2=this.roll(tgt.owner,'save');saved=s2!==1&&(s2+smod-rend>=svNeed);}
