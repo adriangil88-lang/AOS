@@ -91,3 +91,7 @@ Fuentes: libro (reglas/pNN.txt), FAQ/errata abril 2026 (mandan sobre el libro), 
 - 43 Stormcast: Stalwart Defenders exigía solo el centro del objetivo en territorio propio; ahora 'wholly' = círculo completo. Resto OK.
 - 44 Stormcast (Yndrasta): OK.
 - 45 Sylvaneth: OK. ==> Los 43 ejércitos verificados palabra por palabra (03–45).
+
+## Twists (revisión final)
+- Implementadas con datos reales de terreno: SECURED SUPPLY LINES (control de terrain feature según Core 32.3 + FAQ: control score de unidades a ≤3", empate = nadie, no persiste; ward 5+ del underdog) y EQUIVALENT ESCALADES (gran terreno en territorio enemigo). Sin implementar el objeto "Barrel of Emberstone" (efecto no incluido en el texto disponible).
+- SIN EFECTO por falta de datos del mapa (reliquias, objetos colocables, carreteras, icono): TAKE THE LAND, DARKENED SKIES, HAUNTED LOCUS, CRUX POINT, STOCKPILING DRIVE, RAPID MANOEUVRES, CURSED TREASURE, WE'LL HAVE THAT! y las tácticas/comandos con reliquias (COMB THE AREA, TAKE WHAT'S THEIRS, MATERIAL GAINS, RIGGED EXPLOSIONS, RACE FOR THE LOOT, FOOL'S GOLD, COVETOUS FRENZY, MOTIVATED BY GREED, PROTECT THE LOOT). Las reglas de reliquias no están en el reglamento Core/Spearhead: están en las cartas de mapa del mod (imágenes).

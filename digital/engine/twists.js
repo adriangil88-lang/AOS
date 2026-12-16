@@ -15,6 +15,9 @@ const myUnit=(g,p,n)=>{const l=g.live(p);if(!l.length)return null;const ag=g.age
 const foeUnit=(g,p,n)=>{const l=g.live(1-p);if(!l.length)return null;const ag=g.agents[p];return ag.pickUnits?ag.pickUnits(g,p,l,1,n)[0]:pickOne(g,p,n,l);};
 const objs=g=>g.objectives.filter(o=>!o.temp);
 const heal=(g,u,n)=>{if(!g.fx(u,'noHeal',{}).has)u.dmg=Math.max(0,u.dmg-n);};
+// Control de terrain feature (Core 32.3 + FAQ abril 2026): se disputa dentro del combat range (3"), cada unidad usa su control score; mayor total gana; empate = nadie; no persiste.
+const nearTF=(u,T)=>u.models.some(m=>{const dx=Math.max(T.x0-m.x,0,m.x-T.x1),dy=Math.max(T.y0-m.y,0,m.y-T.y1);return Math.hypot(dx,dy)-m.r<=3;});
+const tfCtl=(g,T)=>{const sc=[0,0];for(const u of g.live())if(nearTF(u,T))sc[u.owner]+=g.ctlOf(u);return sc[0]>sc[1]?0:sc[1]>sc[0]?1:-1;};
 const NA={sinDatos:true};
 const TW={
  'RING OF FIRE':{start(g){const p=decider(g);const o=pickOne(g,p,'Ring of Fire',objs(g));o.lockRound=g.round;g.updateControl();},after(g){for(const u of g.live().slice())g.mortal(u,g.rng.d3(),null);}},
@@ -33,6 +36,8 @@ const TW={
  'UNCOMPROMISING INVASION':{start(g){if(g.underdogP>=0){const u=myUnit(g,g.underdogP,'Uncompromising');if(u)g.addFx(u,{k:'ctl',v:g.rng.d6(),until:'round'});}},score:(g,p)=>objs(g).filter(o=>o.ctrl===p&&!g.cfg.territory(p)({x:o.x,y:o.y})===true&&!g.live(1-p).some(u=>contest(u,o))).length+objs(g).filter(o=>o.ctrl===p&&g.cfg.territory(p)({x:o.x,y:o.y})&&false).length},
  'INVINCIBLE REDOUBTS':{start(g){const p=decider(g);const e=pickOne(g,p,'Redoubts',['Precision Strike','Dissent in the Ranks']);if(e==='Precision Strike'){const u=myUnit(g,p,'Precision Strike');if(u)g.addFx(u,{k:'sfirst',flag:true,until:'round',cond:()=>u.models.every(m=>g.cfg.territory(p)({x:m.x,y:m.y}))});}else{const u=foeUnit(g,p,'Dissent');if(u)g.addFx(u,{k:'slast',flag:true,until:'round',cond:()=>u.models.every(m=>g.cfg.territory(1-p)({x:m.x,y:m.y}))});}}},
  'DISCIPLINED CONQUEST':{start(g){const os=objs(g);g.tw.o=[];if(g.underdogP>=0){const a=pickOne(g,g.underdogP,'Disciplined',os);g.tw.o=[a,pickOne(g,g.underdogP,'Disciplined',os.filter(x=>x!==a))];}else{for(const p of [g.active,1-g.active])g.tw.o.push(pickOne(g,p,'Disciplined',os.filter(x=>!g.tw.o.includes(x))));}},score:(g,p)=>g.tw.o&&g.tw.o.length===2&&g.tw.o.every(o=>o&&o.ctrl===p)?2:0},
+ 'SECURED SUPPLY LINES':{start(g){const ts=g.terrain||[];g.tw.t=[];if(ts.length<2)return;if(g.underdogP>=0){const a=pickOne(g,g.underdogP,'Supply Lines',ts);g.tw.t=[a,pickOne(g,g.underdogP,'Supply Lines',ts.filter(x=>x!==a))];const u=myUnit(g,g.underdogP,'Supply Lines');if(u)g.addFx(u,{k:'ward',v:5,until:'round',cond:()=>g.tw.t.some(T=>T&&nearTF(u,T))});}else{for(const p of [g.active,1-g.active])g.tw.t.push(pickOne(g,p,'Supply Lines',ts.filter(x=>!g.tw.t.includes(x))));}},score:(g,p)=>g.tw.t&&g.tw.t.length===2&&g.tw.t.every(T=>T&&tfCtl(g,T)===p)?1:0},
+ 'EQUIVALENT ESCALADES':{score:(g,p)=>{const T=(g.terrain||[]).find(t=>t.large&&t.owner===1-p);return T&&tfCtl(g,T)===p?1:0;}},
  'BANISH YOUR FEARS':{start(g){if(g.underdogP>=0){const u=myUnit(g,g.underdogP,'Banish');if(u)g.addFx(u,{k:'rend',v:1,until:'round',cond:(c)=>c.w&&c.w.k==='melee'&&c.tgt&&c.tgt.chargedTurn===tk(g)});}},score:(g,p)=>g.objectives.filter((o,i)=>o.ctrl===p&&g.tt.ctrl0[i]===1-p).length},
  'SURVIVOR\'S GRIEF':{start(g){const p=decider(g);const u=myUnit(g,p,'Survivor\'s Grief');if(u){g.addFx(u,{k:'runThenCharge',flag:true,until:'round'});g.addFx(u,{k:'retreatThenCharge',flag:true,until:'round'});}},score:(g,p)=>g.units.filter(u=>u.owner===p&&!u.isReplacement&&(u.destroyed||u.replaced)).length},
  'SAVAGE MOURNING':{score:(g,p)=>{let s=g.live(p).filter(u=>g.inCombat(u)).length;if(g.underdogP===p&&g.units.filter(u=>u.owner===p&&u.destroyed).length>g.units.filter(u=>u.owner===1-p&&u.destroyed).length)s++;return s;}},
@@ -45,7 +50,7 @@ const TW={
  'STAGING POSTS':{start(g){g.tw.o=[];const os=objs(g);for(const p of [g.active,1-g.active]){let o=pickOne(g,p,'Staging Posts',os.filter(x=>!g.tw.o.includes(x)));if(g.underdogP===1-p&&g.rng.d6()>=3){const l=os.filter(x=>!g.tw.o.includes(x)&&x!==o);if(l.length)o=pickOne(g,p,'Staging Posts',l);}g.tw.o.push(o);}},score:(g,p)=>(g.tw.o||[]).filter(o=>o&&o.ctrl===p).length},
 };
 TW['RECLAIM GHYRAN']=TW['RECLAIM AQSHY'];
-// sin datos de mapa (reliquias, objetos, carreteras, terreno): SECURED SUPPLY LINES, TAKE THE LAND, DARKENED SKIES, HAUNTED LOCUS, CRUX POINT, STOCKPILING DRIVE, RAPID MANOEUVRES, EQUIVALENT ESCALADES, CURSED TREASURE, WE'LL HAVE THAT!
+// sin datos de mapa (reliquias, objetos, carreteras): TAKE THE LAND, DARKENED SKIES, HAUNTED LOCUS, CRUX POINT, STOCKPILING DRIVE, RAPID MANOEUVRES, CURSED TREASURE, WE'LL HAVE THAT!
 P.initTwists=function(cfg){
  const name=(cfg&&cfg.twist)||'Aqshy';const re=DECKS[name];this.twistDeck=cards.filter(c=>re.test(c.deck)).map(c=>c.name);
  for(let i=this.twistDeck.length-1;i>0;i--){const j=Math.floor(this.rng.next()*(i+1));[this.twistDeck[i],this.twistDeck[j]]=[this.twistDeck[j],this.twistDeck[i]];}
