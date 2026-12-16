@@ -1,5 +1,5 @@
 'use strict';
-const {Game,makeUnit}=require('./game.js');const G=require('./geom.js');
+const {Game,makeUnit}=require('./game.js');require('./events.js');const G=require('./geom.js');
 const OBJ_R=0.79; // marcador 40mm
 const P=Game.prototype;
 const tk=(g)=>g.round*10+g.turn;
@@ -68,7 +68,7 @@ P.doShoot=function(u,t){
 // ---------- combate ----------
 P.canFight=function(u){return !u.destroyed&&!u.reserve&&!u.fought&&(this.inCombat(u)||u.chargedTurn===tk(this));};
 P.doFight=function(u){
- u.fought=true;this.pileIn(u);
+ u.fought=true;this.emit('fought',{unit:u});this.pileIn(u);
  const tg=this.enemiesInCombat(u);if(!tg.length)return;
  // todos los ataques melee: reparto simple — el agente elige objetivos; aquí todo al elegido por agente
  const ag=this.agents[u.owner];const t=ag.fightTarget?ag.fightTarget(this,u,tg):tg[0];
@@ -111,7 +111,7 @@ P.scoreTurn=function(){
 P.runTurn=function(p){
  this.active=p;this.turn=p===this.firstPlayer?1:2;const ag=this.agents[p];
  for(const u of this.units)u.fx=u.fx.filter(f=>!(f.until==='nextturn'&&f.src===p));
- this.say(`— Turno de J${p+1} (ronda ${this.round}) —`);
+ this.say(`— Turno de J${p+1} (ronda ${this.round}) —`);this.emit('startTurn',{player:p});
  this.phase='hero';if(this.hooks.phase)this.hooks.phase(this,'hero');
  this.phase='movement';
  for(const u of this.live(p).slice()){if(u.destroyed)continue;const a=ag.moveOrder?ag.moveOrder(this,u):{kind:'normal',dest:this.centroid(u)};if(a.kind!=='none')this.doMove(u,a.kind,a.dest);}

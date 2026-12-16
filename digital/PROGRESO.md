@@ -67,3 +67,4 @@ Erratas abril 2026 aplicadas a data/*.json (script tools/apply_errata.py). Pendi
 - Compilador v1.2: 215 ok/71 parciales/251 pendientes. TODO motor: expirar fx 'nextturn' al inicio del siguiente turno del dueño; 'phase' al acabar fase.
 - fx 'nextturn' y 'phase' ya caducan en el motor.
 - PENDIENTES_HABILIDADES.md: lista por ejército de lo que falta codificar.
+- engine/events.js (bus de eventos) + engine/manual/03.js (Gore Pilgrims completo, texto citado). Patrón para el resto de ejércitos: manual/NN.js con install(g,owner). Faltan los demás 42.

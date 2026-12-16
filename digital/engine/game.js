@@ -91,7 +91,7 @@ class Game{
   const ward=this.wardOf(tgt);let p=pool;
   if(ward){let k=0;for(let i=0;i<pool;i++){if(this.rng.d6()>=ward)k++;}p=pool-k;}
   tgt.dmg+=p;let slain=0;
-  while(tgt.dmg>=tgt.hp&&tgt.models.length>0){tgt.dmg-=tgt.hp;this.removeModel(tgt);slain++;}
+  while(tgt.dmg>=tgt.hp&&tgt.models.length>0){tgt.dmg-=tgt.hp;this.removeModel(tgt);slain++;if(this.emit)this.emit('modelSlain',{unit:tgt,src});}
   if(tgt.models.length===0)this.destroy(tgt,src);
   if(src!==undefined)this.stats.dmg[src.owner]+=p;
   return{dealt:p,slain};}
