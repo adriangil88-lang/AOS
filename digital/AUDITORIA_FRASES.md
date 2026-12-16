@@ -294,3 +294,6 @@ Cargas reales a una reliquia (necesita 6 y 8): probabilidad 2D6 ≥ distancia−
 
 ## Oráculo 3 — WARD condicionales (resto) (aos-v052)
 Añadidas 3 plantillas a `wardStrikeOracle`: Temple Guardians (general + INFANTRY a ≤3" del general; INFANTRY a 4,5" y no-INFANTRY sin ward), I Got Dis, Boss (Snarlboss a ≤3"), Blood-woken Runes (ward 5+ solo a la unidad que usó FIGHT). Total 10 habilidades. Mutaciones Temple Guardians 3"→6" y Blood-woken 5+→4+ detectadas. Sin cubrir: Staying Useful (fichas) y Daemonic Resilience (DPP), pasivas sin plantilla.
+
+## Oráculo 3 — Daemonic Resilience (aos-v053)
+Con 0/1/2/3 DPP: ward null/6+/5+/5+ y «ignorar el primer punto de daño de cada fase» solo con 3 DPP, comprobado también con daño real (`applyDamage`). Mutaciones (umbral 2→3 DPP; no restar el primer punto) detectadas. Sin cubrir: Staying Useful (fichas) y pasivas sin plantilla.
