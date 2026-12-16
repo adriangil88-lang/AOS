@@ -279,3 +279,6 @@ Independiente de `audit.js` y `oracle2.js`. Bloques: **(T)** temporización de l
 
 ## Oráculo 3 — COUNTER-CHARGE y FORWARD TO VICTORY (aos-v047)
 Probabilidad real de cargar (2D6 ≥ distancia−0,3") con cargas a 6/8/10 contra la analítica: COUNTER-CHARGE = p; FORWARD TO VICTORY = 1−(1−p)² (una sola repetición). Fallo real hallado y corregido: el fx `rerollCharge` de FORWARD TO VICTORY no se consumía (faltaba `once:true`), permitiendo repeticiones posteriores en el mismo turno. Mutaciones (quitar `once`, repetir con 1D6) detectadas. Pendiente: RACE FOR THE LOOT (acabar carga a ½" de la reliquia), WARD/STRIKE condicionales y efectos de twists por ronda.
+
+## Oráculo 3 — Twists con efecto por ronda sobre tiradas (aos-v048)
+`twistRoundOracle`: ataques reales (2500 por caso) contra la analítica para WREATHED IN SMOKE (solo 6 naturales aciertan contra unidades que disputan el objetivo), CO-ORDINATED BOMBARDMENT (−1 a impactar al rival del underdog mientras disputa) y GOT YOUR BACK (+1 salvación a ≤3" de otra unidad amiga), con casos «cumple» y «no cumple» (amigo a 4,5" no da bonus). Mutaciones detectadas: Bombardment −1→0, Got Your Back 3"→6", Wreathed 6→5+. Sin cubrir aún: TAKE THE LAND (+1 herir del underdog, necesita terreno grande), INVINCIBLE REDOUBTS, RACE FOR THE LOOT, WARD/STRIKE condicionales.

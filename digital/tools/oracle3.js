@@ -531,6 +531,27 @@ function modFxOracle(){
  cov.modfx=got;cov.modfxRan=ran;cov.modfxNone=noFx;
 }
 
+
+// ================= (R) Twists con efecto por ronda sobre tiradas: WREATHED IN SMOKE, CO-ORDINATED BOMBARDMENT, GOT YOUR BACK (ataques reales vs analítica) =================
+function twistRoundOracle(){const {Game}=require(E+'/game.js');require(E+'/twists.js');const TW=Game.TW;
+ const N=2500;let sd=0;const W=(k)=>({n:'Sonda',k,rng:k==='ranged'?'30"':undefined,a:'4',h:'3+',w:'3+',r:'-',d:'1',ab:''});
+ const mk=()=>{const g=bench(SEED*104729+(++sd));g.units=[];g.round=1;g.turn=1;g.active=0;g.objectives=[{x:15,y:11,r:3}];try{g.initTwists({});}catch(e){}g.relics=g.relics||[];
+  const A=makeUnit({n:'Atac',models:1,mv:5,hp:100000,sv:'-',ctl:1,kw:['INFANTRY'],weapons:[W('melee')],abil:[]},0);const B=makeUnit({n:'Obj',models:1,mv:5,hp:100000,sv:'4+',ctl:1,kw:['INFANTRY'],weapons:[],abil:[]},1);
+  A.models=[{x:3,y:3,r:.5}];B.models=[{x:3,y:3.9,r:.5}];g.units.push(A,B);
+  g.agents=[{pickUnits:(gg,pl,l)=>[l[0]],pickTarget:(gg,u,l)=>l[0],choose:(gg,n,l)=>l[0],decide:()=>true},{pickUnits:(gg,pl,l)=>[l[0]],pickTarget:(gg,u,l)=>l[0],choose:(gg,n,l)=>l[0],decide:()=>true}];return{g,A,B};};
+ const meas=(g,A,B)=>{let s1=0,s2=0;for(let i=0;i<N;i++){const x=g.attack(A,B,'melee',{});s1+=x;s2+=x*x;}const m=s1/N;return{m,se:Math.sqrt(Math.max(1e-9,s2/N-m*m)/N)};};
+ const chk=(lab,r,exp)=>{cov.twistRound=(cov.twistRound||0)+1;if(Math.abs(r.m-exp)>5*r.se+0.02*Math.max(1,exp)+0.01)V('TWIST-RONDA',`${lab}: esperado ${exp.toFixed(3)} obs ${r.m.toFixed(3)}±${r.se.toFixed(3)}`);};
+ const w=W('melee');
+ for(const inObj of [true,false]){
+  // WREATHED IN SMOKE: solo aciertan 6 naturales contra unidades que disputan el objetivo
+  {const {g,A,B}=mk();g.underdogP=1;if(inObj){B.models=[{x:15,y:11,r:.5}];A.models=[{x:15,y:10.1,r:.5}];}g.tw={name:'WREATHED IN SMOKE'};TW['WREATHED IN SMOKE'].start(g);g.emit('attackDeclared',{att:A,tgt:B});chk('WREATHED IN SMOKE '+(inObj?'disputa':'fuera'),meas(g,A,B),expEnum(w,inObj?{hSet:6}:{},4));}
+  // CO-ORDINATED BOMBARDMENT: −1 a impactar a unidades del rival del underdog mientras disputan el objetivo
+  {const {g,A,B}=mk();g.underdogP=1;A.models=inObj?[{x:15,y:11,r:.5}]:[{x:3,y:3,r:.5}];B.models=[{x:A.models[0].x,y:A.models[0].y+.9,r:.5}];g.tw={name:'CO-ORDINATED BOMBARDMENT'};TW['CO-ORDINATED BOMBARDMENT'].start(g);chk('CO-ORDINATED BOMBARDMENT '+(inObj?'disputa':'fuera'),meas(g,A,B),expEnum(w,inObj?{h:-1}:{},4));}
+  // GOT YOUR BACK: +1 a salvaciones dentro de 3" de otra unidad amiga
+  {const {g,A,B}=mk();g.underdogP=1;const B2=makeUnit({n:'Amigo',models:1,mv:5,hp:100000,sv:'4+',ctl:1,kw:['INFANTRY'],weapons:[],abil:[]},1);B2.models=[{x:3.5,y:inObj?5:9.4,r:.5}];g.units.push(B2);g.tw={name:'GOT YOUR BACK'};TW['GOT YOUR BACK'].start(g);chk('GOT YOUR BACK '+(inObj?'cerca':'lejos'),meas(g,A,B),expEnum(w,{},inObj?3:4));}
+ }
+}
+
 // ================= (G) PARTIDAS: reglas con geometría PROPIA =================
 const dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y),gapM=(a,b)=>Math.max(0,dist(a,b)-a.r-b.r);
 const gapU=(A,B)=>{let m=1e9;for(const a of A.models)for(const b of B.models){const x=gapM(a,b);if(x<m)m=x;}return m;};
@@ -604,6 +625,6 @@ function gameOracle(){
   const mk=k=>{const b=AI.loadBrain(['easy','medium','hard'][(i+k)%3]);let q=SEED*131+i*17+k;b.rng=()=>{q=(q*16807)%2147483647;return q/2147483647;};return b;};
   try{S.run(SEED*1000+i,fa,fb,false,{agents:[AI.makeAgent(mk(0),null,0),AI.makeAgent(mk(1),null,1)],deploy:true,onGame:()=>{}});}catch(e){V('PARTIDA',`${cur.tag}: excepción ${e.message}`);}}
  T.Game.prototype.runBattle=origRun;}
-timingOracle();chargeWeapons();passiveOracle();modOracle();abilityEffectOracle();commandOracle();tacticOracle();commandEffectOracle();commandEffectOracle2();twistOracle();setupOracle();modFxOracle();dispatchOracle();gameOracle();
-console.log(`Oráculo 3: armas Charge/Anti-charge ${cov.weapC} pruebas; pasivas plantilla ${cov.passive}+${cov.mod||0} con ataques reales (${cov.passiveSkipped} sin plantilla); partidas ${NG}: ${cov.mv} movimientos, ${cov.chg} cargas, ${cov.shot} disparos, ${cov.pile} combates, ${cov.ctl} controles de objetivo; commands ${cov.cmd||0}; condiciones táctica ${cov.tactic||0}; efectos de command ${cov.cmdEff||0}; comprobaciones de twist ${cov.twist||0}; set-up ${cov.setupPlaced||0}/${cov.setup||0} colocaciones; mod-fx ${cov.modfx||0}/${cov.modfxRan||0}/${cov.modfxCand||0} (sin fx: ${cov.modfxNone||0}); efectos probados ${cov.eff||0} (${cov.effSkipped||0} sin sondeo); temporización ${cov.timing} habilidades activas comprobadas (${cov.once} «Once Per Battle»), ${cov.timingSkipped} pasivas/disparadas omitidas`);
+timingOracle();chargeWeapons();passiveOracle();modOracle();abilityEffectOracle();commandOracle();tacticOracle();commandEffectOracle();commandEffectOracle2();twistOracle();setupOracle();modFxOracle();twistRoundOracle();dispatchOracle();gameOracle();
+console.log(`Oráculo 3: armas Charge/Anti-charge ${cov.weapC} pruebas; pasivas plantilla ${cov.passive}+${cov.mod||0} con ataques reales (${cov.passiveSkipped} sin plantilla); partidas ${NG}: ${cov.mv} movimientos, ${cov.chg} cargas, ${cov.shot} disparos, ${cov.pile} combates, ${cov.ctl} controles de objetivo; commands ${cov.cmd||0}; condiciones táctica ${cov.tactic||0}; efectos de command ${cov.cmdEff||0}; comprobaciones de twist ${cov.twist||0}; set-up ${cov.setupPlaced||0}/${cov.setup||0} colocaciones; twists-ronda ${cov.twistRound||0}; mod-fx ${cov.modfx||0}/${cov.modfxRan||0}/${cov.modfxCand||0} (sin fx: ${cov.modfxNone||0}); efectos probados ${cov.eff||0} (${cov.effSkipped||0} sin sondeo); temporización ${cov.timing} habilidades activas comprobadas (${cov.once} «Once Per Battle»), ${cov.timingSkipped} pasivas/disparadas omitidas`);
 const ids=Object.keys(viol);if(!ids.length)console.log('Sin violaciones.');else{for(const id of ids){console.log(`\n${id}: ${viol[id].n}`);for(const e of viol[id].ex)console.log('  '+e);}process.exitCode=1;}
