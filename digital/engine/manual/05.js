@@ -14,7 +14,7 @@ module.exports=function install(g,owner){
  if(pick()==='Ironweld Discipline')A[owner].push({name:'Ironweld Discipline',phase:'shooting',who:'enemy',oncePerTurn:true,can:()=>g.live(owner).some(u=>u.name==='Ironweld Great Cannon'),
   run(ag){const c=g.live(owner).find(u=>u.name==='Ironweld Great Cannon');if(g.rng.d6()<3)return;const ts=g.shootTargets(c);if(!ts.length)return;const t=ag.shootTarget?ag.shootTarget(g,c,ts):ts[0];if(t)g.doShoot(c,t);}});
  // Flask of Lethisian Darkwater — Once Per Battle, Start of Any Turn: "Heal (D6) your general."
- if(enh()==='Flask of Lethisian Darkwater')A[owner].push({name:'Flask of Lethisian Darkwater',phase:'start',who:'any',oncePerBattle:true,can:()=>!!gen()&&gen().dmg>0,run(){const x=gen();x.dmg=Math.max(0,x.dmg-g.rng.d6());}});
+ if(enh()==='Flask of Lethisian Darkwater')A[owner].push({name:'Flask of Lethisian Darkwater',phase:'start',who:'any',oncePerBattle:true,can:()=>!!gen()&&gen().dmg>0,run(){const x=gen();g.heal(x,g.rng.d6());}});
  // Heirloom Blade — Passive: "Add 1 to the Rend characteristic of your general's Master-forged Longsword."
  if(enh()==='Heirloom Blade')g.addFx(gen(),{k:'rend',v:1,until:'battle',cond:(c)=>c.w&&c.w.n==='Master-forged Longsword'});
  // Brazier of Holy Flame — End of Any Turn, Declare: "Pick a Freeguild Steelhelms unit within your general's combat range." Effect: "You can return up to D3 slain models to that unit."

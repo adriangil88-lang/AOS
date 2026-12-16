@@ -21,7 +21,7 @@ P.runOps=function(ops,ctx){
   if(op.foreach){const n=ctx.target?ctx.target.models.length:0;let hits=0;for(let i=0;i<n;i++)if(this.rng.d6()>=op.foreach.ge)hits++;
    if(op.mortal){const d=hits*(this.rng.expr(op.mortal));this.mortal(tgt(op.to),d,ctx.user);}else if(op.ret){this.returnModels(tgt('target'),hits*(+op.ret||1));}continue;}
   if(op.mortal){const d=op.mortal==='roll'?ctx.roll:this.rng.expr(op.mortal);const t=tgt(op.to);if(t&&!t.destroyed)this.mortal(t,d,ctx.user);continue;}
-  if(op.heal){const t=tgt(op.to);if(t)t.dmg=Math.max(0,t.dmg-this.rng.expr(op.heal));continue;}
+  if(op.heal){const t=tgt(op.to);if(t)this.heal(t,this.rng.expr(op.heal));continue;}
   if(op.ward){const t=tgt(op.to);if(t)this.addFx(t,{k:'ward',v:op.ward,until:op.until||'turn'});continue;}
   if(op.flag){const t=tgt(op.to);if(t)this.addFx(t,{k:op.flag==='strikefirst'?'sfirst':'slast',flag:true,until:op.until||'turn'});continue;}
   if(op.fx){const t=op.on==='self'?ctx.user:op.on==='target'?ctx.target:(op.ctx&&/this unit/i.test(op.ctx)?ctx.user:ctx.target||ctx.user);
@@ -40,4 +40,5 @@ P.returnModels=function(u,n){if(this.fx(u,'noHeal',{}).has)return;const have=u.m
   for(let ring=0;ring<4&&!placed;ring++){const gap=[0.05,0.5,0.95,1.0][ring];
    for(const b of base){for(let a=0;a<16&&!placed;a++){const ang=a*Math.PI/8,d=b.r+u.r+gap*0.999;const x=b.x+Math.cos(ang)*d,y=b.y+Math.sin(ang)*d;if(okPos(x,y,u.r)){u.models.push({x,y,r:u.r});placed=true;}}if(placed)break;}}
   if(!placed)break;}};
+P.heal=function(u,n){if(!u||this.fx(u,'noHeal',{}).has)return 0;const b=u.dmg;u.dmg=Math.max(0,u.dmg-n);return b-u.dmg;};
 module.exports={};

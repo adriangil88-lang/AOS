@@ -21,7 +21,7 @@ module.exports=function install(g,owner){
  const maxA=(u)=>Math.max(0,...u.weapons.filter(w=>w.k==='melee').map(w=>g.rng.constructor&&parseInt(w.a)||(String(w.a).match(/\d+/)||[0])[0]*1));
  function cands(u){const mine=maxA(u);return g.enemiesInCombat(u).filter(e=>maxA(e)>mine);}
  // Sustained by Gore — End of Any Turn: "If any damage points were allocated to any enemy units by your general's combat attacks this turn, Heal (1) your general."
- if(enh()==='Sustained by Gore')g.on('endTurn',()=>{const x=gen();if(x&&g._genDmg===tkey())x.dmg=Math.max(0,x.dmg-1);});
+ if(enh()==='Sustained by Gore')g.on('endTurn',()=>{const x=gen();if(x&&g._genDmg===tkey())g.heal(x,1);});
  // Evasive Hunter — Passive: "Subtract 1 from hit rolls and wound rolls for shooting attacks that target your general."
  if(enh()==='Evasive Hunter'){const x=gen();if(x){g.addFx(x,{k:'hit_against',v:-1,until:'battle',cond:(c)=>c.mode==='ranged'});g.addFx(x,{k:'wound_against',v:-1,until:'battle',cond:(c)=>c.mode==='ranged'});}}
  // Killing Pounce — Once Per Battle, Any Charge Phase: "For the rest of the turn, when making charge rolls for your general, you can roll an additional dice, to a maximum of 3, but if you do, they must finish that charge in combat with the quarry."

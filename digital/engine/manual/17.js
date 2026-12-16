@@ -23,7 +23,7 @@ module.exports=function install(g,owner){
  // Voltaic Charge — Passive: "Your general's Akhelian Royal Weapons have Charge (+1 Damage)."
  if(enh()==='Voltaic Charge'&&gen())for(const w of gen().weapons)if(/Akhelian Royal Weapons/i.test(w.n)&&!g.hasAb(w,'Charge (+1 Damage)'))w.ab=(w.ab&&w.ab!=='-'?w.ab+', ':'')+'Charge (+1 Damage)';
  // Soul Stealer — End of Any Turn: "If your general is in combat, Heal (D3) your general."
- if(enh()==='Soul Stealer')g.on('endTurn',()=>{const x=gen();if(x&&g.inCombat(x))x.dmg=Math.max(0,x.dmg-g.rng.d3());});
+ if(enh()==='Soul Stealer')g.on('endTurn',()=>{const x=gen();if(x&&g.inCombat(x))g.heal(x,g.rng.d3());});
  // Raiders' Resolve — Your Hero Phase, Declare: "Pick another friendly unit wholly within this unit's combat range to be the target." Effect: "Roll a dice. On a 3+, add 1 to save rolls for the target until the start of your next turn."
  g.unitAbilities["Akhelian King:Raiders' Resolve"]={phase:'hero',run(ag,u){const l=g.live(owner).filter(t=>t!==u&&wh(t,u,3));if(!l.length)return;const t=ag.pickUnits?ag.pickUnits(g,owner,l,1,"Raiders' Resolve")[0]:l[0];if(g.rng.d6()>=3)g.addFx(t,{k:'save',v:1,until:'nextturn'});}};
  // Wave Rider — Any Charge Phase, Declare: "If this unit charged this phase, pick an enemy unit within 1" of it to be the target." Effect: "Roll a D3. On a 2+, inflict an amount of mortal damage on the target equal to the roll."

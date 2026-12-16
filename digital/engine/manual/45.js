@@ -13,7 +13,7 @@ module.exports=function install(g,owner){
  const nearT=(m,T,r)=>{const dx=Math.max(T.x0-m.x,0,m.x-T.x1),dy=Math.max(T.y0-m.y,0,m.y-T.y1);return Math.hypot(dx,dy)-m.r<=r;};
  const anyT=(u,r)=>(g.terrain||[]).some(T=>u.models.some(m=>nearT(m,T,r)));
  const allT=ms=>ms.every(m=>(g.terrain||[]).some(T=>nearT(m,T,3)));
- const heal=(u,n)=>{if(g.fx(u,'noHeal',{}).has)return;u.dmg=Math.max(0,u.dmg-n);};
+ const heal=(u,n)=>{if(g.fx(u,'noHeal',{}).has)return;g.heal(u,n);};
  const reset=(u,needT,ag)=>{const f=g.live(1-owner);const old=u.models;for(let i=0;i<3000;i++){let p;if(needT&&g.terrain.length&&i%2===0){const T=g.terrain[Math.floor(g.rng.next()*g.terrain.length)];p={x:T.x0+(T.x1-T.x0)*g.rng.next(),y:T.y0+(T.y1-T.y0)*g.rng.next()};}else p=ag.deployPoint?ag.deployPoint(g,u,i):{x:g.rng.next()*g.W,y:g.rng.next()*g.H};
   const ms=G.formation(old.length,u.r,p.x,p.y),t={models:ms};if(inB(ms)&&(!needT||allT(ms))&&f.every(e=>G.unitGap(t,e)>6)){u.models=ms;if(g.overlapAny(u,ms)){u.models=old;continue;}return true;}}u.models=old;return false;};
  // Ley Lines — Once Per Turn, End of Any Turn, Effect: "Heal (1) each friendly unit that is within 3" of any terrain features."

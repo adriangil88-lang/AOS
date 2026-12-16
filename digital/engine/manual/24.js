@@ -39,7 +39,7 @@ module.exports=function install(g,owner){
  // Fleshy Abundance — Your Hero Phase, Declare: "Pick a friendly unit wholly within 12" of this unit to be the target, then make a casting roll of 2D6." Effect: "On a 6+, subtract 1 from wound rolls for attacks that target that friendly unit until the start of your next turn."
  g.unitAbilities['Rotbringer Sorcerer:Fleshy Abundance']={phase:'hero',run(ag,u){const l=g.live(owner).filter(t=>wh(t,u,12));if(!l.length)return;const t=ag.pickUnits?ag.pickUnits(g,owner,l,1,'Fleshy Abundance')[0]:l[0];if(g.cast(owner,u)>=6)g.addFx(t,{k:'wound_against',v:-1,until:'nextturn'});}};
  // Endless Swarm — End of Any Turn, Declare: "Heal (D3) this unit."
- g.unitAbilities['Nurglings:Endless Swarm']={phase:'end',who:'any',run(ag,u){if(g.fx(u,'noHeal',{}).has)return;u.dmg=Math.max(0,u.dmg-g.rng.d3());}};
+ g.unitAbilities['Nurglings:Endless Swarm']={phase:'end',who:'any',run(ag,u){if(g.fx(u,'noHeal',{}).has)return;g.heal(u,g.rng.d3());}};
  // Attention Seekers — Any Charge Phase, Declare: "If this unit charged this phase, pick an enemy unit in combat with it to be the target." Effect: "Roll a D3. On a 2+, inflict an amount of mortal damage on the target equal to the roll."
  g.unitAbilities['Beast of Nurgle:Attention Seekers']={phase:'charge',who:'any',run(ag,u){if(u.chargedTurn!==tk())return;const l=g.enemiesInCombat(u);if(!l.length)return;const t=ag.pickTarget?ag.pickTarget(g,u,l,'Attention Seekers'):l[0];const r=g.rng.d3();if(r>=2)g.mortal(t,r,u);}};
  // Bilewood Stilts — Passive: "No mortal damage is inflicted on this unit when it uses RETREAT abilities."

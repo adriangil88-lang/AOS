@@ -12,7 +12,7 @@ module.exports=function install(g,owner){
  const spot=(u,n,d,terr,tag)=>{const ag=g.agents[owner];for(let i=0;i<3000;i++){const p=ag.deployPoint?ag.deployPoint(g,u,i):{x:g.rng.next()*g.W,y:g.rng.next()*g.H};const ms=G.formation(n,u.r,p.x,p.y);
   if(inB(ms)&&clear(u,ms,d)&&(!terr||ms.every(m=>g.inTerritory(m,owner))))return p;}return null;};
  // The Hunger — Passive: "Each time a friendly VAMPIRE unit uses a FIGHT ability, after all of its attacks have been resolved, Heal (X) that VAMPIRE unit where X is the number of damage points allocated by those attacks."
- g.on('afterFight',(gg,{unit,dealt})=>{if(unit.owner!==owner||!unit.kw.includes('VAMPIRE')||unit.destroyed||!dealt)return;if(g.fx(unit,'noHeal',{}).has)return;unit.dmg=Math.max(0,unit.dmg-dealt);});
+ g.on('afterFight',(gg,{unit,dealt})=>{if(unit.owner!==owner||!unit.kw.includes('VAMPIRE')||unit.destroyed||!dealt)return;if(g.fx(unit,'noHeal',{}).has)return;g.heal(unit,dealt);});
  // Death's Descent — "Your Vargheists unit is not set up during the deployment phase. Instead, from the third battle round onwards, it can use the following ability:"
  g.on('startRound',()=>{if(g.round!==1)return;for(const u of mine())if(u.name==='Vargheists'){u.reserve=true;u.swoop=true;}});
  // SWOOP DOWN (Your Movement Phase, CORE) — Effect: "Set up this unit anywhere on the battlefield more than 6" from all enemy units."
@@ -39,5 +39,5 @@ module.exports=function install(g,owner){
  // Spirit Gale — Your Hero Phase, Declare: "Make a casting roll of 2D6." Effect: "On a 7+, inflict 1 mortal damage on each enemy unit on the battlefield."
  if(enh()==='Spirit Gale')A[owner].push({name:'Spirit Gale',phase:'hero',who:'own',can:()=>!!gen(),run(ag){const x=gen();if(g.cast(owner,x)>=7)for(const e of g.live(1-owner))g.mortal(e,1,x);}});
  // Vile Transference — Your Hero Phase, Declare: "Pick a visible enemy unit within 6" of this unit to be the target, then make a casting roll of 2D6." Effect: "On a 6+, roll a number of dice equal to the target's Health characteristic. For each 5+, inflict 1 mortal damage on the target and Heal (1) this unit."
- g.unitAbilities['Vampire Lord:Vile Transference']={phase:'hero',run(ag,u){const l=g.live(1-owner).filter(t=>vis(u,t)&&G.unitGap(u,t)<=6);if(!l.length)return;const t=ag.pickTarget?ag.pickTarget(g,u,l,'Vile Transference'):l[0];if(g.cast(owner,u)<6)return;let k=0;for(let i=0;i<t.hp;i++)if(g.rng.d6()>=5)k++;if(!k)return;g.mortal(t,k,u);if(!g.fx(u,'noHeal',{}).has)u.dmg=Math.max(0,u.dmg-k);}};
+ g.unitAbilities['Vampire Lord:Vile Transference']={phase:'hero',run(ag,u){const l=g.live(1-owner).filter(t=>vis(u,t)&&G.unitGap(u,t)<=6);if(!l.length)return;const t=ag.pickTarget?ag.pickTarget(g,u,l,'Vile Transference'):l[0];if(g.cast(owner,u)<6)return;let k=0;for(let i=0;i<t.hp;i++)if(g.rng.d6()>=5)k++;if(!k)return;g.mortal(t,k,u);if(!g.fx(u,'noHeal',{}).has)g.heal(u,k);}};
 };

@@ -19,7 +19,7 @@ module.exports=function install(g,owner){
    choices=r>=4?[last]:opts.filter(o=>o!==last);}
   const d=choices.length===1?choices[0]:(ag.choose?ag.choose(g,'Delusion',choices,{round}):choices[0]);g.delusion[owner]=d;g.delusionLast[owner]=d;g.say(`  J${owner+1} cree en la Ilusión: ${d}`);});
  // Delusion of the Great Feast — Once Per Turn (Army), End of Any Turn, Declare: "If you believe this DELUSION, pick each friendly unit on the battlefield to be the targets." Effect: "Heal (1) each target. If the target is a SERFS unit, return D3 slain models to it instead."
- g.on('endTurn',()=>{if(!believes('Great Feast'))return;for(const u of g.live(owner)){if(u.kw.includes('SERFS'))g.returnModels(u,g.rng.d3());else u.dmg=Math.max(0,u.dmg-1);}});
+ g.on('endTurn',()=>{if(!believes('Great Feast'))return;for(const u of g.live(owner)){if(u.kw.includes('SERFS'))g.returnModels(u,g.rng.d3());else g.heal(u,1);}});
  // Delusion of the Knightly Host — Passive: "While you believe this DELUSION, if the unmodified charge roll for a friendly HERO or KNIGHTS unit is 8+, add 1 to hit rolls for that unit's combat attacks for the rest of the turn."
  g.on('chargeRoll',(gg,{unit,raw})=>{if(unit.owner===owner&&believes('Knightly Host')&&raw>=8&&(unit.kw.includes('HERO')||unit.kw.includes('KNIGHTS')))g.addFx(unit,{k:'hit',v:1,until:'turn'});});
  // Delusion of the Sentinel — Passive: "While you believe this DELUSION, add 1 to ward rolls for friendly units while each model in the unit is contesting an objective."

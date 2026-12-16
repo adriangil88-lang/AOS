@@ -30,7 +30,7 @@ module.exports=function install(g,owner){
   run(ag){for(const u of g.live(owner).filter(fa)){if(ag.decide&&!ag.decide(g,'Fyresteel Throwing Axes',{u}))continue;const l=g.live(1-owner).filter(t=>g.visible(u,t)&&G.unitGap(u,t)<=10);if(!l.length)continue;const t=ag.pickTarget?ag.pickTarget(g,u,l,'Fyresteel Throwing Axes'):l[0];if(g.rng.d6()>=4)g.mortal(t,g.rng.d3(),u);}}});
  function fa(u){return !g.inCombat(u)&&g.live(1-owner).some(t=>G.unitGap(u,t)<=10);}
  // Too Stubborn to Die — Start of Any Turn: "Heal (D3) your general."
- if(enh()==='Too Stubborn to Die'){const h=()=>{const x=gen();if(x)x.dmg=Math.max(0,x.dmg-g.rng.d3());};g.on('startTurn',h);}
+ if(enh()==='Too Stubborn to Die'){const h=()=>{const x=gen();if(x)g.heal(x,g.rng.d3());};g.on('startTurn',h);}
  // Horn of Grimnir — Your Hero Phase, Declare: "Pick your general to use this ability if they are not in combat." Effect: "Roll a dice for each friendly unit on the battlefield that has any slain models. On a 3+, you can return 1 slain model to that unit."
  if(enh()==='Horn of Grimnir')A[owner].push({name:'Horn of Grimnir',phase:'hero',who:'own',can:()=>!!gen()&&!g.inCombat(gen()),run(){for(const u of g.live(owner))if(u.models.length<u.n0&&g.rng.d6()>=3)g.returnModels(u,1);}});
  // Powerful Presence — Passive: "Add 3 to your general's control score."

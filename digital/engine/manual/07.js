@@ -18,7 +18,7 @@ module.exports=function install(g,owner){
   run(ag){const l=c();const t=ag.pickUnits?ag.pickUnits(g,owner,l,1,'Blessing of Khaine')[0]:l[0];g.addFx(t,{k:'wardRoll',v:1,until:'phase'});}});
  function c(){const x=gen();return x?g.live(owner).filter(u=>u!==x&&wh(u,x,12)):[];}
  // Bathed in Blood — Passive: "Each time a model is slain by your general, Heal (1) your general."
- if(enh()==='Bathed in Blood')g.on('modelSlain',(gg,{src})=>{const x=gen();if(x&&src===x)x.dmg=Math.max(0,x.dmg-1);});
+ if(enh()==='Bathed in Blood')g.on('modelSlain',(gg,{src})=>{const x=gen();if(x&&src===x)g.heal(x,1);});
  // Fuelled by Revenge — Passive: "Add 1 to the Rend characteristic of melee weapons used by friendly Blood Stalkers units while they are wholly within 12" of your general."
  if(enh()==='Fuelled by Revenge')for(const u of g.units.filter(x=>x.owner===owner&&x.name==='Blood Stalkers'))g.addFx(u,{k:'rend',v:1,until:'battle',cond:(cx)=>cx.w&&cx.w.k==='melee'&&gen()&&wh(u,gen(),12)});
  // Flask of Shademist — Once Per Battle, Any Combat Phase: "Until the end of the phase, subtract 1 from hit rolls for attacks that target friendly units while they are wholly within 12" of your general."

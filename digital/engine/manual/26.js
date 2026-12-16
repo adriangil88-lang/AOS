@@ -18,7 +18,7 @@ module.exports=function install(g,owner){
  // Chorus of Terror — Passive: "Subtract 1 from hit rolls for combat attacks that target a friendly unit that charged in the same turn."
  if(pick()==='Chorus of Terror')for(const u of mine())g.addFx(u,{k:'hit_against',v:-1,until:'battle',cond:(cx)=>cx.w&&cx.w.k==='melee'&&u.chargedTurn===tk()});
  // Soulfire Ring — End of Any Turn: "If any models were slain by your general this turn, Heal (D6) your general."
- if(enh()==='Soulfire Ring'){let sl=0;g.on('modelSlain',(gg,{src})=>{if(src&&gen()&&src===gen())sl=tk();});g.on('endTurn',()=>{const x=gen();if(x&&sl===tk()&&!g.fx(x,'noHeal',{}).has)x.dmg=Math.max(0,x.dmg-g.rng.d6());});}
+ if(enh()==='Soulfire Ring'){let sl=0;g.on('modelSlain',(gg,{src})=>{if(src&&gen()&&src===gen())sl=tk();});g.on('endTurn',()=>{const x=gen();if(x&&sl===tk()&&!g.fx(x,'noHeal',{}).has)g.heal(x,g.rng.d6());});}
  // Cloaked in Shadow — Passive: "No more than 1 enemy unit can target your general with attacks (shooting or combat) per phase."
  if(enh()==='Cloaked in Shadow'&&gen())g.addFx(gen(),{k:'oneAttacker',flag:true,until:'battle'});
  // Beacon of Nagashizzar — Once Per Battle, Your Hero Phase: "Return 1 slain model to each friendly unit on the battlefield."

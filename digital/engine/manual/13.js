@@ -44,7 +44,7 @@ module.exports=function install(g,owner){
  g.on('moved',(gg,{unit,from})=>{if(unit.owner!==owner||unit.name!=='Squig Hoppers')return;unit._passed={};unit.models.forEach((m,i)=>{const f=from[i];if(!f)return;for(const e of g.live(1-owner))if(e.models.some(em=>distSeg(em,f,m)<em.r+m.r&&Math.hypot(em.x-f.x,em.y-f.y)>em.r+m.r&&Math.hypot(em.x-m.x,em.y-m.y)>em.r+m.r)){const r=unit._passed[e.id]=unit._passed[e.id]||{e,mark:new Set()};r.mark.add(i);}});unit._passedTurn=tk();});
  g.unitAbilities['Squig Hoppers:Boing! Boing! Boing!']={phase:'movement',who:'any',run(ag,u){if(u._passedTurn!==tk())return;const l=Object.values(u._passed).filter(x=>!x.e.destroyed);if(!l.length)return;const e=ag.pickTarget?ag.pickTarget(g,u,l.map(x=>x.e),'Boing!'):l[0].e;const rec=l.find(x=>x.e===e)||l[0];let k=0;for(let i=0;i<rec.mark.size;i++)if(g.rng.d6()>=4)k++;if(k)g.mortal(rec.e,k,u);}};
  // Regeneration — Start of Any Turn: "Heal (D3) this unit."
- g.on('startTurn',()=>{for(const u of g.live(owner).filter(x=>x.name==='Rockgut Troggoths'))u.dmg=Math.max(0,u.dmg-g.rng.d3());});
+ g.on('startTurn',()=>{for(const u of g.live(owner).filter(x=>x.name==='Rockgut Troggoths'))g.heal(u,g.rng.d3());});
  // Netters — Any Combat Phase, Declare: "Pick an enemy INFANTRY unit in combat with this unit to be the target." Effect: "Roll a dice. On a 2+, subtract 1 from hit rolls for attacks made by the target unit this phase."
  g.unitAbilities['Moonclan Stabbas:Netters']={phase:'combat',who:'any',run(ag,u){const l=g.enemiesInCombat(u).filter(t=>t.kw.includes('INFANTRY'));if(!l.length)return;const t=ag.pickTarget?ag.pickTarget(g,u,l,'Netters'):l[0];if(g.rng.d6()>=2)g.addFx(t,{k:'hit',v:-1,until:'phase'});}};
 };
