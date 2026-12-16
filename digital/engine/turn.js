@@ -1,5 +1,5 @@
 'use strict';
-const {Game,makeUnit}=require('./game.js');require('./events.js');require('./abilities.js');require('./dispatch.js');require('./cards.js');require('./commands.js');require('./twists.js');const G=require('./geom.js');
+const {Game,makeUnit}=require('./game.js');require('./events.js');require('./abilities.js');require('./dispatch.js');require('./cards.js');require('./commands.js');require('./twists.js');require('./reinforce.js');const G=require('./geom.js');
 const OBJ_R=0.79; // marcador 40mm
 const P=Game.prototype;
 const tk=(g)=>g.round*10+g.turn;
@@ -137,7 +137,7 @@ P.runTurn=function(p){
 P.deploy=function(order){ // order: lista de [unit,x,y] ya validada por el agente
  for(const [u,x,y] of order){this.place(u,x,y);this.units.push(u);}};
 P.runBattle=function(){
- this.initCards(this.cfg);this.initTwists(this.cfg);
+ this.initCards(this.cfg);this.initTwists(this.cfg);this.initReinforce();
  this.units.forEach(u=>{if(!u.models.length&&!u.reserve)u.destroyed=false;});
  this.updateControl();
  for(this.round=1;this.round<=4&&!this.over;this.round++){
