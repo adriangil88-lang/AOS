@@ -113,7 +113,7 @@ class Game{
   if(ward){let k=0,ones=0;for(let i=0;i<pool;i++){const rw=this.rng.d6();if(rw===1)ones++;if(rw+this.fx(tgt,'wardRoll',{}).sum>=ward)k++;}p=pool-k;if(ones&&this.emit)this.emit('wardOne',{unit:tgt,n:ones});if(k&&this.emit)this.emit('wardSaved',{unit:tgt,n:k});}
   if(p>0&&this.fx(tgt,'ignoreFirst',{}).has){const k=this.round+'.'+this.turn+'.'+this.phase;if(tgt._ign!==k){tgt._ign=k;p--;}}
   tgt.dmg+=p;let slain=0;if(p>0&&this.emit)this.emit('damaged',{unit:tgt,src,n:p});
-  while(tgt.dmg>=tgt.hp&&tgt.models.length>0){tgt.dmg-=tgt.hp;if(tgt.models.length===1&&this.emit)this.emit('beforeDestroy',{unit:tgt,src});const rmM=this.removeModel(tgt);slain++;if(this.emit)this.emit('modelSlain',{unit:tgt,model:rmM,src});}
+  while(tgt.dmg>=tgt.hp&&tgt.models.length>0){tgt.dmg-=tgt.hp;if(tgt.models.length===1&&this.emit){const bd={unit:tgt,src};this.emit('beforeDestroy',bd);if(bd.cancel){tgt.dmg=Math.max(0,tgt.hp-1);break;}}const rmM=this.removeModel(tgt);slain++;if(this.emit)this.emit('modelSlain',{unit:tgt,model:rmM,src});}
   if(tgt.models.length===0)this.destroy(tgt,src);
   if(src)this.stats.dmg[src.owner]+=p;
   return{dealt:p,slain};}
