@@ -129,7 +129,7 @@ P.runTurn=function(p){
  this.expire('phase');this.phase='charge';
  for(const u of this.live(p).slice()){if(u.destroyed)continue;if(this.inCombat(u)||u.noChargeT===tk(this)||this.fx(u,'noCharge',{}).has)continue;const ts=this.live(1-p);const t=ag.chargeTarget?ag.chargeTarget(this,u,ts):null;if(t)this.doCharge(u,t);}
  this.expire('phase');this.phase='combat';this.fightPhase();
- this.expire('phase');this.phase='end';this.scoreTurn();this.emit('endTurn',{player:p});
+ this.expire('phase');this.phase='end';this.emit('endTurn',{player:p});this.scoreTurn(); // habilidades de 'End of Your/Any Turn' antes de puntuar (orden fijo; TODO: dejar elegir al jugador activo)
  for(const u of this.units){u.fx=u.fx.filter(f=>!(f.until==='turn'));}
 };
 P.deploy=function(order){ // order: lista de [unit,x,y] ya validada por el agente
