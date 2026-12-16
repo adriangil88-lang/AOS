@@ -1,0 +1,140 @@
+'use strict';
+const {Game,makeUnit}=require('./game.js');const G=require('./geom.js');
+const OBJ_R=0.79; // marcador 40mm
+const P=Game.prototype;
+const tk=(g)=>g.round*10+g.turn;
+// ---------- movimiento ----------
+P.maxMove=function(u){let m=u.mv;if(typeof m==='object')m=this.rng.d6()+m.add;m+=this.fx(u,'move',{}).sum;return Math.max(0,m);};
+P.overlapAny=function(u,models){for(const m of models)for(const o of this.units){if(o===u||o.destroyed||o.reserve)continue;for(const b of o.models)if(G.dist(m,b)<m.r+b.r-1e-6)return true;}return false;};
+P.inBoard=function(models){return models.every(m=>m.x-m.r>=-1e-6&&m.y-m.r>=-1e-6&&m.x+m.r<=this.W+1e-6&&m.y+m.r<=this.H+1e-6);};
+// traslada rígidamente la unidad hacia dest hasta maxD; devuelve distancia realmente movida (0 si imposible)
+P.translate=function(u,dest,maxD,rule){
+ const c=this.centroid(u);let dx=dest.x-c.x,dy=dest.y-c.y;const L=Math.hypot(dx,dy);if(L<1e-6||maxD<=0)return 0;
+ const fly=u.kw.includes('FLY');const enemies=this.live(1-u.owner);
+ for(let d=Math.min(maxD,L);d>0.05;d-=0.25){
+  const nm=u.models.map(m=>({x:m.x+dx/L*d,y:m.y+dy/L*d,r:m.r}));
+  if(!this.inBoard(nm))continue;if(!fly&&this.overlapAny(u,nm))continue;if(fly&&this.overlapAny(u,nm))continue;
+  const tmp={models:nm};
+  if(rule==='noCombat'&&enemies.some(e=>G.within(tmp,e,3)&&this.visible(tmp,e,true)))continue;     // Normal/Run: no puede entrar en combate
+  if(rule==='retreat'&&enemies.some(e=>G.within(tmp,e,3)))continue;                                  // Retreat: no acabar en combat range
+  if(rule==='charge'&&!enemies.some(e=>G.unitGap(tmp,e)<=0.5+1e-9))continue;                         // Charge: acabar a ≤½"
+  u.models=nm;return d;}
+ return 0;};
+P.doMove=function(u,kind,dest){
+ if(u.placedTurn===tk(this)&&kind!=='none')return false;
+ const inC=this.inCombat(u);
+ if((kind==='normal'||kind==='run')&&inC)return false;if(kind==='retreat'&&!inC)return false;
+ let max=this.maxMove(u);
+ if(kind==='run'){const r=this.rng.d6()+this.fx(u,'run',{}).sum;max+=r;u.ranTurn=tk(this);}
+ if(kind==='retreat'){this.mortal(u,this.rng.d3(),u);u.ranTurn=tk(this);}
+ if(u.destroyed)return false;
+ const rule=kind==='retreat'?'retreat':'noCombat';
+ const d=this.translate(u,dest,max,rule);u.movedTurn=tk(this);this.say(`  ${u.name} J${u.owner+1} ${kind} ${d.toFixed(1)}"`);return d>0;};
+P.doCharge=function(u,target){
+ if(this.inCombat(u)||u.ranTurn===tk(this))return false;
+ const r=this.rng.nd6(2)+this.fx(u,'charge',{}).sum;
+ // par de modelos más cercano (unidad cargadora / objetivo)
+ let best=null;for(const a of u.models)for(const b of target.models){const g=G.gap(a,b);if(!best||g<best.g)best={a,b,g};}
+ const need=best.g-0.3; // acabar a ≤½" (queda 0,3")
+ if(need>r+1e-9){this.say(`  ${u.name} J${u.owner+1} falla la carga a ${target.name} (tirada ${r}, necesita ${need.toFixed(1)})`);return false;}
+ const L=Math.hypot(best.b.x-best.a.x,best.b.y-best.a.y);const dx=(best.b.x-best.a.x)/L,dy=(best.b.y-best.a.y)/L;
+ let moved=false;
+ for(let d=Math.max(0,need);d>=0;d-=0.1){
+  const nm=u.models.map(m=>({x:m.x+dx*d,y:m.y+dy*d,r:m.r}));
+  if(!this.inBoard(nm)||this.overlapAny(u,nm))continue;
+  const tmp={models:nm};if(!this.live(1-u.owner).some(e=>G.unitGap(tmp,e)<=0.5+1e-9))continue;
+  u.models=nm;moved=true;break;}
+ if(moved){u.chargedTurn=tk(this);this.say(`  ${u.name} J${u.owner+1} CARGA a ${target.name} (tirada ${r})`);return true;}
+ this.say(`  ${u.name} J${u.owner+1} falla la carga: sitio bloqueado`);return false;};
+P.pileIn=function(u){
+ const en=this.enemiesInCombat(u);if(!en.length)return;
+ // cada modelo hasta 3" hacia la unidad enemiga más cercana; mover rígido simplificado
+ let t=en.sort((a,b)=>G.unitGap(u,a)-G.unitGap(u,b))[0];const tc=this.centroid(t);
+ const g=G.unitGap(u,t);if(g<=0.05)return;this.translate(u,tc,Math.min(3,g),'x');};
+// ---------- disparo ----------
+P.shootTargets=function(u){
+ const inC=this.inCombat(u);
+ return this.live(1-u.owner).filter(e=>{
+  const rw=u.weapons.filter(w=>w.k==='ranged');if(!rw.length)return false;
+  if(inC&&!rw.some(w=>this.hasAb(w,'Shoot in Combat')))return false;
+  if(!this.visible(u,e))return false;
+  if(inC&&!this.enemiesInCombat(u).includes(e))return false;
+  const maxr=Math.max(...rw.map(w=>parseInt(w.rng)||0));
+  return G.unitGap(u,e)<=maxr;});};
+P.doShoot=function(u,t){
+ if(u.ranTurn===tk(this))return;
+ const pool=this.attack(u,t,'ranged');const r=this.applyDamage(t,pool,u);
+ this.say(`  ${u.name} J${u.owner+1} dispara a ${t.name}: ${r.dealt} daño, ${r.slain} bajas`);};
+// ---------- combate ----------
+P.canFight=function(u){return !u.destroyed&&!u.reserve&&!u.fought&&(this.inCombat(u)||u.chargedTurn===tk(this));};
+P.doFight=function(u){
+ u.fought=true;this.pileIn(u);
+ const tg=this.enemiesInCombat(u);if(!tg.length)return;
+ // todos los ataques melee: reparto simple — el agente elige objetivos; aquí todo al elegido por agente
+ const ag=this.agents[u.owner];const t=ag.fightTarget?ag.fightTarget(this,u,tg):tg[0];
+ const pool=this.attack(u,t,'melee');const r=this.applyDamage(t,pool,u);
+ this.say(`  ${u.name} J${u.owner+1} lucha vs ${t.name}: ${r.dealt} daño, ${r.slain} bajas`);};
+P.fightPhase=function(){
+ const act=this.active;let pickP=act;
+ for(const u of this.units)u.fought=false;
+ const elig=(p)=>this.live(p).filter(u=>this.canFight(u));
+ const sf=(u)=>this.fx(u,'sfirst',{}).has||false, sl=(u)=>this.fx(u,'slast',{}).has||false;
+ const eff=(u)=>{const a=sf(u),b=sl(u);return a&&b?0:a?1:b?-1:0;};
+ let lastNonSL=null;
+ for(let guard=0;guard<200;guard++){
+  const all=[...elig(0),...elig(1)];if(!all.length)break;
+  const hasSF=all.some(u=>eff(u)===1);const hasNorm=all.some(u=>eff(u)===0);
+  const allowed=(u)=>{if(hasSF)return eff(u)===1;if(hasNorm)return eff(u)===0;return true;};
+  let mine=elig(pickP).filter(allowed);
+  if(!mine.length){pickP=1-pickP;mine=elig(pickP).filter(allowed);if(!mine.length)break;}
+  const ag=this.agents[pickP];const u=ag.pickFighter?ag.pickFighter(this,mine):mine[0];
+  this.doFight(u);
+  if(eff(u)===0)lastNonSL=pickP;
+  // siguiente: alterna; si se agotaron no-strike-last, elige primero quien NO eligió la última no-strike-last (FAQ 19.0)
+  const next=1-pickP;
+  const rem=[...elig(0),...elig(1)];const remNorm=rem.some(x=>eff(x)===0)||rem.some(x=>eff(x)===1);
+  pickP=next;
+  if(!remNorm&&lastNonSL!==null){pickP=1-lastNonSL;lastNonSL=null;}
+ }};
+// ---------- objetivos y VP ----------
+P.contested=function(o){const res={};for(const u of this.live()){let sc=0;for(const m of u.models){if(Math.max(0,Math.hypot(m.x-o.x,m.y-o.y)-m.r-OBJ_R)<=3)sc+=u.ctl+this.fx(u,'ctl',{}).sum;}if(sc>0){sc=Math.max(1,sc);res[u.owner]=(res[u.owner]||0)+sc;}}return res;};
+P.updateControl=function(){
+ // cada unidad disputa UN objetivo al determinar control (Core 32.2): el jugador activo elige primero; aquí: el más cercano
+ const assign=new Map();for(const u of this.live()){let best=null,bd=1e9;for(const o of this.objectives){const near=u.models.some(m=>Math.max(0,Math.hypot(m.x-o.x,m.y-o.y)-m.r-OBJ_R)<=3);if(near){const d=Math.hypot(this.centroid(u).x-o.x,this.centroid(u).y-o.y);if(d<bd){bd=d;best=o;}}}if(best)assign.set(u,best);}
+ for(const o of this.objectives){const sc=[0,0];for(const [u,ob] of assign){if(ob!==o)continue;let s=0;for(const m of u.models)if(Math.max(0,Math.hypot(m.x-o.x,m.y-o.y)-m.r-OBJ_R)<=3)s+=u.ctl+this.fx(u,'ctl',{}).sum;sc[u.owner]+=Math.max(1,s);}
+  if(sc[0]>sc[1])o.ctrl=0;else if(sc[1]>sc[0])o.ctrl=1;}};
+P.scoreTurn=function(){
+ this.updateControl();const p=this.active;const mine=this.objectives.filter(o=>o.ctrl===p).length,theirs=this.objectives.filter(o=>o.ctrl===1-p).length;
+ let s=0;if(mine>=1)s++;if(mine>=2)s++;if(mine>theirs)s++;
+ this.vp[p]+=s;this.say(`  VP J${p+1}: +${s} (obj ${mine} vs ${theirs}) → ${this.vp.join('-')}`);return s;};
+// ---------- turno ----------
+P.runTurn=function(p){
+ this.active=p;this.turn=p===this.firstPlayer?1:2;const ag=this.agents[p];
+ this.say(`— Turno de J${p+1} (ronda ${this.round}) —`);
+ this.phase='hero';if(this.hooks.phase)this.hooks.phase(this,'hero');
+ this.phase='movement';
+ for(const u of this.live(p).slice()){if(u.destroyed)continue;const a=ag.moveOrder?ag.moveOrder(this,u):{kind:'normal',dest:this.centroid(u)};if(a.kind!=='none')this.doMove(u,a.kind,a.dest);}
+ this.phase='shooting';
+ for(const u of this.live(p).slice()){if(u.destroyed)continue;const ts=this.shootTargets(u);if(!ts.length)continue;const t=ag.shootTarget?ag.shootTarget(this,u,ts):ts[0];if(t)this.doShoot(u,t);}
+ this.phase='charge';
+ for(const u of this.live(p).slice()){if(u.destroyed)continue;if(this.inCombat(u)||u.ranTurn===tk(this))continue;const ts=this.live(1-p);const t=ag.chargeTarget?ag.chargeTarget(this,u,ts):null;if(t)this.doCharge(u,t);}
+ this.phase='combat';this.fightPhase();
+ this.phase='end';this.scoreTurn();
+ for(const u of this.units){u.fx=u.fx.filter(f=>!(f.until==='turn'));}
+};
+P.deploy=function(order){ // order: lista de [unit,x,y] ya validada por el agente
+ for(const [u,x,y] of order){this.place(u,x,y);this.units.push(u);}};
+P.runBattle=function(){
+ this.units.forEach(u=>{if(!u.models.length&&!u.reserve)u.destroyed=false;});
+ this.updateControl();
+ for(this.round=1;this.round<=4&&!this.over;this.round++){
+  this.say(`===== RONDA ${this.round} =====`);
+  // priority roll (ronda 1: el atacante decide)
+  if(this.round===1)this.firstPlayer=this.cfg.attackerFirst?this.cfg.attacker:1-this.cfg.attacker;
+  else{let a,b;do{a=this.rng.d6();b=this.rng.d6();}while(a===b);const w=a>b?0:1;this.firstPlayer=this.agents[w].goFirst?(this.agents[w].goFirst(this)?w:1-w):w;}
+  this.underdog=this.vp[0]===this.vp[1]?null:(this.vp[0]<this.vp[1]?0:1);
+  for(const p of [this.firstPlayer,1-this.firstPlayer]){if(this.live(0).length===0||this.live(1).length===0)break;this.runTurn(p);}
+  if(this.hooks.endRound)this.hooks.endRound(this);
+ }
+ this.round=4;this.over=true;this.say(`FIN: VP ${this.vp.join(' - ')}`);return this.vp[0]===this.vp[1]?-1:(this.vp[0]>this.vp[1]?0:1);};
+module.exports={Game,makeUnit,OBJ_R};

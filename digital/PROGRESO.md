@@ -58,3 +58,5 @@ Erratas abril 2026 aplicadas a data/*.json (script tools/apply_errata.py). Pendi
 - data_maps.json: mapas de despliegue (horizontal/diagonal) y 5 objetivos (coordenadas estimadas de la imagen; verificar).
 - PRÓXIMO: bucle de fases/turnos (movimiento Normal/Run/Retreat/Charge/Pile-in/Fight con Strike-first/last), puntuación VP, mazos twist/táctica a JSON, compilador de habilidades (texto→efectos; informe de cobertura), IA (3 niveles, autoaprendizaje), UI.
 - Radios de peana provisionales (infantería 0.63", etc.) → sustituir por peanas reales del mod.
+- engine/turn.js: bucle de ronda/turno, movimiento (normal/run/retreat), carga (Spearhead: sin visibilidad), disparo, pile-in, orden de Fight con Strike-first/last + FAQ 19.0, control de objetivos persistente, VP por turno. engine/sim_test.js: batalla de prueba con IA heurística; 43 ejércitos cargan desde data/*.json. Pruebas OK (ataques, bajas, VP).
+- PENDIENTE motor: cartas twist/táctica, habilidades de warscroll/regimiento/enhancements/battle traits (compilador texto→efectos), reinforcements, reservas, terreno, cobertura, Guarded Hero, popups de decisión, IA con autoaprendizaje.
