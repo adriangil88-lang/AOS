@@ -4,24 +4,28 @@
 // sacrificar/arriesgar unidades, comandos, tácticas, descartes, terreno, ir primero… Los pesos se aprenden jugando contra sí misma.
 // Niveles: fácil / medio / difícil = distinta cantidad de entrenamiento y temperatura de juego (ver LEVELS).
 const G=require('./geom.js');const fs=require('fs'),path=require('path');
-const NF=10;
-const LEVELS={easy:{games:40,T:2.5},medium:{games:400,T:0.8},hard:{games:2000,T:0.25}};
+const NF=11; // índice 10 = 'recomendación heurística' (prior inicial; el aprendizaje la ajusta)
+// Los tres niveles comparten la política aprendida (mejor checkpoint de self-play/vs heurística); se diferencian en la temperatura de juego (cuánto se desvía de su mejor decisión).
+const LEVELS={easy:{games:40,T:10,src:'hard'},medium:{games:400,T:1.6,src:'hard'},hard:{games:2000,T:0.15,src:'hard'}};
 class Brain{
  constructor(w){this.w=w||{};this.base={};this.T=1;this.train=false;this.rec=[[],[]];this.rng=Math.random;}
- W(name,k){const key=name+'#'+k;return this.w[key]||(this.w[key]=new Array(NF).fill(0));}
+ W(name,k){const key=name+'#'+k;if(!this.w[key]){const a=Z();a[10]=3;this.w[key]=a;}return this.w[key];}
  // opts: array de vectores de features; devuelve índice
  select(p,name,opts,rng){
   const sc=opts.map((f,i)=>{const w=this.W(name,opts.length>8?0:i);let s=0;for(let j=0;j<NF;j++)s+=w[j]*(f[j]||0);return s;});
   const mx=Math.max(...sc),e=sc.map(s=>Math.exp((s-mx)/this.T)),Z=e.reduce((a,b)=>a+b,0),pr=e.map(x=>x/Z);
   let r=rng(),c=0;for(;c<pr.length-1;c++){r-=pr[c];if(r<=0)break;}
-  if(this.train)this.rec[p].push({name,opts,pr,c});
+  if(this.train)this.rec[p].push({name,opts,pr,c,vpd:this.cg?this.cg.vp[p]-this.cg.vp[1-p]:0});
   return c;}
- end(p,R){ // R en [-1,1]
-  const lr=0.05;for(const d of this.rec[p]){const b=this.base[d.name]||0;const adv=R-b;this.base[d.name]=b+0.01*(R-b);
-   const fe=new Array(NF).fill(0);for(let i=0;i<d.opts.length;i++)for(let j=0;j<NF;j++)fe[j]+=d.pr[i]*(d.opts[i][j]||0);
+ end(p,R,finalDiff){ // R en [-1,1]; retorno de cada decisión = mezcla del resultado final y de los VP ganados desde la decisión
+  const cnt={};for(const d of this.rec[p])cnt[d.name]=(cnt[d.name]||0)+1;
+  const lr0=0.08;for(const d of this.rec[p]){const Rd=0.4*R+0.6*Math.tanh((finalDiff-d.vpd)/4);const b=this.base[d.name]||0;const adv=Rd-b;this.base[d.name]=b+0.01*(Rd-b);
+   const lr=lr0/Math.sqrt(cnt[d.name]);
+   const fe=Z();for(let i=0;i<d.opts.length;i++)for(let j=0;j<NF;j++)fe[j]+=d.pr[i]*(d.opts[i][j]||0);
    const w=this.W(d.name,d.opts.length>8?0:d.c);for(let j=0;j<NF;j++)w[j]+=lr*adv*((d.opts[d.c][j]||0)-fe[j]);}
   this.rec[p]=[];}
 }
+const Z=()=>new Array(NF).fill(0);
 const clamp=x=>Math.max(-1,Math.min(1,x));
 const cent=(g,u)=>g.centroid(u);
 function unitF(g,me,u){ // features de una unidad (propia o enemiga) vista desde el jugador me
@@ -34,21 +38,22 @@ function hash(s){let h=0;for(const ch of String(s))h=(h*31+ch.charCodeAt(0))>>>0
 function itemF(g,me,it){
  if(it&&it.models)return unitF(g,me,it);
  if(it&&typeof it.x==='number'){const d=Math.hypot(it.x-15,it.y-11);return [1,clamp(d/20),it.ctrl===me?1:it.ctrl===null?0:-1,clamp(it.x/30),clamp(it.y/22),0,0,0,0,0];}
- if(typeof it==='string'){const f=new Array(NF).fill(0);f[0]=1;f[1+(hash(it)%8)]=1;return f;}
- return new Array(NF).fill(0);}
+ if(typeof it==='string'){const f=Z();f[0]=1;f[1+(hash(it)%8)]=1;return f;}
+ return Z();}
 // ---- agente ----
 function makeAgent(brain,base,me){
  const rng=()=>brain.rng();
  const A=Object.create(base||{});
  const sel=(name,opts)=>brain.select(me,name,opts,rng);
- A.decide=(g,name,ctx)=>{const f=ctxF(g,me,ctx&&ctx.unit?1:0);const key=String(name).replace(/\d+/g,'');return sel('dec:'+key,[new Array(NF).fill(0),f])===1;};
+ A.decide=(g,name,ctx)=>{const f=ctxF(g,me,ctx&&ctx.unit?1:0);f[10]=/^Command|^Completar/.test(String(name))?(/^Completar/.test(String(name))?1:0):1;const key=String(name).replace(/\d+/g,'');return sel('dec:'+key,[Z(),f])===1;};
  A.choose=(g,name,list,ctx)=>{if(!list.length)return null;const opts=list.map(it=>itemF(g,me,it));const i=sel('cho:'+String(name).slice(0,24),opts);return list[i];};
  A.pickUnits=(g,o,list,n,name)=>{const out=[];let l=list.slice();for(let k=0;k<Math.max(1,n)&&l.length;k++){const i=sel('pu:'+String(name||'').slice(0,24),l.map(u=>unitF(g,me,u)));out.push(l[i]);l.splice(i,1);}return out;};
  A.pickTarget=(g,u,list,name)=>{const i=sel('pt:'+String(name||'').slice(0,24),list.map(e=>unitF(g,me,e).map((x,j)=>j===1?clamp(G.unitGap(u,e)/24):x)));return list[i];};
- A.shootTarget=(g,u,ts)=>{const i=sel('shoot',ts.map(e=>unitF(g,me,e).map((x,j)=>j===1?clamp(G.unitGap(u,e)/24):x)));return ts[i];};
- A.fightTarget=(g,u,ts)=>{const i=sel('fight',ts.map(e=>unitF(g,me,e)));return ts[i];};
+ const pri=(f,on)=>{f[10]=on?1:0;return f;};
+ A.shootTarget=(g,u,ts)=>{const best=ts.slice().sort((a,b)=>a.models.length-b.models.length)[0];const i=sel('shoot',ts.map(e=>pri(unitF(g,me,e).map((x,j)=>j===1?clamp(G.unitGap(u,e)/24):x),e===best)));return ts[i];};
+ A.fightTarget=(g,u,ts)=>{const best=ts.slice().sort((a,b)=>a.models.length-b.models.length)[0];const i=sel('fight',ts.map(e=>pri(unitF(g,me,e),e===best)));return ts[i];};
  A.pickFighter=(g,list)=>{const i=sel('fighter',list.map(u=>unitF(g,me,u)));return list[i];};
- A.chargeTarget=(g,u,ts)=>{const c=ts.filter(e=>G.unitGap(u,e)<=12);if(!c.length)return null;const opts=[new Array(NF).fill(0)].concat(c.map(e=>unitF(g,me,e).map((x,j)=>j===1?clamp(G.unitGap(u,e)/12):x)));const i=sel('charge',opts);return i===0?null:c[i-1];};
+ A.chargeTarget=(g,u,ts)=>{const c=ts.filter(e=>G.unitGap(u,e)<=12);if(!c.length)return null;const near=c.slice().sort((a,b)=>G.unitGap(u,a)-G.unitGap(u,b))[0];const opts=[Z()].concat(c.map(e=>pri(unitF(g,me,e).map((x,j)=>j===1?clamp(G.unitGap(u,e)/12):x),e===near)));const i=sel('charge',opts);return i===0?null:c[i-1];};
  // movimiento: macro-acciones
  A.moveOrder=(g,u)=>{
   const c=cent(g,u),foes=g.live(1-me);const inC=g.inCombat(u);
@@ -60,7 +65,8 @@ function makeAgent(brain,base,me){
   let acts;
   if(inC){const away={x:c.x+(c.x-enc.x)*3,y:c.y+(c.y-enc.y)*3};acts=[{n:'hold',r:{kind:'none'}},{n:'retreat',r:{kind:'retreat',dest:{x:Math.max(1,Math.min(29,away.x)),y:Math.max(1,Math.min(21,away.y))}}}];}
   else acts=[{n:'toObj',r:{kind:'normal',dest:toObj}},{n:'toObjRun',r:{kind:'run',dest:toObj}},{n:'toEnemy',r:{kind:'normal',dest:enc}},{n:'toEnemyRun',r:{kind:'run',dest:enc}},{n:'defend',r:{kind:'normal',dest:mineObj}},{n:'hold',r:{kind:'none'}}];
-  const gx=acts.map(a=>{const d=a.r.dest?Math.hypot(a.r.dest.x-c.x,a.r.dest.y-c.y):0;return f.map((x,j)=>j===0?1:j===1?clamp(d/24):x);});
+  const nearE=en?G.unitGap(u,en):99;const hp=inC?'hold':(nearE<14?(nearE<18?'toEnemyRun':'toEnemy'):(u.weapons.some(w=>w.k==='ranged')&&Math.hypot(toObj.x-c.x,toObj.y-c.y)<8?'toObj':'toObjRun'));
+  const gx=acts.map(a=>{const d=a.r.dest?Math.hypot(a.r.dest.x-c.x,a.r.dest.y-c.y):0;return pri(f.map((x,j)=>j===0?1:j===1?clamp(d/24):x),a.n===hp);});
   const i=sel('move'+(inC?'C':'F'),gx);const r=acts[i].r;
   return r.dest&&r.kind!=='retreat'?{kind:r.kind,dest:{x:r.dest.x+(u.id%5-2)*0.8,y:r.dest.y+(u.id%3-1)*0.8}}:r;};
  A.moveDest=(g,u,d)=>{const c=cent(g,u);const objs=g.objectives.filter(o=>o.ctrl!==me);const o=(objs.length?objs:g.objectives)[sel('moveDestObj',(objs.length?objs:g.objectives).map(x=>itemF(g,me,x)))];return o||c;};
@@ -70,9 +76,9 @@ function makeAgent(brain,base,me){
  A.deployPoint=(g,u,i)=>{if(i===0||u._dz===undefined){const opts=ZONES.map((z,k)=>{const f=unitF(g,me,u);f[1]=z[0]/30;f[2]=z[1];f[3]=u.weapons.some(w=>w.k==='ranged')?1:0;f[4]=u.kw.includes('HERO')?1:0;return f;});u._dz=sel('deploy',opts);}
   const z=ZONES[u._dz];const dy=(me===0?z[1]:1-z[1])*11+(me===0?0:11);const jitter=Math.min(1+i*0.05,8);return{x:Math.max(1,Math.min(29,z[0]+(g.rng.next()-0.5)*2*jitter)),y:Math.max(1,Math.min(21,(me===0?z[1]*11:22-z[1]*11)+(g.rng.next()-0.5)*2*jitter))};};
  A.terrainPoint=(g,p,kind,i)=>{if(i===0)A._tz=sel('terrain'+kind,ZONES.map(z=>[1,z[0]/30,z[1],0,0,0,0,0,0,0]));const z=ZONES[A._tz||0];const j=Math.min(1+i*0.01,10);return{x:z[0]+(g.rng.next()-0.5)*2*j,y:(p===0?3+z[1]*9:19-z[1]*9)+(g.rng.next()-0.5)*2*j};};
- A.goFirst=(g)=>sel('goFirst',[new Array(NF).fill(0),ctxF(g,me,0)])===1;
- A.discardCards=(g,p,hand)=>hand.filter(c=>sel('discard:'+c,[new Array(NF).fill(0),ctxF(g,me,0)])===1);
+ A.goFirst=(g)=>sel('goFirst',[Z(),(()=>{const f=ctxF(g,me,0);f[10]=1;return f;})()])===1;
+ A.discardCards=(g,p,hand)=>hand.filter(c=>sel('discard:'+c,[Z(),ctxF(g,me,0)])===1);
  return A;}
-function loadBrain(level){const f=path.join(__dirname,'..','ai_weights_'+level+'.json');let w={},base={};try{const j=JSON.parse(fs.readFileSync(f));w=j.w;base=j.base||{};}catch(e){}const b=new Brain(w);b.base=base;b.T=LEVELS[level].T;return b;}
+function loadBrain(level){const f=path.join(__dirname,'..','ai_weights_'+(LEVELS[level].src||level)+'.json');let w={},base={};try{const j=JSON.parse(fs.readFileSync(f));w=j.w;base=j.base||{};}catch(e){}const b=new Brain(w);b.base=base;b.T=LEVELS[level].T;return b;}
 function saveBrain(level,b){fs.writeFileSync(path.join(__dirname,'..','ai_weights_'+level+'.json'),JSON.stringify({level,w:b.w,base:b.base,trainedGames:(b.trained||0)}));}
 module.exports={Brain,makeAgent,LEVELS,loadBrain,saveBrain};
