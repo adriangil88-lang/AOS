@@ -20,11 +20,12 @@ P.translate=function(u,dest,maxD,rule){
   if(rule==='charge'&&!enemies.some(e=>G.unitGap(tmp,e)<=0.5+1e-9))continue;                         // Charge: acabar a ≤½"
   u.models=nm;return d;}
  return 0;};
+P.ctlOf=function(u){const x=this.fx(u,'ctl',{}).sum;return u.ctl+(this.fx(u,'ignoreNegCtl',{}).has?Math.max(0,x):x);};
 P.doMove=function(u,kind,dest){
  if(u.placedTurn===tk(this)&&kind!=='none')return false;
  const inC=this.inCombat(u);
  if((kind==='normal'||kind==='run')&&inC)return false;if(kind==='retreat'&&!inC)return false;
- this.emit('beforeMove',{unit:u,kind});
+ const bm={unit:u,kind};this.emit('beforeMove',bm);if(bm.cancel)return false;
  let max=this.maxMove(u);
  if(kind==='run'){const r=this.roll(u.owner,'run')+this.fx(u,'run',{}).sum;max+=r;u.ranTurn=tk(this);if(!this.fx(u,'runThenShoot',{}).has)u.noShootT=tk(this);if(!this.fx(u,'runThenCharge',{}).has)u.noChargeT=tk(this);}
  if(kind==='retreat'){if(!this.fx(u,'noRetreatMortal',{}).has)this.mortal(u,Math.max(0,this.rng.d3()+this.fx(u,'retreatMortalMod',{}).sum),u);if(!this.fx(u,'retreatThenCharge',{}).has)u.noChargeT=tk(this);if(!this.fx(u,'retreatThenShoot',{}).has)u.noShootT=tk(this);}
@@ -33,7 +34,8 @@ P.doMove=function(u,kind,dest){
  const from=u.models.map(m=>({x:m.x,y:m.y,r:m.r}));const d=this.translate(u,dest,max,rule);u.movedTurn=tk(this);this.emit('moved',{unit:u,from,kind});this.say(`  ${u.name} J${u.owner+1} ${kind} ${d.toFixed(1)}"`);return d>0;};
 P.doCharge=function(u,target){
  if(this.inCombat(u)||u.noChargeT===tk(this)||this.fx(u,'noCharge',{}).has)return false;
- const xd=this.fx(u,'chargeDice',{target}).sum;const nd=Math.max(1,2+(xd>0?Math.min(1,xd):xd));let raw;if(this.fx(u,'chargeKeep',{target}).has){const d=[this.rng.d6(),this.rng.d6(),this.rng.d6()].sort((a,b)=>a-b);raw=d[1]+d[2];}else raw=this.roll(u.owner,'charge',nd);let r=raw+this.fx(u,'charge',{}).sum;if(xd>0)u._mustQuarry=target;this.emit('chargeRoll',{unit:u,raw});
+ {const bc={unit:u,kind:'charge'};this.emit('beforeMove',bc);if(bc.cancel)return false;}
+ const xd=this.fx(u,'chargeDice',{target}).sum;const nd=Math.max(1,2+(xd>0?Math.min(1,xd):xd));let raw;if(this.fx(u,'chargeKeep',{target}).has){const d=[this.rng.d6(),this.rng.d6(),this.rng.d6()].sort((a,b)=>a-b);raw=d[1]+d[2];}else raw=this.roll(u.owner,'charge',nd);let r=raw+this.fx(u,'charge',{}).sum;if(xd>0)u._mustQuarry=target;this.emit('chargeRoll',{unit:u,raw,target});
  // par de modelos más cercano (unidad cargadora / objetivo)
  let best=null;for(const a of u.models)for(const b of target.models){const g=G.gap(a,b);if(!best||g<best.g)best={a,b,g};}
  const need=best.g-0.3; // acabar a ≤½" (queda 0,3")
@@ -93,6 +95,7 @@ P.fightPhase=function(){
   if(!mine.length){pickP=1-pickP;mine=elig(pickP).filter(allowed);if(!mine.length)break;}
   const ag=this.agents[pickP];const u=ag.pickFighter?ag.pickFighter(this,mine):mine[0];
   this.doFight(u);
+  for(const f of (this.fightReactions||[])){const u2=f(u,pickP);if(u2&&this.canFight(u2))this.doFight(u2);}
   if(this.fightDouble&&this.fightDouble[pickP]&&this.fightDouble[pickP]()){const m2=elig(pickP).filter(x=>x!==u).filter(allowed2(elig));const ag2=this.agents[pickP];if(m2.length&&(!ag2.decide||ag2.decide(this,'Lightning Reactions',{m2}))){const u2=ag2.pickFighter?ag2.pickFighter(this,m2):m2[0];this.emit('lightning',{unit:u2});this.doFight(u2);}}
   if(eff(u)===0)lastNonSL=pickP;
   // siguiente: alterna; si se agotaron no-strike-last, elige primero quien NO eligió la última no-strike-last (FAQ 19.0)
@@ -102,11 +105,11 @@ P.fightPhase=function(){
   if(!remNorm&&lastNonSL!==null){pickP=1-lastNonSL;lastNonSL=null;}
  }};
 // ---------- objetivos y VP ----------
-P.contested=function(o){const res={};for(const u of this.live()){let sc=0;for(const m of u.models){if(Math.max(0,Math.hypot(m.x-o.x,m.y-o.y)-m.r-OBJ_R)<=3)sc+=u.ctl+this.fx(u,'ctl',{}).sum;}if(sc>0){sc=Math.max(1,sc);res[u.owner]=(res[u.owner]||0)+sc;}}return res;};
+P.contested=function(o){const res={};for(const u of this.live()){let sc=0;for(const m of u.models){if(Math.max(0,Math.hypot(m.x-o.x,m.y-o.y)-m.r-OBJ_R)<=3)sc+=this.ctlOf(u);}if(sc>0){sc=Math.max(1,sc);res[u.owner]=(res[u.owner]||0)+sc;}}return res;};
 P.updateControl=function(){
  // cada unidad disputa UN objetivo al determinar control (Core 32.2): el jugador activo elige primero; aquí: el más cercano
  const assign=new Map();for(const u of this.live()){let best=null,bd=1e9;for(const o of this.objectives){const near=u.models.some(m=>Math.max(0,Math.hypot(m.x-o.x,m.y-o.y)-m.r-OBJ_R)<=3);if(near){const d=Math.hypot(this.centroid(u).x-o.x,this.centroid(u).y-o.y);if(d<bd){bd=d;best=o;}}}if(best)assign.set(u,best);}
- for(const o of this.objectives){const sc=[0,0];for(const [u,ob] of assign){if(ob!==o)continue;let s=0;for(const m of u.models)if(Math.max(0,Math.hypot(m.x-o.x,m.y-o.y)-m.r-OBJ_R)<=3)s+=u.ctl+this.fx(u,'ctl',{}).sum;sc[u.owner]+=Math.max(1,s);}
+ for(const o of this.objectives){const sc=[0,0];for(const [u,ob] of assign){if(ob!==o)continue;let s=0;for(const m of u.models)if(Math.max(0,Math.hypot(m.x-o.x,m.y-o.y)-m.r-OBJ_R)<=3)s+=this.ctlOf(u);sc[u.owner]+=Math.max(1,s);}
   if(sc[0]>sc[1])o.ctrl=0;else if(sc[1]>sc[0])o.ctrl=1;}};
 P.scoreTurn=function(){
  this.updateControl();const p=this.active;const mine=this.objectives.filter(o=>o.ctrl===p).length,theirs=this.objectives.filter(o=>o.ctrl===1-p).length;
