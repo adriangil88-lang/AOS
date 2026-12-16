@@ -312,3 +312,6 @@ Con 0/1/2/3 DPP: ward null/6+/5+/5+ y «ignorar el primer punto de daño de cada
 
 ## Oráculo 3 — Concesiones de «Normal Move» (aos-v058)
 `normalMoveOracle` (5 habilidades, 1500 ejecuciones cada una): Expert Trackers, Slaughter at Any Cost (solo con daño recibido ese turno), Cloudweaving Skyfarers (3+ → 2/3), Instinctive Commander (3+ → 2/3), Always Three Clawsteps Ahead; frecuencia de mover vs esperada y distancia ≤ Move de la unidad. Mutación Cloudweaving 3+→4+ detectada. No cubre el caso «sin daño» de Slaughter ni Ancient Strategist (no implementada con esta forma), movimientos de 3" fijos (Companion of the Hunt, Grinding Advance, Mighty Destroyers, Bone-deep Savagery), Speed of Hysh, Putrefied Ground ni Deathmarch.
+
+## Oráculo 3 — Efectos de Move/control de héroe (aos-v059)
+`moveFxOracle`: Deathmarch (+1" Move y +3 control a un no-HERO, 200 repeticiones), Putrefied Ground (−1 Move y −1 run solo a enemigos), Speed of Hysh (duplica Move con casting 2D6 ≥5, p=30/36 sobre 1500 ejecuciones), Mighty Destroyers y Bone-deep Savagery (mover hasta 3" exactos). Mutaciones detectadas: Deathmarch +3→+2, Putrefied run −1→0, Speed of Hysh 5+→6+. Sin cubrir: Companion of the Hunt, Grinding Advance, Rune of Relentless Zeal, Relentless Discipline y el resto de grupos (retorno de modelos y curación condicionados, ward/strike activas, «otras»).
