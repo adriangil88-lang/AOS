@@ -1,0 +1,11 @@
+# Glosario (solo lo que añade a las specs anteriores; el módulo de reglas manda sobre el glosario)
+- Terrain 1.1 (Advanced, usado por Spearhead por su regla de Cover/Obscuring): "behind a terrain feature" = imposible trazar línea desde un modelo de la unidad atacante a un modelo de la unidad objetivo sin que cruce el terrain feature (ampliado por errata abril 2026: línea desde el punto más cercano de peana a peana). "wholly on a terrain feature" = todas las peanas de todos los modelos sobre el mismo terrain feature.
+- Línea recta = línea imaginaria de 1 mm de ancho.
+- Retreat (Glosario): una unidad que usó Run/Retreat no puede usar Shoot ni Charge después en el turno (Core 14.2/14.3 lo restringen).
+- Return slain model: colocar el modelo en coherencia, sin daño asignado; solo en combate si su unidad ya está en combate.
+- Slain: cada vez que los puntos asignados igualan Health muere un modelo y el contador vuelve a 0; seguir asignando mientras queden puntos en el pool.
+- Inflict ≠ allocate; los wards se tiran sobre puntos infligidos antes de asignar.
+- Passive abilities: no se pueden usar reacciones en respuesta a pasivas.
+- Roll-off: cada jugador d6; gana el mayor; empate se repite.
+- Keywords unidad: CAVALRY, INFANTRY, MONSTER, HERO, WAR MACHINE, FLY, WARD(X+), REINFORCEMENTS, UNIQUE, WIZARD, PRIEST. Strike-first (S-): lucha antes; Strike-last: después.
+- Underdog: jugador con menos VP; empate = ninguno.

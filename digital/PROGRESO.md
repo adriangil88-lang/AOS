@@ -1,0 +1,11 @@
+# Digitalización AoS Spearhead — progreso
+Fuentes: reglas/*.txt (67 págs, abril 2026, Reference, Doubles). Datos de unidades: descripciones del mod Malkavich y cartas del mod magik930.
+Pasos: 1) leer reglas Spearhead (págs 43-58 + Core/Glosario) -> reglas_spearhead.md  2) datos de unidades -> units.json  3) motor JS  4) IA 3 niveles autoaprendizaje  5) UI 3D  6) auditoría frase a frase
+Hecho: fuentes localizadas y subidas.
+Hecho: spec_01_core.md hasta p13. Siguiente: leer reglas/c14.txt .. c28.txt (core), luego c45-c59 (Spearhead), c60-65 glosario, abril 2026, Reference; luego datos de unidades.
+Hecho: spec_01_core hasta p17. Siguiente: c18 (atributos modificadores 17.1), c19-c28.
+Hecho: spec_01_core hasta p27. Siguiente: c28 (resto 24.2 replacement units, 31-33 objetivos/terreno/control), luego Spearhead c45-c59.
+Hecho: spec_01_core completa (p6-28). Siguiente: spec_02_spearhead.md leyendo c51-c59 (battlefield, terreno, objetivos, batalla, secuencia ronda), luego c60-65 glosario, abril 2026, Reference.
+Hecho: spec_02_spearhead (págs 45-59 leídas salvo mapas de despliegue (imagen) y cartas twist/tactic). Siguiente: abril 2026 (reglas/AoS_Actualizaciones...txt) -> spec_03; glosario c60-65; Reference; luego cartas del mod.
+Hecho: spec_02_spearhead.md, spec_03_faq_core_abril2026.md (reglas generales). PENDIENTE errata de ejército de abril 2026 (en spec_03_errata_abril2026_fuente.txt, aplicar al cargar datos de cada ejército). Siguiente: glosario c60-c65 -> spec_04_glosario.md; cartas twist/tactic (mod); luego datos de unidades.
+Hecho: cartas_fire_and_jade.md (OCR, falta verificar 2 frases visualmente: BLOODMARKED y MOUNT THE ATTACK). Siguiente: deployment maps (imagen p-50/51 del libro), luego datos de unidades (cartas de ejército) -> units.json
