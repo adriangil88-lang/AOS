@@ -19,7 +19,9 @@ class Game{
  other(p){return 1-p;}
  cast(owner,unit){const b={v:0};if(this.emit)this.emit('castBonus',{owner,unit,bonus:b});return this.roll(owner,'cast',2)+b.v;}
  isUnderdog(p){return this.underdogP===p;}
- roll(owner,kind,n=1){const h=this.rollHooks&&this.rollHooks[owner];if(h){const r=h(kind,n);if(r!==null&&r!==undefined)return r;}return n===1?this.rng.d6():this.rng.nd6(n);}
+ roll(owner,kind,n=1){const h=this.rollHooks&&this.rollHooks[owner];let r;if(h){r=h(kind,n);}if(r===null||r===undefined)r=n===1?this.rng.d6():this.rng.nd6(n);if(this._rec)this._rec.push({o:owner,k:kind,n,v:r});return r;}
+ note(kind,data,involved){const hs=this.humanSeats;if(!hs||!hs.length)return;for(const p of hs){if(involved&&!involved.includes(p))continue;const ag=this.agents[p];if(ag&&ag.notify)ag.notify(this,kind,data);}}
+ human(p){return !!(this.humanSeats&&this.humanSeats.includes(p));}
  live(p){return this.units.filter(u=>!u.destroyed&&!u.reserve&&(p===undefined||u.owner===p));}
  // ---------- modificadores ----------
  // effect: {k:'hit'|'wound'|'save'|'rend'|'atk'|'dmg'|'move'|'ctl'|'charge'|'ward'|'sfirst'|'slast'|..., v, until:'phase'|'turn'|'nextturn'|'battle', scope:'atk'|'tgt', cond:fn, id}
@@ -65,6 +67,7 @@ class Game{
     for(const ab of this.weaponAbils(w)){const a=ab.match(/^Anti-([A-Za-z\- ]+)\s*\(\+1 Rend\)/i);if(a){const k=a[1].trim().toUpperCase();if(tgt.kw.includes(k)||(k==='CHARGE'&&tgt.chargedTurn===this.round*10+this.turn)||(k==='HERO'&&tgt.kw.includes('HERO')))rend++;}}
     rend+=this.fx(att,'rend',ctx).sum+this.fx(tgt,'rend_against',ctx).sum;if(!comp)rend+=0;rend=Math.max(0,rend);
     let dmgChar=w.d;
+    const _hv=this.human(att.owner)||this.human(tgt.owner);if(_hv){this._rec=[];this.note('table',{att:att.name,tgt:tgt.name,w:w.n,models:models.length,A:w.a,hit:parseInt(w.h)||6,hitMod:this.fx(att,'hit',ctx).sum+this.fx(tgt,'hit_against',ctx).sum-(this.cover(att,tgt,mode)?1:0),wound:parseInt(w.w)||6,woundMod:this.fx(att,'wound',ctx).sum+this.fx(tgt,'wound_against',ctx).sum,save:tgt.sv,rend,ward:this.wardOf(tgt),dmg:w.d,owner:att.owner,tgtOwner:tgt.owner},[att.owner,tgt.owner]);}
     for(let i=0;i<A;i++){
      this.stats.attacks++;
      if(w.noSequence){if(this.rng.d6()>=w.noSequence.roll)pool+=w.noSequence.mortal;continue;}
@@ -102,6 +105,7 @@ class Game{
      }
     }
    }
+   if(this._rec){const rec=this._rec;this._rec=null;if(rec.length)this.note('dice',{rec,att:att.name,tgt:tgt.name,w:w.n},[att.owner,tgt.owner]);}
   }
   return pool;}
  dmgVal(att,tgt,w,mode,ctx){let d=this.rng.expr(w.d);if(this.hasAb(w,'Charge (+1 Damage)')&&att.chargedTurn===this.round*10+this.turn)d+=1;{const ds=this.fx(att,'dmgSet',{...ctx,w}).set;if(ds!==null&&ds!==undefined)d=typeof ds==='string'?this.rng.expr(ds):ds;}d+=this.fx(att,'dmg',{...ctx,w}).sum;return Math.max(1,d);}
@@ -124,4 +128,4 @@ class Game{
  destroy(u,src){u.destroyed=true;u.models=[];u.dmg=0;this.say(`  ✖ ${u.name} (J${u.owner+1}) destruida`);if(src)this.stats.kills[src.owner]++;if(this.hooks.onDestroy)this.hooks.onDestroy(this,u);}
  mortal(tgt,n,src){return this.applyDamage(tgt,n,src);}
 }
-module.exports={Game,makeUnit,PHASES,parseMove};
+module.exports={Game,makeUnit,PHASES,parseMove,resetIds:()=>{UID=1;}};

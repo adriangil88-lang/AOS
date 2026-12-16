@@ -19,4 +19,20 @@ function play(o){
  try{const r=S.run(o.seed||1,fa,fb,false,{agents:[AI.makeAgent(brains[0],null,0),AI.makeAgent(brains[1],null,1)],deploy:true,onGame:g=>{o._g=g;}});
   const g=o._g;return{frames,log:g.log.slice(),vp:r.vp,winner:r.w,A:r.A,B:r.B};}
  finally{T.Game.prototype.runBattle=orig;}}
-globalThis.AOS={armies,play};
+const H=require('../engine/human.js');
+function playHuman(o,answers){
+ const session={answers,n:0};const seat=o.seat||0;
+ const lv=[o.levelA||'medium',o.levelB||'medium'];let s=(o.seed||1)*7919%2147483646+1;
+ const brains=lv.map((l,k)=>{const b=AI.loadBrain(l);let q=s+k*97;b.rng=()=>{q=(q*16807)%2147483647;return q/2147483647;};return b;});
+ const fa=S.files.find(f=>f.startsWith(o.nnA)),fb=S.files.find(f=>f.startsWith(o.nnB));
+ const frames=[];const orig=T.Game.prototype.runBattle;let G0=null;
+ T.Game.prototype.runBattle=function(){const g=this;
+  g.regimentPick=[o.regA||D[fa].regiment[0].n,o.regB||D[fb].regiment[0].n];g.enhPick=[o.enhA||D[fa].enh[0].n,o.enhB||D[fb].enh[0].n];
+  require('../engine/manual/'+o.nnA+'.js')(g,0);require('../engine/manual/'+o.nnB+'.js')(g,1);
+  g.on('endTurn',()=>frames.push(snap(g,'Fin de turno')));return orig.call(this);};
+ const ais=[AI.makeAgent(brains[0],null,0),AI.makeAgent(brains[1],null,1)];const ag=[ais[0],ais[1]];ag[seat]=H.makeHuman(session,seat,ais[seat]);
+ try{const r=S.run(o.seed||1,fa,fb,false,{agents:ag,deploy:true,onGame:g=>{G0=g;g.humanSeats=[seat];}});
+  return{done:true,frames,log:G0.log.slice(),vp:r.vp,winner:r.w,A:r.A,B:r.B,slots:session.n};}
+ catch(e){if(e instanceof H.NeedDecision)return{need:e.d,snap:snap(G0,'Decisión'),log:G0.log.slice(),frames,slots:session.n};throw e;}
+ finally{T.Game.prototype.runBattle=orig;}}
+globalThis.AOS={armies,play,playHuman};

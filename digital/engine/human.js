@@ -1,0 +1,29 @@
+// Agente humano por reejecución determinista: cada decisión/aviso ocupa una "ranura" numerada.
+// Si hay respuesta guardada para la ranura, se usa; si no, se lanza NeedDecision con lo que la UI debe mostrar.
+const G=require('./geom.js');
+class NeedDecision extends Error{constructor(d){super('need');this.d=d;}}
+const lab=(g,it)=>{if(it===null||it===undefined)return'—';if(typeof it==='string'||typeof it==='number')return String(it);if(it.models&&it.name)return `${it.name} (${it.models.length}/${it.n0})`;if(it.x!==undefined&&it.ctrl!==undefined){const i=g.objectives.indexOf(it);return 'Objetivo '+(i+1);}if(it.name)return it.name;if(it.n)return it.n;try{return JSON.stringify(it).slice(0,60);}catch(e){return'?';}};
+const uref=(g,u)=>u&&u.models?{id:u.id,name:u.name,o:u.owner,c:g.centroid(u)}:null;
+function makeHuman(session,me,ai){ // ai: agente IA para hooks que el humano no controla (p.ej. chooseProfile)
+ const slot=(mk)=>{const n=session.n++;if(n<session.answers.length)return{hit:true,a:session.answers[n]};throw new NeedDecision({slot:n,...mk()});};
+ const H={human:true,
+  notify(g,kind,data){const n=session.n++;if(n<session.answers.length)return;throw new NeedDecision({slot:n,type:'note',kind,data});},
+  decide(g,name,ctx){return !!slot(()=>({type:'yn',text:String(name),unit:uref(g,ctx&&ctx.unit)})).a;},
+  choose(g,name,list,ctx){if(!list.length)return null;const r=slot(()=>({type:'list',text:String(name),items:list.map(it=>lab(g,it)),units:list.map(it=>it&&it.models?uref(g,it):null)}));return list[Math.max(0,Math.min(list.length-1,r.a))];},
+  pickUnits(g,o,list,n,name){if(!list.length)return [];if(list.length===1&&n<=1)return list.slice();const r=slot(()=>({type:'units',text:String(name||'Elige unidad'),n:Math.max(1,n),items:list.map(u=>lab(g,u)),units:list.map(u=>uref(g,u))}));return (Array.isArray(r.a)?r.a:[r.a]).map(i=>list[i]).filter(Boolean);},
+  pickTarget(g,u,list,name){if(list.length<=1)return list[0];const r=slot(()=>({type:'list',text:String(name||'Elige objetivo'),items:list.map(e=>lab(g,e)),units:list.map(e=>uref(g,e)),from:uref(g,u)}));return list[Math.max(0,Math.min(list.length-1,r.a))];},
+  shootTarget(g,u,ts){if(ts.length<=1)return ts[0];return H.pickTarget(g,u,ts,'Disparar a…');},
+  fightTarget(g,u,ts){if(ts.length<=1)return ts[0];return H.pickTarget(g,u,ts,'Atacar a…');},
+  chargeTarget(g,u,ts){const c=ts.filter(e=>G.unitGap(u,e)<=12);if(!c.length)return null;const r=slot(()=>({type:'list',text:'Cargar con '+u.name,items:['No cargar'].concat(c.map(e=>lab(g,e))),units:[null].concat(c.map(e=>uref(g,e))),from:uref(g,u)}));return r.a<=0?null:c[r.a-1];},
+  pickFighter(g,list){if(list.length<=1)return list[0];const r=slot(()=>({type:'list',text:'¿Qué unidad lucha ahora?',items:list.map(u=>lab(g,u)),units:list.map(u=>uref(g,u))}));return list[r.a];},
+  moveOrder(g,u){const r=slot(()=>({type:'move',unit:uref(g,u),text:'Mover '+u.name,inCombat:!!g.inCombat(u)}));return r.a;},
+  moveDest(g,u,d){const r=slot(()=>({type:'tap',text:'Destino para '+u.name,unit:uref(g,u)}));return r.a;},
+  retreatDest(g,u){const r=slot(()=>({type:'tap',text:'Destino de la retirada de '+u.name,unit:uref(g,u)}));return r.a;},
+  deployPoint(g,u,i){const r=slot(()=>({type:'tap',text:(i?'Posición no válida. ':'')+'Despliega '+u.name,unit:{id:u.id,name:u.name,o:u.owner,n:u.n0,r:u.r},zone:'deploy'}));return r.a;},
+  terrainPoint(g,p,kind,i){const r=slot(()=>({type:'tap',text:(i?'Posición no válida. ':'')+'Coloca el terreno '+(kind==='large'||kind===1?'grande':'pequeño'),zone:'terrain',kind}));return r.a;},
+  goFirst(g){return !!slot(()=>({type:'yn',text:'¿Quieres ir primero?'})).a;},
+  discardCards(g,p,hand){const r=slot(()=>({type:'units',text:'Descarta cartas (opcional)',n:hand.length,items:hand.map(String),units:hand.map(()=>null),optional:true}));return hand.filter((c,i)=>(r.a||[]).includes(i));},
+ };
+ for(const k of ['chooseProfile','useDestiny']) if(ai&&ai[k]) H[k]=(...a)=>ai[k](...a);
+ return H;}
+module.exports={makeHuman,NeedDecision,lab};

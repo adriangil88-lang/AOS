@@ -16,7 +16,7 @@ const heur={
 };
 function army(file,owner){const d=JSON.parse(fs.readFileSync(path.join(dd,file)));const us=[];
  for(const ud of d.units){if(ud.unit_sizes){for(const sz of ud.unit_sizes)us.push(makeUnit({...ud,models:sz},owner));continue;}const n=ud.count_units||1;for(let i=0;i<n;i++)us.push(makeUnit(i===0?ud:{...ud,general:false},owner));}return {name:d.name,units:us};}
-function run(seed,fa,fb,verbose,opts){opts=opts||{};
+function run(seed,fa,fb,verbose,opts){opts=opts||{};require('./game.js').resetIds();
  const A=army(fa,0),B=army(fb,1);
  const terr=p=>pt=>p===0?pt.y<11:pt.y>11;
  const g=new Game({seed,agents:opts.agents||[heur,heur],map:maps.maps.horizontal,territory:terr,attacker:0,attackerFirst:true,verbose,twist:process.env.TWIST,decks:process.env.DECKS?process.env.DECKS.split('|'):undefined});
