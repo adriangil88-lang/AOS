@@ -17,7 +17,7 @@ class Game{
   this.active=0;this.underdog=null;this.over=false;this.hooks=cfg.hooks||{};this.firstPlayer=null;this.tacticsScored=[0,0];this.stats={attacks:0,dmg:[0,0],kills:[0,0]};}
  say(m){if(this.cfg.verbose)console.log(m);this.log.push(m);}
  other(p){return 1-p;}
- cast(owner,unit){const b={v:0};if(this.emit)this.emit('castBonus',{owner,unit,bonus:b});return this.roll(owner,'cast',2)+b.v;}
+ cast(owner,unit){const b={v:0};if(this.emit)this.emit('castBonus',{owner,unit,bonus:b});const hv=this.human(owner)||(this.humanSeats&&this.humanSeats.length&&this.agents&&true);if(this.humanSeats&&this.humanSeats.length){this._rec=[];this.note('table2',{title:`Conjuro de ${unit?unit.name:'un HÉROE'}`,rows:[['Tirada','2D6'+(b.v?` (${b.v>0?'+':''}${b.v})`:'')],['Éxito','según el conjuro (se muestra el resultado total)']]});}const r=this.roll(owner,'cast',2)+b.v;if(this.humanSeats&&this.humanSeats.length&&this._rec){const rec=this._rec;this._rec=null;this.note('dice',{rec,att:unit?unit.name:'',tgt:'',w:'Conjuro'});}return r;}
  isUnderdog(p){return this.underdogP===p;}
  roll(owner,kind,n=1){const h=this.rollHooks&&this.rollHooks[owner];let r;if(h){r=h(kind,n);}let vals=null;if(r===null||r===undefined){if(n===1)r=this.rng.d6();else if(this._rec){vals=[];r=0;for(let i=0;i<n;i++){const d=this.rng.d6();vals.push(d);r+=d;}}else r=this.rng.nd6(n);}if(this._rec)this._rec.push({o:owner,k:kind,n,v:r,vals});return r;}
  note(kind,data,involved){const hs=this.humanSeats;if(!hs||!hs.length)return;for(const p of hs){if(involved&&!involved.includes(p))continue;const ag=this.agents[p];if(ag&&ag.notify)ag.notify(this,kind,data);}}
@@ -127,6 +127,6 @@ class Game{
  removeModel(u){ // el comandante elige: quita el más alejado del centro para mantener coherencia
   const c=this.centroid(u);u.models.sort((a,b)=>G.dist(b,c)-G.dist(a,c));return u.models.shift();} // la coherencia se exige al mover, no al retirar bajas
  destroy(u,src){u.destroyed=true;u.models=[];u.dmg=0;this.say(`  ✖ ${u.name} (J${u.owner+1}) destruida`);if(src)this.stats.kills[src.owner]++;if(this.hooks.onDestroy)this.hooks.onDestroy(this,u);}
- mortal(tgt,n,src){return this.applyDamage(tgt,n,src);}
+ mortal(tgt,n,src){if(n>0&&this.humanSeats&&this.humanSeats.length&&(this.human(tgt.owner)||(src&&this.human(src.owner))))this.note('auto',{text:`${n} de daño mortal a ${tgt.name}${src?' por '+src.name:''}`});return this.applyDamage(tgt,n,src);}
 }
 module.exports={Game,makeUnit,PHASES,parseMove,resetIds:()=>{UID=1;}};

@@ -230,5 +230,27 @@
 "Knight-Vexillor": "44_knight_vexillor.bin",
 "Annihilators": "44_annihilators.bin",
 "Stormstrike Chariot": "44_stormstrike_chariot.bin"
+},
+"33": {
+"Mortisan Soulreaper": "33_mortisan_soulreaper.bin",
+"Mortek Guard": "33_mortek_guard.bin",
+"Kavalos Deathriders": "33_kavalos_deathriders.bin",
+"Gothizzar Harvester": "33_gothizzar_harvester.bin"
+},
+"35": {
+"Sunblood Pack": "35_sunblood_pack.bin",
+"Spawn of Chotec": "35_spawn_of_chotec.bin",
+"Saurus Warriors": "35_saurus_warriors.bin",
+"Hunters of Huanchi": "35_hunters_of_huanchi.bin",
+"Terrawings": "35_terrawings.bin"
+},
+"40": {
+"Mancrusher Gargant": "40_mancrusher_gargant.bin"
+},
+"42": {
+"Wight King": "42_wight_king.bin",
+"Barrow Guard": "42_barrow_guard.bin",
+"Barrow Knights": "42_barrow_knights.bin",
+"Deathrattle Skeletons": "42_deathrattle_skeletons.bin"
 }
 }

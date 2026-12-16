@@ -49,6 +49,11 @@ def build(parts,budget):
 def write(path,V,F,C):
     with open(path,'wb') as fh:
         fh.write(struct.pack('<III',len(V),len(F),2 if F.dtype==np.uint16 else 4));fh.write(V.tobytes());fh.write(C.tobytes());fh.write(F.tobytes())
+ALL={}
+for ad0 in glob.glob(MOD+'/*/*'):
+    if os.path.isdir(ad0):
+        for f in sorted(os.listdir(ad0)):
+            if os.path.isdir(ad0+'/'+f) and os.path.exists(ad0+'/'+f+'/modelo.json'):ALL.setdefault(norm(f.split('__')[0]),[]).append(ad0+'/'+f)
 idx=json.load(open(OUT+'/index.json')) if os.path.exists(OUT+'/index.json') else {}
 for nn in sys.argv[1:]:
     jf=glob.glob(ROOT+'/data/%s_*.json'%nn)[0];d=json.load(open(jf));aname=norm(d['name'])
@@ -58,20 +63,23 @@ for nn in sys.argv[1:]:
         allf=[p for p in glob.glob(MOD+'/*/*') if os.path.isdir(p)]
         best=sorted(allf,key=lambda p:-max(sim(os.path.basename(p),d['name']),sim(os.path.basename(p).split(' - ')[-1],re.sub(r'\(.*\)','',d['name']))))[:1]
         if best and max(sim(os.path.basename(best[0]),d['name']),sim(os.path.basename(best[0]).split(' - ')[-1],re.sub(r'\(.*\)','',d['name'])))>=0.34:cands=best
-    if not cands:print(nn,'sin carpeta para',d['name']);continue
+    if not cands:cands=[None]
     ad=cands[0];folders={}
-    for f in sorted(os.listdir(ad)):
-        if os.path.isdir(ad+'/'+f):folders.setdefault(norm(f.split('__')[0]),[]).append(f)
+    if ad:
+      for f in sorted(os.listdir(ad)):
+        if os.path.isdir(ad+'/'+f):folders.setdefault(norm(f.split('__')[0]),[]).append(ad+'/'+f)
     idx[nn]={}
     for u in d['units']:
         k=norm(u['n']);fs=folders.get(k)
         if not fs:
             fs=next((v for kk,v in folders.items() if kk in k or k in kk),None)
         if not fs:
+            fs=ALL.get(k) or next((v for kk,v in ALL.items() if kk==k or (len(kk)>5 and (kk in k or k in kk))),None)
+        if not fs:
             b=max(folders,key=lambda kk:sim(kk,u['n']),default=None)
             if b and sim(b,u['n'])>=0.5:fs=folders[b]
         if not fs:print(nn,'sin modelo:',u['n']);continue
-        t=time.time();parts=load_model(ad+'/'+fs[0]);kw=u.get('kw',[]);bud=12000 if 'MONSTER' in kw else 5000
+        t=time.time();parts=load_model(fs[0]);kw=u.get('kw',[]);bud=12000 if 'MONSTER' in kw else 5000
         V,F,C=build(parts,bud);slug=re.sub(r'[^a-z0-9]+','_',u['n'].lower()).strip('_');fn=f'{nn}_{slug}.bin'
         write(OUT+'/'+fn,V,F,C);idx[nn][u['n']]=fn;print(nn,u['n'],len(F),'caras',os.path.getsize(OUT+'/'+fn)//1024,'KB',round(time.time()-t,1),'s')
 json.dump(idx,open(OUT+'/index.json','w'),indent=0)

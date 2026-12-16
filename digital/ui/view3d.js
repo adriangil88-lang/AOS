@@ -3,8 +3,8 @@ const MODELS={};let IDX=null;const loading={};
 async function idx(){if(IDX)return IDX;try{IDX=await (await fetch('models/index.json')).json();}catch(e){IDX={};}return IDX;}
 async function geo(file){if(MODELS[file])return MODELS[file];if(loading[file])return loading[file];
  return loading[file]=fetch('models/'+file).then(r=>r.arrayBuffer()).then(b=>{const dv=new DataView(b);const nv=dv.getUint32(0,true),nf=dv.getUint32(4,true),isz=dv.getUint32(8,true);let o=12;
-  const pos=new Float32Array(b.slice(o,o+nv*12));o+=nv*12;const col=new Uint8Array(b.slice(o,o+nv*3));o+=nv*3;const ix=isz===2?new Uint16Array(b.slice(o,o+nf*6)):new Uint32Array(b.slice(o,o+nf*12));
-  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(pos,3));g.setAttribute('color',new THREE.BufferAttribute(col,3,true));g.setIndex(new THREE.BufferAttribute(ix,1));g.computeVertexNormals();return MODELS[file]=g;});}
+  const pos=new Float32Array(b.slice(o,o+nv*12));o+=nv*12;const c8=new Uint8Array(b.slice(o,o+nv*3));o+=nv*3;const col=new Float32Array(nv*3);for(let i=0;i<nv*3;i++)col[i]=Math.pow(c8[i]/255,1.6);const ix=isz===2?new Uint16Array(b.slice(o,o+nf*6)):new Uint32Array(b.slice(o,o+nf*12));
+  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(pos,3));g.setAttribute('color',new THREE.BufferAttribute(col,3));g.setIndex(new THREE.BufferAttribute(ix,1));g.computeVertexNormals();return MODELS[file]=g;});}
 let R,S,C,root,ground,zone,cvs,tapCb=null,ready=false,cur=null,ctx3=null,hl=null,az=0.9,el=0.9,dist=(innerWidth<innerHeight?54:38),tgt=new THREE.Vector3(15,0,11);
 const mat=new THREE.MeshLambertMaterial({vertexColors:true});
 const teamMat=[new THREE.MeshBasicMaterial({color:0x3b82f6}),new THREE.MeshBasicMaterial({color:0xef4444})];
