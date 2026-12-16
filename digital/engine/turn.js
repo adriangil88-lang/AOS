@@ -10,7 +10,7 @@ P.inBoard=function(models){return models.every(m=>m.x-m.r>=-1e-6&&m.y-m.r>=-1e-6
 // traslada rígidamente la unidad hacia dest hasta maxD; devuelve distancia realmente movida (0 si imposible)
 P.translate=function(u,dest,maxD,rule){
  const c=this.centroid(u);let dx=dest.x-c.x,dy=dest.y-c.y;const L=Math.hypot(dx,dy);if(L<1e-6||maxD<=0)return 0;
- const fly=u.kw.includes('FLY');const enemies=this.live(1-u.owner);
+ const fly=u.kw.includes('FLY')||this.fx(u,'flyMove',{}).has;const enemies=this.live(1-u.owner);
  for(let d=Math.min(maxD,L);d>0.05;d-=0.25){
   const nm=u.models.map(m=>({x:m.x+dx/L*d,y:m.y+dy/L*d,r:m.r}));
   if(!this.inBoard(nm))continue;if(!fly&&this.overlapAny(u,nm))continue;if(fly&&this.overlapAny(u,nm))continue;
