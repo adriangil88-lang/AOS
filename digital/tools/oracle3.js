@@ -382,6 +382,44 @@ function commandEffectOracle2(){
  probe('GO TO GROUND','ranged',W('ranged','2+','3+','-1'),{hSet:6});
 }
 
+
+// ================= (W) Cartas Twist: puntuación y efectos con evaluador independiente (texto de cartas_*.md) =================
+function twistOracle(){
+ const {Game}=require(E+'/game.js');require(E+'/twists.js');const TW=Game.TW;if(!TW){V('TWIST','TW no exportado');return;}
+ let seed=SEED*977+5;const rnd=()=>{seed=(seed*1103515245+12345)&0x7fffffff;return seed/0x7fffffff;};
+ let n=0;
+ for(let it=0;it<500;it++){
+  const g=bench(SEED*101+it);g.units=[];g.round=1+Math.floor(rnd()*3);g.turn=1;
+  for(let p=0;p<2;p++)for(let k=0;k<1+Math.floor(rnd()*3);k++){const m=1+Math.floor(rnd()*2);const u=makeUnit({n:'U'+p+k,models:m,mv:5,hp:5,sv:'4+',ctl:1,kw:[],weapons:[],abil:[]},p);
+   const cx=1+rnd()*28,cy=rnd()<.4?[7.5,8.5,9.5,12.5,13.5,2.5,19.5][Math.floor(rnd()*7)]:1+rnd()*20;u.models=Array.from({length:m},(_,j)=>({x:Math.min(29.5,cx+j*1.1),y:cy,r:.5}));u.n0=m;g.units.push(u);}
+  g.objectives=[0,1,2].map(i=>({x:5+rnd()*20,y:[7,8.4,9,10.5,12,13.2,14,5,17][Math.floor(rnd()*9)]+(rnd()-.5)*.6,r:2,ctrl:[0,1,null][Math.floor(rnd()*3)],id:i}));
+  const ctrl0=g.objectives.map(()=>[0,1,null][Math.floor(rnd()*3)]);
+  const dest=[[],[]];g.tt={ctrl0,destroyed:dest,fought:[[],[]],slainGen:[false,false],slainT:[0,0],atk:new Map(),killedNear:[[],[]]};
+  for(const u of g.units)if(rnd()<.3){u.destroyed=true;dest[u.owner].push(u);}
+  g.live=function(p){return this.units.filter(u=>!u.destroyed&&(p===undefined||u.owner===p));};
+  const p=Math.floor(rnd()*2);g.underdogP=Math.floor(rnd()*3)-1;
+  const terr=(q,pt)=>q===0?pt.y<11:pt.y>11;
+  const wholly=(o,q)=>q===0?o.y+2<11:o.y-2>11;
+  const contest=(u,o)=>u.models.some(m=>Math.hypot(m.x-o.x,m.y-o.y)-m.r<=2);
+  const ctrlCount=(f)=>g.objectives.filter((o,i)=>f(o,i)).length;
+  const run=(name,setup,exp)=>{const def=TW[name];if(!def||!def.score){V('TWIST',`${name}: sin función de puntuación en el motor`);return;}g.tw={name,round:g.round,def,o:undefined};if(setup)setup();let got;try{got=def.score(g,p);}catch(e){V('TWIST',`${name}: excepción ${e.message}`);return;}n++;const ex=exp();if(got!==ex)V('TWIST',`${name} (jugador ${p+1}): motor ${got} vs texto ${ex}`);};
+  run('LET THE BLOOD FLOW',null,()=>dest[1-p].length);
+  run('MOUNT THE ATTACK',null,()=>ctrlCount((o,i)=>o.ctrl===p&&ctrl0[i]===1-p));
+  run('BANISH YOUR FEARS',null,()=>ctrlCount((o,i)=>o.ctrl===p&&ctrl0[i]===1-p));
+  const pk=[g.objectives[0],g.objectives[1]];
+  run('RECLAIM AQSHY',()=>{g.tw.o=pk;},()=>pk.filter(o=>o.ctrl===p).length);
+  run('DISCIPLINED CONQUEST',()=>{g.tw.o=pk;},()=>pk.every(o=>o.ctrl===p)?2:0);
+  run('STAGING POSTS',()=>{g.tw.o=pk;},()=>pk.filter(o=>o.ctrl===p).length);
+  run('LIFESPRING',()=>{g.tw.o=g.objectives[2];},()=>g.objectives[2].ctrl===p?1:0);
+  run('UNCOMPROMISING INVASION',null,()=>g.objectives.filter(o=>o.ctrl===p&&!wholly(o,p)&&!g.live(1-p).some(u=>contest(u,o))).length);
+  run('A TIMELY EXIT',()=>{g.tw.edge=[ 'N','S','E','W',null][Math.floor(rnd()*5)];},()=>{let c=0;for(const e of ['N','S','E','W']){if(g.tw.edge===e)continue;const near=u=>u.models.some(m=>e==='N'?m.y-m.r<=3:e==='S'?22-m.y-m.r<=3:e==='W'?m.x-m.r<=3:30-m.x-m.r<=3);if(!g.live(1-p).some(near))c++;}return c;});
+  // RING OF FIRE: D3 mortales a cada unidad con algún modelo sobre ese objetivo (no a las demás)
+  if(it%5===0){const o=g.objectives[0];g.tw={name:'RING OF FIRE',round:g.round,def:TW['RING OF FIRE'],ring:o};const before=new Map(g.units.map(u=>[u,u.dmg]));TW['RING OF FIRE'].after(g,p);
+   for(const u of g.live()){const on=u.models.some(m=>Math.hypot(m.x-o.x,m.y-o.y)-m.r<=2);const d=u.dmg-before.get(u);n++;if(!on&&d!==0)V('TWIST',`RING OF FIRE: ${u.name} fuera del objetivo recibió ${d} mortales`);if(on&&(d<1||d>3))V('TWIST',`RING OF FIRE: ${u.name} sobre el objetivo recibió ${d} (esperado D3)`);}}
+ }
+ cov.twist=n;
+}
+
 // ================= (G) PARTIDAS: reglas con geometría PROPIA =================
 const dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y),gapM=(a,b)=>Math.max(0,dist(a,b)-a.r-b.r);
 const gapU=(A,B)=>{let m=1e9;for(const a of A.models)for(const b of B.models){const x=gapM(a,b);if(x<m)m=x;}return m;};
@@ -455,6 +493,6 @@ function gameOracle(){
   const mk=k=>{const b=AI.loadBrain(['easy','medium','hard'][(i+k)%3]);let q=SEED*131+i*17+k;b.rng=()=>{q=(q*16807)%2147483647;return q/2147483647;};return b;};
   try{S.run(SEED*1000+i,fa,fb,false,{agents:[AI.makeAgent(mk(0),null,0),AI.makeAgent(mk(1),null,1)],deploy:true,onGame:()=>{}});}catch(e){V('PARTIDA',`${cur.tag}: excepción ${e.message}`);}}
  T.Game.prototype.runBattle=origRun;}
-timingOracle();chargeWeapons();passiveOracle();modOracle();abilityEffectOracle();commandOracle();tacticOracle();commandEffectOracle();commandEffectOracle2();dispatchOracle();gameOracle();
-console.log(`Oráculo 3: armas Charge/Anti-charge ${cov.weapC} pruebas; pasivas plantilla ${cov.passive}+${cov.mod||0} con ataques reales (${cov.passiveSkipped} sin plantilla); partidas ${NG}: ${cov.mv} movimientos, ${cov.chg} cargas, ${cov.shot} disparos, ${cov.pile} combates, ${cov.ctl} controles de objetivo; commands ${cov.cmd||0}; condiciones táctica ${cov.tactic||0}; efectos de command ${cov.cmdEff||0}; efectos probados ${cov.eff||0} (${cov.effSkipped||0} sin sondeo); temporización ${cov.timing} habilidades activas comprobadas (${cov.once} «Once Per Battle»), ${cov.timingSkipped} pasivas/disparadas omitidas`);
+timingOracle();chargeWeapons();passiveOracle();modOracle();abilityEffectOracle();commandOracle();tacticOracle();commandEffectOracle();commandEffectOracle2();twistOracle();dispatchOracle();gameOracle();
+console.log(`Oráculo 3: armas Charge/Anti-charge ${cov.weapC} pruebas; pasivas plantilla ${cov.passive}+${cov.mod||0} con ataques reales (${cov.passiveSkipped} sin plantilla); partidas ${NG}: ${cov.mv} movimientos, ${cov.chg} cargas, ${cov.shot} disparos, ${cov.pile} combates, ${cov.ctl} controles de objetivo; commands ${cov.cmd||0}; condiciones táctica ${cov.tactic||0}; efectos de command ${cov.cmdEff||0}; comprobaciones de twist ${cov.twist||0}; efectos probados ${cov.eff||0} (${cov.effSkipped||0} sin sondeo); temporización ${cov.timing} habilidades activas comprobadas (${cov.once} «Once Per Battle»), ${cov.timingSkipped} pasivas/disparadas omitidas`);
 const ids=Object.keys(viol);if(!ids.length)console.log('Sin violaciones.');else{for(const id of ids){console.log(`\n${id}: ${viol[id].n}`);for(const e of viol[id].ex)console.log('  '+e);}process.exitCode=1;}
