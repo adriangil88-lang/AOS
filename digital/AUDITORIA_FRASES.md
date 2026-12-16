@@ -31,3 +31,5 @@ Fuentes: libro (reglas/pNN.txt), FAQ/errata abril 2026 (mandan sobre el libro), 
 - Seizing the Initiative (p57): "no roba" pero el descarte previo sigue permitido → CORREGIDO (cards.js); excepción underdog con ≥5 VP → OK.
 - Companion (p58): el motor NO lo aplicaba → CORREGIDO: en `fx()` las armas Companion ignoran modificadores positivos/fijos/flags de habilidades amigas sobre hit/wound/ataques/rend/crit/daño; solo cuentan los negativos.
 - CHARGE (p58): termina a ≤½" de unidad enemiga (sin exigir visibilidad) → OK; no tras Run/Retreat → OK.
+- Core 18.2 bajas: tras retirar un modelo la unidad debe quedar en un único grupo coherente; si no, se retiran modelos adicionales (cuentan como bajas) → CORREGIDO (`removeModel` prefiere el que mantiene coherencia; `fixCoherence`).
+- Ward (18.1): una tirada por punto, solo el valor menor → OK. Retirada: D3 mortales, no acabar en combat range → OK.
