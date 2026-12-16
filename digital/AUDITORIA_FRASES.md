@@ -47,3 +47,5 @@ Fuentes: libro (reglas/pNN.txt), FAQ/errata abril 2026 (mandan sobre el libro), 
 ## Bloque 6 (ejércitos)
 - Cobertura por nombre: las 537 habilidades/mejoras/rasgos de los 43 ejércitos están en compiled/abilities.json o citadas en manual/NN.js (0 sin implementar por nombre). 251 'todo' del compilador se resuelven en manual/NN.js (cada bloque cita el texto).
 - Errata abril 2026: aplicada a los datos de 18 ejércitos (tools/apply_errata.py). Verificación semántica habilidad por habilidad: PENDIENTE (se hace al tocar cada ejército / con partidas del oráculo).
+- Skirmishers (Stormcast, coherency range 2"): `G.coherent` ignoraba `u.coh` → CORREGIDO (usa el rango de la unidad, también al retirar bajas).
+- Comprobación mecánica Bloque 6: las 43 `manual/NN.js` se ejecutan sin errores (test_manual); 18 habilidades sin cita literal revisadas a mano: todas implementadas con su texto citado.

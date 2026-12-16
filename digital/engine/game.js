@@ -131,10 +131,10 @@ class Game{
  wardOf(u){let best=u.ward||null;for(const f of u.fx)if(f.k==='ward'&&(!f.cond||f.cond({},this))){best=best===null?f.v:Math.min(best,f.v);}return best;}
  removeModel(u){ // el comandante elige modelos muertos (Core 18.2): preferimos el más alejado cuyo retiro mantenga la coherencia
   const c=this.centroid(u);u.models.sort((a,b)=>G.dist(b,c)-G.dist(a,c));
-  let k=0;if(u.models.length>2&&u.models.length<=40){for(let i=0;i<u.models.length;i++){const t=u.models.slice();t.splice(i,1);if(G.coherent({models:t})){k=i;break;}}}
+  let k=0;if(u.models.length>2&&u.models.length<=40){for(let i=0;i<u.models.length;i++){const t=u.models.slice();t.splice(i,1);if(G.coherent({models:t,coh:u.coh})){k=i;break;}}}
   return u.models.splice(k,1)[0];}
  fixCoherence(u,src){ // tras retirar bajas la unidad debe ser un único grupo coherente; si no, se retira el mínimo de modelos adicionales (cuentan como bajas)
-  let extra=0;while(u.models.length>1&&u.models.length<=40&&!G.coherent(u)){let best=-1,bs=-1;for(let i=0;i<u.models.length;i++){const t=u.models.slice();t.splice(i,1);const sc=(G.coherent({models:t})?1000:0)+t.filter((_,a)=>true).length*0+(G.dist(u.models[i],this.centroid(u)));if(sc>bs){bs=sc;best=i;}}
+  let extra=0;while(u.models.length>1&&u.models.length<=40&&!G.coherent(u)){let best=-1,bs=-1;for(let i=0;i<u.models.length;i++){const t=u.models.slice();t.splice(i,1);const sc=(G.coherent({models:t,coh:u.coh})?1000:0)+t.filter((_,a)=>true).length*0+(G.dist(u.models[i],this.centroid(u)));if(sc>bs){bs=sc;best=i;}}
    if(best<0)break;const m=u.models.splice(best,1)[0];extra++;if(this.emit)this.emit('modelSlain',{unit:u,model:m,src});}
   return extra;}
  destroy(u,src){u.destroyed=true;u.models=[];u.dmg=0;this.say(`  ✖ ${u.name} (J${u.owner+1}) destruida`);if(src)this.stats.kills[src.owner]++;if(this.hooks.onDestroy)this.hooks.onDestroy(this,u);}
