@@ -67,6 +67,7 @@ class Game{
      hmod=Math.max(-1,Math.min(1,hmod));
      let critHit=hr===6||(att.fx.some(f=>f.k==='crit5'&&(!f.cond||f.cond(ctx,this)))&&hr>=5);
      let hit=(hr!==1)&&(hr+hmod>=hitNeed||critHit&&hr+hmod>=hitNeed);
+     if(hit&&att.fx.some(f=>f.k==='hitOnly6'&&(!f.cond||f.cond(ctx,this)))&&hr!==6)hit=false;
      if(!hit&&this.failHook&&this.failHook('hit',att,att,tgt)){hr=6;hit=true;critHit=true;}
      if(critHit&&critMortal){const d=this.dmgVal(att,tgt,w,mode,ctx);pool+=d;continue;}
      if(!hit)continue;
@@ -78,7 +79,7 @@ class Game{
       if(!wn&&this.failHook&&this.failHook('wound',att,att,tgt))wn=true;
       if(!wn)continue;
       // SAVE
-      const sr=this.roll(tgt.owner,'save');let smod=this.fx(tgt,'save',ctx).sum;smod=Math.min(1,smod);
+      const sr=this.roll(tgt.owner,'save');let smod=this.fx(tgt,'save',ctx).sum;smod=Math.min(1,smod);if(this.fx(tgt,'ignoreSaveMods',ctx).has)smod=0;
       const svNeed=tgt.sv;
       let saved=sr!==1&&(sr+smod-rend>=svNeed);
       if(!saved&&this.failHook&&this.failHook('save',tgt,att,tgt))saved=true;
