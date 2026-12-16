@@ -6,7 +6,7 @@
 const G=require('./geom.js');const fs=require('fs'),path=require('path');
 const NF=11; // índice 10 = 'recomendación heurística' (prior inicial; el aprendizaje la ajusta)
 // Los tres niveles comparten la política aprendida (mejor checkpoint de self-play/vs heurística); se diferencian en la temperatura de juego (cuánto se desvía de su mejor decisión).
-const LEVELS={easy:{games:40,T:10,src:'hard'},medium:{games:400,T:1.6,src:'hard'},hard:{games:2000,T:0.15,src:'hard'}};
+const LEVELS={easy:{games:40,T:10,eps:0.45,src:'hard'},medium:{games:400,T:1.6,eps:0.12,src:'hard'},hard:{games:2000,T:0.15,eps:0,src:'hard'}};
 class Brain{
  constructor(w){this.w=w||{};this.base={};this.T=1;this.train=false;this.rec=[[],[]];this.rng=Math.random;}
  W(name,k){const key=name+'#'+k;if(!this.w[key]){const a=Z();a[10]=3;this.w[key]=a;}return this.w[key];}
@@ -14,7 +14,8 @@ class Brain{
  select(p,name,opts,rng){
   const sc=opts.map((f,i)=>{const w=this.W(name,opts.length>8?0:i);let s=0;for(let j=0;j<NF;j++)s+=w[j]*(f[j]||0);return s;});
   const mx=Math.max(...sc),e=sc.map(s=>Math.exp((s-mx)/this.T)),Z=e.reduce((a,b)=>a+b,0),pr=e.map(x=>x/Z);
-  let r=rng(),c=0;for(;c<pr.length-1;c++){r-=pr[c];if(r<=0)break;}
+  let r=rng(),c=0;if(this.eps&&!this.train&&rng()<this.eps){r=rng();for(;c<pr.length-1&&r>(c+1)/pr.length;c++);const _c=c;if(this.train)this.rec[p].push({name,opts,pr,c:_c,vpd:0});return _c;}
+  for(;c<pr.length-1;c++){r-=pr[c];if(r<=0)break;}
   if(this.train)this.rec[p].push({name,opts,pr,c,vpd:this.cg?this.cg.vp[p]-this.cg.vp[1-p]:0});
   return c;}
  end(p,R,finalDiff){ // R en [-1,1]; retorno de cada decisión = mezcla del resultado final y de los VP ganados desde la decisión
@@ -79,6 +80,6 @@ function makeAgent(brain,base,me){
  A.goFirst=(g)=>sel('goFirst',[Z(),(()=>{const f=ctxF(g,me,0);f[10]=1;return f;})()])===1;
  A.discardCards=(g,p,hand)=>hand.filter(c=>sel('discard:'+c,[Z(),ctxF(g,me,0)])===1);
  return A;}
-function loadBrain(level){const f=path.join(__dirname,'..','ai_weights_'+(LEVELS[level].src||level)+'.json');let w={},base={};try{const j=JSON.parse(fs.readFileSync(f));w=j.w;base=j.base||{};}catch(e){}const b=new Brain(w);b.base=base;b.T=LEVELS[level].T;return b;}
+function loadBrain(level){const f=path.join(__dirname,'..','ai_weights_'+(LEVELS[level].src||level)+'.json');let w={},base={};try{const j=JSON.parse(fs.readFileSync(f));w=j.w;base=j.base||{};}catch(e){}const b=new Brain(w);b.base=base;b.T=LEVELS[level].T;b.eps=LEVELS[level].eps||0;return b;}
 function saveBrain(level,b){fs.writeFileSync(path.join(__dirname,'..','ai_weights_'+level+'.json'),JSON.stringify({level,w:b.w,base:b.base,trainedGames:(b.trained||0)}));}
 module.exports={Brain,makeAgent,LEVELS,loadBrain,saveBrain};
