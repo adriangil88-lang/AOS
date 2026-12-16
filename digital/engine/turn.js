@@ -1,5 +1,5 @@
 'use strict';
-const {Game,makeUnit}=require('./game.js');require('./events.js');require('./abilities.js');require('./dispatch.js');const G=require('./geom.js');
+const {Game,makeUnit}=require('./game.js');require('./events.js');require('./abilities.js');require('./dispatch.js');require('./cards.js');const G=require('./geom.js');
 const OBJ_R=0.79; // marcador 40mm
 const P=Game.prototype;
 const tk=(g)=>g.round*10+g.turn;
@@ -116,7 +116,7 @@ P.updateControl=function(){
   if(sc[0]>sc[1])o.ctrl=0;else if(sc[1]>sc[0])o.ctrl=1;}};
 P.scoreTurn=function(){
  this.updateControl();const p=this.active;const mine=this.objectives.filter(o=>o.ctrl===p).length,theirs=this.objectives.filter(o=>o.ctrl===1-p).length;
- let s=0;if(mine>=1)s++;if(mine>=2)s++;if(mine>theirs)s++;
+ let s=0;if(mine>=1)s++;if(mine>=2)s++;if(mine>theirs)s++;if(this.scoreTactics)s+=this.scoreTactics(p);
  this.vp[p]+=s;this.say(`  VP J${p+1}: +${s} (obj ${mine} vs ${theirs}) → ${this.vp.join('-')}`);return s;};
 // ---------- turno ----------
 P.runTurn=function(p){
@@ -137,6 +137,7 @@ P.runTurn=function(p){
 P.deploy=function(order){ // order: lista de [unit,x,y] ya validada por el agente
  for(const [u,x,y] of order){this.place(u,x,y);this.units.push(u);}};
 P.runBattle=function(){
+ this.initCards(this.cfg);
  this.units.forEach(u=>{if(!u.models.length&&!u.reserve)u.destroyed=false;});
  this.updateControl();
  for(this.round=1;this.round<=4&&!this.over;this.round++){

@@ -1,0 +1,71 @@
+'use strict';
+// Sistema de cartas de táctica de batalla (mazos Fire and Jade / Sand and Bone / City of Ash).
+// Fase 1: mano (3 cartas), descarte/robo por ronda, y puntuación de tácticas al final del turno.
+// Condiciones que dependen de reliquias, objetivos con nombre o terreno grande requieren g.relics / g.objNames / g.largeTerrain (si no existen, la táctica no se puede completar).
+// Los commands (parte alternativa de cada carta) se implementan en fase 2 (commands.js).
+const {Game}=require('./game.js');const G=require('./geom.js');const P=Game.prototype;
+const cards=require('../cards.json');
+const FILES={'Fire and Jade':'cartas_fire_and_jade.md','Sand and Bone':'cartas_sand_and_bone.md','City of Ash':'cartas_city_of_ash.md'};
+P.deckList=function(name){const f=FILES[name];return cards.filter(c=>c.file===f&&/^(Battle|Sand and Bone|City of Ash)/.test(c.deck)).map(c=>c.name);};
+const tk=g=>g.round*10+g.turn;
+const OBJ_R=2;
+const nearPt=(u,p,r)=>u.models.some(m=>Math.max(0,Math.hypot(m.x-p.x,m.y-p.y)-m.r)<=r);
+const contest=(g,u,o)=>u.models.some(m=>Math.max(0,Math.hypot(m.x-o.x,m.y-o.y)-m.r-OBJ_R)<=3);
+const whollyIn=(g,u,p)=>u.models.every(m=>g.cfg.territory(p)({x:m.x,y:m.y}));
+const anyIn=(g,u,p)=>u.models.some(m=>g.cfg.territory(p)({x:m.x,y:m.y}));
+// ---- seguimiento por turno ----
+P.initCards=function(cfg){
+ if(this._cardsInit)return;this._cardsInit=true;
+ this.hand=[[],[]];this.deck=[[],[]];this.discard=[[],[]];this.tt=null;
+ const names=(cfg&&cfg.decks)||['Fire and Jade','Fire and Jade'];
+ for(let p=0;p<2;p++){this.deck[p]=this.deckList(names[p]).slice();for(let i=this.deck[p].length-1;i>0;i--){const j=Math.floor(this.rng.next()*(i+1));[this.deck[p][i],this.deck[p][j]]=[this.deck[p][j],this.deck[p][i]];}}
+ this.on('startTurn',()=>{this.updateControl();this.tt={ctrl0:this.objectives.map(o=>o.ctrl),destroyed:[[],[]],fought:[[],[]],slainGen:[false,false],slainT:[0,0],atk:new Map(),killedNear:[[],[]]};});
+ this.on('destroyed',(g,{unit,src})=>{if(!this.tt)return;this.tt.destroyed[unit.owner].push(unit);if(unit.general)this.tt.slainGen[unit.owner]=true;if(src&&src.owner!==unit.owner&&this.relics)this.tt.killedNear[src.owner].push({src,rel:this.relics.some(r=>nearPt(src,r,3))});});
+ this.on('fought',(g,{unit})=>{if(this.tt)this.tt.fought[unit.owner].push(unit);});
+ this.on('modelSlain',(g,{unit,model})=>{if(!this.tt||!model)return;const pt={x:model.x,y:model.y};if(this.cfg.territory(0)(pt))this.tt.slainT[0]++;else this.tt.slainT[1]++;});
+ this.on('attackDeclared',(g,{att,tgt,mode})=>{if(!this.tt||mode!=='melee')return;const k=att;const s=this.tt.atk.get(k)||new Set();s.add(tgt);this.tt.atk.set(k,s);});
+ this.on('startRound',()=>this.drawCards());
+};
+P.drawCards=function(){
+ for(let p=0;p<2;p++){
+  if(this.round>1&&this.noDraw&&this.noDraw[p])continue;
+  if(this.round>1){const ag=this.agents[p];const dis=ag.discardCards?ag.discardCards(this,p,this.hand[p].slice()):[];for(const c of dis){const i=this.hand[p].indexOf(c);if(i>=0){this.hand[p].splice(i,1);this.discard[p].push(c);}}}
+  while(this.hand[p].length<3&&this.deck[p].length)this.hand[p].push(this.deck[p].shift());
+ }
+};
+// ---- condiciones de táctica (al final del turno del jugador p) ----
+const T={
+ 'WAR OF ATTRITION':(g,p)=>g.tt.destroyed[1-p].length>0&&g.tt.destroyed[1-p].length>g.tt.destroyed[p].length,
+ 'RAID':(g,p)=>g.live(p).some(u=>whollyIn(g,u,1-p)&&!g.inCombat(u)),
+ 'TAKE THE FLANKS':(g,p)=>{const us=g.live(p);return us.some(u=>u.models.some(m=>m.x-m.r<=3))&&us.some(u=>u.models.some(m=>g.W-m.x-m.r<=3));},
+ 'TAKE WITHOUT WARNING':(g,p)=>g.objectives.some((o,i)=>o.ctrl===p&&g.tt.ctrl0[i]===1-p&&![...g.live(0),...g.live(1)].filter(u=>contest(g,u,o)).some(u=>g.tt.fought[u.owner].includes(u))),
+ 'HOLD GROUND':(g,p)=>{const L=g.largeTerrain&&g.largeTerrain(p);if(!L)return g.terrain&&g.terrain.some(t=>t.large&&g.cfg.territory(p)({x:(t.x0+t.x1)/2,y:(t.y0+t.y1)/2}))?(()=>{const t=g.terrain.find(t=>t.large&&g.cfg.territory(p)({x:(t.x0+t.x1)/2,y:(t.y0+t.y1)/2}));const sc=[0,0];for(const u of g.live()){if(u.models.some(m=>{const dx=Math.max(t.x0-m.x,0,m.x-t.x1),dy=Math.max(t.y0-m.y,0,m.y-t.y1);return Math.hypot(dx,dy)-m.r<=3;}))sc[u.owner]+=g.ctlOf(u);}return sc[p]>sc[1-p];})():false;return false;},
+ 'CUT OFF THE HEAD':(g,p)=>g.tt.slainGen[1-p]||(g.enemyGeneralDead&&g.enemyGeneralDead[p]&&g.tt.destroyed[1-p].length>0),
+ 'RAZE':(g,p)=>g.live(p).some(u=>anyIn(g,u,1-p)&&u.models.some(m=>m.y-m.r<=3||g.H-m.y-m.r<=3)&&u.models.some(m=>g.cfg.territory(1-p)({x:m.x,y:m.y})&&(m.y-m.r<=3||g.H-m.y-m.r<=3))),
+ 'ATTACK ON TWO FRONTS':(g,p)=>g.objectives.filter((o,i)=>o.ctrl===p&&g.tt.ctrl0[i]===1-p).length>=2,
+ 'DO NOT WAVER':(g,p)=>g.tt.fought[p].length>0&&g.tt.destroyed[p].length===0,
+ 'DIG TWO GRAVES':(g,p)=>g.tt.slainT[p]>0&&g.tt.slainT[1-p]>0,
+ 'MORBID CONSECRATION':(g,p)=>g.objectives.some(o=>o.ctrl===p&&!(o.x!==undefined&&g.cfg.territory(p)({x:o.x,y:o.y}))&&!(g.objNames&&/Dais of Blood|Dais of the Necropolis/.test(g.objNames(o)||''))),
+ 'DESOLATE LANDSCAPES':(g,p)=>g.tt.fought[p].some(u=>!u.destroyed&&!g.objectives.some(o=>contest(g,u,o))),
+ 'THE GRIP OF DEATH':(g,p)=>g.objectives.filter(o=>o.ctrl===p&&!g.cfg.territory(p)({x:o.x,y:o.y})).length>=2,
+ 'PITILESS MURDER':(g,p)=>{let n=0;for(const [u,s] of g.tt.atk)if(u.owner===p&&s.size===1)n++;return n>=2;},
+ 'HOLD THE CENTRE':(g,p)=>g.live(p).filter(u=>nearPt(u,{x:g.W/2,y:g.H/2},3)).length>=2,
+ 'COMB THE AREA':(g,p)=>!!g.relics&&g.live(p).length>0&&g.live(p).every(u=>g.relics.some(r=>nearPt(u,r,3))),
+ 'TAKE WHAT\'S THEIRS':(g,p)=>!!g.relics&&g.relics.some(r=>g.relicCtrl&&g.relicCtrl(r)===p&&g.cfg.territory(1-p)(r)),
+ 'MATERIAL GAINS':(g,p)=>!!g.relics&&g.relicCount&&g.relicCount(p)>g.relicCount(1-p),
+ 'PROTECT THE LOOT':(g,p)=>(g.tt.killedNear[p]||[]).some(k=>k.rel),
+};
+// objetivos con nombre: THE IGNAX DAIS, THE BEHEMAT DAIS, THE DRACOTHION DAIS, THE DAIS OF BLOOD, THE DAIS OF THE NECROPOLIS, DAIS OF THE COMET, DAIS OF THE HAMMER
+const NAMED={'THE IGNAX DAIS':'Ignax','THE BEHEMAT DAIS':'Behemat','THE DRACOTHION DAIS':'Dracothion','THE DAIS OF BLOOD':'Dais of Blood','THE DAIS OF THE NECROPOLIS':'Dais of the Necropolis','DAIS OF THE COMET':'Twin-Tailed Comet','DAIS OF THE HAMMER':'Ghal Maraz'};
+P.tacticMet=function(name,p){
+ if(NAMED[name]){const o=this.objectives.find(o=>this.objNames&&(this.objNames(o)||'')===NAMED[name]);return !!o&&o.ctrl===p;}
+ const f=T[name];return f?!!f(this,p):false;
+};
+P.scoreTactics=function(p){
+ if(!this.hand||!this.tt)return 0;let s=0;const ag=this.agents[p];
+ for(const c of this.hand[p].slice()){
+  if(!this.tacticMet(c,p))continue;
+  if(ag.decide&&!ag.decide(this,'Completar táctica '+c,{card:c}))continue;
+  this.hand[p].splice(this.hand[p].indexOf(c),1);this.discard[p].push(c);s++;this.say(`  J${p+1} completa la táctica ${c} (+1 VP)`);this.emit('tacticScored',{player:p,card:c});this.tacticsScored[p]++;
+ }
+ return s;};
