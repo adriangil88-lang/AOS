@@ -31,7 +31,9 @@ async function setFrame(f,o,nn){cur=f;ctx3=nn;hl=o&&o.hl;const token=f;if(!ready
  while(root.children.length)root.remove(root.children[0]);
  for(const t of f.terrain){const w=t.x1-t.x0,d=t.y1-t.y0;const m=new THREE.Mesh(new THREE.BoxGeometry(w,t.large?2.6:1,d),new THREE.MeshLambertMaterial({color:t.large?0x6b5a47:0x7d7750}));m.position.set(t.x0+w/2,(t.large?2.6:1)/2,t.y0+d/2);root.add(m);}
  for(const ob of f.obj){const m=new THREE.Mesh(new THREE.CylinderGeometry(2,2,0.06,40),new THREE.MeshBasicMaterial({color:ob.ctrl===0?0x3b82f6:ob.ctrl===1?0xef4444:0xffffff,transparent:true,opacity:.35}));m.position.set(ob.x,0.04,ob.y);root.add(m);}
- if(o&&o.zone){const seat=o.seat||0;const z=o.zone==='deploy'?(seat===0?[0,5]:[17,22]):o.zone==='terrain'?(seat===0?[3,8]:[14,19]):(seat===0?[0,11]:[11,22]);zone.scale.set(30,z[1]-z[0],1);zone.position.set(15,0.05,(z[0]+z[1])/2);zone.visible=true;}else zone.visible=false;
+ zone.visible=false;{const mp=f.map&&f.map.poly||[[[0,0],[30,0],[30,11],[0,11]],[[0,11],[30,11],[30,22],[0,22]]];
+  const pm=(poly,col,op,y)=>{const pos=[];for(let k=1;k<poly.length-1;k++)for(const q of [poly[0],poly[k],poly[k+1]])pos.push(q[0],y,q[1]);const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));const m=new THREE.Mesh(g,new THREE.MeshBasicMaterial({color:col,transparent:true,opacity:op,side:THREE.DoubleSide,depthWrite:false}));root.add(m);};
+  pm(mp[0],0x3b82f6,.10,0.03);pm(mp[1],0xef4444,.10,0.03);if(o&&o.zone)pm(mp[o.seat||0],0xf0a24b,.22,0.05);}
  for(const u of f.units){const file=ix[nn[u.o]]&&ix[nn[u.o]][u.name];const g=file?await geo(file).catch(()=>null):null;if(cur!==token)return;
   const near=f.units.filter(e=>e.o!==u.o).map(e=>e.m[0]).sort((a,b)=>Math.hypot(a[0]-u.m[0][0],a[1]-u.m[0][1])-Math.hypot(b[0]-u.m[0][0],b[1]-u.m[0][1]))[0];
   const yaw=near?Math.atan2(near[0]-u.m[0][0],near[1]-u.m[0][1]):0;const isHl=hl&&(hl.includes?hl.includes(u.id):hl===u.id);

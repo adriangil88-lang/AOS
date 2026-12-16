@@ -5,7 +5,7 @@ function opts(k){const a=A[+$('a'+k).value];fill('r'+k,a.regiments);fill('e'+k,a
 $('a1').onchange=()=>opts(1);$('a2').onchange=()=>opts(2);opts(1);opts(2);
 let ci=0;setInterval(()=>{const im=document.querySelectorAll('#cover img');if(!im.length)return;im[ci].classList.remove('on');ci=(ci+1)%im.length;im[ci].classList.add('on');},3500);
 let R=null,fi=0,playing=true,timer=null,L=null,cur=null,H=null;const cv=$('cv'),cx=cv.getContext('2d');
-const gameOpts=()=>{const a=A[+$('a1').value],b=A[+$('a2').value];return{nnA:a.nn,nnB:b.nn,seed:+$('seed').value||1,levelA:$('l1').value,levelB:$('l2').value,regA:a.regiments[+$('r1').value],regB:b.regiments[+$('r2').value],enhA:a.enhs[+$('e1').value],enhB:b.enhs[+$('e2').value]};};
+const gameOpts=()=>{const a=A[+$('a1').value],b=A[+$('a2').value];return{nnA:a.nn,nnB:b.nn,seed:+$('seed').value||1,levelA:$('l1').value,levelB:$('l2').value};};
 function showGame(){View3D.coverVisible(false);$('menu').style.display='none';$('game').style.display='flex';}
 $('start').onclick=()=>{const m=$('mode').value;const o=gameOpts();NN=[o.nnA,o.nnB];
  if(m==='spec'){R=AOS.play(o);showGame();$('sl').style.display='';$('pp').style.display='';$('sl').max=R.frames.length-1;fi=0;playing=true;$('pp').textContent='⏸';H=null;drawFrame(R.frames[0]);tick();return;}
@@ -23,8 +23,10 @@ function drawFrame(f,o){lastF=f;ov=o||null;if(is3){$('st').textContent=`R${f.rou
  const P=(x,y)=>rot?[ox+y*sc,oy+(30-x)*sc]:[ox+x*sc,oy+y*sc];
  L={rot,sc,ox,oy,inv:(px,py)=>rot?{x:30-(py-oy)/sc,y:(px-ox)/sc}:{x:(px-ox)/sc,y:(py-oy)/sc}};
  cx.fillStyle='#1d3d28';cx.fillRect(ox,oy,bw*sc,bh*sc);
- if(f.seat!==undefined||(ov&&ov.zone)){const seat=ov&&ov.seat!==undefined?ov.seat:0;const y0=seat===0?0:11,y1=seat===0?11:22;const z=ov&&ov.zone==='deploy'?(seat===0?[0,5]:[17,22]):ov&&ov.zone==='terrain'?(seat===0?[3,8]:[14,19]):[y0,y1];
-  const [a,b]=P(0,z[0]),[c,e]=P(30,z[1]);cx.fillStyle='#f0a24b22';cx.fillRect(Math.min(a,c),Math.min(b,e),Math.abs(c-a),Math.abs(e-b));}
+ {const mp=f.map&&f.map.poly||[[[0,0],[30,0],[30,11],[0,11]],[[0,11],[30,11],[30,22],[0,22]]];
+  const draw=(poly,col)=>{cx.beginPath();poly.forEach((q,k)=>{const [x,y]=P(q[0],q[1]);k?cx.lineTo(x,y):cx.moveTo(x,y);});cx.closePath();cx.fillStyle=col;cx.fill();};
+  draw(mp[0],'#3b82f61c');draw(mp[1],'#ef44441c');
+  if(ov&&ov.zone){const seat=ov.seat!==undefined?ov.seat:0;draw(mp[seat],'#f0a24b30');}}
  cx.strokeStyle='#e9c46a';cx.strokeRect(ox,oy,bw*sc,bh*sc);
  for(const t of f.terrain){const [x1,y1]=P(t.x0,t.y0),[x2,y2]=P(t.x1,t.y1);cx.fillStyle=t.large?'#5b4a3a':'#6f6a45';cx.fillRect(Math.min(x1,x2),Math.min(y1,y2),Math.abs(x2-x1),Math.abs(y2-y1));}
  for(const o of f.obj){const [x,y]=P(o.x,o.y);cx.beginPath();cx.arc(x,y,2*sc,0,7);cx.fillStyle=o.ctrl===0?'#3b82f655':o.ctrl===1?'#ef444455':'#ffffff22';cx.fill();cx.strokeStyle='#fff8';cx.stroke();}

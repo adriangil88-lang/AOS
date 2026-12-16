@@ -74,9 +74,9 @@ function makeAgent(brain,base,me){
  A.retreatDest=(g,u)=>{const c=cent(g,u);const e=g.enemiesInCombat(u)[0];const ec=e?cent(g,e):c;return{x:Math.max(1,Math.min(29,c.x+(c.x-ec.x)*3)),y:Math.max(1,Math.min(21,c.y+(c.y-ec.y)*3))};};
  // despliegue / terreno: zona (columna x fila) elegida por aprendizaje, jitter por intento
  const ZONES=[[5,0.25],[15,0.25],[25,0.25],[5,0.7],[15,0.7],[25,0.7]];
- A.deployPoint=(g,u,i)=>{if(i>300)return{x:1+g.rng.next()*28,y:me===0?1+g.rng.next()*4:17+g.rng.next()*4};if(i===0||u._dz===undefined){const opts=ZONES.map((z,k)=>{const f=unitF(g,me,u);f[1]=z[0]/30;f[2]=z[1];f[3]=u.weapons.some(w=>w.k==='ranged')?1:0;f[4]=u.kw.includes('HERO')?1:0;return f;});u._dz=sel('deploy',opts);}
-  const z=ZONES[u._dz];const dy=(me===0?z[1]:1-z[1])*11+(me===0?0:11);const jitter=Math.min(1+i*0.05,8);return{x:Math.max(1,Math.min(29,z[0]+(g.rng.next()-0.5)*2*jitter)),y:Math.max(1,Math.min(21,(me===0?z[1]*11:22-z[1]*11)+(g.rng.next()-0.5)*2*jitter))};};
- A.terrainPoint=(g,p,kind,i)=>{if(i===0)A._tz=sel('terrain'+kind,ZONES.map(z=>[1,z[0]/30,z[1],0,0,0,0,0,0,0]));const z=ZONES[A._tz||0];const j=Math.min(1+i*0.01,10);return{x:z[0]+(g.rng.next()-0.5)*2*j,y:(p===0?3+z[1]*9:19-z[1]*9)+(g.rng.next()-0.5)*2*j};};
+ A.deployPoint=(g,u,i)=>{if(i>300)return g.zonePoint(me,1+g.rng.next()*28,g.depthGrid(me).mx*g.rng.next(),30);if(i===0||u._dz===undefined){const opts=ZONES.map((z,k)=>{const f=unitF(g,me,u);f[1]=z[0]/30;f[2]=z[1];f[3]=u.weapons.some(w=>w.k==='ranged')?1:0;f[4]=u.kw.includes('HERO')?1:0;return f;});u._dz=sel('deploy',opts);}
+  const z=ZONES[u._dz];const jitter=Math.min(1+i*0.05,8);return g.zonePoint(me,z[0],g.depthGrid(me).mx*(1-z[1]),jitter);};
+ A.terrainPoint=(g,p,kind,i)=>{if(i===0)A._tz=sel('terrain'+kind,ZONES.map(z=>[1,z[0]/30,z[1],0,0,0,0,0,0,0]));const z=ZONES[A._tz||0];const j=Math.min(1+i*0.01,10);return g.zonePoint(p,z[0],Math.max(3.5,8-9*z[1]),j);};
  A.goFirst=(g)=>sel('goFirst',[Z(),(()=>{const f=ctxF(g,me,0);f[10]=1;return f;})()])===1;
  A.discardCards=(g,p,hand)=>hand.filter(c=>sel('discard:'+c,[Z(),ctxF(g,me,0)])===1);
  return A;}

@@ -34,7 +34,7 @@ function hooks(g,c){
  const rm=g.returnModels;g.returnModels=function(u,n){const r=rm.apply(this,arguments);ovU(u,'returnModels');return r;};
  g.on('charged',(gg,{unit})=>{const gap=Math.min(...g.live(1-unit.owner).map(e=>geom.unitGap(unit,e)));if(gap>0.5+0.05)V('INV-CHARGE',`${unit.name} acabó la carga a ${gap.toFixed(2)}" (>½")`,ctx());});
  g.on('moved',(gg,{unit,kind})=>{if((kind==='normal'||kind==='run')&&g.live(1-unit.owner).some(e=>geom.unitGap(unit,e)<=3-0.01&&!unit.flags.allowCombat))V('INV-MOVE-COMBAT',`${unit.name} acabó un movimiento ${kind} en combate`,ctx());});
- g.on('reinforced',(gg,{old,unit})=>{if(old.replacement)V('INV-REINF',`se reemplazó un reemplazo`,ctx());if(unit.models.some(m=>Math.min(m.x,m.y,30-m.x,22-m.y)-m.r>6.01))V('INV-REINF',`reemplazo a más de 6" del borde`,ctx());if(!unit.models.every(m=>g.cfg.territory(unit.owner)({x:m.x,y:m.y})))V('INV-REINF',`reemplazo fuera del territorio propio`,ctx());});
+ g.on('reinforced',(gg,{old,unit})=>{if(old.replacement)V('INV-REINF',`se reemplazó un reemplazo`,ctx());const alt=g.reinfAlt&&g.reinfAlt[unit.owner];if(!alt&&unit.models.some(m=>Math.min(m.x,m.y,30-m.x,22-m.y)-m.r>6.01))V('INV-REINF',`reemplazo a más de 6" del borde`,ctx());if(!alt&&!unit.models.every(m=>g.cfg.territory(unit.owner)({x:m.x,y:m.y})))V('INV-REINF',`reemplazo fuera del territorio propio`,ctx());});
  g.on('startTurn',()=>{ if(g.hand&&g.round===1&&g.turn===1){for(const p of [0,1])if(g.hand[p].length!==3&&g.deck[p].length>=3)V('INV-HAND',`J${p+1} debería tener 3 cartas en la ronda 1 (tiene ${g.hand[p].length})`,ctx());}});
  // VP: recalcular control de objetivos con números base (solo si no hay modificadores de control activos ni objetivos bloqueados)
  g.on('endTurn',()=>{check('end');});
@@ -52,11 +52,15 @@ function hooks(g,c){
   return r;};
 }
 // verificaciones de pre-batalla/despliegue tras el despliegue: se hacen al inicio de la ronda 1
-function preBattle(g,c){
- g.on('startRound',()=>{if(g.round!==1)return;
+function chkDeploy(g,c,when){
   for(const u of g.units){if(u.reserve||u.destroyed||!u.models.length)continue;const p=u.owner;
-   if(!u.models.every(m=>g.cfg.territory(p)({x:m.x,y:m.y})))V('INV-DEPLOY',`${u.name} desplegada fuera del territorio propio`,c.tag);
-   if(u.models.some(m=>{for(let k=0;k<8;k++){const a=k*Math.PI/4,d=6+m.r-0.01;if(g.cfg.territory(1-p)({x:m.x+Math.cos(a)*d,y:m.y+Math.sin(a)*d}))return true;}return false;}))V('INV-DEPLOY',`${u.name} a menos de 6" del territorio enemigo`,c.tag);}
+   if(!u.models.every(m=>g.cfg.territory(p)({x:m.x,y:m.y})))V('INV-DEPLOY',`${u.name} desplegada fuera del territorio propio`,c.tag+' '+when);
+   if(u.models.some(m=>{const R=6+m.r+0.3;for(let dx=-R;dx<=R;dx+=0.25)for(let dy=-R;dy<=R;dy+=0.25){if(Math.hypot(dx,dy)>=6+m.r-0.3)continue;if(g.cfg.territory(1-p)({x:m.x+dx,y:m.y+dy}))return true;}return false;}))V('INV-DEPLOY',`${u.name} a menos de 6" del territorio enemigo`,c.tag+' '+when);}
+}
+function preBattle(g,c){
+ const dep=g.deployUnits;g.deployUnits=function(){const r=dep.apply(this,arguments);chkDeploy(g,c,'trasDespliegue');return r;};
+ g.on('startRound',()=>{if(g.round!==1)return;
+  // (a la ronda 1 algunas habilidades —Magmic Tunnels, Flankin' Force— recolocan unidades en cualquier parte: no se vuelve a comprobar)
   const Ts=g.terrain||[];if(Ts.length!==4)V('INV-TERRAIN',`terrenos colocados: ${Ts.length} (deben ser 4: 1 grande+1 pequeño por jugador)`,c.tag);
   for(let i=0;i<Ts.length;i++)for(let j=i+1;j<Ts.length;j++){const a=Ts[i],b=Ts[j];const dx=Math.max(a.x0-b.x1,0,b.x0-a.x1),dy=Math.max(a.y0-b.y1,0,b.y0-a.y1);if(Math.hypot(dx,dy)<=6)V('INV-TERRAIN',`terrenos a ${Math.hypot(dx,dy).toFixed(1)}" (<6")`,c.tag);}
   for(const t of Ts){if(t.y0<=3||t.y1>=19)V('INV-TERRAIN',`terreno a <=3" de un borde largo`,c.tag);for(const o of g.objectives){const dx=Math.max(t.x0-o.x,0,o.x-t.x1),dy=Math.max(t.y0-o.y,0,o.y-t.y1);if(Math.hypot(dx,dy)<=2)V('INV-TERRAIN',`terreno sobre un objetivo`,c.tag);}}

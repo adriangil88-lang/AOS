@@ -15,13 +15,13 @@ const heur={
  fightTarget(g,u,ts){return ts.sort((a,b)=>a.models.length-b.models.length)[0];}
 };
 function army(file,owner){const d=JSON.parse(fs.readFileSync(path.join(dd,file)));const us=[];
- for(const ud of d.units){if(ud.unit_sizes){for(const sz of ud.unit_sizes)us.push(makeUnit({...ud,models:sz},owner));continue;}const n=ud.count_units||1;for(let i=0;i<n;i++)us.push(makeUnit(i===0?ud:{...ud,general:false},owner));}return {name:d.name,units:us};}
+ for(const ud of d.units){if(ud.unit_sizes){for(const sz of ud.unit_sizes)us.push(makeUnit({...ud,models:sz},owner));continue;}const n=ud.count_units||1;for(let i=0;i<n;i++)us.push(makeUnit(i===0?ud:{...ud,general:false},owner));}return {name:d.name,units:us,regs:(d.regiment||[]).map(r=>r.n),enhs:(d.enh||[]).map(e=>e.n)};}
 function run(seed,fa,fb,verbose,opts){opts=opts||{};require('./game.js').resetIds();
  const A=army(fa,0),B=army(fb,1);
  const terr=p=>pt=>p===0?pt.y<11:pt.y>11;
- const g=new Game({seed,agents:opts.agents||[heur,heur],map:maps.maps.horizontal,territory:terr,attacker:0,attackerFirst:true,verbose,twist:process.env.TWIST,decks:process.env.DECKS?process.env.DECKS.split('|'):undefined});
+ const g=new Game({seed,agents:opts.agents||[heur,heur],map:maps.maps.horizontal,territory:terr,attacker:0,defender:1,attackerFirst:opts.prebattle===false,pre:opts.pre||(process.env.PRE?JSON.parse(process.env.PRE):undefined),verbose,twist:process.env.TWIST,decks:process.env.DECKS?process.env.DECKS.split('|'):undefined});
  const place=(arm,owner)=>{const y0=owner===0?3:19;arm.units.forEach((u,i)=>{const x=3+ (i*24/Math.max(1,arm.units.length-1||1));g.place(u,Math.min(27,x),y0+(i%2?1.5*(owner?-1:1):0));g.units.push(u);});};
- if(opts.onGame)opts.onGame(g);g.setupTerrain(1);if(opts.deploy){g.deployUnits(A,B,0);}else{place(A,0);place(B,1);}
+ if(opts.onGame)opts.onGame(g);if(opts.prebattle!==false)g.prebattle([A,B]);g.setupTerrain(g.cfg.defender);if(opts.deploy){g.deployUnits(A,B,g.cfg.attacker);}else{place(A,0);place(B,1);}
  const w=g.runBattle();return {w,vp:g.vp,stats:g.stats,A:A.name,B:B.name};}
 if(require.main===module){
  const fa=files[+process.argv[2]||0],fb=files[+process.argv[3]||1];

@@ -1,5 +1,5 @@
 'use strict';
-const {Game,makeUnit}=require('./game.js');require('./events.js');require('./abilities.js');require('./dispatch.js');require('./cards.js');require('./commands.js');require('./twists.js');require('./reinforce.js');require('./terrain.js');const G=require('./geom.js');
+const {Game,makeUnit}=require('./game.js');require('./events.js');require('./abilities.js');require('./dispatch.js');require('./cards.js');require('./commands.js');require('./twists.js');require('./prebattle.js');require('./reinforce.js');require('./terrain.js');const G=require('./geom.js');
 const OBJ_R=2; // Spearhead 6.0/6.1: el objetivo es todo el círculo impreso (radio 2"); un modelo sobre él (total o parcialmente) lo disputa
 const P=Game.prototype;
 const tk=(g)=>g.round*10+g.turn;
@@ -149,7 +149,7 @@ P.runBattle=function(){
  for(this.round=1;this.round<=4&&!this.over;this.round++){
   this.say(`===== RONDA ${this.round} =====`);this.underdogP=this.vp[0]===this.vp[1]?-1:(this.vp[0]<this.vp[1]?0:1);
   // priority roll (ronda 1: el atacante decide)
-  if(this.round===1)this.firstPlayer=this.cfg.attackerFirst?this.cfg.attacker:1-this.cfg.attacker;
+  if(this.round===1){const at=this.cfg.attacker,ga=this.agents[at].goFirst;this.firstPlayer=this.cfg.attackerFirst===true||!ga?at:(ga.call(this.agents[at],this)?at:1-at);}
   else{const prevFirst=this.firstPlayer;let a,b;do{a=this.rng.d6();b=this.rng.d6();}while(a===b);const w=a>b?0:1;this.firstPlayer=this.agents[w].goFirst?(this.agents[w].goFirst(this)?w:1-w):w;
    // Seizing the initiative: quien fue segundo en la ronda anterior y gana la tirada y elige ir primero no roba cartas, salvo que sea el underdog con diferencia de VP >= 5
    this.noDraw=[false,false];if(w!==prevFirst&&this.firstPlayer===w){const ud=this.vp[0]===this.vp[1]?-1:(this.vp[0]<this.vp[1]?0:1);this.noDraw[w]=!(ud===w&&Math.abs(this.vp[0]-this.vp[1])>=5);}}
