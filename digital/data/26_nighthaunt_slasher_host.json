@@ -1,0 +1,26 @@
+{"page":26,"faction":"Nighthaunt","name":"Slasher Host","source":"LuckyGoat Cheat Sheets 16-mar-2026 pg26",
+"traits":[
+{"n":"Wave of Terror","t":"Any Charge Phase","text":"Declare: Pick a friendly unit to use this ability if it charged this phase and the charge roll was 10+. Then, pick an enemy unit within 1\" of it to be the target. Effect: The target has STRIKE-LAST this turn."},
+{"n":"Ethereal","t":"Passive","text":"Effect: Ignore negative modifiers to save rolls for friendly units (positive and negative)."}],
+"regiment":[
+{"n":"Death Stalkers","t":"Start of the First Battle Round","text":"Declare: Pick an enemy unit on the battlefield. Effect: Add 1 to the Rend characteristic of melee weapons used for attacks that target that unit."},
+{"n":"Chorus of Terror","t":"Passive","text":"Effect: Subtract 1 from hit rolls for combat attacks that target a friendly unit that charged in the same turn."}],
+"enh":[
+{"n":"Soulfire Ring","t":"End of Any Turn","text":"Effect: If any models were slain by your general this turn, Heal (D6) your general."},
+{"n":"Cloaked in Shadow","t":"Passive","text":"Effect: No more than 1 enemy unit can target your general with attacks (shooting or combat) per phase."},
+{"n":"Beacon of Nagashizzar","t":"Once Per Battle, Your Hero Phase","text":"Effect: Return 1 slain model to each friendly unit on the battlefield."},
+{"n":"Shadow's Edge","t":"Passive","text":"Effect: Your general's Sword of Stolen Hours has Crit (Mortal)."}],
+"units":[
+{"n":"Knight of Shrouds","general":true,"models":1,"mv":8,"hp":5,"sv":"4+","ctl":2,"ward":"6+","kw":["HERO","INFANTRY","FLY"],
+ "weapons":[{"n":"Sword of Stolen Hours","k":"melee","a":"5","h":"4+","w":"3+","r":"1","d":"2","ab":"Crit (Auto-wound)"}],
+ "abil":[{"n":"Discorporate","t":"Your Hero Phase","text":"Declare: Pick a friendly unit wholly within 9\" of this unit to be the target. Effect: Until the start of your next turn, the target has WARD (5+)."}]},
+{"n":"Spirit Hosts","models":3,"mv":8,"hp":3,"sv":"4+","ctl":1,"ward":"6+","kw":["INFANTRY","FLY"],
+ "weapons":[{"n":"Spectral Claws and Daggers","k":"melee","a":"6","h":"4+","w":"4+","r":"-","d":"1","ab":"Crit (Auto-wound)"}],
+ "abil":[{"n":"Drawn to War","t":"Passive","text":"Effect: Your general has WARD (4+) while they are within 1\" of this unit."}]},
+{"n":"Grimghast Reapers","models":5,"count_units":2,"mv":8,"hp":1,"sv":"4+","ctl":1,"ward":"6+","kw":["INFANTRY","FLY"],
+ "weapons":[{"n":"Slasher Scythe","k":"melee","a":"2","h":"4+","w":"3+","r":"1","d":"1","ab":"Crit (Auto-wound)"}],
+ "abil":[{"n":"Reaped Like Corn","t":"Passive","text":"Effect: Combat attacks made by this unit score critical hits on unmodified hit rolls of 5+ if the target unit has 5 or more models."}]},
+{"n":"Chainrasps","models":10,"count_units":2,"reinforcement":true,"mv":8,"hp":1,"sv":"5+","ctl":1,"ward":"6+","kw":["INFANTRY","FLY","REINFORCEMENTS"],
+ "weapons":[{"n":"Malignant Weapon","k":"melee","a":"2","h":"4+","w":"5+","r":"-","d":"1","ab":"Crit (Auto-wound)"}],
+ "abil":[{"n":"Chilling Horde","t":"Passive","text":"Effect: Add 1 to wound rolls for combat attacks made by this unit if it charged in the same turn."}]}
+]}
