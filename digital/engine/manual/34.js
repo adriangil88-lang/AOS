@@ -11,7 +11,7 @@ module.exports=function install(g,owner){
  const terr=()=>g.cfg&&g.cfg.territory?g.cfg.territory(owner):null;
  // Beast of the Dark Jungles — Any Combat Phase, Declare: "Pick your general to use this ability if they are in combat." Effect: "Pick one of the following: • Gargantuan Jaws: Pick an enemy unit in combat with your general and roll a dice. If the roll exceeds that unit's Health characteristic, 1 model in that unit is slain. • Roar: Pick an enemy unit in combat with your general. Subtract D6 from that unit's control score this turn."
  A[owner].push({name:'Beast of the Dark Jungles',phase:'combat',who:'any',trait:true,can:()=>!!gen()&&g.inCombat(gen()),run(ag){const l=g.enemiesInCombat(gen());if(!l.length)return;const o=['Gargantuan Jaws','Roar'];const c=ag.choose?ag.choose(g,'Beast of the Dark Jungles',o,{}):o[0];const t=ag.pickTarget?ag.pickTarget(g,gen(),l,c):l[0];
-  if(c===o[0]){if(g.rng.d6()>t.hp)g.mortal(t,Math.max(1,t.hp-t.dmg),gen());}else g.addFx(t,{k:'ctl',v:-g.rng.d6(),until:'turn'});}});
+  if(c===o[0]){if(g.rng.d6()>t.hp)g.slayModel(t,gen());}else g.addFx(t,{k:'ctl',v:-g.rng.d6(),until:'turn'});}});
  // Predatory Fighters — Once Per Phase, End of Any Turn, Declare: "Roll a dice for each enemy unit in combat with any friendly unit." Effect: "On a 3+, inflict 1 mortal damage on the unit being rolled for."
  if(pick()==='Predatory Fighters')g.on('endTurn',()=>{const l=g.live(1-owner).filter(e=>g.enemiesInCombat(e).some(f=>f.owner===owner));if(!l.length)return;const ag=g.agents[owner];if(ag.decide&&!ag.decide(g,'Predatory Fighters',{l}))return;for(const e of l)if(!e.destroyed&&g.rng.d6()>=3)g.mortal(e,1,null);});
  // Temple-City Guardians — Passive: "Friendly units have WARD (6+) while they are wholly within friendly territory."

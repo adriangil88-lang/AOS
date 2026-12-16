@@ -8,6 +8,8 @@ module.exports=function install(g,owner){
  const mine=()=>g.units.filter(u=>u.owner===owner);
  const wh=(u,c,r)=>u.models.every(m=>c.models.some(mm=>Math.hypot(m.x-mm.x,m.y-mm.y)-m.r-mm.r<=r));
  const touching=(u,o)=>u.models.some(m=>Math.max(0,Math.hypot(m.x-o.x,m.y-o.y)-m.r-2)<=0);
+ // 'wholly within friendly territory' para un objetivo (círculo de 2"): centro y 16 puntos del borde
+ const whollyT=(o)=>{if(!g.inTerritory(o,owner))return false;for(let k=0;k<16;k++){const a=k*Math.PI/8;if(!g.inTerritory({x:o.x+2*Math.cos(a),y:o.y+2*Math.sin(a)},owner))return false;}return true;};
  const vis=(a,b)=>!g.visible||g.visible(a,b);
  // Shield of Azyr — Once Per Turn, Your Hero Phase, Declare: "Pick a friendly unit." Effect: "Until the start of your next turn, that unit has WARD (5+)."
  let saKey='';A[owner].push({name:'Shield of Azyr',phase:'hero',who:'own',trait:true,can:()=>saKey!==tk()&&g.live(owner).length>0,run(ag){saKey=tk();const l=g.live(owner);const t=ag.pickUnits?ag.pickUnits(g,owner,l,1,'Shield of Azyr')[0]:l[0];g.addFx(t,{k:'ward',v:5,until:'nextturn'});}});
@@ -41,5 +43,5 @@ module.exports=function install(g,owner){
  // Heralds of Righteousness — Passive: "When you make a charge roll for this unit, roll 1 additional dice." (chargeDice +1)
  for(const u of mine())if(u.name==='Prosecutors')g.addFx(u,{k:'chargeDice',v:1,until:'battle'});
  // Stalwart Defenders — Passive: "Add 3 to this unit's control score while it contests an objective wholly within friendly territory."
- for(const u of mine())if(u.name==='Liberators')g.addFx(u,{k:'ctl',v:3,until:'battle',cond:()=>g.objectives.some(o=>touching(u,o)&&g.inTerritory(o,owner)&&(!g.cfg||true))});
+ for(const u of mine())if(u.name==='Liberators')g.addFx(u,{k:'ctl',v:3,until:'battle',cond:()=>g.objectives.some(o=>touching(u,o)&&whollyT(o))});
 };

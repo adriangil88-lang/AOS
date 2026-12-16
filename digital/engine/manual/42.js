@@ -7,6 +7,7 @@ module.exports=function install(g,owner){
  const gen=()=>g.live(owner).find(u=>u.general),tk=()=>g.round*10+g.turn;
  const mine=()=>g.units.filter(u=>u.owner===owner);
  const wh=(u,c,r)=>u.models.every(m=>c.models.some(mm=>Math.hypot(m.x-mm.x,m.y-mm.y)-m.r-mm.r<=r));
+ for(const u of mine())if(!u.kw.includes('DEATHRATTLE'))u.kw=u.kw.concat('DEATHRATTLE'); // palabra clave de facción (todas las unidades de esta banda son DEATHRATTLE)
  const inB=ms=>ms.every(m=>m.x>=m.r&&m.y>=m.r&&m.x<=g.W-m.r&&m.y<=g.H-m.r);
  // Aura of Antiquity — Once Per Turn (Army), Any Combat Phase, Declare: "Pick an enemy unit in combat with any friendly units to be the target." Effect: "Roll a dice. On a 3+, subtract 1 from the Rend characteristic of the target's melee weapons until the start of your next turn."
  let aaKey='';A[owner].push({name:'Aura of Antiquity',phase:'combat',who:'any',trait:true,can:()=>aaKey!==tk()&&g.live(owner).some(u=>g.enemiesInCombat(u).length),run(ag){aaKey=tk();const es=[...new Set(g.live(owner).flatMap(u=>g.enemiesInCombat(u)))];const t=ag.pickTarget?ag.pickTarget(g,gen()||g.live(owner)[0],es,'Aura of Antiquity'):es[0];if(g.rng.d6()>=3)g.addFx(t,{k:'rend',v:-1,until:'nextturn',cond:(c)=>c.w&&c.w.k==='melee'});}});

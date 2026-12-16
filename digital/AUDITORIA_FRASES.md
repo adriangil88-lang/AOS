@@ -64,3 +64,30 @@ Fuentes: libro (reglas/pNN.txt), FAQ/errata abril 2026 (mandan sobre el libro), 
 - 16 Helforge Host: OK.
 - 17 Akhelian Tide Guard: OK.
 - 18 Soulraid Hunt: Bloodthirsty Predators (Allopex), y en 28 Rhinox Charge y 34 Battle Damaged: son pasivas de la propia warscroll que nombran un arma Companion → marcadas `comp:true` para que la regla general de Companion no las anule. Resto OK.
+- 19 Grundstok Trailblazers: OK.
+- 20 Skyhammer Task Force: OK. 'Contesting': Spearhead 6.1 (modelo sobre el objetivo) prevalece por ser específica; la errata solo reescribe la definición de Core (ya incluida en el glosario del libro) → sin cambios.
+- 21 Glittering Phalanx: OK.
+- 22 Hurakan Vanguard: OK.
+- 23 Maggotkin (Rotbringers): OK.
+- 24 Plague Marauders / Rotbringer Cycle: OK.
+- 25 Nighthaunt (Spectral Procession): OK.
+- 26 Nighthaunt (Death Stalkers/second army): OK.
+- 27 Gutbusters: OK (Frenzied Artillery corregido a la unidad Scraplauncher).
+- 28 Ogor Mawtribes: OK.
+- 29 Bonesplitterz/Ironjawz (Mighty Destroyers): OK.
+- 30 Kruleboyz: OK.
+- 31 Flesh-eater Courts/Ossiarch: OK salvo Cold Savagery (explícitamente 'incluidas Companion') → comp:true corregido.
+- 32 Ossiarch/Relentless Discipline: OK.
+- 33 Ossiarch (Ossiarch Commands): OK.
+- 34 Seraphon: Gargantuan Jaws usaba daño mortal (con ward); ahora g.slayModel (nueva mecánica 'modelo eliminado' sin daño/ward); mismo arreglo en 27 It's a Hard Life y 40 Stuff 'Em in Me Bag.
+- 35 Seraphon (Sunblood): Savage Bellow 'incluidas Companion' → comp:true. Resto OK (Scaled Protectors no distingue el modelo Sunblood: limitación conocida).
+- 36 Skaven: OK.
+- 37 Skaven (Pestilens/Skryre): OK.
+- 38 Slaves to Darkness: OK (tabla Eye of the Gods verificada contra data).
+- 39 Darkoath: OK (Visions of Glory no distingue si el Godspeaker sigue vivo: sin identidad de modelo; limitación conocida).
+- 40 Gloomspite? (Gargant): OK (Stuff 'Em ahora con slayModel).
+- 41 Soulblight: OK.
+- 42 Soulblight Deathrattle: King of Shambling Bones nunca se aplicaba (la palabra clave DEATHRATTLE no está en los datos) → añadida al instalar. 19 Gunhauler Escort: mismo fallo con KHARADRON OVERLORDS → corregido. Barrido de todas las palabras clave de los manual vs datos: sin más huecos.
+- 43 Stormcast: Stalwart Defenders exigía solo el centro del objetivo en territorio propio; ahora 'wholly' = círculo completo. Resto OK.
+- 44 Stormcast (Yndrasta): OK.
+- 45 Sylvaneth: OK. ==> Los 43 ejércitos verificados palabra por palabra (03–45).

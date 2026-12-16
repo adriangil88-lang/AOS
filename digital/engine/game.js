@@ -128,6 +128,12 @@ class Game{
   if(tgt.models.length===0)this.destroy(tgt,src);
   if(src)this.stats.dmg[src.owner]+=p;
   return{dealt:p,slain};}
+ slayModel(u,src){ // "1 model in that unit is slain": no es daño, no hay ward ni mortal
+  if(!u||u.destroyed||!u.models.length)return 0;
+  if(u.models.length===1&&this.emit){const bd={unit:u,src};this.emit('beforeDestroy',bd);if(bd.cancel)return 0;}
+  const rm=this.removeModel(u);if(this.emit)this.emit('modelSlain',{unit:u,model:rm,src});
+  let n=1;if(u.models.length>1)n+=this.fixCoherence(u,src);
+  if(u.models.length===0)this.destroy(u,src);return n;}
  wardOf(u){let best=u.ward||null;for(const f of u.fx)if(f.k==='ward'&&(!f.cond||f.cond({},this))){best=best===null?f.v:Math.min(best,f.v);}return best;}
  removeModel(u){ // el comandante elige modelos muertos (Core 18.2): preferimos el más alejado cuyo retiro mantenga la coherencia
   const c=this.centroid(u);u.models.sort((a,b)=>G.dist(b,c)-G.dist(a,c));
