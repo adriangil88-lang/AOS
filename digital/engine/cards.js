@@ -24,7 +24,7 @@ P.initCards=function(cfg){
  this.on('fought',(g,{unit})=>{if(this.tt)this.tt.fought[unit.owner].push(unit);});
  this.on('modelSlain',(g,{unit,model})=>{if(!this.tt||!model)return;const pt={x:model.x,y:model.y};if(this.cfg.territory(0)(pt))this.tt.slainT[0]++;else this.tt.slainT[1]++;});
  this.on('attackDeclared',(g,{att,tgt,mode})=>{if(!this.tt||mode!=='melee')return;const k=att;const s=this.tt.atk.get(k)||new Set();s.add(tgt);this.tt.atk.set(k,s);});
- this.on('startRound',()=>this.drawCards());
+ this.on('startRound',()=>this.drawCards(),-1);
 };
 P.drawCards=function(){
  for(let p=0;p<2;p++){

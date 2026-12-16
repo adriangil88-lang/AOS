@@ -50,7 +50,7 @@ P.initTwists=function(cfg){
  const name=(cfg&&cfg.twist)||'Aqshy';const re=DECKS[name];this.twistDeck=cards.filter(c=>re.test(c.deck)).map(c=>c.name);
  for(let i=this.twistDeck.length-1;i>0;i--){const j=Math.floor(this.rng.next()*(i+1));[this.twistDeck[i],this.twistDeck[j]]=[this.twistDeck[j],this.twistDeck[i]];}
  this.tw=null;
- this.on('startRound',()=>{if(!this.twistDeck.length)return;const n=this.twistDeck.shift();const t=TW[n];this.tw={name:n,round:this.round,def:t};this.say(`  TWIST: ${n}${t?'':' (sin datos de mapa: sin efecto)'}`);this.emit('twistDrawn',{name:n});if(t&&t.start)t.start(this);});
+ this.on('startRound',()=>{if(!this.twistDeck.length)return;const n=this.twistDeck.shift();const t=TW[n];this.tw={name:n,round:this.round,def:t};this.say(`  TWIST: ${n}${t?'':' (sin datos de mapa: sin efecto)'}`);this.emit('twistDrawn',{name:n});if(t&&t.start)t.start(this);},-2);
  this.on('endRound',()=>{if(this.tw&&this.tw.def&&this.tw.def.endRound)this.tw.def.endRound(this);});
  this.on('attackDeclared',(g,{att,tgt})=>{const t=this.tw;if(t&&t.smoke&&t.o&&contest(tgt,t.o))this.addFx(att,{k:'hitOnly6',flag:true,until:'phase',cond:(c)=>c.tgt===tgt});});
 };

@@ -20,3 +20,11 @@ Fuentes: libro (reglas/pNN.txt), FAQ/errata abril 2026 (mandan sobre el libro), 
 - Bloque 4: glosario y FAQ abril 2026.
 - Bloque 5: cartas de táctica (3 mazos) y twists (6 mazos).
 - Bloque 6: habilidades de ejército (43 manual/NN.js) frente a cada warscroll.
+
+## Bloque 2 (Spearhead p57-59 / Core 12.0 inicio de ronda)
+- Priority roll, empate: Core 12.0 decide quien fue primero la ronda anterior → CORREGIDO (antes se repetía la tirada).
+- Orden inicio de ronda: robo de twist → robo de táctica → habilidades Start of Battle Round (primero el jugador activo) → CORREGIDO con prioridades en el bus de eventos.
+- Underdog: menos VP, empate ninguno → OK.
+- Seizing the Initiative: el texto solo dice que no se roba carta; descarte previo ambiguo → pendiente de revisar.
+- Visibilidad Core 6.0: el motor usa obscuring rectangular y FLY; aceptable. Combate (in combat) exige visibilidad mutua → OK.
+- Secuencia de ataque (Core 17.0): 1 sin modificar falla; 6 = crítico; mods hit/wound ±1; save máx +1 sin tope inferior; Rend resta → OK.

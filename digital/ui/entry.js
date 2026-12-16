@@ -13,7 +13,7 @@ function play(o){
  const frames=[];const orig=T.Game.prototype.runBattle;
  T.Game.prototype.runBattle=function(){const g=this;
   g.regimentPick=g.regimentPick||[D[fa].regiment[0].n,D[fb].regiment[0].n];g.enhPick=g.enhPick||[D[fa].enh[0].n,D[fb].enh[0].n];
-  require('../engine/manual/'+o.nnA+'.js')(g,0);require('../engine/manual/'+o.nnB+'.js')(g,1);
+  g._curOwner=0;require('../engine/manual/'+o.nnA+'.js')(g,0);g._curOwner=1;require('../engine/manual/'+o.nnB+'.js')(g,1);g._curOwner=undefined;
   frames.push(snap(g,'Despliegue'));const uA=g.useAbilities;g.useAbilities=function(ph,tag){frames.push(snap(g,ph));return uA.apply(this,arguments);};
   g.on('endTurn',()=>frames.push(snap(g,'Fin de turno')));
   return orig.call(this);};
@@ -29,7 +29,7 @@ function playHuman(o,answers){
  const frames=[];const orig=T.Game.prototype.runBattle;let G0=null;
  T.Game.prototype.runBattle=function(){const g=this;
   g.regimentPick=g.regimentPick||[D[fa].regiment[0].n,D[fb].regiment[0].n];g.enhPick=g.enhPick||[D[fa].enh[0].n,D[fb].enh[0].n];
-  require('../engine/manual/'+o.nnA+'.js')(g,0);require('../engine/manual/'+o.nnB+'.js')(g,1);
+  g._curOwner=0;require('../engine/manual/'+o.nnA+'.js')(g,0);g._curOwner=1;require('../engine/manual/'+o.nnB+'.js')(g,1);g._curOwner=undefined;
   g.on('endTurn',()=>frames.push(snap(g,'Fin de turno')));return orig.call(this);};
  const ais=[AI.makeAgent(brains[0],null,0),AI.makeAgent(brains[1],null,1)];const ag=[ais[0],ais[1]];ag[seat]=H.makeHuman(session,seat,ais[seat]);
  try{const r=S.run(o.seed||1,fa,fb,false,{agents:ag,deploy:true,onGame:g=>{G0=g;g.humanSeats=[seat];}});

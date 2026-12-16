@@ -9,7 +9,7 @@ let cur=null;
 const origRun=T.Game.prototype.runBattle;
 T.Game.prototype.runBattle=function(){
  const c=cur;this.regimentPick=[c.regs[0],c.regs[1]];this.enhPick=[c.enhs[0],c.enhs[1]];
- for(const p of [0,1])require(E+'/manual/'+c.nn[p]+'.js')(this,p);
+ for(const p of [0,1]){this._curOwner=p;require(E+'/manual/'+c.nn[p]+'.js')(this,p);}this._curOwner=undefined;
  hooks(this,c);return origRun.call(this);};
 function hooks(g,c){
  const ctx=()=>`${c.tag} R${g.round}T${g.turn}${g.phase||''}`;
