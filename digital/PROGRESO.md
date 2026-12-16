@@ -66,3 +66,4 @@ Erratas abril 2026 aplicadas a data/*.json (script tools/apply_errata.py). Pendi
 - engine/abilities.js: intérprete de ops compiladas (objetivos legales, roll/ifroll/mortal/heal/ward/flags/fx/return/teleport). Falta: frases 'until..., subtract 1 from wound rolls for attacks that target that unit' (fx contra objetivo) y manuales.
 - Compilador v1.2: 215 ok/71 parciales/251 pendientes. TODO motor: expirar fx 'nextturn' al inicio del siguiente turno del dueño; 'phase' al acabar fase.
 - fx 'nextturn' y 'phase' ya caducan en el motor.
+- PENDIENTES_HABILIDADES.md: lista por ejército de lo que falta codificar.
