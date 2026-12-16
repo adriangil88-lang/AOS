@@ -42,3 +42,8 @@ Fuentes: libro (reglas/pNN.txt), FAQ/errata abril 2026 (mandan sobre el libro), 
 - PITILESS MURDER: exigía solo "2 unidades con un único objetivo"; la carta pide el MISMO enemigo como objetivo de todos los ataques de 2+ unidades → CORREGIDO.
 - MORBID CONSECRATION / THE GRIP OF DEATH: "not wholly within friendly territory" ahora comprueba el círculo completo del objetivo (antes solo el centro) → CORREGIDO.
 - TAKE THE FLANKS (bordes cortos) y RAZE (borde largo en territorio enemigo) válidos también en el mapa diagonal (tablero 30×22 con territorios genéricos) → OK.
+- Cover / "behind a terrain feature" (FAQ abril 2026, Fire and Jade): antes bastaba que CUALQUIER par de modelos tuviera línea bloqueada; ahora se evalúa por modelo atacante contra su modelo objetivo más cercano → CORREGIDO.
+- Tácticas restantes (F&J, S&B, City of Ash) y twists comprobadas contra cartas_*.md: OK salvo las correcciones indicadas.
+## Bloque 6 (ejércitos)
+- Cobertura por nombre: las 537 habilidades/mejoras/rasgos de los 43 ejércitos están en compiled/abilities.json o citadas en manual/NN.js (0 sin implementar por nombre). 251 'todo' del compilador se resuelven en manual/NN.js (cada bloque cita el texto).
+- Errata abril 2026: aplicada a los datos de 18 ejércitos (tools/apply_errata.py). Verificación semántica habilidad por habilidad: PENDIENTE (se hace al tocar cada ejército / con partidas del oráculo).

@@ -7,14 +7,17 @@ const {Game}=require('./game.js');const G=require('./geom.js');const P=Game.prot
 const SIZE={large:{w:6,h:2},small:{w:3,h:1.5}}; // medidas de los modelos del mod (Ruined Domicile ≈6,0×2,0", Ravaged Shrine ≈3,2×1,5"); se puede colocar girado 90°
 // Nombre de objetivo: el centro del campo es Dracothion (libro Spearhead p54). Los demás nombres no están en el texto del libro: VERIFICAR con la imagen del tablero del mod.
 P.objNames=function(o){return Math.abs(o.x-15)<0.5&&Math.abs(o.y-11)<0.5?'Dracothion':(o.name||null);};
-P.cover=function(att,tgt,mode){
+P.cover=function(att,tgt,mode,am){
+ // Cover: objetivo wholly sobre el terreno, o "behind" (FAQ abril 2026, Fire and Jade: si es imposible trazar una línea recta desde el punto más cercano de la peana del modelo atacante
+ // al punto más cercano de un modelo de la unidad objetivo sin pasar por encima de un terreno). Se evalúa por modelo atacante (am) y contra su modelo objetivo más cercano.
  if(!this.terrain||!this.terrain.length)return false;
  if(tgt.kw.includes('FLY')||tgt.chargedTurn===this.round*10+this.turn)return false;
  for(const T of this.terrain){
   const on=tgt.models.every(m=>m.x>=T.x0-m.r&&m.x<=T.x1+m.r&&m.y>=T.y0-m.r&&m.y<=T.y1+m.r);
-  if(on)return true;
-  for(const a of att.models)for(const b of tgt.models){if(G.segHitsRect(a,b,T)&&!(b.x>=T.x0&&b.x<=T.x1&&b.y>=T.y0&&b.y<=T.y1&&false))return true;}
- }
+  if(on)return true;}
+ const A=am?[am]:att.models;
+ for(const a of A){let b=null,bg=1e9;for(const t of tgt.models){const d=Math.hypot(a.x-t.x,a.y-t.y)-a.r-t.r;if(d<bg){bg=d;b=t;}}
+  if(b&&this.terrain.some(T=>G.segHitsRect(a,b,T)))return true;}
  return false;};
 function rectOk(g,p,R,others){
  if(R.y0<=3||R.y1>=g.H-3)return false; // >3" de ambos bordes largos
