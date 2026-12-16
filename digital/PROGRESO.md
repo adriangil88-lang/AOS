@@ -71,3 +71,4 @@ Erratas abril 2026 aplicadas a data/*.json (script tools/apply_errata.py). Pendi
 - manual/04.js (Fangs of the Blood God) codificado + eventos startRound/startFight/damaged/endTurn en motor; test_manual.js (node test_manual.js NN seed, ENH/REG env). Sin errores; falta cablear activas de fase héroe/carga (g.abilities) en turn.js. Siguiente: 05.
 - manual/05.js (Castelite Company) hecho. Motor TODO detectado: evento 'beforeShoot' (opts.choose perfil arma), fx 'rerollOne' (Glimmering), fx 'sfirst' con cond, g.cards.officar (Officar's Order), g.choose para opciones. Siguiente: 06.
 - manual/06.js (Fusil-Platoon) hecho; motor: rend_against, critMortal fx, evento 'shot'. TODO motor: fx 'shootInCombat', deployPoint/retreatDest de agentes. Siguiente: 07.
+- manual/07.js (Heartflayers Troupe) hecho; motor: fx wardRoll. tools/show.py NN imprime reglas de un ejército. Siguiente: 08.

@@ -89,7 +89,7 @@ class Game{
  applyDamage(tgt,pool,src){
   if(pool<=0)return{dealt:0,slain:0};
   const ward=this.wardOf(tgt);let p=pool;
-  if(ward){let k=0;for(let i=0;i<pool;i++){if(this.rng.d6()>=ward)k++;}p=pool-k;}
+  if(ward){let k=0;for(let i=0;i<pool;i++){if(this.rng.d6()+this.fx(tgt,'wardRoll',{}).sum>=ward)k++;}p=pool-k;}
   tgt.dmg+=p;let slain=0;if(p>0&&this.emit)this.emit('damaged',{unit:tgt,src,n:p});
   while(tgt.dmg>=tgt.hp&&tgt.models.length>0){tgt.dmg-=tgt.hp;this.removeModel(tgt);slain++;if(this.emit)this.emit('modelSlain',{unit:tgt,src});}
   if(tgt.models.length===0)this.destroy(tgt,src);
