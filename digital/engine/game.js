@@ -53,7 +53,8 @@ class Game{
     ws=ws.filter(w=>!(groups[gname].includes(w)&&w.n!==pick));}}
   for(const w of ws){
    // modelos que atacan: los que alcanzan (simplificación: todos los modelos con el objetivo en alcance/visible)
-   let models=att.models.filter(m=>{if(mode==='ranged'){const rng2=(parseInt(w.rng)||0)+this.fx(att,'range',{w}).sum;return tgt.models.some(t=>Math.max(0,G.dist(m,t)-m.r-t.r)<=rng2);}return tgt.models.some(t=>Math.max(0,G.dist(m,t)-m.r-t.r)<=3);});
+   const _curv=mode==='ranged'&&att.general&&this.curvedShots&&this.curvedShots[att.owner]&&this.leeward&&this.leeward[att.owner];const _ep=_curv?this.edgePt(att.owner,tgt):null;
+   let models=att.models.filter(m0=>{const m=_ep||m0;if(mode==='ranged'){const rng2=(parseInt(w.rng)||0)+this.fx(att,'range',{w}).sum;return tgt.models.some(t=>Math.max(0,G.dist(m,t)-m.r-t.r)<=rng2);}return tgt.models.some(t=>Math.max(0,G.dist(m,t)-m.r-t.r)<=3);});
    if(opts.models)models=models.filter(m=>opts.models.includes(m));
    if(w.damagedOnly&&!att.dmg)continue;
    const comp=this.hasAb(w,'Companion');
@@ -108,6 +109,7 @@ class Game{
    if(this._rec){const rec=this._rec;this._rec=null;if(rec.length)this.note('dice',{rec,att:att.name,tgt:tgt.name,w:w.n},[att.owner,tgt.owner]);}
   }
   return pool;}
+ edgePt(owner,tgt){const c=this.centroid(tgt),e=this.leeward[owner];return e==='top'?{x:c.x,y:0,r:0}:e==='bottom'?{x:c.x,y:this.H,r:0}:e==='left'?{x:0,y:c.y,r:0}:{x:this.W,y:c.y,r:0};}
  dmgVal(att,tgt,w,mode,ctx){let d=this.rng.expr(w.d);if(this.hasAb(w,'Charge (+1 Damage)')&&att.chargedTurn===this.round*10+this.turn)d+=1;{const ds=this.fx(att,'dmgSet',{...ctx,w}).set;if(ds!==null&&ds!==undefined)d=typeof ds==='string'?this.rng.expr(ds):ds;}d+=this.fx(att,'dmg',{...ctx,w}).sum;return Math.max(1,d);}
 
  // aplica pool de daño: wards, asignación, bajas. Devuelve {dealt, slain}
