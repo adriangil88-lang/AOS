@@ -241,6 +241,30 @@ function abilityEffectOracle(){
      cov.eff=(cov.eff||0)+1;if(Math.abs(m-exp)>5*se+0.03*Math.max(1,exp)+0.03)V('EFECTO',`${nn} ${unit||'(ejército)'} ${a.n} [${cs.lab}]: esperado ${exp.toFixed(3)} obs ${m.toFixed(3)}±${se.toFixed(3)} (${(a.text||'').slice(0,90)})`);}}}}
 }
 
+
+// ================= (K) Cartas Command: ventana de uso contra el texto de cartas_*.md =================
+function commandOracle(){
+ const {Game}=require(E+'/game.js');require(E+'/commands.js');const CMD=Game.CMD;if(!CMD){V('COMMAND','CMD no exportado');return;}
+ const seen=new Set();
+ for(const f of ['cartas_fire_and_jade.md','cartas_sand_and_bone.md','cartas_city_of_ash.md']){
+  const txt=fs.readFileSync(path.join(__dirname,'..',f),'utf8');
+  for(const m of txt.matchAll(/Command \(([^)]*)\)\s*([A-Z][A-Z' \-]+?)(?=:|\s\[|\s\()/g)){
+   const hdr=m[1],name=m[2].trim();const ent=CMD[name];seen.add(name);
+   if(!ent){V('COMMAND',`${name}: el texto lo define (${hdr}) pero el motor no lo implementa`);continue;}
+   const w=ent.w||{};let exp;
+   let r;
+   if(/^End of Any Turn/i.test(hdr))exp={end:true};
+   else if(r=hdr.match(/^Reaction: .*?(ATTACK|SHOOT|CHARGE|RETREAT) ability/i)){exp={react:r[1].toLowerCase()};}
+   else if(r=hdr.match(/^(Enemy|Any|Your) (Hero|Movement|Charge|Combat|Shooting) Phase/i)){exp={phase:{hero:'hero',movement:'movement',charge:'charge',combat:'combat',shooting:'shooting'}[r[2].toLowerCase()],side:{enemy:'enemy',any:'any',your:'own'}[r[1].toLowerCase()]};}
+   else{V('COMMAND',`${name}: cabecera «${hdr}» no interpretable por el oráculo`);continue;}
+   // Reaction «Opponent declared an ATTACK» cubre ataques y, si SHOOT, disparos
+   cov.cmd=(cov.cmd||0)+1;
+   for(const k of Object.keys(exp))if(w[k]!==exp[k])V('COMMAND',`${name} [${hdr}]: ventana del motor ${JSON.stringify(w)} ≠ texto ${JSON.stringify(exp)}`);
+   for(const k of Object.keys(w))if(!(k in exp))V('COMMAND',`${name} [${hdr}]: el motor añade ${k}=${w[k]} que el texto no pide`);
+  }}
+ for(const k of Object.keys(CMD))if(!seen.has(k)&&!Object.keys(CMD).some(j=>j!==k&&CMD[j]===CMD[k]&&seen.has(j)))V('COMMAND',`${k}: implementado en el motor sin carta en cartas_*.md`);
+}
+
 // ================= (G) PARTIDAS: reglas con geometría PROPIA =================
 const dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y),gapM=(a,b)=>Math.max(0,dist(a,b)-a.r-b.r);
 const gapU=(A,B)=>{let m=1e9;for(const a of A.models)for(const b of B.models){const x=gapM(a,b);if(x<m)m=x;}return m;};
@@ -314,6 +338,6 @@ function gameOracle(){
   const mk=k=>{const b=AI.loadBrain(['easy','medium','hard'][(i+k)%3]);let q=SEED*131+i*17+k;b.rng=()=>{q=(q*16807)%2147483647;return q/2147483647;};return b;};
   try{S.run(SEED*1000+i,fa,fb,false,{agents:[AI.makeAgent(mk(0),null,0),AI.makeAgent(mk(1),null,1)],deploy:true,onGame:()=>{}});}catch(e){V('PARTIDA',`${cur.tag}: excepción ${e.message}`);}}
  T.Game.prototype.runBattle=origRun;}
-timingOracle();chargeWeapons();passiveOracle();modOracle();abilityEffectOracle();dispatchOracle();gameOracle();
-console.log(`Oráculo 3: armas Charge/Anti-charge ${cov.weapC} pruebas; pasivas plantilla ${cov.passive}+${cov.mod||0} con ataques reales (${cov.passiveSkipped} sin plantilla); partidas ${NG}: ${cov.mv} movimientos, ${cov.chg} cargas, ${cov.shot} disparos, ${cov.pile} combates, ${cov.ctl} controles de objetivo; efectos probados ${cov.eff||0} (${cov.effSkipped||0} sin sondeo); temporización ${cov.timing} habilidades activas comprobadas (${cov.once} «Once Per Battle»), ${cov.timingSkipped} pasivas/disparadas omitidas`);
+timingOracle();chargeWeapons();passiveOracle();modOracle();abilityEffectOracle();commandOracle();dispatchOracle();gameOracle();
+console.log(`Oráculo 3: armas Charge/Anti-charge ${cov.weapC} pruebas; pasivas plantilla ${cov.passive}+${cov.mod||0} con ataques reales (${cov.passiveSkipped} sin plantilla); partidas ${NG}: ${cov.mv} movimientos, ${cov.chg} cargas, ${cov.shot} disparos, ${cov.pile} combates, ${cov.ctl} controles de objetivo; commands ${cov.cmd||0}; efectos probados ${cov.eff||0} (${cov.effSkipped||0} sin sondeo); temporización ${cov.timing} habilidades activas comprobadas (${cov.once} «Once Per Battle»), ${cov.timingSkipped} pasivas/disparadas omitidas`);
 const ids=Object.keys(viol);if(!ids.length)console.log('Sin violaciones.');else{for(const id of ids){console.log(`\n${id}: ${viol[id].n}`);for(const e of viol[id].ex)console.log('  '+e);}process.exitCode=1;}

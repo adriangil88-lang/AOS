@@ -222,3 +222,8 @@ Independiente de `audit.js` y `oracle2.js`. Bloques: **(T)** temporización de l
 - Cubiertas: 51 habilidades (mortales con tirada, mortales directos, dados por miniatura, curación a sí mismo, estados STRIKE/WARD). Mutaciones detectadas: Cleansing Fires (5+→4+) y Overripe Death's Heads (4+→3+).
 - Falsos positivos corregidos en el oráculo (no en el motor): estado no reiniciado entre iteraciones, curación de unidad amiga, efectos diferidos (Mutative Aura), «within N" of them», tirada previa en dados por miniatura.
 - SIN sondeo aún (~300 habilidades activas): efectos con objetivos declarados complejos, fichas/tokens, movimiento/colocación, devolver miniaturas, modificadores condicionales, cartas twist/tactic/command. Siguen verificadas por la auditoría manual y las partidas `audit.js`.
+
+### Oráculo 3 — Commands (16-dic, tarde)
+- Bloque (K): para las 33 cartas Command de `cartas_*.md` compara la cabecera «Command (…)» (fase, lado, End of Any Turn, Reaction ATTACK/SHOOT/CHARGE/RETREAT) con la ventana `w` del motor, en ambos sentidos (faltantes y sobrantes) y comandos implementados sin carta. Resultado: 33/33 coinciden. Mutación (STAND GUARD enemy→any) detectada. `Game.CMD` exportado para ello.
+- `tools/audit.js` INV-CONTROL: el cálculo «unidad disputa el objetivo más cercano» era anterior a la regla 32.2; ahora se omite cuando una unidad toca ≥2 objetivos (esos casos los enumera oracle3 con todas las asignaciones posibles). Era falso positivo del auditor, no del motor.
+- Aún sin sondeo de EFECTO: los efectos de los 33 commands, las cartas tactic (condiciones de puntuación) y twist, y ~300 habilidades activas complejas.

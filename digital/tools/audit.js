@@ -59,9 +59,10 @@ function hooks(g,c){
   if(this.vp[1-p]!==vp0[1-p])V('INV-VP',`el rival cambió de VP en mi puntuación`,ctx());
   if(noMods){ // control esperado: cada unidad disputa UN objetivo (el más cercano); control base; modelo sobre el círculo (radio 2") la disputa
    const sc=this.objectives.map(()=>[0,0]);const L=this.units.filter(u=>!u.destroyed&&!u.reserve&&u.models.length);
+   let multi=false;for(const u of L){if(this.objectives.filter(o=>u.models.some(m=>oDist(o,m.x,m.y)-m.r<=0)).length>1)multi=true;}
    for(const u of L){let best=-1,bd=1e9;this.objectives.forEach((o,i)=>{if(u.models.some(m=>oDist(o,m.x,m.y)-m.r<=0)){const c=this.centroid(u),dd=Math.hypot(c.x-o.x,c.y-o.y);if(dd<bd){bd=dd;best=i;}}});if(best<0)continue;
     let s=0;for(const m of u.models)if(oDist(this.objectives[best],m.x,m.y)-m.r<=0)s+=u.ctl;sc[best][u.owner]+=Math.max(1,s);}
-   this.objectives.forEach((o,i)=>{const exp=sc[i][0]>sc[i][1]?0:sc[i][1]>sc[i][0]?1:o.prevCtrl;if(sc[i][0]!==sc[i][1]&&o.ctrl!==exp)V('INV-CONTROL',`objetivo ${i}: control motor ${o.ctrl} vs esperado ${exp} (${sc[i]})`,ctx());});}
+   this.objectives.forEach((o,i)=>{const exp=sc[i][0]>sc[i][1]?0:sc[i][1]>sc[i][0]?1:o.prevCtrl;if(!multi&&sc[i][0]!==sc[i][1]&&o.ctrl!==exp)V('INV-CONTROL',`objetivo ${i}: control motor ${o.ctrl} vs esperado ${exp} (${sc[i]})`,ctx());});}
   return r;};
 }
 // verificaciones de pre-batalla/despliegue tras el despliegue: se hacen al inicio de la ronda 1

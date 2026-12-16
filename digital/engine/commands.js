@@ -89,3 +89,4 @@ P.initCommands=function(){
  this.on('moved',(g,e)=>{const u=e.unit;if(e.kind==='retreat'&&u._rally){u._rally=false;let k=0;for(let i=0;i<u.n0-u.models.length;i++)if(this.rng.d6()>=5)k++;this.returnModels(u,k);}});
  this.on('endTurn',()=>{this.useCommands({end:true});});
 };
+Game.CMD=CMD;
