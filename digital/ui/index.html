@@ -27,6 +27,15 @@ details{margin-top:12px;border-top:1px solid #f0a24b33;padding-top:8px}summary{c
 #bar button{padding:8px 12px;border-radius:12px;border:0;background:var(--amb);font:inherit;color:#2a1210}
 #cv{flex:1;min-height:0;width:100%;background:#173020;touch-action:none}
 #lg{height:22%;overflow:auto;font:12px/1.35 monospace;padding:6px 8px;background:#120a0f;white-space:pre-wrap}
+#pop{position:fixed;z-index:50;left:6%;top:12%;width:88%;max-width:460px;display:none;border-radius:18px;background:#2f1a26f2;border:1px solid var(--amb);box-shadow:0 12px 34px #000b;max-height:70vh;overflow:auto}
+#pop .hd{padding:8px 12px;background:#f0a24b33;border-radius:18px 18px 0 0;cursor:grab;touch-action:none;font-weight:bold;user-select:none}
+#pop .bd{padding:10px 12px;font-size:.9rem}#pop button.o{display:block;width:100%;margin:5px 0;padding:10px;border-radius:12px;border:1px solid #f0a24b88;background:#1d0f17;color:var(--txt);font:inherit;text-align:left}
+#pop button.go{background:linear-gradient(#ffb866,#f0821f);color:#2a1210;border:0;text-align:center;font-weight:bold}
+#pop table{width:100%;border-collapse:collapse}#pop td{padding:3px 6px;border-bottom:1px solid #f0a24b22}
+.die{display:inline-block;width:34px;height:34px;line-height:34px;margin:2px;text-align:center;border-radius:8px;background:#fff;color:#111;font:bold 18px monospace;box-shadow:0 2px 0 #999}
+.die.ok{background:#bbf7d0}.die.no{background:#fecaca}.die.rolling{animation:sh .25s infinite}
+@keyframes sh{0%{transform:rotate(-12deg) translateY(0)}50%{transform:rotate(12deg) translateY(-5px)}100%{transform:rotate(-12deg)}}
+#hint{position:fixed;left:8px;right:8px;top:48px;z-index:20;padding:8px 10px;border-radius:12px;background:#f0a24bee;color:#2a1210;display:none;font-size:.9rem}
 #updBar{position:fixed;left:8px;right:8px;bottom:calc(8px + env(safe-area-inset-bottom));display:none;gap:8px;align-items:center;padding:10px 12px;border-radius:16px;background:#f0a24b;color:#2a1210;z-index:99}
 #updBar span{flex:1}#updBar button{border:0;border-radius:10px;padding:8px 12px;font:inherit}
 @media (orientation:landscape) and (max-height:600px){#menu{flex-direction:row;align-items:center}#cover{height:100%;width:48%}.mb{width:50%;max-height:96%;overflow:auto;margin:0 8px}}
@@ -41,12 +50,12 @@ details{margin-top:12px;border-top:1px solid #f0a24b33;padding-top:8px}summary{c
   <details><summary>🛠 Opciones de la partida</summary>
    <div class="row"><div><label>Regimiento 1</label><select id="r1"></select></div><div><label>Mejora 1</label><select id="e1"></select></div></div>
    <div class="row"><div><label>Regimiento 2</label><select id="r2"></select></div><div><label>Mejora 2</label><select id="e2"></select></div></div>
-   <label>Semilla</label><input id="seed" type="number" value="1">
+   <label>Modo</label><select id="mode"><option value="human0">Jugar yo (ejército 1) contra la IA</option><option value="human1">Jugar yo (ejército 2) contra la IA</option><option value="spec">Ver IA contra IA</option></select><label><input type="checkbox" id="fast"> ⚡ Modo rápido (sin avisos de tiradas)</label><label>Semilla</label><input id="seed" type="number" value="1">
   </details>
-  <p style="font-size:.75rem;opacity:.7;margin:10px 0 0">Modo actual: IA contra IA (el modo humano contra IA con ventanas informativas llega después). <span id="ver"></span></p>
+  <p style="font-size:.75rem;opacity:.7;margin:10px 0 0"><span id="ver"></span></p>
  </div>
 </div>
 <div id="game"><div id="bar"><button id="back">☰</button><button id="pp">⏸</button><input id="sl" type="range" min="0" value="0" style="flex:1"><span id="st"></span></div><canvas id="cv"></canvas><div id="lg"></div></div>
-<div id="updBar"><span>Hay una versión nueva</span><button id="updGo">Actualizar</button><button id="updX">✕</button></div>
+<div id="hint"></div><div id="pop"><div class="hd"></div><div class="bd"></div></div><div id="updBar"><span>Hay una versión nueva</span><button id="updGo">Actualizar</button><button id="updX">✕</button></div>
 <script src="data.js"></script><script src="engine.js"></script><script src="app.js"></script>
 </body></html>
