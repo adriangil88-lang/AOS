@@ -36,7 +36,7 @@ class Game{
  inCombat(u){return this.enemiesInCombat(u).length>0;}
  centroid(u){const n=u.models.length;return {x:u.models.reduce((s,m)=>s+m.x,0)/n,y:u.models.reduce((s,m)=>s+m.y,0)/n};}
  // ---------- deployment ----------
- place(u,cx,cy){u.models=G.formation(u.n0,u.r/ (u.kw.includes('MONSTER')?1:1),cx,cy);u.reserve=false;u.destroyed=false;u.placedTurn=this.round*10+this.turn;}
+ place(u,cx,cy,cols){u.models=G.formation(u.n0,u.r,cx,cy,cols);u.reserve=false;u.destroyed=false;u.placedTurn=this.round*10+this.turn;}
  inTerritory(pt,owner){const t=this.cfg.territory(owner);return t(pt);}
  // ---------- ataque ----------
  weaponAbils(w){return (w.ab||'').split(/,\s*/).map(s=>s.trim()).filter(s=>s&&s!=='-');}

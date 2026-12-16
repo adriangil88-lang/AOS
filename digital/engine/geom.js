@@ -16,7 +16,7 @@ function coherent(U){const M=U.models;if(M.length<=1)return true;const need=M.le
  const seen=new Set([0]),q=[0];while(q.length){const i=q.pop();M.forEach((o,j)=>{if(!seen.has(j)&&gap(M[i],o)<=0.5+1e-9){seen.add(j);q.push(j);}});}
  return seen.size===M.length;}
 // disposición compacta (anillos) de n modelos de radio r alrededor de (cx,cy)
-function formation(n,r,cx,cy){const out=[];if(n===0)return out;const step=2*r+0.05;let ring=0,placed=0;out.push({x:cx,y:cy,r});placed=1;
+function formation(n,r,cx,cy,cols){const out=[];if(n===0)return out;if(cols){const st=2*r+0.05;const c=Math.min(n,cols),rows=Math.ceil(n/c);for(let i=0;i<n;i++)out.push({x:cx+((i%c)-(c-1)/2)*st,y:cy+(Math.floor(i/c)-(rows-1)/2)*st,r});return out;}const step=2*r+0.05;let ring=0,placed=0;out.push({x:cx,y:cy,r});placed=1;
  while(placed<n){ring++;const R=ring*step;const cnt=Math.max(1,Math.floor(2*Math.PI*R/step));for(let k=0;k<cnt&&placed<n;k++){const a=2*Math.PI*k/cnt;out.push({x:cx+R*Math.cos(a),y:cy+R*Math.sin(a),r});placed++;}}
  return out;}
 module.exports={dist,gap,unitGap,within,modelWithinPoint,segHitsRect,coherent,formation};

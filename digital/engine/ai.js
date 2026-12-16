@@ -48,7 +48,7 @@ function makeAgent(brain,base,me){
  A.decide=(g,name,ctx)=>{const f=ctxF(g,me,ctx&&ctx.unit?1:0);f[10]=/^Command|^Completar/.test(String(name))?(/^Completar/.test(String(name))?1:0):1;const key=String(name).replace(/\d+/g,'');return sel('dec:'+key,[Z(),f])===1;};
  A.choose=(g,name,list,ctx)=>{if(!list.length)return null;const opts=list.map(it=>itemF(g,me,it));const i=sel('cho:'+String(name).slice(0,24),opts);return list[i];};
  A.pickUnits=(g,o,list,n,name)=>{const out=[];let l=list.slice();for(let k=0;k<Math.max(1,n)&&l.length;k++){const i=sel('pu:'+String(name||'').slice(0,24),l.map(u=>unitF(g,me,u)));out.push(l[i]);l.splice(i,1);}return out;};
- A.pickTarget=(g,u,list,name)=>{const i=sel('pt:'+String(name||'').slice(0,24),list.map(e=>unitF(g,me,e).map((x,j)=>j===1?clamp(G.unitGap(u,e)/24):x)));return list[i];};
+ A.pickTarget=(g,u,list,name)=>{const i=sel('pt:'+String(name||'').slice(0,24),list.map(e=>unitF(g,me,e).map((x,j)=>j===1?clamp((u?G.unitGap(u,e):0)/24):x)));return list[i];};
  const pri=(f,on)=>{f[10]=on?1:0;return f;};
  A.shootTarget=(g,u,ts)=>{const best=ts.slice().sort((a,b)=>a.models.length-b.models.length)[0];const i=sel('shoot',ts.map(e=>pri(unitF(g,me,e).map((x,j)=>j===1?clamp(G.unitGap(u,e)/24):x),e===best)));return ts[i];};
  A.fightTarget=(g,u,ts)=>{const best=ts.slice().sort((a,b)=>a.models.length-b.models.length)[0];const i=sel('fight',ts.map(e=>pri(unitF(g,me,e),e===best)));return ts[i];};
@@ -73,7 +73,7 @@ function makeAgent(brain,base,me){
  A.retreatDest=(g,u)=>{const c=cent(g,u);const e=g.enemiesInCombat(u)[0];const ec=e?cent(g,e):c;return{x:Math.max(1,Math.min(29,c.x+(c.x-ec.x)*3)),y:Math.max(1,Math.min(21,c.y+(c.y-ec.y)*3))};};
  // despliegue / terreno: zona (columna x fila) elegida por aprendizaje, jitter por intento
  const ZONES=[[5,0.25],[15,0.25],[25,0.25],[5,0.7],[15,0.7],[25,0.7]];
- A.deployPoint=(g,u,i)=>{if(i===0||u._dz===undefined){const opts=ZONES.map((z,k)=>{const f=unitF(g,me,u);f[1]=z[0]/30;f[2]=z[1];f[3]=u.weapons.some(w=>w.k==='ranged')?1:0;f[4]=u.kw.includes('HERO')?1:0;return f;});u._dz=sel('deploy',opts);}
+ A.deployPoint=(g,u,i)=>{if(i>300)return{x:1+g.rng.next()*28,y:me===0?1+g.rng.next()*4:17+g.rng.next()*4};if(i===0||u._dz===undefined){const opts=ZONES.map((z,k)=>{const f=unitF(g,me,u);f[1]=z[0]/30;f[2]=z[1];f[3]=u.weapons.some(w=>w.k==='ranged')?1:0;f[4]=u.kw.includes('HERO')?1:0;return f;});u._dz=sel('deploy',opts);}
   const z=ZONES[u._dz];const dy=(me===0?z[1]:1-z[1])*11+(me===0?0:11);const jitter=Math.min(1+i*0.05,8);return{x:Math.max(1,Math.min(29,z[0]+(g.rng.next()-0.5)*2*jitter)),y:Math.max(1,Math.min(21,(me===0?z[1]*11:22-z[1]*11)+(g.rng.next()-0.5)*2*jitter))};};
  A.terrainPoint=(g,p,kind,i)=>{if(i===0)A._tz=sel('terrain'+kind,ZONES.map(z=>[1,z[0]/30,z[1],0,0,0,0,0,0,0]));const z=ZONES[A._tz||0];const j=Math.min(1+i*0.01,10);return{x:z[0]+(g.rng.next()-0.5)*2*j,y:(p===0?3+z[1]*9:19-z[1]*9)+(g.rng.next()-0.5)*2*j};};
  A.goFirst=(g)=>sel('goFirst',[Z(),(()=>{const f=ctxF(g,me,0);f[10]=1;return f;})()])===1;

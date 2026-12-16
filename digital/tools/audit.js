@@ -1,0 +1,82 @@
+// Auditoría por auto-juego (oráculo de reglas). uso: node tools/audit.js [partidas] [semilla]
+// Los invariantes se recalculan desde los números del reglamento/FAQ (spec_*.md), no reutilizan funciones de reglas del motor (solo leen el estado).
+const fs=require('fs'),path=require('path');const root=path.join(__dirname,'..');const E=root+'/engine';
+const S=require(E+'/sim_test.js');const T=require(E+'/turn.js');const AI=require(E+'/ai.js');const geom=require(E+'/geom.js');
+const N=+process.argv[2]||60,SEED=+process.argv[3]||1;
+const viol={};const V=(id,msg,ctx)=>{const v=viol[id]=viol[id]||{n:0,ex:[]};v.n++;if(v.ex.length<3)v.ex.push(msg+' ['+ctx+']');};
+const dd=path.join(root,'data');const files=fs.readdirSync(dd).filter(f=>/^\d\d_/.test(f)&&+f.slice(0,2)>=3).sort();
+let cur=null;
+const origRun=T.Game.prototype.runBattle;
+T.Game.prototype.runBattle=function(){
+ const c=cur;this.regimentPick=[c.regs[0],c.regs[1]];this.enhPick=[c.enhs[0],c.enhs[1]];
+ for(const p of [0,1])require(E+'/manual/'+c.nn[p]+'.js')(this,p);
+ hooks(this,c);return origRun.call(this);};
+function hooks(g,c){
+ const ctx=()=>`${c.tag} R${g.round}T${g.turn}${g.phase||''}`;
+ const live=()=>g.units.filter(u=>!u.destroyed&&!u.reserve&&u.models.length);
+ const check=(where)=>{
+  const L=live();
+  for(const u of L){
+   if(u.models.length>u.n0)V('INV-MODELS',`${u.name} tiene ${u.models.length}>${u.n0} modelos`,ctx());
+   if(u.dmg<0||u.dmg>=u.hp&&u.models.length)V('INV-HP',`${u.name} daño ${u.dmg} >= salud ${u.hp}`,ctx());
+   for(const m of u.models){if(m.x<m.r-0.01||m.y<m.r-0.01||m.x>30-m.r+0.01||m.y>22-m.r+0.01)V('INV-BOARD',`${u.name} modelo fuera del tablero (${m.x.toFixed(1)},${m.y.toFixed(1)})`,ctx());}
+  }
+  for(let i=0;i<L.length;i++)for(let j=i+1;j<L.length;j++){const a=L[i],b=L[j];let bad=false;for(const m of a.models){for(const n of b.models)if(Math.hypot(m.x-n.x,m.y-n.y)<m.r+n.r-0.06){bad=true;break;}if(bad)break;}if(bad)V('INV-OVERLAP',`${a.name}(J${a.owner+1}) solapa con ${b.name}(J${b.owner+1})`,ctx());}
+  for(const p of [0,1])if(g.hand&&g.hand[p].length>3)V('INV-HAND',`J${p+1} tiene ${g.hand[p].length} cartas`,ctx());
+ };
+ const uA=g.useAbilities;g.useAbilities=function(ph,tag){check('phase');return uA.call(this,ph,tag);};
+ // reglas de una vez por batalla (según flags de las definiciones)
+ const used={};g.on('abilityUsed',(gg,e)=>{const k=e.owner+':'+e.name+(e.unit?':'+(e.unit.id||e.unit.name):'');used[k]=(used[k]||0)+1;
+  const a=(g.abilities[e.owner]||[]).find(x=>x.name===e.name);const ua=g.unitAbilities&&g.unitAbilities[e.name];const flag=(a&&(a.oncePerBattle||a.oncePerBattleArmy))||(ua&&(ua.oncePerBattle||ua.oncePerBattleArmy));
+  if(flag&&used[k]>1)V('INV-ONCE',`${e.name} usada ${used[k]} veces (una vez por batalla)`,ctx());});
+ const ovU=(u,kind)=>{if(!u||u.destroyed||u.reserve)return;for(const o of g.units){if(o===u||o.destroyed||o.reserve)continue;for(const m of u.models)for(const n of o.models)if(Math.hypot(m.x-n.x,m.y-n.y)<m.r+n.r-0.06){V('INV-OVERLAP-'+kind,`${u.name} solapa con ${o.name} tras ${kind}`,ctx());return;}}};
+ for(const ev of ['moved','charged','afterFight','reinforced','shot'])g.on(ev,(gg,e)=>ovU(e&&(e.unit||e.att),ev));
+ const rm=g.returnModels;g.returnModels=function(u,n){const r=rm.apply(this,arguments);ovU(u,'returnModels');return r;};
+ g.on('charged',(gg,{unit})=>{const gap=Math.min(...g.live(1-unit.owner).map(e=>geom.unitGap(unit,e)));if(gap>0.5+0.05)V('INV-CHARGE',`${unit.name} acabó la carga a ${gap.toFixed(2)}" (>½")`,ctx());});
+ g.on('moved',(gg,{unit,kind})=>{if((kind==='normal'||kind==='run')&&g.live(1-unit.owner).some(e=>geom.unitGap(unit,e)<=3-0.01&&!unit.flags.allowCombat))V('INV-MOVE-COMBAT',`${unit.name} acabó un movimiento ${kind} en combate`,ctx());});
+ g.on('reinforced',(gg,{old,unit})=>{if(old.replacement)V('INV-REINF',`se reemplazó un reemplazo`,ctx());if(unit.models.some(m=>Math.min(m.x,m.y,30-m.x,22-m.y)-m.r>6.01))V('INV-REINF',`reemplazo a más de 6" del borde`,ctx());if(!unit.models.every(m=>g.cfg.territory(unit.owner)({x:m.x,y:m.y})))V('INV-REINF',`reemplazo fuera del territorio propio`,ctx());});
+ g.on('startTurn',()=>{ if(g.hand&&g.round===1&&g.turn===1){for(const p of [0,1])if(g.hand[p].length!==3&&g.deck[p].length>=3)V('INV-HAND',`J${p+1} debería tener 3 cartas en la ronda 1 (tiene ${g.hand[p].length})`,ctx());}});
+ // VP: recalcular control de objetivos con números base (solo si no hay modificadores de control activos ni objetivos bloqueados)
+ g.on('endTurn',()=>{check('end');});
+ const sT=g.scoreTurn;g.scoreTurn=function(){
+  const vp0=this.vp.slice(),p=this.active;const noMods=!this.units.some(u=>u.fx.some(f=>f.k==='ctl'||f.k==='ctlMax'||f.k==='noContest'||f.k==='ignoreNegCtl'))&&!this.objectives.some(o=>o.lockRound===this.round);
+  const r=sT.call(this);
+  const d=this.vp[p]-vp0[p];if(d<0)V('INV-VP',`VP negativos (${d})`,ctx());
+  if(this.vp[1-p]!==vp0[1-p])V('INV-VP',`el rival cambió de VP en mi puntuación`,ctx());
+  if(noMods){ // control esperado: cada unidad disputa UN objetivo (el más cercano); control base; modelo sobre el círculo (radio 2") la disputa
+   const sc=this.objectives.map(()=>[0,0]);const L=this.units.filter(u=>!u.destroyed&&!u.reserve&&u.models.length);
+   for(const u of L){let best=-1,bd=1e9;this.objectives.forEach((o,i)=>{if(u.models.some(m=>Math.hypot(m.x-o.x,m.y-o.y)-m.r<=2)){const c=this.centroid(u),dd=Math.hypot(c.x-o.x,c.y-o.y);if(dd<bd){bd=dd;best=i;}}});if(best<0)continue;
+    let s=0;for(const m of u.models)if(Math.hypot(m.x-this.objectives[best].x,m.y-this.objectives[best].y)-m.r<=2)s+=u.ctl;sc[best][u.owner]+=Math.max(1,s);}
+   this.objectives.forEach((o,i)=>{const exp=sc[i][0]>sc[i][1]?0:sc[i][1]>sc[i][0]?1:o.prevCtrl;if(sc[i][0]!==sc[i][1]&&o.ctrl!==exp)V('INV-CONTROL',`objetivo ${i}: control motor ${o.ctrl} vs esperado ${exp} (${sc[i]})`,ctx());});}
+  return r;};
+}
+// verificaciones de pre-batalla/despliegue tras el despliegue: se hacen al inicio de la ronda 1
+function preBattle(g,c){
+ g.on('startRound',()=>{if(g.round!==1)return;
+  for(const u of g.units){if(u.reserve||u.destroyed||!u.models.length)continue;const p=u.owner;
+   if(!u.models.every(m=>g.cfg.territory(p)({x:m.x,y:m.y})))V('INV-DEPLOY',`${u.name} desplegada fuera del territorio propio`,c.tag);
+   if(u.models.some(m=>{for(let k=0;k<8;k++){const a=k*Math.PI/4,d=6+m.r-0.01;if(g.cfg.territory(1-p)({x:m.x+Math.cos(a)*d,y:m.y+Math.sin(a)*d}))return true;}return false;}))V('INV-DEPLOY',`${u.name} a menos de 6" del territorio enemigo`,c.tag);}
+  const Ts=g.terrain||[];if(Ts.length!==4)V('INV-TERRAIN',`terrenos colocados: ${Ts.length} (deben ser 4: 1 grande+1 pequeño por jugador)`,c.tag);
+  for(let i=0;i<Ts.length;i++)for(let j=i+1;j<Ts.length;j++){const a=Ts[i],b=Ts[j];const dx=Math.max(a.x0-b.x1,0,b.x0-a.x1),dy=Math.max(a.y0-b.y1,0,b.y0-a.y1);if(Math.hypot(dx,dy)<=6)V('INV-TERRAIN',`terrenos a ${Math.hypot(dx,dy).toFixed(1)}" (<6")`,c.tag);}
+  for(const t of Ts){if(t.y0<=3||t.y1>=19)V('INV-TERRAIN',`terreno a <=3" de un borde largo`,c.tag);for(const o of g.objectives){const dx=Math.max(t.x0-o.x,0,o.x-t.x1),dy=Math.max(t.y0-o.y,0,o.y-t.y1);if(Math.hypot(dx,dy)<=2)V('INV-TERRAIN',`terreno sobre un objetivo`,c.tag);}}
+ });}
+const origEmitInit=T.Game.prototype.initCards;
+T.Game.prototype.initCards=function(cfg){origEmitInit.call(this,cfg);preBattle(this,cur);};
+// bucle de partidas
+const levels=['easy','medium','hard'];const twists=['Aqshy','Ghyran','Ossia','Dolorum','Shattered Crossroads','Ashen Bastion'];const decks=['Fire and Jade','Sand and Bone','City of Ash'];
+let rs=SEED;const rnd=()=>{rs=(rs*16807)%2147483647;return rs/2147483647;};const pick=a=>a[Math.floor(rnd()*a.length)];
+let exc=0,games=0,t0=Date.now(),slow=0;
+for(let i=0;i<N;i++){
+ const fa=pick(files),fb=pick(files);const da=JSON.parse(fs.readFileSync(path.join(dd,fa))),db=JSON.parse(fs.readFileSync(path.join(dd,fb)));
+ const lv=[pick(levels),pick(levels)];const brains=lv.map((l,k)=>{const b=AI.loadBrain(l);let s=(SEED*7919+i*31+k)%2147483646+1;b.rng=()=>{s=(s*16807)%2147483647;return s/2147483647;};return b;});
+ cur={tag:`#${i} ${fa.slice(0,2)}v${fb.slice(0,2)} ${lv.join('/')}`,nn:[fa.slice(0,2),fb.slice(0,2)],regs:[pick(da.regiment).n,pick(db.regiment).n],enhs:[pick(da.enh).n,pick(db.enh).n]};
+ process.env.TWIST=pick(twists);process.env.DECKS=pick(decks)+'|'+pick(decks);
+ const t1=Date.now();
+ try{S.run(SEED*1000+i,fa,fb,false,{agents:[AI.makeAgent(brains[0],null,0),AI.makeAgent(brains[1],null,1)],deploy:true});games++;}
+ catch(e){exc++;if(process.env.STACK)console.log(e.stack);V('EXC',e.message.split('\n')[0],cur.tag+' '+(e.stack.split('\n')[1]||'').trim().slice(0,80));}
+ if(Date.now()-t1>5000){slow++;V('SLOW',`partida lenta ${(Date.now()-t1)/1000}s`,cur.tag);}
+}
+const ids=Object.keys(viol).sort();let md=`# AUDITORÍA (auto-juego IA vs IA)\n\nPartidas: ${games} completadas, ${exc} con excepción, semilla ${SEED}, ${((Date.now()-t0)/1000).toFixed(0)} s.\n\n`;
+if(!ids.length)md+='Sin violaciones de invariantes.\n';
+for(const id of ids)md+=`## ${id} — ${viol[id].n} violaciones\n${viol[id].ex.map(e=>'- '+e).join('\n')}\n\n`;
+fs.writeFileSync(root+'/AUDITORIA.md',md);console.log(md);

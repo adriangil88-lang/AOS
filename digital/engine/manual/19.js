@@ -31,5 +31,5 @@ module.exports=function install(g,owner){
  // Gunhauler Overwatch — Any Combat Phase, Declare: "Pick an enemy unit that charged this turn and is in combat with this unit to be the target." Effect: "Roll a D3. On a 2+, inflict an amount of mortal damage on the target equal to the roll."
  g.unitAbilities['Grundstok Gunhauler:Gunhauler Overwatch']={phase:'combat',who:'any',run(ag,u){const l=g.enemiesInCombat(u).filter(t=>t.chargedTurn===tk());if(!l.length)return;const t=ag.pickTarget?ag.pickTarget(g,u,l,'Gunhauler Overwatch'):l[0];const r=g.rng.d3();if(r>=2)g.mortal(t,r,u);}};
  // Cloudweaving Skyfarers — Enemy Movement Phase: "Roll a dice. On a 3+, this unit can use the 'Normal Move' ability as if it were your movement phase."
- g.unitAbilities['Endrinriggers:Cloudweaving Skyfarers']={phase:'movement',who:'enemy',run(ag,u){if(g.rng.d6()<3)return;const a=ag.moveOrder?ag.moveOrder(g,u):{dest:g.centroid(u)};g.doMove(u,'normal',a.dest);}};
+ g.unitAbilities['Endrinriggers:Cloudweaving Skyfarers']={phase:'movement',who:'enemy',run(ag,u){if(g.rng.d6()<3)return;const a=ag.moveOrder?ag.moveOrder(g,u):null;const d=(a&&a.dest)||(a&&a.x!==undefined?a:null)||g.centroid(u);g.doMove(u,'normal',d);}};
 };
