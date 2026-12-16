@@ -564,6 +564,35 @@ function twistRoundOracle(){const {Game}=require(E+'/game.js');require(E+'/twist
  }
 }
 
+
+// ================= (Q) Pasivas condicionales de WARD / STRIKE: se prueba con la condición cumplida y NO cumplida =================
+function wardStrikeOracle(){
+ const seen=new Set();let n=0;
+ const FAM=[
+  {id:'cargó',re:/^Effect: (This unit|Friendly (\w+) units?) (?:has|have) STRIKE-FIRST if (?:it|they) charged in the same turn\.$/},
+  {id:'general cerca 1"',re:/^Effect: Your general has WARD \((\d)\+\) while they are within 1" of this unit\.$/},
+  {id:'general en rango',re:/^Effect: While your general is (wholly )?within this unit's combat range, both this unit and your general have WARD \((\d)\+\)\.$/},
+  {id:'ronda',re:/^Effect: Your general has WARD \(4\+\) in the first battle round, WARD \(5\+\) in the second battle round, and WARD \(6\+\) in the third and fourth battle rounds\.$/}];
+ for(const f of files){const nn=f.slice(0,2);const d0=JSON.parse(fs.readFileSync(path.join(dd,f)));const nI=Math.max(d0.regiment.length,d0.enh.length);
+  for(let i=0;i<nI;i++){const L=loadArmy(nn,i,i);if(!L)continue;const {d,reg,enh}=L;
+   const defs=[];for(const a of d.traits||[])defs.push({a,unit:null});if(reg)for(const a of [reg].concat(reg.abilities||[]))defs.push({a,unit:null});if(enh)defs.push({a:enh,unit:null});for(const ud of d.units)for(const a of ud.abil||[])defs.push({a,unit:ud.n});
+   for(const {a,unit} of defs){if(!a||!a.n||!/^\s*Passive/i.test(a.t||''))continue;const key=nn+'|'+(unit||'')+'|'+a.n;if(seen.has(key))continue;
+    const txt=(a.text||'').trim();let fam=null,m=null;for(const F of FAM){m=txt.match(F.re);if(m){fam=F;break;}}if(!fam)continue;
+    const L2=loadArmy(nn,i,i);const g=L2.g;const own=g.units.filter(u=>u.owner===0);const gen=own.find(u=>u.general);const src=unit?own.find(u=>u.name===unit):gen;if(!src||!gen)continue;seen.add(key);
+    own.forEach((u,ix)=>{u.reserve=false;u.models=GEO.formation(u.models.length,u.r,3+ix*5,3);});
+    const tag=`${nn} ${unit?unit+': ':''}${a.n}`;
+    const place=(u,anchor,gap)=>{const c=g.centroid(anchor);const R=Math.max(...anchor.models.map(q=>Math.hypot(q.x-c.x,q.y-c.y)+q.r));u.models=GEO.formation(u.models.length,u.r,c.x,c.y+R+gap+Math.max(...u.models.map(q=>q.r))+ (u.models.length>1?2:0));};
+    n++;cov.wardCond=(cov.wardCond||0)+1;
+    if(fam.id==='cargó'){const kw=m[2]?m[2].toUpperCase():null;const T=kw?own.filter(u=>u.kw.includes(kw)):[src];const O=kw?own.filter(u=>!u.kw.includes(kw)):[];
+     for(const u of T){u.chargedTurn=null;if(g.fx(u,'sfirst',{}).has)V('WARD-STRIKE',`${tag}: ${u.name} tiene STRIKE-FIRST sin haber cargado`);u.chargedTurn=g.round*10+g.turn;if(!g.fx(u,'sfirst',{}).has)V('WARD-STRIKE',`${tag}: ${u.name} cargó y no tiene STRIKE-FIRST`);}
+     for(const u of O){u.chargedTurn=g.round*10+g.turn;if(g.fx(u,'sfirst',{}).has&&!/FIRST/.test(''))V('WARD-STRIKE',`${tag}: ${u.name} (sin ${kw}) tiene STRIKE-FIRST por la habilidad`);u.chargedTurn=null;}}
+    else if(fam.id==='general cerca 1"'){const w=+m[1];for(const [gap,exp] of [[0.5,true],[2.5,false]]){place(gen,src,gap);const got=g.wardOf(gen);const ok=exp?got===w:(got===null||got>w||got!==w);if(exp&&got!==w)V('WARD-STRIKE',`${tag}: general a ${gap}" y ward=${got} (esperado ${w}+)`);if(!exp&&got===w&&!/Crate/.test(''))V('WARD-STRIKE',`${tag}: general a ${gap}" tiene ward ${got} (no debería)`);}}
+    else if(fam.id==='general en rango'){const w=+m[2];const base=(()=>{place(gen,src,40);return [g.wardOf(src),g.wardOf(gen)];})();for(const [gap,exp] of [[1,true],[9,false]]){place(gen,src,gap);const a1=g.wardOf(src),a2=g.wardOf(gen);if(exp&&(a1!==w||a2!==w))V('WARD-STRIKE',`${tag}: general a ${gap}" y wards ${a1}/${a2} (esperado ${w}+ ambos)`);if(!exp&&(a1!==base[0]||a2!==base[1]))V('WARD-STRIKE',`${tag}: general a ${gap}" y el ward cambió (${a1}/${a2})`);}}
+    else if(fam.id==='ronda'){for(const [r,w] of [[1,4],[2,5],[3,6],[4,6]]){g.round=r;const got=g.wardOf(gen);if(got!==w)V('WARD-STRIKE',`${tag}: ronda ${r} ward ${got} (esperado ${w}+)`);}}
+   }}}
+ cov.wardCondN=n;
+}
+
 // ================= (G) PARTIDAS: reglas con geometría PROPIA =================
 const dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y),gapM=(a,b)=>Math.max(0,dist(a,b)-a.r-b.r);
 const gapU=(A,B)=>{let m=1e9;for(const a of A.models)for(const b of B.models){const x=gapM(a,b);if(x<m)m=x;}return m;};
@@ -637,6 +666,6 @@ function gameOracle(){
   const mk=k=>{const b=AI.loadBrain(['easy','medium','hard'][(i+k)%3]);let q=SEED*131+i*17+k;b.rng=()=>{q=(q*16807)%2147483647;return q/2147483647;};return b;};
   try{S.run(SEED*1000+i,fa,fb,false,{agents:[AI.makeAgent(mk(0),null,0),AI.makeAgent(mk(1),null,1)],deploy:true,onGame:()=>{}});}catch(e){V('PARTIDA',`${cur.tag}: excepción ${e.message}`);}}
  T.Game.prototype.runBattle=origRun;}
-timingOracle();chargeWeapons();passiveOracle();modOracle();abilityEffectOracle();commandOracle();tacticOracle();commandEffectOracle();commandEffectOracle2();twistOracle();setupOracle();modFxOracle();twistRoundOracle();dispatchOracle();gameOracle();
-console.log(`Oráculo 3: armas Charge/Anti-charge ${cov.weapC} pruebas; pasivas plantilla ${cov.passive}+${cov.mod||0} con ataques reales (${cov.passiveSkipped} sin plantilla); partidas ${NG}: ${cov.mv} movimientos, ${cov.chg} cargas, ${cov.shot} disparos, ${cov.pile} combates, ${cov.ctl} controles de objetivo; commands ${cov.cmd||0}; condiciones táctica ${cov.tactic||0}; efectos de command ${cov.cmdEff||0}; comprobaciones de twist ${cov.twist||0}; set-up ${cov.setupPlaced||0}/${cov.setup||0} colocaciones; twists-ronda ${cov.twistRound||0}; mod-fx ${cov.modfx||0}/${cov.modfxRan||0}/${cov.modfxCand||0} (sin fx: ${cov.modfxNone||0}); efectos probados ${cov.eff||0} (${cov.effSkipped||0} sin sondeo); temporización ${cov.timing} habilidades activas comprobadas (${cov.once} «Once Per Battle»), ${cov.timingSkipped} pasivas/disparadas omitidas`);
+timingOracle();chargeWeapons();passiveOracle();modOracle();abilityEffectOracle();commandOracle();tacticOracle();commandEffectOracle();commandEffectOracle2();twistOracle();setupOracle();modFxOracle();twistRoundOracle();wardStrikeOracle();dispatchOracle();gameOracle();
+console.log(`Oráculo 3: armas Charge/Anti-charge ${cov.weapC} pruebas; pasivas plantilla ${cov.passive}+${cov.mod||0} con ataques reales (${cov.passiveSkipped} sin plantilla); partidas ${NG}: ${cov.mv} movimientos, ${cov.chg} cargas, ${cov.shot} disparos, ${cov.pile} combates, ${cov.ctl} controles de objetivo; commands ${cov.cmd||0}; condiciones táctica ${cov.tactic||0}; efectos de command ${cov.cmdEff||0}; comprobaciones de twist ${cov.twist||0}; set-up ${cov.setupPlaced||0}/${cov.setup||0} colocaciones; twists-ronda ${cov.twistRound||0}; ward/strike condicionales ${cov.wardCondN||0}; mod-fx ${cov.modfx||0}/${cov.modfxRan||0}/${cov.modfxCand||0} (sin fx: ${cov.modfxNone||0}); efectos probados ${cov.eff||0} (${cov.effSkipped||0} sin sondeo); temporización ${cov.timing} habilidades activas comprobadas (${cov.once} «Once Per Battle»), ${cov.timingSkipped} pasivas/disparadas omitidas`);
 const ids=Object.keys(viol);if(!ids.length)console.log('Sin violaciones.');else{for(const id of ids){console.log(`\n${id}: ${viol[id].n}`);for(const e of viol[id].ex)console.log('  '+e);}process.exitCode=1;}

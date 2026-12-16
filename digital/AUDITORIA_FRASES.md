@@ -288,3 +288,6 @@ INVINCIBLE REDOUBTS: unidades de 2 modelos colocadas dentro, a caballo y fuera d
 
 ## Oráculo 3 — RACE FOR THE LOOT (aos-v050)
 Cargas reales a una reliquia (necesita 6 y 8): probabilidad 2D6 ≥ distancia−0,3" y distancia final ≤½" de la reliquia. Mutación (reliquia no válida como objetivo de carga) detectada. Pendiente: WARD/STRIKE condicionales (~25 habilidades) y el resto de la lista de «Qué no cubre».
+
+## Oráculo 3 — Pasivas condicionales de WARD / STRIKE (aos-v051)
+`wardStrikeOracle`: 4 plantillas con condición cumplida y NO cumplida sobre el motor real: «STRIKE-FIRST si cargó» (Brute Ragerz, For Sigmar Charge!, filtro por keyword), «general WARD mientras está a ≤1" de esta unidad» (Drawn to War), «mientras el general está (wholly) en rango de combate, ambos WARD» (Duty Unto Death, Guardians, Guardians of the King…) y WARD por ronda (Hallucinogenic Fungus Brew). 7 habilidades cubiertas. Mutaciones detectadas: Drawn to War 1"→3", Hallucinogenic ronda 2→3. Sin cubrir: las que dependen de fichas/DPP/otros estados (Staying Useful, Daemonic Resilience, Temple Guardians con INFANTRY en rango, Wolfgit Retinue con Snarlboss, Blood-woken Runes) y el resto de pasivas sin plantilla.
