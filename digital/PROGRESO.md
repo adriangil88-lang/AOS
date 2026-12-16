@@ -75,3 +75,4 @@ Erratas abril 2026 aplicadas a data/*.json (script tools/apply_errata.py). Pendi
 - manual/08.js (Fluxblade Coven) hecho; motor: g.roll(owner,kind,n)+rollHooks (dados del destino), fx crit2, evento 'moved'(from). Agente: useDestiny(g,kind,n,dice) opcional (autoaprendizaje). Siguiente: 09.
 - manual/09.js (Tzaangor Warflock) hecho; motor: g.cast(owner,unit)+evento castBonus, g.isUnderdog (underdogP al inicio de ronda), eventos hitRoll/afterFight. Cartas (g.cards.predict/toBottom/discarded, evento commandUsed) pendientes de implementar. Siguiente: 10.
 - manual/10.js (Carrion Retainers) hecho; motor: fx cloak (visibilidad), noRetreatMortal, retreatThenCharge. Siguiente: 11.
+- manual/11.js (Charnel Watch) hecho; motor: turn.js ahora carga abilities.js (returnModels no estaba cargado: corregido), evento chargeRoll(raw), fx chargeKeep, _forceTarget en doFight (desafío). returnModels coloca modelos junto al centroide (TODO: colocación legal ≤1" coherencia). Siguiente: 12.

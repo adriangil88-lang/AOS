@@ -1,5 +1,5 @@
 'use strict';
-const {Game,makeUnit}=require('./game.js');require('./events.js');const G=require('./geom.js');
+const {Game,makeUnit}=require('./game.js');require('./events.js');require('./abilities.js');const G=require('./geom.js');
 const OBJ_R=0.79; // marcador 40mm
 const P=Game.prototype;
 const tk=(g)=>g.round*10+g.turn;
@@ -32,7 +32,7 @@ P.doMove=function(u,kind,dest){
  const from=u.models.map(m=>({x:m.x,y:m.y,r:m.r}));const d=this.translate(u,dest,max,rule);u.movedTurn=tk(this);this.emit('moved',{unit:u,from,kind});this.say(`  ${u.name} J${u.owner+1} ${kind} ${d.toFixed(1)}"`);return d>0;};
 P.doCharge=function(u,target){
  if(this.inCombat(u)||u.ranTurn===tk(this))return false;
- const xd=this.fx(u,'chargeDice',{target}).sum;const r=this.roll(u.owner,'charge',2+Math.min(1,xd))+this.fx(u,'charge',{}).sum;if(xd>0)u._mustQuarry=target;
+ const xd=this.fx(u,'chargeDice',{target}).sum;let raw;if(this.fx(u,'chargeKeep',{target}).has){const d=[this.rng.d6(),this.rng.d6(),this.rng.d6()].sort((a,b)=>a-b);raw=d[1]+d[2];}else raw=this.roll(u.owner,'charge',2+Math.min(1,xd));const r=raw+this.fx(u,'charge',{}).sum;if(xd>0)u._mustQuarry=target;this.emit('chargeRoll',{unit:u,raw});
  // par de modelos más cercano (unidad cargadora / objetivo)
  let best=null;for(const a of u.models)for(const b of target.models){const g=G.gap(a,b);if(!best||g<best.g)best={a,b,g};}
  const need=best.g-0.3; // acabar a ≤½" (queda 0,3")
@@ -71,7 +71,7 @@ P.doFight=function(u){
  u.fought=true;this.emit('startFight',{unit:u});this.emit('fought',{unit:u});this.pileIn(u);
  const tg=this.enemiesInCombat(u);if(!tg.length)return;
  // todos los ataques melee: reparto simple — el agente elige objetivos; aquí todo al elegido por agente
- const ag=this.agents[u.owner];const t=ag.fightTarget?ag.fightTarget(this,u,tg):tg[0];
+ const ag=this.agents[u.owner];let t=ag.fightTarget?ag.fightTarget(this,u,tg):tg[0];if(u._forceTarget&&tg.includes(u._forceTarget)&&u._forceTurn===this.round*10+this.turn)t=u._forceTarget;
  const pool=this.attack(u,t,'melee');const r=this.applyDamage(t,pool,u);
  this.say(`  ${u.name} J${u.owner+1} lucha vs ${t.name}: ${r.dealt} daño, ${r.slain} bajas`);this.emit('afterFight',{unit:u});};
 P.fightPhase=function(){
