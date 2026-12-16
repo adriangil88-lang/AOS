@@ -137,3 +137,6 @@ Fuentes: Wahapedia (reglas City of Ash), FAQ abril 2026 (9.1.1), script Lua del 
 - Diagonal del campo según reino (Sand and Bone / Ashen Bastion: tl-br).
 - Selector de battlepack en el menú (mazo y lados del campo).
 Siguen inferidos: correspondencia nombre de objetivo↔emblema, ancho/ángulo de carreteras (medidos de la imagen), huellas de las ruinas como cajas alineadas, Sand and Bone sin verificar contra su página oficial.
+
+## Verificación de objetivos de Fire and Jade y Sand and Bone (16-dic)
+La página oficial de Sand and Bone no da posiciones de objetivos (están impresas en el tablero). Superpuestos los círculos del motor sobre las 4 imágenes (Aqshy, Ghyran, Ossia, Dolorum): coinciden con los discos impresos (Ossia 4 objetivos; Dolorum 5, el central grande r=3,4"). Reglas de colocación de terreno de Sand and Bone (1 grande + 1 pequeño por jugador, >6" de otro terreno, >3" de bordes largos y de territorio enemigo, no sobre objetivo, Obscuring solo en grande) coinciden con el motor.
