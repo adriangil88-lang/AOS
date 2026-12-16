@@ -217,7 +217,7 @@ function abilityEffectOracle(){
    for(const ud of d.units)for(const a of ud.abil||[])defs.push({a,unit:ud.n});
    for(const {a,unit} of defs){if(!a||!a.n||!a.t||/^\s*Passive/i.test(a.t))continue;const key=nn+'|'+(unit||'')+'|'+a.n;if(seenK.has(key))continue;
     const pe=parseEffect(a.text||'');const simple=!pe.deferred&&(pe.status||pe.mortal&&(pe.roll||/^\s*Effect:\s*Inflict|Declare:[^]*Effect:\s*Inflict/i.test(a.text)))||pe.perModel||(pe.heal&&(pe.roll||pe.healSimple))||pe.ret||pe.moveAdd||pe.moveD;
-    if(!simple){cov.effSkipped=(cov.effSkipped||0)+1;continue;}
+    if(!simple){cov.effSkipped=(cov.effSkipped||0)+1;if(process.env.DBGS)console.log('SKIP	'+nn+'	'+(unit||'-')+'	'+a.n+'	'+(a.text||'').replace(/s+/g,' ').slice(0,260));seenK.add(key);continue;}
     // condiciones que el sondeo no sabe montar → omitir de forma explícita
     if(/(Pick|pick) (a|any|each|up to)? ?(friendly|terrain)|another|passed across|in combat with (any|a) friendly|number of|for each model in this unit|leeward|token|disease|destiny|quarry|within the target's|victim|noble|blood tithe|temptation|temple|charge roll/i.test(a.text)&&!pe.perModel&&!pe.heal&&!pe.ret&&!pe.moveAdd&&!pe.moveD){cov.effSkipped=(cov.effSkipped||0)+1;continue;}
     if(pe.heal&&!/friendly unit|this unit|your general/i.test(a.text)){cov.effSkipped++;continue;}
@@ -704,6 +704,29 @@ function statePassiveOracle(){
  cov.statePas=n;
 }
 
+
+// ================= (Y) Daño mortal por dados / ronda (habilidades activas reales, medias vs analítica) =================
+function mortalFamilyOracle(){
+ const N=2500;let n=0;const done=new Set();
+ const SPEC=[
+  {nn:'08',name:'Daemonheart',round:[1,2,3,4],exp:(r)=>r,setup:(g,src,gen,foe)=>{foe.models=[{x:gen.models[0].x+gen.models[0].r+1.1,y:gen.models[0].y,r:.5}];}},
+  {nn:'23',name:'Pestilent Breath',models:6,exp:()=>6/3,setup:(g,src,gen,foe)=>{const c=gen.models[0];foe.models=Array.from({length:6},(_,j)=>({x:c.x+4+(j%3)*1.1,y:c.y+Math.floor(j/3)*1.1,r:.5}));}},
+  {nn:'29',unit:'Ardboyz',name:'Shield Bash',exp:(r,src)=>src.models.length/6,setup:(g,src,gen,foe)=>{const c=src.models[0];foe.models=[{x:c.x,y:c.y+c.r+.9,r:.5}];}},
+  {nn:'18',unit:'Akhelian Morrsarr Guard',name:'Biovoltaic Blast',tag:'(objetivo con más modelos: +1 a cada dado)',exp:(r,src)=>src.models.length*(2/6+2/6*2),setup:(g,src,gen,foe)=>{src.chargedTurn=g.round*10+g.turn;const c=src.models[0];foe.models=Array.from({length:src.models.length+1},(_,j)=>({x:c.x+j*1.1,y:c.y+c.r+.9,r:.5}));}},
+  {nn:'18',unit:'Akhelian Morrsarr Guard',name:'Biovoltaic Blast',exp:(r,src)=>src.models.length*(1/3+2/6),setup:(g,src,gen,foe)=>{src.chargedTurn=g.round*10+g.turn;src.chargedPhase=g.phase;const c=src.models[0];foe.models=[{x:c.x,y:c.y+c.r+.9,r:.5}];}}];
+ for(const sp of SPEC){
+  for(let i=0;i<30&&!done.has(sp.name+(sp.tag||''));i++){const L=loadArmy(sp.nn,i,i);if(!L)break;const g=L.g;const own=g.units.filter(u=>u.owner===0);const gen=own.find(u=>u.general);const src=sp.unit?own.find(u=>u.name===sp.unit):gen;if(!src||!gen)continue;
+   const ent=sp.unit?g.unitAbilities[sp.unit+':'+sp.name]:(g.abilities[0]||[]).find(x=>x.name===sp.name);if(!ent)continue;done.add(sp.name+(sp.tag||''));
+   own.forEach((u,ix)=>{u.reserve=false;u.models=GEO.formation(u.models.length,u.r,3+ix*5,3);});
+   const foe=makeUnit({n:'Foe',models:1,mv:5,hp:100000,sv:'-',ctl:1,kw:['DUMMYKW'],weapons:[],abil:[]},1);g.units.push(foe);
+   const ag={pickUnits:(gg,o,l)=>[l[0]],pickTarget:(gg,u,l)=>l.find(x=>x.owner!==u.owner)||l[0],choose:(gg,nm,l)=>l[0],decide:()=>true};
+   for(const r of (sp.round||[g.round])){g.round=r;let s1=0,s2=0;for(let k=0;k<N;k++){foe.dmg=0;g.phase=sp.phase||'hero';sp.setup(g,src,gen,foe);try{if(sp.unit)ent.run(ag,src);else ent.run(ag);}catch(e){V('MORTAL-FAMILIA',`${sp.name}: excepción ${e.message}`);break;}const x=foe.dmg||0;s1+=x;s2+=x*x;}
+    const mm=s1/N,se=Math.sqrt(Math.max(1e-9,s2/N-mm*mm)/N),exp=sp.exp(r,src);n++;
+    if(Math.abs(mm-exp)>5*se+0.02*Math.max(1,exp)+0.01)V('MORTAL-FAMILIA',`${sp.nn} ${sp.name}${sp.tag||''}${sp.round?' ronda '+r:''}: esperado ${exp.toFixed(3)} obs ${mm.toFixed(3)}±${se.toFixed(3)}`);}}}
+ for(const sp of SPEC)if(!done.has(sp.name+(sp.tag||'')))V('MORTAL-FAMILIA',`${sp.name}: no se pudo montar el ejército`);
+ cov.mortalFam=n;
+}
+
 // ================= (G) PARTIDAS: reglas con geometría PROPIA =================
 const dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y),gapM=(a,b)=>Math.max(0,dist(a,b)-a.r-b.r);
 const gapU=(A,B)=>{let m=1e9;for(const a of A.models)for(const b of B.models){const x=gapM(a,b);if(x<m)m=x;}return m;};
@@ -777,6 +800,6 @@ function gameOracle(){
   const mk=k=>{const b=AI.loadBrain(['easy','medium','hard'][(i+k)%3]);let q=SEED*131+i*17+k;b.rng=()=>{q=(q*16807)%2147483647;return q/2147483647;};return b;};
   try{S.run(SEED*1000+i,fa,fb,false,{agents:[AI.makeAgent(mk(0),null,0),AI.makeAgent(mk(1),null,1)],deploy:true,onGame:()=>{}});}catch(e){V('PARTIDA',`${cur.tag}: excepción ${e.message}`);}}
  T.Game.prototype.runBattle=origRun;}
-timingOracle();chargeWeapons();passiveOracle();modOracle();abilityEffectOracle();commandOracle();tacticOracle();commandEffectOracle();commandEffectOracle2();twistOracle();setupOracle();modFxOracle();twistRoundOracle();wardStrikeOracle();rendPassiveOracle();familyPassiveOracle();statePassiveOracle();dispatchOracle();gameOracle();
-console.log(`Oráculo 3: armas Charge/Anti-charge ${cov.weapC} pruebas; pasivas plantilla ${cov.passive}+${cov.mod||0} con ataques reales (${cov.passiveSkipped} sin plantilla); partidas ${NG}: ${cov.mv} movimientos, ${cov.chg} cargas, ${cov.shot} disparos, ${cov.pile} combates, ${cov.ctl} controles de objetivo; commands ${cov.cmd||0}; condiciones táctica ${cov.tactic||0}; efectos de command ${cov.cmdEff||0}; comprobaciones de twist ${cov.twist||0}; set-up ${cov.setupPlaced||0}/${cov.setup||0} colocaciones; twists-ronda ${cov.twistRound||0}; ward/strike condicionales ${cov.wardCondN||0}; rend/control pasivas ${cov.rendPas||0}; familias ${cov.famPas||0}; estado ${cov.statePas||0}; mod-fx ${cov.modfx||0}/${cov.modfxRan||0}/${cov.modfxCand||0} (sin fx: ${cov.modfxNone||0}); efectos probados ${cov.eff||0} (${cov.effSkipped||0} sin sondeo); temporización ${cov.timing} habilidades activas comprobadas (${cov.once} «Once Per Battle»), ${cov.timingSkipped} pasivas/disparadas omitidas`);
+timingOracle();chargeWeapons();passiveOracle();modOracle();abilityEffectOracle();commandOracle();tacticOracle();commandEffectOracle();commandEffectOracle2();twistOracle();setupOracle();modFxOracle();twistRoundOracle();wardStrikeOracle();rendPassiveOracle();familyPassiveOracle();statePassiveOracle();mortalFamilyOracle();dispatchOracle();gameOracle();
+console.log(`Oráculo 3: armas Charge/Anti-charge ${cov.weapC} pruebas; pasivas plantilla ${cov.passive}+${cov.mod||0} con ataques reales (${cov.passiveSkipped} sin plantilla); partidas ${NG}: ${cov.mv} movimientos, ${cov.chg} cargas, ${cov.shot} disparos, ${cov.pile} combates, ${cov.ctl} controles de objetivo; commands ${cov.cmd||0}; condiciones táctica ${cov.tactic||0}; efectos de command ${cov.cmdEff||0}; comprobaciones de twist ${cov.twist||0}; set-up ${cov.setupPlaced||0}/${cov.setup||0} colocaciones; twists-ronda ${cov.twistRound||0}; ward/strike condicionales ${cov.wardCondN||0}; rend/control pasivas ${cov.rendPas||0}; familias ${cov.famPas||0}; estado ${cov.statePas||0}; mortales-familia ${cov.mortalFam||0}; mod-fx ${cov.modfx||0}/${cov.modfxRan||0}/${cov.modfxCand||0} (sin fx: ${cov.modfxNone||0}); efectos probados ${cov.eff||0} (${cov.effSkipped||0} sin sondeo); temporización ${cov.timing} habilidades activas comprobadas (${cov.once} «Once Per Battle»), ${cov.timingSkipped} pasivas/disparadas omitidas`);
 const ids=Object.keys(viol);if(!ids.length)console.log('Sin violaciones.');else{for(const id of ids){console.log(`\n${id}: ${viol[id].n}`);for(const e of viol[id].ex)console.log('  '+e);}process.exitCode=1;}
