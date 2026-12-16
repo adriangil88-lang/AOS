@@ -340,3 +340,8 @@ Con 0/1/2/3 DPP: ward null/6+/5+/5+ y «ignorar el primer punto de daño de cada
 ## v065 — Curación (6ª parte)
 - Oráculo: Reknit Construct (cura D3 a unidad dañada completamente a ≤12" fuera de combate; si no tiene daño devuelve floor(D3/hp) modelos; a >12" sin efecto; consume 1 PC) y Verdurous Harmony (conjuro 7+ ⇒ P=21/36, devuelve 1 modelo a unidad no Tree-Revenants; el caso Tree-Revenants D3 no se prueba). Mutaciones detectadas (cast 8+, 12"→6", D3→D6, hp+1).
 - Pendiente: Delusion of the Great Feast; ward/strike activas (29), modificadores (22), «otras» (135).
+
+## v066 — Curación (7ª parte, cierre)
+- Oráculo: Delusion of the Great Feast (si se cree la Delusion: SERFS devuelve D3; resto cura 1; con otra Delusion sin efecto). Mutaciones detectadas (D3→D6, cura 2, sin condición). Con esto queda cubierta toda la curación/retorno planificada salvo Verdurous Harmony para Tree-Revenants (D3) y el bono de control del Banner.
+- Auditoría 20 partidas semilla 7023: sin violaciones de invariantes.
+- Pendiente: ward/strike activas (29), modificadores (22), «otras» (135).
