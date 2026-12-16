@@ -1,0 +1,26 @@
+{"page":32,"faction":"Ossiarch Bonereapers","name":"Mortisan Elite","source":"LuckyGoat Cheat Sheets 16-mar-2026 pg32",
+"traits":[
+{"n":"Relentless Discipline","t":"Once Per Phase (Army)","text":"Declare: Pick a friendly unit to be the target. Effect: Make a discipline roll of D6. Add 1 to the roll if the target is wholly within 12\" of your general. On a 4+, pick 1 of the effects below: • Your Movement Phase: Add 2\" to the target's Move characteristic for the rest of the phase. • Your Charge Phase: Add 1 to charge rolls for the target for the rest of the phase. • Any Combat Phase: Add 1 to wound rolls for combat attacks made by the target for the rest of the phase. • Any Combat Phase: The target has WARD (5+) for the rest of the phase."},
+{"n":"Heralds of Nagash","t":"Setup / Once Per Turn (Army), Your Movement Phase","text":"Your unit of Morghast Archai is not set up during the deployment phase. Instead, from the second battle round onwards, it can use the following ability: DREAD DESCENT - Effect: Set up this unit anywhere on the battlefield more than 6\" from all enemy units."}],
+"regiment":[
+{"n":"Peerless Cohesion","t":"Once Per Turn (Army), Reaction: You declared the 'Relentless Discipline' ability","text":"Effect: You can use the 'Relentless Discipline' ability for a second time this phase but you must pick a different target to the one you picked the first time."},
+{"n":"Immaculate Generalship","t":"Passive","text":"Effect: Add 1 to discipline rolls you make."}],
+"enh":[
+{"n":"Shard Storm","t":"Your Hero Phase","text":"Declare: Pick a visible enemy unit within 12\" of your general to be the target, then make a casting roll of 2D6. Effect: On a 7+, roll a number of dice equal to the number of models in the target unit. For each 5+, inflict 1 mortal damage on the target."},
+{"n":"Mend Constructs","t":"Your Hero Phase","text":"Declare: Pick a visible friendly unit wholly within 12\" of your general to be the target, then make a casting roll of 2D6. Effect: On a 6+, Heal (D3) the target."},
+{"n":"Lode of Saturation","t":"Passive","text":"Effect: Subtract 1 from the Rend characteristic of melee weapons used for combat attacks that target this general."},
+{"n":"Helm of Tyranny","t":"Once Per Battle, End of Your Turn","text":"Declare: Pick an enemy unit within 12\" of your general to be the target and roll a dice. Effect: On a 3+, subtract 3 from the control score of the target for the rest of the turn."}],
+"units":[
+{"n":"Mortisan Ossifector","general":true,"models":1,"mv":5,"hp":5,"sv":"4+","ctl":2,"ward":"6+","kw":["HERO","WIZARD","INFANTRY"],
+ "weapons":[{"n":"Ossified Talons","k":"melee","a":"3","h":"4+","w":"4+","r":"-","d":"2","ab":"-"}],
+ "abil":[{"n":"Refined Creations","t":"Your Hero Phase","text":"Declare: Pick a visible friendly unit wholly within 12\" of this unit to be the target, then make a casting roll of 2D6. Effect: On a 5+, the target's melee weapons have Crit (2 Hits) until the start of your next turn."}]},
+{"n":"Immortis Guard","models":3,"mv":5,"hp":4,"sv":"3+","ctl":1,"ward":"6+","kw":["INFANTRY"],
+ "weapons":[{"n":"Dread Halberd","k":"melee","a":"3","h":"3+","w":"3+","r":"1","d":"2","ab":"-"}],
+ "abil":[{"n":"Soulbound Protectors","t":"Passive","text":"Effect: Your general has WARD (5+) while they are within this unit's combat range."}]},
+{"n":"Necropolis Stalkers","models":3,"mv":6,"hp":4,"sv":"4+","ctl":1,"ward":"6+","kw":["INFANTRY"],
+ "weapons":[{"n":"Stalker Blades","k":"melee","a":"4","h":"3+","w":"3+","r":"2","d":"1","ab":"-"}],
+ "abil":[{"n":"Switch Aspects","t":"Any Combat Phase","text":"Effect: Pick 1 of the following effects to apply for the rest of the turn: • Blade-parry Aspect: Subtract 1 from hit rolls for combat attacks that target this unit. • Destroyer Aspect: Ward rolls cannot be made for damage points inflicted by this unit's combat attacks."}]},
+{"n":"Morghast Archai","models":2,"reserve":true,"mv":10,"hp":6,"sv":"3+","ctl":2,"ward":"6+","kw":["INFANTRY","FLY"],
+ "weapons":[{"n":"Spirit Weapons","k":"melee","a":"3","h":"3+","w":"2+","r":"2","d":"3","ab":"-"}],
+ "abil":[{"n":"Heralds of Nagash","t":"Passive","text":"Effect: Add 1 to discipline rolls for this unit while it is not wholly within 12\" of your general."}]}
+]}

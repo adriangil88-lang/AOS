@@ -1,0 +1,23 @@
+{"page":31,"faction":"Ossiarch Bonereapers","name":"Kavalos Vanguard","source":"LuckyGoat Cheat Sheets 16-mar-2026 pg31",
+"traits":[
+{"n":"Calculated Feint","t":"Passive","text":"Effect: No mortal damage is inflicted on friendly CAVALRY units by RETREAT abilities."},
+{"n":"Kavalos Lance","t":"Once Per Turn (Army), Your Hero Phase","text":"Declare: Pick a friendly unit to be the target. Effect: For the rest of the turn, the target can pass across enemy models as if it had FLY."}],
+"regiment":[
+{"n":"Feigned Retreat","t":"Once Per Battle, Your Movement Phase","text":"Effect: For the rest of the turn, friendly units can use CHARGE abilities even if they used a RETREAT ability in the same turn."},
+{"n":"Reinforced Constructs","t":"Once Per Battle, Any Combat Phase","text":"Declare: Pick a friendly unit to be the target. Effect: The target has WARD (5+) for the rest of the turn."}],
+"enh":[
+{"n":"Mighty Archaeossian","t":"Passive","text":"Effect: Your general has WARD (5+)."},
+{"n":"Murderous Blade","t":"Passive","text":"Effect: Your general's Commander's Blade has Crit (2 Hits)."},
+{"n":"Imperious Commander","t":"Your Movement Phase","text":"Declare: Pick a visible friendly unit wholly within 12\" of your general to be the target. Effect: Roll a dice. On a 3+, add 2\" to the target's Move characteristic for the rest of the turn."},
+{"n":"Cold Savagery","t":"Any Combat Phase","text":"Declare: If your general has not charged this turn and is in combat, pick a visible friendly unit wholly within 12\" of them to be the target. Effect: Roll a dice. On a 3+, add 1 to the Rend characteristic of the target's melee weapons, including Companion weapons, for the rest of the turn."}],
+"units":[
+{"n":"Liege-Kavalos","general":true,"models":1,"mv":10,"hp":7,"sv":"3+","ctl":2,"ward":"6+","kw":["HERO","CAVALRY"],
+ "weapons":[{"n":"Commander's Blade","k":"melee","a":"5","h":"3+","w":"4+","r":"1","d":"2","ab":"Charge (+1 Damage)"},{"n":"Kavalos Steed's Hooves, Teeth and Barbed Tails","k":"melee","a":"4","h":"5+","w":"3+","r":"-","d":"1","ab":"Companion"}],
+ "abil":[{"n":"Signal the Advance","t":"Your Hero Phase","text":"Declare: Pick a visible friendly unit wholly within 12\" of this unit to be the target. Effect: Roll a dice. On a 3+, add 1 to charge rolls for the target for the rest of the turn."}]},
+{"n":"Teratic Cohort","models":8,"reinforcement":true,"mv":7,"hp":1,"sv":"5+","ctl":1,"ward":"6+","kw":["BEAST","REINFORCEMENTS"],
+ "weapons":[{"n":"Cohort Weapons","k":"melee","a":"2","h":"3+","w":"4+","r":"1","d":"1","ab":"-"}],
+ "abil":[{"n":"Bone-deep Savagery","t":"Any Movement Phase","kw":["CORE","MOVE"],"text":"Effect: This unit can move 3\". If it can move into combat, it must. If it was in combat at the start of the move, it must end that move in combat."}]},
+{"n":"Kavalos Deathriders","models":5,"count_units":2,"mv":10,"hp":3,"sv":"4+","ctl":1,"ward":"6+","kw":["CAVALRY"],
+ "weapons":[{"n":"Kavalos Blade","k":"melee","a":"3","h":"3+","w":"4+","r":"1","d":"1","ab":"-"},{"n":"Kavalos Steed's Hooves, Teeth","k":"melee","a":"2","h":"5+","w":"3+","r":"-","d":"1","ab":"Companion"}],
+ "abil":[{"n":"Wheel About","t":"Any Combat Phase","text":"Effect: If this unit charged this turn, roll a dice. On a 3+, this unit can move a distance up to its Move characteristic. It can move through the combat ranges of enemy units but cannot end that move in combat."}]}
+]}
