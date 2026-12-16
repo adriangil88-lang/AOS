@@ -48,6 +48,18 @@ rule(/^Add (\d+)" to (.*)Move characteristic(.*)$/i,(m)=>({fx:{k:'move',v:+m[1]}
 rule(/^Add (\d+) to (.*)control score(.*)$/i,(m)=>({fx:{k:'ctl',v:+m[1]},ctx:m[2]+m[3],until:duration(m[3])}));
 rule(/^Set up this unit anywhere on the battlefield(.*)$/i,(m)=>({setup:m[1]}));
 rule(/^(You can )?return (up to )?(\w+) slain models? to (this unit|that unit|the target unit|each friendly unit.*)\.?$/i,(m)=>({ret:m[3],to:m[4]}));
+
+rule(/^For each (\d)\+,? (you can )?inflict (\d*D?\d+) mortal damage on (.*?)\.?$/i,m=>({foreach:{ge:+m[1]},mortal:m[3],to:who(m[4])}));
+rule(/^For each (\d)\+,? (you can )?return (\d+) slain models? to (.*?)\.?$/i,m=>({foreach:{ge:+m[1]},ret:m[3],to:m[4]}));
+rule(/^(This unit|That unit|The target|It) can use the 'Normal Move' ability as if it were your movement phase\.?$/i,m=>({useAbility:'Normal Move',who:who(m[1])}));
+rule(/^(This unit|That unit|The target) can use the 'Shoot' ability as if it were your shooting phase\.?$/i,m=>({useAbility:'Shoot',who:who(m[1])}));
+rule(/^(That unit|This unit|The target|them|It)( must immediately use the 'Retreat' ability as if it were your movement phase)\.?$/i,m=>({useAbility:'Retreat',who:who(m[1])}));
+rule(/^Remove (that unit|your general|them|this unit) from the battlefield and set (it|them) up again (anywhere on the battlefield )?(more than (\d+)" from all enemy units|wholly within (\d+)" of (.*))\.?$/i,m=>({teleport:true,who:who(m[1]),away:m[5]?+m[5]:null,raw:m[0]}));
+rule(/^Roll a dice for each (target|enemy unit.*|model in .*)\.?$/i,m=>({rollEach:m[1]}));
+rule(/^(.*) can move (D\d|\d+)"(.*)$/i,m=>({moveExtra:m[2],who:who(m[1]),raw:m[3]}));
+rule(/^Add (\d+) to (.*?)'s control score(.*)$/i,m=>({fx:{k:'ctl',v:+m[1]},ctx:m[2]+m[3],until:duration(m[3])}));
+rule(/^add the roll to the target's control score(.*)$/i,m=>({fx:{k:'ctl',v:'roll'},ctx:'target',until:duration(m[1])}));
+rule(/^Designer's Note:.*$/i,()=>({note:true}));
 function sub(s){const o=parseSentence(s.trim().replace(/^,?\s*/,''));return o?o:[{todo:s}];}
 function parseSentence(s){
  s=s.replace(/\s+/g,' ').trim();if(!s)return null;

@@ -61,10 +61,12 @@
     },
     "ops": [
      {
-      "todo": "Each of those units can move D6\" (roll for each)."
+      "moveExtra": "D6",
+      "who": "target",
+      "raw": " (roll for each)."
      }
     ],
-    "status": "todo"
+    "status": "ok"
    }
   ],
   "regiment": [
@@ -568,13 +570,15 @@
      "declare": null,
      "ops": [
       {
-       "todo": "This unit can move D6\"."
+       "moveExtra": "D6",
+       "who": "self",
+       "raw": "."
       },
       {
        "todo": "It cannot end that move in combat unless it was in combat at the start of that move and, if there is an enemy quarry on the battlefield, it must end that move closer to the quarry."
       }
      ],
-     "status": "todo"
+     "status": "partial"
     }
    ],
    "Flesh Hounds": [
@@ -661,10 +665,10 @@
       "todo": "If you neither used the command nor scored the battle tactic on the card, it automatically returns to your hand at the end of your turn."
      },
      {
-      "todo": "Designer's Note: This ability essentially lets you use a command 'for free', but you have to choose the command at the start of the battle round, so it requires some planning ahead!"
+      "note": true
      }
     ],
-    "status": "todo"
+    "status": "partial"
    }
   ],
   "regiment": [
@@ -1236,10 +1240,11 @@
      "declare": null,
      "ops": [
       {
-       "todo": "This unit can use the 'Normal Move' ability as if it were your movement phase."
+       "useAbility": "Normal Move",
+       "who": "self"
       }
      ],
-     "status": "todo"
+     "status": "ok"
     }
    ]
   }
@@ -1401,10 +1406,14 @@
     },
     "ops": [
      {
-      "todo": "For each 5+, you can return 1 slain model to that unit."
+      "foreach": {
+       "ge": 5
+      },
+      "ret": "1",
+      "to": "that unit"
      }
     ],
-    "status": "todo"
+    "status": "ok"
    }
   ],
   "units": {
@@ -1845,10 +1854,14 @@
      },
      "ops": [
       {
-       "todo": "For each 4+, inflict 1 mortal damage on the target."
+       "foreach": {
+        "ge": 4
+       },
+       "mortal": "1",
+       "to": "target"
       }
      ],
-     "status": "todo"
+     "status": "ok"
     }
    ],
    "Tzaangors": [
@@ -2010,13 +2023,15 @@
     },
     "ops": [
      {
-      "todo": "The target can move D6\"."
+      "moveExtra": "D6",
+      "who": "target",
+      "raw": "."
      },
      {
       "todo": "It cannot move through the combat ranges of enemy units or end that move in combat."
      }
     ],
-    "status": "todo"
+    "status": "partial"
    },
    {
     "n": "Fold Reality",
@@ -2078,10 +2093,14 @@
       ]
      },
      {
-      "todo": "For each 4+, inflict 1 mortal damage on the target."
+      "foreach": {
+       "ge": 4
+      },
+      "mortal": "1",
+      "to": "target"
      }
     ],
-    "status": "todo"
+    "status": "partial"
    },
    {
     "n": "Mutagenic Sorcery",
@@ -2693,13 +2712,15 @@
     "declare": null,
     "ops": [
      {
-      "todo": "If your general is not in combat, they can move 3\"."
+      "moveExtra": "3",
+      "who": "general",
+      "raw": "."
      },
      {
       "todo": "They cannot move into combat during any part of that move."
      }
     ],
-    "status": "todo"
+    "status": "partial"
    },
    {
     "n": "A Worthy Challenge",
@@ -2832,13 +2853,17 @@
      },
      "ops": [
       {
-       "todo": "Roll a dice for each model in the target unit."
+       "rollEach": "model in the target unit."
       },
       {
-       "todo": "For each 5+, inflict 1 mortal damage on the target unit."
+       "foreach": {
+        "ge": 5
+       },
+       "mortal": "1",
+       "to": "target"
       }
      ],
-     "status": "todo"
+     "status": "ok"
     }
    ],
    "Crypt Flayers": [
@@ -3009,10 +3034,13 @@
       "todo": "Pick up to 2 friendly units."
      },
      {
-      "todo": "Remove them from the battlefield and set them up again anywhere on the battlefield more than 6\" from all enemy units."
+      "teleport": true,
+      "who": "target",
+      "away": 6,
+      "raw": "Remove them from the battlefield and set them up again anywhere on the battlefield more than 6\" from all enemy units."
      }
     ],
-    "status": "todo"
+    "status": "partial"
    },
    {
     "n": "Fyresteel Throwing Axes",
@@ -3327,10 +3355,13 @@
     },
     "ops": [
      {
-      "todo": "Remove that unit from the battlefield and set it up again more than 9\" from all enemy units."
+      "teleport": true,
+      "who": "target",
+      "away": 9,
+      "raw": "Remove that unit from the battlefield and set it up again more than 9\" from all enemy units."
      }
     ],
-    "status": "todo"
+    "status": "ok"
    }
   ],
   "enh": [
@@ -3466,10 +3497,14 @@
      },
      "ops": [
       {
-       "todo": "For each 4+, inflict 1 mortal damage on the target."
+       "foreach": {
+        "ge": 4
+       },
+       "mortal": "1",
+       "to": "target"
       }
      ],
-     "status": "todo"
+     "status": "ok"
     }
    ],
    "Rockgut Troggoths": [
@@ -3574,10 +3609,13 @@
     },
     "ops": [
      {
-      "todo": "Remove them from the battlefield and set them up again anywhere on the battlefield more than 6\" from all enemy units."
+      "teleport": true,
+      "who": "target",
+      "away": 6,
+      "raw": "Remove them from the battlefield and set them up again anywhere on the battlefield more than 6\" from all enemy units."
      }
     ],
-    "status": "todo"
+    "status": "ok"
    },
    {
     "n": "Frazzleboom",
@@ -3822,7 +3860,7 @@
        "to": "target"
       },
       {
-       "todo": "Designer's Note: This unit can use this ability even if it is in combat."
+       "note": true
       }
      ],
      "status": "partial"
@@ -4123,10 +4161,11 @@
      },
      "ops": [
       {
-       "todo": "This unit can use the 'Normal Move' ability as if it were your movement phase."
+       "useAbility": "Normal Move",
+       "who": "self"
       }
      ],
-     "status": "todo"
+     "status": "ok"
     }
    ],
    "Blissbarb Archers": [
@@ -4184,13 +4223,13 @@
       "todo": "Then, all unallocated DPP are lost."
      },
      {
-      "todo": "Designer's Note: Your units have abilities that become more powerful depending on how many daemonic power points they have."
+      "note": true
      },
      {
       "todo": "DPP stands for Daemonic Power Points."
      }
     ],
-    "status": "todo"
+    "status": "partial"
    }
   ],
   "regiment": [
@@ -4416,7 +4455,7 @@
      },
      "ops": [
       {
-       "todo": "Roll a dice for each target."
+       "rollEach": "target"
       },
       {
        "ifroll": {
@@ -4429,7 +4468,7 @@
        ]
       }
      ],
-     "status": "todo"
+     "status": "partial"
     }
    ],
    "Infernal Cohort with Hashutite Spears": [
@@ -4752,10 +4791,14 @@
        "todo": "Add 1 to each roll if there are more models in the target unit than this unit."
       },
       {
-       "todo": "For each 3+, inflict 1 mortal damage on the target."
+       "foreach": {
+        "ge": 3
+       },
+       "mortal": "1",
+       "to": "target"
       }
      ],
-     "status": "todo"
+     "status": "partial"
     }
    ],
    "Akhelian Ishlaen Guard": [
@@ -5029,13 +5072,17 @@
        "todo": "For each 4-5, inflict 1 mortal damage on the target."
       },
       {
-       "todo": "For each 6+, inflict D3 mortal damage on the target."
+       "foreach": {
+        "ge": 6
+       },
+       "mortal": "D3",
+       "to": "target"
       },
       {
        "todo": "Add 1 to each roll if there are more models in the target unit than this unit."
       }
      ],
-     "status": "todo"
+     "status": "partial"
     }
    ],
    "Akhelian Allopex": [
@@ -5375,12 +5422,13 @@
        },
        "then": [
         {
-         "todo": "this unit can use the 'Normal Move' ability as if it were your movement phase."
+         "useAbility": "Normal Move",
+         "who": "self"
         }
        ]
       }
      ],
-     "status": "partial"
+     "status": "ok"
     }
    ]
   }
@@ -5541,10 +5589,14 @@
     },
     "ops": [
      {
-      "todo": "For each 4+, you can return 1 slain model to that unit."
+      "foreach": {
+       "ge": 4
+      },
+      "ret": "1",
+      "to": "that unit"
      }
     ],
-    "status": "todo"
+    "status": "ok"
    }
   ],
   "units": {
@@ -5902,10 +5954,13 @@
     "declare": null,
     "ops": [
      {
-      "todo": "Remove your general from the battlefield and set them up again anywhere on the battlefield more than 6\" from all enemy units."
+      "teleport": true,
+      "who": "general",
+      "away": 6,
+      "raw": "Remove your general from the battlefield and set them up again anywhere on the battlefield more than 6\" from all enemy units."
      }
     ],
-    "status": "todo"
+    "status": "ok"
    },
    {
     "n": "Speed of Hysh",
@@ -6128,13 +6183,15 @@
     },
     "ops": [
      {
-      "todo": "The target can move D6\" but must end that move closer to the leeward battlefield edge."
+      "moveExtra": "D6",
+      "who": "target",
+      "raw": " but must end that move closer to the leeward battlefield edge."
      },
      {
       "todo": "It can pass through the combat ranges of enemy units but cannot end that move in combat."
      }
     ],
-    "status": "todo"
+    "status": "partial"
    },
    {
     "n": "Gale Force",
@@ -6185,10 +6242,14 @@
       "todo": "Roll a number of dice equal to the current battle round number."
      },
      {
-      "todo": "For each 3+, inflict 1 mortal damage on the target."
+      "foreach": {
+       "ge": 3
+      },
+      "mortal": "1",
+      "to": "target"
      }
     ],
-    "status": "todo"
+    "status": "partial"
    },
    {
     "n": "Roaring Headwind",
@@ -6642,10 +6703,14 @@
     },
     "ops": [
      {
-      "todo": "For each 5+, inflict 1 mortal damage on that unit."
+      "foreach": {
+       "ge": 5
+      },
+      "mortal": "1",
+      "to": "target"
      }
     ],
-    "status": "todo"
+    "status": "ok"
    },
    {
     "n": "Gift of Febrile Frenzy",
@@ -9304,7 +9369,9 @@
      "declare": null,
      "ops": [
       {
-       "todo": "This unit can move 3\"."
+       "moveExtra": "3",
+       "who": "self",
+       "raw": "."
       },
       {
        "todo": "If it can move into combat, it must."
@@ -9313,7 +9380,7 @@
        "todo": "If it was in combat at the start of the move, it must end that move in combat."
       }
      ],
-     "status": "todo"
+     "status": "partial"
     }
    ],
    "Kavalos Deathriders": [
@@ -9485,10 +9552,14 @@
       ]
      },
      {
-      "todo": "For each 5+, inflict 1 mortal damage on the target."
+      "foreach": {
+       "ge": 5
+      },
+      "mortal": "1",
+      "to": "target"
      }
     ],
-    "status": "todo"
+    "status": "partial"
    },
    {
     "n": "Mend Constructs",
@@ -10041,13 +10112,17 @@
      },
      "ops": [
       {
-       "todo": "For each 4+, you can return 1 slain model to the target unit."
+       "foreach": {
+        "ge": 4
+       },
+       "ret": "1",
+       "to": "the target unit"
       },
       {
        "todo": "Then, reset this unit's bone-tithe points to 0."
       }
      ],
-     "status": "todo"
+     "status": "partial"
     }
    ]
   }
@@ -10178,10 +10253,11 @@
     },
     "ops": [
      {
-      "todo": "That unit can use the 'Normal Move' ability as if it were your movement phase."
+      "useAbility": "Normal Move",
+      "who": "target"
      }
     ],
-    "status": "todo"
+    "status": "ok"
    },
    {
     "n": "Blade of Realities",
@@ -10330,7 +10406,7 @@
     },
     "ops": [
      {
-      "todo": "Roll a dice for each target."
+      "rollEach": "target"
      },
      {
       "ifroll": {
@@ -10344,7 +10420,7 @@
       ]
      }
     ],
-    "status": "partial"
+    "status": "ok"
    },
    {
     "n": "Hidden Hunters",
@@ -10383,10 +10459,10 @@
       "todo": "Sunblood Pack unit's Venomites are a token."
      },
      {
-      "todo": "Designer's Note: Even though the Sunblood Pack is a unit of three models, it is referred to as your 'general'."
+      "note": true
      }
     ],
-    "status": "todo"
+    "status": "partial"
    }
   ],
   "regiment": [
@@ -10989,12 +11065,17 @@
        },
        "then": [
         {
-         "todo": "add the roll to the target's control score until the start of your next turn."
+         "fx": {
+          "k": "ctl",
+          "v": "roll"
+         },
+         "ctx": "target",
+         "until": "nextturn"
         }
        ]
       }
      ],
-     "status": "todo"
+     "status": "ok"
     },
     {
      "n": "Wither",
@@ -11140,10 +11221,11 @@
     },
     "ops": [
      {
-      "todo": "That unit can use the 'Normal Move' ability as if it were your movement phase."
+      "useAbility": "Normal Move",
+      "who": "target"
      }
     ],
-    "status": "todo"
+    "status": "ok"
    }
   ],
   "regiment": [
@@ -11333,12 +11415,17 @@
        },
        "then": [
         {
-         "todo": "add the roll to the target's control score until the start of your next turn."
+         "fx": {
+          "k": "ctl",
+          "v": "roll"
+         },
+         "ctx": "target",
+         "until": "nextturn"
         }
        ]
       }
      ],
-     "status": "todo"
+     "status": "ok"
     },
     {
      "n": "Wither",
@@ -11577,13 +11664,16 @@
     },
     "ops": [
      {
-      "todo": "Remove that unit from the battlefield and set it up again wholly within 6\" of your general and more than 6\" from all enemy units."
+      "teleport": true,
+      "who": "target",
+      "away": null,
+      "raw": "Remove that unit from the battlefield and set it up again wholly within 6\" of your general and more than 6\" from all enemy units."
      },
      {
       "todo": "It cannot use MOVE abilities for the rest of the phase."
      }
     ],
-    "status": "todo"
+    "status": "partial"
    },
    {
     "n": "Mark of Nurgle",
@@ -11846,10 +11936,10 @@
       "todo": "For the rest of the turn, add 1 to the Rend characteristic of the target's melee weapons."
      },
      {
-      "todo": "Designer's Note: This does not affect Companion weapons."
+      "note": true
      }
     ],
-    "status": "todo"
+    "status": "partial"
    },
    {
     "n": "Fearless Invaders",
@@ -12447,10 +12537,13 @@
     "declare": null,
     "ops": [
      {
-      "todo": "Remove your general from the battlefield and set them up again anywhere on the battlefield more than 6\" from all enemy units."
+      "teleport": true,
+      "who": "general",
+      "away": 6,
+      "raw": "Remove your general from the battlefield and set them up again anywhere on the battlefield more than 6\" from all enemy units."
      }
     ],
-    "status": "todo"
+    "status": "ok"
    },
    {
     "n": "Aura of Night",
@@ -12528,10 +12621,14 @@
        ]
       },
       {
-       "todo": "For each 5+, inflict 1 mortal damage on the target and Heal (1) this unit."
+       "foreach": {
+        "ge": 5
+       },
+       "mortal": "1",
+       "to": "self"
       }
      ],
-     "status": "todo"
+     "status": "partial"
     }
    ],
    "Blood Knights": [
@@ -13203,15 +13300,19 @@
        },
        "then": [
         {
-         "todo": "roll a dice for each model in the target unit."
+         "rollEach": "model in the target unit."
         }
        ]
       },
       {
-       "todo": "For each 5+, inflict 1 mortal damage on the target unit."
+       "foreach": {
+        "ge": 5
+       },
+       "mortal": "1",
+       "to": "target"
       }
      ],
-     "status": "todo"
+     "status": "ok"
     }
    ],
    "Prosecutors": [
@@ -13683,13 +13784,16 @@
     },
     "ops": [
      {
-      "todo": "Remove that unit from the battlefield and set it up again more than 6\" from all enemy units."
+      "teleport": true,
+      "who": "target",
+      "away": 6,
+      "raw": "Remove that unit from the battlefield and set it up again more than 6\" from all enemy units."
      },
      {
       "todo": "That unit cannot use MOVE abilities for the rest of the phase."
      }
     ],
-    "status": "todo"
+    "status": "partial"
    }
   ],
   "enh": [
