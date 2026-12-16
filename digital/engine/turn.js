@@ -36,6 +36,7 @@ P.doMove=function(u,kind,dest){
 P.doCharge=function(u,target){
  if(this.inCombat(u)||u.noChargeT===tk(this)||this.fx(u,'noCharge',{}).has)return false;
  {const bc={unit:u,kind:'charge'};this.emit('beforeMove',bc);if(bc.cancel)return false;}
+ const _fc=this.centroid(u);
  const xd=this.fx(u,'chargeDice',{target}).sum;const nd=Math.max(1,2+(xd>0?Math.min(1,xd):xd));let raw;if(this.fx(u,'chargeKeep',{target}).has){const d=[this.rng.d6(),this.rng.d6(),this.rng.d6()].sort((a,b)=>a-b);raw=d[1]+d[2];}else raw=this.roll(u.owner,'charge',nd);let r=raw+this.fx(u,'charge',{}).sum;if(xd>0)u._mustQuarry=target;this.emit('chargeRoll',{unit:u,raw,target});
  // par de modelos más cercano (unidad cargadora / objetivo)
  let best=null;for(const a of u.models)for(const b of target.models){const g=G.gap(a,b);if(!best||g<best.g)best={a,b,g};}
@@ -49,7 +50,7 @@ P.doCharge=function(u,target){
   if(!this.inBoard(nm)||this.overlapAny(u,nm))continue;
   const tmp={models:nm};if(!this.live(1-u.owner).some(e=>G.unitGap(tmp,e)<=0.5+1e-9))continue;if(raw<7&&this.live(1-u.owner).some(e=>this.fx(e,'noChargeEndNear',{}).has&&G.unitGap(tmp,e)<=0.5+1e-9))continue;
   u.models=nm;moved=true;break;}
- if(moved){u.chargedTurn=tk(this);this.say(`  ${u.name} J${u.owner+1} CARGA a ${target.name} (tirada ${r})`);return true;}
+ if(moved){u.chargedTurn=tk(this);this.emit('charged',{unit:u,from:_fc,target});this.say(`  ${u.name} J${u.owner+1} CARGA a ${target.name} (tirada ${r})`);return true;}
  this.say(`  ${u.name} J${u.owner+1} falla la carga: sitio bloqueado`);return false;};
 P.pileIn=function(u){
  const en=this.enemiesInCombat(u);if(!en.length)return;
@@ -79,7 +80,7 @@ P.doFight=function(u){
  // todos los ataques melee: reparto simple — el agente elige objetivos; aquí todo al elegido por agente
  const ag=this.agents[u.owner];let t=ag.fightTarget?ag.fightTarget(this,u,tg):tg[0];if(u._forceTarget&&tg.includes(u._forceTarget)&&u._forceTurn===this.round*10+this.turn)t=u._forceTarget;
  const pool=this.attack(u,t,'melee');const r=this.applyDamage(t,pool,u);
- this.say(`  ${u.name} J${u.owner+1} lucha vs ${t.name}: ${r.dealt} daño, ${r.slain} bajas`);this.emit('afterFight',{unit:u});};
+ this.say(`  ${u.name} J${u.owner+1} lucha vs ${t.name}: ${r.dealt} daño, ${r.slain} bajas`);this.emit('afterFight',{unit:u,dealt:r.dealt,slain:r.slain});};
 function allowed2(elig){return (x)=>true;}
 P.fightPhase=function(){
  const act=this.active;let pickP=act;
