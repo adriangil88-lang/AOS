@@ -360,3 +360,8 @@ Con 0/1/2/3 DPP: ward null/6+/5+/5+ y «ignorar el primer punto de daño de cada
 - Nuevas: Shield of Fate (conjuro 6+ ⇒ WARD 6+, o +1 tirada de ward si ya tenía ward; completamente a ≤18"), Deranged Transformation (6+ ⇒ +2 Movimiento y +1 herir, ≤18"), Sound the Pursuit! (6+ ⇒ conservar la carga, ≤12"), All-out Slaughter (+1 Ataques melé, ≤12", no a sí mismo), Gestalt Sorcery (6+ ⇒ +1 Perforación solo Sorcerous Bolts), Celestium-burst Bomblets (3+ ⇒ sin tiradas de ward; solo enemigo en combate con el general), Mark Targets (+1 impactar solo disparos contra el objetivo marcado), Destined Quarry (+1 impactar solo melé contra el marcado), Bewilderblast Rounds (−D6 control, media 3,5).
 - 15 mutaciones detectadas (umbral de conjuro, valor de ward, distancias, +2→+3, condición de modo/arma/objetivo, D6→D3).
 - No cubierto aquí: Heads Must Roll, Unholy Flames, Well Provisioned, Choirmaster, Flask of Stonehorn Blood, Blood Rites, Savagery Upon Savagery.
+
+## v070 — Concesión de efectos (4ª parte, +7; total bloque T = 59)
+- Nuevas: Heads Must Roll (3 puntos de diezmo gastados, +1 Perforación melé; con 2 no se puede), Unholy Flames (4+ ⇒ +1 Perforación melé, completamente a ≤16"), Well Provisioned (3+ ⇒ +1 herir solo disparos, unidad no HERO), Choirmaster (+1 Daño solo disparos contra el enemigo visible a ≤6" del general).
+- 8 mutaciones detectadas (gasto 3→2, umbral 3→2, 4+→5+, sin condición de arma/modo/objetivo, 6"→12").
+- No cubierto: Flask of Stonehorn Blood, Blood Rites, Savagery Upon Savagery y las «otras» restantes.
