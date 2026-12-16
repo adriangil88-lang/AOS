@@ -44,7 +44,7 @@ P.doCharge=function(u,target){
  for(let d=Math.max(0,need);d>=0;d-=0.1){
   const nm=u.models.map(m=>({x:m.x+dx*d,y:m.y+dy*d,r:m.r}));
   if(!this.inBoard(nm)||this.overlapAny(u,nm))continue;
-  const tmp={models:nm};if(!this.live(1-u.owner).some(e=>G.unitGap(tmp,e)<=0.5+1e-9))continue;
+  const tmp={models:nm};if(!this.live(1-u.owner).some(e=>G.unitGap(tmp,e)<=0.5+1e-9))continue;if(raw<7&&this.live(1-u.owner).some(e=>this.fx(e,'noChargeEndNear',{}).has&&G.unitGap(tmp,e)<=0.5+1e-9))continue;
   u.models=nm;moved=true;break;}
  if(moved){u.chargedTurn=tk(this);this.say(`  ${u.name} J${u.owner+1} CARGA a ${target.name} (tirada ${r})`);return true;}
  this.say(`  ${u.name} J${u.owner+1} falla la carga: sitio bloqueado`);return false;};
