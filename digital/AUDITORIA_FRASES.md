@@ -276,3 +276,6 @@ Independiente de `audit.js` y `oracle2.js`. Bloques: **(T)** temporización de l
 
 ## Oráculo 3 — Modificadores de tirada de habilidades activas (aos-v046)
 `modFxOracle`: ejecuta las habilidades activas cuyo Effect (sin «Pick 1») dice «Add/Subtract N to/from hit|wound|save rolls» y compara los fx creados (clave, signo, magnitud) con el texto. Solo ~5 habilidades entran en esta forma simple (el resto son condicionales, ya cubiertas por el motor con `cond` y por la auditoría manual). Mutación Glare of Frazzlegit −1→+1 detectada. Límite: no verifica las condiciones `cond` de cada fx.
+
+## Oráculo 3 — COUNTER-CHARGE y FORWARD TO VICTORY (aos-v047)
+Probabilidad real de cargar (2D6 ≥ distancia−0,3") con cargas a 6/8/10 contra la analítica: COUNTER-CHARGE = p; FORWARD TO VICTORY = 1−(1−p)² (una sola repetición). Fallo real hallado y corregido: el fx `rerollCharge` de FORWARD TO VICTORY no se consumía (faltaba `once:true`), permitiendo repeticiones posteriores en el mismo turno. Mutaciones (quitar `once`, repetir con 1D6) detectadas. Pendiente: RACE FOR THE LOOT (acabar carga a ½" de la reliquia), WARD/STRIKE condicionales y efectos de twists por ronda.
