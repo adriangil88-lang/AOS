@@ -13,13 +13,14 @@ module.exports=function install(g,owner){ if(!g._replay)(g._installs=g._installs
  g.on('startRound',()=>{if(g.round===1||!g.cycle[owner]){let d;do{d=g.roll?g.roll(owner,'cycle',1):g.rng.d6();}while(d>=5);g.cycle[owner]=d;}else g.cycle[owner]=g.cycle[owner]%4+1;g.say&&g.say(`Cycle of Corruption: ${['','Numberless Pests','Plague of Misery','Burgeoning Filth','Nauseous Revulsion'][g.cycle[owner]]}`);});
  // 1. Numberless Pests — Passive: "Subtract 1 from hit rolls for attacks that target friendly units."
  for(const u of mine())g.addFx(u,{k:'hit_against',v:-1,until:'battle',cond:()=>cyc(1)});
- for(const e of foes()){
+ const cyc4=(e)=>{
   // 2. Plague of Misery — Passive: "While enemy units are within 6" of any friendly units, they cannot use abilities that heal or return slain models to a unit."
   g.addFx(e,{k:'noHeal',flag:true,until:'battle',cond:()=>cyc(2)&&mine().some(f=>!f.destroyed&&G.unitGap(e,f)<=6)});
   // 3. Burgeoning Filth — Passive: "Subtract 3 from the control scores of enemy units while they are in combat with any friendly units."
   g.addFx(e,{k:'ctl',v:()=>cyc(3)&&g.enemiesInCombat(e).some(f=>f.owner===owner)?-3:0,until:'battle'});
   // 4. Nauseous Revulsion — Passive: "Subtract 1 from charge rolls for enemy units."
-  g.addFx(e,{k:'charge',v:-1,until:'battle',cond:()=>cyc(4)});}
+  g.addFx(e,{k:'charge',v:-1,until:'battle',cond:()=>cyc(4)});};
+ for(const e of foes())cyc4(e);g.on('reinforced',(gg,{unit})=>{if(unit.owner!==owner)cyc4(unit);});
  // Corruption of the Land — Once Per Turn (Army), End of Your Turn, Declare: "Pick a terrain feature, then roll a dice for each enemy unit within 3" of that terrain feature." Effect: "On a 4+, inflict D3 mortal damage on that enemy unit."
  if(pick()==='Corruption of the Land')g.on('endTurn',(gg,{player})=>{if(player!==owner||!g.terrain.length)return;const ag=g.agents[owner];
   const opts=g.terrain.map((T,i)=>({T,i,n:foes().filter(e=>!e.destroyed&&near(e,T,3)).length})).filter(o=>o.n>0);if(!opts.length)return;

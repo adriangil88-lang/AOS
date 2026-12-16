@@ -35,5 +35,5 @@ module.exports=function install(g,owner){ if(!g._replay)(g._installs=g._installs
  // Unleashed Rage — Passive: "This unit has STRIKE-FIRST if it charged in the same turn."
  for(const u of mine().filter(x=>x.name==='Brute Ragerz'))g.addFx(u,{k:'sfirst',flag:true,until:'battle',cond:()=>u.chargedTurn===tk()});
  // You Messin'? — Passive: "Enemy units with a Health characteristic of 1 or 2 cannot contest objectives while they are in combat with this unit."
- for(const b of mine().filter(x=>x.name==='Brutes'))for(const e of foes())g.addFx(e,{k:'noContest',flag:true,until:'battle',cond:()=>e.hp<=2&&!b.destroyed&&g.enemiesInCombat(b).includes(e)});
+ const ym=(e)=>{for(const b of mine().filter(x=>x.name==='Brutes'))g.addFx(e,{k:'noContest',flag:true,until:'battle',cond:()=>e.hp<=2&&!b.destroyed&&g.enemiesInCombat(b).includes(e)});};for(const e of foes())ym(e);g.on('reinforced',(gg,{unit})=>{if(unit.owner!==owner)ym(unit);});
 };

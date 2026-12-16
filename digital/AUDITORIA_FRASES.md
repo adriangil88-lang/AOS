@@ -178,3 +178,10 @@ Método distinto de `tools/audit.js`: calcula analíticamente (desde spec_01_cor
 - 19 Propeller Downdraught también afecta a unidades enemigas de reemplazo; Bewilderblast Rounds exige daño de ESA unidad, no de cualquier Thunderers.
 - 20 Timed Charges: la retirada es opcional («can»).
 - Revisados sin cambios: 13, 14, 15, 17, 18.
+
+## Revisión frase a frase (16-dic, noche II): ejércitos 21–33
+- Efectos pasivos sobre unidades ENEMIGAS (22 Scattered to the Winds, 24 Cycle of Corruption, 25 Harrowing Shrieks, 29 You Messin'?, 30 Noisy Racke, 19 Propeller Downdraught) ahora también alcanzan a unidades enemigas que llegan por Call for Reinforcements (evento `reinforced`).
+- 25 Thrashing Desperation: «contests an objective» usa la geometría real del objetivo (`objDist`), no un radio fijo. 
+- 31 Bone-deep Savagery: «If it can move into combat, it must» — si hay un enemigo alcanzable con 3" de movimiento, el destino se fuerza hacia él.
+- 32 Helm of Tyranny: la limitación «una vez por batalla» es por jugador (antes compartía bandera global).
+- Revisados sin cambios: 21, 23, 26, 27, 28, 33.

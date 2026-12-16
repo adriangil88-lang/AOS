@@ -1,4 +1,4 @@
-'use strict';
+'use strict';const OD=require('../geom.js').objDist;
 // 25 Nighthaunt — Cursed Shacklehorde. Cada bloque cita el texto exacto (auditoría).
 const G=require('../geom.js');
 module.exports=function install(g,owner){ if(!g._replay)(g._installs=g._installs||{})[owner]=install;
@@ -35,9 +35,9 @@ module.exports=function install(g,owner){ if(!g._replay)(g._installs=g._installs
  // Another Link in the Chain — Your Combat Phase, Effect: "Roll a dice. Add 1 to the roll if this unit is wholly within 12" of any friendly Spirit Torments. On a 3+, for the rest of the turn, add 1 to hit rolls for combat attacks made by friendly units while they are wholly within 12" of this unit."
  g.unitAbilities['Chainghasts:Another Link in the Chain']={phase:'combat',run(ag,u){const b=g.live(owner).some(t=>t.name==='Spirit Torment'&&wh(u,t,12))?1:0;if(g.rng.d6()+b>=3)for(const t of mine())g.addFx(t,{k:'hit',v:1,until:'turn',cond:(cx)=>cx.w&&cx.w.k==='melee'&&!u.destroyed&&wh(t,u,12)});}};
  // Thrashing Desperation — Passive: "While this unit contests an objective you control, enemy units cannot end a charge move within ½" of this unit unless the unmodified charge roll was 7 or more."
- for(const u of mine().filter(x=>x.name==='Bladegheist Revenants'))g.addFx(u,{k:'noChargeEndNear',flag:true,until:'battle',cond:()=>g.objectives.some(o=>o.ctrl===owner&&u.models.some(m=>Math.max(0,Math.hypot(m.x-o.x,m.y-o.y)-m.r-2)<=0))});
+ for(const u of mine().filter(x=>x.name==='Bladegheist Revenants'))g.addFx(u,{k:'noChargeEndNear',flag:true,until:'battle',cond:()=>g.objectives.some(o=>o.ctrl===owner&&u.models.some(m=>OD(o,m.x,m.y)-m.r<=0))});
  // Harrowing Shrieks — Passive: "Enemy units cannot be healed or have slain models returned to them while they are in combat with this unit."
- for(const h of mine().filter(x=>x.name==='Dreadscythe Harridans'))for(const e of foes())g.addFx(e,{k:'noHeal',flag:true,until:'battle',cond:()=>!h.destroyed&&g.enemiesInCombat(h).includes(e)});
+ const hs=(e)=>{for(const h of mine().filter(x=>x.name==='Dreadscythe Harridans'))g.addFx(e,{k:'noHeal',flag:true,until:'battle',cond:()=>!h.destroyed&&g.enemiesInCombat(h).includes(e)});};for(const e of foes())hs(e);g.on('reinforced',(gg,{unit})=>{if(unit.owner!==owner)hs(unit);});
  // Phantasmal Discorporation — Once Per Battle, Your Movement Phase: "Remove this unit from the battlefield and set it up again on the battlefield more than 6" from all enemy units."
  g.unitAbilities['Dreadblade Harrows:Phantasmal Discorporation']={phase:'movement',oncePerBattle:true,run(ag,u){const keep=u.models;u.models=[];const f=g.live(1-owner);for(let i=0;i<900;i++){const p=ag.deployPoint?ag.deployPoint(g,u,i):{x:1+(i*37)%28,y:1+((i*53)%20)};const tmp={models:G.formation(u.n0,u.r,p.x,p.y)};if(tmp.models.every(m=>m.x>=m.r&&m.y>=m.r&&m.x<=g.W-m.r&&m.y<=g.H-m.r)&&f.every(e=>G.unitGap(tmp,e)>6)&&!g.overlapAny(u,tmp.models)){u.models=keep;g.place(u,p.x,p.y);return;}}u.models=keep;}};
 };
