@@ -1,0 +1,29 @@
+{"page":38,"faction":"Slaves to Darkness","name":"Bloodwind Legion","source":"LuckyGoat Cheat Sheets 16-mar-2026 pg38",
+"traits":[
+{"n":"Eye of the Gods","t":"Once Per Turn, End of Any Turn","text":"Declare: Pick one of the following friendly units to use this ability: • A unit that is contesting an objective not controlled by your opponent and is not in combat. • A unit that destroyed an enemy unit this turn. Effect: Roll once on the Eye of the Gods table for that unit. That unit gains the Eye of the Gods passive ability that corresponds to the roll (the unit keeps all Eye of the Gods abilities gained in previous turns). If the same unit gains the same ability more than once in the battle, the effects are not cumulative.",
+ "table":[{"d6":1,"n":"Snubbed by the Gods","text":"No effect."},{"d6":2,"n":"Ward of Tzeentch","text":"This unit has WARD (6+)."},{"d6":3,"n":"Grace of Slaanesh","text":"Add 1 to run rolls for this unit."},{"d6":4,"n":"Blessing of Nurgle","text":"Subtract 1 from wound rolls for attacks that target this unit."},{"d6":5,"n":"Fury of Khorne","text":"Add 1 to the Rend characteristic of this unit's melee weapons."},{"d6":6,"n":"Champion of Chaos","text":"Pick any ability from the table."}]},
+{"n":"Dreaded Arrival","t":"Setup / Your Movement Phase","text":"Your Chaos Knights unit is not set up during the deployment phase. Instead, from the second battle round onwards, they can use the following ability: DREADED ARRIVAL (Your Movement Phase) - Effect: Set up this unit wholly within your territory, within 1\" of a battlefield edge and more than 6\" from all enemy units."}],
+"regiment":[
+{"n":"The Dread Banner","t":"Once Per Battle, Start of the First Battle Round","text":"Declare: Pick a friendly Chaos Warriors. Effect: You can immediately roll on the Eye of the Gods table for that unit."},
+{"n":"Fierce Conquerors","t":"Passive","text":"Effect: Add 3 to the control scores of friendly Chaos Warriors units."}],
+"enh":[
+{"n":"Mark of Khorne","t":"Passive","text":"Effect: Add 1 to the Rend characteristic of your general's melee weapons if they charged in the same turn."},
+{"n":"Mark of Tzeentch","t":"Once Per Battle, Your Movement Phase","text":"Declare: Pick a friendly unit on the battlefield. You cannot pick your general. Effect: Remove that unit from the battlefield and set it up again wholly within 6\" of your general and more than 6\" from all enemy units. It cannot use MOVE abilities for the rest of the phase."},
+{"n":"Mark of Nurgle","t":"Passive","text":"Effect: Subtract 1 from wound rolls for combat attacks that target your general."},
+{"n":"Mark of Slaanesh","t":"Passive","text":"Effect: Your general has STRIKE-FIRST."}],
+"units":[
+{"n":"Chaos Lord","general":true,"models":1,"mv":5,"hp":6,"sv":"3+","ctl":2,"kw":["HERO","INFANTRY"],
+ "weapons":[{"n":"Reaperblade","k":"melee","a":"5","h":"3+","w":"3+","r":"1","d":"2","ab":"Crit (Mortal)"}],
+ "abil":[
+ {"n":"Favoured of the Pantheon","t":"Your Hero Phase","text":"Effect: Roll a dice. On a 4+, you can roll on the Eye of the Gods table for this unit."},
+ {"n":"Iron-willed Champion","t":"Any Combat Phase","text":"Declare: Pick a friendly unit wholly within 12\" of this unit to be the target and roll a dice. You cannot pick this unit. Effect: On a 2+, add 1 to hit rolls for attacks made by the target unit this phase."}]},
+{"n":"Chaos Chariot","models":1,"mv":10,"hp":7,"sv":"4+","ctl":2,"kw":["WAR MACHINE"],
+ "weapons":[{"n":"Chaos War-flail","k":"melee","a":"6","h":"3+","w":"3+","r":"-","d":"1","ab":"-"},{"n":"Driver's Lashing Whip","k":"melee","a":"2","h":"4+","w":"4+","r":"-","d":"1","ab":"-"},{"n":"Warhorses' Trampling Hooves","k":"melee","a":"4","h":"5+","w":"3+","r":"-","d":"1","ab":"Companion"}],
+ "abil":[{"n":"Devastating Charge","t":"Your Charge Phase","text":"Declare: If this unit charged this phase, pick an enemy unit within 1\" of it to be the target and roll a dice. Effect: On a 2+, inflict D3 mortal damage on the target."}]},
+{"n":"Chaos Warriors","models":5,"count_units":2,"mv":5,"hp":2,"sv":"3+","ctl":1,"kw":["INFANTRY"],
+ "weapons":[{"n":"Rune-etched Halberd","k":"melee","a":"2","h":"3+","w":"3+","r":"1","d":"1","ab":"-"}],
+ "abil":[{"n":"Bringers of Desolation","t":"Passive","text":"Effect: Add 1 to wound rolls for combat attacks made by this unit that target an enemy unit that is contesting an objective you do not control."}]},
+{"n":"Chaos Knights","models":5,"reserve":true,"mv":10,"hp":4,"sv":"3+","ctl":1,"kw":["CAVALRY"],
+ "weapons":[{"n":"Cursed Lance","k":"melee","a":"3","h":"3+","w":"3+","r":"1","d":"1","ab":"Charge (+1 Damage)"},{"n":"Chaos Steed's Trampling Hooves","k":"melee","a":"2","h":"5+","w":"3+","r":"-","d":"1","ab":"Companion"}],
+ "abil":[{"n":"Impaling Charge","t":"Passive","text":"Effect: Add 1 to the Rend characteristic of this unit's Cursed Lances if it charged in the same turn."}]}
+]}
