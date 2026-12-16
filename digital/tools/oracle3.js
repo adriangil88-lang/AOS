@@ -172,6 +172,75 @@ function dispatchOracle(){
   if(c[0]!==expA||c[1]!==expB)V('DESPACHO',`habilidad de ejército «${who}» (turno de J1): usos ${c[0]}/${c[1]}, esperado ${expA}/${expB}`);}
 }
 
+
+// ================= (A) EFECTO de habilidades activas con tiradas/mortales/curación: probadas ejecutándolas contra la expectativa del texto =================
+const P2D6=n=>{let c=0;for(let a=1;a<=6;a++)for(let b=1;b<=6;b++)if(a+b>=n)c++;return c/36;};
+const P1D6=n=>Math.max(0,Math.min(6,7-n))/6;
+const mean=x=>x==='D3'?2:x==='D6'?3.5:x==='D3+1'?3:x==='2D6'?7:+x;
+function parseEffect(t){const out={};const decl=(t.match(/Declare:(.*?)(?:Effect:|$)/s)||[,''])[1];const eff=(t.match(/Effect:(.*)$/s)||[,t])[1];out.decl=decl;out.eff=eff;
+ let m;
+ // objetivo / alcance / condiciones del Declare
+ out.vis=/visible/i.test(decl);
+ m=decl.match(/within (\d+)" of (this unit|your general|them)/i);if(m)out.range=+m[1],out.from=/general|them/i.test(m[2])?'general':'self';
+ if(!out.range&&/within 1" of (it|this unit)/i.test(decl))out.range=1,out.from='self';
+ if(/in combat with (this unit|it)\b/i.test(decl)||/in combat with your general/i.test(decl)){out.combat=true;out.from=/general/i.test(decl.match(/in combat with (this unit|it|your general)/i)[1])?'general':'self';}
+ out.needCharged=/If this unit charged this phase/i.test(decl);out.foeCharged=/that charged this turn/i.test(decl);
+ // tirada
+ if(/casting roll of 2D6/i.test(decl+eff)){m=eff.match(/On an? (\d+)\+/);if(m)out.roll={k:'cast',n:+m[1],p:P2D6(+m[1])};}
+ else if(/chanting roll of D6/i.test(decl+eff)){m=eff.match(/On an? (\d+)\+/);if(m)out.roll={k:'d6',n:+m[1],p:P1D6(+m[1])};}
+ else if(/roll a dice(?! for each)/i.test(decl+eff)){m=eff.match(/On an? (\d+)\+/);if(m)out.roll={k:'d6',n:+m[1],p:P1D6(+m[1])};}
+ if(/each time|until the start|for the rest of|after the FIGHT/i.test(eff))out.deferred=true;m=eff.match(/inflict (D3\+1|D3|\d+) mortal damage on (?:the target|that enemy unit|the target unit|that unit)/i);if(m)out.mortal=m[1].toUpperCase();
+ if(/Roll a D3\. On a 2\+, inflict an amount of mortal damage on the target equal to the roll/i.test(eff)){out.mortal='D3';out.roll={k:'d3',n:2,p:2/3};out.d3eq=true;}
+ m=eff.match(/Roll a dice for each model in the target unit\. For each (\d)\+, inflict 1 mortal damage on the target unit/i);if(m)out.perModel=+m[1];
+ m=eff.match(/Heal \((D6|D3|\d+)\)/);if(m)out.heal=m[1];
+ if(!out.mortal&&!out.perModel&&!out.heal&&!out.deferred&&!/each time|If |\u2022|cannot|can use|unless|1 of the/i.test(eff.replace(/^\s*(On an? \d\+, )?/,'').replace(/On an? \d\+, /,'').replace(/Roll a dice\. /,''))||/^\s*(On an? \d\+, )?(the target|that unit|the enemy unit|the unit being rolled for) has STRIKE-(FIRST|LAST)/i.test(eff)){
+  m=eff.match(/(?:the target|that unit|the enemy unit|target) has (STRIKE-FIRST|STRIKE-LAST) (this phase|for the rest of the turn|this turn|for the rest of the phase)/i);
+  if(m&&!/On a 1/i.test(eff)&&!/within your general|your general/i.test(decl.replace(/within \d+" of your general/,'').replace(/in combat with your general/,'')))out.status={k:/FIRST/i.test(m[1])?'sfirst':'slast'};
+  m=eff.match(/(?:the target|that unit|target) has WARD \((\d)\+\)/i);if(m&&!/already has a ward/i.test(eff))out.status={k:'ward',v:+m[1]};
+  if(out.status){const r=(decl+eff).match(/On an? (\d+)\+/);if(/casting roll of 2D6/.test(decl))out.roll={k:'cast',n:+r[1],p:P2D6(+r[1])};else if(r&&/dice|D6/.test(decl+eff))out.roll={k:'d6',n:+r[1],p:P1D6(+r[1])};}
+ }
+ return out;}
+function abilityEffectOracle(){
+ const N=1500;const seenK=new Set();
+ for(const f of files){const nn=f.slice(0,2);const d0=JSON.parse(fs.readFileSync(path.join(dd,f)));const n=Math.max(d0.regiment.length,d0.enh.length);
+  for(let i=0;i<n;i++){const L=loadArmy(nn,i,i);if(!L)continue;const {d,reg,enh}=L;
+   const defs=[];for(const a of d.traits||[])defs.push({a,unit:null});if(reg)for(const a of [reg].concat(reg.abilities||[]))defs.push({a,unit:null});if(enh)defs.push({a:enh,unit:null});
+   for(const ud of d.units)for(const a of ud.abil||[])defs.push({a,unit:ud.n});
+   for(const {a,unit} of defs){if(!a||!a.n||!a.t||/^\s*Passive/i.test(a.t))continue;const key=nn+'|'+(unit||'')+'|'+a.n;if(seenK.has(key))continue;
+    const pe=parseEffect(a.text||'');const simple=!pe.deferred&&(pe.status||pe.mortal&&(pe.roll||/^\s*Effect:\s*Inflict|Declare:[^]*Effect:\s*Inflict/i.test(a.text)))||pe.perModel||(pe.heal&&pe.roll);
+    if(!simple){cov.effSkipped=(cov.effSkipped||0)+1;continue;}
+    // condiciones que el sondeo no sabe montar → omitir de forma explícita
+    if(/(Pick|pick) (a|any|each|up to)? ?(friendly|terrain)|another|passed across|in combat with (any|a) friendly|number of|for each model in this unit|leeward|token|disease|destiny|quarry|within the target's|victim|noble|blood tithe|temptation|temple|charge roll/i.test(a.text)&&!pe.perModel){cov.effSkipped=(cov.effSkipped||0)+1;continue;}
+    if(pe.heal&&!/friendly unit|this unit|your general/i.test(a.text)){cov.effSkipped++;continue;}
+    if(pe.heal&&/Pick a (visible )?friendly/i.test(a.text))pe.healFriendly=true;
+    seenK.add(key);
+    const cases=[{lab:'condiciones cumplidas',ok:true}];if(pe.range||pe.needCharged||pe.foeCharged||pe.combat)cases.push({lab:'condición NO cumplida',ok:false});
+    for(const cs of cases){const L2=loadArmy(nn,i,i);const g=L2.g;g.round=1;g.turn=1;g.active=0;const own=g.units.filter(u=>u.owner===0);
+     const src=unit?own.find(u=>u.name===unit):own.find(u=>u.general);const gen2=own.find(u=>u.general);if(!src||!gen2)continue;
+     const ent=unit?g.unitAbilities[unit+':'+a.n]:(g.abilities[0]||[]).find(x=>x.name.replace(/^'|'$/g,'')===a.n.replace(/^'|'$/g,''));if(!ent)continue;
+     for(const u of own){u.models=u.models.map((m,j)=>({...m,x:3+(own.indexOf(u))*1.6+j*1.1,y:2,r:m.r}));}
+     src.models=src.models.map((m,j)=>({...m,x:15+j*1.1,y:8,r:m.r}));if(src!==gen2)gen2.models=gen2.models.map((m,j)=>({...m,x:15+j*1.1,y:5,r:m.r}));
+     const from=pe.from==='general'?gen2:src;const foe=makeUnit({n:'Foe',models:pe.perModel?5:1,mv:5,hp:100000,sv:'-',ctl:1,kw:['DUMMYKW'],weapons:[],abil:[]},1);
+     // si se cumple, el objetivo está a (alcance−0.7)"; si no, a (alcance+4)" (o sin cargar)
+     const c0=g.centroid(from);const R=pe.combat?0.5:(pe.range||12);const dd2=cs.ok?(pe.combat?0.5:Math.max(0.5,R-1.2)):(pe.combat?8:R+4);
+     g.place(foe,c0.x,c0.y+from.models[0].r+dd2+foe.r*(pe.perModel?2:1),pe.perModel?5:1);g.units.push(foe);
+     if(pe.perModel)foe.models=Array.from({length:5},(_,j)=>({x:c0.x+j*1.1,y:c0.y+from.models[0].r+dd2+0.5,r:.5}));
+     if(pe.needCharged)src.chargedTurn=cs.ok?11:null;if(pe.foeCharged)foe.chargedTurn=cs.ok?11:null;
+     if(!cs.ok&&pe.healFriendly)continue;if(!cs.ok&&!(pe.range||pe.combat)&&!pe.needCharged&&!pe.foeCharged)continue;
+     
+     const ag={pickUnits:(gg,o,l,k)=>l.slice(0,Math.max(1,k||1)),pickTarget:(gg,u,l)=>l.find(x=>x===foe)||l[0],choose:(gg,nm,l)=>l[0],decide:()=>true};
+     let tot=0,tot2=0,err=null;const sM=JSON.stringify(src.models),fM=JSON.stringify(foe.models),gM=JSON.stringify(gen2.models);
+     for(let r=0;r<N;r++){foe.dmg=0;src.models=JSON.parse(sM);foe.models=JSON.parse(fM);gen2.models=JSON.parse(gM);if(gen2===src)src.models=JSON.parse(sM);const dm0=foe.dmg;let before=src.dmg;
+      if(pe.heal){src.dmg=50;}
+      try{if(ent.can&&!ent.can(unit?src:undefined))continue;if(unit)ent.run(ag,src);else ent.run(ag);}catch(e){err=e;break;}
+      let x;if(pe.status){x=g.units.some(uu=>(uu.fx||[]).some(f=>f.k===pe.status.k&&(pe.status.v==null||f.v===pe.status.v)&&(f.flag||f.v!=null)))?1:0;for(const uu of g.units)uu.fx=(uu.fx||[]).filter(f=>f.k!==pe.status.k||f.until==='battle');}else x=pe.heal?(50-src.dmg):foe.dmg;tot+=x;tot2+=x*x;}
+     if(process.env.DBGE&&(unit||"")+a.n===process.env.DBGE)console.log("DBG",cs.lab,"inCombat",unit?g.enemiesInCombat(src).length:g.inCombat(gen2),"foe",JSON.stringify(foe.models.slice(0,1)),"src",JSON.stringify(src.models.slice(0,1)),foe.dmg);
+     if(err){V("EFECTO",`${nn} ${unit||'(ejército)'} ${a.n}: excepción ${err.message}`);continue;}
+     const m=tot/N,se=Math.sqrt(Math.max(1e-9,tot2/N-m*m)/N);
+     let exp;if(!cs.ok)exp=0;else if(pe.status)exp=(pe.roll?pe.roll.p:1);else if(pe.perModel)exp=5*P1D6(pe.perModel)*(pe.roll?pe.roll.p:1);else if(pe.d3eq)exp=(1/3)*(2+3);else if(pe.mortal){exp=(pe.roll?pe.roll.p:1)*mean(pe.mortal);}else exp=(pe.roll?pe.roll.p:1)*mean(pe.heal);
+     cov.eff=(cov.eff||0)+1;if(Math.abs(m-exp)>5*se+0.03*Math.max(1,exp)+0.03)V('EFECTO',`${nn} ${unit||'(ejército)'} ${a.n} [${cs.lab}]: esperado ${exp.toFixed(3)} obs ${m.toFixed(3)}±${se.toFixed(3)} (${(a.text||'').slice(0,90)})`);}}}}
+}
+
 // ================= (G) PARTIDAS: reglas con geometría PROPIA =================
 const dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y),gapM=(a,b)=>Math.max(0,dist(a,b)-a.r-b.r);
 const gapU=(A,B)=>{let m=1e9;for(const a of A.models)for(const b of B.models){const x=gapM(a,b);if(x<m)m=x;}return m;};
@@ -245,6 +314,6 @@ function gameOracle(){
   const mk=k=>{const b=AI.loadBrain(['easy','medium','hard'][(i+k)%3]);let q=SEED*131+i*17+k;b.rng=()=>{q=(q*16807)%2147483647;return q/2147483647;};return b;};
   try{S.run(SEED*1000+i,fa,fb,false,{agents:[AI.makeAgent(mk(0),null,0),AI.makeAgent(mk(1),null,1)],deploy:true,onGame:()=>{}});}catch(e){V('PARTIDA',`${cur.tag}: excepción ${e.message}`);}}
  T.Game.prototype.runBattle=origRun;}
-timingOracle();chargeWeapons();passiveOracle();modOracle();dispatchOracle();gameOracle();
-console.log(`Oráculo 3: armas Charge/Anti-charge ${cov.weapC} pruebas; pasivas plantilla ${cov.passive}+${cov.mod||0} con ataques reales (${cov.passiveSkipped} sin plantilla); partidas ${NG}: ${cov.mv} movimientos, ${cov.chg} cargas, ${cov.shot} disparos, ${cov.pile} combates, ${cov.ctl} controles de objetivo; temporización ${cov.timing} habilidades activas comprobadas (${cov.once} «Once Per Battle»), ${cov.timingSkipped} pasivas/disparadas omitidas`);
+timingOracle();chargeWeapons();passiveOracle();modOracle();abilityEffectOracle();dispatchOracle();gameOracle();
+console.log(`Oráculo 3: armas Charge/Anti-charge ${cov.weapC} pruebas; pasivas plantilla ${cov.passive}+${cov.mod||0} con ataques reales (${cov.passiveSkipped} sin plantilla); partidas ${NG}: ${cov.mv} movimientos, ${cov.chg} cargas, ${cov.shot} disparos, ${cov.pile} combates, ${cov.ctl} controles de objetivo; efectos probados ${cov.eff||0} (${cov.effSkipped||0} sin sondeo); temporización ${cov.timing} habilidades activas comprobadas (${cov.once} «Once Per Battle»), ${cov.timingSkipped} pasivas/disparadas omitidas`);
 const ids=Object.keys(viol);if(!ids.length)console.log('Sin violaciones.');else{for(const id of ids){console.log(`\n${id}: ${viol[id].n}`);for(const e of viol[id].ex)console.log('  '+e);}process.exitCode=1;}

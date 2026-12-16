@@ -216,3 +216,9 @@ Independiente de `audit.js` y `oracle2.js`. Bloques: **(T)** temporización de l
 - 37 Skitterleap: «the following movement phase» = la fase de movimiento que sigue a esta fase de héroe (mismo turno), no la de la ronda siguiente.
 **Pruebas de mutación detectadas:** despacho «Enemy», retirada sin comprobar destino.
 **Cobertura y límites honestos:** 248 habilidades activas comprobadas en temporización y límites; 45 pasivas con ataques/valores reales; ~170 pasivas y las habilidades activas con efectos condicionales complejos (declaraciones con objetivos, efectos de estado entre fases, cartas twist/command) siguen verificadas solo por la auditoría manual frase a frase y las partidas de `audit.js`; el oráculo no las prueba una a una.
+
+## Oráculo 3 — bloque de EFECTOS de habilidades activas (16-dic)
+- Ejecuta `run()` de cada habilidad activa elegible ~1500 veces contra un objetivo ficticio y compara la media con la esperanza analítica leída del TEXTO (umbral de tirada, D3/D6/D3+1, un dado por miniatura, STRIKE-FIRST/LAST y WARD con tirada), con caso «condición cumplida» y «condición no cumplida» (alcance/carga/combate).
+- Cubiertas: 51 habilidades (mortales con tirada, mortales directos, dados por miniatura, curación a sí mismo, estados STRIKE/WARD). Mutaciones detectadas: Cleansing Fires (5+→4+) y Overripe Death's Heads (4+→3+).
+- Falsos positivos corregidos en el oráculo (no en el motor): estado no reiniciado entre iteraciones, curación de unidad amiga, efectos diferidos (Mutative Aura), «within N" of them», tirada previa en dados por miniatura.
+- SIN sondeo aún (~300 habilidades activas): efectos con objetivos declarados complejos, fichas/tokens, movimiento/colocación, devolver miniaturas, modificadores condicionales, cartas twist/tactic/command. Siguen verificadas por la auditoría manual y las partidas `audit.js`.
