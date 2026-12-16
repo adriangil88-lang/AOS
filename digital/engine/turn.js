@@ -24,6 +24,7 @@ P.doMove=function(u,kind,dest){
  if(u.placedTurn===tk(this)&&kind!=='none')return false;
  const inC=this.inCombat(u);
  if((kind==='normal'||kind==='run')&&inC)return false;if(kind==='retreat'&&!inC)return false;
+ this.emit('beforeMove',{unit:u,kind});
  let max=this.maxMove(u);
  if(kind==='run'){const r=this.roll(u.owner,'run')+this.fx(u,'run',{}).sum;max+=r;u.ranTurn=tk(this);if(!this.fx(u,'runThenShoot',{}).has)u.noShootT=tk(this);if(!this.fx(u,'runThenCharge',{}).has)u.noChargeT=tk(this);}
  if(kind==='retreat'){if(!this.fx(u,'noRetreatMortal',{}).has)this.mortal(u,Math.max(0,this.rng.d3()+this.fx(u,'retreatMortalMod',{}).sum),u);if(!this.fx(u,'retreatThenCharge',{}).has)u.noChargeT=tk(this);if(!this.fx(u,'retreatThenShoot',{}).has)u.noShootT=tk(this);}
@@ -36,7 +37,7 @@ P.doCharge=function(u,target){
  // par de modelos más cercano (unidad cargadora / objetivo)
  let best=null;for(const a of u.models)for(const b of target.models){const g=G.gap(a,b);if(!best||g<best.g)best={a,b,g};}
  const need=best.g-0.3; // acabar a ≤½" (queda 0,3")
- if(need>r+1e-9&&this.fx(u,'rerollCharge',{}).has){raw=this.roll(u.owner,'charge',2);r=raw+this.fx(u,'charge',{}).sum;}
+ if(need>r+1e-9&&this.fx(u,'rerollCharge',{}).has){raw=this.roll(u.owner,'charge',2);r=raw+this.fx(u,'charge',{}).sum;u.fx=u.fx.filter(f=>!(f.k==='rerollCharge'&&f.once));}
  if(need>r+1e-9){this.say(`  ${u.name} J${u.owner+1} falla la carga a ${target.name} (tirada ${r}, necesita ${need.toFixed(1)})`);return false;}
  const L=Math.hypot(best.b.x-best.a.x,best.b.y-best.a.y);const dx=(best.b.x-best.a.x)/L,dy=(best.b.y-best.a.y)/L;
  let moved=false;

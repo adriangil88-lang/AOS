@@ -52,7 +52,7 @@ class Game{
    for(const m of models){
     let A=rng.expr(w.a);
     const ctx={...ctxBase,w};
-    A=Math.max(1,A+this.fx(att,'atk',ctx).sum);
+    {const fa=this.fx(att,'atk',ctx);A=fa.set!==null?fa.set+fa.sum:Math.max(1,A+fa.sum);}
     const critMortal=this.hasAb(w,'Crit (Mortal)')||this.fx(att,'critMortal',ctx).has,crit2=this.hasAb(w,'Crit (2 Hits)')||this.fx(att,'crit2',ctx).has,critAW=this.hasAb(w,'Crit (Auto-wound)');
     let rend=(parseInt(w.r)||0);
     for(const ab of this.weaponAbils(w)){const a=ab.match(/^Anti-([A-Za-z\- ]+)\s*\(\+1 Rend\)/i);if(a){const k=a[1].trim().toUpperCase();if(tgt.kw.includes(k)||(k==='CHARGE'&&tgt.chargedTurn===this.round*10+this.turn)||(k==='HERO'&&tgt.kw.includes('HERO')))rend++;}}

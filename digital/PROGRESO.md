@@ -84,3 +84,4 @@ Erratas abril 2026 aplicadas a data/*.json (script tools/apply_errata.py). Pendi
 - manual/17.js (Akhelian Tide Guard) hecho (fx until:'round' expira en endRound). Siguiente: 18.
 - manual/18.js (Soulraid Hunt) hecho; motor: fx hitOnly6, ignoreSaveMods (VERIFICAR si Rend cuenta como modificador en Steelshell Armour). Siguiente: 19.
 - manual/19.js (Grundstok Trailblazers) hecho; motor: retreatMortalMod, noWard. Siguiente: 20.
+- manual/20.js (Skyhammer Task Force) hecho; motor: evento beforeMove, fx atk con set (fija Attacks), rerollCharge once. Siguiente: 21.
