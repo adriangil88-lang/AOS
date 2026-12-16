@@ -2,6 +2,7 @@
 // Bloques: (T) TEMPORIZACIÓN: cada habilidad del JSON (fase, quién, límites «Once Per …») frente a cómo la registra el motor;
 // (C) ARMAS con Charge/Anti-charge; (P) PASIVAS con texto plantilla; (G) partidas: movimiento, carga, disparo, pile-in y control con geometría PROPIA.
 const fs=require('fs'),path=require('path');const root=path.join(__dirname,'..');const E=root+'/engine';
+const GEO=require(E+'/geom.js');
 const {Game,makeUnit}=require(E+'/turn.js');const T=require(E+'/turn.js');const S=require(E+'/sim_test.js');const AI=require(E+'/ai.js');
 const SEED=+process.argv[2]||1,NG=+process.argv[3]||20;
 const viol={};const V=(id,msg)=>{const v=viol[id]=viol[id]||{n:0,ex:[]};v.n++;if(v.ex.length<8)v.ex.push(msg);};
@@ -193,6 +194,11 @@ function parseEffect(t){const out={};const decl=(t.match(/Declare:(.*?)(?:Effect
  if(/Roll a D3\. On a 2\+, inflict an amount of mortal damage on the target equal to the roll/i.test(eff)){out.mortal='D3';out.roll={k:'d3',n:2,p:2/3};out.d3eq=true;}
  m=eff.match(/Roll a dice for each model in the target unit\. For each (\d)\+, inflict 1 mortal damage on the target unit/i);if(m)out.perModel=+m[1];
  m=eff.match(/Heal \((2D3|D6|D3|\d+)\)/);if(m)out.heal=m[1];if(/For each|equal to|where X|In addition|instead/i.test(eff))out.heal=null;
+ {const e2=eff.trim();let mm;
+  if(!/\bIf\b|each friendly|instead|combined|Heal|mortal/i.test(decl+e2)){
+   if(mm=e2.match(/^(?:On an? (\d+)\+, )?(?:You can )?[Rr]eturn (?:up to )?(D3|D6|\d+) (?:slain )?models? to (?:this unit|that unit|the target unit)\.?$/)){out.ret={k:'fixed',v:mm[2]};if(mm[1])out.roll={k:'d6',n:+mm[1],p:P1D6(+mm[1])};}
+   else if((mm=e2.match(/^For each (\d)\+, you can return 1 slain model to (?:that|the target) unit\.?$/))&&/roll a dice for each slain model/i.test(decl)){out.ret={k:'perSlain',n:+mm[1]};}
+  }}
  if(out.heal&&!out.roll&&/^\s*(Heal \([^)]*\)) (your general|this unit|that unit)\.\s*$/.test(eff)&&!/\bIf\b|each|instead/i.test(decl))out.healSimple=true;
  if(!out.mortal&&!out.perModel&&!out.heal&&!out.deferred&&!/each time|If |\u2022|cannot|can use|unless|1 of the/i.test(eff.replace(/^\s*(On an? \d\+, )?/,'').replace(/On an? \d\+, /,'').replace(/Roll a dice\. /,''))||/^\s*(On an? \d\+, )?(the target|that unit|the enemy unit|the unit being rolled for) has STRIKE-(FIRST|LAST)/i.test(eff)){
   m=eff.match(/(?:the target|that unit|the enemy unit|target) has (STRIKE-FIRST|STRIKE-LAST) (this phase|for the rest of the turn|this turn|for the rest of the phase)/i);
@@ -208,12 +214,12 @@ function abilityEffectOracle(){
    const defs=[];for(const a of d.traits||[])defs.push({a,unit:null});if(reg)for(const a of [reg].concat(reg.abilities||[]))defs.push({a,unit:null});if(enh)defs.push({a:enh,unit:null});
    for(const ud of d.units)for(const a of ud.abil||[])defs.push({a,unit:ud.n});
    for(const {a,unit} of defs){if(!a||!a.n||!a.t||/^\s*Passive/i.test(a.t))continue;const key=nn+'|'+(unit||'')+'|'+a.n;if(seenK.has(key))continue;
-    const pe=parseEffect(a.text||'');const simple=!pe.deferred&&(pe.status||pe.mortal&&(pe.roll||/^\s*Effect:\s*Inflict|Declare:[^]*Effect:\s*Inflict/i.test(a.text)))||pe.perModel||(pe.heal&&(pe.roll||pe.healSimple));
+    const pe=parseEffect(a.text||'');const simple=!pe.deferred&&(pe.status||pe.mortal&&(pe.roll||/^\s*Effect:\s*Inflict|Declare:[^]*Effect:\s*Inflict/i.test(a.text)))||pe.perModel||(pe.heal&&(pe.roll||pe.healSimple))||pe.ret;
     if(!simple){cov.effSkipped=(cov.effSkipped||0)+1;continue;}
     // condiciones que el sondeo no sabe montar → omitir de forma explícita
-    if(/(Pick|pick) (a|any|each|up to)? ?(friendly|terrain)|another|passed across|in combat with (any|a) friendly|number of|for each model in this unit|leeward|token|disease|destiny|quarry|within the target's|victim|noble|blood tithe|temptation|temple|charge roll/i.test(a.text)&&!pe.perModel&&!pe.heal){cov.effSkipped=(cov.effSkipped||0)+1;continue;}
+    if(/(Pick|pick) (a|any|each|up to)? ?(friendly|terrain)|another|passed across|in combat with (any|a) friendly|number of|for each model in this unit|leeward|token|disease|destiny|quarry|within the target's|victim|noble|blood tithe|temptation|temple|charge roll/i.test(a.text)&&!pe.perModel&&!pe.heal&&!pe.ret){cov.effSkipped=(cov.effSkipped||0)+1;continue;}
     if(pe.heal&&!/friendly unit|this unit|your general/i.test(a.text)){cov.effSkipped++;continue;}
-    if(pe.heal&&/Pick a (visible )?friendly/i.test(a.text))pe.healFriendly=true;
+    if((pe.heal||pe.ret)&&/Pick (a|your) (visible )?friendly/i.test(a.text))pe.healFriendly=true;
     seenK.add(key);
     const cases=[{lab:'condiciones cumplidas',ok:true}];if(pe.range||pe.needCharged||pe.foeCharged||pe.combat)cases.push({lab:'condición NO cumplida',ok:false});
     for(const cs of cases){const L2=loadArmy(nn,i,i);const g=L2.g;g.round=1;g.turn=1;g.active=0;const own=g.units.filter(u=>u.owner===0);
@@ -232,13 +238,14 @@ function abilityEffectOracle(){
      const ag={pickUnits:(gg,o,l,k)=>l.slice(0,Math.max(1,k||1)),pickTarget:(gg,u,l)=>l.find(x=>x===foe)||l[0],choose:(gg,nm,l)=>l[0],decide:()=>true};
      let tot=0,tot2=0,err=null;const sM=JSON.stringify(src.models),fM=JSON.stringify(foe.models),gM=JSON.stringify(gen2.models);
      for(let r=0;r<N;r++){foe.dmg=0;src.models=JSON.parse(sM);foe.models=JSON.parse(fM);gen2.models=JSON.parse(gM);if(gen2===src)src.models=JSON.parse(sM);const dm0=foe.dmg;let before=src.dmg;
-      if(pe.heal){for(const uu of own)uu.dmg=50;}
+      if(pe.heal){for(const uu of own)uu.dmg=50;}if(pe.ret){own.forEach((uu,ix)=>{const c=uu===gen2?{x:15,y:8}:(uu===src?{x:15,y:13.5}:{x:15+8*Math.cos(ix*1.9+3),y:8+7*Math.sin(ix*1.9+3)});uu.n0=12;uu.models=GEO.formation(6,uu.r,c.x,c.y);});}
       try{if(ent.can&&!ent.can(unit?src:undefined))continue;if(unit)ent.run(ag,src);else ent.run(ag);}catch(e){err=e;break;}
-      let x;if(pe.status){x=g.units.some(uu=>(uu.fx||[]).some(f=>f.k===pe.status.k&&(pe.status.v==null||f.v===pe.status.v)&&(f.flag||f.v!=null)))?1:0;for(const uu of g.units)uu.fx=(uu.fx||[]).filter(f=>f.k!==pe.status.k||f.until==='battle');}else x=pe.heal?own.reduce((a,uu)=>a+(50-uu.dmg),0):foe.dmg;tot+=x;tot2+=x*x;}
+      let x;if(pe.status){x=g.units.some(uu=>(uu.fx||[]).some(f=>f.k===pe.status.k&&(pe.status.v==null||f.v===pe.status.v)&&(f.flag||f.v!=null)))?1:0;for(const uu of g.units)uu.fx=(uu.fx||[]).filter(f=>f.k!==pe.status.k||f.until==='battle');}else if(pe.ret)x=own.reduce((a,uu)=>a+(uu.models.length-6),0);else x=pe.heal?own.reduce((a,uu)=>a+(50-uu.dmg),0):foe.dmg;tot+=x;tot2+=x*x;}
      if(process.env.DBGE&&(unit||"")+a.n===process.env.DBGE)console.log("DBG",cs.lab,"inCombat",unit?g.enemiesInCombat(src).length:g.inCombat(gen2),"foe",JSON.stringify(foe.models.slice(0,1)),"src",JSON.stringify(src.models.slice(0,1)),foe.dmg);
+     if(process.env.DBGR&&a.n===process.env.DBGR)console.log("DBG",cs.lab,"can",ent.can&&ent.can(unit?src:undefined),own.map(u=>u.name+":"+u.models.length+"/"+u.n0).join(","),"tot",tot);
      if(err){V("EFECTO",`${nn} ${unit||'(ejército)'} ${a.n}: excepción ${err.message}`);continue;}
      const m=tot/N,se=Math.sqrt(Math.max(1e-9,tot2/N-m*m)/N);
-     let exp;if(!cs.ok)exp=0;else if(pe.status)exp=(pe.roll?pe.roll.p:1);else if(pe.perModel)exp=5*P1D6(pe.perModel)*(pe.roll?pe.roll.p:1);else if(pe.d3eq)exp=(1/3)*(2+3);else if(pe.mortal){exp=(pe.roll?pe.roll.p:1)*mean(pe.mortal);}else exp=(pe.roll?pe.roll.p:1)*mean(pe.heal);
+     let exp;if(!cs.ok)exp=0;else if(pe.status)exp=(pe.roll?pe.roll.p:1);else if(pe.ret)exp=pe.ret.k==='perSlain'?6*P1D6(pe.ret.n):(pe.roll?pe.roll.p:1)*mean(pe.ret.v);else if(pe.perModel)exp=5*P1D6(pe.perModel)*(pe.roll?pe.roll.p:1);else if(pe.d3eq)exp=(1/3)*(2+3);else if(pe.mortal){exp=(pe.roll?pe.roll.p:1)*mean(pe.mortal);}else exp=(pe.roll?pe.roll.p:1)*mean(pe.heal);
      cov.eff=(cov.eff||0)+1;if(Math.abs(m-exp)>5*se+0.03*Math.max(1,exp)+0.03)V('EFECTO',`${nn} ${unit||'(ejército)'} ${a.n} [${cs.lab}]: esperado ${exp.toFixed(3)} obs ${m.toFixed(3)}±${se.toFixed(3)} (${(a.text||'').slice(0,90)})`);}}}}
 }
 
