@@ -365,3 +365,8 @@ Con 0/1/2/3 DPP: ward null/6+/5+/5+ y «ignorar el primer punto de daño de cada
 - Nuevas: Heads Must Roll (3 puntos de diezmo gastados, +1 Perforación melé; con 2 no se puede), Unholy Flames (4+ ⇒ +1 Perforación melé, completamente a ≤16"), Well Provisioned (3+ ⇒ +1 herir solo disparos, unidad no HERO), Choirmaster (+1 Daño solo disparos contra el enemigo visible a ≤6" del general).
 - 8 mutaciones detectadas (gasto 3→2, umbral 3→2, 4+→5+, sin condición de arma/modo/objetivo, 6"→12").
 - No cubierto: Flask of Stonehorn Blood, Blood Rites, Savagery Upon Savagery y las «otras» restantes.
+
+## v071 — Concesión de efectos (5ª parte, +13; total bloque T = 72)
+- Nuevas: Favoured of Khorne (inicio de turno, 2+ ⇒ 1 punto de diezmo), Twisted Mirror (4+ ⇒ −1 salvación, enemigo a ≤9" del general), Darkness of the Soul (3+ ⇒ −D6 control, ≤12"), Sceptre of Domination (5+ ⇒ ataca el último, enemigos en combate con el general), Rousing Oration (5+ por unidad completamente a ≤12" ⇒ +1 hecho noble), Netters (2+ ⇒ −1 impactar, solo INFANTRY en combate), Biovoltaic Barrier (3+ ⇒ −1 Ataques).
+- 11 mutaciones detectadas (umbrales, −1→−2, distancias, D6→D3, filtro INFANTRY). Rousing Oration: caso negativo reforzado para distinguir 12" de 24".
+- Pendiente: Flask of Stonehorn Blood, Blood Rites, Savagery Upon Savagery y el resto de «otras» (movimientos, mortales con estado, fichas, efectos de ronda).
