@@ -285,3 +285,6 @@ Probabilidad real de cargar (2D6 ≥ distancia−0,3") con cargas a 6/8/10 contr
 
 ## Oráculo 3 — INVINCIBLE REDOUBTS y TAKE THE LAND (aos-v049)
 INVINCIBLE REDOUBTS: unidades de 2 modelos colocadas dentro, a caballo y fuera del territorio; Precision Strike (STRIKE-FIRST) y Dissent in the Ranks (STRIKE-LAST) solo con TODOS los modelos wholly en territorio. Mutaciones every→some detectadas (ambas). Nota: el texto de Dissent está truncado en el OCR; el motor usa el territorio de la propia unidad enemiga (incertidumbre abierta). TAKE THE LAND: +1 a herir del underdog solo contra unidades a ≤3" de terreno grande (8 combinaciones underdog/cerca/grande con ataques reales); mutación «cualquier terreno» detectada. Pendiente: RACE FOR THE LOOT, WARD/STRIKE condicionales.
+
+## Oráculo 3 — RACE FOR THE LOOT (aos-v050)
+Cargas reales a una reliquia (necesita 6 y 8): probabilidad 2D6 ≥ distancia−0,3" y distancia final ≤½" de la reliquia. Mutación (reliquia no válida como objetivo de carga) detectada. Pendiente: WARD/STRIKE condicionales (~25 habilidades) y el resto de la lista de «Qué no cubre».
