@@ -1,0 +1,47 @@
+'use strict';
+// Despacho de habilidades manuales (manual/NN.js) al bucle de turno.
+// g.abilities[owner] = [{name,phase,who:'own'|'any'|'enemy',oncePerBattle,oncePerBattleArmy,oncePerTurn,oncePerTurnArmy,oncePerPhase,can(),run(ag)}]
+// g.unitAbilities['<unidad>:<habilidad>'] = {phase,who,oncePerBattle,oncePerBattleArmy,run(ag,u)}
+// Las decisiones opcionales pasan por ag.decide(g,nombre,ctx) (autoaprendizaje); sin agente que decida se usa la habilidad.
+const {Game}=require('./game.js');const P=Game.prototype;
+const tk=g=>g.round*10+g.turn;
+function withDefaults(ag){const x=Object.create(ag);if(!ag.pickUnits)x.pickUnits=(g,o,l,n)=>l.slice(0,Math.max(1,n));if(!ag.pickTarget)x.pickTarget=(g,u,l)=>l[0];return x;}
+P.abilityLog=function(){return this._ab=this._ab||{battle:{},turn:{},phase:{}};};
+P.useAbilities=function(phase,tag){
+ const L=this.abilityLog(),order=[this.active,1-this.active];
+ const phKey=this.round+'.'+this.turn+'.'+phase+(tag||'');
+ for(const o of order){
+  const ag=withDefaults(this.agents[o]);if(!this.abilities||!this.abilities[o])continue;
+  // habilidades de ejército
+  for(const a of this.abilities[o].slice()){
+   if(a.phase!==phase)continue;
+   if(a.who==='own'&&o!==this.active)continue;
+   if(a.who==='enemy'&&o===this.active)continue;
+   const kb=o+':'+a.name,kt=kb+':'+tk(this),kp=kb+':'+phKey+':'+(tag||'');
+   if((a.oncePerBattle||a.oncePerBattleArmy)&&L.battle[kb])continue;
+   if((a.oncePerTurn||a.oncePerTurnArmy)&&L.turn[kt])continue;
+   if(L.phase[kb+':'+phKey])continue; // una vez por fase por defecto
+   if(a.can&&!a.can())continue;
+   if(!a.trait&&ag.decide&&!ag.decide(this,a.name,{phase,owner:o}))continue;
+   const before=this.snapshotKey?this.snapshotKey():null;
+   a.run(ag);
+   L.phase[kb+':'+phKey]=true;if(a.oncePerBattle||a.oncePerBattleArmy)L.battle[kb]=true;if(a.oncePerTurn||a.oncePerTurnArmy)L.turn[kt]=true;
+   this.emit('abilityUsed',{owner:o,name:a.name,phase});this.say(`  ${'J'+(o+1)} usa ${a.name}`);
+  }
+  // habilidades de unidad
+  for(const key of Object.keys(this.unitAbilities||{})){
+   const ua=this.unitAbilities[key];if(ua.phase!==phase)continue;
+   const i=key.indexOf(':'),un=key.slice(0,i);
+   if(ua.who!=='any'&&o!==this.active)continue;
+   for(const u of this.live(o).filter(x=>x.name===un)){
+    const ku=(u.id||u.name)+':'+key,kb=o+':'+key;
+    if(L.phase[ku+':'+phKey])continue;
+    if((ua.oncePerBattle||ua.oncePerBattleArmy)&&L.battle[ua.oncePerBattleArmy?kb:ku])continue;
+    if(ag.decide&&!ag.decide(this,key.slice(i+1),{phase,owner:o,unit:u}))continue;
+    ua.run(ag,u);
+    L.phase[ku+':'+phKey]=true;if(ua.oncePerBattle)L.battle[ku]=true;if(ua.oncePerBattleArmy)L.battle[kb]=true;
+    this.emit('abilityUsed',{owner:o,name:key,phase,unit:u});this.say(`  J${o+1} usa ${key}`);
+   }
+  }
+ }
+};

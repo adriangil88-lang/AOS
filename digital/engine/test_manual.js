@@ -7,5 +7,5 @@ const fa=files.find(f=>f.startsWith(nn)),fb=files[0];
 const d=JSON.parse(fs.readFileSync(path.join(dd,fa)));
 const origGame=Game.prototype.runBattle;
 Game.prototype.runBattle=function(){this.regimentPick=[d.regiment[0].n===undefined?null:d.regiment[0].n,null];this.enhPick=[process.env.ENH||d.enh[0].n,null];
- require('./manual/'+nn+'.js')(this,0);this.regimentPick[0]=process.env.REG||d.regiment[0].n;return origGame.call(this);};
+ this.regimentPick[0]=process.env.REG||d.regiment[0].n;require('./manual/'+nn+'.js')(this,0);return origGame.call(this);};
 const r=S.run(seed,fa,fb,false);console.log(JSON.stringify(r.vp),r.stats.attacks);
