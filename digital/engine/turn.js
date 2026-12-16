@@ -56,7 +56,7 @@ P.shootTargets=function(u){
  const inC=this.inCombat(u);
  return this.live(1-u.owner).filter(e=>{
   const rw=u.weapons.filter(w=>w.k==='ranged');if(!rw.length)return false;
-  if(inC&&!rw.some(w=>this.hasAb(w,'Shoot in Combat')))return false;
+  if(inC&&!rw.some(w=>this.hasAb(w,'Shoot in Combat'))&&!this.fx(u,'shootInCombat',{}).has)return false;if(this.fx(e,'noShootTarget',{}).has)return false;
   if(!this.visible(u,e))return false;
   if(inC&&!this.enemiesInCombat(u).includes(e))return false;
   const maxr=Math.max(...rw.map(w=>parseInt(w.rng)||0));

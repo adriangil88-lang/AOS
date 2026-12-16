@@ -77,3 +77,4 @@ Erratas abril 2026 aplicadas a data/*.json (script tools/apply_errata.py). Pendi
 - manual/10.js (Carrion Retainers) hecho; motor: fx cloak (visibilidad), noRetreatMortal, retreatThenCharge. Siguiente: 11.
 - manual/11.js (Charnel Watch) hecho; motor: turn.js ahora carga abilities.js (returnModels no estaba cargado: corregido), evento chargeRoll(raw), fx chargeKeep, _forceTarget en doFight (desafío). returnModels coloca modelos junto al centroide (TODO: colocación legal ≤1" coherencia). Siguiente: 12.
 - manual/12.js (Saga Axeband) hecho (runas ur-gold: IA elige runa con ag.choose, re-roll Spirit con ag.decide). Siguiente: 13.
+- manual/13.js (Bad Moon Madmob) hecho; motor: fx shootInCombat y noShootTarget en shootTargets. Siguiente: 14.
