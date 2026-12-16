@@ -105,7 +105,7 @@ class Game{
   }
   return pool;}
  dmgVal(att,tgt,w,mode,ctx){let d=this.rng.expr(w.d);if(this.hasAb(w,'Charge (+1 Damage)')&&att.chargedTurn===this.round*10+this.turn)d+=1;{const ds=this.fx(att,'dmgSet',{...ctx,w}).set;if(ds!==null&&ds!==undefined)d=typeof ds==='string'?this.rng.expr(ds):ds;}d+=this.fx(att,'dmg',{...ctx,w}).sum;return Math.max(1,d);}
- cover(att,tgt,mode){return false;}
+
  // aplica pool de daño: wards, asignación, bajas. Devuelve {dealt, slain}
  applyDamage(tgt,pool,src){
   if(pool<=0)return{dealt:0,slain:0};

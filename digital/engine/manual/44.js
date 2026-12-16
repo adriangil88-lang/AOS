@@ -7,7 +7,7 @@ module.exports=function install(g,owner){
  const gen=()=>g.live(owner).find(u=>u.general),tk=()=>g.round*10+g.turn;
  const mine=()=>g.units.filter(u=>u.owner===owner);
  const wh=(u,c,r)=>u.models.every(m=>c.models.some(mm=>Math.hypot(m.x-mm.x,m.y-mm.y)-m.r-mm.r<=r));
- const touching=(u,o)=>u.models.some(m=>Math.max(0,Math.hypot(m.x-o.x,m.y-o.y)-m.r-0.79)<=3);
+ const touching=(u,o)=>u.models.some(m=>Math.max(0,Math.hypot(m.x-o.x,m.y-o.y)-m.r-2)<=0);
  const inB=ms=>ms.every(m=>m.x>=m.r&&m.y>=m.r&&m.x<=g.W-m.r&&m.y<=g.H-m.r);
  // Scions of the Storm — Setup: "Yndrasta and your Annihilators unit are not set up during the deployment phase. Instead, from the third battle round onwards, they can use the following ability:"
  g.on('startRound',()=>{if(g.round!==1)return;for(const u of mine())if(/^Yndrasta/.test(u.name)||u.name==='Annihilators'){u.reserve=true;u.arrival=true;}});

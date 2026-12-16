@@ -7,7 +7,7 @@ module.exports=function install(g,owner){
  const gen=()=>g.live(owner).find(u=>u.general),tk=()=>g.round*10+g.turn;
  const mine=()=>g.units.filter(u=>u.owner===owner);
  const wh=(u,c,r)=>u.models.every(m=>c.models.some(mm=>Math.hypot(m.x-mm.x,m.y-mm.y)-m.r-mm.r<=r));
- const touching=(u,o)=>u.models.some(m=>Math.max(0,Math.hypot(m.x-o.x,m.y-o.y)-m.r-OBJ_R)<=3);
+ const touching=(u,o)=>u.models.some(m=>Math.max(0,Math.hypot(m.x-o.x,m.y-o.y)-m.r-OBJ_R)<=0);
  // Diseased — Passive: "Each time an attack made by a friendly model scores a critical hit, you receive 1 disease point, to a maximum of 7."
  g.on('crit',(gg,{att})=>{if(att.owner===owner)g.disease[owner]=Math.min(7,g.disease[owner]+1);});
  // Nurgle's Embrace — End of Any Turn: "Spend any number of your disease points. For each disease point you spend, pick an enemy unit that is in combat with any of your units and roll a dice. On a 5+, inflict 1 mortal damage on that unit (you can pick the same enemy unit more than once)."

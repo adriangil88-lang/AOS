@@ -21,7 +21,7 @@ function run(seed,fa,fb,verbose){
  const terr=p=>pt=>p===0?pt.y<11:pt.y>11;
  const g=new Game({seed,agents:[heur,heur],map:maps.maps.horizontal,territory:terr,attacker:0,attackerFirst:true,verbose,twist:process.env.TWIST,decks:process.env.DECKS?process.env.DECKS.split('|'):undefined});
  const place=(arm,owner)=>{const y0=owner===0?3:19;arm.units.forEach((u,i)=>{const x=3+ (i*24/Math.max(1,arm.units.length-1||1));g.place(u,Math.min(27,x),y0+(i%2?1.5*(owner?-1:1):0));g.units.push(u);});};
- place(A,0);place(B,1);
+ g.setupTerrain(1);place(A,0);place(B,1);
  const w=g.runBattle();return {w,vp:g.vp,stats:g.stats,A:A.name,B:B.name};}
 if(require.main===module){
  const fa=files[+process.argv[2]||0],fb=files[+process.argv[3]||1];

@@ -7,7 +7,7 @@ module.exports=function install(g,owner){
  const gen=()=>g.live(owner).find(u=>u.general),tk=()=>g.round*10+g.turn;
  const mine=()=>g.units.filter(u=>u.owner===owner);
  const wh=(u,c,r)=>u.models.every(m=>c.models.some(mm=>Math.hypot(m.x-mm.x,m.y-mm.y)-m.r-mm.r<=r));
- const touching=(u,o)=>u.models.some(m=>Math.max(0,Math.hypot(m.x-o.x,m.y-o.y)-m.r-0.79)<=3);
+ const touching=(u,o)=>u.models.some(m=>Math.max(0,Math.hypot(m.x-o.x,m.y-o.y)-m.r-2)<=0);
  const terr=()=>g.cfg&&g.cfg.territory?g.cfg.territory(owner):null;
  const pk=()=>g.round+'.'+g.turn+'.'+g.phase;
  // Eye of the Gods table (PDF LuckyGoat pg38): 1 Snubbed by the Gods: No effect. 2 Ward of Tzeentch: This unit has WARD (6+). 3 Grace of Slaanesh: Add 1 to run rolls for this unit. 4 Blessing of Nurgle: Subtract 1 from wound rolls for attacks that target this unit. 5 Fury of Khorne: Add 1 to the Rend characteristic of this unit's melee weapons. 6 Champion of Chaos: Pick any ability from the table.

@@ -7,7 +7,7 @@ module.exports=function install(g,owner){
  const gen=()=>g.live(owner).find(u=>u.general),tk=()=>g.round*10+g.turn;
  const mine=()=>g.units.filter(u=>u.owner===owner);
  const wh=(u,c,r)=>u.models.every(m=>c.models.some(mm=>Math.hypot(m.x-mm.x,m.y-mm.y)-m.r-mm.r<=r));
- const touching=(u,o)=>u.models.some(m=>Math.max(0,Math.hypot(m.x-o.x,m.y-o.y)-m.r-0.79)<=3);
+ const touching=(u,o)=>u.models.some(m=>Math.max(0,Math.hypot(m.x-o.x,m.y-o.y)-m.r-2)<=0);
  const near=(x,r)=>x?g.live(owner).filter(u=>g.visible(x,u)&&wh(u,x,r)):[];
  const gen0=gen();
  // Vengeance of Azyr — Once Per Turn (Army), End of Any Turn, Declare: "Pick each enemy unit in combat with a friendly SAURUS unit to be the targets." Effect: "Roll a dice for each target. On a 4+, inflict 1 mortal damage on the target."

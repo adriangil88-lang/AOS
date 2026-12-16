@@ -6,7 +6,7 @@ const cards=require('../cards.json');
 const tk=g=>g.round*10+g.turn;
 const DECKS={'Aqshy':/^Twist Aqshy/,'Ghyran':/^Twist Ghyran/,'Ossia':/^Ossia/,'Dolorum':/^Dolorum/,'Shattered Crossroads':/^Shattered/,'Ashen Bastion':/^Ashen/};
 const OBJ_R=2;
-const contest=(u,o)=>u.models.some(m=>Math.max(0,Math.hypot(m.x-o.x,m.y-o.y)-m.r-OBJ_R)<=3);
+const contest=(u,o)=>u.models.some(m=>Math.max(0,Math.hypot(m.x-o.x,m.y-o.y)-m.r-OBJ_R)<=0);
 const rollOff=g=>{let a,b;do{a=g.rng.d6();b=g.rng.d6();}while(a===b);return a>b?0:1;};
 // quién decide: underdog, o ganador de tirada enfrentada si no hay
 const decider=g=>g.underdogP>=0?g.underdogP:rollOff(g);
