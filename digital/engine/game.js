@@ -29,6 +29,7 @@ class Game{
  // ---------- distancias / combate ----------
  visible(A,B,ignoreTerrain){ // línea recta entre modelos; terrenos obscuring bloquean salvo que A tenga FLY... (simplificado a rectángulos)
   for(const a of A.models)for(const b of B.models){let ok=true;if(B.fx&&B.fx.some(f=>f.k==='cloak')&&Math.hypot(a.x-b.x,a.y-b.y)-a.r-b.r>12)continue;if(!ignoreTerrain)for(const T of this.terrain){if(T.obscuring&&G.segHitsRect(a,b,T)&&!A.kw.includes('FLY')){ok=false;break;}}if(ok)return true;}return false;}
+ rerollHook(kind,u,v){for(const f of (this.rerollFns||[])){if(f(kind,u,v))return true;}return false;}
  oaBlocked(att,tgt){if(!this.fx(tgt,'oneAttacker',{}).has)return false;const k=this.round*10+this.turn+'.'+this.phase;return !!(tgt._oa&&tgt._oa.k===k&&tgt._oa.u!==att);}
  inCombatRange(A,B){return G.within(A,B,3);}
  enemiesInCombat(u){return this.live(1-u.owner).filter(e=>this.inCombatRange(u,e)&&this.visible(u,e,true)&&this.visible(e,u,true));}
@@ -76,6 +77,7 @@ class Game{
      let hit=(hr!==1)&&(hr+hmod>=hitNeed||critHit&&hr+hmod>=hitNeed);
      if(hit&&att.fx.some(f=>f.k==='hitOnly6'&&(!f.cond||f.cond(ctx,this)))&&hr!==6)hit=false;
      if(critHit&&hit&&this.emit)this.emit('crit',{att});
+     if(!hit&&this.rerollHook('hit',att)){hr=this.roll(att.owner,'hit');critHit=hr===6;hit=(hr!==1)&&(hr+hmod>=hitNeed);}
      if(!hit&&this.failHook&&this.failHook('hit',att,att,tgt)){hr=6;hit=true;critHit=true;}
      if(critHit&&critMortal){const d=this.dmgVal(att,tgt,w,mode,ctx);pool+=d;continue;}
      if(!hit)continue;
@@ -85,12 +87,14 @@ class Game{
       // WOUND
       let wn;const wneed=parseInt(w.w)||6;const wr=this.roll(att.owner,'wound');let wmod=this.fx(att,'wound',ctx).sum+this.fx(tgt,'wound_against',ctx).sum;wmod=Math.max(-1,Math.min(1,wmod));
       wn=(critHit&&critAW)?true:(wr!==1&&wr+wmod>=wneed);
+      if(!wn&&this.rerollHook('wound',att)){const w2=this.roll(att.owner,'wound');wn=w2!==1&&w2+wmod>=wneed;}
       if(!wn&&this.failHook&&this.failHook('wound',att,att,tgt))wn=true;
       if(!wn)continue;
       // SAVE
       const sr=this.roll(tgt.owner,'save');if(this.emit)this.emit('saveRoll',{unit:tgt,roll:sr,att});let smod=this.fx(tgt,'save',ctx).sum;smod=Math.min(1,smod);if(this.fx(tgt,'ignoreSaveMods',ctx).has)smod=0;if(smod<0&&this.fx(tgt,'ignoreNegSave',ctx).has)smod=0;
       const svNeed=tgt.sv;
       let saved=sr!==1&&(sr+smod-rend>=svNeed);
+      if(!saved&&this.rerollHook('save',tgt)){const s2=this.roll(tgt.owner,'save');saved=s2!==1&&(s2+smod-rend>=svNeed);}
       if(!saved&&this.failHook&&this.failHook('save',tgt,att,tgt))saved=true;
       if(saved)continue;
       pool+=this.dmgVal(att,tgt,w,mode,ctx);
