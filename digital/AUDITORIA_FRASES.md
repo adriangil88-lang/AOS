@@ -185,3 +185,13 @@ Método distinto de `tools/audit.js`: calcula analíticamente (desde spec_01_cor
 - 31 Bone-deep Savagery: «If it can move into combat, it must» — si hay un enemigo alcanzable con 3" de movimiento, el destino se fuerza hacia él.
 - 32 Helm of Tyranny: la limitación «una vez por batalla» es por jugador (antes compartía bandera global).
 - Revisados sin cambios: 21, 23, 26, 27, 28, 33.
+
+## Revisión frase a frase (16-dic, noche III): ejércitos 34–45 (fin de la pasada)
+- 39 Oaths of Darkness: el juramento estaba desconectado del sistema de cartas (los eventos usan `player`, no `owner`). Ahora `cards.js` aparta la carta cumplida (`g.aside[p]`, no cuenta para las 3 cartas de la mano), `commands.js` permite usar su command desde ahí y se descarta al usarlo; el juramento se limpia al inicio del turno siguiente (después de puntuar). Prueba: 114 juramentos, 13–15 cumplidos en 30 partidas.
+- 39 Fell Ritualist: implementado en `drawCards` (roba 1 extra y devuelve 1 al fondo del mazo si el general está en el campo). 66 usos en 30 partidas.
+- 35 Sun Acolytes: «if this unit has no Sun Acolytes, it has a maximum control score of 1» (`ctlMax`).
+- 34/35/38/40/43/44/45: «contesting an objective» usa `objDist` (círculo o rectángulo) en lugar de radio fijo; 43 Stalwart Defenders usa `objOutline` para «wholly within friendly territory».
+- 36 Warpstone Charm y otros efectos sobre enemigos alcanzan a refuerzos enemigos.
+- 41 Skeleton Legion: «Your Combat Phase» (solo propio), antes también en el turno rival.
+- Revisados sin cambios: 37, 38, 40, 42, 44, 45.
+- Pasada completa 03–45 terminada.

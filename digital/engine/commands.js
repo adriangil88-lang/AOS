@@ -64,18 +64,18 @@ P.useCommands=function(win,ctx){
  if(!this.hand)return;
  for(const p of [this.active,1-this.active]){
   const ag=this.agents[p];
-  for(const card of this.hand[p].slice()){
+  for(const card of this.hand[p].concat(this.aside?this.aside[p]:[])){
    const cn=this.commandOf(card,p);const c=cn&&CMD[cn];if(!c)continue;const w=c.w;
    let ok=false;
    if(win.react)ok=w.react===win.react&&(!ctx||!ctx.att||ctx.att.owner!==p||w.react==='charge');
    else if(win.end)ok=!!w.end;
    else if(w.phase===win.phase)ok=w.side==='any'||(w.side==='own'&&p===this.active)||(w.side==='enemy'&&p!==this.active);
    if(!ok)continue;
-   if(!this.hand[p].includes(card))continue;
+   if(!this.hand[p].includes(card)&&!(this.aside&&this.aside[p].includes(card)))continue;
    if(!c.can(this,p,ctx||{}))continue;
    const use=ag.decide?ag.decide(this,'Command '+cn,{card,ctx}):this.rng.next()<0.3;
    if(!use)continue;
-   this.hand[p].splice(this.hand[p].indexOf(card),1);this.discard[p].push(card);
+   if(this.hand[p].includes(card))this.hand[p].splice(this.hand[p].indexOf(card),1);else this.aside[p].splice(this.aside[p].indexOf(card),1);this.discard[p].push(card);
    if(!this.human(p))this.note('auto',{owner:p,name:cn,text:`La IA (J${p+1}) usa el command ${cn} (carta ${card})`});
    this.say(`  J${p+1} usa el command ${cn} (carta ${card})`);this.emit('commandUsed',{player:p,command:cn,card});
    c.run(this,p,ag,ctx||{});

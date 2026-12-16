@@ -16,7 +16,7 @@ const anyIn=(g,u,p)=>u.models.some(m=>g.cfg.territory(p)({x:m.x,y:m.y}));
 // ---- seguimiento por turno ----
 P.initCards=function(cfg){
  if(this._cardsInit)return;this._cardsInit=true;
- this.hand=[[],[]];this.deck=[[],[]];this.discard=[[],[]];this.tt=null;
+ this.hand=[[],[]];this.deck=[[],[]];this.discard=[[],[]];this.aside=[[],[]];this.tt=null;
  const names=(cfg&&cfg.decks)||['Fire and Jade','Fire and Jade'];this.deckFiles=names.map(n=>FILES[n]);if(this.initCommands)this.initCommands();
  for(let p=0;p<2;p++){this.deck[p]=this.deckList(names[p]).slice();for(let i=this.deck[p].length-1;i>0;i--){const j=Math.floor(this.rng.next()*(i+1));[this.deck[p][i],this.deck[p][j]]=[this.deck[p][j],this.deck[p][i]];}}
  this.on('startTurn',()=>{this.updateControl();this.tt={ctrl0:this.objectives.map(o=>o.ctrl),destroyed:[[],[]],fought:[[],[]],slainGen:[false,false],slainT:[0,0],atk:new Map(),killedNear:[[],[]]};});
@@ -31,6 +31,8 @@ P.drawCards=function(){
   const nd=this.round>1&&this.noDraw&&this.noDraw[p]; // Seizing the Initiative: no roba, pero el descarte previo sigue permitido
   if(this.round>1){const ag=this.agents[p];const dis=ag.discardCards?ag.discardCards(this,p,this.hand[p].slice()):[];for(const c of dis){const i=this.hand[p].indexOf(c);if(i>=0){this.hand[p].splice(i,1);this.discard[p].push(c);}}}
   while(!nd&&this.hand[p].length<3&&this.deck[p].length)this.hand[p].push(this.deck[p].shift());
+  // Fell Ritualist (39): «Each time you draw battle tactic cards, if your general is on the battlefield, you can choose to draw 1 additional battle tactic card, then put 1 of your battle tactic cards in your hand back at the bottom of your battle tactic deck.»
+  if(!nd&&this.fellRitualist&&this.fellRitualist[p]&&this.deck[p].length&&this.live(p).some(u=>u.general)){const ag=this.agents[p];if(!ag.decide||ag.decide(this,'Fell Ritualist',{hand:this.hand[p].slice()})){this.hand[p].push(this.deck[p].shift());const back=ag.choose?ag.choose(this,'Fell Ritualist: devolver al fondo del mazo',this.hand[p].slice(),{}):this.hand[p][this.hand[p].length-1];const i=this.hand[p].indexOf(back);const c=this.hand[p].splice(i>=0?i:this.hand[p].length-1,1)[0];this.deck[p].push(c);this.say(`  J${p+1} (Fell Ritualist) roba 1 carta extra y devuelve una al fondo del mazo`);}}
  }
 };
 // ---- condiciones de táctica (al final del turno del jugador p) ----
@@ -67,6 +69,7 @@ P.scoreTactics=function(p){
  for(const c of this.hand[p].slice()){
   if(!this.tacticMet(c,p))continue;
   if(ag.decide&&!ag.decide(this,'Completar táctica '+c,{card:c}))continue;
-  this.hand[p].splice(this.hand[p].indexOf(c),1);this.discard[p].push(c);s++;this.say(`  J${p+1} completa la táctica ${c} (+1 VP)`);this.emit('tacticScored',{player:p,card:c});this.tacticsScored[p]++;
+  this.hand[p].splice(this.hand[p].indexOf(c),1);const oa=this.oath&&this.oath[p];if(oa&&oa.card===c&&oa.turn===this.round*10+this.turn){oa.fulfilled=true;this.aside[p].push(c);this.say(`  J${p+1} cumple su juramento (${c}): la carta queda aparte y aún puede usar su command`);}else this.discard[p].push(c); // Oaths of Darkness (39): un juramento cumplido se aparta en vez de descartarse
+  s++;this.say(`  J${p+1} completa la táctica ${c} (+1 VP)`);this.emit('tacticScored',{player:p,card:c});this.tacticsScored[p]++;
  }
  return s;};

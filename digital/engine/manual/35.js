@@ -7,7 +7,7 @@ module.exports=function install(g,owner){ if(!g._replay)(g._installs=g._installs
  const gen=()=>g.live(owner).find(u=>u.general),tk=()=>g.round*10+g.turn;
  const mine=()=>g.units.filter(u=>u.owner===owner);
  const wh=(u,c,r)=>u.models.every(m=>c.models.some(mm=>Math.hypot(m.x-mm.x,m.y-mm.y)-m.r-mm.r<=r));
- const touching=(u,o)=>u.models.some(m=>Math.max(0,Math.hypot(m.x-o.x,m.y-o.y)-m.r-2)<=0);
+ const touching=(u,o)=>u.models.some(m=>require('../geom.js').objDist(o,m.x,m.y)-m.r<=0); // geometría real del objetivo (círculo o rectángulo)
  const near=(x,r)=>x?g.live(owner).filter(u=>g.visible(x,u)&&wh(u,x,r)):[];
  const gen0=gen();
  // Vengeance of Azyr — Once Per Turn (Army), End of Any Turn, Declare: "Pick each enemy unit in combat with a friendly SAURUS unit to be the targets." Effect: "Roll a dice for each target. On a 4+, inflict 1 mortal damage on the target."
@@ -34,7 +34,7 @@ module.exports=function install(g,owner){ if(!g._replay)(g._installs=g._installs
  // Savage Bellow — Your Hero Phase, Declare: "Pick a visible friendly unit wholly within 12" of this unit to be the target and roll a dice." Effect: "On a 3+, the target's weapons have Crit (2 Hits) for the rest of the turn, including Companion weapons."
  g.unitAbilities['Sunblood Pack:Savage Bellow']={phase:'hero',run(ag,u){const l=near(u,12);if(!l.length)return;const t=ag.pickUnits?ag.pickUnits(g,owner,l,1,'Savage Bellow')[0]:l[0];if(g.rng.d6()>=3)g.addFx(t,{k:'crit2',flag:true,comp:true,until:'turn'});}};
  // Sun Acolytes — Passive: "This unit has a crew of 3 Sun Acolytes that are tokens. Add 1 to this unit's control score for each Sun Acolyte it has. If this unit has no Sun Acolytes, it has a maximum control score of 1. Each time you make an unmodified save roll of 1 for this unit, remove 1 of its Sun Acolytes from the battlefield after the ATTACK ability has been resolved (the damage point is still inflicted)."
- for(const u of mine().filter(x=>x.name==='Spawn of Chotec')){u.tokens.acolytes=3;g.addFx(u,{k:'ctl',v:()=>u.tokens.acolytes,until:'battle'});}
+ for(const u of mine().filter(x=>x.name==='Spawn of Chotec')){u.tokens.acolytes=3;g.addFx(u,{k:'ctl',v:()=>u.tokens.acolytes,until:'battle'});g.addFx(u,{k:'ctlMax',set:1,until:'battle',cond:()=>!u.tokens.acolytes});}
  g.on('saveRoll',(gg,{unit,roll})=>{if(unit.owner===owner&&unit.name==='Spawn of Chotec'&&roll===1&&unit.tokens.acolytes>0)unit.tokens.acolytes--;});
  // Ordered Cohorts — Passive: "Add 1 to save rolls for this unit while it is contesting an objective you control."
  for(const u of mine().filter(x=>x.name==='Saurus Warriors'))g.addFx(u,{k:'save',v:1,until:'battle',cond:()=>g.objectives.some(o=>o.ctrl===owner&&touching(u,o))});

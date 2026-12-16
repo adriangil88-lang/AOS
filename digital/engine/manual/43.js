@@ -7,9 +7,9 @@ module.exports=function install(g,owner){ if(!g._replay)(g._installs=g._installs
  const gen=()=>g.live(owner).find(u=>u.general),tk=()=>g.round*10+g.turn;
  const mine=()=>g.units.filter(u=>u.owner===owner);
  const wh=(u,c,r)=>u.models.every(m=>c.models.some(mm=>Math.hypot(m.x-mm.x,m.y-mm.y)-m.r-mm.r<=r));
- const touching=(u,o)=>u.models.some(m=>Math.max(0,Math.hypot(m.x-o.x,m.y-o.y)-m.r-2)<=0);
+ const touching=(u,o)=>u.models.some(m=>require('../geom.js').objDist(o,m.x,m.y)-m.r<=0); // geometría real del objetivo (círculo o rectángulo)
  // 'wholly within friendly territory' para un objetivo (círculo de 2"): centro y 16 puntos del borde
- const whollyT=(o)=>{if(!g.inTerritory(o,owner))return false;for(let k=0;k<16;k++){const a=k*Math.PI/8;if(!g.inTerritory({x:o.x+2*Math.cos(a),y:o.y+2*Math.sin(a)},owner))return false;}return true;};
+ const whollyT=(o)=>{if(!g.inTerritory(o,owner))return false;for(const q of G.objOutline(o))if(!g.inTerritory(q,owner))return false;return true;};
  const vis=(a,b)=>!g.visible||g.visible(a,b);
  // Shield of Azyr — Once Per Turn, Your Hero Phase, Declare: "Pick a friendly unit." Effect: "Until the start of your next turn, that unit has WARD (5+)."
  let saKey='';A[owner].push({name:'Shield of Azyr',phase:'hero',who:'own',trait:true,can:()=>saKey!==tk()&&g.live(owner).length>0,run(ag){saKey=tk();const l=g.live(owner);const t=ag.pickUnits?ag.pickUnits(g,owner,l,1,'Shield of Azyr')[0]:l[0];g.addFx(t,{k:'ward',v:5,until:'nextturn'});}});

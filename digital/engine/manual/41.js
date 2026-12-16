@@ -31,7 +31,7 @@ module.exports=function install(g,owner){ if(!g._replay)(g._installs=g._installs
  // Skeleton Legion — Your Combat Phase, Effect: "For each slain model from this unit, make a legion roll of D6. For each 6, return 1 slain model to this unit."
  // Grave-sand Shard — Once Per Battle, Reaction: "You declared the 'Skeleton Legion' ability for a unit within 9" of your general" Effect: "Add 1 to each legion roll made for that unit."
  let shard=enh()==='Grave-sand Shard';
- g.unitAbilities['Deathrattle Skeletons:Skeleton Legion']={phase:'combat',who:'any',run(ag,u){const k=u.n0-u.models.length;if(k<=0)return;let add=0;const x=gen();if(shard&&x&&G.unitGap(u,x)<=9&&(!ag.decide||ag.decide(g,'Grave-sand Shard',{u}))){shard=false;add=1;}let r=0;for(let i=0;i<k;i++)if(g.rng.d6()+add>=6)r++;g.returnModels(u,r);}};
+ g.unitAbilities['Deathrattle Skeletons:Skeleton Legion']={phase:'combat',who:'own',run(ag,u){const k=u.n0-u.models.length;if(k<=0)return;let add=0;const x=gen();if(shard&&x&&G.unitGap(u,x)<=9&&(!ag.decide||ag.decide(g,'Grave-sand Shard',{u}))){shard=false;add=1;}let r=0;for(let i=0;i<k;i++)if(g.rng.d6()+add>=6)r++;g.returnModels(u,r);}};
  // Cloud of Bats — Once Per Battle, Your Movement Phase, Effect: "Remove your general from the battlefield and set them up again anywhere on the battlefield more than 6" from all enemy units."
  if(enh()==='Cloud of Bats')A[owner].push({name:'Cloud of Bats',phase:'movement',who:'own',oncePerBattle:true,can:()=>!!gen(),run(ag){const x=gen();const o=x.models.slice();const p=spot(x,x.models.length,6,false);if(!p)return;const n=x.models.length;g.place(x,p.x,p.y);x.models=x.models.slice(0,n);}});
  // Aura of Night — Passive: "Ignore negative modifiers to save rolls for shooting attacks that target your general."

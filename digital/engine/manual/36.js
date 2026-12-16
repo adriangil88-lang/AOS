@@ -23,7 +23,7 @@ module.exports=function install(g,owner){ if(!g._replay)(g._installs=g._installs
  // Skryre Connections — Passive: "Your general's Ratling Pistol has an Attacks characteristic of 2D6 instead of D6."
  if(enh()==='Skryre Connections'&&gen())g.addFx(gen(),{k:'atk',set:'2D6',until:'battle',cond:(cx)=>cx.w&&/Ratling Pistol/.test(cx.w.n)});
  // Warpstone Charm — Passive: "Subtract 1 from save rolls for enemy units in combat with your general."
- if(enh()==='Warpstone Charm')for(const e of foes())g.addFx(e,{k:'save',v:-1,until:'battle',cond:()=>gen()&&g.enemiesInCombat(gen()).includes(e)});
+ if(enh()==='Warpstone Charm'){const wc=(e)=>g.addFx(e,{k:'save',v:-1,until:'battle',cond:()=>gen()&&g.enemiesInCombat(gen()).includes(e)});for(const e of foes())wc(e);g.on('reinforced',(gg,{unit})=>{if(unit.owner!==owner)wc(unit);});}
  // Cloak of Stitched Victories — Passive: "Your general has WARD (5+)."
  if(enh()==='Cloak of Stitched Victories'&&gen())g.addFx(gen(),{k:'ward',v:5,until:'battle'});
  // Cornered Rat — Passive: "While this unit is damaged, add 3 to the Attacks characteristic of its Warpforged Halberd."
