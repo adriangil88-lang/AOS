@@ -10,7 +10,7 @@ function showGame(){$('menu').style.display='none';$('game').style.display='flex
 $('start').onclick=()=>{const m=$('mode').value;const o=gameOpts();
  if(m==='spec'){R=AOS.play(o);showGame();$('sl').style.display='';$('pp').style.display='';$('sl').max=R.frames.length-1;fi=0;playing=true;$('pp').textContent='⏸';H=null;drawFrame(R.frames[0]);tick();return;}
  H={o:{...o,seat:m==='human1'?1:0},answers:[],fast:$('fast').checked};showGame();$('sl').style.display='none';$('pp').style.display='none';R=null;step();};
-$('back').onclick=()=>{clearTimeout(timer);H=null;hidePop();$('hint').style.display='none';$('game').style.display='none';$('menu').style.display='flex';};
+$('back').onclick=()=>{clearTimeout(timer);H=null;setTimeout(()=>refreshCont(),0);hidePop();$('hint').style.display='none';$('game').style.display='none';$('menu').style.display='flex';};
 $('pp').onclick=()=>{playing=!playing;$('pp').textContent=playing?'⏸':'▶';if(playing)tick();};
 $('sl').oninput=e=>{fi=+e.target.value;drawFrame(R.frames[fi]);};
 function tick(){clearTimeout(timer);if(!playing||!R)return;if(fi<R.frames.length-1){fi++;$('sl').value=fi;drawFrame(R.frames[fi]);timer=setTimeout(tick,450);}else{playing=false;$('pp').textContent='▶';}}
@@ -37,11 +37,13 @@ const pop=$('pop'),hd=pop.querySelector('.hd'),bd=pop.querySelector('.bd');
  hd.addEventListener('pointerup',()=>{dr=false;});})();
 function showPop(title,html){hd.textContent='⠿ '+title;bd.innerHTML=html;pop.style.display='block';}
 function hidePop(){pop.style.display='none';}
-const answer=a=>{hidePop();H.answers.push(a);setTimeout(step,10);};
+const SAVE='aos_save_v1';
+const save=()=>{try{localStorage.setItem(SAVE,JSON.stringify({o:H.o,answers:H.answers,fast:H.fast}));}catch(e){}};
+const answer=a=>{hidePop();H.answers.push(a);save();setTimeout(step,10);};
 const esc=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
 // ---------- bucle humano ----------
 function step(){if(!H)return;let r;try{r=AOS.playHuman(H.o,H.answers);}catch(e){showPop('Error',`<p>${esc(e.message)}</p><button class="o go" id="eb">Volver</button>`);$('eb').onclick=()=>$('back').click();console.error(e);return;}
- if(r.done){R={frames:r.frames,log:r.log};const w=r.vp;showPop('Fin de la partida',`<p>PV ${w[0]}–${w[1]}. ${r.winner===H.o.seat?'¡Has ganado!':r.winner===-1||r.winner==null?'Empate':'Gana la IA.'}</p><button class="o go" id="eb">Volver al menú</button>`);$('eb').onclick=()=>$('back').click();setLog(r.log);if(r.frames.length)drawFrame(r.frames[r.frames.length-1]);return;}
+ if(r.done){try{localStorage.removeItem(SAVE);}catch(e){}refreshCont();R={frames:r.frames,log:r.log};const w=r.vp;showPop('Fin de la partida',`<p>PV ${w[0]}–${w[1]}. ${r.winner===H.o.seat?'¡Has ganado!':r.winner===-1||r.winner==null?'Empate':'Gana la IA.'}</p><button class="o go" id="eb">Volver al menú</button>`);$('eb').onclick=()=>$('back').click();setLog(r.log);if(r.frames.length)drawFrame(r.frames[r.frames.length-1]);return;}
  cur=r;const d=r.need;const f=r.snap;f.seat=H.o.seat;setLog(r.log);
  const hl=[];const ov0={seat:H.o.seat};
  if(d.unit&&d.unit.id)ov0.hl=d.unit.id;
@@ -78,3 +80,7 @@ if('serviceWorker' in navigator){const had=!!navigator.serviceWorker.controller;
  navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had)$('updBar').style.display='flex';});
  $('updGo').onclick=()=>location.reload();$('updX').onclick=()=>$('updBar').style.display='none';}
 fetch('sw.js',{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/V\s*=\s*'([^']+)'/);if(m)$('ver').textContent=m[1];}).catch(()=>{});
+
+function refreshCont(){let sv=null;try{sv=JSON.parse(localStorage.getItem(SAVE));}catch(e){}$('cont').style.display=sv?'block':'none';if(sv)$('cont').textContent=`↩ Continuar partida guardada (${sv.answers.length} decisiones)`;}
+$('cont').onclick=()=>{let sv=null;try{sv=JSON.parse(localStorage.getItem(SAVE));}catch(e){}if(!sv)return;H={o:sv.o,answers:sv.answers,fast:sv.fast};showGame();$('sl').style.display='none';$('pp').style.display='none';R=null;step();};
+refreshCont();
