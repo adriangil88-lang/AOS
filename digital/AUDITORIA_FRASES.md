@@ -331,3 +331,8 @@ Con 0/1/2/3 DPP: ward null/6+/5+/5+ y «ignorar el primer punto de daño de cada
 ## v063 — Curación (4ª parte)
 - Oráculo: Blubbergrub (D6 a Ironblaster/Mournfang a ≤3" del general; caso a 4,5" sin efecto) y Ley Lines (1 a unidades a ≤3" de terreno; caso a 4,5" sin efecto). Mutaciones detectadas (D6→D3, 3"→6", +1→+2).
 - Pendiente: Reknit Construct (orden), Banner of the Reforged, Verdurous Harmony (conjuro), Delusion of the Great Feast; ward/strike activas, modificadores, «otras».
+
+## v064 — Curación (5ª parte)
+- Oráculo: Banner of the Reforged (cura D3 a unidad completamente a ≤12"; caso fuera sin efecto). Mutaciones detectadas (D3→D6, 12"→24"). El bono de control +3 hasta el siguiente turno NO se verifica (efecto acumulativo en la sonda).
+- Auditoría 20 partidas semilla 7021: sin violaciones de invariantes.
+- Pendiente: Reknit Construct (orden), Verdurous Harmony (conjuro), Delusion of the Great Feast; ward/strike activas, modificadores, «otras».
