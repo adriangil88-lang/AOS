@@ -1,0 +1,28 @@
+{"page":12,"faction":"Fyreslayers","name":"Saga Axeband","source":"LuckyGoat Cheat Sheets 16-mar-2026 pg12",
+"traits":[
+{"n":"Awaken the Runes","t":"Once Per Battle Round, Start of Your Turn","text":"Declare: Pick 1 of the ur-gold runes on the right, then make an activation roll of D6. Each ur-gold rune can only be activated once per battle. Effect: On a 1-5, the rune's standard effect applies. On a 6, the rune's enhanced effect applies as well. The effects last until the start of your next turn."},
+{"n":"Rune of Fury","t":"Ur-gold rune","text":"Standard: Add 1 to hit rolls for combat attacks made by friendly units. Enhanced: In addition, add 1 to the Attacks characteristic of your units' melee weapons."},
+{"n":"Rune of Searing Heat","t":"Ur-gold rune","text":"Standard: Add 1 to the Rend characteristic of your units' melee weapons. Enhanced: In addition, add 1 to the Damage characteristic of your units' melee weapons."},
+{"n":"Rune of Fiery Determination","t":"Ur-gold rune","text":"Standard: Your units have WARD (5+). Enhanced: In addition, add 1 to save rolls for friendly units."},
+{"n":"Rune of Relentless Zeal","t":"Ur-gold rune","text":"Standard: Add 2\" to the Move characteristic of your units. Enhanced: In addition, add 2 to charge rolls for your units."}],
+"regiment":[
+{"n":"Magmic Tunnels","t":"Once Per Battle, Start of the First Battle Round","text":"Effect: Pick up to 2 friendly units. Remove them from the battlefield and set them up again anywhere on the battlefield more than 6\" from all enemy units."},
+{"n":"Fyresteel Throwing Axes","t":"Once Per Turn (Army), Your Shooting Phase","text":"Declare: Pick any number of friendly units that are not in combat and are within 10\" of any enemy units. Effect: For each of those units, pick a visible enemy unit within 10\" of it and roll a dice. On a 4+, inflict D3 mortal damage on that enemy unit."}],
+"enh":[
+{"n":"Too Stubborn to Die","t":"Start of Any Turn","text":"Effect: Heal (D3) your general."},
+{"n":"Spirit of Grimnir","t":"Passive","text":"Effect: You can re-roll activation rolls you make for the 'Ur-gold Runes' ability (see Battle Traits)."},
+{"n":"Horn of Grimnir","t":"Your Hero Phase","text":"Declare: Pick your general to use this ability if they are not in combat. Effect: Roll a dice for each friendly unit on the battlefield that has any slain models. On a 3+, you can return 1 slain model to that unit."},
+{"n":"Powerful Presence","t":"Passive","text":"Effect: Add 3 to your general's control score."}],
+"units":[
+{"n":"Battlesmith","general":true,"models":1,"mv":4,"hp":5,"sv":"5+","ctl":5,"ward":"6+","kw":["HERO","INFANTRY"],
+ "weapons":[{"n":"Ancestral Battle-axe","k":"melee","a":"5","h":"3+","w":"3+","r":"1","d":"2","ab":"-"}],
+ "abil":[{"n":"Icon of Grimnir","t":"Passive","text":"Effect: Add 1 to save rolls for friendly units while they are wholly within 12\" of this unit."},
+ {"n":"Plant the Icon","t":"Once Per Battle, Any Hero Phase","text":"Effect: For the rest of the turn, friendly units have WARD (5+) while they are wholly within 12\" of this unit."}]},
+{"n":"Hearthguard Berzerkers","models":5,"mv":4,"hp":2,"sv":"6+","ctl":1,"ward":"6+","kw":["INFANTRY"],
+ "weapons":[{"n":"Flamestrike Poleaxe","k":"melee","a":"2","h":"3+","w":"3+","r":"1","d":"2","ab":"Crit (Mortal)"}],
+ "abil":[{"n":"Duty Unto Death","t":"Passive","text":"Effect: While your general is wholly within this unit's combat range, both this unit and your general have WARD (5+)."}]},
+{"n":"Vulkite Berzerkers","models":5,"count_units":4,"mv":4,"hp":2,"sv":"6+","ctl":1,"ward":"6+","kw":["INFANTRY"],
+ "weapons":[{"n":"Fyresteel Handaxes","k":"melee","a":"2","h":"4+","w":"3+","r":"1","d":"1","ab":"Anti-charge (+1 Rend)"}],
+ "abil":[{"n":"Whirlwind of Destruction","t":"Passive","text":"Effect: Add 1 to the Attacks characteristic of this unit's melee weapons if it charged in the same turn."}],
+ "nota":"El PDF indica '5x | 5x | 5x | 5x' (cuatro unidades de 5); confirmar con el mod."}
+]}

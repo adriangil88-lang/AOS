@@ -10,3 +10,12 @@ Hecho: spec_02_spearhead (págs 45-59 leídas salvo mapas de despliegue (imagen)
 Hecho: spec_02_spearhead.md, spec_03_faq_core_abril2026.md (reglas generales). PENDIENTE errata de ejército de abril 2026 (en spec_03_errata_abril2026_fuente.txt, aplicar al cargar datos de cada ejército). Siguiente: glosario c60-c65 -> spec_04_glosario.md; cartas twist/tactic (mod); luego datos de unidades.
 Hecho: cartas_fire_and_jade.md (OCR, falta verificar 2 frases visualmente: BLOODMARKED y MOUNT THE ATTACK). Siguiente: deployment maps (imagen p-50/51 del libro), luego datos de unidades (cartas de ejército) -> units.json
 Hecho: cartas_twists_resto.md, cartas_sand_and_bone.md, cartas_city_of_ash.md (OCR; verificación visual pendiente en frases marcadas). Siguiente: mapas de despliegue (libro p.54-55) y datos de unidades de los 55 ejércitos (buscar warscroll cards en mod.bin: Decks/Cards/Custom_Tile) -> units.json
+Datos de unidades: transcribiendo páginas 3..45 del PDF LuckyGoat (imágenes /home/claude/work/cs/pg-NN.png a 170dpi) a digital/data/NN_*.json. Hechas: 03,04. (page 2 = índice: 3 Gore Pilgrims,4 Fangs,5 Castelite,6 Fusil,7 Heartflayers,8 Fluxblade,9 Tzaangor,10 Carrion,11 Charnel,12 Saga Axeband,13 Madmob,14 Snarlpack,15 Lurid Dream,16 Helforge,17 Akhelian,18 Soulraid,19 Grundstok,20 Skyhammer,21 Glittering,22 Hurakan,23 Bleak Host,24 Bubonic,25 Shacklehorde,26 Slasher,27 Scrapglutt,28 Tyrant's Bellow,29 Ironjawz,30 Swampskulka,31 Kavalos,32 Mortisan,33 Tithe-Reaper,34 Starscale,35 Sunblooded,36 Gnawfeast,37 Warpspark,38 Bloodwind,39 Darkoath,40 Wallsmasher,41 Bloodcrave,42 Deathrattle,43 Vigilant,44 Yndrasta,45 Bitterbark). Reglas: aplicar errata abril 2026 después.
+Hechas: 03,04,05,06
+Hechas: 03-07
+Hechas: 03-08
+Hechas: 03-09
+Hechas: 03-10
+Hechas: 03-11
+Hechas: 03-12
+Hechas: 03-13

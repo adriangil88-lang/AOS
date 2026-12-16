@@ -1,0 +1,27 @@
+{"page":13,"faction":"Gloomspite Gitz","name":"Bad Moon Madmob","source":"LuckyGoat Cheat Sheets 16-mar-2026 pg13 (errata abril 2026 pendiente: Bad Moon Madmob)",
+"traits":[
+{"n":"Under the Light of the Bad Moon","t":"Once Per Battle, Start of the First Battle Round","text":"Declare: Pick a territory (either friendly territory or enemy territory) to be under the Light of the Bad Moon. If both players can use this ability, the players roll off and the winner picks a territory to be under the Light of the Bad Moon. The territory picked remains under the Light of the Bad Moon in the first and second battle rounds. In the third and fourth battle rounds, the other territory is under the Light of the Bad Moon. Effect: While a friendly unit is wholly within the territory that is under the Light of the Bad Moon, the appropriate effect below applies to it: • Frothing Zealots: If the unit is a Moonclan Stabbas unit, add 3 to its control score. • Lunar Squigs: If the unit is a Squig Hoppers unit, no mortal damage is inflicted on it when it uses RETREAT abilities. • Moonlit Hide: If the unit is a Rockgut Troggoths unit, add 1 to save rolls for it."},
+{"n":"Squigalanche","t":"Your Movement Phase","text":"One of your units of Squig Hoppers is not set up during the deployment phase. Instead, from the third battle round onwards, they can use this ability. Effect: Set up this unit wholly within your territory, wholly within 3\" of a battlefield edge and more than 6\" from all enemy units."}],
+"regiment":[
+{"n":"The Lunatic Hordes","t":"Your Hero Phase","text":"Declare: Pick a friendly Moonclan Stabbas unit to use this ability. Effect: You can return up to D3 slain models to that unit."},
+{"n":"The Hand of Gork","kw":["CORE"],"t":"Once Per Battle (Army), Your Movement Phase","text":"Declare: Pick a friendly unit that is not in combat to use this ability. Effect: Remove that unit from the battlefield and set it up again more than 9\" from all enemy units."}],
+"enh":[
+{"n":"Fight Another Day","t":"End of Any Turn","text":"Declare: Pick your general to use this ability if they used a FIGHT ability this turn. Effect: Your general can make a 2D6\" move but cannot end that move in combat."},
+{"n":"The Clammy Cowl","t":"Passive","text":"Effect: Subtract 1 from hit rolls for attacks that target your general."},
+{"n":"Hallucinogenic Fungus Brew","t":"Passive","text":"Effect: Your general has WARD (4+) in the first battle round, WARD (5+) in the second battle round, and WARD (6+) in the third and fourth battle rounds."},
+{"n":"Nightshade Mushroom","t":"Once Per Battle, Enemy Movement Phase","text":"Declare: Pick a friendly unit within your general's combat range. Effect: That unit cannot be targeted by shooting attacks in the next shooting phase."}],
+"units":[
+{"n":"Loonboss","general":true,"models":1,"mv":5,"hp":5,"sv":"4+","ctl":2,"ward":"6+","kw":["HERO","INFANTRY"],
+ "weapons":[{"n":"Moon-slicer","k":"melee","a":"5","h":"4+","w":"4+","r":"1","d":"D3","ab":"-"}],
+ "abil":[{"n":"I'm da Boss","t":"Your Hero Phase","text":"Declare: Pick a friendly Moonclan Stabbas unit wholly within 12\" of this unit to be the target. Effect: Pick 1: • Beckon the Loonatic Hordes: If the target unit is not in combat, you can return D6 slain models to it. • Stab 'Em Good!: Add 1 to hit rolls for attacks made by the target unit until the start of your next turn."}]},
+{"n":"Squig Hoppers","models":5,"count_units":2,"mv":"D6+8","hp":2,"sv":"6+","ctl":1,"kw":["CAVALRY","FLY"],
+ "weapons":[{"n":"Slitta","k":"melee","a":"2","h":"4+","w":"5+","r":"-","d":"1","ab":"-"},{"n":"Squig's Fang-filled Gob","k":"melee","a":"3","h":"4+","w":"3+","r":"1","d":"1","ab":"Companion"}],
+ "abil":[{"n":"Boing! Boing! Boing!","t":"Any Movement Phase","text":"Declare: Pick an enemy unit that any models in this unit passed across this phase to be the target, then roll a dice for each model in this unit that did so. Effect: For each 4+, inflict 1 mortal damage on the target."}],
+ "nota":"Move = D6+8\" (se tira al mover; verificar regla de Move variable en spec_01)"},
+{"n":"Rockgut Troggoths","models":3,"mv":6,"hp":5,"sv":"4+","ctl":2,"ward":"5+","kw":["INFANTRY"],
+ "weapons":[{"n":"Throwin' Boulders","k":"ranged","rng":"10\"","a":"1","h":"5+","w":"2+","r":"2","d":"D3","ab":"-"},{"n":"Massive Stone Maul","k":"melee","a":"2","h":"4+","w":"2+","r":"2","d":"3","ab":"-"}],
+ "abil":[{"n":"Regeneration","t":"Start of Any Turn","text":"Effect: Heal (D3) this unit."}]},
+{"n":"Moonclan Stabbas","models":10,"count_units":2,"reinforcement":true,"mv":5,"hp":1,"sv":"5+","ctl":1,"kw":["INFANTRY","REINFORCEMENTS"],
+ "weapons":[{"n":"Stabba","k":"melee","a":"2","h":"4+","w":"5+","r":"-","d":"1","ab":"-"}],
+ "abil":[{"n":"Netters","t":"Any Combat Phase","text":"Declare: Pick an enemy INFANTRY unit in combat with this unit to be the target. Effect: Roll a dice. On a 2+, subtract 1 from hit rolls for attacks made by the target unit this phase."}]}
+]}

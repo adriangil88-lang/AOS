@@ -1,0 +1,27 @@
+{"page":10,"faction":"Flesh-Eater Courts","name":"Carrion Retainers","source":"LuckyGoat Cheat Sheets 16-mar-2026 pg10",
+"traits":[
+{"n":"Noble Deeds","t":"Passive","text":"Effect: Each time a friendly HERO uses a FIGHT ability, after its attacks have been resolved, give that HERO a number of noble deeds points equal to the number of damage points allocated by that ability. Each HERO can have a maximum of 6 noble deeds points at any time."},
+{"n":"Feeding Frenzy","t":"Passive","text":"Effect: Add 1 to the Attacks characteristic of melee weapons used by friendly units while they are wholly within 12\" of any friendly HEROES that have 6 noble deeds points."},
+{"n":"Summon Loyal Subjects","t":"Your Movement Phase","text":"Declare: Pick a friendly HERO with any noble deeds points to use this ability. Effect: Spend any number of that HERO's noble deeds points as follows: • Spend 1 point to return 1 model to a friendly Cryptguard unit within 9\". • Spend 2 points to return 1 model to a friendly Morbheg Knights unit within 9\"."}],
+"regiment":[
+{"n":"Crusading Army","t":"Passive","text":"Effect: Add 1 to run rolls and charge rolls for friendly units."},
+{"n":"Defenders of the Realm","t":"Passive","text":"Effect: Add 1 to save rolls for friendly units that are contesting an objective you control."}],
+"enh":[
+{"n":"Ulguan Cloak","t":"Passive","text":"Effect: Your general is not visible to enemy models that are more than 12\" away from them."},
+{"n":"Blood-river Chalice","t":"Once Per Battle, Your Hero Phase","text":"Effect: Heal (2D3) your general."},
+{"n":"Rousing Oration","t":"Your Hero Phase","text":"Effect: Roll a dice for each friendly unit wholly within 12\" of your general. Do not roll a dice for your general. For each 5+, give 1 noble deeds point to your general."},
+{"n":"Crimson Victuals","t":"Your Hero Phase","text":"Declare: Pick a visible enemy unit within 18\" of your general to be the target, then make a casting roll of 2D6. Effect: On a 6+, inflict D3 mortal damage on the target. Then, if your Cryptguard unit is within 6\" of the target, you can return 1 slain model to your Cryptguard unit for each damage point allocated by this ability."}],
+"units":[
+{"n":"Abhorrant Archregent","general":true,"models":1,"mv":6,"hp":6,"sv":"5+","ctl":2,"ward":"6+","kw":["HERO","INFANTRY"],
+ "weapons":[{"n":"Gory Talons and Fangs","k":"melee","a":"5","h":"3+","w":"3+","r":"1","d":"2","ab":"-"}],
+ "abil":[{"n":"Deranged Transformation","t":"Your Hero Phase","text":"Declare: Pick a visible friendly unit wholly within 18\" of this unit to be the target, then make a casting roll of 2D6. Effect: On a 6+, until the start of your next turn, add 2\" to the target's Move characteristic and add 1 to wound rolls for its attacks."}]},
+{"n":"Cryptguard","models":10,"reinforcement":true,"mv":6,"hp":1,"sv":"6+","ctl":1,"ward":"5+","kw":["INFANTRY","REINFORCEMENTS"],
+ "weapons":[{"n":"Cursed Weapon","k":"melee","a":"3","h":"4+","w":"4+","r":"1","d":"1","ab":"-"}],
+ "abil":[{"n":"Royal Bodyguard","t":"Passive","text":"Effect: Add 1 to ward rolls for friendly HEROES that are wholly within this unit's combat range."}]},
+{"n":"Morbheg Knights","models":3,"mv":12,"hp":4,"sv":"4+","ctl":1,"ward":"6+","kw":["CAVALRY","FLY"],
+ "weapons":[{"n":"Grisly Lance","k":"melee","a":"2","h":"3+","w":"4+","r":"1","d":"1","ab":"Charge (+1 Damage)"},{"n":"Nightshrieker's Claws and Teeth","k":"melee","a":"3","h":"4+","w":"3+","r":"1","d":"2","ab":"Companion"}],
+ "abil":[{"n":"Predator's Pounce","t":"Passive","text":"Effect: This unit can use CHARGE abilities even if it used a RETREAT ability in the same turn. In addition, no mortal damage is inflicted on this unit when it uses RETREAT abilities."}]},
+{"n":"Varghulf Courtier","models":1,"mv":10,"hp":8,"sv":"5+","ctl":2,"ward":"6+","kw":["HERO","INFANTRY"],
+ "weapons":[{"n":"Immense Claws","k":"melee","a":"7","h":"4+","w":"3+","r":"1","d":"2","ab":"-"},{"n":"Dagger-like Fangs","k":"melee","a":"1","h":"3+","w":"2+","r":"2","d":"3","ab":"-"}],
+ "abil":[{"n":"Victory Feast","t":"End of Any Turn","text":"Effect: If any models were slain by this unit this turn, Heal (D6) this unit, and this unit can immediately use the 'Retreat' ability without any mortal damage being inflicted on it."}]}
+]}

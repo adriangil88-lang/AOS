@@ -1,0 +1,27 @@
+{"page":9,"faction":"Disciples of Tzeentch","name":"Tzaangor Warflock","source":"LuckyGoat Cheat Sheets 16-mar-2026 pg9",
+"traits":[
+{"n":"Predict the Future","t":"Your Hero Phase","text":"Effect: You can look at up to 3 cards from the top of your battle tactic deck without adding them to your hand. Then, in any order, return each card face down to either the top or the bottom of your battle tactic deck."},
+{"n":"Cheat Destiny","t":"Reaction: You used a command on a battle tactic card","text":"Effect: Instead of discarding that card, return it face down to the bottom of your battle tactic deck."},
+{"n":"Fated Arrival","t":"Your Movement Phase","text":"Your Tzaangor Enlightened unit is not set up during the deployment phase. Instead, from the second battle round onwards, it can use this ability. Effect: Set up this unit wholly within friendly territory, within 1\" of a battlefield edge and more than 6\" from all enemy units."}],
+"regiment":[
+{"n":"Constant Flux","t":"Passive","text":"Effect: Subtract 1 from the Rend characteristic of weapons used for attacks that target friendly units while you are the underdog."},
+{"n":"Arcane Ritualists","t":"Passive","text":"Effect: Add 1 to casting rolls for your general while they are wholly within 6\" of another friendly unit."}],
+"enh":[
+{"n":"Predicted Strike","t":"Once Per Battle, Enemy Movement Phase","text":"Declare: Pick a visible friendly unit wholly within 12\" of your general and that is not in combat to be the target. Effect: The target can move D6\". It cannot move through the combat ranges of enemy units or end that move in combat."},
+{"n":"Fold Reality","t":"Your Hero Phase","text":"Declare: Pick a visible friendly unit wholly within 12\" of your general to be the target, then make a casting roll of 2D6. Effect: On a 6+, remove the target from the battlefield and set it up again wholly within 12\" of your general and more than 6\" from all enemy units."},
+{"n":"Infernal Gateway","t":"Your Hero Phase","text":"Declare: Pick a visible enemy unit within 18\" of your general to be the target, then make a casting roll of 2D6. Effect: On a 5+, roll either 3 dice or a number of dice equal to the number of battle tactic cards you have discarded this battle. For each 4+, inflict 1 mortal damage on the target."},
+{"n":"Mutagenic Sorcery","t":"End of Any Turn","text":"Declare: Pick a visible enemy unit within 12\" of your general to be the enemy target. Then, pick a friendly Tzaangors unit in combat with the enemy target to be the friendly target. Effect: Roll a D3. On a 2+: • Inflict an amount of mortal damage on the enemy target equal to the roll. • You can return 1 slain model to the friendly target."}],
+"units":[
+{"n":"Tzaangor Shaman","general":true,"models":1,"mv":14,"hp":6,"sv":"5+","ctl":2,"kw":["HERO","WIZARD","CAVALRY","FLY"],
+ "weapons":[{"n":"Staff of Change and Ritual Dagger","k":"melee","a":"3","h":"4+","w":"3+","r":"1","d":"D3","ab":"-"},{"n":"Disc's Teeth and Horns","k":"melee","a":"2","h":"4+","w":"3+","r":"1","d":"D3","ab":"Companion"}],
+ "abil":[{"n":"Mutative Aura","t":"Your Hero Phase","text":"Declare: Pick a visible enemy unit within 18\" of this unit to be the target, then make a casting roll of 2D6. Effect: On a 7+, until the start of your next turn, each time an unmodified hit roll for a combat attack made by the target is 1, inflict 1 mortal damage on the target after the FIGHT ability has been resolved."}]},
+{"n":"Tzaangor Enlightened","models":3,"fated_arrival":true,"mv":14,"hp":4,"sv":"4+","ctl":1,"kw":["CAVALRY","FLY"],
+ "weapons":[{"n":"Tzeentchian Spear and Vicious Beak","k":"melee","a":"3","h":"4+","w":"3+","r":"1","d":"2","ab":"-"},{"n":"Disc's Teeth and Horns","k":"melee","a":"2","h":"4+","w":"3+","r":"1","d":"D3","ab":"Companion"}],
+ "abil":[{"n":"Deliver on Fate","t":"Passive","text":"Effect: Add 1 to charge rolls for this unit while you are the underdog."}]},
+{"n":"Tzaangor Skyfires","models":3,"mv":14,"hp":4,"sv":"4+","ctl":1,"kw":["CAVALRY","FLY"],
+ "weapons":[{"n":"Arrow of Fate","k":"ranged","rng":"18\"","a":"2","h":"4+","w":"3+","r":"1","d":"2","ab":"-"},{"n":"Bow Stave and Vicious Beak","k":"melee","a":"1","h":"4+","w":"3+","r":"-","d":"1","ab":"-"},{"n":"Disc's Teeth and Horns","k":"melee","a":"2","h":"4+","w":"3+","r":"1","d":"D3","ab":"Companion"}],
+ "abil":[{"n":"Destined Quarry","t":"Your Shooting Phase","text":"Declare: Pick an enemy unit that had any damage points allocated to it this phase by this unit's shooting attacks to be the target. Effect: Add 1 to hit rolls for combat attacks made by friendly units that target that enemy unit for the rest of the turn."}]},
+{"n":"Tzaangors","models":10,"mv":6,"hp":2,"sv":"5+","ctl":1,"kw":["INFANTRY"],
+ "weapons":[{"n":"Savage Blades and Vicious Beak","k":"melee","a":"3","h":"4+","w":"3+","r":"1","d":"1","ab":"-"}],
+ "abil":[{"n":"Eldritch Raiders","t":"Passive","text":"Effect: Add 1 to wound rolls for this unit's attacks while it is wholly within enemy territory."}]}
+]}

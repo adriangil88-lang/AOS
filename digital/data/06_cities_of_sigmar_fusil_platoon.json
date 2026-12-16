@@ -1,0 +1,26 @@
+{"page":6,"faction":"Cities of Sigmar","name":"Fusil-Platoon","source":"LuckyGoat Cheat Sheets 16-mar-2026 pg6 (errata abril 2026 pendiente de aplicar)",
+"traits":[{"n":"Fortify Position","t":"Passive","text":"Effect: Subtract 1 from the Rend characteristic of weapons used for attacks that target friendly Castelite units if they did not use a MOVE ability in the same turn."}],
+"regiment":[
+{"n":"Well Provisioned","t":"Once Per Battle (Army), Your Shooting Phase","text":"Declare: Pick a friendly non-HERO unit to be the target. Effect: Add 1 to wound rolls for that unit's shooting attacks for the rest of the phase."},
+{"n":"Respected Leader","t":"Once Per Battle, Deployment Phase","text":"Effect: Friendly Wildercorps Hunters units gain the REINFORCEMENTS keyword."}],
+"enh":[
+{"n":"Adept Tactician","t":"Once Per Battle, Your Movement Phase","text":"Declare: Pick 2 friendly Freeguild Fusiliers units that have been destroyed and have not already been replaced. Effect: Set up a single replacement Freeguild Fusiliers unit with 10 models more than 6\" from all enemy units. That unit cannot be replaced and does not have a Blackpowder Squire token."},
+{"n":"Shield Bash","t":"Once Per Turn, Your Movement Phase","text":"Declare: Pick an enemy INFANTRY, WAR MACHINE or CAVALRY unit in combat with your general to be the target. Effect: Roll a dice. On a 3+, the target must immediately use the 'Retreat' ability as if it were the enemy movement phase."},
+{"n":"Brace!","t":"Passive","text":"Effect: Your general has WARD (6+)."},
+{"n":"Point-Blank Volley","t":"Once Per Turn, Enemy Combat Phase","text":"Declare: Pick an enemy unit in combat with your general to be the target. Effect: Roll a D3. On a 2+, inflict an amount of mortal damage on the target equal to the roll."}],
+"units":[
+{"n":"Fusil-Major on Ogor War Hulk","general":true,"models":1,"mv":5,"hp":8,"sv":"3+","ctl":2,"kw":["HERO","INFANTRY","CASTELITE"],
+ "weapons":[{"n":"Long-Fusil","k":"ranged","rng":"24\"","a":"3","h":"3+","w":"3+","r":"1","d":"2","ab":"-"},{"n":"Warhulk's Mace","k":"melee","a":"4","h":"4+","w":"2+","r":"2","d":"2","ab":"-"}],
+ "abil":[{"n":"Mark Targets","t":"Your Shooting Phase","text":"Declare: Pick an enemy unit that was targeted by this unit's shooting attacks this turn to be the target. Effect: Add 1 to hit rolls for shooting attacks made by friendly units that target that unit for the rest of the turn."}]},
+{"n":"Alchemite War Forger","models":1,"mv":5,"hp":5,"sv":"5+","ctl":2,"kw":["HERO","WIZARD","INFANTRY"],
+ "weapons":[{"n":"Tongstaff","k":"melee","a":"3","h":"4+","w":"4+","r":"1","d":"D3","ab":"-"}],
+ "abil":[{"n":"Blazing Weapons","t":"Your Hero Phase","text":"Declare: Pick a friendly unit wholly within 12\" of this unit to be the target, then make a casting roll of 2D6. Effect: On a 6+, the target's melee weapons have Crit (Mortal) until the start of your next turn."}]},
+{"n":"Freeguild Fusiliers","models":5,"count_units":2,"reinforcement":true,"mv":5,"hp":1,"sv":"4+","ctl":1,"kw":["INFANTRY","CASTELITE","REINFORCEMENTS"],
+ "weapons":[{"n":"Fusil-cannon","k":"ranged","rng":"18\"","a":"2","h":"4+","w":"4+","r":"1","d":"1","ab":"-"},{"n":"Bayonet","k":"melee","a":"1","h":"4+","w":"4+","r":"-","d":"1","ab":"-"}],
+ "abil":[{"n":"Blackpowder Squire","t":"Passive","text":"Effect: While this unit has a Blackpowder Squire token, this unit's ranged weapons have Shoot in Combat."},
+ {"n":"Can't Stop","t":"Once Per Turn (Army), Your Shooting Phase","text":"Declare: Pick another friendly Freeguild Fusiliers unit to be the target. Effect: Remove this unit's Blackpowder Squire token from the battlefield, then give it to the target."}]},
+{"n":"Wildercorps Hunters","models":11,"mv":5,"hp":1,"sv":"5+","ctl":1,"kw":["INFANTRY"],
+ "weapons":[{"n":"Hunting Crossbow","k":"ranged","rng":"15\"","a":"2","h":"4+","w":"4+","r":"1","d":"1","ab":"-"},{"n":"Hunting Weapons","k":"melee","a":"2","h":"4+","w":"4+","r":"-","d":"1","ab":"-"},{"n":"Trailhound's Ferocious Bite","k":"melee","a":"2","h":"4+","w":"3+","r":"-","d":"1","ab":"-"}],
+ "loadout":"Each model is armed with a Hunting Crossbow and Hunting Weapons. The Wildercorps Warden is armed with a Trailhound's Ferocious Bite in addition to their other weapons. 4/11 models are Trailhounds and are armed with a Trailhound's Ferocious Bite instead of any other weapons.",
+ "abil":[{"n":"Expert Trackers","t":"Deployment Phase","text":"Effect: This unit can use the 'Normal Move' ability as if it were your movement phase."}]}
+]}
