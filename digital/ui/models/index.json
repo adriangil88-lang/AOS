@@ -1,0 +1,234 @@
+{
+"03": {
+"Slaughterpriest": "03_slaughterpriest.bin",
+"Mighty Skullcrushers": "03_mighty_skullcrushers.bin",
+"Blood Warriors": "03_blood_warriors.bin",
+"Bloodreavers": "03_bloodreavers.bin"
+},
+"04": {
+"Karanak": "04_karanak.bin",
+"Flesh Hounds": "04_flesh_hounds.bin",
+"Claws of Karanak": "04_claws_of_karanak.bin"
+},
+"05": {
+"Freeguild Cavalier-Marshal": "05_freeguild_cavalier_marshal.bin",
+"Freeguild Steelhelms": "05_freeguild_steelhelms.bin",
+"Freeguild Cavaliers": "05_freeguild_cavaliers.bin",
+"Ironweld Great Cannon": "05_ironweld_great_cannon.bin"
+},
+"06": {
+"Freeguild Fusiliers": "06_freeguild_fusiliers.bin",
+"Wildercorps Hunters": "06_wildercorps_hunters.bin"
+},
+"07": {
+"Melusai Ironscale": "07_melusai_ironscale.bin",
+"Blood Stalkers": "07_blood_stalkers.bin",
+"Doomfire Warlocks": "07_doomfire_warlocks.bin"
+},
+"08": {
+"Magister on Disc of Tzeentch": "08_magister_on_disc_of_tzeentch.bin",
+"Kairic Acolytes": "08_kairic_acolytes.bin",
+"Screamers of Tzeentch": "08_screamers_of_tzeentch.bin",
+"Tzaangors": "08_tzaangors.bin",
+"Flamers of Tzeentch": "08_flamers_of_tzeentch.bin"
+},
+"09": {
+"Tzaangor Shaman": "09_tzaangor_shaman.bin",
+"Tzaangor Enlightened": "09_tzaangor_enlightened.bin",
+"Tzaangor Skyfires": "09_tzaangor_skyfires.bin",
+"Tzaangors": "09_tzaangors.bin"
+},
+"10": {
+"Abhorrant Archregent": "10_abhorrant_archregent.bin",
+"Cryptguard": "10_cryptguard.bin",
+"Morbheg Knights": "10_morbheg_knights.bin",
+"Varghulf Courtier": "10_varghulf_courtier.bin"
+},
+"11": {
+"Abhorrant Gorewarden": "11_abhorrant_gorewarden.bin",
+"Royal Beastflayers": "11_royal_beastflayers.bin",
+"Crypt Horrors": "11_crypt_horrors.bin",
+"Crypt Flayers": "11_crypt_flayers.bin"
+},
+"12": {
+"Battlesmith": "12_battlesmith.bin",
+"Hearthguard Berzerkers": "12_hearthguard_berzerkers.bin",
+"Vulkite Berzerkers": "12_vulkite_berzerkers.bin"
+},
+"13": {
+"Loonboss": "13_loonboss.bin",
+"Squig Hoppers": "13_squig_hoppers.bin",
+"Rockgut Troggoths": "13_rockgut_troggoths.bin",
+"Moonclan Stabbas": "13_moonclan_stabbas.bin"
+},
+"14": {
+"Snarlboss": "14_snarlboss.bin",
+"Wolfgit Retinue": "14_wolfgit_retinue.bin",
+"Snarlpack Cavalry": "14_snarlpack_cavalry.bin",
+"Sunsteala Wheelas": "14_sunsteala_wheelas.bin"
+},
+"15": {
+"Shardspeaker of Slaanesh": "15_shardspeaker_of_slaanesh.bin",
+"Slickblade Seekers": "15_slickblade_seekers.bin",
+"Slaangor Fiendbloods": "15_slaangor_fiendbloods.bin",
+"Blissbarb Archers": "15_blissbarb_archers.bin"
+},
+"16": {
+"War Despot": "16_war_despot.bin",
+"Dominator Engine with Immolation Cannons": "16_dominator_engine_with_immolation_cannons.bin",
+"Tormentor Bombard": "16_tormentor_bombard.bin",
+"Infernal Cohort with Hashutite Spears": "16_infernal_cohort_with_hashutite_spears.bin"
+},
+"17": {
+"Akhelian King": "17_akhelian_king.bin",
+"Akhelian Morrsarr Guard": "17_akhelian_morrsarr_guard.bin",
+"Akhelian Ishlaen Guard": "17_akhelian_ishlaen_guard.bin",
+"Namarti Reavers": "17_namarti_reavers.bin"
+},
+"18": {
+"Isharann Soulscryer": "18_isharann_soulscryer.bin",
+"Akhelian Morrsarr Guard": "18_akhelian_morrsarr_guard.bin",
+"Akhelian Allopex": "18_akhelian_allopex.bin",
+"Namarti Thralls": "18_namarti_thralls.bin"
+},
+"19": {
+"Endrinmaster with Dirigible Suit": "19_endrinmaster_with_dirigible_suit.bin",
+"Grundstok Thunderers": "19_grundstok_thunderers.bin",
+"Grundstok Gunhauler": "19_grundstok_gunhauler.bin",
+"Endrinriggers": "19_endrinriggers.bin"
+},
+"20": {
+"Arkanaut Admiral": "20_arkanaut_admiral.bin",
+"Skywardens": "20_skywardens.bin",
+"Arkanaut Company": "20_arkanaut_company.bin",
+"Arkanaut Frigate": "20_arkanaut_frigate.bin"
+},
+"21": {
+"Scinari Cathallar": "21_scinari_cathallar.bin",
+"Vanari Bladelords": "21_vanari_bladelords.bin",
+"Vanari Auralan Sentinels": "21_vanari_auralan_sentinels.bin",
+"Vanari Auralan Wardens": "21_vanari_auralan_wardens.bin"
+},
+"22": {
+"Hur'akan Windmage": "22_hur_akan_windmage.bin",
+"Hurakan Spirit of the Wind": "22_hurakan_spirit_of_the_wind.bin",
+"Hurakan Windchargers": "22_hurakan_windchargers.bin",
+"Vanari Auralan Wardens": "22_vanari_auralan_wardens.bin"
+},
+"23": {
+"Spoilpox Scrivener": "23_spoilpox_scrivener.bin",
+"Pusgoyle Blightlord": "23_pusgoyle_blightlord.bin",
+"Putrid Blightkings": "23_putrid_blightkings.bin",
+"Plaguebearers": "23_plaguebearers.bin"
+},
+"24": {
+"Rotbringer Sorcerer": "24_rotbringer_sorcerer.bin",
+"Nurglings": "24_nurglings.bin",
+"Beast of Nurgle": "24_beast_of_nurgle.bin",
+"Rotmire Creed": "24_rotmire_creed.bin"
+},
+"25": {
+"Spirit Torment": "25_spirit_torment.bin",
+"Chainghasts": "25_chainghasts.bin",
+"Bladegheist Revenants": "25_bladegheist_revenants.bin",
+"Dreadscythe Harridans": "25_dreadscythe_harridans.bin",
+"Dreadblade Harrows": "25_dreadblade_harrows.bin"
+},
+"26": {
+"Knight of Shrouds": "26_knight_of_shrouds.bin",
+"Spirit Hosts": "26_spirit_hosts.bin",
+"Grimghast Reapers": "26_grimghast_reapers.bin",
+"Chainrasps": "26_chainrasps.bin"
+},
+"27": {
+"Gnoblar Scraplauncher": "27_gnoblar_scraplauncher.bin",
+"Gnoblars": "27_gnoblars.bin",
+"Ironguts": "27_ironguts.bin"
+},
+"28": {
+"Tyrant": "28_tyrant.bin",
+"Ironblaster": "28_ironblaster.bin",
+"Leadbelchers": "28_leadbelchers.bin",
+"Ogor Gluttons": "28_ogor_gluttons.bin",
+"Mournfang Pack": "28_mournfang_pack.bin"
+},
+"29": {
+"Megaboss": "29_megaboss.bin",
+"Ardboyz": "29_ardboyz.bin",
+"Brute Ragerz": "29_brute_ragerz.bin",
+"Brutes": "29_brutes.bin"
+},
+"30": {
+"Killaboss on Great Gnashtoof": "30_killaboss_on_great_gnashtoof.bin",
+"Beast-skewer Killbow": "30_beast_skewer_killbow.bin",
+"Murknob with Belcha-Banna": "30_murknob_with_belcha_banna.bin",
+"Gutrippaz": "30_gutrippaz.bin",
+"Man-skewer Boltboyz": "30_man_skewer_boltboyz.bin"
+},
+"31": {
+"Liege-Kavalos": "31_liege_kavalos.bin",
+"Teratic Cohort": "31_teratic_cohort.bin",
+"Kavalos Deathriders": "31_kavalos_deathriders.bin"
+},
+"32": {
+"Mortisan Ossifector": "32_mortisan_ossifector.bin",
+"Immortis Guard": "32_immortis_guard.bin",
+"Necropolis Stalkers": "32_necropolis_stalkers.bin",
+"Morghast Archai": "32_morghast_archai.bin"
+},
+"34": {
+"Saurus Oldblood on Carnosaur": "34_saurus_oldblood_on_carnosaur.bin",
+"Saurus Warriors": "34_saurus_warriors.bin",
+"Kroxigor": "34_kroxigor.bin"
+},
+"36": {
+"Clawlord on Gnaw-beast": "36_clawlord_on_gnaw_beast.bin",
+"Grey Seer": "36_grey_seer.bin",
+"Warlock Engineer": "36_warlock_engineer.bin",
+"Clanrats": "36_clanrats.bin",
+"Rat Ogors": "36_rat_ogors.bin"
+},
+"37": {
+"Grey Seer": "37_grey_seer.bin",
+"Stormfiends": "37_stormfiends.bin",
+"Warp Lightning Cannon": "37_warp_lightning_cannon.bin",
+"Clanrats": "37_clanrats.bin"
+},
+"38": {
+"Chaos Lord": "38_chaos_lord.bin",
+"Chaos Chariot": "38_chaos_chariot.bin",
+"Chaos Warriors": "38_chaos_warriors.bin",
+"Chaos Knights": "38_chaos_knights.bin"
+},
+"41": {
+"Vampire Lord": "41_vampire_lord.bin",
+"Blood Knights": "41_blood_knights.bin",
+"Vargheists": "41_vargheists.bin",
+"Deathrattle Skeletons": "41_deathrattle_skeletons.bin"
+},
+"43": {
+"Lord-Vigilant on Gryph-stalker": "43_lord_vigilant_on_gryph_stalker.bin",
+"Lord-Veritant": "43_lord_veritant.bin",
+"Prosecutors": "43_prosecutors.bin",
+"Liberators": "43_liberators.bin"
+},
+"45": {
+"Branchwych": "45_branchwych.bin",
+"Treelord": "45_treelord.bin",
+"Kurnoth Hunters": "45_kurnoth_hunters.bin",
+"Tree-Revenants": "45_tree_revenants.bin"
+},
+"39": {
+"Darkoath Warqueen": "39_darkoath_warqueen.bin",
+"Darkoath Savagers": "39_darkoath_savagers.bin",
+"Darkoath Fellriders": "39_darkoath_fellriders.bin",
+"Darkoath Marauders": "39_darkoath_marauders.bin"
+},
+"44": {
+"Yndrasta, The Celestial Spear": "44_yndrasta_the_celestial_spear.bin",
+"Vanquishers": "44_vanquishers.bin",
+"Knight-Vexillor": "44_knight_vexillor.bin",
+"Annihilators": "44_annihilators.bin",
+"Stormstrike Chariot": "44_stormstrike_chariot.bin"
+}
+}

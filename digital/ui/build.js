@@ -10,4 +10,5 @@ fs.writeFileSync(__dirname+'/data.js','globalThis.__DATA='+JSON.stringify({files
 const esb=require('/tmp/bundler/node_modules/esbuild');
 esb.buildSync({entryPoints:[__dirname+'/entry.js'],bundle:true,outfile:__dirname+'/engine.js',platform:'browser',format:'iife',minify:true,
  alias:{fs:__dirname+'/shims/fs.js',path:__dirname+'/shims/path.js'},define:{__dirname:'"/e"',__filename:'"/e/x"','process.env':'{}'},logLevel:'error'});
+esb.buildSync({entryPoints:[__dirname+'/view3d.js'],bundle:true,outfile:__dirname+'/view3d.bundle.js',platform:'browser',format:'iife',minify:true,nodePaths:['/tmp/bundler/node_modules'],logLevel:'error'});
 console.log('ok',fs.statSync(__dirname+'/engine.js').size,fs.statSync(__dirname+'/data.js').size);

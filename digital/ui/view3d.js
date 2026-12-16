@@ -1,0 +1,42 @@
+import * as THREE from 'three';
+const MODELS={};let IDX=null;const loading={};
+async function idx(){if(IDX)return IDX;try{IDX=await (await fetch('models/index.json')).json();}catch(e){IDX={};}return IDX;}
+async function geo(file){if(MODELS[file])return MODELS[file];if(loading[file])return loading[file];
+ return loading[file]=fetch('models/'+file).then(r=>r.arrayBuffer()).then(b=>{const dv=new DataView(b);const nv=dv.getUint32(0,true),nf=dv.getUint32(4,true),isz=dv.getUint32(8,true);let o=12;
+  const pos=new Float32Array(b.slice(o,o+nv*12));o+=nv*12;const col=new Uint8Array(b.slice(o,o+nv*3));o+=nv*3;const ix=isz===2?new Uint16Array(b.slice(o,o+nf*6)):new Uint32Array(b.slice(o,o+nf*12));
+  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(pos,3));g.setAttribute('color',new THREE.BufferAttribute(col,3,true));g.setIndex(new THREE.BufferAttribute(ix,1));g.computeVertexNormals();return MODELS[file]=g;});}
+let R,S,C,root,ground,zone,cvs,tapCb=null,ready=false,cur=null,ctx3=null,hl=null,az=0.9,el=0.9,dist=(innerWidth<innerHeight?54:38),tgt=new THREE.Vector3(15,0,11);
+const mat=new THREE.MeshLambertMaterial({vertexColors:true});
+const teamMat=[new THREE.MeshBasicMaterial({color:0x3b82f6}),new THREE.MeshBasicMaterial({color:0xef4444})];
+function init(canvas){cvs=canvas;R=new THREE.WebGLRenderer({canvas,antialias:true});R.setPixelRatio(Math.min(devicePixelRatio||1,2));S=new THREE.Scene();S.background=new THREE.Color(0x15281d);
+ C=new THREE.PerspectiveCamera(45,1,0.5,300);S.add(new THREE.HemisphereLight(0xfff1d6,0x2a1722,1.05));const dl=new THREE.DirectionalLight(0xffc27a,1.1);dl.position.set(-20,40,10);S.add(dl);
+ ground=new THREE.Mesh(new THREE.PlaneGeometry(30,22),new THREE.MeshLambertMaterial({color:0x1f4a2e}));ground.rotation.x=-Math.PI/2;ground.position.set(15,0,11);S.add(ground);
+ const edge=new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.PlaneGeometry(30,22)),new THREE.LineBasicMaterial({color:0xe9c46a}));edge.rotation.x=-Math.PI/2;edge.position.set(15,0.02,11);S.add(edge);
+ root=new THREE.Group();S.add(root);zone=new THREE.Mesh(new THREE.PlaneGeometry(1,1),new THREE.MeshBasicMaterial({color:0xf0a24b,transparent:true,opacity:.18}));zone.rotation.x=-Math.PI/2;zone.visible=false;S.add(zone);
+ let ptrs=new Map(),moved=0,last=0;
+ canvas.addEventListener('pointerdown',e=>{canvas.setPointerCapture(e.pointerId);ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});moved=0;});
+ canvas.addEventListener('pointermove',e=>{const p=ptrs.get(e.pointerId);if(!p)return;const dx=e.clientX-p.x,dy=e.clientY-p.y;
+  if(ptrs.size===1){az-=dx*0.006;el=Math.max(0.25,Math.min(1.45,el+dy*0.005));}
+  else if(ptrs.size===2){const o=[...ptrs.entries()].find(([k])=>k!==e.pointerId)[1];const d0=Math.hypot(p.x-o.x,p.y-o.y),d1=Math.hypot(e.clientX-o.x,e.clientY-o.y);dist=Math.max(10,Math.min(70,dist*d0/Math.max(1,d1)));}
+  moved+=Math.abs(dx)+Math.abs(dy);p.x=e.clientX;p.y=e.clientY;});
+ const up=e=>{const had=ptrs.has(e.pointerId);const single=ptrs.size===1;ptrs.delete(e.pointerId);if(had&&single&&moved<8&&tapCb){const pt=pick(e);if(pt)tapCb(pt);}};
+ canvas.addEventListener('pointerup',up);canvas.addEventListener('pointercancel',e=>ptrs.delete(e.pointerId));
+ canvas.addEventListener('wheel',e=>{dist=Math.max(10,Math.min(70,dist*(1+e.deltaY*0.001)));e.preventDefault();},{passive:false});
+ ready=true;loop();}
+const ray=new THREE.Raycaster(),v2=new THREE.Vector2();
+function pick(e){const r=cvs.getBoundingClientRect();v2.set(((e.clientX-r.left)/r.width)*2-1,-((e.clientY-r.top)/r.height)*2+1);ray.setFromCamera(v2,C);const hit=ray.intersectObject(ground)[0];return hit?{x:hit.point.x,y:hit.point.z}:null;}
+let on=false;function loop(){requestAnimationFrame(loop);if(!on)return;resize();C.position.set(tgt.x+dist*Math.cos(el)*Math.sin(az),dist*Math.sin(el),tgt.z+dist*Math.cos(el)*Math.cos(az));C.lookAt(tgt);R.render(S,C);}
+function resize(){const w=cvs.clientWidth,h=cvs.clientHeight;if(cvs.width!==Math.floor(w*R.getPixelRatio())||cvs.height!==Math.floor(h*R.getPixelRatio())){R.setSize(w,h,false);C.aspect=w/h;C.updateProjectionMatrix();}}
+async function setFrame(f,o,nn){cur=f;ctx3=nn;hl=o&&o.hl;const token=f;if(!ready)return;const ix=await idx();if(cur!==token)return;
+ while(root.children.length)root.remove(root.children[0]);
+ for(const t of f.terrain){const w=t.x1-t.x0,d=t.y1-t.y0;const m=new THREE.Mesh(new THREE.BoxGeometry(w,t.large?2.6:1,d),new THREE.MeshLambertMaterial({color:t.large?0x6b5a47:0x7d7750}));m.position.set(t.x0+w/2,(t.large?2.6:1)/2,t.y0+d/2);root.add(m);}
+ for(const ob of f.obj){const m=new THREE.Mesh(new THREE.CylinderGeometry(2,2,0.06,40),new THREE.MeshBasicMaterial({color:ob.ctrl===0?0x3b82f6:ob.ctrl===1?0xef4444:0xffffff,transparent:true,opacity:.35}));m.position.set(ob.x,0.04,ob.y);root.add(m);}
+ if(o&&o.zone){const seat=o.seat||0;const z=o.zone==='deploy'?(seat===0?[0,5]:[17,22]):o.zone==='terrain'?(seat===0?[3,8]:[14,19]):(seat===0?[0,11]:[11,22]);zone.scale.set(30,z[1]-z[0],1);zone.position.set(15,0.05,(z[0]+z[1])/2);zone.visible=true;}else zone.visible=false;
+ for(const u of f.units){const file=ix[nn[u.o]]&&ix[nn[u.o]][u.name];const g=file?await geo(file).catch(()=>null):null;if(cur!==token)return;
+  const near=f.units.filter(e=>e.o!==u.o).map(e=>e.m[0]).sort((a,b)=>Math.hypot(a[0]-u.m[0][0],a[1]-u.m[0][1])-Math.hypot(b[0]-u.m[0][0],b[1]-u.m[0][1]))[0];
+  const yaw=near?Math.atan2(near[0]-u.m[0][0],near[1]-u.m[0][1]):0;const isHl=hl&&(hl.includes?hl.includes(u.id):hl===u.id);
+  for(const m of u.m){const grp=new THREE.Group();grp.position.set(m[0],0,m[1]);grp.rotation.y=yaw;
+   if(g){const me=new THREE.Mesh(g,mat);grp.add(me);}else{const cy=new THREE.Mesh(new THREE.CylinderGeometry(m[2]*.8,m[2]*.8,1.2,12),new THREE.MeshLambertMaterial({color:u.o?0xb33b3b:0x3b6bd0}));cy.position.y=.6;grp.add(cy);}
+   const ring=new THREE.Mesh(new THREE.RingGeometry(m[2]*.95,m[2]*1.12,24),isHl?new THREE.MeshBasicMaterial({color:0xffffff}):teamMat[u.o]);ring.rotation.x=-Math.PI/2;ring.position.y=0.05;grp.add(ring);root.add(grp);}}}
+export const View3D={init,setFrame,show(v){on=v;cvs.style.display=v?'block':'none';},tap(cb){tapCb=cb;},get ready(){return ready;}};
+globalThis.View3D=View3D;
