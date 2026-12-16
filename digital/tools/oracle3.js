@@ -643,6 +643,37 @@ function rendPassiveOracle(){
  cov.rendPas=n;
 }
 
+
+// ================= (V) Pasivas por familia (explícitas): Attacks/Damage/Crit/Health/Move/Ignore-first =================
+function familyPassiveOracle(){
+ const N=2500;let n=0;
+ const SPEC=[
+  {a:'Whirlwind of Destruction',unit:'Vulkite Berzerkers',kind:'melee',cases:[{lab:'cargó',set:(g,H)=>{H.chargedTurn=g.round*10+g.turn;},mods:{a:1}},{lab:'no cargó',set:(g,H)=>{H.chargedTurn=null;},mods:{}}]},
+  {a:'Sweeping Blows',unit:'Namarti Thralls',wname:'Lanmari',cases:[{lab:'vs MONSTER',tk:['MONSTER'],mods:{d:1}},{lab:'vs no MONSTER',tk:['BEAST'],mods:{}}]},
+  {a:'Lightning Strikes',unit:'Vanquishers',wname:'Celestial Greatsword',cases:[{lab:'objetivo 5 modelos',tn:5,mods:{d:1}},{lab:'objetivo 4 modelos',tn:4,mods:{}}]},
+  {a:'Long-planned Strike',unit:'Tzaangors',kind:'melee',cases:[{lab:'en territorio enemigo',set:(g,H)=>{H.models=H.models.map((m,j)=>({...m,x:3,y:16}));},crit:true},{lab:'en territorio propio',set:(g,H)=>{H.models=H.models.map((m,j)=>({...m,x:3,y:5}));},crit:false}]}];
+ const seen=new Set();
+ for(const f of files){const nn=f.slice(0,2);const d0=JSON.parse(fs.readFileSync(path.join(dd,f)));const nI=Math.max(d0.regiment.length,d0.enh.length);
+  for(let i=0;i<nI;i++){
+   for(const sp of SPEC){const key=nn+'|'+sp.a;if(seen.has(key))continue;const L=loadArmy(nn,i,i);if(!L)continue;const g0=L.g;const H0=g0.units.find(u=>u.owner===0&&u.name===sp.unit);if(!H0)continue;
+    if(!(L.d.units.find(u=>u.n===sp.unit)||{abil:[]}).abil.some(x=>x.n===sp.a))continue;seen.add(key);
+    for(const cs of sp.cases){const L2=loadArmy(nn,i,i);const g=L2.g;const H=g.units.find(u=>u.owner===0&&u.name===sp.unit);H.reserve=false;H.chargedTurn=null;
+     const nm=sp.cases.some(c=>c.set)?H.models.length:1;H.models=H.models.slice(0,1);if(cs.set)cs.set(g,H);else H.models=[{x:3,y:3,r:H.models[0].r}];
+     const ws=H.weapons.filter(w=>sp.wname?w.n.replace(/s$/,'')===sp.wname.replace(/s$/,'')||w.n.includes(sp.wname):w.k===sp.kind);if(!ws.length){V('PASIVA-FAMILIA',`${nn} ${sp.a}: arma no encontrada`);continue;}
+     for(const w of ws){const T=makeUnit({n:'D',models:cs.tn||1,mv:5,hp:100000,sv:'4+',ctl:1,kw:cs.tk||['DUMMYKW'],weapons:[],abil:[]},1);const c=H.models[0];T.models=Array.from({length:cs.tn||1},(_,j)=>({x:c.x+j*1.1,y:c.y+c.r+1.1,r:.5}));g.units.push(T);
+      const allW=H.weapons;H.weapons=[w];const wm=H.models.length;let s1=0,s2=0;for(let k=0;k<N;k++){const x=g.attack(H,T,w.k,{});s1+=x;s2+=x*x;}H.weapons=allW;const mm=s1/N,se=Math.sqrt(Math.max(1e-9,s2/N-mm*mm)/N);
+      const w2={...w};if(cs.crit)w2.ab=((w.ab||'')?w.ab+', ':'')+'Crit (2 Hits)';const exp=expEnum(w2,cs.mods||{},4)*wm;n++;
+      if(Math.abs(mm-exp)>5*se+0.02*Math.max(1,exp)+0.01)V('PASIVA-FAMILIA',`${nn} ${sp.unit}: ${sp.a} (${w.n}, ${cs.lab}): esperado ${exp.toFixed(3)} obs ${mm.toFixed(3)}±${se.toFixed(3)}`);}}}
+   // Health / Move / Ignore-first del general (mejoras)
+   const L3=loadArmy(nn,i,i);if(!L3||!L3.enh)continue;const en=L3.enh.n;
+   if(['Massive Bulk','Longstrider','Talisman of Obsidian'].includes(en)){const key=nn+'|'+en;if(seen.has(key))continue;seen.add(key);const gen=L3.g.units.find(u=>u.owner===0&&u.general);const gd=L3.d.units.find(u=>u.general)||{};if(!gen)continue;n++;
+    if(en==='Massive Bulk'&&gen.hp!==(+gd.hp)+2)V('PASIVA-FAMILIA',`${nn} Massive Bulk: Health ${gen.hp} (esperado ${(+gd.hp)+2})`);
+    if(en==='Longstrider'&&gen.mv!==8)V('PASIVA-FAMILIA',`${nn} Longstrider: Move ${gen.mv} (esperado 8)`);
+    if(en==='Talisman of Obsidian'){const g=L3.g;gen.hp=100000;let d1=0,d2=0;for(let k=0;k<300;k++){gen._ign=null;d1+=g.applyDamage(gen,1,gen).dealt;}const wd=g.wardOf(gen);gen._ign=null;g.phase='combat';if(wd===null&&d1!==0)V('PASIVA-FAMILIA',`${nn} Talisman of Obsidian: el primer punto de daño de la fase no se ignora (infligidos ${d1}/300)`);}
+   }}}
+ cov.famPas=n;
+}
+
 // ================= (G) PARTIDAS: reglas con geometría PROPIA =================
 const dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y),gapM=(a,b)=>Math.max(0,dist(a,b)-a.r-b.r);
 const gapU=(A,B)=>{let m=1e9;for(const a of A.models)for(const b of B.models){const x=gapM(a,b);if(x<m)m=x;}return m;};
@@ -716,6 +747,6 @@ function gameOracle(){
   const mk=k=>{const b=AI.loadBrain(['easy','medium','hard'][(i+k)%3]);let q=SEED*131+i*17+k;b.rng=()=>{q=(q*16807)%2147483647;return q/2147483647;};return b;};
   try{S.run(SEED*1000+i,fa,fb,false,{agents:[AI.makeAgent(mk(0),null,0),AI.makeAgent(mk(1),null,1)],deploy:true,onGame:()=>{}});}catch(e){V('PARTIDA',`${cur.tag}: excepción ${e.message}`);}}
  T.Game.prototype.runBattle=origRun;}
-timingOracle();chargeWeapons();passiveOracle();modOracle();abilityEffectOracle();commandOracle();tacticOracle();commandEffectOracle();commandEffectOracle2();twistOracle();setupOracle();modFxOracle();twistRoundOracle();wardStrikeOracle();rendPassiveOracle();dispatchOracle();gameOracle();
-console.log(`Oráculo 3: armas Charge/Anti-charge ${cov.weapC} pruebas; pasivas plantilla ${cov.passive}+${cov.mod||0} con ataques reales (${cov.passiveSkipped} sin plantilla); partidas ${NG}: ${cov.mv} movimientos, ${cov.chg} cargas, ${cov.shot} disparos, ${cov.pile} combates, ${cov.ctl} controles de objetivo; commands ${cov.cmd||0}; condiciones táctica ${cov.tactic||0}; efectos de command ${cov.cmdEff||0}; comprobaciones de twist ${cov.twist||0}; set-up ${cov.setupPlaced||0}/${cov.setup||0} colocaciones; twists-ronda ${cov.twistRound||0}; ward/strike condicionales ${cov.wardCondN||0}; rend/control pasivas ${cov.rendPas||0}; mod-fx ${cov.modfx||0}/${cov.modfxRan||0}/${cov.modfxCand||0} (sin fx: ${cov.modfxNone||0}); efectos probados ${cov.eff||0} (${cov.effSkipped||0} sin sondeo); temporización ${cov.timing} habilidades activas comprobadas (${cov.once} «Once Per Battle»), ${cov.timingSkipped} pasivas/disparadas omitidas`);
+timingOracle();chargeWeapons();passiveOracle();modOracle();abilityEffectOracle();commandOracle();tacticOracle();commandEffectOracle();commandEffectOracle2();twistOracle();setupOracle();modFxOracle();twistRoundOracle();wardStrikeOracle();rendPassiveOracle();familyPassiveOracle();dispatchOracle();gameOracle();
+console.log(`Oráculo 3: armas Charge/Anti-charge ${cov.weapC} pruebas; pasivas plantilla ${cov.passive}+${cov.mod||0} con ataques reales (${cov.passiveSkipped} sin plantilla); partidas ${NG}: ${cov.mv} movimientos, ${cov.chg} cargas, ${cov.shot} disparos, ${cov.pile} combates, ${cov.ctl} controles de objetivo; commands ${cov.cmd||0}; condiciones táctica ${cov.tactic||0}; efectos de command ${cov.cmdEff||0}; comprobaciones de twist ${cov.twist||0}; set-up ${cov.setupPlaced||0}/${cov.setup||0} colocaciones; twists-ronda ${cov.twistRound||0}; ward/strike condicionales ${cov.wardCondN||0}; rend/control pasivas ${cov.rendPas||0}; familias ${cov.famPas||0}; mod-fx ${cov.modfx||0}/${cov.modfxRan||0}/${cov.modfxCand||0} (sin fx: ${cov.modfxNone||0}); efectos probados ${cov.eff||0} (${cov.effSkipped||0} sin sondeo); temporización ${cov.timing} habilidades activas comprobadas (${cov.once} «Once Per Battle»), ${cov.timingSkipped} pasivas/disparadas omitidas`);
 const ids=Object.keys(viol);if(!ids.length)console.log('Sin violaciones.');else{for(const id of ids){console.log(`\n${id}: ${viol[id].n}`);for(const e of viol[id].ex)console.log('  '+e);}process.exitCode=1;}
