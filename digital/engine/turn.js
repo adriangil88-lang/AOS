@@ -122,7 +122,7 @@ P.updateControl=function(){
   if(sc[0]>sc[1])o.ctrl=0;else if(sc[1]>sc[0])o.ctrl=1;}};
 P.scoreTurn=function(){
  this.updateControl();const p=this.active;const mine=this.objectives.filter(o=>o.ctrl===p).length,theirs=this.objectives.filter(o=>o.ctrl===1-p).length;
- let s=0;if(mine>=1)s++;if(mine>=2)s++;if(mine>theirs)s++;if(this.twistScore)s+=this.twistScore(p);if(this.scoreTactics)s+=this.scoreTactics(p);
+ let s=0;if(mine>=1)s++;if(mine>=2)s++;if(mine>theirs)s++;const so=s;let st=0,sc=0;if(this.twistScore){st=this.twistScore(p);s+=st;}if(this.scoreTactics){sc=this.scoreTactics(p);s+=sc;}this._vpParts={obj:so,twist:st,tact:sc};
  this.vp[p]+=s;this.say(`  VP J${p+1}: +${s} (obj ${mine} vs ${theirs}) → ${this.vp.join('-')}`);return s;};
 // ---------- turno ----------
 P.runTurn=function(p){
