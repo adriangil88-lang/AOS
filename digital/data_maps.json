@@ -1,0 +1,9 @@
+{"board":{"w":30,"h":22,"unit":"in"},
+"source":"Libro Spearhead p.55 Fire and Jade (mapas); coordenadas de objetivos estimadas midiendo la imagen del mapa (simetría rotacional 180° respecto al centro). VERIFICAR contra tablero físico/mod.",
+"maps":{
+ "horizontal":{"territoryA":{"type":"rect","x0":0,"y0":0,"x1":30,"y1":11},"territoryB":{"type":"rect","x0":0,"y0":11,"x1":30,"y1":22},
+  "objectives":[{"x":4,"y":4},{"x":25,"y":4},{"x":15,"y":11},{"x":5,"y":18},{"x":26,"y":18}]},
+ "diagonal":{"territoryA":{"type":"halfplane","desc":"lado superior-izquierdo de la diagonal (0,22)-(30,0)"},"territoryB":{"type":"halfplane","desc":"lado inferior-derecho"},
+  "objectives":[{"x":7.5,"y":3.5},{"x":1.5,"y":11},{"x":15,"y":11},{"x":28.5,"y":11},{"x":22.5,"y":18.5}]}},
+"objective_names":["Dracothion","Vulcatrix","Nagendra","Ignax","Behemat"],
+"objective_radius_in":2.0}

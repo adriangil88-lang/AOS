@@ -1,0 +1,106 @@
+'use strict';
+// Motor Spearhead (AoS 4ª ed.) — núcleo. Reglas: Core p6-28 + Spearhead p43-59 + FAQ/errata abril 2026.
+const {RNG}=require('./rng.js');const G=require('./geom.js');
+const BASE={INFANTRY:0.63,CAVALRY:0.95,MONSTER:2.0,'WAR MACHINE':1.2,BEAST:0.9};   // radios provisionales (pulgadas) — sustituir por peanas reales del mod
+const PHASES=['start','hero','movement','shooting','charge','combat','end'];
+let UID=1;
+function baseR(u){if(u.kw.includes('MONSTER'))return BASE.MONSTER;if(u.kw.includes('WAR MACHINE'))return BASE['WAR MACHINE'];if(u.kw.includes('CAVALRY'))return BASE.CAVALRY;if(u.kw.includes('BEAST'))return BASE.BEAST;return BASE.INFANTRY;}
+function makeUnit(def,owner,opts={}){
+ const u={id:UID++,owner,name:def.n,def,mv:parseMove(def.mv),hp:def.hp,sv:parseInt(def.sv)||7,ctl:def.ctl,ward:def.ward?parseInt(def.ward):null,
+  kw:def.kw||[],weapons:def.weapons||[],abil:def.abil||[],general:!!def.general,models:[],n0:0,dmg:0,
+  fx:[],used:{},flags:{},reinf:!!def.reinforcement||(def.kw||[]).includes('REINFORCEMENTS'),replacement:!!opts.replacement,destroyed:false,reserve:false,enh:[],tokens:{}};
+ u.n0=def.models;u.r=baseR(u);return u;}
+function parseMove(m){if(typeof m==='number')return m;const s=String(m);const e=s.match(/^D6\+(\d+)$/);return e?{rand:'D6',add:+e[1]}:parseInt(s)||0;}
+class Game{
+ constructor(cfg){this.rng=new RNG(cfg.seed||1);this.log=[];this.cfg=cfg;this.W=30;this.H=22;this.round=0;this.turn=0;this.phase='';this.vp=[0,0];
+  this.units=[];this.agents=cfg.agents;this.objectives=cfg.map.objectives.map((o,i)=>({...o,id:i,ctrl:null}));this.terrain=cfg.terrain||[];
+  this.active=0;this.underdog=null;this.over=false;this.hooks=cfg.hooks||{};this.firstPlayer=null;this.tacticsScored=[0,0];this.stats={attacks:0,dmg:[0,0],kills:[0,0]};}
+ say(m){if(this.cfg.verbose)console.log(m);this.log.push(m);}
+ other(p){return 1-p;}
+ live(p){return this.units.filter(u=>!u.destroyed&&!u.reserve&&(p===undefined||u.owner===p));}
+ // ---------- modificadores ----------
+ // effect: {k:'hit'|'wound'|'save'|'rend'|'atk'|'dmg'|'move'|'ctl'|'charge'|'ward'|'sfirst'|'slast'|..., v, until:'phase'|'turn'|'nextturn'|'battle', scope:'atk'|'tgt', cond:fn, id}
+ addFx(u,fx){fx.born={round:this.round,turn:this.turn,phase:this.phase};u.fx.push(fx);return fx;}
+ expire(kind){for(const u of this.units)u.fx=u.fx.filter(f=>!(f.until===kind));}
+ fx(u,k,ctx){let s=0,set=null,has=false;for(const f of u.fx){if(f.k!==k)continue;if(f.cond&&!f.cond(ctx||{},this))continue;if(f.set!==undefined)set=f.set;else if(f.flag)has=true;else s+=f.v;}return {sum:s,set,has};}
+ // ---------- distancias / combate ----------
+ visible(A,B,ignoreTerrain){ // línea recta entre modelos; terrenos obscuring bloquean salvo que A tenga FLY... (simplificado a rectángulos)
+  for(const a of A.models)for(const b of B.models){let ok=true;if(!ignoreTerrain)for(const T of this.terrain){if(T.obscuring&&G.segHitsRect(a,b,T)&&!A.kw.includes('FLY')){ok=false;break;}}if(ok)return true;}return false;}
+ inCombatRange(A,B){return G.within(A,B,3);}
+ enemiesInCombat(u){return this.live(1-u.owner).filter(e=>this.inCombatRange(u,e)&&this.visible(u,e,true)&&this.visible(e,u,true));}
+ inCombat(u){return this.enemiesInCombat(u).length>0;}
+ centroid(u){const n=u.models.length;return {x:u.models.reduce((s,m)=>s+m.x,0)/n,y:u.models.reduce((s,m)=>s+m.y,0)/n};}
+ // ---------- deployment ----------
+ place(u,cx,cy){u.models=G.formation(u.n0,u.r/ (u.kw.includes('MONSTER')?1:1),cx,cy);u.reserve=false;u.destroyed=false;u.placedTurn=this.round*10+this.turn;}
+ inTerritory(pt,owner){const t=this.cfg.territory(owner);return t(pt);}
+ // ---------- ataque ----------
+ weaponAbils(w){return (w.ab||'').split(/,\s*/).map(s=>s.trim()).filter(s=>s&&s!=='-');}
+ hasAb(w,name){return this.weaponAbils(w).some(a=>a.toLowerCase().startsWith(name.toLowerCase()));}
+ // resuelve ataques de una unidad contra una unidad objetivo. mode:'melee'|'ranged'. Devuelve puntos de daño (pool) antes de wards.
+ attack(att,tgt,mode,opts={}){
+  let pool=0;const rng=this.rng;const ctxBase={att,tgt,mode};
+  const ws=att.weapons.filter(w=>w.k===mode);
+  for(const w of ws){
+   // modelos que atacan: los que alcanzan (simplificación: todos los modelos con el objetivo en alcance/visible)
+   let models=att.models.filter(m=>{if(mode==='ranged'){const rng2=parseInt(w.rng)||0;return tgt.models.some(t=>Math.max(0,G.dist(m,t)-m.r-t.r)<=rng2);}return tgt.models.some(t=>Math.max(0,G.dist(m,t)-m.r-t.r)<=3);});
+   if(opts.models)models=models.filter(m=>opts.models.includes(m));
+   if(w.damagedOnly&&!att.dmg)continue;
+   const comp=this.hasAb(w,'Companion');
+   for(const m of models){
+    let A=rng.expr(w.a);
+    const ctx={...ctxBase,w};
+    A=Math.max(1,A+this.fx(att,'atk',ctx).sum);
+    const critMortal=this.hasAb(w,'Crit (Mortal)'),crit2=this.hasAb(w,'Crit (2 Hits)'),critAW=this.hasAb(w,'Crit (Auto-wound)');
+    let rend=(parseInt(w.r)||0);
+    for(const ab of this.weaponAbils(w)){const a=ab.match(/^Anti-([A-Za-z\- ]+)\s*\(\+1 Rend\)/i);if(a){const k=a[1].trim().toUpperCase();if(tgt.kw.includes(k)||(k==='CHARGE'&&tgt.chargedTurn===this.round*10+this.turn)||(k==='HERO'&&tgt.kw.includes('HERO')))rend++;}}
+    rend+=this.fx(att,'rend',ctx).sum;if(!comp)rend+=0;rend=Math.max(0,rend);
+    let dmgChar=w.d;
+    for(let i=0;i<A;i++){
+     this.stats.attacks++;
+     // HIT
+     const hitNeed=parseInt(w.h)||6;const hr=rng.d6();let hmod=this.fx(att,'hit',ctx).sum+this.fx(tgt,'hit_against',ctx).sum;
+     if(this.cover(att,tgt,mode))hmod-=1;
+     if(tgt.guardedHero&&mode==='ranged')hmod-=1;
+     hmod=Math.max(-1,Math.min(1,hmod));
+     const critHit=hr===6||(att.fx.some(f=>f.k==='crit5')&&hr>=5);
+     const hit=(hr!==1)&&(hr+hmod>=hitNeed||critHit&&hr+hmod>=hitNeed);
+     if(critHit&&critMortal){const d=this.dmgVal(att,tgt,w,mode,ctx);pool+=d;continue;}
+     if(!hit)continue;
+     let hits=(critHit&&crit2)?2:1;
+     for(let h=0;h<hits;h++){
+      // WOUND
+      let wn;const wneed=parseInt(w.w)||6;const wr=rng.d6();let wmod=this.fx(att,'wound',ctx).sum+this.fx(tgt,'wound_against',ctx).sum;wmod=Math.max(-1,Math.min(1,wmod));
+      wn=(critHit&&critAW)?true:(wr!==1&&wr+wmod>=wneed);
+      if(!wn)continue;
+      // SAVE
+      const sr=rng.d6();let smod=this.fx(tgt,'save',ctx).sum;smod=Math.min(1,smod);
+      const svNeed=tgt.sv;
+      const saved=sr!==1&&(sr+smod-rend>=svNeed);
+      if(saved)continue;
+      pool+=this.dmgVal(att,tgt,w,mode,ctx);
+     }
+    }
+   }
+  }
+  return pool;}
+ dmgVal(att,tgt,w,mode,ctx){let d=this.rng.expr(w.d);if(this.hasAb(w,'Charge (+1 Damage)')&&att.chargedTurn===this.round*10+this.turn)d+=1;d+=this.fx(att,'dmg',{...ctx,w}).sum;return Math.max(1,d);}
+ cover(att,tgt,mode){return false;}
+ // aplica pool de daño: wards, asignación, bajas. Devuelve {dealt, slain}
+ applyDamage(tgt,pool,src){
+  if(pool<=0)return{dealt:0,slain:0};
+  const ward=this.wardOf(tgt);let p=pool;
+  if(ward){let k=0;for(let i=0;i<pool;i++){if(this.rng.d6()>=ward)k++;}p=pool-k;}
+  tgt.dmg+=p;let slain=0;
+  while(tgt.dmg>=tgt.hp&&tgt.models.length>0){tgt.dmg-=tgt.hp;this.removeModel(tgt);slain++;}
+  if(tgt.models.length===0)this.destroy(tgt,src);
+  if(src!==undefined)this.stats.dmg[src.owner]+=p;
+  return{dealt:p,slain};}
+ wardOf(u){let best=u.ward||null;for(const f of u.fx)if(f.k==='ward'&&(!f.cond||f.cond({},this))){best=best===null?f.v:Math.min(best,f.v);}return best;}
+ removeModel(u){ // el comandante elige: quita el más alejado del centro para mantener coherencia
+  const c=this.centroid(u);u.models.sort((a,b)=>G.dist(b,c)-G.dist(a,c));u.models.shift();
+  // coherencia: quitar adicionales hasta que sea un grupo
+  let guard=0;while(u.models.length>1&&!G.coherent(u)&&guard++<50){u.models.shift();}}
+ destroy(u,src){u.destroyed=true;u.models=[];u.dmg=0;this.say(`  ✖ ${u.name} (J${u.owner+1}) destruida`);if(src)this.stats.kills[src.owner]++;if(this.hooks.onDestroy)this.hooks.onDestroy(this,u);}
+ mortal(tgt,n,src){return this.applyDamage(tgt,n,src);}
+}
+module.exports={Game,makeUnit,PHASES,parseMove};

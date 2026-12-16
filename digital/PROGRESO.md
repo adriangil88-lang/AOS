@@ -52,3 +52,9 @@ Hechas: 03-43
 Hechas: 03-44
 Hechas: 03-45 (COMPLETO: 43 ejércitos)
 Erratas abril 2026 aplicadas a data/*.json (script tools/apply_errata.py). Pendiente: Dolorum Survivor's Grief + Monument of Living Bone en cartas; mapas despliegue; motor.
+
+## Motor (engine/) — iniciado
+- engine/rng.js (RNG determinista + dados), engine/geom.js (peanas circulares, coherencia, formación), engine/game.js (unidades, modificadores, secuencia de ataque hit/wound/save/daño, wards, bajas) — v0.
+- data_maps.json: mapas de despliegue (horizontal/diagonal) y 5 objetivos (coordenadas estimadas de la imagen; verificar).
+- PRÓXIMO: bucle de fases/turnos (movimiento Normal/Run/Retreat/Charge/Pile-in/Fight con Strike-first/last), puntuación VP, mazos twist/táctica a JSON, compilador de habilidades (texto→efectos; informe de cobertura), IA (3 niveles, autoaprendizaje), UI.
+- Radios de peana provisionales (infantería 0.63", etc.) → sustituir por peanas reales del mod.
