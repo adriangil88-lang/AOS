@@ -34,6 +34,7 @@ P.drawCards=function(){
  }
 };
 // ---- condiciones de táctica (al final del turno del jugador p) ----
+const whollyObj=(g,o,p)=>{const t=g.cfg.territory(p);if(o.x===undefined||!t({x:o.x,y:o.y}))return false;for(let i=0;i<16;i++){const a=i*Math.PI/8;if(!t({x:o.x+2*Math.cos(a),y:o.y+2*Math.sin(a)}))return false;}return true;}; // objetivo (círculo de 2") wholly within territorio
 const T={
  'WAR OF ATTRITION':(g,p)=>g.tt.destroyed[1-p].length>0&&g.tt.destroyed[1-p].length>g.tt.destroyed[p].length,
  'RAID':(g,p)=>g.live(p).some(u=>whollyIn(g,u,1-p)&&!g.inCombat(u)),
@@ -45,10 +46,10 @@ const T={
  'ATTACK ON TWO FRONTS':(g,p)=>g.objectives.filter((o,i)=>o.ctrl===p&&g.tt.ctrl0[i]===1-p).length>=2,
  'DO NOT WAVER':(g,p)=>g.tt.fought[p].length>0&&g.tt.destroyed[p].length===0,
  'DIG TWO GRAVES':(g,p)=>g.tt.slainT[p]>0&&g.tt.slainT[1-p]>0,
- 'MORBID CONSECRATION':(g,p)=>g.objectives.some(o=>o.ctrl===p&&!(o.x!==undefined&&g.cfg.territory(p)({x:o.x,y:o.y}))&&!(g.objNames&&/Dais of Blood|Dais of the Necropolis/.test(g.objNames(o)||''))),
+ 'MORBID CONSECRATION':(g,p)=>g.objectives.some(o=>o.ctrl===p&&!whollyObj(g,o,p)&&!(g.objNames&&/Dais of Blood|Dais of the Necropolis/.test(g.objNames(o)||''))),
  'DESOLATE LANDSCAPES':(g,p)=>g.tt.fought[p].some(u=>!u.destroyed&&!g.objectives.some(o=>contest(g,u,o))),
- 'THE GRIP OF DEATH':(g,p)=>g.objectives.filter(o=>o.ctrl===p&&!g.cfg.territory(p)({x:o.x,y:o.y})).length>=2,
- 'PITILESS MURDER':(g,p)=>{let n=0;for(const [u,s] of g.tt.atk)if(u.owner===p&&s.size===1)n++;return n>=2;},
+ 'THE GRIP OF DEATH':(g,p)=>g.objectives.filter(o=>o.ctrl===p&&!whollyObj(g,o,p)).length>=2,
+ 'PITILESS MURDER':(g,p)=>{const by=new Map();for(const [u,s] of g.tt.atk)if(u.owner===p&&s.size===1){const t=[...s][0];by.set(t,(by.get(t)||0)+1);}return [...by.values()].some(n=>n>=2);}, // un mismo enemigo objetivo de TODOS los ataques de 2+ unidades distintas
  'HOLD THE CENTRE':(g,p)=>g.live(p).filter(u=>nearPt(u,{x:g.W/2,y:g.H/2},3)).length>=2,
  'COMB THE AREA':(g,p)=>!!g.relics&&g.live(p).length>0&&g.live(p).every(u=>g.relics.some(r=>nearPt(u,r,3))),
  'TAKE WHAT\'S THEIRS':(g,p)=>!!g.relics&&g.relics.some(r=>g.relicCtrl&&g.relicCtrl(r)===p&&g.cfg.territory(1-p)(r)),

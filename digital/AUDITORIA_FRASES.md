@@ -35,3 +35,10 @@ Fuentes: libro (reglas/pNN.txt), FAQ/errata abril 2026 (mandan sobre el libro), 
 - Ward (18.1): una tirada por punto, solo el valor menor → OK. Retirada: D3 mortales, no acabar en combat range → OK.
 - Movimiento (Core 15.1): las unidades se trasladan rígidamente → la coherencia se conserva por construcción → OK.
 - Control (Core 32.2): puntuación de unidad = suma de Control de modelos que disputan; mínimo 1 tras modificadores (ctlOf) → CORREGIDO (antes podía ser 0/negativo); control persiste hasta que el rival supere → OK; cada unidad disputa un solo objetivo → OK.
+## Bloque 4/5 (FAQ abril 2026 y cartas de táctica)
+- Críticos con 5+ sin modificar pero hit fallido: Crit (Mortal) se dispara, 2 Hits/Auto-wound no → OK.
+- Strike-first/Strike-last (FAQ 19.0): orden y quién elige el primer Strike-last → OK; Counter-charge 2CP en fase de carga enemiga → OK; modificadores mínimo 1 (Rend a 0) → OK.
+- Contesting (FAQ): una unidad no disputa más de 1 objetivo → OK (asigna al más cercano; los círculos de 2" no se solapan).
+- PITILESS MURDER: exigía solo "2 unidades con un único objetivo"; la carta pide el MISMO enemigo como objetivo de todos los ataques de 2+ unidades → CORREGIDO.
+- MORBID CONSECRATION / THE GRIP OF DEATH: "not wholly within friendly territory" ahora comprueba el círculo completo del objetivo (antes solo el centro) → CORREGIDO.
+- TAKE THE FLANKS (bordes cortos) y RAZE (borde largo en territorio enemigo) válidos también en el mapa diagonal (tablero 30×22 con territorios genéricos) → OK.
