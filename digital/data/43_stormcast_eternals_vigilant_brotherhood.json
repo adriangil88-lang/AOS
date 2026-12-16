@@ -1,0 +1,31 @@
+{"page":43,"faction":"Stormcast Eternals","name":"Vigilant Brotherhood","source":"LuckyGoat Cheat Sheets 16-mar-2026 pg43",
+"traits":[
+{"n":"Shield of Azyr","t":"Once Per Turn, Your Hero Phase","text":"Declare: Pick a friendly unit. Effect: Until the start of your next turn, that unit has WARD (5+)."},
+{"n":"Storm Charge","t":"Once Per Battle, Your Charge Phase","text":"Declare: Pick a friendly unit that is not in combat. Effect: That unit can use CHARGE abilities this turn even if it used a RUN ability in the same turn."}],
+"regiment":[
+{"n":"Strike Where Needed","t":"Once Per Battle, You declared a RETREAT ability","text":"Used By: The unit using that RETREAT ability. Effect: No mortal damage is inflicted on that unit by that RETREAT ability. In addition, that unit can still use CHARGE abilities this turn even though it used a RETREAT ability."},
+{"n":"Blaze of Glory","t":"Once Per Battle, Any Combat Phase","text":"Declare: Pick a friendly unit that is in combat. Effect: Until the end of the phase, each time a model in that unit is slain, make a vengeance roll of D6. On a 4+, inflict 1 mortal damage on an enemy unit in combat with that unit."}],
+"enh":[
+{"n":"Hallowed Scrolls","t":"Passive","text":"Effect: Your general has WARD (5+)."},
+{"n":"Morrda's Talon","t":"Passive","text":"Effect: Your general's Hallowed Greataxe has Crit (Mortal)."},
+{"n":"Quicksilver Draught","t":"Once Per Battle, Any Combat Phase","text":"Effect: Your general has STRIKE-FIRST this phase."},
+{"n":"Null Pendant","t":"Once Per Battle, End of Any Turn","text":"Declare: Roll a dice for each enemy unit contesting the same objective as your general. Effect: On a 2+, subtract the roll from the control score of that enemy unit this turn."}],
+"units":[
+{"n":"Lord-Vigilant on Gryph-stalker","general":true,"models":1,"mv":12,"hp":8,"sv":"3+","ctl":2,"kw":["HERO","CAVALRY"],
+ "weapons":[{"n":"Hallowed Greataxe","k":"melee","a":"5","h":"3+","w":"3+","r":"2","d":"2","ab":"-"},{"n":"Glyph-stalkers's Beak and Talons","k":"melee","a":"3","h":"4+","w":"3+","r":"1","d":"2","ab":"Companion"}],
+ "abil":[
+ {"n":"Deliver Judgement","t":"Once Per Battle, Any Combat Phase","text":"Declare: Pick a friendly non-HERO unit wholly within 12\" of this unit to be the target. Effect: The target can use 2 FIGHT abilities this phase. After the first is used, however, the target has STRIKE-LAST for the rest of the phase."},
+ {"n":"Plan the Attack","t":"Your Hero Phase","text":"Declare: Pick an objective you do not control. Effect: For the rest of the turn, add 1 to hit rolls for combat attacks made by friendly units that target enemy units contesting that objective."}]},
+{"n":"Lord-Veritant","models":1,"mv":5,"hp":6,"sv":"3+","ctl":2,"kw":["HERO","PRIEST","INFANTRY"],
+ "weapons":[{"n":"Staff of Abjuration","k":"melee","a":"1","h":"3+","w":"3+","r":"1","d":"3","ab":"-"},{"n":"Judgement Blade","k":"melee","a":"3","h":"3+","w":"3+","r":"1","d":"D3","ab":"Anti-WIZARD (+1 Rend), Anti-PRIEST (+1 Rend)"}],
+ "abil":[
+ {"n":"Sense Unholy Sorcery","t":"Passive","text":"Effect: This unit's Gryph-crow is a token. This unit has WARD (5+) while its Gryph-crow is on the battlefield. If you make an unmodified ward roll of 1 for this unit, remove its Gryph-crow from the battlefield."},
+ {"n":"Cleansing Fires","t":"Your Hero Phase","text":"Declare: Pick a visible enemy unit within 12\" of this unit to be the target, then make a chanting roll of D6. Effect: On a 3+, roll a dice for each model in the target unit. For each 5+, inflict 1 mortal damage on the target unit."}]},
+{"n":"Prosecutors","models":3,"reinforcement":true,"mv":12,"hp":2,"sv":"3+","ctl":1,"kw":["INFANTRY","FLY","REINFORCEMENTS"],
+ "weapons":[{"n":"Stormcall Javelin","k":"ranged","rng":"10\"","a":"1","h":"3+","w":"3+","r":"1","d":"D3","ab":"-"},{"n":"Stormcall Javelin","k":"melee","a":"3","h":"3+","w":"3+","r":"1","d":"1","ab":"-"}],
+ "abil":[{"n":"Skirmishers","t":"Passive","text":"Effect: This unit has a coherency range of 2\"."},{"n":"Heralds of Righteousness","t":"Passive","text":"Effect: When you make a charge roll for this unit, roll 1 additional dice."}]},
+{"n":"Liberators","models":5,"reinforcement":true,"mv":5,"hp":2,"sv":"3+","ctl":1,"kw":["INFANTRY","REINFORCEMENTS"],
+ "loadout":"4 Liberators armed with Warhammer. 1 Liberator armed with Grandhammer.",
+ "weapons":[{"n":"Warhammer","k":"melee","a":"2","h":"3+","w":"3+","r":"1","d":"1","ab":"Crit (Mortal)"},{"n":"Grandhammer","k":"melee","a":"2","h":"3+","w":"3+","r":"1","d":"2","ab":"Crit (Mortal)"}],
+ "abil":[{"n":"Stalwart Defenders","t":"Passive","text":"Effect: Add 3 to this unit's control score while it contests an objective wholly within friendly territory."}]}
+]}
