@@ -34,7 +34,7 @@ P.useAbilities=function(phase,tag){
    const ua=this.unitAbilities[key];if(ua.phase!==phase)continue;
    const i=key.indexOf(':'),un=key.slice(0,i);
    if(ua.who!=='any'&&o!==this.active)continue;
-   for(const u of this.live(o).filter(x=>x.name===un)){
+   for(const u of this.live(o).filter(x=>x.name===un&&!this.fx(x,'noAbilities',{}).has)){
     const ku=(u.id||u.name)+':'+key,kb=o+':'+key;
     if(L.phase[ku+':'+phKey])continue;
     if((ua.oncePerBattle||ua.oncePerBattleArmy)&&L.battle[ua.oncePerBattleArmy?kb:ku])continue;

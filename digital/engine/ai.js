@@ -48,7 +48,7 @@ function makeAgent(brain,base,me){
  const sel=(name,opts)=>brain.select(me,name,opts,rng);
  A.decide=(g,name,ctx)=>{const f=ctxF(g,me,ctx&&ctx.unit?1:0);f[10]=/^Command|^Completar/.test(String(name))?(/^Completar/.test(String(name))?1:0):1;const key=String(name).replace(/\d+/g,'');return sel('dec:'+key,[Z(),f])===1;};
  A.choose=(g,name,list,ctx)=>{if(!list.length)return null;const opts=list.map(it=>itemF(g,me,it));const i=sel('cho:'+String(name).slice(0,24),opts);return list[i];};
- A.pickUnits=(g,o,list,n,name)=>{const out=[];let l=list.slice();for(let k=0;k<Math.max(1,n)&&l.length;k++){const i=sel('pu:'+String(name||'').slice(0,24),l.map(u=>unitF(g,me,u)));out.push(l[i]);l.splice(i,1);}return out;};
+ A.pickUnits=(g,o,list,n,name)=>{const out=[];let l=g.pickable(list,o).slice();for(let k=0;k<Math.max(1,n)&&l.length;k++){const i=sel('pu:'+String(name||'').slice(0,24),l.map(u=>unitF(g,me,u)));out.push(l[i]);l.splice(i,1);}return out;};
  A.pickCasualty=(g,u,reason)=>{const n=u.models.length;if(n<=1||n>40)return 'auto';const c=g.centroid(u),auto=g.autoCasualty(u);const foes=g.live(1-me);
   const opts=u.models.map((m,i)=>{const t=u.models.slice();t.splice(i,1);const coh=n>2?(G.coherent({models:t,coh:u.coh})?1:0):1;const ne=foes.reduce((a,e)=>e.models.reduce((b,x)=>Math.min(b,Math.max(0,G.dist(m,x)-m.r-x.r)),a),30);const onObj=g.objectives.some(o=>OD(o,m.x,m.y)-m.r<=0)?1:0;
    return [1,clamp(G.dist(m,c)/6),clamp(ne/12),onObj,m.role?1:0,coh,reason==='coherencia'?1:0,n/Math.max(1,u.n0),0,0,i===auto?1:0];});
@@ -60,9 +60,12 @@ function makeAgent(brain,base,me){
   const foes=g.live(1-me);const opts=cands.map(R=>{const od=g.objectives.reduce((m,o)=>Math.min(m,OD(o,R.x,R.y)),30);const ne=foes.reduce((m,e)=>e.models.reduce((b,x)=>Math.min(b,Math.hypot(x.x-R.x,x.y-R.y)),m),40);const own=g.cfg.territory(me)({x:R.x,y:R.y})?1:-1;
    return [1,clamp(od/12),clamp(ne/20),clamp(Math.hypot(R.x-15,R.y-11)/18),own,clamp(R.x/30),clamp(R.y/22),0,0,0,0];});
   const c=cands[sel('relicpos:'+String(name).slice(0,16),opts)];return {x:c.x,y:c.y};};
- A.pickTarget=(g,u,list,name)=>{const i=sel('pt:'+String(name||'').slice(0,24),list.map(e=>unitF(g,me,e).map((x,j)=>j===1?clamp((u?G.unitGap(u,e):0)/24):x)));return list[i];};
+ A.pickTarget=(g,u,list0,name)=>{const list=u?g.pickable(list0,u.owner):list0;const i=sel('pt:'+String(name||'').slice(0,24),list.map(e=>unitF(g,me,e).map((x,j)=>j===1?clamp((u?G.unitGap(u,e):0)/24):x)));return list[i];};
  const pri=(f,on)=>{f[10]=on?1:0;return f;};
  A.shootTarget=(g,u,ts)=>{const best=ts.slice().sort((a,b)=>a.models.length-b.models.length)[0];const i=sel('shoot',ts.map(e=>pri(unitF(g,me,e).map((x,j)=>j===1?clamp(G.unitGap(u,e)/24):x),e===best)));return ts[i];};
+ // Reparto de ataques (Core 16.0): la IA decide por autoaprendizaje si reparte, con qué segundo objetivo y qué fracción de ataques le da
+ A.splitTargets=(g,u,mode,t,cand)=>{const opts=[Z()].concat(cand.map(e=>{const f=unitF(g,me,e).map((x,j)=>j===1?clamp(G.unitGap(u,e)/24):x);f[10]=0;return f;}));opts[0][0]=0.001;const i=sel('split1:'+mode,opts);return i===0?[]:[cand[i-1]];};
+ A.splitCounts=(g,u,mode,t,i,n,rows)=>rows.map(r=>{if(r.max<=r.min)return r.min;const fr=[0,0.25,0.5,0.75,1];const k=sel('splitfrac:'+mode,fr.map(f=>{const x=Z();x[0]=1;x[1]=f;x[2]=clamp(t.models.length/10);x[3]=clamp(t.hp*t.models.length/30);x[4]=i===0?1:0;x[5]=clamp(r.max/20);return x;}));return Math.round(r.min+(r.max-r.min)*fr[k]);});
  A.fightTarget=(g,u,ts)=>{const best=ts.slice().sort((a,b)=>a.models.length-b.models.length)[0];const i=sel('fight',ts.map(e=>pri(unitF(g,me,e),e===best)));return ts[i];};
  A.pickFighter=(g,list)=>{const i=sel('fighter',list.map(u=>unitF(g,me,u)));return list[i];};
  A.chargeTarget=(g,u,ts)=>{const c=ts.filter(e=>G.unitGap(u,e)<=12);if(!c.length)return null;const near=c.slice().sort((a,b)=>G.unitGap(u,a)-G.unitGap(u,b))[0];const opts=[Z()].concat(c.map(e=>pri(unitF(g,me,e).map((x,j)=>j===1?clamp(G.unitGap(u,e)/12):x),e===near)));const i=sel('charge',opts);return i===0?null:c[i-1];};

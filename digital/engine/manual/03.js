@@ -1,8 +1,20 @@
 'use strict';
 // 03 Blades of Khorne — Bloodbound Gore Pilgrims. Cada bloque cita el texto exacto (auditoría).
 // Registro: install(g,owner) registra hooks; activas: g.abilities[owner] = [{name,timing,can,run}]
-module.exports=function install(g,owner){
+module.exports=function install(g,owner){ if(!g._replay)(g._installs=g._installs||{})[owner]=install;
  g.tithe=g.tithe||[0,0];const A=g.abilities=g.abilities||[[],[]];
+ const enh=()=>g.enhPick&&g.enhPick[owner],gen=()=>g.live(owner).find(u=>u.general);
+ const wh=(u,c,r)=>u.models.every(m=>c.models.some(mm=>Math.hypot(m.x-mm.x,m.y-mm.y)-m.r-mm.r<=r));
+ const near16=()=>{const x=gen();return x?g.live(owner).filter(u=>(u===x||g.visible(x,u))&&wh(u,x,16)):[];};
+ // Resanguination — Your Hero Phase, Declare: "Pick a visible friendly unit wholly within 16" of your general, then make a chanting roll of D6." Effect: "On a 3+, Heal (D3) that unit."
+ if(enh()==='Resanguination')A[owner].push({name:'Resanguination',phase:'hero',who:'own',can:()=>!!gen()&&near16().length>0,run(ag){const l=near16();const t=ag.pickUnits?ag.pickUnits(g,owner,l,1,'Resanguination')[0]:l[0];if(g.rng.d6()>=3)g.heal(t,g.rng.d3());}});
+ // The Crimson Plate — Passive: "Your general has WARD (5+)."
+ if(enh()==='The Crimson Plate'){const x=gen();if(x)g.addFx(x,{k:'ward',v:5,until:'battle'});}
+ // Headhunter — Any Combat Phase, Declare: "Pick an enemy HERO in combat with your general." Effect: "Your general has STRIKE-FIRST this phase, but all attacks made by them this phase must target that enemy HERO."
+ if(enh()==='Headhunter')A[owner].push({name:'Headhunter',phase:'combat',who:'any',oncePerPhase:true,can:()=>!!gen()&&g.enemiesInCombat(gen()).some(e=>e.kw.includes('HERO')),
+  run(ag){const x=gen();const l=g.enemiesInCombat(x).filter(e=>e.kw.includes('HERO'));if(!l.length)return;const t=ag.pickTarget?ag.pickTarget(g,x,l,'Headhunter'):l[0];g.addFx(x,{k:'sfirst',flag:true,until:'phase'});x._forceTarget=t;x._forceTurn=g.round*10+g.turn;}});
+ // Unholy Flames — Your Hero Phase, Declare: "Pick a visible friendly unit wholly within 16" of your general, then make a chanting roll of D6." Effect: "On a 4+, add 1 to the Rend characteristic of that unit's melee weapons until the start of your next turn."
+ if(enh()==='Unholy Flames')A[owner].push({name:'Unholy Flames',phase:'hero',who:'own',can:()=>!!gen()&&near16().length>0,run(ag){const l=near16();const t=ag.pickUnits?ag.pickUnits(g,owner,l,1,'Unholy Flames')[0]:l[0];if(g.rng.d6()>=4)g.addFx(t,{k:'rend',v:1,until:'nextturn',cond:(c)=>c.w&&c.w.k==='melee'});}});
  // The Blood Tithe — Passive: "Each time a unit is destroyed during the battle, you receive 1 blood tithe point."
  g.on('destroyed',()=>{g.tithe[owner]++;});
  // Favoured of Khorne — Once Per Turn, Start of Your Turn: "Roll a dice. On a 2+, you receive 1 blood tithe point."

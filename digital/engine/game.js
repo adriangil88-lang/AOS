@@ -7,7 +7,7 @@ let UID=1;
 function baseR(u){if(u.kw.includes('MONSTER'))return BASE.MONSTER;if(u.kw.includes('WAR MACHINE'))return BASE['WAR MACHINE'];if(u.kw.includes('CAVALRY'))return BASE.CAVALRY;if(u.kw.includes('BEAST'))return BASE.BEAST;return BASE.INFANTRY;}
 function makeUnit(def,owner,opts={}){
  const u={id:UID++,owner,name:def.n,def,mv:parseMove(def.mv),hp:def.hp,sv:parseInt(def.sv)||7,ctl:def.ctl,ward:def.ward?parseInt(def.ward):null,
-  kw:def.kw||[],weapons:def.weapons||[],abil:def.abil||[],general:!!def.general,models:[],n0:0,dmg:0,
+  kw:def.kw||[],weapons:(def.weapons||[]).map(w=>({...w})),abil:def.abil||[],general:!!def.general,models:[],n0:0,dmg:0,
   fx:[],used:{},flags:{},reinf:!!def.reinforcement||(def.kw||[]).includes('REINFORCEMENTS'),replacement:!!opts.replacement,destroyed:false,reserve:false,enh:[],tokens:{}};
  u.n0=def.models;u.r=baseR(u);return u;}
 const COMPK=new Set(['hit','wound','atk','rend','rendSet','crit2','critAW','critMortal','critD6','hitMortal','dmg','dmgSet','damage']);
@@ -33,7 +33,10 @@ class Game{
  // ---------- distancias / combate ----------
  visible(A,B,ignoreTerrain){ // línea recta entre modelos; terrenos obscuring bloquean salvo que A tenga FLY... (simplificado a rectángulos)
   for(const a of A.models)for(const b of B.models){let ok=true;if(B.fx&&B.fx.some(f=>f.k==='cloak')&&Math.hypot(a.x-b.x,a.y-b.y)-a.r-b.r>12)continue;if(!ignoreTerrain)for(const T of this.terrain){if(T.obscuring&&G.segHitsRect(a,b,T)&&!A.kw.includes('FLY')){ok=false;break;}}if(ok)return true;}return false;}
- rerollHook(kind,u,v){for(const f of (this.rerollFns||[])){if(f(kind,u,v))return true;}return false;}
+ rerollHook(kind,u,v){
+  // Glimmering (Cities of Sigmar): «Each phase, you can re-roll 1 hit roll, or 1 wound roll, or 1 save roll made for your general»
+  if(u&&(kind==='hit'||kind==='wound'||kind==='save')&&this.fx(u,'rerollOne',{}).has){const k=this.round+'.'+this.turn+'.'+this.phase;if(u._r1!==k){const ag=this.agents[u.owner];if(!ag.decide||ag.decide(this,'Re-roll',{kind,u,v})){u._r1=k;return true;}}}
+  for(const f of (this.rerollFns||[])){if(f(kind,u,v))return true;}return false;}
  oaBlocked(att,tgt){if(!this.fx(tgt,'oneAttacker',{}).has)return false;const k=this.round*10+this.turn+'.'+this.phase;return !!(tgt._oa&&tgt._oa.k===k&&tgt._oa.u!==att);}
  inCombatRange(A,B){return G.within(A,B,3);}
  enemiesInCombat(u){return this.live(1-u.owner).filter(e=>this.inCombatRange(u,e)&&this.visible(u,e,true)&&this.visible(e,u,true));}
@@ -46,24 +49,30 @@ class Game{
  weaponAbils(w){return (w.ab||'').split(/,\s*/).map(s=>s.trim()).filter(s=>s&&s!=='-');}
  hasAb(w,name){return this.weaponAbils(w).some(a=>a.toLowerCase().startsWith(name.toLowerCase()));}
  // resuelve ataques de una unidad contra una unidad objetivo. mode:'melee'|'ranged'. Devuelve puntos de daño (pool) antes de wards.
- attack(att,tgt,mode,opts={}){
-  let pool=0;const rng=this.rng;const ctxBase={att,tgt,mode};if(this.emit)this.emit('attackDeclared',{att,tgt,mode});if(this.fx(tgt,'oneAttacker',{}).has){const k=this.round*10+this.turn+'.'+this.phase;if(!tgt._oa||tgt._oa.k!==k)tgt._oa={k,u:att};}
+ // «cannot be picked to be the target of friendly abilities» (Scroll of Petrification)
+ pickable(list,owner){const l=list.filter(x=>!(x.owner===owner&&this.fx(x,'noAbilities',{}).has));return l.length?l:list;}
+ profileWeapons(att,mode,tgt){
   let ws=att.weapons.filter(w=>w.k===mode);
   {const groups={};for(const w of ws){const i=w.n.indexOf(': ');if(i>0)(groups[w.n.slice(0,i)]=groups[w.n.slice(0,i)]||[]).push(w);}
    for(const gname in groups){if(groups[gname].length<2)continue;let opts=groups[gname].map(w=>w.n);this.emit('chooseProfile',{unit:att,mode,group:gname,options:opts,target:tgt});if(!opts.length)opts=groups[gname].map(w=>w.n);
     const ag=this.agents[att.owner];const pick=(att._chosen&&att._chosen[gname]&&opts.includes(att._chosen[gname]))?att._chosen[gname]:(ag.chooseProfile?ag.chooseProfile(this,att,opts,tgt):opts[0]);
     ws=ws.filter(w=>!(groups[gname].includes(w)&&w.n!==pick));}}
+  return ws;}
+ attack(att,tgt,mode,opts={}){
+  let pool=0;const rng=this.rng;const ctxBase={att,tgt,mode};if(this.emit)this.emit('attackDeclared',{att,tgt,mode});if(this.fx(tgt,'oneAttacker',{}).has){const k=this.round*10+this.turn+'.'+this.phase;if(!tgt._oa||tgt._oa.k!==k)tgt._oa={k,u:att};}
+  const plan=opts.plan||null;let ws=plan?plan.ws:this.profileWeapons(att,mode,tgt);
   for(const w of ws){
    // modelos que atacan: los que alcanzan (simplificación: todos los modelos con el objetivo en alcance/visible)
    const _curv=mode==='ranged'&&att.general&&this.curvedShots&&this.curvedShots[att.owner]&&this.leeward&&this.leeward[att.owner];const _ep=_curv?this.edgePt(att.owner,tgt):null;
    let models=att.models.filter(m0=>{const m=_ep||m0;if(mode==='ranged'){const rng2=(parseInt(w.rng)||0)+this.fx(att,'range',{w}).sum;return tgt.models.some(t=>Math.max(0,G.dist(m,t)-m.r-t.r)<=rng2);}return tgt.models.some(t=>Math.max(0,G.dist(m,t)-m.r-t.r)<=3);});
    if(opts.models)models=models.filter(m=>opts.models.includes(m));
+   let takeOf=null;if(plan){takeOf=new Map(plan.entries.filter(e=>e.w===w&&e.take>0).map(e=>[e.m,e.take]));models=att.models.filter(m=>takeOf.has(m));}
    if(w.damagedOnly&&!att.dmg)continue;
    const comp=this.hasAb(w,'Companion');
    for(const m of models){
-    let A=rng.expr(w.a);
+    let A=plan?takeOf.get(m):rng.expr(w.a);
     const ctx={...ctxBase,w};
-    {const fa=this.fx(att,'atk',ctx);A=fa.set!==null?(typeof fa.set==='string'?rng.expr(fa.set):fa.set)+fa.sum:Math.max(1,A+fa.sum);}
+    if(!plan){const fa=this.fx(att,'atk',ctx);A=fa.set!==null?(typeof fa.set==='string'?rng.expr(fa.set):fa.set)+fa.sum:Math.max(1,A+fa.sum);}
     const critMortal=this.hasAb(w,'Crit (Mortal)')||this.fx(att,'critMortal',ctx).has,crit2=this.hasAb(w,'Crit (2 Hits)')||this.fx(att,'crit2',ctx).has,critAW=this.hasAb(w,'Crit (Auto-wound)')||this.fx(att,'critAW',ctx).has;
     let rend=(parseInt(w.r)||0);
     {const rs=this.fx(att,'rendSet',ctx).set;if(rs!==null&&rs!==undefined)rend=rs;}

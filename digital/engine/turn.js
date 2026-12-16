@@ -1,5 +1,5 @@
 'use strict';const OD=require('./geom.js').objDist;
-const {Game,makeUnit}=require('./game.js');require('./events.js');require('./abilities.js');require('./dispatch.js');require('./cards.js');require('./commands.js');require('./twists.js');require('./relics.js');require('./prebattle.js');require('./reinforce.js');require('./terrain.js');const G=require('./geom.js');
+const {Game,makeUnit}=require('./game.js');require('./events.js');require('./abilities.js');require('./dispatch.js');require('./cards.js');require('./commands.js');require('./twists.js');require('./relics.js');require('./prebattle.js');require('./reinforce.js');require('./split.js');require('./terrain.js');const G=require('./geom.js');
 const OBJ_R=2; // Spearhead 6.0/6.1: el objetivo es todo el círculo impreso (radio 2"); un modelo sobre él (total o parcialmente) lo disputa
 const P=Game.prototype;
 const tk=(g)=>g.round*10+g.turn;
@@ -27,6 +27,7 @@ P.translate=function(u,dest,maxD,rule){
  return 0;};
 P.ctlOf=function(u){const x=this.fx(u,'ctl',{}).sum;let v=u.ctl+(this.fx(u,'ignoreNegCtl',{}).has?Math.max(0,x):x);const cm=this.fx(u,'ctlMax',{});if(cm.set!==null&&cm.set!==undefined)v=Math.min(v,cm.set);return u.ctl>0?Math.max(1,v):Math.max(0,v);};
 P.doMove=function(u,kind,dest){
+ if(this.fx(u,'noAbilities',{}).has)return; // «cannot use abilities» (Scroll of Petrification): tampoco Move
  if(u.placedTurn===tk(this)&&kind!=='none')return false;
  const inC=this.inCombat(u);
  if((kind==='normal'||kind==='run')&&inC)return false;if(kind==='retreat'&&!inC)return false;
@@ -65,6 +66,7 @@ P.pileIn=function(u){
  const g=G.unitGap(u,t);if(g<=0.05)return;this.translate(u,tc,Math.min(3,g),'x');};
 // ---------- disparo ----------
 P.shootTargets=function(u){
+ if(this.fx(u,'noAbilities',{}).has)return [];
  if(u.noShootT===tk(this))return [];
  const inC=this.inCombat(u);
  return this.live(1-u.owner).filter(e=>{
@@ -77,16 +79,16 @@ P.shootTargets=function(u){
   return G.unitGap(u,e)<=maxr;});};
 P.doShoot=function(u,t){
  if(u.noShootT===tk(this))return;
- this.emit('shot',{unit:u,target:t});const pool=this.attack(u,t,'ranged');const r=this.applyDamage(t,pool,u);
+ this.emit('shot',{unit:u,target:t});const r=this.resolveAttacks(u,t,this.shootTargets(u),'ranged',false);
  this.say(`  ${u.name} J${u.owner+1} dispara a ${t.name}: ${r.dealt} daño, ${r.slain} bajas`);};
 // ---------- combate ----------
-P.canFight=function(u){return !u.destroyed&&!u.reserve&&!u.fought&&(this.inCombat(u)||u.chargedTurn===tk(this));};
+P.canFight=function(u){return !u.destroyed&&!u.reserve&&!u.fought&&!this.fx(u,'noAbilities',{}).has&&(this.inCombat(u)||u.chargedTurn===tk(this));};
 P.doFight=function(u){
  u.fought=true;this.emit('startFight',{unit:u});this.emit('fought',{unit:u});this.pileIn(u);
  const tg=this.enemiesInCombat(u).filter(e=>!this.oaBlocked(u,e));if(!tg.length)return;
  // todos los ataques melee: reparto simple — el agente elige objetivos; aquí todo al elegido por agente
- const ag=this.agents[u.owner];let t=ag.fightTarget?ag.fightTarget(this,u,tg):tg[0];if(u._forceTarget&&tg.includes(u._forceTarget)&&u._forceTurn===this.round*10+this.turn)t=u._forceTarget;
- const pool=this.attack(u,t,'melee');const r=this.applyDamage(t,pool,u);
+ let forced=false;const ag=this.agents[u.owner];let t=ag.fightTarget?ag.fightTarget(this,u,tg):tg[0];if(u._forceTarget&&tg.includes(u._forceTarget)&&u._forceTurn===this.round*10+this.turn){t=u._forceTarget;forced=true;}
+ const r=this.resolveAttacks(u,t,tg,'melee',forced);
  this.say(`  ${u.name} J${u.owner+1} lucha vs ${t.name}: ${r.dealt} daño, ${r.slain} bajas`);this.emit('afterFight',{unit:u,dealt:r.dealt,slain:r.slain});this._twoFights(u);};
 P._twoFights=function(u){const k=this.round*10+this.turn;if(u.destroyed||!this.fx(u,'twoFights',{}).has||u._tf===k)return;u._tf=k;u.fought=false;this.addFx(u,{k:'slast',flag:true,until:'phase'});};
 function allowed2(elig){return (x)=>true;}
@@ -137,7 +139,7 @@ P.runTurn=function(p){
  this.expire('phase');this.phase='shooting';this.useAbilities('shooting');
  for(const u of this.live(p).slice()){if(u.destroyed)continue;const ts=this.shootTargets(u);if(!ts.length)continue;const t=ag.shootTarget?ag.shootTarget(this,u,ts):ts[0];if(t)this.doShoot(u,t);}
  this.expire('phase');this.phase='charge';this.useAbilities('charge','pre');
- for(const u of this.live(p).slice()){if(u.destroyed)continue;if(this.inCombat(u)||this.chargeLocked(u)||this.fx(u,'noCharge',{}).has)continue;const ts=this.live(1-p);let t=ag.chargeTarget?ag.chargeTarget(this,u,ts):null;if(t)this.doCharge(u,t);else if(u.models.length&&this.raceLoot&&this.raceLoot.p===p&&this.raceLoot.k===tk(this)&&this.relics.includes(this.raceLoot.r)&&(!ag.decide||ag.decide(this,'Race for the Loot: cargar a la reliquia',{owner:p,unit:u})))this.doCharge(u,this.relicAsTarget(this.raceLoot.r,p));}
+ for(const u of this.live(p).slice()){if(u.destroyed)continue;if(this.inCombat(u)||this.chargeLocked(u)||this.fx(u,'noCharge',{}).has||this.fx(u,'noAbilities',{}).has)continue;const ts=this.live(1-p);let t=ag.chargeTarget?ag.chargeTarget(this,u,ts):null;if(t)this.doCharge(u,t);else if(u.models.length&&this.raceLoot&&this.raceLoot.p===p&&this.raceLoot.k===tk(this)&&this.relics.includes(this.raceLoot.r)&&(!ag.decide||ag.decide(this,'Race for the Loot: cargar a la reliquia',{owner:p,unit:u})))this.doCharge(u,this.relicAsTarget(this.raceLoot.r,p));}
  this.useAbilities('charge','post');this.expire('phase');this.phase='combat';this.useAbilities('combat');this.fightPhase();
  this.expire('phase');this.phase='end';this.useAbilities('end');this.emit('endTurn',{player:p});this.scoreTurn();if(this.twistAfter)this.twistAfter(p);this.objectives=this.objectives.filter(o=>!o.temp); // habilidades de 'End of Your/Any Turn' antes de puntuar (orden fijo; TODO: dejar elegir al jugador activo)
  for(const u of this.units){u.fx=u.fx.filter(f=>!(f.until==='turn'));}
@@ -149,6 +151,7 @@ P.runBattle=function(){
  this.units.forEach(u=>{if(!u.models.length&&!u.reserve)u.destroyed=false;});
  this.updateControl();
  for(this.round=1;this.round<=4&&!this.over;this.round++){
+  if(this.round===1)for(const u of this.units)u._w0=u.weapons.map(w=>({...w}));
   this.say(`===== RONDA ${this.round} =====`);this.underdogP=this.vp[0]===this.vp[1]?-1:(this.vp[0]<this.vp[1]?0:1);
   // priority roll (ronda 1: el atacante decide)
   if(this.round===1){const at=this.cfg.attacker,ga=this.agents[at].goFirst;this.firstPlayer=this.cfg.attackerFirst===true||!ga?at:(ga.call(this.agents[at],this)?at:1-at);}

@@ -1,7 +1,7 @@
 'use strict';const OD=require('../geom.js').objDist;
 // 05 Cities of Sigmar — Castelite Company. Cada bloque cita el texto exacto (auditoría).
 const G=require('../geom.js');const {OBJ_R}=require('../turn.js');
-module.exports=function install(g,owner){
+module.exports=function install(g,owner){ if(!g._replay)(g._installs=g._installs||{})[owner]=install;
  const A=g.abilities=g.abilities||[[],[]];g.unitAbilities=g.unitAbilities||{};g.consecrated=g.consecrated||[];
  const pick=()=>g.regimentPick&&g.regimentPick[owner],enh=()=>g.enhPick&&g.enhPick[owner];
  const gen=()=>g.live(owner).find(u=>u.general),tk=()=>g.round*10+g.turn;
