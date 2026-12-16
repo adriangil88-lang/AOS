@@ -392,3 +392,9 @@ Con 0/1/2/3 DPP: ward null/6+/5+/5+ y «ignorar el primer punto de daño de cada
 - 9 mutaciones detectadas (umbral, control, disputa, valor de ward, condición de tocar el objetivo).
 - Ayuda de la sonda: las fx permanentes de la carga del ejército (`until:'battle'`) se conservan entre iteraciones (línea base por unidad).
 - No cubierto: Gale Force, Storm Brewing, Great Snarlin' Howl, Ironweld Discipline, Cycle of Corruption, Flask of Stonehorn Blood, Blood Rites, Savagery Upon Savagery, llegadas desde reserva.
+
+## v076 — Blood Rites y Cycle of Corruption (+13; total bloque T = 132)
+- Nuevas: Blood Rites (rondas 1–4: +1 carrera, +1 carga, +1 impactar solo melé, +1 herir solo melé; se acumulan y no se repiten), Cycle of Corruption (ronda 1: ciclo 1–4 con probabilidad 1/4 y nunca 5/6; después 1→2→3→4→1).
+- 11 mutaciones detectadas (valores, orden, filtro de melé, repetición, repetición de tirada 5+, vuelta del ciclo, ronda de inicio).
+- Las llegadas desde reserva / set-up (Fated Arrival, Squigalanche, 'Ere We Go!, On the Mawpath, Spectral Procession, Infectious Hosts) ya están en el bloque S (setupOracle, v045).
+- No cubierto: Gale Force, Storm Brewing, Great Snarlin' Howl (arma Companion), Ironweld Discipline (disparo fuera de fase), Flask of Stonehorn Blood, Savagery Upon Savagery.
