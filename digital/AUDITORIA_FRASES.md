@@ -345,3 +345,7 @@ Con 0/1/2/3 DPP: ward null/6+/5+/5+ y «ignorar el primer punto de daño de cada
 - Oráculo: Delusion of the Great Feast (si se cree la Delusion: SERFS devuelve D3; resto cura 1; con otra Delusion sin efecto). Mutaciones detectadas (D3→D6, cura 2, sin condición). Con esto queda cubierta toda la curación/retorno planificada salvo Verdurous Harmony para Tree-Revenants (D3) y el bono de control del Banner.
 - Auditoría 20 partidas semilla 7023: sin violaciones de invariantes.
 - Pendiente: ward/strike activas (29), modificadores (22), «otras» (135).
+
+## v067 — Concesión de efectos (ward / salvación / ataques / tirada de ward)
+- Nuevo bloque T (`grantFxOracle`, 15 comprobaciones): Blessing of Khaine (+1 tirada de ward), Knight of Shrouds Discorporate (WARD 5+ a ≤9"), Plant the Icon (WARD 5+ a ≤12"), Scroll of Petrification (WARD 2+ y sin habilidades), Mork's Eye Pebble (WARD 5+ solo fase de disparo y a ≤12"), Discorporate de regimiento (2+ ⇒ +1 salvación), Get Stuck In, Ladz! (2+ ⇒ +1 Ataques solo cuerpo a cuerpo, ≤12"), Protection of Hysh (conjuro 7+ ⇒ WARD 5+). Mutaciones detectadas en las 10 probadas (valor, distancia, probabilidad, condición de fase).
+- No cubierto aquí: Flask of Stonehorn Blood (oncePerBattle interno a la partida), Raiders' Resolve, Shield of Fate, Rune of Fiery Determination, Consecrate the Land, Gardener of Nurgle, Scroll… (siguiente tanda).
