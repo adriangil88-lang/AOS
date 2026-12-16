@@ -87,3 +87,4 @@ Erratas abril 2026 aplicadas a data/*.json (script tools/apply_errata.py). Pendi
 - manual/20.js (Skyhammer Task Force) hecho; motor: evento beforeMove, fx atk con set (fija Attacks), rerollCharge once. Siguiente: 21.
 - manual/21.js (Glittering Phalanx) hecho; motor: elección de perfiles de arma 'Grupo: Perfil' (evento chooseProfile, ag.chooseProfile), weapon.noSequence (ataque sin secuencia), fx range, g.fightDouble (Lightning Reactions: 2 unidades), evento lightning; 05 migrado de beforeShoot a chooseProfile. Siguiente: 22.
 - manual/22.js (Hurakan Vanguard) hecho (borde de sotavento g.leeward[owner]). TODO motor: consumir fx moveTowardEdge (Roaring Headwind) y g.curvedShots (medir alcance/visibilidad desde borde), terreno T.large. Siguiente: 23.
+- manual/23.js (Bleak Host) hecho; motor: evento 'crit', modelSlain trae model; CORREGIDO: removeModel ya no elimina modelos extra por coherencia (era un fallo de reglas; la coherencia se exige al mover). Siguiente: 24.

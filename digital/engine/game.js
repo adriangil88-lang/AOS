@@ -73,6 +73,7 @@ class Game{
      let critHit=hr===6||(att.fx.some(f=>f.k==='crit5'&&(!f.cond||f.cond(ctx,this)))&&hr>=5);
      let hit=(hr!==1)&&(hr+hmod>=hitNeed||critHit&&hr+hmod>=hitNeed);
      if(hit&&att.fx.some(f=>f.k==='hitOnly6'&&(!f.cond||f.cond(ctx,this)))&&hr!==6)hit=false;
+     if(critHit&&hit&&this.emit)this.emit('crit',{att});
      if(!hit&&this.failHook&&this.failHook('hit',att,att,tgt)){hr=6;hit=true;critHit=true;}
      if(critHit&&critMortal){const d=this.dmgVal(att,tgt,w,mode,ctx);pool+=d;continue;}
      if(!hit)continue;
@@ -104,15 +105,13 @@ class Game{
   if(ward){let k=0;for(let i=0;i<pool;i++){if(this.rng.d6()+this.fx(tgt,'wardRoll',{}).sum>=ward)k++;}p=pool-k;}
   if(p>0&&this.fx(tgt,'ignoreFirst',{}).has){const k=this.round+'.'+this.turn+'.'+this.phase;if(tgt._ign!==k){tgt._ign=k;p--;}}
   tgt.dmg+=p;let slain=0;if(p>0&&this.emit)this.emit('damaged',{unit:tgt,src,n:p});
-  while(tgt.dmg>=tgt.hp&&tgt.models.length>0){tgt.dmg-=tgt.hp;if(tgt.models.length===1&&this.emit)this.emit('beforeDestroy',{unit:tgt,src});this.removeModel(tgt);slain++;if(this.emit)this.emit('modelSlain',{unit:tgt,src});}
+  while(tgt.dmg>=tgt.hp&&tgt.models.length>0){tgt.dmg-=tgt.hp;if(tgt.models.length===1&&this.emit)this.emit('beforeDestroy',{unit:tgt,src});const rmM=this.removeModel(tgt);slain++;if(this.emit)this.emit('modelSlain',{unit:tgt,model:rmM,src});}
   if(tgt.models.length===0)this.destroy(tgt,src);
   if(src)this.stats.dmg[src.owner]+=p;
   return{dealt:p,slain};}
  wardOf(u){let best=u.ward||null;for(const f of u.fx)if(f.k==='ward'&&(!f.cond||f.cond({},this))){best=best===null?f.v:Math.min(best,f.v);}return best;}
  removeModel(u){ // el comandante elige: quita el más alejado del centro para mantener coherencia
-  const c=this.centroid(u);u.models.sort((a,b)=>G.dist(b,c)-G.dist(a,c));u.models.shift();
-  // coherencia: quitar adicionales hasta que sea un grupo
-  let guard=0;while(u.models.length>1&&!G.coherent(u)&&guard++<50){u.models.shift();}}
+  const c=this.centroid(u);u.models.sort((a,b)=>G.dist(b,c)-G.dist(a,c));return u.models.shift();} // la coherencia se exige al mover, no al retirar bajas
  destroy(u,src){u.destroyed=true;u.models=[];u.dmg=0;this.say(`  ✖ ${u.name} (J${u.owner+1}) destruida`);if(src)this.stats.kills[src.owner]++;if(this.hooks.onDestroy)this.hooks.onDestroy(this,u);}
  mortal(tgt,n,src){return this.applyDamage(tgt,n,src);}
 }
