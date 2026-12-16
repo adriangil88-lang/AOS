@@ -50,10 +50,10 @@ class Game{
     let A=rng.expr(w.a);
     const ctx={...ctxBase,w};
     A=Math.max(1,A+this.fx(att,'atk',ctx).sum);
-    const critMortal=this.hasAb(w,'Crit (Mortal)'),crit2=this.hasAb(w,'Crit (2 Hits)'),critAW=this.hasAb(w,'Crit (Auto-wound)');
+    const critMortal=this.hasAb(w,'Crit (Mortal)')||this.fx(att,'critMortal',ctx).has,crit2=this.hasAb(w,'Crit (2 Hits)'),critAW=this.hasAb(w,'Crit (Auto-wound)');
     let rend=(parseInt(w.r)||0);
     for(const ab of this.weaponAbils(w)){const a=ab.match(/^Anti-([A-Za-z\- ]+)\s*\(\+1 Rend\)/i);if(a){const k=a[1].trim().toUpperCase();if(tgt.kw.includes(k)||(k==='CHARGE'&&tgt.chargedTurn===this.round*10+this.turn)||(k==='HERO'&&tgt.kw.includes('HERO')))rend++;}}
-    rend+=this.fx(att,'rend',ctx).sum;if(!comp)rend+=0;rend=Math.max(0,rend);
+    rend+=this.fx(att,'rend',ctx).sum+this.fx(tgt,'rend_against',ctx).sum;if(!comp)rend+=0;rend=Math.max(0,rend);
     let dmgChar=w.d;
     for(let i=0;i<A;i++){
      this.stats.attacks++;

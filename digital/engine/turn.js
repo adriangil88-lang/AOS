@@ -63,7 +63,7 @@ P.shootTargets=function(u){
   return G.unitGap(u,e)<=maxr;});};
 P.doShoot=function(u,t){
  if(u.ranTurn===tk(this))return;
- const pool=this.attack(u,t,'ranged');const r=this.applyDamage(t,pool,u);
+ this.emit('shot',{unit:u,target:t});const pool=this.attack(u,t,'ranged');const r=this.applyDamage(t,pool,u);
  this.say(`  ${u.name} J${u.owner+1} dispara a ${t.name}: ${r.dealt} daño, ${r.slain} bajas`);};
 // ---------- combate ----------
 P.canFight=function(u){return !u.destroyed&&!u.reserve&&!u.fought&&(this.inCombat(u)||u.chargedTurn===tk(this));};
