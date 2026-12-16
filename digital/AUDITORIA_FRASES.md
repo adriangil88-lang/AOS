@@ -147,3 +147,7 @@ La página oficial de Sand and Bone no da posiciones de objetivos (están impres
 - **Nombres de objetivos de City of Ash**: verificados contra los emblemas impresos (martillo = Ghal Maraz, «S» con cola doble = Twin-Tailed Comet, rueda = Great Wheel, estrella = High Star) sobre ambos tableros.
 - **Carreteras y glorieta** de Shattered Crossroads dibujadas en 3D (franjas de 4" recortadas al tablero + disco de la glorieta).
 - **Solo vista 3D**: eliminada la vista 2D.
+
+## Más datos oficiales (16-dic, tarde)
+- Objetivos de Sand and Bone: Dolorum 5 (central de 7", resto de 5"), Ossia 4 (todos de 5") — Goonhammer review; radios corregidos a 2,5" y 3,5" (antes 2,45/3,4 medidos de la imagen). Nombres Dais of Blood / Dais of the Necropolis: siguen asignados por emblema (cráneo con corona de espinas = Blood, cráneo osiarca = Necropolis; mismo emblema en ambos tableros), ninguna fuente los ubica.
+- La IA coloca reliquias e icono por autoaprendizaje (`relicPoint`: elige entre candidatos legales según cercanía a objetivos, profundidad en su territorio, distancia al enemigo y centralidad).

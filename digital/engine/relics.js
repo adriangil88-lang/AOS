@@ -58,7 +58,7 @@ P.relicSpotOk=function(R,opt){
 P.pickSpot=function(p,name,d,opt){
  const ag=this.agents[p];let R=null;
  for(let i=0;i<3000&&!R;i++){
-  const c=(ag.relicPoint&&i<1000)?ag.relicPoint(this,p,name,i,opt):{x:this.rng.next()*this.W,y:this.rng.next()*this.H};
+  const c=(ag.relicPoint&&i<1000)?ag.relicPoint(this,p,name,i,{...opt,d}):{x:this.rng.next()*this.W,y:this.rng.next()*this.H};
   const cand=mk(name,d,c.x,c.y,this.rng.next()<0.5);if(this.relicSpotOk(cand,{...opt,p}))R=cand;}
  if(!R)for(let i=0;i<3000&&!R;i++){const cand=mk(name,d,this.rng.next()*this.W,this.rng.next()*this.H,this.rng.next()<0.5);if(this.relicSpotOk(cand,{...opt,p,loose:true}))R=cand;}
  return R;};

@@ -53,6 +53,13 @@ function makeAgent(brain,base,me){
   const opts=u.models.map((m,i)=>{const t=u.models.slice();t.splice(i,1);const coh=n>2?(G.coherent({models:t,coh:u.coh})?1:0):1;const ne=foes.reduce((a,e)=>e.models.reduce((b,x)=>Math.min(b,Math.max(0,G.dist(m,x)-m.r-x.r)),a),30);const onObj=g.objectives.some(o=>OD(o,m.x,m.y)-m.r<=0)?1:0;
    return [1,clamp(G.dist(m,c)/6),clamp(ne/12),onObj,m.role?1:0,coh,reason==='coherencia'?1:0,n/Math.max(1,u.n0),0,0,i===auto?1:0];});
   return sel('cas',opts);};
+ // colocación de reliquias / icono: el agente genera candidatos legales y elige uno por autoaprendizaje (features: cercanía a objetivos, profundidad en su territorio, distancia al enemigo, centralidad)
+ A.relicPoint=(g,p,name,i,opt)=>{const d=opt&&opt.d;if(!d||i>0||!g.relicSpotOk)return {x:g.rng.next()*g.W,y:g.rng.next()*g.H};
+  const cands=[];for(let k=0;k<400&&cands.length<10;k++){const x=1+brain.rng()*(g.W-2),y=1+brain.rng()*(g.H-2);const R={x,y,x0:x-d.w/2,x1:x+d.w/2,y0:y-d.h/2,y1:y+d.h/2};if(g.relicSpotOk(R,{...opt,p}))cands.push(R);}
+  if(!cands.length)return {x:g.rng.next()*g.W,y:g.rng.next()*g.H};
+  const foes=g.live(1-me);const opts=cands.map(R=>{const od=g.objectives.reduce((m,o)=>Math.min(m,OD(o,R.x,R.y)),30);const ne=foes.reduce((m,e)=>e.models.reduce((b,x)=>Math.min(b,Math.hypot(x.x-R.x,x.y-R.y)),m),40);const own=g.cfg.territory(me)({x:R.x,y:R.y})?1:-1;
+   return [1,clamp(od/12),clamp(ne/20),clamp(Math.hypot(R.x-15,R.y-11)/18),own,clamp(R.x/30),clamp(R.y/22),0,0,0,0];});
+  const c=cands[sel('relicpos:'+String(name).slice(0,16),opts)];return {x:c.x,y:c.y};};
  A.pickTarget=(g,u,list,name)=>{const i=sel('pt:'+String(name||'').slice(0,24),list.map(e=>unitF(g,me,e).map((x,j)=>j===1?clamp((u?G.unitGap(u,e):0)/24):x)));return list[i];};
  const pri=(f,on)=>{f[10]=on?1:0;return f;};
  A.shootTarget=(g,u,ts)=>{const best=ts.slice().sort((a,b)=>a.models.length-b.models.length)[0];const i=sel('shoot',ts.map(e=>pri(unitF(g,me,e).map((x,j)=>j===1?clamp(G.unitGap(u,e)/24):x),e===best)));return ts[i];};

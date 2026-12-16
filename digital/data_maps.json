@@ -85,7 +85,7 @@
   "Behemat"
  ],
  "objective_radius_in": 2.0,
- "boards_source": "Medido sobre las imágenes de tablero del mod (1500x1120 px = 30x22,4 in, 50 px/in; el campo de 30x22 se toma con y=(py-10)/50). Formas y tamaños de City of Ash: Wahapedia (City of Ash, abril 2026: 4 objetivos pequeños rectangulares + junction circular en Shattered Crossroads; 4 circulares de 4\" + ruin rectangular 10 3/4\"x7\" en Ashen Bastion; los nombres Ghal Maraz, Twin-Tailed Comet, High Star y Great Wheel son de los 4 pequeños, asignados por emblema = nameInferred). Nombres Fire and Jade: emblemas del libro Spearhead p.52. Radio = disco impreso completo (el objetivo es todo el círculo/rectángulo).",
+ "boards_source": "Medido sobre las imágenes de tablero del mod (1500x1120 px = 30x22,4 in, 50 px/in; el campo de 30x22 se toma con y=(py-10)/50). Formas y tamaños de City of Ash: Wahapedia (City of Ash, abril 2026: 4 objetivos pequeños rectangulares + junction circular en Shattered Crossroads; 4 circulares de 4\" + ruin rectangular 10 3/4\"x7\" en Ashen Bastion; los nombres Ghal Maraz, Twin-Tailed Comet, High Star y Great Wheel son de los 4 pequeños, asignados por emblema = nameInferred). Nombres Fire and Jade: emblemas del libro Spearhead p.52. Radio = disco impreso completo (el objetivo es todo el círculo/rectángulo). | Ossia/Dolorum: diámetros oficiales (Goonhammer review): objetivos de 5\" (r=2,5) y el central de Dolorum de 7\" (r=3,5).",
  "boards": {
   "Aqshy": {
    "objectives": [
@@ -160,26 +160,26 @@
     {
      "x": 2.43,
      "y": 4.7,
-     "r": 2.45,
+     "r": 2.5,
      "name": "Dais of Blood",
      "nameInferred": true
     },
     {
      "x": 17.45,
      "y": 8.61,
-     "r": 2.45,
+     "r": 2.5,
      "name": "Dais of the Necropolis",
      "nameInferred": true
     },
     {
      "x": 12.55,
      "y": 13.39,
-     "r": 2.45
+     "r": 2.5
     },
     {
      "x": 27.55,
      "y": 17.3,
-     "r": 2.45
+     "r": 2.5
     }
    ],
    "crypt": {
@@ -192,31 +192,31 @@
     {
      "x": 7.45,
      "y": 2.24,
-     "r": 2.45,
+     "r": 2.5,
      "name": "Dais of Blood",
      "nameInferred": true
     },
     {
      "x": 27.55,
      "y": 4.67,
-     "r": 2.45,
+     "r": 2.5,
      "name": "Dais of the Necropolis",
      "nameInferred": true
     },
     {
      "x": 15,
      "y": 11.0,
-     "r": 3.4
+     "r": 3.5
     },
     {
      "x": 2.45,
      "y": 17.36,
-     "r": 2.45
+     "r": 2.5
     },
     {
      "x": 22.55,
      "y": 19.75,
-     "r": 2.45
+     "r": 2.5
     }
    ]
   },
