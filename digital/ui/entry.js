@@ -2,7 +2,8 @@
 const S=require('../engine/sim_test.js');const T=require('../engine/turn.js');const AI=require('../engine/ai.js');
 const D=globalThis.__DATA.files;
 const armies=()=>S.files.map(f=>{const d=D[f];return{file:f,nn:f.slice(0,2),name:d.name||f,regiments:(d.regiment||[]).map(r=>r.n),enhs:(d.enh||[]).map(r=>r.n),units:d.units.map(u=>u.n)};});
-function snap(g,label){return{label,round:g.round,turn:g.turn,active:g.active,vp:g.vp.slice(),log:g.log.length,
+const PH={start:'Inicio',hero:'Héroes',movement:'Movimiento',shooting:'Disparo',charge:'Carga',combat:'Combate',end:'Fin'};
+function snap(g,label){if(label==='Decisión')label=g.round?(PH[g.phase]||g.phase||'')+(g.active===undefined?'':' · turno J'+(g.active+1)):'Preparación';return{label,round:g.round,turn:g.turn,active:g.active,vp:g.vp.slice(),log:g.log.length,
  obj:g.objectives.map(o=>({x:o.x,y:o.y,ctrl:o.ctrl})),terrain:(g.terrain||[]).map(t=>({x0:t.x0,y0:t.y0,x1:t.x1,y1:t.y1,large:!!t.large})),
  units:g.units.filter(u=>!u.destroyed&&!u.reserve&&u.models.length).map(u=>({id:u.id,name:u.name,o:u.owner,hp:u.hp,dmg:u.dmg,n0:u.n0,gen:!!u.general,m:u.models.map(m=>[+m.x.toFixed(2),+m.y.toFixed(2),m.r])}))};}
 function play(o){

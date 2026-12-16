@@ -59,15 +59,17 @@ function step(){if(!H)return;let r;try{r=AOS.playHuman(H.o,H.answers);}catch(e){
 function askTap(f,o,text,cb){drawFrame(f,o);$('hint').textContent=text;$('hint').style.display='block';H.tap=cb;}
 function row(t,v){return `<tr><td>${t}</td><td><b>${v}</b></td></tr>`;}
 function doNote(d,f,ov0){const n=d.data;
- if(H.fast){return answer('ok');}
+ if(H.fast&&d.kind!=='auto'){return answer('ok');}
  if(d.kind==='table'){drawFrame(f,ov0);const sg=x=>x>0?'+'+x:x;
   showPop(`${esc(n.att)} ataca a ${esc(n.tgt)}`,`<p>Arma: <b>${esc(n.w)}</b> · ${n.models} modelo(s) · Ataques ${esc(n.A)}</p><table>${row('Impactar',n.hit+'+'+(n.hitMod?` (${sg(n.hitMod)})`:''))}${row('Herir',n.wound+'+'+(n.woundMod?` (${sg(n.woundMod)})`:''))}${row('Salvación del objetivo',n.save+'+'+(n.rend?` (perforación −${n.rend})`:''))}${n.ward?row('Protección (ward)',n.ward+'+'):''}${row('Daño',esc(n.dmg))}</table><p>Un 1 natural siempre falla; un 6 en impactar es crítico.</p><button class="o go" id="ok">Tirar dados 🎲</button>`);
   $('ok').onclick=()=>answer('ok');return;}
- if(d.kind==='dice'){drawFrame(f,ov0);const rec=n.rec;const by={};for(const r of rec){(by[r.k]=by[r.k]||[]).push(r.v);}
-  const names={hit:'Impactos',wound:'Heridas',save:'Salvaciones',charge:'Carga',cast:'Conjuro'};
+ if(d.kind==='dice'){drawFrame(f,ov0);const rec=n.rec;const by={};for(const r of rec){const a=by[r.k]=by[r.k]||[];for(const v of (r.vals||[r.v]))a.push(v);}
+  const names={hit:'Impactos',wound:'Heridas',save:'Salvaciones',charge:'Carga',cast:'Conjuro',ward:'Protección (ward)'};
   const html=Object.keys(by).map(k=>`<p><b>${names[k]||k}</b><br>${by[k].map(v=>`<span class="die rolling" data-v="${v}">?</span>`).join('')}</p>`).join('');
   showPop(`Tiradas: ${esc(n.att)} → ${esc(n.tgt)}`,html+`<button class="o go" id="ok" disabled>…</button>`);
   const dice=[...bd.querySelectorAll('.die')];let t=0;const iv=setInterval(()=>{dice.forEach(x=>x.textContent=1+Math.floor(Math.random()*6));if(++t>7){clearInterval(iv);dice.forEach(x=>{x.textContent=x.dataset.v;x.classList.remove('rolling');});const b=$('ok');if(b){b.disabled=false;b.textContent='OK';b.onclick=()=>answer('ok');}}},110);return;}
+ if(d.kind==='table2'){drawFrame(f,ov0);showPop(esc(n.title),`<table>${n.rows.map(r=>row(esc(r[0]),esc(r[1]))).join('')}</table><button class="o go" id="ok">Tirar dados 🎲</button>`);$('ok').onclick=()=>answer('ok');return;}
+ if(d.kind==='auto'){drawFrame(f,ov0);showPop('Aviso',`<p>${esc(n.text||n.name)}</p><button class="o go" id="ok">OK</button>`);$('ok').onclick=()=>answer('ok');return;}
  drawFrame(f,ov0);showPop(esc(d.kind||'Aviso'),`<p>${esc(JSON.stringify(n))}</p><button class="o go" id="ok">OK</button>`);$('ok').onclick=()=>answer('ok');}
 addEventListener('resize',()=>{if(lastF&&$('game').style.display!=='none')drawFrame(lastF,ov);});
 if('serviceWorker' in navigator){const had=!!navigator.serviceWorker.controller;

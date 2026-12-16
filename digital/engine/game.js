@@ -19,7 +19,7 @@ class Game{
  other(p){return 1-p;}
  cast(owner,unit){const b={v:0};if(this.emit)this.emit('castBonus',{owner,unit,bonus:b});return this.roll(owner,'cast',2)+b.v;}
  isUnderdog(p){return this.underdogP===p;}
- roll(owner,kind,n=1){const h=this.rollHooks&&this.rollHooks[owner];let r;if(h){r=h(kind,n);}if(r===null||r===undefined)r=n===1?this.rng.d6():this.rng.nd6(n);if(this._rec)this._rec.push({o:owner,k:kind,n,v:r});return r;}
+ roll(owner,kind,n=1){const h=this.rollHooks&&this.rollHooks[owner];let r;if(h){r=h(kind,n);}let vals=null;if(r===null||r===undefined){if(n===1)r=this.rng.d6();else if(this._rec){vals=[];r=0;for(let i=0;i<n;i++){const d=this.rng.d6();vals.push(d);r+=d;}}else r=this.rng.nd6(n);}if(this._rec)this._rec.push({o:owner,k:kind,n,v:r,vals});return r;}
  note(kind,data,involved){const hs=this.humanSeats;if(!hs||!hs.length)return;for(const p of hs){if(involved&&!involved.includes(p))continue;const ag=this.agents[p];if(ag&&ag.notify)ag.notify(this,kind,data);}}
  human(p){return !!(this.humanSeats&&this.humanSeats.includes(p));}
  live(p){return this.units.filter(u=>!u.destroyed&&!u.reserve&&(p===undefined||u.owner===p));}
@@ -115,7 +115,8 @@ class Game{
   if(pool<=0)return{dealt:0,slain:0};
   if(this.fx(tgt,'egomaniak',{}).has){let r=0;for(let i=0;i<pool;i++)if(this.rng.d6()>=4)r++;const others=this.live(tgt.owner).filter(x=>x!==tgt&&G.within(tgt,x,3));if(r&&others.length){const ag=this.agents[tgt.owner];const o=ag.pickUnits?ag.pickUnits(this,tgt.owner,others,1,'Egomaniak')[0]:others[0];const rr=this.applyDamage(o,r,src);pool-=r;if(pool<=0)return rr;}}
   const ward=(this.fx(tgt,'noWard',{}).has||(src&&this.fx(src,'noWardAtk',{}).has))?null:this.wardOf(tgt);let p=pool;
-  if(ward){let k=0,ones=0;for(let i=0;i<pool;i++){const rw=this.rng.d6();if(rw===1)ones++;if(rw+this.fx(tgt,'wardRoll',{}).sum>=ward)k++;}p=pool-k;if(ones&&this.emit)this.emit('wardOne',{unit:tgt,n:ones});if(k&&this.emit)this.emit('wardSaved',{unit:tgt,n:k});}
+  const _wv=ward&&(this.human(tgt.owner)||(src&&this.human(src.owner)));if(_wv)this.note('table2',{title:`Protección de ${tgt.name}`,rows:[['Ward',ward+'+'],['Tiradas (una por daño)',pool]]},[0,1]);const _wr=_wv?[]:null;
+  if(ward){let k=0,ones=0;for(let i=0;i<pool;i++){const rw=this.rng.d6();if(_wr)_wr.push({k:'ward',v:rw});if(rw===1)ones++;if(rw+this.fx(tgt,'wardRoll',{}).sum>=ward)k++;}p=pool-k;if(_wr)this.note('dice',{rec:_wr,att:'',tgt:tgt.name,w:'Protección'},[0,1]);if(ones&&this.emit)this.emit('wardOne',{unit:tgt,n:ones});if(k&&this.emit)this.emit('wardSaved',{unit:tgt,n:k});}
   if(p>0&&this.fx(tgt,'ignoreFirst',{}).has){const k=this.round+'.'+this.turn+'.'+this.phase;if(tgt._ign!==k){tgt._ign=k;p--;}}
   tgt.dmg+=p;let slain=0;if(p>0&&this.emit)this.emit('damaged',{unit:tgt,src,n:p});
   while(tgt.dmg>=tgt.hp&&tgt.models.length>0){tgt.dmg-=tgt.hp;if(tgt.models.length===1&&this.emit){const bd={unit:tgt,src};this.emit('beforeDestroy',bd);if(bd.cancel){tgt.dmg=Math.max(0,tgt.hp-1);break;}}const rmM=this.removeModel(tgt);slain++;if(this.emit)this.emit('modelSlain',{unit:tgt,model:rmM,src});}
