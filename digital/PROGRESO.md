@@ -72,3 +72,4 @@ Erratas abril 2026 aplicadas a data/*.json (script tools/apply_errata.py). Pendi
 - manual/05.js (Castelite Company) hecho. Motor TODO detectado: evento 'beforeShoot' (opts.choose perfil arma), fx 'rerollOne' (Glimmering), fx 'sfirst' con cond, g.cards.officar (Officar's Order), g.choose para opciones. Siguiente: 06.
 - manual/06.js (Fusil-Platoon) hecho; motor: rend_against, critMortal fx, evento 'shot'. TODO motor: fx 'shootInCombat', deployPoint/retreatDest de agentes. Siguiente: 07.
 - manual/07.js (Heartflayers Troupe) hecho; motor: fx wardRoll. tools/show.py NN imprime reglas de un ejército. Siguiente: 08.
+- manual/08.js (Fluxblade Coven) hecho; motor: g.roll(owner,kind,n)+rollHooks (dados del destino), fx crit2, evento 'moved'(from). Agente: useDestiny(g,kind,n,dice) opcional (autoaprendizaje). Siguiente: 09.

@@ -17,6 +17,7 @@ class Game{
   this.active=0;this.underdog=null;this.over=false;this.hooks=cfg.hooks||{};this.firstPlayer=null;this.tacticsScored=[0,0];this.stats={attacks:0,dmg:[0,0],kills:[0,0]};}
  say(m){if(this.cfg.verbose)console.log(m);this.log.push(m);}
  other(p){return 1-p;}
+ roll(owner,kind,n=1){const h=this.rollHooks&&this.rollHooks[owner];if(h){const r=h(kind,n);if(r!==null&&r!==undefined)return r;}return n===1?this.rng.d6():this.rng.nd6(n);}
  live(p){return this.units.filter(u=>!u.destroyed&&!u.reserve&&(p===undefined||u.owner===p));}
  // ---------- modificadores ----------
  // effect: {k:'hit'|'wound'|'save'|'rend'|'atk'|'dmg'|'move'|'ctl'|'charge'|'ward'|'sfirst'|'slast'|..., v, until:'phase'|'turn'|'nextturn'|'battle', scope:'atk'|'tgt', cond:fn, id}
@@ -50,7 +51,7 @@ class Game{
     let A=rng.expr(w.a);
     const ctx={...ctxBase,w};
     A=Math.max(1,A+this.fx(att,'atk',ctx).sum);
-    const critMortal=this.hasAb(w,'Crit (Mortal)')||this.fx(att,'critMortal',ctx).has,crit2=this.hasAb(w,'Crit (2 Hits)'),critAW=this.hasAb(w,'Crit (Auto-wound)');
+    const critMortal=this.hasAb(w,'Crit (Mortal)')||this.fx(att,'critMortal',ctx).has,crit2=this.hasAb(w,'Crit (2 Hits)')||this.fx(att,'crit2',ctx).has,critAW=this.hasAb(w,'Crit (Auto-wound)');
     let rend=(parseInt(w.r)||0);
     for(const ab of this.weaponAbils(w)){const a=ab.match(/^Anti-([A-Za-z\- ]+)\s*\(\+1 Rend\)/i);if(a){const k=a[1].trim().toUpperCase();if(tgt.kw.includes(k)||(k==='CHARGE'&&tgt.chargedTurn===this.round*10+this.turn)||(k==='HERO'&&tgt.kw.includes('HERO')))rend++;}}
     rend+=this.fx(att,'rend',ctx).sum+this.fx(tgt,'rend_against',ctx).sum;if(!comp)rend+=0;rend=Math.max(0,rend);
@@ -58,7 +59,7 @@ class Game{
     for(let i=0;i<A;i++){
      this.stats.attacks++;
      // HIT
-     const hitNeed=parseInt(w.h)||6;const hr=rng.d6();let hmod=this.fx(att,'hit',ctx).sum+this.fx(tgt,'hit_against',ctx).sum;
+     const hitNeed=parseInt(w.h)||6;const hr=this.roll(att.owner,'hit');let hmod=this.fx(att,'hit',ctx).sum+this.fx(tgt,'hit_against',ctx).sum;
      if(this.cover(att,tgt,mode))hmod-=1;
      if(tgt.guardedHero&&mode==='ranged')hmod-=1;
      hmod=Math.max(-1,Math.min(1,hmod));
@@ -69,11 +70,11 @@ class Game{
      let hits=(critHit&&crit2)?2:1;
      for(let h=0;h<hits;h++){
       // WOUND
-      let wn;const wneed=parseInt(w.w)||6;const wr=rng.d6();let wmod=this.fx(att,'wound',ctx).sum+this.fx(tgt,'wound_against',ctx).sum;wmod=Math.max(-1,Math.min(1,wmod));
+      let wn;const wneed=parseInt(w.w)||6;const wr=this.roll(att.owner,'wound');let wmod=this.fx(att,'wound',ctx).sum+this.fx(tgt,'wound_against',ctx).sum;wmod=Math.max(-1,Math.min(1,wmod));
       wn=(critHit&&critAW)?true:(wr!==1&&wr+wmod>=wneed);
       if(!wn)continue;
       // SAVE
-      const sr=rng.d6();let smod=this.fx(tgt,'save',ctx).sum;smod=Math.min(1,smod);
+      const sr=this.roll(tgt.owner,'save');let smod=this.fx(tgt,'save',ctx).sum;smod=Math.min(1,smod);
       const svNeed=tgt.sv;
       const saved=sr!==1&&(sr+smod-rend>=svNeed);
       if(saved)continue;

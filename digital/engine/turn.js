@@ -25,14 +25,14 @@ P.doMove=function(u,kind,dest){
  const inC=this.inCombat(u);
  if((kind==='normal'||kind==='run')&&inC)return false;if(kind==='retreat'&&!inC)return false;
  let max=this.maxMove(u);
- if(kind==='run'){const r=this.rng.d6()+this.fx(u,'run',{}).sum;max+=r;u.ranTurn=tk(this);}
+ if(kind==='run'){const r=this.roll(u.owner,'run')+this.fx(u,'run',{}).sum;max+=r;u.ranTurn=tk(this);}
  if(kind==='retreat'){this.mortal(u,this.rng.d3(),u);u.ranTurn=tk(this);}
  if(u.destroyed)return false;
  const rule=kind==='retreat'?'retreat':'noCombat';
- const d=this.translate(u,dest,max,rule);u.movedTurn=tk(this);this.say(`  ${u.name} J${u.owner+1} ${kind} ${d.toFixed(1)}"`);return d>0;};
+ const from=u.models.map(m=>({x:m.x,y:m.y,r:m.r}));const d=this.translate(u,dest,max,rule);u.movedTurn=tk(this);this.emit('moved',{unit:u,from,kind});this.say(`  ${u.name} J${u.owner+1} ${kind} ${d.toFixed(1)}"`);return d>0;};
 P.doCharge=function(u,target){
  if(this.inCombat(u)||u.ranTurn===tk(this))return false;
- const xd=this.fx(u,'chargeDice',{target}).sum;const r=this.rng.nd6(2+Math.min(1,xd))+this.fx(u,'charge',{}).sum;if(xd>0)u._mustQuarry=target;
+ const xd=this.fx(u,'chargeDice',{target}).sum;const r=this.roll(u.owner,'charge',2+Math.min(1,xd))+this.fx(u,'charge',{}).sum;if(xd>0)u._mustQuarry=target;
  // par de modelos más cercano (unidad cargadora / objetivo)
  let best=null;for(const a of u.models)for(const b of target.models){const g=G.gap(a,b);if(!best||g<best.g)best={a,b,g};}
  const need=best.g-0.3; // acabar a ≤½" (queda 0,3")
