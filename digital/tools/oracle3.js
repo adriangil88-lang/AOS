@@ -265,6 +265,47 @@ function commandOracle(){
  for(const k of Object.keys(CMD))if(!seen.has(k)&&!Object.keys(CMD).some(j=>j!==k&&CMD[j]===CMD[k]&&seen.has(j)))V('COMMAND',`${k}: implementado en el motor sin carta en cartas_*.md`);
 }
 
+
+// ================= (T2) Condiciones de cartas Tactic: evaluador independiente escrito desde el texto, estados aleatorios =================
+function tacticOracle(){
+ const {RNG}=(()=>{try{return require(E+'/rng.js');}catch(e){return {};}})();
+ const rnd=(()=>{let x=SEED*2654435761>>>0||1;return()=>{x^=x<<13;x>>>=0;x^=x>>>17;x^=x<<5;x>>>=0;return x/4294967296;};})();
+ const terr=(p,pt)=>p===0?pt.y<11:pt.y>11;
+ let n=0;
+ for(let it=0;it<400;it++){
+  const g=bench(SEED*31+it);g.units=[];
+  for(let p=0;p<2;p++)for(let k=0;k<1+Math.floor(rnd()*3);k++){const m=1+Math.floor(rnd()*3);const u=makeUnit({n:'U'+p+k,models:m,mv:5,hp:5,sv:'4+',ctl:1,kw:[],weapons:[],abil:[]},p);
+   let cx=1+rnd()*28,cy=1+rnd()*20;const q=rnd();if(q<.25)cy=[3.2,3.8,4.2,3.6,18.2,18.8,17.8,19.2,10.5,11.5][Math.floor(rnd()*10)]+(rnd()-.5)*.4;else if(q<.45)cx=[3.2,3.8,4.2,26.2,26.8,25.8,13,17,15.5][Math.floor(rnd()*9)]+(rnd()-.5)*.4;u.models=Array.from({length:m},(_,j)=>({x:Math.min(29.5,Math.max(.5,cx+j*1.1)),y:cy,r:.5}));u.n0=m;g.units.push(u);}
+  g.objectives=[{x:5+rnd()*20,y:3+rnd()*16,r:2},{x:5+rnd()*20,y:3+rnd()*16,r:2}];g.objectives.forEach(o=>{o.ctrl=[0,1,null][Math.floor(rnd()*3)];});
+  const ctrl0=g.objectives.map(()=>[0,1,null][Math.floor(rnd()*3)]);
+  const dest=[[],[]];for(const u of g.units)if(rnd()<.3)dest[u.owner].push(u);
+  g.tt={ctrl0,destroyed:dest,fought:[[],[]],slainGen:[rnd()<.2,rnd()<.2],slainT:[Math.floor(rnd()*2),Math.floor(rnd()*2)],atk:new Map(),killedNear:[[],[]]};
+  for(const u of g.units)if(rnd()<.5)g.tt.fought[u.owner].push(u);
+  const live=p=>g.units.filter(u=>u.owner===p&&!dest[p].includes(u));
+  g.live=function(p){return this.units.filter(u=>!u.destroyed&&(p===undefined||u.owner===p));};
+  const p=Math.floor(rnd()*2);
+  const edge=u=>({left:u.models.some(m=>m.x-m.r<=3),right:u.models.some(m=>30-m.x-m.r<=3)});
+  const inCombat=u=>g.inCombat(u);
+  const E1={
+   'TAKE THE FLANKS':()=>g.live(p).some(u=>edge(u).left)&&g.live(p).some(u=>edge(u).right),
+   'RAID':()=>g.live(p).some(u=>u.models.every(m=>terr(1-p,m))&&!inCombat(u)),
+   'RAZE':()=>g.live(p).some(u=>u.models.some(m=>terr(1-p,m)&&(m.y-m.r<=3||22-m.y-m.r<=3))),
+   'HOLD THE CENTRE':()=>g.live(p).filter(u=>u.models.some(m=>Math.max(0,Math.hypot(m.x-15,m.y-11)-m.r)<=3)).length>=2,
+   'WAR OF ATTRITION':()=>dest[1-p].length>0&&dest[1-p].length>dest[p].length,
+   'DO NOT WAVER':()=>g.tt.fought[p].length>0&&dest[p].length===0,
+   'ATTACK ON TWO FRONTS':()=>g.objectives.filter((o,i)=>o.ctrl===p&&ctrl0[i]===1-p).length>=2,
+   'CUT OFF THE HEAD':()=>g.tt.slainGen[1-p],
+   'DIG TWO GRAVES':()=>g.tt.slainT[p]>0&&g.tt.slainT[1-p]>0,
+  };
+  for(const name of Object.keys(E1)){
+   // CUT OFF THE HEAD: la 2ª rama necesita enemyGeneralDead; no definido → solo 1ª rama
+   const exp=E1[name]();let got;try{got=!!g.tacticMet(name,p);}catch(e){V('TACTICA',`${name}: excepción ${e.message}`);continue;}
+   n++;if(got!==exp)V('TACTICA',`${name} (jugador ${p+1}): motor ${got} vs texto ${exp}`);
+  }
+ }
+ cov.tactic=n;
+}
+
 // ================= (G) PARTIDAS: reglas con geometría PROPIA =================
 const dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y),gapM=(a,b)=>Math.max(0,dist(a,b)-a.r-b.r);
 const gapU=(A,B)=>{let m=1e9;for(const a of A.models)for(const b of B.models){const x=gapM(a,b);if(x<m)m=x;}return m;};
@@ -338,6 +379,6 @@ function gameOracle(){
   const mk=k=>{const b=AI.loadBrain(['easy','medium','hard'][(i+k)%3]);let q=SEED*131+i*17+k;b.rng=()=>{q=(q*16807)%2147483647;return q/2147483647;};return b;};
   try{S.run(SEED*1000+i,fa,fb,false,{agents:[AI.makeAgent(mk(0),null,0),AI.makeAgent(mk(1),null,1)],deploy:true,onGame:()=>{}});}catch(e){V('PARTIDA',`${cur.tag}: excepción ${e.message}`);}}
  T.Game.prototype.runBattle=origRun;}
-timingOracle();chargeWeapons();passiveOracle();modOracle();abilityEffectOracle();commandOracle();dispatchOracle();gameOracle();
-console.log(`Oráculo 3: armas Charge/Anti-charge ${cov.weapC} pruebas; pasivas plantilla ${cov.passive}+${cov.mod||0} con ataques reales (${cov.passiveSkipped} sin plantilla); partidas ${NG}: ${cov.mv} movimientos, ${cov.chg} cargas, ${cov.shot} disparos, ${cov.pile} combates, ${cov.ctl} controles de objetivo; commands ${cov.cmd||0}; efectos probados ${cov.eff||0} (${cov.effSkipped||0} sin sondeo); temporización ${cov.timing} habilidades activas comprobadas (${cov.once} «Once Per Battle»), ${cov.timingSkipped} pasivas/disparadas omitidas`);
+timingOracle();chargeWeapons();passiveOracle();modOracle();abilityEffectOracle();commandOracle();tacticOracle();dispatchOracle();gameOracle();
+console.log(`Oráculo 3: armas Charge/Anti-charge ${cov.weapC} pruebas; pasivas plantilla ${cov.passive}+${cov.mod||0} con ataques reales (${cov.passiveSkipped} sin plantilla); partidas ${NG}: ${cov.mv} movimientos, ${cov.chg} cargas, ${cov.shot} disparos, ${cov.pile} combates, ${cov.ctl} controles de objetivo; commands ${cov.cmd||0}; condiciones táctica ${cov.tactic||0}; efectos probados ${cov.eff||0} (${cov.effSkipped||0} sin sondeo); temporización ${cov.timing} habilidades activas comprobadas (${cov.once} «Once Per Battle»), ${cov.timingSkipped} pasivas/disparadas omitidas`);
 const ids=Object.keys(viol);if(!ids.length)console.log('Sin violaciones.');else{for(const id of ids){console.log(`\n${id}: ${viol[id].n}`);for(const e of viol[id].ex)console.log('  '+e);}process.exitCode=1;}
