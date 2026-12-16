@@ -103,6 +103,7 @@ class Game{
  // aplica pool de daño: wards, asignación, bajas. Devuelve {dealt, slain}
  applyDamage(tgt,pool,src){
   if(pool<=0)return{dealt:0,slain:0};
+  if(this.fx(tgt,'egomaniak',{}).has){let r=0;for(let i=0;i<pool;i++)if(this.rng.d6()>=4)r++;const others=this.live(tgt.owner).filter(x=>x!==tgt&&G.within(tgt,x,3));if(r&&others.length){const ag=this.agents[tgt.owner];const o=ag.pickUnits?ag.pickUnits(this,tgt.owner,others,1,'Egomaniak')[0]:others[0];const rr=this.applyDamage(o,r,src);pool-=r;if(pool<=0)return rr;}}
   const ward=this.fx(tgt,'noWard',{}).has?null:this.wardOf(tgt);let p=pool;
   if(ward){let k=0;for(let i=0;i<pool;i++){if(this.rng.d6()+this.fx(tgt,'wardRoll',{}).sum>=ward)k++;}p=pool-k;if(k&&this.emit)this.emit('wardSaved',{unit:tgt,n:k});}
   if(p>0&&this.fx(tgt,'ignoreFirst',{}).has){const k=this.round+'.'+this.turn+'.'+this.phase;if(tgt._ign!==k){tgt._ign=k;p--;}}
