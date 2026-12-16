@@ -327,3 +327,7 @@ Con 0/1/2/3 DPP: ward null/6+/5+/5+ y «ignorar el primer punto de daño de cada
 ## v062 — Curación y retorno (3ª parte)
 - Oráculo: Dazzling Radiance (general colocado este turno; 1 modelo por unidad a ≤12"; caso negativo sin colocación) y Repair Construct (tirada 4+ por ficha de hueso a Mortek Guard a ≤6"; caso a 8" sin efecto). Mutaciones detectadas (+2 modelos, condición de turno, 6"→12", 4+→5+).
 - Pendiente: Ley Lines, Blubbergrub, Reknit Construct (orden + lanzamiento), Banner of the Reforged, Verdurous Harmony (conjuro), Delusion of the Great Feast; ward/strike activas, modificadores restantes, «otras».
+
+## v063 — Curación (4ª parte)
+- Oráculo: Blubbergrub (D6 a Ironblaster/Mournfang a ≤3" del general; caso a 4,5" sin efecto) y Ley Lines (1 a unidades a ≤3" de terreno; caso a 4,5" sin efecto). Mutaciones detectadas (D6→D3, 3"→6", +1→+2).
+- Pendiente: Reknit Construct (orden), Banner of the Reforged, Verdurous Harmony (conjuro), Delusion of the Great Feast; ward/strike activas, modificadores, «otras».
