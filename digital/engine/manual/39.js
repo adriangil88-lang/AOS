@@ -29,7 +29,8 @@ module.exports=function install(g,owner){
  // Oath of Supremacy — Your Hero Phase, Declare: "Pick a friendly unit wholly within 12" of your general to be the target." Effect: "Until the start of your next turn, add 1 to hit rolls for attacks made by the target."
  g.unitAbilities['Darkoath Warqueen:Oath of Supremacy']={phase:'hero',run(ag,u){const x=gen();if(!x)return;const l=g.live(owner).filter(t=>wh(t,x,12));if(!l.length)return;const t=ag.pickUnits?ag.pickUnits(g,owner,l,1,'Oath of Supremacy')[0]:l[0];g.addFx(t,{k:'hit',v:1,until:'nextturn'});}};
  // Visions of Glory — Your Hero Phase: "If this unit includes a Godspeaker, roll 8 dice. For each 6, until the start of your next turn, you can re-roll 1 hit roll, 1 wound roll, 1 run roll or 1 save roll for this unit." [Casualty choice: igual que Sunblood — el Godspeaker se protege como último modelo; la elección de bajas no se pregunta al jugador en todo el motor]
- g.unitAbilities['Darkoath Savagers:Visions of Glory']={phase:'hero',run(ag,u){let k=0;for(let i=0;i<8;i++)if(g.rng.d6()===6)k++;u.tokens.rr=k;u.tokens.rrExp=tk()+10;}};
+ for(const u of mine().filter(x=>x.name==='Darkoath Savagers')){u.roles=['Godspeaker'];u.models.forEach((m,i)=>{if(u.roles[i])m.role=u.roles[i];});} // «1 model in this unit is a Godspeaker.»
+ g.unitAbilities['Darkoath Savagers:Visions of Glory']={phase:'hero',run(ag,u){if(!g.hasRole(u,'Godspeaker'))return;let k=0;for(let i=0;i<8;i++)if(g.rng.d6()===6)k++;u.tokens.rr=k;u.tokens.rrExp=tk()+10;}};
  g.rerollFns.push((kind,u,v)=>{if(u.owner!==owner||!u.tokens||!(u.tokens.rr>0)||tk()>=u.tokens.rrExp)return false;const ag=g.agents[owner];if(ag.decide&&!ag.decide(g,'Re-roll',{kind,u,v}))return false;u.tokens.rr--;return true;});
  // Swift Attackers — Passive: "Subtract 1 from hit rolls for shooting attacks that target this unit."
  for(const u of mine().filter(x=>x.name==='Darkoath Fellriders'))g.addFx(u,{k:'hit_against',v:-1,until:'battle',cond:(cx)=>cx.mode==='ranged'});

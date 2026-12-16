@@ -140,3 +140,10 @@ Siguen inferidos: correspondencia nombre de objetivo↔emblema, ancho/ángulo de
 
 ## Verificación de objetivos de Fire and Jade y Sand and Bone (16-dic)
 La página oficial de Sand and Bone no da posiciones de objetivos (están impresas en el tablero). Superpuestos los círculos del motor sobre las 4 imágenes (Aqshy, Ghyran, Ossia, Dolorum): coinciden con los discos impresos (Ossia 4 objetivos; Dolorum 5, el central grande r=3,4"). Reglas de colocación de terreno de Sand and Bone (1 grande + 1 pequeño por jugador, >6" de otro terreno, >3" de bordes largos y de territorio enemigo, no sobre objetivo, Obscuring solo en grande) coinciden con el motor.
+
+## Implementado el 16-dic (pendientes cerrados)
+- **Elección de bajas (Core 18.2)**: el propietario elige qué modelo es baja. Humano: popup + toque sobre el modelo en 3D (botón «Automático» para el resto de bajas del mismo ataque); IA: decisión de autoaprendizaje (`pickCasualty`, aprende junto con las demás decisiones). También al restaurar la coherencia (modelos adicionales retirados).
+- **Identidad de modelo**: `m.role`. Sunblood Pack = 1 Sunblood + 2 Saurus Bodyguard (Scaled Protectors e ignorar el primer daño dependen de que la unidad *incluya* un Sunblood); Darkoath Savagers = 1 Godspeaker (Visions of Glory solo si incluye Godspeaker). Aro dorado en 3D para modelos con función propia. La unidad de reemplazo de Blessed by the Old Ones es 1 Sunblood.
+- **Nombres de objetivos de City of Ash**: verificados contra los emblemas impresos (martillo = Ghal Maraz, «S» con cola doble = Twin-Tailed Comet, rueda = Great Wheel, estrella = High Star) sobre ambos tableros.
+- **Carreteras y glorieta** de Shattered Crossroads dibujadas en 3D (franjas de 4" recortadas al tablero + disco de la glorieta).
+- **Solo vista 3D**: eliminada la vista 2D.

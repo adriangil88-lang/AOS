@@ -4,9 +4,9 @@ fill('a1',A);fill('a2',A);$('a2').selectedIndex=Math.min(A.length-1,10);
 function opts(k){const a=A[+$('a'+k).value];fill('r'+k,a.regiments);fill('e'+k,a.enhs);}
 $('a1').onchange=()=>opts(1);$('a2').onchange=()=>opts(2);opts(1);opts(2);
 let ci=0;setInterval(()=>{const im=document.querySelectorAll('#cover img');if(!im.length)return;im[ci].classList.remove('on');ci=(ci+1)%im.length;im[ci].classList.add('on');},3500);
-let R=null,fi=0,playing=true,timer=null,L=null,cur=null,H=null;const cv=$('cv'),cx=cv.getContext('2d');
+let R=null,fi=0,playing=true,timer=null,L=null,cur=null,H=null;
 const gameOpts=()=>{const a=A[+$('a1').value],b=A[+$('a2').value];return{nnA:a.nn,nnB:b.nn,seed:+$('seed').value||1,levelA:$('l1').value,levelB:$('l2').value,pack:$('pack').value};};
-function showGame(){View3D.coverVisible(false);$('menu').style.display='none';$('game').style.display='flex';}
+function showGame(){View3D.coverVisible(false);$('menu').style.display='none';$('game').style.display='flex';ensure3();}
 $('start').onclick=()=>{const m=$('mode').value;const o=gameOpts();NN=[o.nnA,o.nnB];
  if(m==='spec'){R=AOS.play(o);showGame();$('sl').style.display='';$('pp').style.display='';$('sl').max=R.frames.length-1;fi=0;playing=true;$('pp').textContent='⏸';H=null;drawFrame(R.frames[0]);tick();return;}
  H={o:{...o,seat:m==='human1'?1:0},answers:[],fast:$('fast').checked};showGame();$('sl').style.display='none';$('pp').style.display='none';R=null;step();};
@@ -15,25 +15,25 @@ $('pp').onclick=()=>{playing=!playing;$('pp').textContent=playing?'⏸':'▶';if
 $('sl').oninput=e=>{fi=+e.target.value;drawFrame(R.frames[fi]);};
 function tick(){clearTimeout(timer);if(!playing||!R)return;if(fi<R.frames.length-1){fi++;$('sl').value=fi;drawFrame(R.frames[fi]);timer=setTimeout(tick,450);}else{playing=false;$('pp').textContent='▶';}}
 // ---------- tablero ----------
-let lastF=null,ov=null,is3=false,NN=['',''];
-function set3(v){is3=v;$('cv').style.display=v?'none':'block';if(v&&!View3D.ready){View3D.init($('c3'));View3D.tap(p=>{if(H&&H.tap){const cb=H.tap;H.tap=null;$('hint').style.display='none';cb(p);}});}if(View3D.ready)View3D.show(v);$('v3').textContent=v?'2D':'3D';if(lastF)drawFrame(lastF,ov);}
-$('v3').onclick=()=>set3(!is3);
-function drawFrame(f,o){lastF=f;ov=o||null;if(is3){$('st').textContent=`R${f.round} T${f.turn} · ${f.label} · PV ${f.vp[0]}–${f.vp[1]}`;View3D.setFrame(f,ov,NN);return;}const W=cv.clientWidth,Hh=cv.clientHeight,d=devicePixelRatio||1;cv.width=W*d;cv.height=Hh*d;cx.setTransform(d,0,0,d,0,0);
- const rot=Hh>W;const bw=rot?22:30,bh=rot?30:22;const sc=Math.min(W/bw,Hh/bh)*.96,ox=(W-bw*sc)/2,oy=(Hh-bh*sc)/2;
- const P=(x,y)=>rot?[ox+y*sc,oy+(30-x)*sc]:[ox+x*sc,oy+y*sc];
- L={rot,sc,ox,oy,inv:(px,py)=>rot?{x:30-(py-oy)/sc,y:(px-ox)/sc}:{x:(px-ox)/sc,y:(py-oy)/sc}};
- cx.fillStyle='#1d3d28';cx.fillRect(ox,oy,bw*sc,bh*sc);
- {const mp=f.map&&f.map.poly||[[[0,0],[30,0],[30,11],[0,11]],[[0,11],[30,11],[30,22],[0,22]]];
-  const draw=(poly,col)=>{cx.beginPath();poly.forEach((q,k)=>{const [x,y]=P(q[0],q[1]);k?cx.lineTo(x,y):cx.moveTo(x,y);});cx.closePath();cx.fillStyle=col;cx.fill();};
-  draw(mp[0],'#3b82f61c');draw(mp[1],'#ef44441c');
-  if(ov&&ov.zone){const seat=ov.seat!==undefined?ov.seat:0;draw(mp[seat],'#f0a24b30');}}
- cx.strokeStyle='#e9c46a';cx.strokeRect(ox,oy,bw*sc,bh*sc);
- for(const t of f.terrain){const [x1,y1]=P(t.x0,t.y0),[x2,y2]=P(t.x1,t.y1);cx.fillStyle=t.large?'#5b4a3a':'#6f6a45';cx.fillRect(Math.min(x1,x2),Math.min(y1,y2),Math.abs(x2-x1),Math.abs(y2-y1));}
- for(const t of (f.extra||[])){const [x1,y1]=P(t.x0,t.y0),[x2,y2]=P(t.x1,t.y1);cx.fillStyle=t.kind==='crypt'?'#6a3c5a':t.kind==='icon'?'#4a6a8a':'#c8a24a';cx.fillRect(Math.min(x1,x2),Math.min(y1,y2),Math.abs(x2-x1),Math.abs(y2-y1));cx.strokeStyle='#fff9';cx.strokeRect(Math.min(x1,x2),Math.min(y1,y2),Math.abs(x2-x1),Math.abs(y2-y1));cx.fillStyle='#fff';cx.font='10px sans-serif';cx.fillText(t.name||'',Math.min(x1,x2),Math.min(y1,y2)-2);}
- for(const o of f.obj){const [x,y]=P(o.x,o.y);cx.beginPath();if(o.w){cx.save();cx.translate(x,y);cx.rotate(o.rot||0);cx.rect(-o.w/2*sc,-o.h/2*sc,o.w*sc,o.h*sc);cx.restore();}else cx.arc(x,y,(o.r||2)*sc,0,7);cx.fillStyle=o.ctrl===0?'#3b82f655':o.ctrl===1?'#ef444455':'#ffffff22';cx.fill();cx.strokeStyle='#fff8';cx.stroke();}
- for(const u of f.units){const hl=ov&&ov.hl&&(ov.hl.includes?ov.hl.includes(u.id):ov.hl===u.id);cx.fillStyle=u.o?'#ef4444':'#3b82f6';for(const m of u.m){const [x,y]=P(m[0],m[1]);cx.beginPath();cx.arc(x,y,m[2]*sc,0,7);cx.fill();cx.strokeStyle=hl?'#fff':u.gen?'#fde047':'#0008';cx.lineWidth=hl?3:u.gen?2:1;cx.stroke();}}
- cx.lineWidth=1;$('st').textContent=`R${f.round} T${f.turn} · ${f.label} · PV ${f.vp[0]}–${f.vp[1]}`;}
-cv.addEventListener('pointerdown',e=>{if(!H||!H.tap||!L)return;const r=cv.getBoundingClientRect();const p=L.inv(e.clientX-r.left,e.clientY-r.top);const cb=H.tap;H.tap=null;$('hint').style.display='none';cb(p);});
+let lastF=null,ov=null,NN=['',''];
+function ensure3(){if(!View3D.ready){View3D.init($('c3'));View3D.tap(p=>{if(H&&H.tap){const cb=H.tap;H.tap=null;$('hint').style.display='none';cb(p);}});}View3D.show(true);if(lastF)drawFrame(lastF,ov);}
+
+function drawFrame(f,o){lastF=f;ov=o||null;$('st').textContent=`R${f.round} T${f.turn} · ${f.label} · PV ${f.vp[0]}–${f.vp[1]}`;View3D.setFrame(f,ov,NN);}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 function setLog(log){$('lg').textContent=log.slice(-14).join('\n');$('lg').scrollTop=1e5;}
 // ---------- ventanas arrastrables ----------
 const pop=$('pop'),hd=pop.querySelector('.hd'),bd=pop.querySelector('.bd');
@@ -61,6 +61,10 @@ function step(){if(!H)return;let r;try{r=AOS.playHuman(H.o,H.answers);}catch(e){
  if(d.type==='move'){drawFrame(f,ov0);const kinds=[['normal','Avanzar (Normal)'],['run','Correr'],...(d.inCombat?[['retreat','Retirarse']]:[]),['none','No mover']];
   showPop(d.text,kinds.map(([k,t])=>`<button class="o" data-k="${k}">${t}</button>`).join(''));
   bd.querySelectorAll('button').forEach(b=>b.onclick=()=>{const k=b.dataset.k;if(k==='none'){answer({kind:'none'});return;}hidePop();askTap(f,ov0,`Toca el destino para ${d.unit.name} (${k==='run'?'correr':k==='retreat'?'retirada':'avanzar'})`,p=>answer({kind:k,dest:p}));});return;}
+ if(d.type==='casualty'){const ask=()=>{drawFrame(f,{...ov0,hl:d.unit.id});
+   showPop(esc(d.text),`<p style="margin:0 0 8px">Toca en el tablero el modelo que se retira${d.models.some(m=>m.role)?' (los modelos con aro dorado tienen una función propia: '+[...new Set(d.models.filter(m=>m.role).map(m=>m.role))].join(', ')+')':''}.</p><button class="o" id="au">Automático (el motor elige el resto de bajas de este ataque)</button>`);
+   $('au').onclick=()=>{H.tap=null;$('hint').style.display='none';answer('auto');};
+   H.tap=p=>{let b=-1,bd2=1e9;for(const m of d.models){const dd=Math.hypot(m.x-p.x,m.y-p.y)-m.r;if(dd<bd2){bd2=dd;b=m.i;}}if(b<0||bd2>2){$('hint').textContent='Toca más cerca de un modelo de '+d.unit.name;$('hint').style.display='block';ask();return;}$('hint').style.display='none';answer(b);};$('hint').textContent='Toca el modelo que es baja';$('hint').style.display='block';};ask();return;}
  if(d.type==='tap'){drawFrame(f,{...ov0,zone:d.zone});askTap(f,{...ov0,zone:d.zone},d.text+' — toca el tablero',p=>answer(p));return;}
  showPop('Decisión no soportada',`<p>${esc(d.type)}</p>`);}
 function askTap(f,o,text,cb){drawFrame(f,o);$('hint').textContent=text;$('hint').style.display='block';H.tap=cb;}

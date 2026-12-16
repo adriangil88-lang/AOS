@@ -40,7 +40,7 @@ class Game{
  inCombat(u){return this.enemiesInCombat(u).length>0;}
  centroid(u){const n=u.models.length;return {x:u.models.reduce((s,m)=>s+m.x,0)/n,y:u.models.reduce((s,m)=>s+m.y,0)/n};}
  // ---------- deployment ----------
- place(u,cx,cy,cols){u.models=G.formation(u.n0,u.r,cx,cy,cols);u.reserve=false;u.destroyed=false;u.placedTurn=this.round*10+this.turn;}
+ place(u,cx,cy,cols){u.models=G.formation(u.n0,u.r,cx,cy,cols);if(u.roles)u.models.forEach((m,i)=>{if(u.roles[i])m.role=u.roles[i];});u.reserve=false;u.destroyed=false;u.placedTurn=this.round*10+this.turn;}
  inTerritory(pt,owner){const t=this.cfg.territory(owner);return t(pt);}
  // ---------- ataque ----------
  weaponAbils(w){return (w.ab||'').split(/,\s*/).map(s=>s.trim()).filter(s=>s&&s!=='-');}
@@ -123,7 +123,7 @@ class Game{
   if(ward){let k=0,ones=0;for(let i=0;i<pool;i++){const rw=this.rng.d6();if(_wr)_wr.push({k:'ward',v:rw});if(rw===1)ones++;if(rw+this.fx(tgt,'wardRoll',{}).sum>=ward)k++;}p=pool-k;if(_wr)this.note('dice',{rec:_wr,att:'',tgt:tgt.name,w:'Protección'},[0,1]);if(ones&&this.emit)this.emit('wardOne',{unit:tgt,n:ones});if(k&&this.emit)this.emit('wardSaved',{unit:tgt,n:k});}
   if(p>0&&this.fx(tgt,'ignoreFirst',{}).has){const k=this.round+'.'+this.turn+'.'+this.phase;if(tgt._ign!==k){tgt._ign=k;p--;}}
   tgt.dmg+=p;let slain=0;if(p>0&&this.emit)this.emit('damaged',{unit:tgt,src,n:p});
-  while(tgt.dmg>=tgt.hp&&tgt.models.length>0){tgt.dmg-=tgt.hp;if(tgt.models.length===1&&this.emit){const bd={unit:tgt,src};this.emit('beforeDestroy',bd);if(bd.cancel){tgt.dmg=Math.max(0,tgt.hp-1);break;}}const rmM=this.removeModel(tgt);slain++;if(this.emit)this.emit('modelSlain',{unit:tgt,model:rmM,src});}
+  this._casEv=(this._casEv||0)+1;while(tgt.dmg>=tgt.hp&&tgt.models.length>0){tgt.dmg-=tgt.hp;if(tgt.models.length===1&&this.emit){const bd={unit:tgt,src};this.emit('beforeDestroy',bd);if(bd.cancel){tgt.dmg=Math.max(0,tgt.hp-1);break;}}const rmM=this.removeModel(tgt);slain++;if(this.emit)this.emit('modelSlain',{unit:tgt,model:rmM,src});}
   if(slain&&tgt.models.length>1)slain+=this.fixCoherence(tgt,src);
   if(tgt.models.length===0)this.destroy(tgt,src);
   if(src)this.stats.dmg[src.owner]+=p;
@@ -131,17 +131,24 @@ class Game{
  slayModel(u,src){ // "1 model in that unit is slain": no es daño, no hay ward ni mortal
   if(!u||u.destroyed||!u.models.length)return 0;
   if(u.models.length===1&&this.emit){const bd={unit:u,src};this.emit('beforeDestroy',bd);if(bd.cancel)return 0;}
-  const rm=this.removeModel(u);if(this.emit)this.emit('modelSlain',{unit:u,model:rm,src});
+  this._casEv=(this._casEv||0)+1;const rm=this.removeModel(u);if(this.emit)this.emit('modelSlain',{unit:u,model:rm,src});
   let n=1;if(u.models.length>1)n+=this.fixCoherence(u,src);
   if(u.models.length===0)this.destroy(u,src);return n;}
  wardOf(u){let best=u.ward||null;for(const f of u.fx)if(f.k==='ward'&&(!f.cond||f.cond({},this))){best=best===null?f.v:Math.min(best,f.v);}return best;}
- removeModel(u){ // el comandante elige modelos muertos (Core 18.2): preferimos el más alejado cuyo retiro mantenga la coherencia
-  const c=this.centroid(u);u.models.sort((a,b)=>G.dist(b,c)-G.dist(a,c));
-  let k=0;if(u.models.length>2&&u.models.length<=40){for(let i=0;i<u.models.length;i++){const t=u.models.slice();t.splice(i,1);if(G.coherent({models:t,coh:u.coh})){k=i;break;}}}
-  return u.models.splice(k,1)[0];}
- fixCoherence(u,src){ // tras retirar bajas la unidad debe ser un único grupo coherente; si no, se retira el mínimo de modelos adicionales (cuentan como bajas)
-  let extra=0;while(u.models.length>1&&u.models.length<=40&&!G.coherent(u)){let best=-1,bs=-1;for(let i=0;i<u.models.length;i++){const t=u.models.slice();t.splice(i,1);const sc=(G.coherent({models:t,coh:u.coh})?1000:0)+t.filter((_,a)=>true).length*0+(G.dist(u.models[i],this.centroid(u)));if(sc>bs){bs=sc;best=i;}}
-   if(best<0)break;const m=u.models.splice(best,1)[0];extra++;if(this.emit)this.emit('modelSlain',{unit:u,model:m,src});}
+ hasRole(u,role){return u.models.some(m=>m.role===role);}
+ // El propietario elige qué modelo de la unidad es la baja (Core 18.2). Humano: toca el modelo (o pide «Automático»); IA: decisión de autoaprendizaje (pickCasualty); sin agente: política por defecto.
+ autoCasualty(u){const c=this.centroid(u);const idx=u.models.map((m,i)=>i).sort((a,b)=>(u.models[a].role?1:0)-(u.models[b].role?1:0)||G.dist(u.models[b],c)-G.dist(u.models[a],c));
+  if(u.models.length>2&&u.models.length<=40){for(const i of idx){const t=u.models.slice();t.splice(i,1);if(G.coherent({models:t,coh:u.coh}))return i;}}
+  return idx[0];}
+ casualtyIndex(u,reason){
+  if(u.models.length<=1)return 0;
+  const ag=this.agents&&this.agents[u.owner];
+  if(ag&&ag.pickCasualty&&!(this._casAuto&&this._casAuto===this._casEv+':'+u.id)){const r=ag.pickCasualty(this,u,reason||'baja');
+   if(r==='auto'){this._casAuto=this._casEv+':'+u.id;}else if(Number.isInteger(r)&&r>=0&&r<u.models.length)return r;}
+  return this.autoCasualty(u);}
+ removeModel(u){return u.models.splice(this.casualtyIndex(u,'baja'),1)[0];}
+ fixCoherence(u,src){ // tras retirar bajas la unidad debe ser un único grupo coherente; si no, el propietario retira modelos adicionales hasta serlo (cuentan como bajas)
+  let extra=0;while(u.models.length>1&&u.models.length<=40&&!G.coherent(u)){const k=this.casualtyIndex(u,'coherencia');const m=u.models.splice(k,1)[0];extra++;if(this.emit)this.emit('modelSlain',{unit:u,model:m,src});}
   return extra;}
  destroy(u,src){u.destroyed=true;u.models=[];u.dmg=0;this.say(`  ✖ ${u.name} (J${u.owner+1}) destruida`);if(src)this.stats.kills[src.owner]++;if(this.hooks.onDestroy)this.hooks.onDestroy(this,u);}
  mortal(tgt,n,src){if(n>0&&this.humanSeats&&this.humanSeats.length&&(this.human(tgt.owner)||(src&&this.human(src.owner))))this.note('auto',{text:`${n} de daño mortal a ${tgt.name}${src?' por '+src.name:''}`});return this.applyDamage(tgt,n,src);}

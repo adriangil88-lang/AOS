@@ -49,6 +49,10 @@ function makeAgent(brain,base,me){
  A.decide=(g,name,ctx)=>{const f=ctxF(g,me,ctx&&ctx.unit?1:0);f[10]=/^Command|^Completar/.test(String(name))?(/^Completar/.test(String(name))?1:0):1;const key=String(name).replace(/\d+/g,'');return sel('dec:'+key,[Z(),f])===1;};
  A.choose=(g,name,list,ctx)=>{if(!list.length)return null;const opts=list.map(it=>itemF(g,me,it));const i=sel('cho:'+String(name).slice(0,24),opts);return list[i];};
  A.pickUnits=(g,o,list,n,name)=>{const out=[];let l=list.slice();for(let k=0;k<Math.max(1,n)&&l.length;k++){const i=sel('pu:'+String(name||'').slice(0,24),l.map(u=>unitF(g,me,u)));out.push(l[i]);l.splice(i,1);}return out;};
+ A.pickCasualty=(g,u,reason)=>{const n=u.models.length;if(n<=1||n>40)return 'auto';const c=g.centroid(u),auto=g.autoCasualty(u);const foes=g.live(1-me);
+  const opts=u.models.map((m,i)=>{const t=u.models.slice();t.splice(i,1);const coh=n>2?(G.coherent({models:t,coh:u.coh})?1:0):1;const ne=foes.reduce((a,e)=>e.models.reduce((b,x)=>Math.min(b,Math.max(0,G.dist(m,x)-m.r-x.r)),a),30);const onObj=g.objectives.some(o=>OD(o,m.x,m.y)-m.r<=0)?1:0;
+   return [1,clamp(G.dist(m,c)/6),clamp(ne/12),onObj,m.role?1:0,coh,reason==='coherencia'?1:0,n/Math.max(1,u.n0),0,0,i===auto?1:0];});
+  return sel('cas',opts);};
  A.pickTarget=(g,u,list,name)=>{const i=sel('pt:'+String(name||'').slice(0,24),list.map(e=>unitF(g,me,e).map((x,j)=>j===1?clamp((u?G.unitGap(u,e):0)/24):x)));return list[i];};
  const pri=(f,on)=>{f[10]=on?1:0;return f;};
  A.shootTarget=(g,u,ts)=>{const best=ts.slice().sort((a,b)=>a.models.length-b.models.length)[0];const i=sel('shoot',ts.map(e=>pri(unitF(g,me,e).map((x,j)=>j===1?clamp(G.unitGap(u,e)/24):x),e===best)));return ts[i];};
