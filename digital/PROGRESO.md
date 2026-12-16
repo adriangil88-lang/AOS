@@ -73,3 +73,4 @@ Erratas abril 2026 aplicadas a data/*.json (script tools/apply_errata.py). Pendi
 - manual/06.js (Fusil-Platoon) hecho; motor: rend_against, critMortal fx, evento 'shot'. TODO motor: fx 'shootInCombat', deployPoint/retreatDest de agentes. Siguiente: 07.
 - manual/07.js (Heartflayers Troupe) hecho; motor: fx wardRoll. tools/show.py NN imprime reglas de un ejército. Siguiente: 08.
 - manual/08.js (Fluxblade Coven) hecho; motor: g.roll(owner,kind,n)+rollHooks (dados del destino), fx crit2, evento 'moved'(from). Agente: useDestiny(g,kind,n,dice) opcional (autoaprendizaje). Siguiente: 09.
+- manual/09.js (Tzaangor Warflock) hecho; motor: g.cast(owner,unit)+evento castBonus, g.isUnderdog (underdogP al inicio de ronda), eventos hitRoll/afterFight. Cartas (g.cards.predict/toBottom/discarded, evento commandUsed) pendientes de implementar. Siguiente: 10.

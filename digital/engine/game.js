@@ -17,6 +17,8 @@ class Game{
   this.active=0;this.underdog=null;this.over=false;this.hooks=cfg.hooks||{};this.firstPlayer=null;this.tacticsScored=[0,0];this.stats={attacks:0,dmg:[0,0],kills:[0,0]};}
  say(m){if(this.cfg.verbose)console.log(m);this.log.push(m);}
  other(p){return 1-p;}
+ cast(owner,unit){const b={v:0};if(this.emit)this.emit('castBonus',{owner,unit,bonus:b});return this.roll(owner,'cast',2)+b.v;}
+ isUnderdog(p){return this.underdogP===p;}
  roll(owner,kind,n=1){const h=this.rollHooks&&this.rollHooks[owner];if(h){const r=h(kind,n);if(r!==null&&r!==undefined)return r;}return n===1?this.rng.d6():this.rng.nd6(n);}
  live(p){return this.units.filter(u=>!u.destroyed&&!u.reserve&&(p===undefined||u.owner===p));}
  // ---------- modificadores ----------
@@ -59,7 +61,7 @@ class Game{
     for(let i=0;i<A;i++){
      this.stats.attacks++;
      // HIT
-     const hitNeed=parseInt(w.h)||6;const hr=this.roll(att.owner,'hit');let hmod=this.fx(att,'hit',ctx).sum+this.fx(tgt,'hit_against',ctx).sum;
+     const hitNeed=parseInt(w.h)||6;const hr=this.roll(att.owner,'hit');if(this.emit)this.emit('hitRoll',{att,roll:hr});let hmod=this.fx(att,'hit',ctx).sum+this.fx(tgt,'hit_against',ctx).sum;
      if(this.cover(att,tgt,mode))hmod-=1;
      if(tgt.guardedHero&&mode==='ranged')hmod-=1;
      hmod=Math.max(-1,Math.min(1,hmod));

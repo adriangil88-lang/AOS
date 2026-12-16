@@ -73,7 +73,7 @@ P.doFight=function(u){
  // todos los ataques melee: reparto simple — el agente elige objetivos; aquí todo al elegido por agente
  const ag=this.agents[u.owner];const t=ag.fightTarget?ag.fightTarget(this,u,tg):tg[0];
  const pool=this.attack(u,t,'melee');const r=this.applyDamage(t,pool,u);
- this.say(`  ${u.name} J${u.owner+1} lucha vs ${t.name}: ${r.dealt} daño, ${r.slain} bajas`);};
+ this.say(`  ${u.name} J${u.owner+1} lucha vs ${t.name}: ${r.dealt} daño, ${r.slain} bajas`);this.emit('afterFight',{unit:u});};
 P.fightPhase=function(){
  const act=this.active;let pickP=act;
  for(const u of this.units)u.fought=false;
@@ -129,7 +129,7 @@ P.runBattle=function(){
  this.units.forEach(u=>{if(!u.models.length&&!u.reserve)u.destroyed=false;});
  this.updateControl();
  for(this.round=1;this.round<=4&&!this.over;this.round++){
-  this.say(`===== RONDA ${this.round} =====`);this.emit('startRound',{round:this.round});
+  this.say(`===== RONDA ${this.round} =====`);this.underdogP=this.vp[0]===this.vp[1]?-1:(this.vp[0]<this.vp[1]?0:1);this.emit('startRound',{round:this.round});
   // priority roll (ronda 1: el atacante decide)
   if(this.round===1)this.firstPlayer=this.cfg.attackerFirst?this.cfg.attacker:1-this.cfg.attacker;
   else{let a,b;do{a=this.rng.d6();b=this.rng.d6();}while(a===b);const w=a>b?0:1;this.firstPlayer=this.agents[w].goFirst?(this.agents[w].goFirst(this)?w:1-w):w;}
