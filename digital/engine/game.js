@@ -79,7 +79,8 @@ class Game{
      if(!hit&&this.failHook&&this.failHook('hit',att,att,tgt)){hr=6;hit=true;critHit=true;}
      if(critHit&&critMortal){const d=this.dmgVal(att,tgt,w,mode,ctx);pool+=d;continue;}
      if(!hit)continue;
-     let hits=(critHit&&crit2)?2:1;
+     if(this.fx(att,'hitMortal',ctx).has){pool+=1;continue;}
+     let hits=(critHit&&crit2)?2:1;if(critHit&&this.fx(att,'critD6',ctx).has)hits=this.rng.d6();
      for(let h=0;h<hits;h++){
       // WOUND
       let wn;const wneed=parseInt(w.w)||6;const wr=this.roll(att.owner,'wound');let wmod=this.fx(att,'wound',ctx).sum+this.fx(tgt,'wound_against',ctx).sum;wmod=Math.max(-1,Math.min(1,wmod));
