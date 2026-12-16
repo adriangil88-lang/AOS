@@ -18,10 +18,12 @@ module.exports=function install(g,owner){ if(!g._replay)(g._installs=g._installs
   'Rune of Fiery Determination':[(u)=>g.addFx(u,{k:'ward',v:5,until:'nextturn'}),(u)=>g.addFx(u,{k:'save',v:1,until:'nextturn'})],
   // Rune of Relentless Zeal — Standard: "Add 2" to the Move characteristic of your units." Enhanced: "In addition, add 2 to charge rolls for your units."
   'Rune of Relentless Zeal':[(u)=>g.addFx(u,{k:'move',v:2,until:'nextturn'}),(u)=>g.addFx(u,{k:'charge',v:2,until:'nextturn'})]};
- g.on('startTurn',(gg,{player})=>{if(player!==owner)return;g._runeRound=g._runeRound||[0,0];if(g._runeRound[owner]===g.round)return;const left=Object.keys(RUNES).filter(r=>!g.runes[owner][r]);if(!left.length)return;const ag=g.agents[owner];
+ g._rune=g._rune||[null,null];
+ g.on('reinforced',(gg,{unit})=>{const R=g._rune[owner];if(!R||unit.owner!==owner||g.active!==owner)return;RUNES[R.r][0](unit);if(R.roll===6)RUNES[R.r][1](unit);}); // una unidad de reemplazo que llega mientras la runa está activa también la recibe («your units»)
+ g.on('startTurn',(gg,{player})=>{if(player!==owner)return;g._rune[owner]=null;g._runeRound=g._runeRound||[0,0];if(g._runeRound[owner]===g.round)return;const left=Object.keys(RUNES).filter(r=>!g.runes[owner][r]);if(!left.length)return;const ag=g.agents[owner];
   const r=ag.choose?ag.choose(g,'Awaken the Runes',left.concat([null]),{}):left[0];if(!r)return;g._runeRound[owner]=g.round;g.runes[owner][r]=true;
   let roll=g.rng.d6();if(enh()==='Spirit of Grimnir'&&roll<6&&(!ag.decide||ag.decide(g,'Spirit of Grimnir',{roll,r})))roll=g.rng.d6();
-  g.say(`  J${owner+1} activa ${r} (tirada ${roll})`);for(const u of mine()){RUNES[r][0](u);if(roll===6)RUNES[r][1](u);}});
+  g.say(`  J${owner+1} activa ${r} (tirada ${roll})`);g._rune[owner]={r,roll};for(const u of mine()){RUNES[r][0](u);if(roll===6)RUNES[r][1](u);}});
  // Magmic Tunnels — Once Per Battle, Start of the First Battle Round: "Pick up to 2 friendly units. Remove them from the battlefield and set them up again anywhere on the battlefield more than 6" from all enemy units."
  if(pick()==='Magmic Tunnels')g.on('startRound',(gg,{round})=>{if(round!==1)return;const ag=g.agents[owner];const l=g.live(owner);const ps=ag.pickUnits?ag.pickUnits(g,owner,l,2,'Magmic Tunnels'):l.slice(0,2);
   for(const u of ps){const foes=g.live(1-owner);let best=null;for(let i=0;i<900&&!best;i++){const p=ag.deployPoint?ag.deployPoint(g,u,i):{x:1+(i*37)%28,y:1+((i*53)%20)};const tmp={models:G.formation(u.models.length,u.r,p.x,p.y)};if(tmp.models.every(m=>m.x>=m.r&&m.y>=m.r&&m.x<=g.W-m.r&&m.y<=g.H-m.r)&&foes.every(e=>G.unitGap(tmp,e)>6)&&!g.overlapAny(u,tmp.models))best=tmp.models;}if(best)u.models=best;}});

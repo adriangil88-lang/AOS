@@ -35,7 +35,7 @@ module.exports=function install(g,owner){ if(!g._replay)(g._installs=g._installs
  // Heartseekers — Passive: "Shooting attacks made by this unit score critical hits on unmodified hit rolls of 5+ if this unit did not use a MOVE ability in the same turn."
  for(const u of g.units.filter(x=>x.owner===owner&&x.name==='Blood Stalkers'))g.addFx(u,{k:'crit5',flag:true,until:'battle',cond:(cx)=>cx.mode==='ranged'&&u.movedTurn!==tk()&&u.ranTurn!==tk()});
  // Doomfire — Your Hero Phase, Declare: "Pick a visible enemy unit within 12" of this unit to be the target, then make a casting roll of 2D6." Effect: "On a 6+, inflict D3 mortal damage on the target."
- g.unitAbilities['Doomfire Warlocks:Doomfire']={phase:'hero',run(ag,u){const l=g.live(1-owner).filter(t=>g.visible(u,t)&&G.unitGap(u,t)<=12);if(!l.length)return;const t=ag.pickTarget?ag.pickTarget(g,u,l,'Doomfire'):l[0];if(g.rng.nd6(2)>=6)g.mortal(t,g.rng.d3(),u);}};
+ g.unitAbilities['Doomfire Warlocks:Doomfire']={phase:'hero',run(ag,u){const l=g.live(1-owner).filter(t=>g.visible(u,t)&&G.unitGap(u,t)<=12);if(!l.length)return;const t=ag.pickTarget?ag.pickTarget(g,u,l,'Doomfire'):l[0];if(g.cast(owner,u)>=6)g.mortal(t,g.rng.d3(),u);}};
  // Frenzied Fervour — Passive: "Add 1 to the Rend characteristic of this unit's melee weapons if it charged in the same turn."
  for(const u of g.units.filter(x=>x.owner===owner&&x.name==='Witch Aelves'))g.addFx(u,{k:'rend',v:1,until:'battle',cond:(cx)=>cx.w&&cx.w.k==='melee'&&u.chargedTurn===tk()});
 };

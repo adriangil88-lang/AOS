@@ -33,7 +33,7 @@ P.doMove=function(u,kind,dest){
  if((kind==='normal'||kind==='run')&&inC)return false;if(kind==='retreat'&&!inC)return false;
  const bm={unit:u,kind};this.emit('beforeMove',bm);if(bm.cancel)return false;
  let max=this.maxMove(u);
- if(kind==='run'){let r0=this.roll(u.owner,'run');if(r0<4&&this.rerollHook('run',u,r0))r0=this.roll(u.owner,'run');const r=r0+this.fx(u,'run',{}).sum;max+=r;u.ranTurn=tk(this);if(!this.fx(u,'runThenShoot',{}).has)u.noShootT=tk(this);if(!this.fx(u,'runThenCharge',{}).has){if(u.noChargeT!==tk(this))u.noChargeBy='run';u.noChargeT=tk(this);}}
+ if(kind==='run'){let r0=this.roll(u.owner,'run');let repR=this._rep;if(!repR&&r0<4&&this.rerollHook('run',u,r0)){r0=this.roll(u.owner,'run');repR=this._rep;}const r=r0+(repR?0:this.fx(u,'run',{}).sum);max+=r;u.ranTurn=tk(this);if(!this.fx(u,'runThenShoot',{}).has)u.noShootT=tk(this);if(!this.fx(u,'runThenCharge',{}).has){if(u.noChargeT!==tk(this))u.noChargeBy='run';u.noChargeT=tk(this);}}
  if(kind==='retreat'){if(!this.fx(u,'noRetreatMortal',{}).has)this.mortal(u,Math.max(0,this.rng.d3()+this.fx(u,'retreatMortalMod',{}).sum),u);if(!this.fx(u,'retreatThenCharge',{}).has)u.noChargeT=tk(this);if(!this.fx(u,'retreatThenShoot',{}).has)u.noShootT=tk(this);}
  if(u.destroyed)return false;
  const rule=kind==='retreat'?'retreat':'noCombat';
@@ -44,11 +44,11 @@ P.doCharge=function(u,target){
  {const bc={unit:u,kind:'charge'};this.emit('beforeMove',bc);if(bc.cancel)return false;}
  const _fc=this.centroid(u);
  const _hv=this.human(u.owner)||this.human(target.owner);let _b0=null;if(_hv){for(const a of u.models)for(const b of target.models){const g=G.gap(a,b);if(_b0===null||g<_b0)_b0=g;}}
- const xd=this.fx(u,'chargeDice',{target}).sum;const nd=Math.max(1,2+(xd>0?Math.min(1,xd):xd));let raw;if(_hv){this._rec=[];this.note('table2',{title:`${u.name} carga a ${target.name}`,rows:[['Dados de carga',nd+'D6'+(this.fx(u,'chargeKeep',{target}).has?' (se descarta el menor)':'')],['Distancia al objetivo',_b0.toFixed(1)+'"'],['Necesitas sacar al menos',Math.max(0,_b0-0.3).toFixed(1)]]},[u.owner,target.owner]);}if(this.fx(u,'chargeKeep',{target}).has){const d=[this.rng.d6(),this.rng.d6(),this.rng.d6()].sort((a,b)=>a-b);raw=d[1]+d[2];}else raw=this.roll(u.owner,'charge',nd);let r=raw+this.fx(u,'charge',{}).sum;if(xd>0)u._mustQuarry=target;if(_hv&&this._rec){const rec=this._rec;this._rec=null;this.note('dice',{rec,att:u.name,tgt:target.name,w:'Carga'},[u.owner,target.owner]);}this.emit('chargeRoll',{unit:u,raw,target});
+ const xd=this.fx(u,'chargeDice',{target}).sum;const nd=Math.max(1,2+(xd>0?Math.min(1,xd):xd));let raw;if(_hv){this._rec=[];this.note('table2',{title:`${u.name} carga a ${target.name}`,rows:[['Dados de carga',nd+'D6'+(this.fx(u,'chargeKeep',{target}).has?' (se descarta el menor)':'')],['Distancia al objetivo',_b0.toFixed(1)+'"'],['Necesitas sacar al menos',Math.max(0,_b0-0.3).toFixed(1)]]},[u.owner,target.owner]);}if(this.fx(u,'chargeKeep',{target}).has){const d=[this.rng.d6(),this.rng.d6(),this.rng.d6()].sort((a,b)=>a-b);raw=d[1]+d[2];}else raw=this.roll(u.owner,'charge',nd);const repC=this._rep===true;let r=raw+(repC?0:this.fx(u,'charge',{}).sum);if(xd>0)u._mustQuarry=target;if(_hv&&this._rec){const rec=this._rec;this._rec=null;this.note('dice',{rec,att:u.name,tgt:target.name,w:'Carga'},[u.owner,target.owner]);}this.emit('chargeRoll',{unit:u,raw,target});
  // par de modelos más cercano (unidad cargadora / objetivo)
  let best=null;for(const a of u.models)for(const b of target.models){const g=G.gap(a,b);if(!best||g<best.g)best={a,b,g};}
  const need=best.g-0.3; // acabar a ≤½" (queda 0,3")
- if(need>r+1e-9&&this.fx(u,'rerollCharge',{}).has){raw=this.roll(u.owner,'charge',2);r=raw+this.fx(u,'charge',{}).sum;u.fx=u.fx.filter(f=>!(f.k==='rerollCharge'&&f.once));}
+ if(need>r+1e-9&&!repC&&this.fx(u,'rerollCharge',{}).has){raw=this.roll(u.owner,'charge',2);r=raw+this.fx(u,'charge',{}).sum;u.fx=u.fx.filter(f=>!(f.k==='rerollCharge'&&f.once));}
  if(need>r+1e-9){this.say(`  ${u.name} J${u.owner+1} falla la carga a ${target.name} (tirada ${r}, necesita ${need.toFixed(1)})`);return false;}
  const L=Math.hypot(best.b.x-best.a.x,best.b.y-best.a.y);const dx=(best.b.x-best.a.x)/L,dy=(best.b.y-best.a.y)/L;
  let moved=false;

@@ -16,7 +16,7 @@ module.exports=function install(g,owner){ if(!g._replay)(g._installs=g._installs
  if(enh()==='Adept Tactician')A[owner].push({name:'Adept Tactician',phase:'movement',who:'own',oncePerBattle:true,can:()=>dead().length>=2,
   run(ag){const d=dead().slice(0,2);d.forEach(u=>u.replaced=true);const nu=makeUnit(d[0].def,owner,{replacement:true});nu.n0=10;
    const en=g.live(1-owner);let spot=null;for(let i=0;i<400&&!spot;i++){const p=ag.deployPoint?ag.deployPoint(g,nu,i):{x:2+g.rng.d6()*4+(i%20),y:1+(i*7)%20};const tmp={models:G.formation(10,nu.r,p.x,p.y)};if(tmp.models.every(m=>m.x>m.r&&m.y>m.r&&m.x<g.W-m.r&&m.y<g.H-m.r)&&en.every(e=>G.unitGap(tmp,e)>6)&&!g.overlapAny(nu,tmp.models))spot=p;}
-   if(spot){g.place(nu,spot.x,spot.y);g.units.push(nu);}}});
+   if(spot){g.place(nu,spot.x,spot.y);g.units.push(nu);g.replayInstall(nu,d[0]);}}});
  function dead(){return g.units.filter(u=>u.owner===owner&&u.destroyed&&u.name==='Freeguild Fusiliers'&&!u.replaced&&!u.replacement);}
  // Shield Bash — Once Per Turn, Your Movement Phase, Declare: "Pick an enemy INFANTRY, WAR MACHINE or CAVALRY unit in combat with your general to be the target." Effect: "Roll a dice. On a 3+, the target must immediately use the 'Retreat' ability as if it were the enemy movement phase."
  if(enh()==='Shield Bash')A[owner].push({name:'Shield Bash',phase:'movement',who:'own',oncePerTurn:true,can:()=>!!gen()&&cand().length>0,
@@ -28,10 +28,10 @@ module.exports=function install(g,owner){ if(!g._replay)(g._installs=g._installs
  if(enh()==='Point-Blank Volley')A[owner].push({name:'Point-Blank Volley',phase:'combat',who:'enemy',oncePerTurn:true,can:()=>!!gen()&&g.enemiesInCombat(gen()).length>0,
   run(ag){const c=g.enemiesInCombat(gen());const t=ag.pickTarget?ag.pickTarget(g,gen(),c,'Point-Blank Volley'):c[0];const r=g.rng.d3();if(r>=2)g.mortal(t,r,gen());}});
  // Mark Targets — Your Shooting Phase, Declare: "Pick an enemy unit that was targeted by this unit's shooting attacks this turn to be the target." Effect: "Add 1 to hit rolls for shooting attacks made by friendly units that target that unit for the rest of the turn."
- g.unitAbilities['Fusil-Major on Ogor War Hulk:Mark Targets']={phase:'shooting',run(ag,u){const c=g.live(1-owner).filter(t=>u._shotAt&&u._shotAt[t.id]===tk());if(!c.length)return;const t=ag.pickTarget?ag.pickTarget(g,u,c,'Mark Targets'):c[0];for(const f of g.live(owner))g.addFx(f,{k:'hit',v:1,until:'turn',cond:(cx)=>cx.mode==='ranged'&&cx.tgt===t});}};
+ g.unitAbilities['Fusil-Major on Ogor War Hulk:Mark Targets']={phase:'shooting',run(ag,u){const c=g.live(1-owner).filter(t=>u._tgtLog&&u._tgtLog['ranged:'+t.id]===tk());if(!c.length)return;const t=ag.pickTarget?ag.pickTarget(g,u,c,'Mark Targets'):c[0];for(const f of g.live(owner))g.addFx(f,{k:'hit',v:1,until:'turn',cond:(cx)=>cx.mode==='ranged'&&cx.tgt===t});}};
  g.on('shot',(gg,{unit,target})=>{unit._shotAt=unit._shotAt||{};unit._shotAt[target.id]=tk();});
  // Blazing Weapons — Your Hero Phase, Declare: "Pick a friendly unit wholly within 12" of this unit to be the target, then make a casting roll of 2D6." Effect: "On a 6+, the target's melee weapons have Crit (Mortal) until the start of your next turn."
- g.unitAbilities['Alchemite War Forger:Blazing Weapons']={phase:'hero',run(ag,u){const c=g.live(owner).filter(t=>t.models.every(m=>u.models.some(mm=>Math.hypot(m.x-mm.x,m.y-mm.y)-m.r-mm.r<=12)));if(!c.length)return;const t=ag.pickUnits?ag.pickUnits(g,owner,c,1,'Blazing Weapons')[0]:c[0];if(g.rng.nd6(2)>=6)g.addFx(t,{k:'critMortal',flag:true,until:'nextturn',cond:(cx)=>cx.w&&cx.w.k==='melee'});}};
+ g.unitAbilities['Alchemite War Forger:Blazing Weapons']={phase:'hero',run(ag,u){const c=g.live(owner).filter(t=>t.models.every(m=>u.models.some(mm=>Math.hypot(m.x-mm.x,m.y-mm.y)-m.r-mm.r<=12)));if(!c.length)return;const t=ag.pickUnits?ag.pickUnits(g,owner,c,1,'Blazing Weapons')[0]:c[0];if(g.cast(owner,u)>=6)g.addFx(t,{k:'critMortal',flag:true,until:'nextturn',cond:(cx)=>cx.w&&cx.w.k==='melee'});}};
  // Blackpowder Squire — Passive: "While this unit has a Blackpowder Squire token, this unit's ranged weapons have Shoot in Combat."
  const fus=()=>g.units.filter(u=>u.owner===owner&&u.name==='Freeguild Fusiliers');
  const first=fus().find(u=>!u.destroyed);if(first)first.tokens.squire=1;

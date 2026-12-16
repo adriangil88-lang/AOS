@@ -168,3 +168,13 @@ Método distinto de `tools/audit.js`: calcula analíticamente (desde spec_01_cor
 - **Armas compartidas entre unidades** (`makeUnit` compartía el array de armas de la warscroll: Blood-Drenched y otras mutaciones afectaban a todas las unidades iguales y a partidas posteriores) → copia por unidad.
 - **Unidades de reemplazo (Core 24.2)** no recibían los efectos de preparación de su warscroll/regimiento/rasgos → `replayInstall` repite el instalador del ejército limitado a la unidad nueva (sin registrar eventos otra vez) y conserva las armas de inicio de batalla.
 - Cobertura por nombre: 537/537 habilidades citadas en manual/NN.js (antes 4 de 03 no lo estaban aunque el compilador las tenía: `compiled/abilities.json` NO se carga en ejecución).
+
+## Revisión frase a frase (16-dic, noche): ejércitos 06–20
+- 06 Mark Targets usa `_tgtLog` (objetivos reales con ataques repartidos); Blazing Weapons y 07 Doomfire usan `g.cast`; Adept Tactician reinstala habilidades con `replayInstall`.
+- 08 Transient Forms mide 9" desde el modelo caído; regla de dados del destino: una tirada sustituida no recibe modificadores ni repeticiones (salvo Rend).
+- 10 Noble Deeds contabiliza por `afterFight`.
+- 12 Runas: una unidad de refuerzo/reemplazo que llega con la runa activa la recibe («your units»).
+- 16 Ruinous Bombardment: objetivos reales de los ataques repartidos (`_tgtLog`), y los objetivos adicionales los elige el dueño (antes los elegía el rival).
+- 19 Propeller Downdraught también afecta a unidades enemigas de reemplazo; Bewilderblast Rounds exige daño de ESA unidad, no de cualquier Thunderers.
+- 20 Timed Charges: la retirada es opcional («can»).
+- Revisados sin cambios: 13, 14, 15, 17, 18.

@@ -18,9 +18,9 @@ class Game{
   this.active=0;this.underdog=null;this.over=false;this.hooks=cfg.hooks||{};this.firstPlayer=null;this.tacticsScored=[0,0];this.stats={attacks:0,dmg:[0,0],kills:[0,0]};}
  say(m){if(this.cfg.verbose)console.log(m);this.log.push(m);}
  other(p){return 1-p;}
- cast(owner,unit){const b={v:0};if(this.emit)this.emit('castBonus',{owner,unit,bonus:b});const hv=this.human(owner)||(this.humanSeats&&this.humanSeats.length&&this.agents&&true);if(this.humanSeats&&this.humanSeats.length){this._rec=[];this.note('table2',{title:`Conjuro de ${unit?unit.name:'un HÉROE'}`,rows:[['Tirada','2D6'+(b.v?` (${b.v>0?'+':''}${b.v})`:'')],['Éxito','según el conjuro (se muestra el resultado total)']]});}const r=this.roll(owner,'cast',2)+b.v;if(this.humanSeats&&this.humanSeats.length&&this._rec){const rec=this._rec;this._rec=null;this.note('dice',{rec,att:unit?unit.name:'',tgt:'',w:'Conjuro'});}return r;}
+ cast(owner,unit){const b={v:0};if(this.emit)this.emit('castBonus',{owner,unit,bonus:b});const hv=this.human(owner)||(this.humanSeats&&this.humanSeats.length&&this.agents&&true);if(this.humanSeats&&this.humanSeats.length){this._rec=[];this.note('table2',{title:`Conjuro de ${unit?unit.name:'un HÉROE'}`,rows:[['Tirada','2D6'+(b.v?` (${b.v>0?'+':''}${b.v})`:'')],['Éxito','según el conjuro (se muestra el resultado total)']]});}const r=this.roll(owner,'cast',2);const r2=this._rep?r:r+b.v;if(this.humanSeats&&this.humanSeats.length&&this._rec){const rec=this._rec;this._rec=null;this.note('dice',{rec,att:unit?unit.name:'',tgt:'',w:'Conjuro'});}return r2;}
  isUnderdog(p){return this.underdogP===p;}
- roll(owner,kind,n=1){const h=this.rollHooks&&this.rollHooks[owner];let r;if(h){r=h(kind,n);}let vals=null;if(r===null||r===undefined){if(n===1)r=this.rng.d6();else if(this._rec){vals=[];r=0;for(let i=0;i<n;i++){const d=this.rng.d6();vals.push(d);r+=d;}}else r=this.rng.nd6(n);}if(this._rec)this._rec.push({o:owner,k:kind,n,v:r,vals});return r;}
+ roll(owner,kind,n=1){const h=this.rollHooks&&this.rollHooks[owner];let r;this._rep=false;if(h){r=h(kind,n);if(r!==null&&r!==undefined)this._rep=true;}let vals=null;if(r===null||r===undefined){if(n===1)r=this.rng.d6();else if(this._rec){vals=[];r=0;for(let i=0;i<n;i++){const d=this.rng.d6();vals.push(d);r+=d;}}else r=this.rng.nd6(n);}if(this._rec)this._rec.push({o:owner,k:kind,n,v:r,vals});return r;}
  note(kind,data,involved){const hs=this.humanSeats;if(!hs||!hs.length)return;for(const p of hs){if(involved&&!involved.includes(p))continue;const ag=this.agents[p];if(ag&&ag.notify)ag.notify(this,kind,data);}}
  human(p){return !!(this.humanSeats&&this.humanSeats.includes(p));}
  live(p){return this.units.filter(u=>!u.destroyed&&!u.reserve&&(p===undefined||u.owner===p));}
@@ -59,7 +59,8 @@ class Game{
     ws=ws.filter(w=>!(groups[gname].includes(w)&&w.n!==pick));}}
   return ws;}
  attack(att,tgt,mode,opts={}){
-  let pool=0;const rng=this.rng;const ctxBase={att,tgt,mode};if(this.emit)this.emit('attackDeclared',{att,tgt,mode});if(this.fx(tgt,'oneAttacker',{}).has){const k=this.round*10+this.turn+'.'+this.phase;if(!tgt._oa||tgt._oa.k!==k)tgt._oa={k,u:att};}
+  let pool=0;const rng=this.rng;const ctxBase={att,tgt,mode};(att._tgtLog=att._tgtLog||{})[mode+':'+tgt.id]=this.round*10+this.turn; // registro de «unidades objetivo de sus ataques este turno»
+  if(this.emit)this.emit('attackDeclared',{att,tgt,mode});if(this.fx(tgt,'oneAttacker',{}).has){const k=this.round*10+this.turn+'.'+this.phase;if(!tgt._oa||tgt._oa.k!==k)tgt._oa={k,u:att};}
   const plan=opts.plan||null;let ws=plan?plan.ws:this.profileWeapons(att,mode,tgt);
   for(const w of ws){
    // modelos que atacan: los que alcanzan (simplificación: todos los modelos con el objetivo en alcance/visible)
@@ -84,16 +85,16 @@ class Game{
      this.stats.attacks++;
      if(w.noSequence){if(this.rng.d6()>=w.noSequence.roll)pool+=w.noSequence.mortal;continue;}
      // HIT
-     const hitNeed=parseInt(w.h)||6;let hr=this.roll(att.owner,'hit');if(this.emit)this.emit('hitRoll',{att,roll:hr,mode});let hmod=this.fx(att,'hit',ctx).sum+this.fx(tgt,'hit_against',ctx).sum;
+     const hitNeed=parseInt(w.h)||6;let hr=this.roll(att.owner,'hit');const repH=this._rep;if(this.emit)this.emit('hitRoll',{att,roll:hr,mode});let hmod=this.fx(att,'hit',ctx).sum+this.fx(tgt,'hit_against',ctx).sum;
      if(this.cover(att,tgt,mode,m))hmod-=1;
      if(tgt.guardedHero&&mode==='ranged')hmod-=1;
-     hmod=Math.max(-1,Math.min(1,hmod));
+     hmod=Math.max(-1,Math.min(1,hmod));if(repH)hmod=0; // dado de destino: «count as unmodified rolls and cannot be re-rolled or modified»
      let critHit=hr===6||(att.fx.some(f=>f.k==='crit5'&&(!f.cond||f.cond(ctx,this)))&&hr>=5);
      let hit=(hr!==1)&&(hr+hmod>=hitNeed||critHit&&hr+hmod>=hitNeed);
      if(hit&&hr<=3&&this.fx(tgt,'failLow',ctx).has)hit=false;
      if(hit&&att.fx.some(f=>f.k==='hitOnly6'&&(!f.cond||f.cond(ctx,this)))&&hr!==6)hit=false;
      if(critHit&&hit&&this.emit)this.emit('crit',{att});
-     if(!hit&&this.rerollHook('hit',att)){hr=this.roll(att.owner,'hit');critHit=hr===6;hit=(hr!==1)&&(hr+hmod>=hitNeed);}
+     if(!hit&&!repH&&this.rerollHook('hit',att)){hr=this.roll(att.owner,'hit');critHit=hr===6;hit=(hr!==1)&&(hr+hmod>=hitNeed);}
      if(!hit&&this.failHook&&this.failHook('hit',att,att,tgt)){hr=6;hit=true;critHit=true;}
      if(critHit&&critMortal){const d=this.dmgVal(att,tgt,w,mode,ctx);pool+=d;continue;}
      if(!hit)continue;
@@ -101,16 +102,16 @@ class Game{
      let hits=(critHit&&crit2)?2:1;if(critHit&&this.fx(att,'critD6',ctx).has)hits=this.rng.d6();
      for(let h=0;h<hits;h++){
       // WOUND
-      let wn;const wneed=parseInt(w.w)||6;const wr=this.roll(att.owner,'wound');let wmod=this.fx(att,'wound',ctx).sum+this.fx(tgt,'wound_against',ctx).sum;wmod=Math.max(-1,Math.min(1,wmod));
+      let wn;const wneed=parseInt(w.w)||6;const wr=this.roll(att.owner,'wound');const repW=this._rep;let wmod=this.fx(att,'wound',ctx).sum+this.fx(tgt,'wound_against',ctx).sum;wmod=Math.max(-1,Math.min(1,wmod));if(repW)wmod=0;
       wn=(critHit&&critAW)?true:(wr!==1&&wr+wmod>=wneed);if(wn&&wr<=3&&this.fx(tgt,'failLow',ctx).has)wn=false;
-      if(!wn&&this.rerollHook('wound',att)){const w2=this.roll(att.owner,'wound');wn=w2!==1&&w2+wmod>=wneed;}
+      if(!wn&&!repW&&this.rerollHook('wound',att)){const w2=this.roll(att.owner,'wound');wn=w2!==1&&w2+wmod>=wneed;}
       if(!wn&&this.failHook&&this.failHook('wound',att,att,tgt))wn=true;
       if(!wn)continue;
       // SAVE
-      const sr=this.roll(tgt.owner,'save');if(this.emit)this.emit('saveRoll',{unit:tgt,roll:sr,att});let smod=this.fx(tgt,'save',ctx).sum;smod=Math.min(1,smod);if(this.fx(tgt,'ignoreSaveMods',ctx).has)smod=0;if(smod<0&&this.fx(tgt,'ignoreNegSave',ctx).has)smod=0;
+      const sr=this.roll(tgt.owner,'save');const repS=this._rep;if(this.emit)this.emit('saveRoll',{unit:tgt,roll:sr,att});let smod=this.fx(tgt,'save',ctx).sum;smod=Math.min(1,smod);if(this.fx(tgt,'ignoreSaveMods',ctx).has)smod=0;if(smod<0&&this.fx(tgt,'ignoreNegSave',ctx).has)smod=0;if(repS)smod=0;
       const svNeed=tgt.sv;
       let saved=sr!==1&&(sr+smod-rend>=svNeed);
-      if(!saved&&this.rerollHook('save',tgt)){const s2=this.roll(tgt.owner,'save');saved=s2!==1&&(s2+smod-rend>=svNeed);}
+      if(!saved&&!repS&&this.rerollHook('save',tgt)){const s2=this.roll(tgt.owner,'save');saved=s2!==1&&(s2+smod-rend>=svNeed);}
       if(!saved&&this.failHook&&this.failHook('save',tgt,att,tgt))saved=true;
       if(saved)continue;
       pool+=this.dmgVal(att,tgt,w,mode,ctx);
