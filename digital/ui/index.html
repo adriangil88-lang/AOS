@@ -1,0 +1,52 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#2a1722"><link rel="manifest" href="manifest.json">
+<title>Age of Sigmar Spearhead</title>
+<style>
+:root{--bg:#2a1722;--panel:rgba(52,28,42,.82);--amb:#f0a24b;--gold:#e9c46a;--txt:#fbeedd}
+*{box-sizing:border-box}html,body{margin:0;height:100%;background:radial-gradient(120% 90% at 50% 0,#5a2f3c 0,#2a1722 70%);color:var(--txt);font-family:Georgia,'Palatino Linotype',serif}
+#menu{display:flex;flex-direction:column;height:100%;overflow:auto}
+#cover{position:relative;height:50vh;min-height:230px;overflow:hidden;flex:none}
+#cover .pl{position:absolute;bottom:36%;left:50%;width:78%;max-width:520px;aspect-ratio:16/9;transform:translateX(-50%);border-radius:50%;border:3px solid var(--gold);box-shadow:0 14px 40px #000a,inset 0 0 40px #0008;overflow:hidden;background:#000}
+#cover .pl img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.6s}
+#cover .pl img.on{opacity:1}
+.cv-shade{position:absolute;inset:0;background:linear-gradient(transparent 45%,#2a1722 100%)}
+.cv-title{position:absolute;left:0;right:0;bottom:6px;text-align:center;padding:0 12px}
+.cv-title small{letter-spacing:.35em;color:var(--amb);font-size:.7rem}
+.cv-title h1{margin:2px 0;font-size:clamp(1.5rem,6vw,2.4rem);letter-spacing:.12em}.cv-title h1 b{color:var(--gold)}
+.cv-title p{margin:0;opacity:.85;font-size:.85rem}
+.mb{margin:0 auto 18px;width:min(520px,94%);padding:16px;border-radius:22px;background:var(--panel);backdrop-filter:blur(8px);border:1px solid #f0a24b44;box-shadow:0 10px 30px #0006}
+label{display:block;font-size:.8rem;margin:10px 0 3px;opacity:.9}
+select,input[type=number]{width:100%;padding:10px;border-radius:14px;border:1px solid #f0a24b55;background:#1d0f17;color:var(--txt);font:inherit}
+.row{display:flex;gap:8px}.row>*{flex:1}
+#start{width:100%;margin-top:16px;padding:16px;font:bold 1.2rem Georgia,serif;color:#2a1210;border:0;border-radius:18px;background:linear-gradient(#ffb866,#f0821f);box-shadow:0 6px 0 #a3501a,0 12px 20px #0006}
+#start:active{transform:translateY(4px);box-shadow:0 2px 0 #a3501a}
+details{margin-top:12px;border-top:1px solid #f0a24b33;padding-top:8px}summary{cursor:pointer;color:var(--gold)}
+#game{display:none;height:100%;flex-direction:column}
+#bar{display:flex;gap:6px;align-items:center;padding:6px 8px;background:#1d0f17;font-size:.85rem;flex-wrap:wrap}
+#bar button{padding:8px 12px;border-radius:12px;border:0;background:var(--amb);font:inherit;color:#2a1210}
+#cv{flex:1;min-height:0;width:100%;background:#173020;touch-action:none}
+#lg{height:22%;overflow:auto;font:12px/1.35 monospace;padding:6px 8px;background:#120a0f;white-space:pre-wrap}
+#updBar{position:fixed;left:8px;right:8px;bottom:calc(8px + env(safe-area-inset-bottom));display:none;gap:8px;align-items:center;padding:10px 12px;border-radius:16px;background:#f0a24b;color:#2a1210;z-index:99}
+#updBar span{flex:1}#updBar button{border:0;border-radius:10px;padding:8px 12px;font:inherit}
+@media (orientation:landscape) and (max-height:600px){#menu{flex-direction:row;align-items:center}#cover{height:100%;width:48%}.mb{width:50%;max-height:96%;overflow:auto;margin:0 8px}}
+</style></head><body>
+<div id="menu">
+ <div id="cover"><div class="pl"><img src="img/cover0.webp" class="on"><img src="img/cover1.webp"><img src="img/cover2.webp"><img src="img/cover3.webp"></div><div class="cv-shade"></div>
+  <div class="cv-title"><small>WARHAMMER</small><h1>AGE OF <b>SIGMAR</b></h1><p>Spearhead ☕</p></div></div>
+ <div class="mb">
+  <div class="row"><div><label>Ejército 1 (azul)</label><select id="a1"></select></div><div><label>Nivel IA</label><select id="l1"><option value="easy">Fácil</option><option value="medium" selected>Medio</option><option value="hard">Difícil</option></select></div></div>
+  <div class="row"><div><label>Ejército 2 (rojo)</label><select id="a2"></select></div><div><label>Nivel IA</label><select id="l2"><option value="easy">Fácil</option><option value="medium">Medio</option><option value="hard" selected>Difícil</option></select></div></div>
+  <button id="start">▶ Empezar la partida</button>
+  <details><summary>🛠 Opciones de la partida</summary>
+   <div class="row"><div><label>Regimiento 1</label><select id="r1"></select></div><div><label>Mejora 1</label><select id="e1"></select></div></div>
+   <div class="row"><div><label>Regimiento 2</label><select id="r2"></select></div><div><label>Mejora 2</label><select id="e2"></select></div></div>
+   <label>Semilla</label><input id="seed" type="number" value="1">
+  </details>
+  <p style="font-size:.75rem;opacity:.7;margin:10px 0 0">Modo actual: IA contra IA (el modo humano contra IA con ventanas informativas llega después). <span id="ver"></span></p>
+ </div>
+</div>
+<div id="game"><div id="bar"><button id="back">☰</button><button id="pp">⏸</button><input id="sl" type="range" min="0" value="0" style="flex:1"><span id="st"></span></div><canvas id="cv"></canvas><div id="lg"></div></div>
+<div id="updBar"><span>Hay una versión nueva</span><button id="updGo">Actualizar</button><button id="updX">✕</button></div>
+<script src="data.js"></script><script src="engine.js"></script><script src="app.js"></script>
+</body></html>

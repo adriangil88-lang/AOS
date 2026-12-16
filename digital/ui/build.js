@@ -1,0 +1,13 @@
+// Empaqueta motor + datos para el navegador: node ui/build.js
+const fs=require('fs'),path=require('path');const root=path.join(__dirname,'..');
+const files={};
+for(const f of fs.readdirSync(root+'/data'))if(f.endsWith('.json'))files[f]=JSON.parse(fs.readFileSync(root+'/data/'+f));
+files['data_maps.json']=JSON.parse(fs.readFileSync(root+'/data_maps.json'));
+files['cards.json']=JSON.parse(fs.readFileSync(root+'/cards.json'));
+for(const l of ['easy','medium','hard']){const p=root+'/ai_weights_'+l+'.json';if(fs.existsSync(p))files['ai_weights_'+l+'.json']=JSON.parse(fs.readFileSync(p));}
+for(const f of fs.readdirSync(root))if(/^ai_best_/.test(f)&&f.endsWith('.json'))files[f]=JSON.parse(fs.readFileSync(root+'/'+f));
+fs.writeFileSync(__dirname+'/data.js','globalThis.__DATA='+JSON.stringify({files})+';');
+const esb=require('/tmp/bundler/node_modules/esbuild');
+esb.buildSync({entryPoints:[__dirname+'/entry.js'],bundle:true,outfile:__dirname+'/engine.js',platform:'browser',format:'iife',minify:true,
+ alias:{fs:__dirname+'/shims/fs.js',path:__dirname+'/shims/path.js'},define:{__dirname:'"/e"',__filename:'"/e/x"','process.env':'{}'},logLevel:'error'});
+console.log('ok',fs.statSync(__dirname+'/engine.js').size,fs.statSync(__dirname+'/data.js').size);
