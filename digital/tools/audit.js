@@ -42,6 +42,7 @@ function hooks(g,c){
   const vp0=this.vp.slice(),p=this.active;const noMods=!this.units.some(u=>u.fx.some(f=>f.k==='ctl'||f.k==='ctlMax'||f.k==='noContest'||f.k==='ignoreNegCtl'))&&!this.objectives.some(o=>o.lockRound===this.round);
   const r=sT.call(this);
   const d=this.vp[p]-vp0[p];if(d<0)V('INV-VP',`VP negativos (${d})`,ctx());
+  if(d>3+3+2)V('INV-VP',`ganó ${d} PV en un turno (máx. esperado 3 objetivos + 3 tácticas + giro)`,ctx());
   if(this.vp[1-p]!==vp0[1-p])V('INV-VP',`el rival cambió de VP en mi puntuación`,ctx());
   if(noMods){ // control esperado: cada unidad disputa UN objetivo (el más cercano); control base; modelo sobre el círculo (radio 2") la disputa
    const sc=this.objectives.map(()=>[0,0]);const L=this.units.filter(u=>!u.destroyed&&!u.reserve&&u.models.length);
