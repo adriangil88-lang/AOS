@@ -323,3 +323,7 @@ Con 0/1/2/3 DPP: ward null/6+/5+/5+ y «ignorar el primer punto de daño de cada
 - Oráculo: Soul Stealer (D3 si el general está en combate), Soulfire Ring (D6 si el general mató modelos), Delicious Morsels (1 a CAVALRY a ≤3" del general), Horn of Grimnir (3+ por unidad con bajas, general fuera de combate). Mutaciones detectadas (D3→D6, D6→D3, 3"→6", 3+→2+).
 - Motor: «you can return» de Frenzied Devotion pasa ahora por `ag.decide` (decisión del jugador/IA, no automática).
 - Pendiente: Ley Lines, Blubbergrub, Dazzling Radiance, Reknit/Repair Construct, Banner of the Reforged, Verdurous Harmony, Delusion of the Great Feast; ward/strike activas y modificadores restantes; «otras».
+
+## v062 — Curación y retorno (3ª parte)
+- Oráculo: Dazzling Radiance (general colocado este turno; 1 modelo por unidad a ≤12"; caso negativo sin colocación) y Repair Construct (tirada 4+ por ficha de hueso a Mortek Guard a ≤6"; caso a 8" sin efecto). Mutaciones detectadas (+2 modelos, condición de turno, 6"→12", 4+→5+).
+- Pendiente: Ley Lines, Blubbergrub, Reknit Construct (orden + lanzamiento), Banner of the Reforged, Verdurous Harmony (conjuro), Delusion of the Great Feast; ward/strike activas, modificadores restantes, «otras».
