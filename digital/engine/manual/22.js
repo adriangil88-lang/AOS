@@ -1,0 +1,47 @@
+'use strict';
+// 22 Lumineth Realm-lords — Hurakan Vanguard. Cada bloque cita el texto exacto (auditoría).
+const G=require('../geom.js');
+module.exports=function install(g,owner){
+ const A=g.abilities=g.abilities||[[],[]];g.unitAbilities=g.unitAbilities||{};g.leeward=g.leeward||[null,null];g.rideCount=g.rideCount||[0,0];
+ const pick=()=>g.regimentPick&&g.regimentPick[owner],enh=()=>g.enhPick&&g.enhPick[owner];
+ const gen=()=>g.live(owner).find(u=>u.general),tk=()=>g.round*10+g.turn;
+ const mine=()=>g.units.filter(u=>u.owner===owner);
+ const wh=(u,c,r)=>u.models.every(m=>c.models.some(mm=>Math.hypot(m.x-mm.x,m.y-mm.y)-m.r-mm.r<=r));
+ const EDGES=['top','right','bottom','left']; // en sentido horario
+ const dEdge=(p,e)=>e==='top'?p.y:e==='bottom'?g.H-p.y:e==='left'?p.x:g.W-p.x;
+ const dU=(u)=>dEdge(g.centroid(u),g.leeward[owner]);
+ const ride=()=>{g.rideCount[owner]++;const i=EDGES.indexOf(g.leeward[owner]);g.leeward[owner]=EDGES[(i+1)%4];};
+ // Storm Brewing — Deployment Phase, Declare: "Pick a battlefield edge to be the target." Effect: "That battlefield edge is leeward. For the rest of the battle, each time a friendly RIDE THE HURRICANE ability is used, after that ability has been resolved, change the leeward battlefield edge to the next edge clockwise."
+ g.on('startRound',(gg,{round})=>{if(round===1){const ag=g.agents[owner];g.leeward[owner]=ag.choose?ag.choose(g,'Storm Brewing',EDGES,{}):'top';g.say(`  J${owner+1}: borde de sotavento ${g.leeward[owner]}`);}g.rideCount[owner]=0;});
+ // Pulled by the Winds [RIDE THE HURRICANE] — Once Per Turn (Army), Any Movement Phase, Declare: "Pick a friendly unit that is not in combat to be the target." Effect: "The target can move D6" but must end that move closer to the leeward battlefield edge. It can pass through the combat ranges of enemy units but cannot end that move in combat."
+ g.trait=g.trait||{};
+ A[owner].push({name:'Pulled by the Winds',phase:'movement',who:'any',oncePerTurn:true,trait:true,ride:true,can:()=>g.live(owner).some(u=>!g.inCombat(u)),
+  run(ag){const l=g.live(owner).filter(u=>!g.inCombat(u));const u=ag.pickUnits?ag.pickUnits(g,owner,l,1,'Pulled by the Winds')[0]:l[0];const d=g.rng.d6();const c=g.centroid(u);const e=g.leeward[owner];const dest=e==='top'?{x:c.x,y:c.y-d}:e==='bottom'?{x:c.x,y:c.y+d}:e==='left'?{x:c.x-d,y:c.y}:{x:c.x+d,y:c.y};g.translate(u,dest,d,'noCombat');g.emit('moved',{unit:u,from:null,kind:'ability'});ride();}});
+ // Gale Force [RIDE THE HURRICANE] — Once Per Turn (Army), Reaction: "You declared an ATTACK ability. Used By: The unit using that ATTACK ability. Effect: Add 1 to hit rolls for attacks made as part of that ATTACK ability if the target of that ability is closer to the leeward battlefield edge than the unit using this ability."
+ for(const u of mine())g.addFx(u,{k:'hit',v:1,until:'battle',cond:(cx)=>{if(!cx.tgt||!g.leeward[owner])return false;const f=g._gale;if(f&&f.t===tk()&&f.u===u&&f.tg===cx.tgt)return true;if(g._galeT===tk())return false;if(dU(cx.tgt)>=dU(u))return false;const ag=g.agents[owner];if(ag.decide&&!ag.decide(g,'Gale Force',{u,tgt:cx.tgt}))return false;g._galeT=tk();g._gale={t:tk(),u,tg:cx.tgt};ride();return true;}});
+ // Lifted Debris [RIDE THE HURRICANE] — Your Hero Phase, Declare: "Pick an enemy unit that is closer to the leeward battlefield edge than the large terrain feature within friendly territory to be the target." Effect: "Roll a number of dice equal to the current battle round number. For each 3+, inflict 1 mortal damage on the target."
+ const bigTerr=()=>g.terrain.find(T=>T.large&&g.cfg.territory(owner)({x:(T.x0+T.x1)/2,y:(T.y0+T.y1)/2}));
+ if(pick()==='Lifted Debris')A[owner].push({name:'Lifted Debris',phase:'hero',who:'own',ride:true,can:()=>!!bigTerr()&&ld().length>0,run(ag){const l=ld();const t=ag.pickTarget?ag.pickTarget(g,null,l,'Lifted Debris'):l[0];let k=0;for(let i=0;i<g.round;i++)if(g.rng.d6()>=3)k++;if(k)g.mortal(t,k,null);ride();}});
+ function ld(){const T=bigTerr();if(!T)return[];const dt=dEdge({x:(T.x0+T.x1)/2,y:(T.y0+T.y1)/2},g.leeward[owner]);return g.live(1-owner).filter(e=>dEdge(g.centroid(e),g.leeward[owner])<dt);}
+ // Roaring Headwind — Once Per Battle (Army), Enemy Hero Phase, Declare: "Pick an enemy unit to be the target." Effect: "For the rest of the turn, each time the target uses a MOVE ability, it must end that move closer to the leeward battlefield edge."
+ if(pick()==='Roaring Headwind')A[owner].push({name:'Roaring Headwind',phase:'hero',who:'enemy',oncePerBattle:true,can:()=>g.live(1-owner).length>0,run(ag){const l=g.live(1-owner);const t=ag.pickTarget?ag.pickTarget(g,null,l,'Roaring Headwind'):l[0];g.addFx(t,{k:'moveTowardEdge',v:()=>0,flag:true,edge:g.leeward[owner],until:'turn'});}});
+ // Scattered to the Winds — Passive: "Subtract 1 from the control scores of enemy units within 6" of your general for each friendly RIDE THE HURRICANE ability used this battle round."
+ if(enh()==='Scattered to the Winds')for(const e of g.units.filter(x=>x.owner!==owner))g.addFx(e,{k:'ctl',v:()=>gen()&&G.unitGap(e,gen())<=6?-g.rideCount[owner]:0,until:'battle'});
+ // Wind Whisperer — Once Per Battle (Army), Any Hero Phase, Declare: "Pick a battlefield edge to be the target." Effect: "Change the leeward battlefield edge to the target battlefield edge."
+ if(enh()==='Wind Whisperer')A[owner].push({name:'Wind Whisperer',phase:'hero',who:'any',oncePerBattle:true,can:()=>true,run(ag){g.leeward[owner]=ag.choose?ag.choose(g,'Wind Whisperer',EDGES,{}):EDGES[0];}});
+ // Temple Guardians — Passive: "While any friendly INFANTRY units are within your general's combat range, both your general and those INFANTRY units have WARD (5+)."
+ if(enh()==='Temple Guardians')for(const u of mine()){g.addFx(u,{k:'ward',v:5,until:'battle',cond:()=>{const x=gen();if(!x)return false;if(u===x)return g.live(owner).some(i=>i!==x&&i.kw.includes('INFANTRY')&&G.unitGap(x,i)<=3);return u.kw.includes('INFANTRY')&&G.unitGap(x,u)<=3;}});}
+ // Curved Shots — Passive: "You can measure the range and visibility of your general's shooting attacks from any point on the leeward battlefield edge." (flag para shootTargets/attack: g.curvedShots[owner])
+ if(enh()==='Curved Shots')g.curvedShots=Object.assign(g.curvedShots||{},{[owner]:true});
+ // Guide the Gusts — Your Hero Phase, Declare: "Pick a visible friendly unit wholly within 12" of this unit to be the target, then make a casting roll of 2D6." Effect: "On a 6+, for the rest of the turn: The target can use RETREAT abilities and still use SHOOT and/or CHARGE abilities later in the turn. No mortal damage is inflicted on the target by RETREAT abilities."
+ g.unitAbilities["Hur'akan Windmage:Guide the Gusts"]={phase:'hero',run(ag,u){const l=g.live(owner).filter(t=>(t===u||g.visible(u,t))&&wh(t,u,12));const t=ag.pickUnits?ag.pickUnits(g,owner,l,1,'Guide the Gusts')[0]:l[0];if(g.cast(owner,u)<6)return;for(const k of ['retreatThenShoot','retreatThenCharge','noRetreatMortal'])g.addFx(t,{k,flag:true,until:'turn'});}};
+ // Eye of the Storm — Passive: "Subtract 1 from hit rolls for attacks that target friendly units while they are wholly within 6" of this unit."
+ for(const s of mine().filter(x=>x.name==='Hurakan Spirit of the Wind'))for(const u of mine())g.addFx(u,{k:'hit_against',v:-1,until:'battle',cond:()=>!s.destroyed&&wh(u,s,6)});
+ // Hurricane Winds — Any Shooting Phase, Declare: "Pick an enemy unit that had any damage points allocated to it this turn by this unit's shooting attacks to be the target." Effect: "Roll a dice. On a 3+, the target has STRIKE-LAST for the rest of the turn."
+ g.on('damaged',(gg,{unit,src})=>{if(src&&src.owner===owner&&src.name==='Hurakan Spirit of the Wind'&&g.phase==='shooting'){unit._hwT=tk();}});
+ g.unitAbilities['Hurakan Spirit of the Wind:Hurricane Winds']={phase:'shooting',who:'any',run(ag,u){const l=g.live(1-owner).filter(t=>t._hwT===tk());if(!l.length)return;const t=ag.pickTarget?ag.pickTarget(g,u,l,'Hurricane Winds'):l[0];if(g.rng.d6()>=3)g.addFx(t,{k:'slast',flag:true,until:'turn'});}};
+ // Leap into the Storm [RIDE THE HURRICANE] — End of Your Turn: "If this unit is not in combat, remove it from the battlefield and set it up again wholly within 3" of the leeward battlefield edge and more than 6" from all enemy units."
+ g.unitAbilities['Hurakan Windchargers:Leap into the Storm']={phase:'end',who:'own',ride:true,can:(u)=>!g.inCombat(u),run(ag,u){if(g.inCombat(u))return;const e=g.leeward[owner],foes=g.live(1-owner);for(let i=0;i<900;i++){const t=((i*7919)%1000)/1000,d=0.5+((i*13)%25)/10;const p=ag.deployPoint?ag.deployPoint(g,u,i):(e==='top'?{x:t*g.W,y:d}:e==='bottom'?{x:t*g.W,y:g.H-d}:e==='left'?{x:d,y:t*g.H}:{x:g.W-d,y:t*g.H});const tmp={models:G.formation(u.models.length,u.r,p.x,p.y)};if(tmp.models.every(m=>m.x>=m.r&&m.y>=m.r&&m.x<=g.W-m.r&&m.y<=g.H-m.r&&dEdge(m,e)-m.r<=3)&&foes.every(f=>G.unitGap(tmp,f)>6)&&!g.overlapAny(u,tmp.models)){u.models=tmp.models;ride();return;}}}};
+ // Wall of Blades — Any Combat Phase: "If this unit did not charge this turn and is in combat with an enemy unit that charged this turn, roll a dice. Add 1 to the roll if that enemy unit is CAVALRY. On a 3+, this unit has STRIKE-FIRST for the rest of the turn."
+ g.unitAbilities['Vanari Auralan Wardens:Wall of Blades']={phase:'combat',who:'any',run(ag,u){if(u.chargedTurn===tk())return;const l=g.enemiesInCombat(u).filter(e=>e.chargedTurn===tk());if(!l.length)return;const e=l.find(x=>x.kw.includes('CAVALRY'))||l[0];if(g.rng.d6()+(e.kw.includes('CAVALRY')?1:0)>=3)g.addFx(u,{k:'sfirst',flag:true,until:'turn'});}};
+};
