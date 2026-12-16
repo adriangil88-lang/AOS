@@ -103,7 +103,7 @@ function passiveOracle(){
 // ================= (M) PASIVAS que modifican ataques: probadas con ataques reales contra la expectativa analítica =================
 // expectativa por enumeración de dados: Hit (modificadores ±1 máx.), Wound, Save (1 siempre falla), Rend, Crit; arma sonda salvo que el texto nombre un arma concreta
 function expEnum(w,mods,sv){const A=meanExpr(String(mods.aSet!=null?mods.aSet:w.a))+(mods.a||0),D=mods.dSet!=null?meanExpr(mods.dSet):meanExpr(w.d)+(mods.d||0);
- const hn=need(w.h),wn=need(w.w),rend=mods.rSet!=null?mods.rSet:Math.max(0,(parseInt(w.r)||0)+(mods.r||0));const hm=Math.max(-1,Math.min(1,mods.h||0)),wm=Math.max(-1,Math.min(1,mods.w||0));
+ const hn=mods.hSet!=null?mods.hSet:need(w.h),wn=mods.wSet!=null?mods.wSet:need(w.w),rend=mods.rSet!=null?mods.rSet:Math.max(0,(parseInt(w.r)||0)+(mods.r||0));const hm=Math.max(-1,Math.min(1,mods.h||0)),wm=Math.max(-1,Math.min(1,mods.w||0));
  const ab=(w.ab||'').split(/,\s*/);const mort=ab.includes('Crit (Mortal)'),c2=ab.includes('Crit (2 Hits)'),caw=ab.includes('Crit (Auto-wound)');
  let tot=0;for(let h=1;h<=6;h++){const hit=h!==1&&h+hm>=hn,crit=h===6&&hit;if(!hit)continue;
   const one=(auto)=>{let q=0;for(let r=1;r<=6;r++){const wd=auto||(r!==1&&r+wm>=wn);if(!wd)continue;for(let sv2=1;sv2<=6;sv2++){const saved=sv2!==1&&sv2-rend>=sv;if(!saved)q+=1/36;}}return q*6/6;};
@@ -342,6 +342,46 @@ function commandEffectOracle(){
   g.emit('afterFight',{unit:foe,dealt:0,slain:0});if(foe.dmg!==2)V('COMMAND-EFECTO',`GO DOWN FIGHTING: tras la FIGHT daño ${foe.dmg}, esperado 2 (dos salvaciones 5+/6 sin modificar en melee)`);}
 }
 
+
+// ================= (K3) Commands restantes: reacciones con ataques reales, retornos, reemplazos y movimientos =================
+function commandEffectOracle2(){
+ const {Game}=require(E+'/game.js');require(E+'/commands.js');const CMD=Game.CMD;const N=3000;let sd=0;
+ const mk=(o={})=>{const g=bench(SEED*7919+(++sd));g.units=[];g.round=1;g.turn=1;g.active=0;
+  const me=makeUnit({n:'Mia',models:o.n||6,mv:5,hp:o.hp||1,sv:o.sv||'4+',ctl:1,kw:['INFANTRY'],weapons:[],abil:[]},0);g.place(me,15,4,3);g.units.push(me);
+  const foe=makeUnit({n:'Foe',models:1,mv:5,hp:100000,sv:'-',ctl:1,kw:['INFANTRY'],weapons:[],abil:[]},1);g.place(foe,15,o.foeY||(o.far?19:5.5),1);g.units.push(foe);
+  g.objectives=[];g.agents=[{pickUnits:(gg,pl,l)=>[l[0]],pickTarget:(gg,u,l)=>l[0],choose:(gg,n,l)=>l[0],decide:()=>true,moveDest:(gg,u,d)=>({x:u.models[0].x+(o.dx||0),y:u.models[0].y+(o.dy||0)}),retreatDest:(gg,u)=>({x:u.models[0].x+(o.dx||0),y:u.models[0].y+(o.dy||0)}),chargeTarget:(gg,u,l)=>l[0]},{}];return {g,me,foe};};
+ const chk=(name,exp,f)=>{let t=0,t2=0,n=N;for(let i=0;i<n;i++){const x=f();t+=x;t2+=x*x;}const m=t/n,se=Math.sqrt(Math.max(1e-9,t2/n-m*m)/n);cov.cmdEff=(cov.cmdEff||0)+1;if(Math.abs(m-exp)>5*se+0.02*Math.max(1,exp)+0.01)V('COMMAND-EFECTO',`${name}: esperado ${exp.toFixed(3)} obs ${m.toFixed(3)}±${se.toFixed(3)}`);};
+ const cnt=u=>u.models.length;
+ // FALL BACK AND RALLY: 1 dado por modelo caído, 5+ devuelve → 3 caídos ⇒ media 1
+ chk('FALL BACK AND RALLY (5+ por baja)',1,()=>{const {g,me}=mk({far:true});g.initCommands();me.models=me.models.slice(0,3);CMD['FALL BACK AND RALLY'].run(g,0,g.agents[0],{unit:me});g.emit('moved',{unit:me,from:{x:15,y:4},kind:'retreat'});return cnt(me)-3;});
+ // RE-FORM THE LINE (no en combate): sin daño → 1 dado por baja; con daño → 1 dado por punto de daño, 5+ cura 1
+ chk('RE-FORM THE LINE (sin daño, 5+ por baja)',1,()=>{const {g,me}=mk({far:true});me.models=me.models.slice(0,3);CMD['RE-FORM THE LINE'].run(g,0,g.agents[0]);return cnt(me)-3;});
+ chk('RE-FORM THE LINE (con daño, 5+ cura 1)',3,()=>{const {g,me}=mk({far:true,n:6,hp:3});me.dmg=9;CMD['RE-FORM THE LINE'].run(g,0,g.agents[0]);return 9-me.dmg;});
+ // FINAL BREATH: Health combinada ≤4 (floor(4/hp) modelos); hp>4 → 1 modelo con (hp−4) daño; >6" de enemigos
+ for(const [hp,nExp,dExp] of [[1,4,0],[2,2,0],[3,1,0],[4,1,0],[6,1,2]]){const {g,me,foe}=mk({far:true,n:6,hp});me.destroyed=true;me.models=[];CMD['FINAL BREATH'].run(g,0);cov.cmdEff++;
+  if(cnt(me)!==nExp||me.dmg!==dExp)V('COMMAND-EFECTO',`FINAL BREATH Health ${hp}: ${cnt(me)} modelos/${me.dmg} daño; esperado ${nExp}/${dExp}`);
+  if(me.models.some(m=>g.units.filter(e=>e.owner===1&&!e.destroyed).some(e=>e.models.some(q=>Math.hypot(q.x-m.x,q.y-m.y)-q.r-m.r<=6))))V('COMMAND-EFECTO',`FINAL BREATH: unidad a ≤6" de enemigos`);}
+ // CALL REINFORCEMENTS: D3 modelos, a >6" de enemigos
+ chk('CALL REINFORCEMENTS (D3 modelos)',2,()=>{const {g,me}=mk({far:true,n:6});me.destroyed=true;me.models=[];CMD['CALL REINFORCEMENTS'].run(g,0,g.agents[0]);return cnt(me);});
+ // SPEED OF DEATH: vuelve a más de 6" de TODAS las unidades enemigas, mismos modelos, en coherencia
+ {let bad=0;for(let i=0;i<200;i++){const {g,me,foe}=mk({n:5});const n0=cnt(me);CMD['SPEED OF DEATH'].run(g,0);if(cnt(me)!==n0||me.models.some(m=>foe.models.some(q=>Math.hypot(q.x-m.x,q.y-m.y)-q.r-m.r<=6))||!coherentOwn(me))bad++;}cov.cmdEff++;if(bad)V('COMMAND-EFECTO',`SPEED OF DEATH: ${bad}/200 recolocaciones inválidas (>6" de enemigos, mismos modelos, coherencia)`);}
+ // Movimientos: FRANTIC SCRAMBLE ≤3", SLIP AWAY ≤5" y no termina en combate, REDEPLOY ≤D6" y nunca entra en combate
+ const disp=(g,u,f)=>{const a=g.centroid(u);f();const b=g.centroid(u);return Math.hypot(b.x-a.x,b.y-a.y);};
+ {let mx=0;for(let i=0;i<100;i++){const {g,me}=mk({n:1,dy:-30,foeY:11.5});me.models=[{x:15,y:10,r:.5}];mx=Math.max(mx,disp(g,me,()=>CMD['FRANTIC SCRAMBLE'].run(g,0,g.agents[0])));}cov.cmdEff++;if(mx>3.001)V('COMMAND-EFECTO',`FRANTIC SCRAMBLE: movió ${mx.toFixed(2)}" (máx. 3")`);if(mx<2.9)V('COMMAND-EFECTO',`FRANTIC SCRAMBLE: no usa los 3" disponibles (${mx.toFixed(2)}")`);}
+ {let mx=0,comb=0;for(let i=0;i<100;i++){const {g,me}=mk({n:1,dy:-30,foeY:11.5});me.models=[{x:15,y:10,r:.5}];mx=Math.max(mx,disp(g,me,()=>CMD['SLIP AWAY'].run(g,0,g.agents[0])));if(g.inCombat(me))comb++;}cov.cmdEff++;if(mx>5.001)V('COMMAND-EFECTO',`SLIP AWAY: movió ${mx.toFixed(2)}" (máx. 5")`);if(comb)V('COMMAND-EFECTO',`SLIP AWAY: terminó en combate ${comb} veces`);}
+ {let mx=0,comb=0,ds=[];for(let i=0;i<200;i++){const {g,me}=mk({n:1,foeY:9,dy:30});me.models=[{x:15,y:2,r:.5}];const d=disp(g,me,()=>CMD['REDEPLOY'].run(g,0,g.agents[0]));mx=Math.max(mx,d);ds.push(d);if(g.inCombat(me))comb++;}cov.cmdEff++;if(mx>6.001)V('COMMAND-EFECTO',`REDEPLOY: movió ${mx.toFixed(2)}" (máx. D6)`);if(comb)V('COMMAND-EFECTO',`REDEPLOY: terminó en combate ${comb} veces`);}
+ // Reacciones con ataques reales (esperanza analítica)
+ const W=(k,h,w,r)=>({n:'Sonda',k,rng:k==='ranged'?'30"':undefined,a:'4',h:h||'2+',w:w||'2+',r:r||'-2',d:'1',ab:''});
+ const probe=(cmd,mode,setupWeapon,expMods,mul,ctxMake)=>{let t=0,t2=0;const sv='4+';const w0=setupWeapon;const exp=expEnum(w0,expMods,4)*(mul||1);
+  const {g,me,foe}=mk({n:1,far:false,hp:100000});foe.owner=1;const a=foe,tg=me;a.models=[{x:15,y:5.2,r:.5}];tg.models=[{x:15,y:4,r:.5}];tg.sv=4;a.weapons=[w0];
+  CMD[cmd].run(g,0,g.agents[0],{tgt:tg,att:a,unit:tg});
+  a.weapons=[w0];let s1=0,s2=0;for(let i=0;i<N;i++){const pool=g.attack(a,tg,mode,{});const x=g.applyDamage(tg,pool,a).dealt;s1+=x;s2+=x*x;}const mm=s1/N;const r={m:mm,se:Math.sqrt(Math.max(1e-9,s2/N-mm*mm)/N)};cov.cmdEff++;if(Math.abs(r.m-exp)>5*r.se+0.02*Math.max(1,exp)+0.01)V('COMMAND-EFECTO',`${cmd}: esperado ${exp.toFixed(3)} obs ${r.m.toFixed(3)}±${r.se.toFixed(3)}`);};
+ probe('STEEL DEFENCE','melee',W('melee','3+','3+','-2'),{rSet:0});
+ probe('FIGHT TO THE LAST','melee',W('melee','3+','3+','-1'),{},4/6);
+ probe('TRANSLUCENT FLESH','melee',W('melee','2+','2+','-1'),{h:0,w:0,hSet:4,wSet:4});
+ probe('GO TO GROUND','ranged',W('ranged','2+','3+','-1'),{hSet:6});
+}
+
 // ================= (G) PARTIDAS: reglas con geometría PROPIA =================
 const dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y),gapM=(a,b)=>Math.max(0,dist(a,b)-a.r-b.r);
 const gapU=(A,B)=>{let m=1e9;for(const a of A.models)for(const b of B.models){const x=gapM(a,b);if(x<m)m=x;}return m;};
@@ -415,6 +455,6 @@ function gameOracle(){
   const mk=k=>{const b=AI.loadBrain(['easy','medium','hard'][(i+k)%3]);let q=SEED*131+i*17+k;b.rng=()=>{q=(q*16807)%2147483647;return q/2147483647;};return b;};
   try{S.run(SEED*1000+i,fa,fb,false,{agents:[AI.makeAgent(mk(0),null,0),AI.makeAgent(mk(1),null,1)],deploy:true,onGame:()=>{}});}catch(e){V('PARTIDA',`${cur.tag}: excepción ${e.message}`);}}
  T.Game.prototype.runBattle=origRun;}
-timingOracle();chargeWeapons();passiveOracle();modOracle();abilityEffectOracle();commandOracle();tacticOracle();commandEffectOracle();dispatchOracle();gameOracle();
+timingOracle();chargeWeapons();passiveOracle();modOracle();abilityEffectOracle();commandOracle();tacticOracle();commandEffectOracle();commandEffectOracle2();dispatchOracle();gameOracle();
 console.log(`Oráculo 3: armas Charge/Anti-charge ${cov.weapC} pruebas; pasivas plantilla ${cov.passive}+${cov.mod||0} con ataques reales (${cov.passiveSkipped} sin plantilla); partidas ${NG}: ${cov.mv} movimientos, ${cov.chg} cargas, ${cov.shot} disparos, ${cov.pile} combates, ${cov.ctl} controles de objetivo; commands ${cov.cmd||0}; condiciones táctica ${cov.tactic||0}; efectos de command ${cov.cmdEff||0}; efectos probados ${cov.eff||0} (${cov.effSkipped||0} sin sondeo); temporización ${cov.timing} habilidades activas comprobadas (${cov.once} «Once Per Battle»), ${cov.timingSkipped} pasivas/disparadas omitidas`);
 const ids=Object.keys(viol);if(!ids.length)console.log('Sin violaciones.');else{for(const id of ids){console.log(`\n${id}: ${viol[id].n}`);for(const e of viol[id].ex)console.log('  '+e);}process.exitCode=1;}
