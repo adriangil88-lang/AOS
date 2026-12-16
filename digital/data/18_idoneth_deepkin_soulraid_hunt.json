@@ -1,0 +1,24 @@
+{"page":18,"faction":"Idoneth Deepkin","name":"Soulraid Hunt","source":"LuckyGoat Cheat Sheets 16-mar-2026 pg18 (errata abril 2026 pendiente: Soulraid)",
+"traits":[{"n":"Tides of Death","t":"Passive (por ronda)","text":"In each battle round, all friendly units have the Tides of Death passive ability that corresponds to the current battle round number. Round 1 LOW TIDE: Subtract 1 from hit rolls for shooting attacks that target this unit. Round 2 FLOOD TIDE: This unit can use a RUN ability and still use SHOOT and/or CHARGE abilities later in the turn. Round 3 HIGH TIDE: This unit has STRIKE-FIRST. Round 4 EBB TIDE: This unit can use a RETREAT ability and still use SHOOT and/or CHARGE abilities later in the turn."}],
+"regiment":[
+{"n":"Way of the Cresting Wave","t":"Passive","text":"Effect: Add 1 to the Rend characteristic of melee weapons used by friendly Namarti Thralls units that charged in the same turn."},
+{"n":"Ethersea Predators","t":"Once Per Turn (Army), End of Any Turn","text":"Effect: Pick a friendly CAVALRY unit that used a FIGHT ability this turn. Heal (D3) that unit."}],
+"enh":[
+{"n":"Arch-Ritualist","t":"Passive","text":"Effect: Add 1 to rolls for your general's 'Ritual of the Creeping Mist' ability."},
+{"n":"Steelshell Armour","t":"Passive","text":"Effect: Ignore all modifiers to save rolls for your general (positive and negative)."},
+{"n":"Mind Flare","t":"Once Per Battle, Any Combat Phase","text":"Declare: Pick an enemy unit in combat with your general. Effect: Until the end of the phase, attacks made by that unit only score hits on unmodified hit rolls of 6."},
+{"n":"Delicious Morsels","t":"Your Hero Phase","text":"Effect: Heal (1) each friendly CAVALRY unit within your general's combat range."}],
+"units":[
+{"n":"Isharann Soulscryer","general":true,"models":1,"mv":6,"hp":5,"sv":"5+","ctl":2,"kw":["HERO","INFANTRY"],
+ "weapons":[{"n":"Scryfish Shoal","k":"ranged","rng":"10\"","a":"8","h":"5+","w":"5+","r":"-","d":"1","ab":"Shoot in Combat, Companion"},{"n":"Abyssal Touch","k":"melee","a":"3","h":"3+","w":"4+","r":"-","d":"D3","ab":"-"}],
+ "abil":[{"n":"Ritual of the Creeping Mist","t":"Your Hero Phase","text":"Declare: Pick a visible friendly unit wholly within 12\" of this unit to be the target, then roll a dice. Effect: On a 3+, until the start of your next turn, subtract 1 from wound rolls for attacks that target that unit."}]},
+{"n":"Akhelian Morrsarr Guard","models":3,"mv":14,"hp":4,"sv":"4+","ctl":1,"kw":["CAVALRY","FLY"],
+ "weapons":[{"n":"Voltspear","k":"melee","a":"2","h":"3+","w":"4+","r":"1","d":"1","ab":"Charge (+1 Damage)"},{"n":"Fangmora's Fangs and Lashing Tail","k":"melee","a":"3","h":"4+","w":"3+","r":"1","d":"D3","ab":"Companion"}],
+ "abil":[{"n":"Biovoltaic Blast","t":"Once Per Battle, Any Charge Phase","text":"Declare: If this unit charged this phase, pick an enemy unit within 1\" of it to be the target, then roll a number of dice equal to the number of models in this unit. Effect: For each 4-5, inflict 1 mortal damage on the target. For each 6+, inflict D3 mortal damage on the target. Add 1 to each roll if there are more models in the target unit than this unit."}]},
+{"n":"Akhelian Allopex","models":1,"mv":12,"hp":8,"sv":"4+","ctl":2,"kw":["CAVALRY","FLY"],
+ "weapons":[{"n":"Razorshell Harpoon Launcher","k":"ranged","rng":"18\"","a":"2","h":"3+","w":"2+","r":"1","d":"3","ab":"Anti-MONSTER (+1 Rend)"},{"n":"Barbed Hooks and Blades","k":"melee","a":"4","h":"3+","w":"4+","r":"1","d":"1","ab":"-"},{"n":"Allopex's Ferocious Bite","k":"melee","a":"3","h":"4+","w":"2+","r":"2","d":"2","ab":"Companion"}],
+ "abil":[{"n":"Bloodthirsty Predators","t":"Passive","text":"Effect: Add 1 to the Attacks characteristic of this unit's Allopex's Ferocious Bite if it is within 6\" of any damaged enemy units or if it is within 6\" of any enemy units that have had any models slain in the same turn."}]},
+{"n":"Namarti Thralls","models":5,"count_units":2,"reinforcement":true,"mv":6,"hp":1,"sv":"5+","ctl":1,"kw":["INFANTRY","REINFORCEMENTS"],
+ "weapons":[{"n":"Lanmari","k":"melee","a":"2","h":"3+","w":"4+","r":"1","d":"1","ab":"Anti-INFANTRY (+1 Rend)"}],
+ "abil":[{"n":"Sweeping Blows","t":"Passive","text":"Effect: Add 1 to the Damage characteristic of this unit's Lanmari for attacks that target an enemy MONSTER."}]}
+]}

@@ -1,0 +1,27 @@
+{"page":16,"faction":"Helsmiths of Hashut","name":"Helforge Host","source":"LuckyGoat Cheat Sheets 16-mar-2026 pg16",
+"traits":[{"n":"Harness Daemonic Power","t":"Once Per Turn (Army), Your Hero Phase","text":"Effect: You must use this ability at the start of each of your hero phases. Remove all daemonic power points from each friendly unit. Then, gain a number DPP equal to the current battle round number. Then, allocate your DPP to friendly units. Each unit can have a maximum of 3 DPP. Then, all unallocated DPP are lost. Designer's Note: Your units have abilities that become more powerful depending on how many daemonic power points they have. DPP stands for Daemonic Power Points."}],
+"regiment":[
+{"n":"Grinding Advance","t":"Once Per Battle, Deployment Phase","text":"Declare: Pick up to 2 friendly Infernal Cohort units to be the targets. Effect: Each target can immediately move up to 3\" but cannot use CHARGE abilities in the first battle round."},
+{"n":"Suppressive Bombardment","t":"Once Per Turn, Your Shooting Phase","text":"Declare: Pick an enemy INFANTRY unit that had any damage points allocated to it this turn as a result of shooting attacks made by a friendly Tormentor Bombard to be the target. Effect: Until the start of your next turn, subtract 1 from the number of dice rolled when making charge rolls for the target, to a minimum of 1."}],
+"enh":[
+{"n":"Scroll of Petrification","t":"Once Per Battle, Any Hero Phase","text":"Effect: For the rest of the turn, your general has WARD (2+) but cannot use abilities or be picked to be the target of friendly abilities."},
+{"n":"Chalice of Darkness","t":"Once Per Battle, Your Shooting Phase","text":"Declare: Pick a visible enemy unit within 12\" of your general to be the target. Effect: Inflict D3 mortal damage on the target."},
+{"n":"Talisman of Obsidian","t":"Passive","text":"Effect: Ignore the first damage point allocated to your general in each phase."},
+{"n":"Amulet of Burning Hate","t":"Once Per Battle, Any Combat Phase","text":"Effect: For the rest of the turn, your general's attacks score critical hits on unmodified hit rolls of 5+."}],
+"units":[
+{"n":"War Despot","general":true,"models":1,"mv":4,"hp":6,"sv":"3+","ctl":2,"kw":["HERO","INFANTRY"],
+ "weapons":[{"n":"Daemonflame Glaive","k":"melee","a":"5","h":"3+","w":"3+","r":"1","d":"2","ab":"Crit (Mortal)"}],
+ "abil":[{"n":"Black-hearted Conqueror","t":"Passive","text":"Effect: Add 3 to the control scores of friendly units while they are wholly within 6\" of this unit. Add 3\" to the range of this ability for each DPP this unit has."}]},
+{"n":"Dominator Engine with Immolation Cannons","models":1,"mv":6,"hp":10,"sv":"2+","ctl":2,"kw":["WAR MACHINE"],
+ "weapons":[{"n":"Immolation Cannons","k":"ranged","rng":"8\"","a":"5","h":"2+","w":"4+","r":"1","d":"D3","ab":"Shoot in Combat"},{"n":"Horns and Pummelling Strikes","k":"melee","a":"3","h":"4+","w":"3+","r":"1","d":"D3","ab":"-"}],
+ "abil":[{"n":"Daemonic Strength","t":"Passive","text":"Effect: For each DPP this unit has: • Add 1\" to its Move characteristic. • Add 1 to the Attacks characteristic of its weapons."}]},
+{"n":"Tormentor Bombard","models":1,"mv":4,"hp":8,"sv":"3+","ctl":2,"kw":["WAR MACHINE"],
+ "weapons":[{"n":"Torrent of Ruinous Energy","k":"ranged","rng":"30\"","a":"4","h":"3+","w":"3+","r":"1","d":"D3","ab":"Anti-CAVALRY (+1 Rend), Anti-INFANTRY (+1 Rend)"},{"n":"Artillerist Weapons","k":"melee","a":"3","h":"4+","w":"4+","r":"-","d":"1","ab":"-"}],
+ "abil":[{"n":"Calculated Trajectory","t":"Passive","text":"Effect: Add 1 to hit rolls for this unit's shooting attacks that target an enemy unit with 5 or more models that is more than 12\" from this unit."},
+ {"n":"Ruinous Bombardment","t":"Once Per Turn (Army), Your Shooting Phase","text":"Declare: If this unit used a SHOOT ability this turn and all of its attacks targeted the same enemy unit, that enemy unit is the target. Then, you can pick a number of enemy units within 6\" of the target equal to the number of DPP this unit has to be additional targets. Effect: Roll a dice for each target. On a 3+, subtract 3 from the target's control score for the rest of the turn."}]},
+{"n":"Infernal Cohort with Hashutite Spears","models":5,"count_units":2,"reinforcement":true,"mv":4,"hp":1,"sv":"3+","ctl":1,"kw":["INFANTRY","REINFORCEMENTS"],
+ "weapons":[{"n":"Hashutite Spear","k":"melee","a":"2","h":"3+","w":"4+","r":"-","d":"1","ab":"Anti-charge (+1 Rend)"}],
+ "loadout":"Only 1 model in one of the units has the Gong Carrier token (5x*).",
+ "abil":[{"n":"Strike the Gongs","t":"Once Per Battle, Any Hero Phase","text":"Effect: This unit's Gong Carrier (if any) is a token. You can remove its Gong Carrier from the battlefield and return D3 slain models to this unit."},
+ {"n":"Daemonic Resilience","t":"Passive","text":"Effect: Apply the effect below that corresponds with the number of DPP this unit has: • 1 DPP Effect: This unit has WARD (6+). • 2 DPP Effect: This unit has WARD (5+). • 3 DPP Effect: This unit has WARD (5+) and you ignore the first damage point allocated to this unit in each phase."}]}
+]}

@@ -1,0 +1,25 @@
+{"page":14,"faction":"Gloomspite Gitz","name":"Snarlpack Huntaz","source":"LuckyGoat Cheat Sheets 16-mar-2026 pg14",
+"traits":[{"n":"Fast as Frazzlegit","t":"Passive","text":"Effect: Friendly units can use CHARGE abilities even if they used a RETREAT ability in the same turn. In addition, no mortal damage is inflicted on friendly units by RETREAT abilities."}],
+"regiment":[
+{"n":"Flankin' Force","t":"Once Per Battle, Deployment Phase","text":"Declare: Pick up to 2 friendly units. Effect: Remove them from the battlefield and set them up again anywhere on the battlefield more than 6\" from all enemy units."},
+{"n":"Frazzleboom","t":"Passive","text":"Effect: Each time a friendly WAR MACHINE is destroyed, before removing it from play, pick an enemy unit within 3\" of that WAR MACHINE and roll a D3. On a 2+, inflict an amount of mortal damage on that unit equal to the roll."}],
+"enh":[
+{"n":"Kunnin' as a Snarlfang","t":"Once Per Battle, Any Combat Phase","text":"Effect: For the rest of the turn, add 1 to the Rend characteristic of melee weapons used by friendly units while they are wholly within 12\" of the bearer."},
+{"n":"Glare of Frazzlegit","t":"Once Per Battle, Any Combat Phase","text":"Declare: Pick an enemy unit in combat with your general to be the target. Effect: Subtract 1 from hit rolls for attacks made by the target for the rest of the turn."},
+{"n":"Sunsteala Shard","t":"Once Per Battle, Enemy Movement Phase","text":"Effect: For the rest of the turn, friendly units cannot be targeted by shooting attacks while they are wholly within 6\" of this unit, unless the attacking unit is in combat with the target unit."},
+{"n":"Devious Backstabba","t":"End of Any Turn","text":"Declare: Pick an enemy HERO in combat with this unit to be the target. Effect: Roll a D3. On a 2+, inflict an amount of mortal damage on the target equal to the roll."}],
+"units":[
+{"n":"Snarlboss","general":true,"models":1,"mv":12,"hp":5,"sv":"5+","ctl":2,"kw":["HERO","CAVALRY"],
+ "weapons":[{"n":"Boss Loppa","k":"melee","a":"5","h":"4+","w":"4+","r":"1","d":"2","ab":"-"},{"n":"Snarlfang's Slavering Jaws","k":"melee","a":"2","h":"4+","w":"3+","r":"-","d":"2","ab":"Companion"}],
+ "abil":[{"n":"Great Snarlin' Howl","t":"Once Per Turn (Army), Your Hero Phase","text":"Declare: Pick this unit and another friendly unit within this unit's combat range to be the targets. Effect: Roll a dice. On a 3+, add 1 to the Attacks characteristic of the targets' Companion melee weapons for the rest of the turn."}]},
+{"n":"Wolfgit Retinue","models":2,"mv":12,"hp":2,"sv":"5+","ctl":1,"kw":["CAVALRY"],
+ "weapons":[{"n":"Grot Bow","k":"ranged","rng":"15\"","a":"2","h":"4+","w":"5+","r":"-","d":"1","ab":"-"},{"n":"Stabbin' Stikka","k":"melee","a":"2","h":"4+","w":"5+","r":"-","d":"1","ab":"-"},{"n":"Snarlfang's Slavering Jaws","k":"melee","a":"2","h":"4+","w":"3+","r":"-","d":"2","ab":"Companion"}],
+ "abil":[{"n":"I Got Dis, Boss","t":"Passive","text":"Effect: While a friendly Snarlboss is within this unit's combat range, both this unit and that Snarlboss have WARD (5+)."}]},
+{"n":"Snarlpack Cavalry","models":3,"count_units":2,"mv":12,"hp":3,"sv":"4+","ctl":1,"kw":["CAVALRY"],
+ "weapons":[{"n":"Pointy Skewas","k":"melee","a":"4","h":"4+","w":"5+","r":"-","d":"1","ab":"Charge (+1 Damage)"},{"n":"Giant Snarlfang's Jaws","k":"melee","a":"3","h":"4+","w":"3+","r":"-","d":"2","ab":"Companion"}],
+ "abil":[{"n":"Frazzleburned Scrap","t":"Once Per Turn (Army), Any Combat Phase","text":"Effect: If this unit charged this turn, it has STRIKE-FIRST for the rest of the turn."}]},
+{"n":"Sunsteala Wheelas","models":1,"count_units":2,"mv":12,"hp":6,"sv":"4+","ctl":2,"kw":["WAR MACHINE","CORE","MOVE"],
+ "weapons":[{"n":"Grot Bow","k":"ranged","rng":"15\"","a":"2","h":"4+","w":"5+","r":"-","d":"1","ab":"-"},{"n":"Wheela Slicers and Stabbin' Stikka","k":"melee","a":"4","h":"4+","w":"4+","r":"-","d":"1","ab":"-"},{"n":"Snarlfang's Slavering Jaws","k":"melee","a":"4","h":"4+","w":"3+","r":"-","d":"2","ab":"Companion"}],
+ "abil":[{"n":"Careening Destruction","t":"Your Movement Phase","text":"Effect: This unit can move a distance up to its Move characteristic. It can pass through other models and the combat ranges of enemy units, but it cannot end that move in combat. Then, pick up to 1 enemy INFANTRY unit that this unit passed across during that move to be the target. Inflict D3 mortal damage on the target. Designer's Note: This unit can use this ability even if it is in combat."}],
+ "nota":"Las palabras clave finales 'CORE, MOVE' de la imagen son de la propia habilidad (keywords de la habilidad), verificar."}
+]}
