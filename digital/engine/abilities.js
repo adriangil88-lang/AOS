@@ -32,7 +32,7 @@ P.runOps=function(ops,ctx){
   if(op.note)continue;
   if(op.todo){ctx.unresolved=(ctx.unresolved||[]).concat([op.todo]);this.unresolved=(this.unresolved||0)+1;}
  }};
-P.returnModels=function(u,n){const have=u.models.length;const max=Math.max(0,u.n0-have);n=Math.min(n,max);
+P.returnModels=function(u,n){if(this.fx(u,'noHeal',{}).has)return;const have=u.models.length;const max=Math.max(0,u.n0-have);n=Math.min(n,max);
  const c=this.centroid(u);for(let i=0;i<n;i++){u.models.push({x:c.x+ (i%3)*0.1,y:c.y+0.7*(1+Math.floor(i/3)),r:u.r});}
  let g=0;while(!G.coherent(u)&&g++<20){const m=u.models[u.models.length-1];m.x=c.x+(g%4)*0.7-1;m.y=c.y+1.2+Math.floor(g/4)*0.7;}};
 module.exports={};
