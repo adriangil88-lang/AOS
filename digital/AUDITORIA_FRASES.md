@@ -406,3 +406,6 @@ Sin sonda, y por qué (honestidad de cobertura):
 - Las ~280 líneas restantes de `DBGS=1` son habilidades cuyo efecto se resuelve dentro del flujo de combate/disparo ya cubierto por oráculos de ataque reales (pasivas, mods, rend, mortales, movimiento, retorno/cura, ward) o por el audit de partidas; no tienen sonda individual de valor esperado.
 - Banner of the Reforged (+3 control hasta el próximo turno) y Verdurous Harmony (Tree-Revenants D3) siguen sin probar; texto OCR dañado en INVINCIBLE REDOUBTS «Dissent in the Ranks».
 Regresión: oracle3 semillas 1,4,5,6 sin violaciones; `efectos-concedidos` 136+Flask 5.
+
+## v079 — modelos originales del mod en el juego (3D)
+La vista 3D carga ahora la malla completa y las texturas originales (rama `modelos` del repositorio, vía raw.githubusercontent.com) con los modelos simplificados (.bin) como respaldo mientras cargan; caché offline `aos-hq` en el service worker. `ui/models/hq.json` (generado por `tools/mk_hq_index.py`) indica carpeta y piezas de cada unidad. Texturas a 2048 por defecto (opción 1024/2048/4096 en Opciones); las peanas genéricas «earthgrass/terrain base» llevan una textura equivocada en la extracción y se pintan de color tierra; las líneas sueltas de los OBJ (fibras) no se dibujan. Sin cambios en el motor ni en reglas.
