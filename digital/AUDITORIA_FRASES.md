@@ -451,3 +451,6 @@ Oráculo: ejército 20 (Ply the Skies, Assault Boat, Always Take What You Are Ow
 
 ## v093 — oráculo
 Oráculo: armas 21 y 22 (Facets of War, Power of Hysh, Overwhelming Heat, Waystone, Lofted Shots, Guide the Gusts, Leap into the Storm, Wall of Blades). Corrección de motor: Leap into the Storm exige estar completamente a ≤3" del borde y puede colocarse en línea/columna
+
+## v094 — oráculo
+Oráculo: armas 23-25 (Keep Counting, Fleshy Abundance, Gaseous Emanation, Spectral Howl, Phantasmal Discorporation, Unholy Visage)

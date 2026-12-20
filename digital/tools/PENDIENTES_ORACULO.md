@@ -5,16 +5,10 @@ Formato: ejército|unidad|habilidad|texto (OCR con 's' perdidas)
 09|-|Fated Arrival|Your Tzaangor Enlightened unit i  not  et up during the deployment pha e. In tead, from the  econd battle round onward , it can u e thi  ability. Effect: Set up
 13|-|Under the Light of the Bad Moon|Declare: Pick a territory (either friendly territory or enemy territory) to be under the Light of the Bad Moon. If both player  can u e thi  ability, the player
 23|-|The Infectious Hosts|One of your Pu goyle Blightlord  and one of your Plaguebearer  unit  are not  et up during the deployment pha e. In tead, from the third battle round onward , t
-23|Spoilpox Scrivener|Keep Counting, I'm Watching You|Declare: Pick a friendly Plaguebearer  unit wholly within 14" of thi  unit to be the target. Effect: Pick one of the following. The Effect la t  until the  tart
-24|Rotbringer Sorcerer|Fleshy Abundance|Declare: Pick a friendly unit wholly within 12" of thi  unit to be the target, then make a ca ting roll of 2D6. Effect: On a 6+,  ubtract 1 from wound roll  for
-24|-|Gaseous Emanation|Declare: Pick an enemy unit within your general'  combat range to be the target. Effect: The target ha  STRIKE-LAST for the re t of the turn.
 25|-|Spectral Procession|1 of your Bladeghei t Revenant  unit  and 1 of your Dread cythe Harridan  unit   tart the battle in re erve. From the  econd battle round onward , you can u e t
-25|-|Unholy Visage|Declare: Pick a vi ible enemy unit within 6" of your general to be the target. Effect: Roll a dice. On a 3+, the target mu t immediately u e a RETREAT ability a
-25|Dreadblade Harrows|Phantasmal Discorporation|Effect: Remove thi  unit from the battlefield and  et it up again on the battlefield more than 6" from all enemy unit .
 25|-|Mounting Dread|Declare: Pick a friendly unit to be the target. Effect: Roll a dice. On a 2+,  ubtract the current battle round number from the control  core  of enemy unit  wh
 25|-|Tales of Horror|Declare: Pick an enemy INFANTRY or CAVALRY unit within 6" of your general to be the target. Effect: For the re t of the battle, if the target i  replaced u ing 
 25|-|Deathly Possessor|Declare: Pick an enemy HERO within 12" of your general to be the target, then pick another enemy unit within the target'  combat range to be the victim. Effect:
-25|-|Spectral Howl|Declare: Pick an enemy unit within 12" of your general to be the target. Effect: For the re t of the turn,  ubtract 1 from the number of dice rolled when making
 27|-|Better Late Than Never|A unit of Irongut  with 4 model  i  not  et up during the deployment pha e. In tead, in the third battle round, that unit can u e the following ability: LET'S G
 27|-|It's a Hard Life|Declare: Pick a friendly Gnoblar  unit within your general'  combat range to be the target. Effect: Roll a D3. On a 2+: • Heal (X) your general where X i  an am
 27|-|Savage Instincts|Effect: Pick a friendly unit that ha  not u ed a FIGHT ability thi  turn and i  within your general'  combat range to be the target. The target can be picked to
@@ -133,3 +127,4 @@ Formato: ejército|unidad|habilidad|texto (OCR con 's' perdidas)
 Nota v090: Mind Flare `can()` (enemigo en combate con el general) equivalente en la sonda (el harness ejecuta run directamente).
 Nota v091: Rapid Relocation can() (FLY) equivalente en la sonda (el harness ejecuta run directamente).
 Nota v093: Leap into the Storm — mutante «dEdge+r<=5» y quitar la guarda inCombat son indetectables por muestreo (primer punto válido ya está dentro de 3"; el banco respeta can()). Real: ahora exige estar COMPLETAMENTE a ≤3" (antes solo el borde cercano) y prueba formaciones en línea/columna.
+Nota v094: Keep Counting (orden de opciones, equivalente), Unholy Visage (guarda inCombat antes de retreat, equivalente: sin enemigo en combate retreat no mueve). Phantasmal Discorporation >6" verificado con mutación manual (mut.sh no la detectó por un fallo del script).
