@@ -445,3 +445,6 @@ Oráculo: armas 17 (Royal Imperative, Shield of Ulchiss) y 18 (Ethersea Predator
 
 ## v091 — oráculo
 Oráculo: ejército 19 (Rapid Relocation, Emergency Fuel Injection Pods, Endrinmaster Extraordinaire) con sondas y mutaciones
+
+## v092 — oráculo
+Oráculo: ejército 20 (Ply the Skies, Assault Boat, Always Take What You Are Owed, Disengage, There's No Reward Without Risk)

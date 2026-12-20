@@ -4,11 +4,6 @@ Formato: ejército|unidad|habilidad|texto (OCR con 's' perdidas)
 
 09|-|Fated Arrival|Your Tzaangor Enlightened unit i  not  et up during the deployment pha e. In tead, from the  econd battle round onward , it can u e thi  ability. Effect: Set up
 13|-|Under the Light of the Bad Moon|Declare: Pick a territory (either friendly territory or enemy territory) to be under the Light of the Bad Moon. If both player  can u e thi  ability, the player
-20|-|Ply the Skies|U ed By: The Arkanaut Frigate that i  u ing that MOVE ability. Effect: Pick a friendly INFANTRY unit that i  wholly within the combat range of that Arkanaut Fri
-20|-|Assault Boat|Declare: Pick a friendly unit that wa  tran ported thi  turn to u e thi  ability. Effect: That unit can  till u e CHARGE abilitie  later in the turn.
-20|Arkanaut Admiral|Always Take What You Are Owed|Declare: Pick a friendly Arkanaut Company unit wholly within 12" of thi  unit to be the target. Effect: Add D6 to the target'  control  core until the  tart of 
-20|-|Disengage|Declare: Pick a friendly Arkanaut Frigate to u e thi  ability. Effect: If that unit u e  a RETREAT ability thi  pha e, no mortal damage i  inflicted on it and i
-20|-|There's No Reward Without Risk|Effect: You can re-roll the charge roll for that CHARGE ability.
 21|-|Facets of War|Effect: You mu t u e thi  ability at the  tart of the battle round. Pick 1 FACET OF WAR ability. That FACET OF WAR ability can be u ed thi  battle round but the
 21|-|Power of Hysh|Declare: Pick a friendly unit. Effect: Roll a dice. On a 2+, until the  tart of your next turn, attack  made by that unit  core critical hit  on unmodified hit 
 21|-|Overwhelming Heat|Declare: Pick a vi ible enemy unit within 24" of your general, then make a ca ting roll of 2D6. Effect: On a 7+, halve the Move characteri tic of that unit unti
