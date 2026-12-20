@@ -4,12 +4,6 @@ Formato: ejército|unidad|habilidad|texto (OCR con 's' perdidas)
 
 09|-|Fated Arrival|Your Tzaangor Enlightened unit i  not  et up during the deployment pha e. In tead, from the  econd battle round onward , it can u e thi  ability. Effect: Set up
 13|-|Under the Light of the Bad Moon|Declare: Pick a territory (either friendly territory or enemy territory) to be under the Light of the Bad Moon. If both player  can u e thi  ability, the player
-16|-|Harness Daemonic Power|Effect: You mu t u e thi  ability at the  tart of each of your hero pha e . Remove all daemonic power point  from each friendly unit. Then, gain a number DPP eq
-16|-|Grinding Advance|Declare: Pick up to 2 friendly Infernal Cohort unit  to be the target . Effect: Each target can immediately move up to 3" but cannot u e CHARGE abilitie  in the
-16|Tormentor Bombard|Ruinous Bombardment|Declare: If thi  unit u ed a SHOOT ability thi  turn and all of it  attack  targeted the  ame enemy unit, that enemy unit i  the target. Then, you can pick a nu
-16|Infernal Cohort with Hashutite Spears|Strike the Gongs|Effect: Thi  unit'  Gong Carrier (if any) i  a token. You can remove it  Gong Carrier from the battlefield and return D3  lain model  to thi  unit.
-16|-|Suppressive Bombardment|Declare: Pick an enemy INFANTRY unit that had any damage point  allocated to it thi  turn a  a re ult of  hooting attack  made by a friendly Tormentor Bombard t
-16|-|Amulet of Burning Hate|Effect: For the re t of the turn, your general'  attack   core critical hit  on unmodified hit roll  of 5+.
 17|-|Royal Imperative|You can only u e thi  ability in the third battle round. Effect: Pick 1 of the following effect  to apply for the re t of the battle round: • Into Them!: Friend
 17|-|The Shield of Ulchiss|Declare: Pick a friendly unit in combat to u e thi  ability. Effect: For the re t of the turn, each time that unit u e  a RETREAT ability, no mortal damage i  i
 18|-|Ethersea Predators|Effect: Pick a friendly CAVALRY unit that u ed a FIGHT ability thi  turn. Heal (D3) that unit.
@@ -155,3 +149,4 @@ Formato: ejército|unidad|habilidad|texto (OCR con 's' perdidas)
 - Companion of the Hunt (11): la condición 'general no en combate' es equivalente a la de g.translate(...,'noCombat'), que ya impide mover desde combate; no distinguible.
 - Magmic Tunnels (12): el tope de 'hasta 2 unidades' lo aplica el agente que elige (pickUnits(...,2)); la sonda usa un agente de prueba que devuelve 2, así que el mutante 2→3 es equivalente en la sonda.
 - Nightshade Mushroom (13): can() siempre es verdadero porque el propio general está a 0" de sí mismo; el mutante de ≤3→≤4 en can() es equivalente (el filtro de run() sí está probado). Under the Light of the Bad Moon (13) queda pendiente de sonda.
+- Grinding Advance (16): el tope de 2 unidades es equivalente si el ejército tiene ≤2 unidades Infernal Cohort. Strike the Gongs (16): la comprobación de gong dentro de run() es equivalente (can() ya la filtra).

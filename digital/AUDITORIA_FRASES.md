@@ -436,3 +436,6 @@ Ejército 14: Flankin' Force, Glare of Frazzlegit, Sunsteala Shard, Careening De
 
 ## v088 — oráculo
 Ejército 15: Temptations of Slaanesh (dados, rechazo/aceptación, umbrales de PD 12/18/24), Vision of Damnation, Locus of Diversion
+
+## v089 — oráculo
+Ejército 16: Harness Daemonic Power, Grinding Advance, Suppressive Bombardment, Amulet of Burning Hate, Ruinous Bombardment, Strike the Gongs
