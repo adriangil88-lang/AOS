@@ -439,3 +439,6 @@ Ejército 15: Temptations of Slaanesh (dados, rechazo/aceptación, umbrales de P
 
 ## v089 — oráculo
 Ejército 16: Harness Daemonic Power, Grinding Advance, Suppressive Bombardment, Amulet of Burning Hate, Ruinous Bombardment, Strike the Gongs
+
+## v090 — oráculo
+Oráculo: armas 17 (Royal Imperative, Shield of Ulchiss) y 18 (Ethersea Predators, Mind Flare) con sondas y mutaciones

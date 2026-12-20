@@ -4,10 +4,6 @@ Formato: ejército|unidad|habilidad|texto (OCR con 's' perdidas)
 
 09|-|Fated Arrival|Your Tzaangor Enlightened unit i  not  et up during the deployment pha e. In tead, from the  econd battle round onward , it can u e thi  ability. Effect: Set up
 13|-|Under the Light of the Bad Moon|Declare: Pick a territory (either friendly territory or enemy territory) to be under the Light of the Bad Moon. If both player  can u e thi  ability, the player
-17|-|Royal Imperative|You can only u e thi  ability in the third battle round. Effect: Pick 1 of the following effect  to apply for the re t of the battle round: • Into Them!: Friend
-17|-|The Shield of Ulchiss|Declare: Pick a friendly unit in combat to u e thi  ability. Effect: For the re t of the turn, each time that unit u e  a RETREAT ability, no mortal damage i  i
-18|-|Ethersea Predators|Effect: Pick a friendly CAVALRY unit that u ed a FIGHT ability thi  turn. Heal (D3) that unit.
-18|-|Mind Flare|Declare: Pick an enemy unit in combat with your general. Effect: Until the end of the pha e, attack  made by that unit only  core hit  on unmodified hit roll  o
 19|-|Rapid Relocation|Declare: Pick a friendly unit with FLY to be the target. Effect: Remove the target from the battlefield and  et it up again anywhere on the battlefield more tha
 19|-|Emergency Fuel Injection Pods|Effect: Your general ha  STRIKE-FIRST for the re t of the turn.
 19|Endrinmaster with Dirigible Suit|Endrinmaster Extraordinaire|Declare: Pick a friendly unit with the FLY keyword that i  wholly within 12" of thi  unit to be the target. Effect: Roll a D3. On a 2+, Heal (X) the target wher
@@ -150,3 +146,4 @@ Formato: ejército|unidad|habilidad|texto (OCR con 's' perdidas)
 - Magmic Tunnels (12): el tope de 'hasta 2 unidades' lo aplica el agente que elige (pickUnits(...,2)); la sonda usa un agente de prueba que devuelve 2, así que el mutante 2→3 es equivalente en la sonda.
 - Nightshade Mushroom (13): can() siempre es verdadero porque el propio general está a 0" de sí mismo; el mutante de ≤3→≤4 en can() es equivalente (el filtro de run() sí está probado). Under the Light of the Bad Moon (13) queda pendiente de sonda.
 - Grinding Advance (16): el tope de 2 unidades es equivalente si el ejército tiene ≤2 unidades Infernal Cohort. Strike the Gongs (16): la comprobación de gong dentro de run() es equivalente (can() ya la filtra).
+Nota v090: Mind Flare `can()` (enemigo en combate con el general) equivalente en la sonda (el harness ejecuta run directamente).
