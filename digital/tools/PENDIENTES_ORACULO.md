@@ -2,12 +2,6 @@
 
 Formato: ejército|unidad|habilidad|texto (OCR con 's' perdidas)
 
-03|-|Murderlust|Declare: Spend 1 blood tithe point  and pick up to D3 friendly unit . Effect: Each of tho e unit  can move D6" (roll for each).
-03|-|Headhunter|Declare: Pick an enemy HERO in combat with your general. Effect: Your general ha  STRIKE-FIRST thi  pha e, but all attack  made by them thi  pha e mu t target t
-04|-|The Quarry|Effect: If no enemy unit  are the quarry, pick an enemy HERO to be the quarry (you can pick an enemy HERO in re erve).
-04|-|Blood-Drenched|Declare: Pick a friendly unit that  lew any enemy model  u ing a FIGHT ability thi  turn to be the target. Effect: For the re t of the battle, the target'  mele
-04|-|Sustained by Gore|Effect: If any damage point  were allocated to any enemy unit  by your general'  combat attack  thi  turn, Heal (1) your general.
-04|-|Killing Pounce|Effect: For the re t of the turn, when making charge roll  for your general, you can roll an additional dice, to a maximum of 3, but if you do, they mu t fini h
 05|-|The Officar's Order|Declare: Pick a battle tactic card in your hand and place it face-down  eparately next to your other battle tactic card . The information on it i   till hidden 
 06|-|Adept Tactician|Declare: Pick 2 friendly Freeguild Fu ilier  unit  that have been de troyed and have not already been replaced. Effect: Set up a  ingle replacement Freeguild Fu
 06|Alchemite War Forger|Blazing Weapons|Declare: Pick a friendly unit wholly within 12" of thi  unit to be the target, then make a ca ting roll of 2D6. Effect: On a 6+, the target'  melee weapon  have

@@ -412,3 +412,6 @@ La vista 3D carga ahora la malla completa y las texturas originales (rama `model
 
 ## v080 — oráculo: vientos (22), Banner (+3 control), Verdurous (Tree-Revenants D3)
 Nuevas sondas con mutaciones detectadas: Gale Force (4 bordes, más cerca/más lejos/igual, una vez por turno, mismo ataque, sin sotavento, el agente decide, rotación horaria, RIDE), Storm Brewing (4 bordes, solo ronda 1, orden horario, reinicio del contador), Banner of the Reforged (+3 control hasta el siguiente turno, ≤12"), Verdurous Harmony (Tree-Revenants D3). Quedan 191 habilidades sin sonda individual: `tools/PENDIENTES_ORACULO.md` (se cubren por tandas).
+
+## v081 — oráculo
+Tanda 1 (ejércitos 03/04): Headhunter, Murderlust, The Quarry, Blood-Drenched, Sustained by Gore, Killing Pounce — sondas con mutaciones detectadas (17).
