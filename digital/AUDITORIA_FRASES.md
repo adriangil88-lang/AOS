@@ -457,3 +457,6 @@ Oráculo: armas 23-25 (Keep Counting, Fleshy Abundance, Gaseous Emanation, Spect
 
 ## v095 — oráculo
 Oráculo: ejército 25 completo (Cackling Arrival, Mounting Dread, Tales of Horror, Deathly Possessor)
+
+## v096 — oráculo
+Oráculo: ejército 27 (It's a Hard Life, Savage Instincts, No Slacking!, Nasty Trap)

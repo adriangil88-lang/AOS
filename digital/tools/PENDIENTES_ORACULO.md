@@ -6,10 +6,6 @@ Formato: ejército|unidad|habilidad|texto (OCR con 's' perdidas)
 13|-|Under the Light of the Bad Moon|Declare: Pick a territory (either friendly territory or enemy territory) to be under the Light of the Bad Moon. If both player  can u e thi  ability, the player
 23|-|The Infectious Hosts|One of your Pu goyle Blightlord  and one of your Plaguebearer  unit  are not  et up during the deployment pha e. In tead, from the third battle round onward , t
 27|-|Better Late Than Never|A unit of Irongut  with 4 model  i  not  et up during the deployment pha e. In tead, in the third battle round, that unit can u e the following ability: LET'S G
-27|-|It's a Hard Life|Declare: Pick a friendly Gnoblar  unit within your general'  combat range to be the target. Effect: Roll a D3. On a 2+: • Heal (X) your general where X i  an am
-27|-|Savage Instincts|Effect: Pick a friendly unit that ha  not u ed a FIGHT ability thi  turn and i  within your general'  combat range to be the target. The target can be picked to
-27|Mantrappers|No Slacking!|Declare: Pick a friendly INFANTRY unit wholly within 12" of thi  unit. Effect: Roll a dice. On a 3+, add the re ult to the target'  control  core until the  tar
-27|-|Nasty Trap|Declare: Pick an enemy unit within 12" of your general to be the target. Effect: Give the target your general'  Trap token. While the target ha  a Trap token, e
 28|-|On the Mawpath|Your Ironbla ter, Mournfang Pack and 1 unit of Ogor Glutton  are not  et up during the deployment pha e. In tead, from the third battle round onward , they can 
 28|-|Pulverising Girth|Declare: Pick any number of friendly unit  that charged thi  pha e. Effect: For each of tho e unit , pick an enemy unit in combat with it and roll a dice. On 4+
 28|Tyrant|Bully of the First Degree|Declare: Pick a friendly unit wholly within 12" of thi  unit to be the target. You cannot pick thi  unit. Effect: Add 3 to the control  core of the target until
