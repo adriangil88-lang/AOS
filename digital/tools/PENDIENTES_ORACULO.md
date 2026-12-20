@@ -5,10 +5,6 @@ Formato: ejército|unidad|habilidad|texto (OCR con 's' perdidas)
 09|-|Fated Arrival|Your Tzaangor Enlightened unit i  not  et up during the deployment pha e. In tead, from the  econd battle round onward , it can u e thi  ability. Effect: Set up
 13|-|Under the Light of the Bad Moon|Declare: Pick a territory (either friendly territory or enemy territory) to be under the Light of the Bad Moon. If both player  can u e thi  ability, the player
 23|-|The Infectious Hosts|One of your Pu goyle Blightlord  and one of your Plaguebearer  unit  are not  et up during the deployment pha e. In tead, from the third battle round onward , t
-25|-|Spectral Procession|1 of your Bladeghei t Revenant  unit  and 1 of your Dread cythe Harridan  unit   tart the battle in re erve. From the  econd battle round onward , you can u e t
-25|-|Mounting Dread|Declare: Pick a friendly unit to be the target. Effect: Roll a dice. On a 2+,  ubtract the current battle round number from the control  core  of enemy unit  wh
-25|-|Tales of Horror|Declare: Pick an enemy INFANTRY or CAVALRY unit within 6" of your general to be the target. Effect: For the re t of the battle, if the target i  replaced u ing 
-25|-|Deathly Possessor|Declare: Pick an enemy HERO within 12" of your general to be the target, then pick another enemy unit within the target'  combat range to be the victim. Effect:
 27|-|Better Late Than Never|A unit of Irongut  with 4 model  i  not  et up during the deployment pha e. In tead, in the third battle round, that unit can u e the following ability: LET'S G
 27|-|It's a Hard Life|Declare: Pick a friendly Gnoblar  unit within your general'  combat range to be the target. Effect: Roll a D3. On a 2+: • Heal (X) your general where X i  an am
 27|-|Savage Instincts|Effect: Pick a friendly unit that ha  not u ed a FIGHT ability thi  turn and i  within your general'  combat range to be the target. The target can be picked to
@@ -128,3 +124,4 @@ Nota v090: Mind Flare `can()` (enemigo en combate con el general) equivalente en
 Nota v091: Rapid Relocation can() (FLY) equivalente en la sonda (el harness ejecuta run directamente).
 Nota v093: Leap into the Storm — mutante «dEdge+r<=5» y quitar la guarda inCombat son indetectables por muestreo (primer punto válido ya está dentro de 3"; el banco respeta can()). Real: ahora exige estar COMPLETAMENTE a ≤3" (antes solo el borde cercano) y prueba formaciones en línea/columna.
 Nota v094: Keep Counting (orden de opciones, equivalente), Unholy Visage (guarda inCombat antes de retreat, equivalente: sin enemigo en combate retreat no mueve). Phantasmal Discorporation >6" verificado con mutación manual (mut.sh no la detectó por un fallo del script).
+Nota v095: Spectral Procession probado por Cackling Arrival (llegada >6", ronda>=2); la reserva inicial (1 Bladegheist + 1 Dreadscythe) no se prueba (el banco reinicia reserve).

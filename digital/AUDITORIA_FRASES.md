@@ -454,3 +454,6 @@ Oráculo: armas 21 y 22 (Facets of War, Power of Hysh, Overwhelming Heat, Waysto
 
 ## v094 — oráculo
 Oráculo: armas 23-25 (Keep Counting, Fleshy Abundance, Gaseous Emanation, Spectral Howl, Phantasmal Discorporation, Unholy Visage)
+
+## v095 — oráculo
+Oráculo: ejército 25 completo (Cackling Arrival, Mounting Dread, Tales of Horror, Deathly Possessor)
