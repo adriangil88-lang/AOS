@@ -2,14 +2,7 @@
 
 Formato: ejército|unidad|habilidad|texto (OCR con 's' perdidas)
 
-08|-|Masters of Destiny|Effect: Roll 9 dice and put them to one  ide. The e are your de tiny dice. During the battle, in tead of rolling the dice for 1 of the roll  from the li t below
-09|-|Predict the Future|Effect: You can look at up to 3 card  from the top of your battle tactic deck without adding them to your hand. Then, in any order, return each card face down t
-09|-|Cheat Destiny|Effect: In tead of di carding that card, return it face down to the bottom of your battle tactic deck.
 09|-|Fated Arrival|Your Tzaangor Enlightened unit i  not  et up during the deployment pha e. In tead, from the  econd battle round onward , it can u e thi  ability. Effect: Set up
-09|Tzaangor Shaman|Mutative Aura|Declare: Pick a vi ible enemy unit within 18" of thi  unit to be the target, then make a ca ting roll of 2D6. Effect: On a 7+, until the  tart of your next turn
-09|-|Fold Reality|Declare: Pick a vi ible friendly unit wholly within 12" of your general to be the target, then make a ca ting roll of 2D6. Effect: On a 6+, remove the target fr
-09|-|Mutagenic Sorcery|Declare: Pick a vi ible enemy unit within 12" of your general to be the enemy target. Then, pick a friendly Tzaangor  unit in combat with the enemy target to be
-10|-|Summon Loyal Subjects|Declare: Pick a friendly HERO with any noble deed  point  to u e thi  ability. Effect: Spend any number of that HERO'  noble deed  point  a  follow : • Spend 1 
 11|-|Delusions and Madness|Declare: You mu t u e thi  ability at the  tart of each battle round. If it i  the fir t battle round, pick a DELUSION. Otherwi e, make a delu ion roll by rolli
 11|-|Almost Lucid|Effect: You can re-roll the delu ion roll.
 11|Royal Beastflayers|Lie of the Land|Effect: If thi  unit i  not in combat and i  wholly within 6" of a battlefield edge, remove thi  unit from the battlefield and  et it up again wholly within 6" 
@@ -180,3 +173,6 @@ Formato: ejército|unidad|habilidad|texto (OCR con 's' perdidas)
 45|Tree-Revenants|Martial Memories|Effect: Pick 1 of the following effect  to apply to thi  unit thi  pha e: • Memorie  of War: Add 1 to hit roll  for attack  made by thi  unit. • Memorie  of Pea
 45|-|Walkers of the Hidden Paths|Declare: Pick a friendly unit that i  within 3" of any terrain feature  and not in combat. Effect: Remove that unit from the battlefield and  et it up again mor
 45|-|Treesong|Declare: Pick a vi ible friendly unit wholly within 12" of your general to be the target, then make a ca ting roll of 2D6. Effect: On a 7+, add 1 to the Rend ch
+
+## Notas de cobertura (v083)
+- Fold Reality (09): las cotas de la búsqueda de colocación (>6" y ≤12") se verifican con anillo de enemigos; los mutantes de umbral exacto (>5, ≤13) son equivalentes en la práctica porque la búsqueda en espiral acepta la primera posición válida y no hay un candidato determinista en el borde.

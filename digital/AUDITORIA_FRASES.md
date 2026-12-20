@@ -418,3 +418,6 @@ Tanda 1 (ejércitos 03/04): Headhunter, Murderlust, The Quarry, Blood-Drenched, 
 
 ## v082 — oráculo
 Tanda 2 (05–07): The Officar's Order, Adept Tactician, Blazing Weapons, Can't Stop, Respected Leader, Murderous Epiphany, Flask of Shademist — mutaciones detectadas (OffOwner/OffRound, ATcan/n0/enemigo, cast/melé/12"/until, ficha, REINFORCEMENTS, ronda/can, distancia/valor/until).
+
+## v083 — oráculo
+Lote 08-10: Masters of Destiny, Predict the Future, Cheat Destiny, Mutative Aura, Fold Reality, Mutagenic Sorcery, Summon Loyal Subjects (sondas con valor analítico y mutaciones)
