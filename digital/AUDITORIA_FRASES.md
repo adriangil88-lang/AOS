@@ -430,3 +430,6 @@ Ejército 12: Awaken the Runes (4 runas, estándar y mejorado, una vez por ronda
 
 ## v086 — oráculo
 Ejército 13: I'm da Boss, The Hand of Gork, Nightshade Mushroom, Fight Another Day, Squigalanche (con muestreo reducido en sondas deterministas)
+
+## v087 — oráculo
+Ejército 14: Flankin' Force, Glare of Frazzlegit, Sunsteala Shard, Careening Destruction. CORRECCIÓN DEL MOTOR: Careening Destruction ahora puede atravesar modelos enemigos («can pass through other models»); antes quedaba bloqueada

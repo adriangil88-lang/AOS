@@ -4,10 +4,6 @@ Formato: ejército|unidad|habilidad|texto (OCR con 's' perdidas)
 
 09|-|Fated Arrival|Your Tzaangor Enlightened unit i  not  et up during the deployment pha e. In tead, from the  econd battle round onward , it can u e thi  ability. Effect: Set up
 13|-|Under the Light of the Bad Moon|Declare: Pick a territory (either friendly territory or enemy territory) to be under the Light of the Bad Moon. If both player  can u e thi  ability, the player
-14|-|Flankin' Force|Declare: Pick up to 2 friendly unit . Effect: Remove them from the battlefield and  et them up again anywhere on the battlefield more than 6" from all enemy uni
-14|Sunsteala Wheelas|Careening Destruction|Effect: Thi  unit can move a di tance up to it  Move characteri tic. It can pa  through other model  and the combat range  of enemy unit , but it cannot end tha
-14|-|Glare of Frazzlegit|Declare: Pick an enemy unit in combat with your general to be the target. Effect: Subtract 1 from hit roll  for attack  made by the target for the re t of the t
-14|-|Sunsteala Shard|Effect: For the re t of the turn, friendly unit  cannot be targeted by  hooting attack  while they are wholly within 6" of thi  unit, unle  the attacking unit i
 15|-|Temptations of Slaanesh|You receive 6 temptation dice at the  tart of the battle round. Each time your opponent make  a failed hit roll, a failed wound roll or a failed  ave roll, you 
 15|Shardspeaker of Slaanesh|Vision of Damnation|Declare: Make a ca ting roll of 2D6. Effect: On a 6+, roll 6 dice. For each 4+, you receive 1 depravity point.
 15|-|Locus of Diversion|Declare: Pick a friendly unit to u e thi  ability. Effect: For the re t of the turn, that unit can u e a RETREAT ability and  till u e SHOOT and/or CHARGE abili
