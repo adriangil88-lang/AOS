@@ -4,11 +4,6 @@ Formato: ejército|unidad|habilidad|texto (OCR con 's' perdidas)
 
 09|-|Fated Arrival|Your Tzaangor Enlightened unit i  not  et up during the deployment pha e. In tead, from the  econd battle round onward , it can u e thi  ability. Effect: Set up
 13|-|Under the Light of the Bad Moon|Declare: Pick a territory (either friendly territory or enemy territory) to be under the Light of the Bad Moon. If both player  can u e thi  ability, the player
-13|-|Squigalanche|One of your unit  of Squig Hopper  i  not  et up during the deployment pha e. In tead, from the third battle round onward , they can u e thi  ability. Effect: S
-13|-|Fight Another Day|Declare: Pick your general to u e thi  ability if they u ed a FIGHT ability thi  turn. Effect: Your general can make a 2D6" move but cannot end that move in com
-13|Loonboss|I'm da Boss|Declare: Pick a friendly Moonclan Stabba  unit wholly within 12" of thi  unit to be the target. Effect: Pick 1: • Beckon the Loonatic Horde : If the target unit
-13|-|The Hand of Gork|Declare: Pick a friendly unit that i  not in combat to u e thi  ability. Effect: Remove that unit from the battlefield and  et it up again more than 9" from all
-13|-|Nightshade Mushroom|Declare: Pick a friendly unit within your general'  combat range. Effect: That unit cannot be targeted by  hooting attack  in the next  hooting pha e.
 14|-|Flankin' Force|Declare: Pick up to 2 friendly unit . Effect: Remove them from the battlefield and  et them up again anywhere on the battlefield more than 6" from all enemy uni
 14|Sunsteala Wheelas|Careening Destruction|Effect: Thi  unit can move a di tance up to it  Move characteri tic. It can pa  through other model  and the combat range  of enemy unit , but it cannot end tha
 14|-|Glare of Frazzlegit|Declare: Pick an enemy unit in combat with your general to be the target. Effect: Subtract 1 from hit roll  for attack  made by the target for the re t of the t
@@ -166,3 +161,4 @@ Formato: ejército|unidad|habilidad|texto (OCR con 's' perdidas)
 - Fold Reality (09): las cotas de la búsqueda de colocación (>6" y ≤12") se verifican con anillo de enemigos; los mutantes de umbral exacto (>5, ≤13) son equivalentes en la práctica porque la búsqueda en espiral acepta la primera posición válida y no hay un candidato determinista en el borde.
 - Companion of the Hunt (11): la condición 'general no en combate' es equivalente a la de g.translate(...,'noCombat'), que ya impide mover desde combate; no distinguible.
 - Magmic Tunnels (12): el tope de 'hasta 2 unidades' lo aplica el agente que elige (pickUnits(...,2)); la sonda usa un agente de prueba que devuelve 2, así que el mutante 2→3 es equivalente en la sonda.
+- Nightshade Mushroom (13): can() siempre es verdadero porque el propio general está a 0" de sí mismo; el mutante de ≤3→≤4 en can() es equivalente (el filtro de run() sí está probado). Under the Light of the Bad Moon (13) queda pendiente de sonda.

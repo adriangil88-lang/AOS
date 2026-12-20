@@ -427,3 +427,6 @@ Ejército 11: Delusions and Madness, Almost Lucid, Lie of the Land, Unholy Choru
 
 ## v085 — oráculo
 Ejército 12: Awaken the Runes (4 runas, estándar y mejorado, una vez por ronda/batalla), Magmic Tunnels
+
+## v086 — oráculo
+Ejército 13: I'm da Boss, The Hand of Gork, Nightshade Mushroom, Fight Another Day, Squigalanche (con muestreo reducido en sondas deterministas)
