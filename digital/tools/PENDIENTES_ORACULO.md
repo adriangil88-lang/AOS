@@ -4,9 +4,6 @@ Formato: ejército|unidad|habilidad|texto (OCR con 's' perdidas)
 
 09|-|Fated Arrival|Your Tzaangor Enlightened unit i  not  et up during the deployment pha e. In tead, from the  econd battle round onward , it can u e thi  ability. Effect: Set up
 13|-|Under the Light of the Bad Moon|Declare: Pick a territory (either friendly territory or enemy territory) to be under the Light of the Bad Moon. If both player  can u e thi  ability, the player
-19|-|Rapid Relocation|Declare: Pick a friendly unit with FLY to be the target. Effect: Remove the target from the battlefield and  et it up again anywhere on the battlefield more tha
-19|-|Emergency Fuel Injection Pods|Effect: Your general ha  STRIKE-FIRST for the re t of the turn.
-19|Endrinmaster with Dirigible Suit|Endrinmaster Extraordinaire|Declare: Pick a friendly unit with the FLY keyword that i  wholly within 12" of thi  unit to be the target. Effect: Roll a D3. On a 2+, Heal (X) the target wher
 20|-|Ply the Skies|U ed By: The Arkanaut Frigate that i  u ing that MOVE ability. Effect: Pick a friendly INFANTRY unit that i  wholly within the combat range of that Arkanaut Fri
 20|-|Assault Boat|Declare: Pick a friendly unit that wa  tran ported thi  turn to u e thi  ability. Effect: That unit can  till u e CHARGE abilitie  later in the turn.
 20|Arkanaut Admiral|Always Take What You Are Owed|Declare: Pick a friendly Arkanaut Company unit wholly within 12" of thi  unit to be the target. Effect: Add D6 to the target'  control  core until the  tart of 
@@ -147,3 +144,4 @@ Formato: ejército|unidad|habilidad|texto (OCR con 's' perdidas)
 - Nightshade Mushroom (13): can() siempre es verdadero porque el propio general está a 0" de sí mismo; el mutante de ≤3→≤4 en can() es equivalente (el filtro de run() sí está probado). Under the Light of the Bad Moon (13) queda pendiente de sonda.
 - Grinding Advance (16): el tope de 2 unidades es equivalente si el ejército tiene ≤2 unidades Infernal Cohort. Strike the Gongs (16): la comprobación de gong dentro de run() es equivalente (can() ya la filtra).
 Nota v090: Mind Flare `can()` (enemigo en combate con el general) equivalente en la sonda (el harness ejecuta run directamente).
+Nota v091: Rapid Relocation can() (FLY) equivalente en la sonda (el harness ejecuta run directamente).

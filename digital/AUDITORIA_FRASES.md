@@ -442,3 +442,6 @@ Ejército 16: Harness Daemonic Power, Grinding Advance, Suppressive Bombardment,
 
 ## v090 — oráculo
 Oráculo: armas 17 (Royal Imperative, Shield of Ulchiss) y 18 (Ethersea Predators, Mind Flare) con sondas y mutaciones
+
+## v091 — oráculo
+Oráculo: ejército 19 (Rapid Relocation, Emergency Fuel Injection Pods, Endrinmaster Extraordinaire) con sondas y mutaciones
