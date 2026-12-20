@@ -421,3 +421,6 @@ Tanda 2 (05–07): The Officar's Order, Adept Tactician, Blazing Weapons, Can't 
 
 ## v083 — oráculo
 Lote 08-10: Masters of Destiny, Predict the Future, Cheat Destiny, Mutative Aura, Fold Reality, Mutagenic Sorcery, Summon Loyal Subjects (sondas con valor analítico y mutaciones)
+
+## v084 — oráculo
+Ejército 11: Delusions and Madness, Almost Lucid, Lie of the Land, Unholy Chorus, Companion of the Hunt, A Worthy Challenge

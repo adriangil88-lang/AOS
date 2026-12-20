@@ -3,12 +3,6 @@
 Formato: ejército|unidad|habilidad|texto (OCR con 's' perdidas)
 
 09|-|Fated Arrival|Your Tzaangor Enlightened unit i  not  et up during the deployment pha e. In tead, from the  econd battle round onward , it can u e thi  ability. Effect: Set up
-11|-|Delusions and Madness|Declare: You mu t u e thi  ability at the  tart of each battle round. If it i  the fir t battle round, pick a DELUSION. Otherwi e, make a delu ion roll by rolli
-11|-|Almost Lucid|Effect: You can re-roll the delu ion roll.
-11|Royal Beastflayers|Lie of the Land|Effect: If thi  unit i  not in combat and i  wholly within 6" of a battlefield edge, remove thi  unit from the battlefield and  et it up again wholly within 6" 
-11|Crypt Flayers|Unholy Chorus|Declare: Pick a vi ible enemy unit within 10" of thi  unit to be the target. Effect: For the re t of the turn,  ubtract an amount from the target'  control  cor
-11|-|Companion of the Hunt|Effect: If your general i  not in combat, they can move 3". They cannot move into combat during any part of that move.
-11|-|A Worthy Challenge|Declare: Pick an enemy unit that  tarted the battle with 3 or fewer model  and i  in combat with your general to be the target. Effect: Your opponent mu t decid
 12|-|Awaken the Runes|Declare: Pick 1 of the ur-gold rune  on the right, then make an activation roll of D6. Each ur-gold rune can only be activated once per battle. Effect: On a 1-5
 12|-|Rune of Fury|Standard: Add 1 to hit roll  for combat attack  made by friendly unit . Enhanced: In addition, add 1 to the Attack  characteri tic of your unit ' melee weapon .
 12|-|Rune of Searing Heat|Standard: Add 1 to the Rend characteri tic of your unit ' melee weapon . Enhanced: In addition, add 1 to the Damage characteri tic of your unit ' melee weapon .
@@ -176,3 +170,4 @@ Formato: ejército|unidad|habilidad|texto (OCR con 's' perdidas)
 
 ## Notas de cobertura (v083)
 - Fold Reality (09): las cotas de la búsqueda de colocación (>6" y ≤12") se verifican con anillo de enemigos; los mutantes de umbral exacto (>5, ≤13) son equivalentes en la práctica porque la búsqueda en espiral acepta la primera posición válida y no hay un candidato determinista en el borde.
+- Companion of the Hunt (11): la condición 'general no en combate' es equivalente a la de g.translate(...,'noCombat'), que ya impide mover desde combate; no distinguible.
