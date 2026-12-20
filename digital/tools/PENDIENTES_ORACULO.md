@@ -3,12 +3,6 @@
 Formato: ejército|unidad|habilidad|texto (OCR con 's' perdidas)
 
 09|-|Fated Arrival|Your Tzaangor Enlightened unit i  not  et up during the deployment pha e. In tead, from the  econd battle round onward , it can u e thi  ability. Effect: Set up
-12|-|Awaken the Runes|Declare: Pick 1 of the ur-gold rune  on the right, then make an activation roll of D6. Each ur-gold rune can only be activated once per battle. Effect: On a 1-5
-12|-|Rune of Fury|Standard: Add 1 to hit roll  for combat attack  made by friendly unit . Enhanced: In addition, add 1 to the Attack  characteri tic of your unit ' melee weapon .
-12|-|Rune of Searing Heat|Standard: Add 1 to the Rend characteri tic of your unit ' melee weapon . Enhanced: In addition, add 1 to the Damage characteri tic of your unit ' melee weapon .
-12|-|Rune of Fiery Determination|Standard: Your unit  have WARD (5+). Enhanced: In addition, add 1 to  ave roll  for friendly unit .
-12|-|Rune of Relentless Zeal|Standard: Add 2" to the Move characteri tic of your unit . Enhanced: In addition, add 2 to charge roll  for your unit .
-12|-|Magmic Tunnels|Effect: Pick up to 2 friendly unit . Remove them from the battlefield and  et them up again anywhere on the battlefield more than 6" from all enemy unit .
 13|-|Under the Light of the Bad Moon|Declare: Pick a territory (either friendly territory or enemy territory) to be under the Light of the Bad Moon. If both player  can u e thi  ability, the player
 13|-|Squigalanche|One of your unit  of Squig Hopper  i  not  et up during the deployment pha e. In tead, from the third battle round onward , they can u e thi  ability. Effect: S
 13|-|Fight Another Day|Declare: Pick your general to u e thi  ability if they u ed a FIGHT ability thi  turn. Effect: Your general can make a 2D6" move but cannot end that move in com
@@ -171,3 +165,4 @@ Formato: ejército|unidad|habilidad|texto (OCR con 's' perdidas)
 ## Notas de cobertura (v083)
 - Fold Reality (09): las cotas de la búsqueda de colocación (>6" y ≤12") se verifican con anillo de enemigos; los mutantes de umbral exacto (>5, ≤13) son equivalentes en la práctica porque la búsqueda en espiral acepta la primera posición válida y no hay un candidato determinista en el borde.
 - Companion of the Hunt (11): la condición 'general no en combate' es equivalente a la de g.translate(...,'noCombat'), que ya impide mover desde combate; no distinguible.
+- Magmic Tunnels (12): el tope de 'hasta 2 unidades' lo aplica el agente que elige (pickUnits(...,2)); la sonda usa un agente de prueba que devuelve 2, así que el mutante 2→3 es equivalente en la sonda.

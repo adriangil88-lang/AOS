@@ -424,3 +424,6 @@ Lote 08-10: Masters of Destiny, Predict the Future, Cheat Destiny, Mutative Aura
 
 ## v084 — oráculo
 Ejército 11: Delusions and Madness, Almost Lucid, Lie of the Land, Unholy Chorus, Companion of the Hunt, A Worthy Challenge
+
+## v085 — oráculo
+Ejército 12: Awaken the Runes (4 runas, estándar y mejorado, una vez por ronda/batalla), Magmic Tunnels
