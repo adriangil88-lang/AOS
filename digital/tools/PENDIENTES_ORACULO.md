@@ -2,13 +2,6 @@
 
 Formato: ejército|unidad|habilidad|texto (OCR con 's' perdidas)
 
-05|-|The Officar's Order|Declare: Pick a battle tactic card in your hand and place it face-down  eparately next to your other battle tactic card . The information on it i   till hidden 
-06|-|Adept Tactician|Declare: Pick 2 friendly Freeguild Fu ilier  unit  that have been de troyed and have not already been replaced. Effect: Set up a  ingle replacement Freeguild Fu
-06|Alchemite War Forger|Blazing Weapons|Declare: Pick a friendly unit wholly within 12" of thi  unit to be the target, then make a ca ting roll of 2D6. Effect: On a 6+, the target'  melee weapon  have
-06|Freeguild Fusiliers|Can't Stop|Declare: Pick another friendly Freeguild Fu ilier  unit to be the target. Effect: Remove thi  unit'  Blackpowder Squire token from the battlefield, then give it
-06|-|Respected Leader|Effect: Friendly Wildercorp  Hunter  unit  gain the REINFORCEMENTS keyword.
-07|-|Murderous Epiphany|Effect: All friendly unit  gain the Blood Rite  pa ive ability they would have gained at the  tart of the next battle round (they keep thi  ability for the re t
-07|-|Flask of Shademist|Effect: Until the end of the pha e,  ubtract 1 from hit roll  for attack  that target friendly unit  while they are wholly within 12" of your general.
 08|-|Masters of Destiny|Effect: Roll 9 dice and put them to one  ide. The e are your de tiny dice. During the battle, in tead of rolling the dice for 1 of the roll  from the li t below
 09|-|Predict the Future|Effect: You can look at up to 3 card  from the top of your battle tactic deck without adding them to your hand. Then, in any order, return each card face down t
 09|-|Cheat Destiny|Effect: In tead of di carding that card, return it face down to the bottom of your battle tactic deck.

@@ -415,3 +415,6 @@ Nuevas sondas con mutaciones detectadas: Gale Force (4 bordes, más cerca/más l
 
 ## v081 — oráculo
 Tanda 1 (ejércitos 03/04): Headhunter, Murderlust, The Quarry, Blood-Drenched, Sustained by Gore, Killing Pounce — sondas con mutaciones detectadas (17).
+
+## v082 — oráculo
+Tanda 2 (05–07): The Officar's Order, Adept Tactician, Blazing Weapons, Can't Stop, Respected Leader, Murderous Epiphany, Flask of Shademist — mutaciones detectadas (OffOwner/OffRound, ATcan/n0/enemigo, cast/melé/12"/until, ficha, REINFORCEMENTS, ronda/can, distancia/valor/until).
