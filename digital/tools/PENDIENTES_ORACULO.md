@@ -4,14 +4,6 @@ Formato: ejército|unidad|habilidad|texto (OCR con 's' perdidas)
 
 09|-|Fated Arrival|Your Tzaangor Enlightened unit i  not  et up during the deployment pha e. In tead, from the  econd battle round onward , it can u e thi  ability. Effect: Set up
 13|-|Under the Light of the Bad Moon|Declare: Pick a territory (either friendly territory or enemy territory) to be under the Light of the Bad Moon. If both player  can u e thi  ability, the player
-21|-|Facets of War|Effect: You mu t u e thi  ability at the  tart of the battle round. Pick 1 FACET OF WAR ability. That FACET OF WAR ability can be u ed thi  battle round but the
-21|-|Power of Hysh|Declare: Pick a friendly unit. Effect: Roll a dice. On a 2+, until the  tart of your next turn, attack  made by that unit  core critical hit  on unmodified hit 
-21|-|Overwhelming Heat|Declare: Pick a vi ible enemy unit within 24" of your general, then make a ca ting roll of 2D6. Effect: On a 7+, halve the Move characteri tic of that unit unti
-21|Vanari Auralan Sentinels|Lofted Shots|Effect: Until the end of the pha e, add 6" to the Range characteri tic of thi  unit'  Auralan Bow  but  ubtract 1 from hit roll  for thi  unit'   hooting attack
-21|-|Waystone|Effect: Remove your general from the battlefield and  et them up again anywhere on the battlefield more than 6" from all enemy unit .
-22|Hur'akan Windmage|Guide the Gusts|Declare: Pick a vi ible friendly unit wholly within 12" of thi  unit to be the target, then make a ca ting roll of 2D6. Effect: On a 6+, for the re t of the tur
-22|Hurakan Windchargers|Leap into the Storm|Effect: If thi  unit i  not in combat, remove it from the battlefield and  et it up again wholly within 3" of the leeward battlefield edge and more than 6" from
-22|Vanari Auralan Wardens|Wall of Blades|Effect: If thi  unit did not charge thi  turn and i  in combat with an enemy unit that charged thi  turn, roll a dice. Add 1 to the roll if that enemy unit i  C
 23|-|The Infectious Hosts|One of your Pu goyle Blightlord  and one of your Plaguebearer  unit  are not  et up during the deployment pha e. In tead, from the third battle round onward , t
 23|Spoilpox Scrivener|Keep Counting, I'm Watching You|Declare: Pick a friendly Plaguebearer  unit wholly within 14" of thi  unit to be the target. Effect: Pick one of the following. The Effect la t  until the  tart
 24|Rotbringer Sorcerer|Fleshy Abundance|Declare: Pick a friendly unit wholly within 12" of thi  unit to be the target, then make a ca ting roll of 2D6. Effect: On a 6+,  ubtract 1 from wound roll  for
@@ -140,3 +132,4 @@ Formato: ejército|unidad|habilidad|texto (OCR con 's' perdidas)
 - Grinding Advance (16): el tope de 2 unidades es equivalente si el ejército tiene ≤2 unidades Infernal Cohort. Strike the Gongs (16): la comprobación de gong dentro de run() es equivalente (can() ya la filtra).
 Nota v090: Mind Flare `can()` (enemigo en combate con el general) equivalente en la sonda (el harness ejecuta run directamente).
 Nota v091: Rapid Relocation can() (FLY) equivalente en la sonda (el harness ejecuta run directamente).
+Nota v093: Leap into the Storm — mutante «dEdge+r<=5» y quitar la guarda inCombat son indetectables por muestreo (primer punto válido ya está dentro de 3"; el banco respeta can()). Real: ahora exige estar COMPLETAMENTE a ≤3" (antes solo el borde cercano) y prueba formaciones en línea/columna.

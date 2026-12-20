@@ -448,3 +448,6 @@ Oráculo: ejército 19 (Rapid Relocation, Emergency Fuel Injection Pods, Endrinm
 
 ## v092 — oráculo
 Oráculo: ejército 20 (Ply the Skies, Assault Boat, Always Take What You Are Owed, Disengage, There's No Reward Without Risk)
+
+## v093 — oráculo
+Oráculo: armas 21 y 22 (Facets of War, Power of Hysh, Overwhelming Heat, Waystone, Lofted Shots, Guide the Gusts, Leap into the Storm, Wall of Blades). Corrección de motor: Leap into the Storm exige estar completamente a ≤3" del borde y puede colocarse en línea/columna
