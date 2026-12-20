@@ -409,3 +409,6 @@ Regresión: oracle3 semillas 1,4,5,6 sin violaciones; `efectos-concedidos` 136+F
 
 ## v079 — modelos originales del mod en el juego (3D)
 La vista 3D carga ahora la malla completa y las texturas originales (rama `modelos` del repositorio, vía raw.githubusercontent.com) con los modelos simplificados (.bin) como respaldo mientras cargan; caché offline `aos-hq` en el service worker. `ui/models/hq.json` (generado por `tools/mk_hq_index.py`) indica carpeta y piezas de cada unidad. Texturas a 2048 por defecto (opción 1024/2048/4096 en Opciones); las peanas genéricas «earthgrass/terrain base» llevan una textura equivocada en la extracción y se pintan de color tierra; las líneas sueltas de los OBJ (fibras) no se dibujan. Sin cambios en el motor ni en reglas.
+
+## v080 — oráculo: vientos (22), Banner (+3 control), Verdurous (Tree-Revenants D3)
+Nuevas sondas con mutaciones detectadas: Gale Force (4 bordes, más cerca/más lejos/igual, una vez por turno, mismo ataque, sin sotavento, el agente decide, rotación horaria, RIDE), Storm Brewing (4 bordes, solo ronda 1, orden horario, reinicio del contador), Banner of the Reforged (+3 control hasta el siguiente turno, ≤12"), Verdurous Harmony (Tree-Revenants D3). Quedan 191 habilidades sin sonda individual: `tools/PENDIENTES_ORACULO.md` (se cubren por tandas).
