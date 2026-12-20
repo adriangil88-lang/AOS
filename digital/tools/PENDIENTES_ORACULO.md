@@ -7,9 +7,6 @@ Formato: ejército|unidad|habilidad|texto (OCR con 's' perdidas)
 23|-|The Infectious Hosts|One of your Pu goyle Blightlord  and one of your Plaguebearer  unit  are not  et up during the deployment pha e. In tead, from the third battle round onward , t
 27|-|Better Late Than Never|A unit of Irongut  with 4 model  i  not  et up during the deployment pha e. In tead, in the third battle round, that unit can u e the following ability: LET'S G
 28|-|On the Mawpath|Your Ironbla ter, Mournfang Pack and 1 unit of Ogor Glutton  are not  et up during the deployment pha e. In tead, from the third battle round onward , they can 
-28|-|Pulverising Girth|Declare: Pick any number of friendly unit  that charged thi  pha e. Effect: For each of tho e unit , pick an enemy unit in combat with it and roll a dice. On 4+
-28|Tyrant|Bully of the First Degree|Declare: Pick a friendly unit wholly within 12" of thi  unit to be the target. You cannot pick thi  unit. Effect: Add 3 to the control  core of the target until
-28|-|Booming Roar|Effect: Roll a dice. On a 4+,  ubtract 1 from hit roll  for attack  made by enemy unit  thi  pha e while they are within 9" of your general.
 29|-|'Ere We Go!|Your Brute  are not  et up during the deployment pha e. In tead, from the third battle round onward , they can u e the following ability: 'ERE WE GO! - Your Mov
 29|-|A Proper Ruckus|Effect: All friendly unit  on the battlefield that were not  et up thi  turn are the target  of that ability in tead.
 30|-|Kruleboyz Waaagh!|Declare: Pick your general to u e thi  ability, then pick another friendly unit wholly within 12" of them to be the target. Effect: Your general and the target 

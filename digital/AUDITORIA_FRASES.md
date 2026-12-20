@@ -460,3 +460,6 @@ Oráculo: ejército 25 completo (Cackling Arrival, Mounting Dread, Tales of Horr
 
 ## v096 — oráculo
 Oráculo: ejército 27 (It's a Hard Life, Savage Instincts, No Slacking!, Nasty Trap)
+
+## v097 — oráculo
+Oráculo: ejército 28 (Pulverising Girth, Bully of the First Degree, Booming Roar)
