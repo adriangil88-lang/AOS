@@ -4,9 +4,6 @@ Formato: ejército|unidad|habilidad|texto (OCR con 's' perdidas)
 
 09|-|Fated Arrival|Your Tzaangor Enlightened unit i  not  et up during the deployment pha e. In tead, from the  econd battle round onward , it can u e thi  ability. Effect: Set up
 13|-|Under the Light of the Bad Moon|Declare: Pick a territory (either friendly territory or enemy territory) to be under the Light of the Bad Moon. If both player  can u e thi  ability, the player
-15|-|Temptations of Slaanesh|You receive 6 temptation dice at the  tart of the battle round. Each time your opponent make  a failed hit roll, a failed wound roll or a failed  ave roll, you 
-15|Shardspeaker of Slaanesh|Vision of Damnation|Declare: Make a ca ting roll of 2D6. Effect: On a 6+, roll 6 dice. For each 4+, you receive 1 depravity point.
-15|-|Locus of Diversion|Declare: Pick a friendly unit to u e thi  ability. Effect: For the re t of the turn, that unit can u e a RETREAT ability and  till u e SHOOT and/or CHARGE abili
 16|-|Harness Daemonic Power|Effect: You mu t u e thi  ability at the  tart of each of your hero pha e . Remove all daemonic power point  from each friendly unit. Then, gain a number DPP eq
 16|-|Grinding Advance|Declare: Pick up to 2 friendly Infernal Cohort unit  to be the target . Effect: Each target can immediately move up to 3" but cannot u e CHARGE abilitie  in the
 16|Tormentor Bombard|Ruinous Bombardment|Declare: If thi  unit u ed a SHOOT ability thi  turn and all of it  attack  targeted the  ame enemy unit, that enemy unit i  the target. Then, you can pick a nu

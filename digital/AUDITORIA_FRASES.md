@@ -433,3 +433,6 @@ Ejército 13: I'm da Boss, The Hand of Gork, Nightshade Mushroom, Fight Another 
 
 ## v087 — oráculo
 Ejército 14: Flankin' Force, Glare of Frazzlegit, Sunsteala Shard, Careening Destruction. CORRECCIÓN DEL MOTOR: Careening Destruction ahora puede atravesar modelos enemigos («can pass through other models»); antes quedaba bloqueada
+
+## v088 — oráculo
+Ejército 15: Temptations of Slaanesh (dados, rechazo/aceptación, umbrales de PD 12/18/24), Vision of Damnation, Locus of Diversion
