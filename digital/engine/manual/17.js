@@ -1,4 +1,5 @@
 'use strict';
+// Texto literal — Royal Imperative (Once Per Battle (Army), Any Combat Phase): «You can only use this ability in the third battle round. Effect: Pick 1 of the following effects to apply for the rest of the battle round: • Into Them!: Friendly units have STRIKE-FIRST. • Strike Sure: Friendly units' melee weapons have Crit (Mortal).»
 // 17 Idoneth Deepkin — Akhelian Tide Guard. Cada bloque cita el texto exacto (auditoría).
 const G=require('../geom.js');
 module.exports=function install(g,owner){ if(!g._replay)(g._installs=g._installs||{})[owner]=install;

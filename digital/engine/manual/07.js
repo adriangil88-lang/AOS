@@ -1,4 +1,6 @@
 'use strict';
+// Texto literal — Blood Rites (Start of each battle round): «At the start of each battle round, all friendly units gain the Blood Rites passive ability that corresponds to the current battle round number (units keep all Blood Rites abilities gained in previous battle rounds). Round 1: QUICKENING BLOODLUST - Add 1 to run rolls for this unit. Round 2: HEADLONG FURY - Add 1 to charge rolls for this unit. Round 3: ZEALOT'S RAGE - Add 1 to hit rolls for combat attacks made by this unit. Round 4: SLAUGHTERER'S STRENGTH - Add 1 to wound rolls for combat attacks made by this unit.»
+// Texto literal — Murderous Epiphany (Once Per Battle, Your Hero Phase): «Effect: All friendly units gain the Blood Rites passive ability they would have gained at the start of the next battle round (they keep this ability for the rest of the battle, but they do not gain it for a second time at the start of the next battle round).»
 // 07 Daughters of Khaine — Heartflayers Troupe. Cada bloque cita el texto exacto (auditoría).
 const G=require('../geom.js');
 module.exports=function install(g,owner){ if(!g._replay)(g._installs=g._installs||{})[owner]=install;
@@ -6,7 +8,7 @@ module.exports=function install(g,owner){ if(!g._replay)(g._installs=g._installs
  const pick=()=>g.regimentPick&&g.regimentPick[owner],enh=()=>g.enhPick&&g.enhPick[owner];
  const gen=()=>g.live(owner).find(u=>u.general),tk=()=>g.round*10+g.turn;
  const wh=(u,c,r)=>u.models.every(m=>c.models.some(mm=>Math.hypot(m.x-mm.x,m.y-mm.y)-m.r-mm.r<=r));
- // Blood Rites — Start of each battle round: "all friendly units gain the Blood Rites passive ability that corresponds to the current battle round number (units keep all ... previous battle rounds). R1 Quickening Bloodlust: Add 1 to run rolls. R2 Headlong Fury: Add 1 to charge rolls. R3 Zealot's Rage: Add 1 to hit rolls for combat attacks made by this unit. R4 Slaughterer's Strength: Add 1 to wound rolls for combat attacks made by this unit."
+ // Blood Rites — Start of each battle round: «At the start of each battle round, all friendly units gain the Blood Rites passive ability that corresponds to the current battle round number (units keep all Blood Rites abilities gained in previous battle rounds). Round 1: QUICKENING BLOODLUST - Add 1 to run rolls for this unit. Round 2: HEADLONG FURY - Add 1 to charge rolls for this unit. Round 3: ZEALOT'S RAGE - Add 1 to hit rolls for combat attacks made by this unit. Round 4: SLAUGHTERER'S STRENGTH - Add 1 to wound rolls for combat attacks made by this unit.»
  g.rites=g.rites||{};g.rites[owner]=g.rites[owner]||[];
  const RITE=[null,{k:'run',v:1},{k:'charge',v:1},{k:'hit',v:1},{k:'wound',v:1}];
  function grant(n){if(g.rites[owner].includes(n))return;g.rites[owner].push(n);for(const u of g.units.filter(x=>x.owner===owner))g.addFx(u,{...RITE[n],until:'battle',...((RITE[n].k==='hit'||RITE[n].k==='wound')?{cond:(cx)=>cx.mode==='melee'}:{})});}

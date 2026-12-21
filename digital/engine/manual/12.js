@@ -1,4 +1,5 @@
 'use strict';
+// Texto literal — Spirit of Grimnir (Passive): «Effect: You can re-roll activation rolls you make for the 'Ur-gold Runes' ability (see Battle Traits).»
 // 12 Fyreslayers — Saga Axeband. Cada bloque cita el texto exacto (auditoría).
 const G=require('../geom.js');
 module.exports=function install(g,owner){ if(!g._replay)(g._installs=g._installs||{})[owner]=install;

@@ -1,4 +1,5 @@
 'use strict';
+// Texto literal — Savagery Upon Savagery (Once Per Battle, Any Combat Phase): «Declare: Pick a friendly unit in combat with an enemy unit that has any melee weapons with a higher Attacks characteristic than any of the friendly unit's melee weapons to be the target. Effect: For the rest of the turn, add 1 to the Attacks characteristic of the target's melee weapons. If the target is a HERO, add D3 to the Attacks characteristic of its melee weapons instead.»
 // 04 Blades of Khorne — Fangs of the Blood God. Cada bloque cita el texto exacto (auditoría).
 const G=require('../geom.js');
 module.exports=function install(g,owner){ if(!g._replay)(g._installs=g._installs||{})[owner]=install;
@@ -7,7 +8,7 @@ module.exports=function install(g,owner){ if(!g._replay)(g._installs=g._installs
  const pick=()=>g.regimentPick&&g.regimentPick[owner],enh=()=>g.enhPick&&g.enhPick[owner];
  const gen=()=>g.live(owner).find(u=>u.general);
  g.on('damaged',(gg,{unit,src})=>{unit._dmgPh=key();});
- // «damage points allocated by your general's combat attacks» → solo ataques de combate (afterFight del general con daño causado)
+ // «any damage points were allocated to any enemy units by your general's combat attacks» → solo ataques de combate (afterFight del general con daño causado)
  g.on('afterFight',(gg,{unit,dealt})=>{if(unit.owner===owner&&unit.general&&dealt>0)g._genDmg=tkey();});
  // The Quarry — Start of Battle Round, Effect: "If no enemy units are the quarry, pick an enemy HERO to be the quarry (you can pick an enemy HERO in reserve)."
  g.on('startRound',()=>{const q=g.quarry[owner];if(q&&!q.destroyed)return;const hs=g.units.filter(u=>u.owner!==owner&&!u.destroyed&&u.kw.includes('HERO'));if(!hs.length){g.quarry[owner]=null;return;}g.quarry[owner]=g.agents[owner].pickTarget?g.agents[owner].pickTarget(g,gen()||hs[0],hs,'The Quarry'):hs[0];});
@@ -20,7 +21,7 @@ module.exports=function install(g,owner){ if(!g._replay)(g._installs=g._installs
  if(pick()==='Savagery Upon Savagery')A[owner].push({name:'Savagery Upon Savagery',phase:'combat',who:'any',oncePerBattle:true,
   can:()=>g.live(owner).some(u=>cands(u).length),
   run(ag){const c=g.live(owner).filter(u=>cands(u).length);const u=ag.pickUnits?ag.pickUnits(g,owner,c,1,'Savagery Upon Savagery')[0]:c[0];const v=u.kw.includes('HERO')?g.rng.d3():1;g.addFx(u,{k:'atk',v,until:'turn',cond:(c2)=>c2.w&&c2.w.k==='melee'});}});
- // Attacks aleatorio: se compara por su media (D3=2, D6=3.5, 2D6=7…). «any melee weapons with a higher Attacks than ANY of the friendly unit's melee weapons» = existe arma enemiga con más Ataques que alguna arma amiga
+ // Attacks aleatorio: se compara por su media (D3=2, D6=3.5, 2D6=7…). «any melee weapons with a higher Attacks characteristic than any of the friendly unit's melee weapons» = existe arma enemiga con más Ataques que alguna arma amiga
  const avgA=(w)=>{let t=0;for(const x of String(w.a).replace(/\s/g,'').split('+')){const m=x.match(/^(\d*)D(\d+)$/i);t+=m?(m[1]===''?1:+m[1])*(+m[2]+1)/2:(+x||0);}return t;};
  function cands(u){const mine=Math.min(...u.weapons.filter(w=>w.k==='melee').map(avgA));return g.enemiesInCombat(u).filter(e=>e.weapons.some(w=>w.k==='melee'&&avgA(w)>mine));}
  // Sustained by Gore — End of Any Turn: "If any damage points were allocated to any enemy units by your general's combat attacks this turn, Heal (1) your general."

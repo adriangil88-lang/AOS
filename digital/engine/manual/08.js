@@ -1,4 +1,5 @@
 'use strict';
+// Texto literal — Masters of Destiny (Once Per Battle, Start of First Battle Round): «Effect: Roll 9 dice and put them to one side. These are your destiny dice. During the battle, instead of rolling the dice for 1 of the rolls from the list below, you can pick one of your destiny dice and use it as the roll. Once a destiny dice has been used, it is discarded. If you want to replace a roll that uses more than one D6, you must use the same number of destiny dice (e.g. you would need to use 2 destiny dice in place of a 2D6 casting roll). Rolls that are replaced count as unmodified rolls and cannot be re-rolled or modified unless noted. The following rolls can be replaced with destiny dice: • Casting rolls • Run rolls • Charge rolls • Hit rolls • Wound rolls • Save rolls - you must still modify the roll by the Rend characteristic of the attacking weapon.»
 // 08 Disciples of Tzeentch — Fluxblade Coven. Cada bloque cita el texto exacto (auditoría).
 const G=require('../geom.js');
 module.exports=function install(g,owner){ if(!g._replay)(g._installs=g._installs||{})[owner]=install;

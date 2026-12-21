@@ -1,4 +1,7 @@
 'use strict';
+// Texto literal — Blood Boil (Your Hero Phase): «Declare: Pick a visible enemy unit within 16" of this unit to be the target, then make a chanting roll of D6. Effect: On a 4+, inflict D3 mortal damage on the target.»
+// Texto literal — Blood Sacrifice (Your Hero Phase): «Declare: Pick a friendly unit within this unit's combat range to be the target. Effect: Roll a dice. On a 2+, inflict D3 mortal damage on the target and you gain 1 blood tithe point.»
+// Texto literal — Brass Stampede (Your Charge Phase): «Declare: If this unit charged this phase, pick an enemy unit within 1" of it to be the target, then roll a dice. Effect: On a 2+, inflict 1 mortal damage on the target.»
 // 03 Blades of Khorne — Bloodbound Gore Pilgrims. Cada bloque cita el texto exacto (auditoría).
 // Registro: install(g,owner) registra hooks; activas: g.abilities[owner] = [{name,timing,can,run}]
 module.exports=function install(g,owner){ if(!g._replay)(g._installs=g._installs||{})[owner]=install;

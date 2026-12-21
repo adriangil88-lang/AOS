@@ -1,4 +1,5 @@
 'use strict';
+// Texto literal — Careening Destruction (Your Movement Phase): «Effect: This unit can move a distance up to its Move characteristic. It can pass through other models and the combat ranges of enemy units, but it cannot end that move in combat. Then, pick up to 1 enemy INFANTRY unit that this unit passed across during that move to be the target. Inflict D3 mortal damage on the target. Designer's Note: This unit can use this ability even if it is in combat.»
 // 14 Gloomspite Gitz — Snarlpack Huntaz. Cada bloque cita el texto exacto (auditoría).
 const G=require('../geom.js');
 module.exports=function install(g,owner){ if(!g._replay)(g._installs=g._installs||{})[owner]=install;

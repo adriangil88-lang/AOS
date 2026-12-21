@@ -1,4 +1,6 @@
 'use strict';
+// Texto literal — Harness Daemonic Power (Once Per Turn (Army), Your Hero Phase): «Effect: You must use this ability at the start of each of your hero phases. Remove all daemonic power points from each friendly unit. Then, gain a number DPP equal to the current battle round number. Then, allocate your DPP to friendly units. Each unit can have a maximum of 3 DPP. Then, all unallocated DPP are lost. Designer's Note: Your units have abilities that become more powerful depending on how many daemonic power points they have. DPP stands for Daemonic Power Points.»
+// Texto literal — Daemonic Resilience (Passive): «Effect: Apply the effect below that corresponds with the number of DPP this unit has: • 1 DPP Effect: This unit has WARD (6+). • 2 DPP Effect: This unit has WARD (5+). • 3 DPP Effect: This unit has WARD (5+) and you ignore the first damage point allocated to this unit in each phase.»
 // 16 Helsmiths of Hashut — Helforge Host. Cada bloque cita el texto exacto (auditoría).
 const G=require('../geom.js');
 module.exports=function install(g,owner){ if(!g._replay)(g._installs=g._installs||{})[owner]=install;
@@ -39,6 +41,6 @@ module.exports=function install(g,owner){ if(!g._replay)(g._installs=g._installs
  // Strike the Gongs — Once Per Battle, Any Hero Phase: "This unit's Gong Carrier (if any) is a token. You can remove its Gong Carrier from the battlefield and return D3 slain models to this unit."
  for(const u of mine().filter(x=>x.name.startsWith('Infernal Cohort')))u.tokens.gong=1;
  g.unitAbilities['Infernal Cohort with Hashutite Spears:Strike the Gongs']={phase:'hero',who:'any',oncePerBattle:true,can:(u)=>!!u.tokens.gong,run(ag,u){if(!u.tokens.gong)return;u.tokens.gong=0;g.returnModels(u,g.rng.d3());}};
- // Daemonic Resilience — Passive: "1 DPP: WARD (6+). 2 DPP: WARD (5+). 3 DPP: WARD (5+) and you ignore the first damage point allocated to this unit in each phase."
+ // Daemonic Resilience — Passive: «1 DPP Effect: This unit has WARD (6+). • 2 DPP Effect: This unit has WARD (5+). • 3 DPP Effect: This unit has WARD (5+) and you ignore the first damage point allocated to this unit in each phase.»
  for(const u of mine().filter(x=>x.name.startsWith('Infernal Cohort'))){g.addFx(u,{k:'ward',v:6,until:'battle',cond:()=>dpp(u)===1});g.addFx(u,{k:'ward',v:5,until:'battle',cond:()=>dpp(u)>=2});g.addFx(u,{k:'ignoreFirst',flag:true,until:'battle',cond:()=>dpp(u)>=3});}
 };

@@ -1,4 +1,5 @@
 'use strict';const OD=require('../geom.js').objDist;
+// Texto literal — A Worthy Challenge (Once Per Battle, Any Combat Phase): «Declare: Pick an enemy unit that started the battle with 3 or fewer models and is in combat with your general to be the target. Effect: Your opponent must decide whether the target will accept or refuse your general's challenge. • If they accept, for the rest of the phase, when your general and the target are picked to use a FIGHT ability, all of their attacks must target each other. • If they refuse, the target has STRIKE-LAST for the rest of the phase.»
 // 11 Flesh-eater Courts — Charnel Watch. Cada bloque cita el texto exacto (auditoría).
 const G=require('../geom.js');const {OBJ_R}=require('../turn.js');
 module.exports=function install(g,owner){ if(!g._replay)(g._installs=g._installs||{})[owner]=install;
@@ -14,7 +15,7 @@ module.exports=function install(g,owner){ if(!g._replay)(g._installs=g._installs
  // Delusions and Madness — Once Per Battle Round (Army), Start of Battle Round, Declare: "You must use this ability at the start of each battle round. If it is the first battle round, pick a DELUSION. Otherwise, make a delusion roll by rolling a D6." Effect: "On a 1-3, you must pick a different DELUSION to the one you picked last time. On a 4+, you must pick the same DELUSION as last time. For the rest of the battle round, you believe the DELUSION you picked."
  g.on('startRound',(gg,{round})=>{const ag=g.agents[owner],opts=options(),last=g.delusionLast[owner];let choices=opts;
   if(round>1){let r=g.rng.d6();
-   // Almost Lucid — Once Per Battle, Reaction: "You declared the 'Delusions and Madness' ability. You can re-roll the delusion roll."
+   // Almost Lucid — Once Per Battle, Reaction: "You declared the 'Delusions and Madness' ability. Effect: You can re-roll the delusion roll."
    if(enh()==='Almost Lucid'&&!g._lucid&&(!ag.decide||ag.decide(g,'Almost Lucid',{r,last}))){g._lucid=true;r=g.rng.d6();}
    choices=r>=4?[last]:opts.filter(o=>o!==last);}
   const d=choices.length===1?choices[0]:(ag.choose?ag.choose(g,'Delusion',choices,{round}):choices[0]);g.delusion[owner]=d;g.delusionLast[owner]=d;g.say(`  J${owner+1} cree en la Ilusión: ${d}`);});

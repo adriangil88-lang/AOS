@@ -1,4 +1,6 @@
 'use strict';const OD=require('../geom.js').objDist;
+// Texto literal — Summon Loyal Subjects (Your Movement Phase): «Declare: Pick a friendly HERO with any noble deeds points to use this ability. Effect: Spend any number of that HERO's noble deeds points as follows: • Spend 1 point to return 1 model to a friendly Cryptguard unit within 9". • Spend 2 points to return 1 model to a friendly Morbheg Knights unit within 9".»
+// Texto literal — Predator's Pounce (Passive): «Effect: This unit can use CHARGE abilities even if it used a RETREAT ability in the same turn. In addition, no mortal damage is inflicted on this unit when it uses RETREAT abilities.»
 // 10 Flesh-eater Courts — Carrion Retainers. Cada bloque cita el texto exacto (auditoría).
 const G=require('../geom.js');const {OBJ_R}=require('../turn.js');
 module.exports=function install(g,owner){ if(!g._replay)(g._installs=g._installs||{})[owner]=install;

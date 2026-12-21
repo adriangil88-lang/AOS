@@ -1,4 +1,5 @@
 'use strict';
+// Texto literal — Sunblood Pack composition (Note): «The models in Sunblood Pack unit are 1 Sunblood and 2 Saurus Bodyguard. Each model is armed with Celestite Weapons. Sunblood Pack unit's Venomites are a token. Designer's Note: Even though the Sunblood Pack is a unit of three models, it is referred to as your 'general'.»
 // 35 Seraphon — Sunblooded Vanguard. Cada bloque cita el texto exacto (auditoría).
 const G=require('../geom.js');const {makeUnit}=require('../turn.js');
 module.exports=function install(g,owner){ if(!g._replay)(g._installs=g._installs||{})[owner]=install;

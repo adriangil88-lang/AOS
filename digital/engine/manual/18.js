@@ -1,4 +1,5 @@
 'use strict';
+// Texto literal — Tides of Death (Passive (por ronda)): «In each battle round, all friendly units have the Tides of Death passive ability that corresponds to the current battle round number. Round 1 LOW TIDE: Subtract 1 from hit rolls for shooting attacks that target this unit. Round 2 FLOOD TIDE: This unit can use a RUN ability and still use SHOOT and/or CHARGE abilities later in the turn. Round 3 HIGH TIDE: This unit has STRIKE-FIRST. Round 4 EBB TIDE: This unit can use a RETREAT ability and still use SHOOT and/or CHARGE abilities later in the turn.»
 // 18 Idoneth Deepkin — Soulraid Hunt. Cada bloque cita el texto exacto (auditoría).
 const G=require('../geom.js');
 module.exports=function install(g,owner){ if(!g._replay)(g._installs=g._installs||{})[owner]=install;

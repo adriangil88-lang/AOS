@@ -1,4 +1,5 @@
 'use strict';
+// Texto literal — Strike Where Needed (Once Per Battle, You declared a RETREAT ability): «Used By: The unit using that RETREAT ability. Effect: No mortal damage is inflicted on that unit by that RETREAT ability. In addition, that unit can still use CHARGE abilities this turn even though it used a RETREAT ability.»
 // 43 Stormcast Eternals — Vigilant Brotherhood. Cada bloque cita el texto exacto (auditoría).
 const G=require('../geom.js');
 module.exports=function install(g,owner){ if(!g._replay)(g._installs=g._installs||{})[owner]=install;

@@ -520,3 +520,6 @@ Oráculo: A Proper Ruckus, Sunblood Pack, Blessed by the Old Ones (reintento cad
 
 ## v116 — oráculo
 Dissent in the Ranks: territorio amigo = el de quien elige (texto limpio)
+
+## v117 — oráculo
+Cuarto oráculo independiente (armas, datos, texto, partidas) y citas literales en manuales

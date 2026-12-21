@@ -1,4 +1,5 @@
 'use strict';const OD=require('../geom.js').objDist;
+// Texto literal — Keep Counting, I'm Watching You (Your Hero Phase): «Declare: Pick a friendly Plaguebearers unit wholly within 14" of this unit to be the target. Effect: Pick one of the following. The Effect lasts until the start of your next turn. • Tally of Blows: Add 1 to the Attacks characteristic of the target unit's melee weapons. • Recorded Stamina: Add 1 to save rolls for the target unit.»
 // 23 Maggotkin of Nurgle — Bleak Host. Cada bloque cita el texto exacto (auditoría).
 const G=require('../geom.js');const {OBJ_R}=require('../turn.js');
 module.exports=function install(g,owner){ if(!g._replay)(g._installs=g._installs||{})[owner]=install;
