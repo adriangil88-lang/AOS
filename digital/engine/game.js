@@ -1,6 +1,6 @@
 'use strict';
 // Motor Spearhead (AoS 4ª ed.) — núcleo. Reglas: Core p6-28 + Spearhead p43-59 + FAQ/errata abril 2026.
-const {RNG}=require('./rng.js');const G=require('./geom.js');
+const {RNG}=require('./rng.js');const G=require('./geom.js');const LOS=require('./los.js');
 const BASE={INFANTRY:0.63,CAVALRY:0.95,MONSTER:2.0,'WAR MACHINE':1.2,BEAST:0.9};   // radios provisionales (pulgadas) — sustituir por peanas reales del mod
 const PHASES=['start','hero','movement','shooting','charge','combat','end'];
 let UID=1;
@@ -31,8 +31,28 @@ class Game{
  fx(u,k,ctx){let s=0,set=null,has=false;const _cw=ctx&&ctx.w&&ctx.att===u&&COMPK.has(k)&&this.hasAb(ctx.w,'Companion');for(const f of u.fx){if(f.k!==k)continue;if(f.cond&&!f.cond(ctx||{},this))continue;if(_cw&&!f.comp){const v=f.set!==undefined?f.set:(f.flag?1:(typeof f.v==='function'?f.v(ctx||{},this):f.v));if(f.set!==undefined||f.flag||!(v<0))continue;} // Companion: solo se aplican modificadores negativos
   if(f.set!==undefined)set=f.set;else if(f.flag)has=true;else s+=(typeof f.v==='function'?f.v(ctx||{},this):f.v);}return {sum:s,set,has};}
  // ---------- distancias / combate ----------
- visible(A,B,ignoreTerrain){ // línea recta entre modelos; terrenos obscuring bloquean salvo que A tenga FLY... (simplificado a rectángulos)
-  for(const a of A.models)for(const b of B.models){let ok=true;if(B.fx&&B.fx.some(f=>f.k==='cloak')&&Math.hypot(a.x-b.x,a.y-b.y)-a.r-b.r>12)continue;if(!ignoreTerrain)for(const T of this.terrain){if(T.obscuring&&G.segHitsRect(a,b,T)&&!A.kw.includes('FLY')){ok=false;break;}}if(ok)return true;}return false;}
+ // Core 6.0 (3D): el modelo b es visible para a si existe una línea recta desde CUALQUIER punto de a a CUALQUIER punto de b que no corte ningún objeto salvo otros modelos de la unidad de a.
+ // Terreno: solo bloquean los obscuring (regla Spearhead) salvo ignoreTerrain; los MODELOS (de cualquier unidad, propia o enemiga) bloquean según su malla real (engine/los.js).
+ _modelSeesC(A,m,B,mode){const sig=this._sig(A,B);if(this._msSig!==sig){this._msSig=sig;this._msC=new Map();}const i=A.models.indexOf(m);const k=A.id+':'+i+':'+B.id+':'+mode;let v=this._msC.get(k);if(v===undefined){v=i<0?true:this.modelSees(A,i,B,mode==='melee');this._msC.set(k,v);}return v;}
+ _terrBlocks(A,a,b,ignoreTerrain){if(ignoreTerrain||A.kw.includes('FLY'))return false;for(const T of this.terrain){if(T.obscuring&&G.segHitsRect(a,b,T))return true;}return false;}
+ _sig(A,B){let h=0;for(const u of this.units){if(u.destroyed||u.reserve)continue;h=(h*31+u.id)|0;for(const m of u.models)h=(h*31+((m.x*100)|0)*7+((m.y*100)|0))|0;}
+  for(const u of [A,B])if(!this.units.includes(u))for(const m of u.models)h=(h*31+((m.x*100)|0)*7+((m.y*100)|0))|0;return h;}
+ visible(A,B,ignoreTerrain){
+  const cloak=B.fx&&B.fx.some(f=>f.k==='cloak');
+  const key=(A.id&&B.id)?A.id+':'+B.id+':'+(ignoreTerrain?1:0)+(A.kw.includes('FLY')?'f':''):null;let sig=null;
+  if(key){sig=this._sig(A,B);if(this._losSig!==sig){this._losSig=sig;this._losC=new Map();}const c=this._losC.get(key);if(c!==undefined&&!cloak)return c;}
+  const r=this._visible(A,B,ignoreTerrain,cloak);if(key&&!cloak)this._losC.set(key,r);return r;}
+ _visible(A,B,ignoreTerrain,cloak){
+  const blk=LOS.allBlockers(this,A,B);
+  const pairs=[];for(let i=0;i<A.models.length;i++)for(let j=0;j<B.models.length;j++){const a=A.models[i],b=B.models[j];if(cloak&&Math.hypot(a.x-b.x,a.y-b.y)-a.r-b.r>12)continue;if(this._terrBlocks(A,a,b,ignoreTerrain))continue;pairs.push([i,j]);}
+  for(const [i,j] of pairs)if(LOS.pairClear(A,A.models[i],i,B,B.models[j],j,blk,false))return true;
+  for(const [i,j] of pairs)if(LOS.pairClear(A,A.models[i],i,B,B.models[j],j,blk,true))return true;
+  return false;}
+ // ¿ve el modelo a (índice ai) de la unidad A a alguno de los modelos de B? (FAQ Core 16.0: solo atacan los modelos para los que el objetivo es visible)
+ modelSees(A,ai,B,ignoreTerrain){const a=A.models[ai];const blk=LOS.allBlockers(this,A,B);const cloak=B.fx&&B.fx.some(f=>f.k==='cloak');const js=[];
+  for(let j=0;j<B.models.length;j++){const b=B.models[j];if(cloak&&Math.hypot(a.x-b.x,a.y-b.y)-a.r-b.r>12)continue;if(this._terrBlocks(A,a,b,ignoreTerrain))continue;js.push(j);}
+  for(const j of js)if(LOS.pairClear(A,a,ai,B,B.models[j],j,blk,false))return true;
+  for(const j of js)if(LOS.pairClear(A,a,ai,B,B.models[j],j,blk,true))return true;return false;}
  rerollHook(kind,u,v){
   // Glimmering (Cities of Sigmar): «Each phase, you can re-roll 1 hit roll, or 1 wound roll, or 1 save roll made for your general»
   if(u&&(kind==='hit'||kind==='wound'||kind==='save')&&this.fx(u,'rerollOne',{}).has){const k=this.round+'.'+this.turn+'.'+this.phase;if(u._r1!==k){const ag=this.agents[u.owner];if(!ag.decide||ag.decide(this,'Re-roll',{kind,u,v})){u._r1=k;return true;}}}
@@ -71,6 +91,7 @@ class Game{
    const _curv=mode==='ranged'&&att.general&&this.curvedShots&&this.curvedShots[att.owner]&&this.leeward&&this.leeward[att.owner];const _ep=_curv?this.edgePt(att.owner,tgt):null;
    const gf=mode==='ranged'&&this.guardFar(tgt);
    let models=att.models.filter(m0=>{const m=_ep||m0;if(mode==='ranged'){const rng2=(parseInt(w.rng)||0)+this.fx(att,'range',{w}).sum+0;if(gf&&!tgt.models.some(t=>Math.max(0,G.dist(m,t)-m.r-t.r)<=12+1e-9))return false;return tgt.models.some(t=>Math.max(0,G.dist(m,t)-m.r-t.r)<=rng2);}return tgt.models.some(t=>Math.max(0,G.dist(m,t)-m.r-t.r)<3-1e-6);});
+   if(!_ep&&att.id&&this.units.includes(att))models=models.filter(m0=>{return this._modelSeesC(att,m0,tgt,mode);}); // FAQ Core 16.0: solo atacan los modelos para los que el objetivo es visible
    if(opts.models)models=models.filter(m=>opts.models.includes(m));
    let takeOf=null;if(plan){takeOf=new Map(plan.entries.filter(e=>e.w===w&&e.take>0).map(e=>[e.m,e.take]));models=att.models.filter(m=>takeOf.has(m));}
    if(w.damagedOnly&&!att.dmg)continue;

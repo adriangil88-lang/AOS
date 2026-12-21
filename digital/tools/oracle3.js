@@ -1,3 +1,4 @@
+process.env.AOS_NO_MODEL_LOS='1';
 // TERCER ORÁCULO (independiente de audit.js y oracle2.js). uso: node tools/oracle3.js [semilla] [partidas]
 // Bloques: (T) TEMPORIZACIÓN: cada habilidad del JSON (fase, quién, límites «Once Per …») frente a cómo la registra el motor;
 // (C) ARMAS con Charge/Anti-charge; (P) PASIVAS con texto plantilla; (G) partidas: movimiento, carga, disparo, pile-in y control con geometría PROPIA.

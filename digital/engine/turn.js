@@ -16,7 +16,7 @@ P.translate=function(u,dest,maxD,rule){
  const fly=u.kw.includes('FLY')||this.fx(u,'flyMove',{}).has;const enemies=this.live(1-u.owner);
  // Core 14.0/Spearhead p59: Normal Move/Run «cannot move into combat during any part of that move» → no vale ninguna posición a lo largo del trayecto que esté en combate
  let dEnter=1e9;if(rule==='noCombat'&&enemies.length&&!fly){ // FAQ 15.4 / Core 29.0: FLY cruza combat ranges enemigos aunque Normal Move diga que no puede entrar en combate (sí sigue sin poder acabar en combate)
- for(let s=0.25;s<=Math.min(maxD,L)+1e-9;s+=0.25){const pm={models:u.models.map(m=>({x:m.x+dx/L*s,y:m.y+dy/L*s,r:m.r}))};if(enemies.some(e=>G.withinC(pm,e)&&this.visible(pm,e,true))){dEnter=s;break;}}}
+ for(let s=0.25;s<=Math.min(maxD,L)+1e-9;s+=0.25){const pm={models:u.models.map(m=>({x:m.x+dx/L*s,y:m.y+dy/L*s,r:m.r})),name:u.name,id:u.id,kw:u.kw,fx:u.fx,owner:u.owner};if(enemies.some(e=>G.withinC(pm,e)&&this.visible(pm,e,true)&&this.visible(e,pm,true))){dEnter=s;break;}}}
  for(let d=Math.min(maxD,L);d>0.05;d-=0.25){
   if(d>=dEnter-1e-9)continue;
   const nm=u.models.map(m=>({x:m.x+dx/L*d,y:m.y+dy/L*d,r:m.r}));
@@ -25,10 +25,10 @@ P.translate=function(u,dest,maxD,rule){
   if(!u.kw.includes('FLY')){ // no se puede atravesar modelos enemigos sin FLY (Riders of Ruin: solo INFANTRY)
    const bl=new Set();for(const e of enemies)for(const b of e.models)for(const m of u.models){const ex=dx/L*d,ey=dy/L*d,t=Math.max(0,Math.min(1,((b.x-m.x)*ex+(b.y-m.y)*ey)/(ex*ex+ey*ey||1)));if(Math.hypot(m.x+ex*t-b.x,m.y+ey*t-b.y)<m.r+b.r-1e-6)bl.add(e);}
    if(bl.size&&!this.fx(u,'flyMove',{blockers:[...bl]}).has)continue;}
-  const tmp={models:nm};
+  const tmp={models:nm,name:u.name,id:u.id,kw:u.kw,fx:u.fx,owner:u.owner};
   if((rule==='noCombat'||rule==='noCombatEnd')&&enemies.some(e=>G.withinC(tmp,e)&&this.visible(tmp,e,true)))continue;     // no acabar en combate ('noCombat' además no puede entrar en combate en ningún punto del trayecto: ver dEnter)
   if(rule==='retreat'&&enemies.some(e=>G.withinC(tmp,e)))continue;                                  // Retreat: no acabar en combat range
-  if(rule==='mustCombat'&&!enemies.some(e=>G.withinC(tmp,e)&&this.visible(tmp,e,true)))continue;
+  if(rule==='mustCombat'&&!enemies.some(e=>G.withinC(tmp,e)&&this.visible(tmp,e,true)&&this.visible(e,tmp,true)))continue;
   if(rule==='charge'&&!enemies.some(e=>G.unitGap(tmp,e)<=0.5+1e-9))continue;                         // Charge: acabar a ≤½"
   u.models=nm;return d;}
  return 0;};
@@ -85,7 +85,7 @@ P.pileIn=function(u){
     let clash=false;for(const o of this.units){if(o.destroyed||o.reserve)continue;const list=o===u?nm.filter((q,k)=>k!==i):o.models;for(const q of list)if(G.dist(c,q)<c.r+q.r-1e-6){clash=true;break;}if(clash)break;}
     if(clash)continue;m.x=c.x;m.y=c.y;break;}}
   if(nm.some((m,i)=>dTo(m)>dTo(u.models[i])+1e-6))continue;                         // «no further from the target unit»
-  const tmp={models:nm,kw:u.kw,fx:u.fx,owner:u.owner,coh:u.coh};if(!G.coherent(tmp))continue;                  // coherencia al final
+  const tmp={models:nm,name:u.name,id:u.id,kw:u.kw,fx:u.fx,owner:u.owner,coh:u.coh};if(!G.coherent(tmp))continue;                  // coherencia al final
   if(!en.every(e=>G.withinC(tmp,e)&&this.visible(tmp,e,true)&&this.visible(e,tmp,true)))continue;               // sigue en combate con todas las unidades con las que estaba
   u.models=nm;return;}
 };

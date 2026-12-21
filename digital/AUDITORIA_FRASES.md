@@ -538,3 +538,6 @@ Auditoría de reglas v120
 
 ## v121 — oráculo
 Auditoría de reglas: FLY cruza combat ranges (FAQ 15.4), Anti-X repetidas no se acumulan (FAQ 20.0), pruebas de críticos 5+ (FAQ 17.0); oracle5 con 37 pruebas y mutaciones detectadas
+
+## v122 — oráculo
+Visibilidad 3D (Core 6.0) con alturas y formas reales de las mallas del mod: los modelos bloquean la línea de visión; solo atacan los modelos que ven el objetivo (FAQ 16.0); heights.json + los.js + mk_heights.py; 17 unidades con malla plana aproximadas

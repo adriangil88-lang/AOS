@@ -94,5 +94,23 @@ function mk(g,o,pos,n,kw,weapons,sv='4+',hp=2){const u=makeUnit({n:o.name||'U',m
  T('20.0b',Math.abs(dup-one)<0.04,'FAQ 20.0: varias instancias de la misma weapon ability no se acumulan (dup='+dup.toFixed(3)+' one='+one.toFixed(3)+')');
  const two=run('Anti-INFANTRY (+1 Rend), Anti-HERO (+1 Rend)',['INFANTRY','HERO'],false);
  T('20.0c',two>one+0.04,'Anti-X distintas sí son acumulativas (Spearhead p59): two='+two.toFixed(3)+' one='+one.toFixed(3));}
+// ---- Core 6.0 VISIBILIDAD 3D con modelos reales (engine/heights.json) ----
+{const mkN=(g,o,pos,name,n)=>{const u=makeUnit({n:name,models:n||pos.length,mv:5,hp:5,sv:'4+',ctl:1,kw:['INFANTRY'],weapons:[],abil:[]},o.owner);u.models=pos.map(p=>({x:p[0],y:p[1],r:.63}));g.units.push(u);return u;};
+ const H=require(E+'/los.js');
+ const hs=H.meshOf({name:'Freeguild Steelhelms'},0);T('6.0-mesh',hs&&Math.abs(hs.H-2.11)<0.02,'altura real de la malla del mod (Steelhelm 2,11"): '+(hs&&hs.H));
+ // un modelo alto (Treelord ≈5,8") entre observador y objetivo bloquea; uno bajo no oculta a un modelo alto
+ {const g=bench();g.units=[];const a=mkN(g,{owner:0},[[10,5]],'Freeguild Steelhelms');const b=mkN(g,{owner:1},[[10,15]],'Freeguild Steelhelms');
+  T('6.0a',g.visible(a,b)===true,'sin nada en medio se ven');
+  const t=mkN(g,{owner:1},[[10,10]],'Treelord');t.models[0].r=2;
+  T('6.0b',g.visible(a,b)===false,'un Treelord (5,8") en medio bloquea la visibilidad de otro modelo (Core 6.0: «visibility can be blocked by enemy models»)');
+  t.models=[{x:10,y:10,r:2}];t.owner=0;t.name='Treelord';T('6.0c',g.visible(a,b)===false,'un modelo amigo de OTRA unidad también bloquea («any objects except other models in the observing unit»)');
+  g.units=g.units.filter(u=>u!==t);const a2=mkN(g,{owner:0},[[10,8]],'Freeguild Steelhelms');a2.models.push({x:10.1,y:7,r:.63});
+ }
+ {const g=bench();g.units=[];const a=mkN(g,{owner:0},[[10,5],[10,6.4]],'Freeguild Steelhelms');const b=mkN(g,{owner:1},[[10,15]],'Freeguild Steelhelms');
+  T('6.0e',g.visible(a,b)===true,'los modelos de la propia unidad observadora no bloquean (el de atrás ve a través de sus compañeros)');
+  T('6.0f',g.modelSees(a,0,b)&&g.modelSees(a,1,b),'ambos modelos de la unidad observadora ven el objetivo');}
+ {const g=bench();g.units=[];const a=mkN(g,{owner:0},[[10,5]],'Freeguild Steelhelms');const b=mkN(g,{owner:1},[[10,15]],'Treelord');const w=mkN(g,{owner:1},[[10,10]],'Freeguild Steelhelms');
+  T('6.0g',g.visible(a,b)===true,'un modelo bajo (2,1") delante de uno alto (5,8") no lo oculta: se ve la parte de arriba («if any part can be seen»)');}
+}
 const g0=bench(11);
 console.log(`oracle5: ok=${ok} viol=${viol.length}`);for(const v of viol)console.log('  '+v);
