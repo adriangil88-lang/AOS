@@ -7,8 +7,8 @@ module.exports=function install(g,owner){ if(!g._replay)(g._installs=g._installs
  const pick=()=>g.regimentPick&&g.regimentPick[owner],enh=()=>g.enhPick&&g.enhPick[owner];
  const gen=()=>g.live(owner).find(u=>u.general),tk=()=>g.round*10+g.turn;
  const mine=()=>g.units.filter(u=>u.owner===owner);
- const wh=(u,c,r)=>u.models.every(m=>c.models.some(mm=>Math.hypot(m.x-mm.x,m.y-mm.y)-m.r-mm.r<=r));
- const touching=(u,o)=>u.models.some(m=>require('../geom.js').objDist(o,m.x,m.y)-m.r<=0); // geometría real del objetivo (círculo o rectángulo)
+ const wh=(u,c,r)=>u.models.every(m=>c.models.some(mm=>G.gap(m,mm)<=r));
+ const touching=(u,o)=>u.models.some(m=>require('../geom.js').objGapM(o,m)<=0); // geometría real del objetivo (círculo o rectángulo)
  // 'wholly within friendly territory' para un objetivo (círculo de 2"): centro y 16 puntos del borde
  const whollyT=(o)=>{if(!g.inTerritory(o,owner))return false;for(const q of G.objOutline(o))if(!g.inTerritory(q,owner))return false;return true;};
  const vis=(a,b)=>!g.visible||g.visible(a,b);

@@ -71,9 +71,9 @@ async function setFrame(f,o,nn){cur=f;ctx3=nn;hl=o&&o.hl;const token=f;if(!ready
  for(const u of f.units){const file=ix[nn[u.o]]&&ix[nn[u.o]][u.name];const hent=hix[nn[u.o]]&&hix[nn[u.o]][u.name];const hk=hent?nn[u.o]+':'+u.name:null;const g=file?await geo(file).catch(()=>null):null;if(cur!==token)return;
   const near=f.units.filter(e=>e.o!==u.o).map(e=>e.m[0]).sort((a,b)=>Math.hypot(a[0]-u.m[0][0],a[1]-u.m[0][1])-Math.hypot(b[0]-u.m[0][0],b[1]-u.m[0][1]))[0];
   const yaw=near?Math.atan2(near[0]-u.m[0][0],near[1]-u.m[0][1]):0;const isHl=hl&&(hl.includes?hl.includes(u.id):hl===u.id);
-  for(const m of u.m){const grp=new THREE.Group();grp.position.set(m[0],0,m[1]);grp.rotation.y=yaw;
+  for(const m of u.m){const grp=new THREE.Group();grp.position.set(m[0],0,m[1]);grp.rotation.y=m[4]!==undefined&&m[4]!==null?m[4]:yaw;
    if(g){const me=new THREE.Mesh(g,mat);grp.add(me);grp.userData.me=me;if(hk){const h=HQ[hk];if(h){hqUsed[hk]=Date.now();grp.remove(me);grp.add(h.clone());grp.userData.me=null;}else(hqWant[hk]=hqWant[hk]||[]).push(grp);}}else{const cy=new THREE.Mesh(new THREE.CylinderGeometry(m[2]*.8,m[2]*.8,1.2,12),new THREE.MeshLambertMaterial({color:u.o?0xb33b3b:0x3b6bd0}));cy.position.y=.6;grp.add(cy);}
-   const ring=new THREE.Mesh(new THREE.RingGeometry(m[2]*.95,m[2]*1.12,24),isHl?new THREE.MeshBasicMaterial({color:0xffffff}):m[3]?new THREE.MeshBasicMaterial({color:0xe9c46a}):teamMat[u.o]);ring.rotation.x=-Math.PI/2;ring.position.y=0.05;grp.add(ring);root.add(grp);}}
+   const ring=new THREE.Mesh(new THREE.RingGeometry(m[5]?.95:m[2]*.95,m[5]?1.12:m[2]*1.12,m[5]?48:24),isHl?new THREE.MeshBasicMaterial({color:0xffffff}):m[3]?new THREE.MeshBasicMaterial({color:0xe9c46a}):teamMat[u.o]);ring.rotation.x=-Math.PI/2;ring.position.y=0.05;if(m[5])ring.scale.set(m[5],m[6],1);grp.add(ring);root.add(grp);}}
  hqFlush(hqWant,hix,token);}
 function hqFlush(want,hix,token){const keys=Object.keys(want);const keep=new Set(keys);keys.forEach(k=>{hqUsed[k]=Date.now();});
  for(const k of keys){const [nn,...r]=k.split(':');const e=hix[nn][r.join(':')];hqAsk(k,e,g=>{if(cur!==token)return;for(const grp of want[k]){if(!grp.parent||!grp.userData.me)continue;grp.remove(grp.userData.me);grp.userData.me=null;grp.add(g.clone());}});}

@@ -6,16 +6,16 @@ module.exports=function install(g,owner){ if(!g._replay)(g._installs=g._installs
  const pick=()=>g.regimentPick&&g.regimentPick[owner],enh=()=>g.enhPick&&g.enhPick[owner];
  const gen=()=>g.live(owner).find(u=>u.general),tk=()=>g.round*10+g.turn;
  const mine=()=>g.units.filter(u=>u.owner===owner);
- const wh=(u,c,r)=>u.models.every(m=>c.models.some(mm=>Math.hypot(m.x-mm.x,m.y-mm.y)-m.r-mm.r<=r));
- const touching=(u,o)=>u.models.some(m=>require('../geom.js').objDist(o,m.x,m.y)-m.r<=0); // geometría real del objetivo (círculo o rectángulo)
+ const wh=(u,c,r)=>u.models.every(m=>c.models.some(mm=>G.gap(m,mm)<=r));
+ const touching=(u,o)=>u.models.some(m=>require('../geom.js').objGapM(o,m)<=0); // geometría real del objetivo (círculo o rectángulo)
  const vis=(a,b)=>!g.visible||g.visible(a,b);
- const inB=ms=>ms.every(m=>m.x>=m.r&&m.y>=m.r&&m.x<=g.W-m.r&&m.y<=g.H-m.r);
+ const inB=ms=>ms.every(m=>g.inBoard([m]));
  const nearT=(m,T,r)=>{const dx=Math.max(T.x0-m.x,0,m.x-T.x1),dy=Math.max(T.y0-m.y,0,m.y-T.y1);return Math.hypot(dx,dy)-m.r<=r;};
  const anyT=(u,r)=>(g.terrain||[]).some(T=>u.models.some(m=>nearT(m,T,r)));
  const allT=ms=>ms.every(m=>(g.terrain||[]).some(T=>nearT(m,T,3)));
  const heal=(u,n)=>{if(g.fx(u,'noHeal',{}).has)return;g.heal(u,n);};
  const reset=(u,needT,ag)=>{const f=g.live(1-owner);const old=u.models;for(let i=0;i<3000;i++){let p;if(needT&&g.terrain.length&&i%2===0){const T=g.terrain[Math.floor(g.rng.next()*g.terrain.length)];p={x:T.x0+(T.x1-T.x0)*g.rng.next(),y:T.y0+(T.y1-T.y0)*g.rng.next()};}else p=ag.deployPoint?ag.deployPoint(g,u,i):{x:g.rng.next()*g.W,y:g.rng.next()*g.H};
-  const ms=G.formation(old.length,u.r,p.x,p.y),t={models:ms};if(inB(ms)&&(!needT||allT(ms))&&f.every(e=>G.unitGap(t,e)>6)){u.models=ms;if(g.overlapAny(u,ms)){u.models=old;continue;}return true;}}u.models=old;return false;};
+  const ms=G.formation(old.length,u.shape||u.r,p.x,p.y),t={models:ms};if(inB(ms)&&(!needT||allT(ms))&&f.every(e=>G.unitGap(t,e)>6)){u.models=ms;if(g.overlapAny(u,ms)){u.models=old;continue;}return true;}}u.models=old;return false;};
  // Ley Lines — Once Per Turn, End of Any Turn, Effect: "Heal (1) each friendly unit that is within 3" of any terrain features."
  let llKey='';g.on('endTurn',()=>{if(llKey===tk())return;llKey=tk();for(const u of g.live(owner))if(anyT(u,3))heal(u,1);});
  // Strike and Fade — Once Per Turn, End of Any Turn, Declare: "Pick a friendly unit that used a FIGHT ability this turn and is within 3" of any terrain features, then roll a dice." Effect: "On a 2+, remove that unit from the battlefield and set it up again so that each model in the unit is within 3" of any terrain features and more than 6" from all enemy units."

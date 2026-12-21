@@ -1,4 +1,4 @@
-'use strict';
+'use strict';const G=require('../geom.js');
 // Texto literal — Blood Boil (Your Hero Phase): «Declare: Pick a visible enemy unit within 16" of this unit to be the target, then make a chanting roll of D6. Effect: On a 4+, inflict D3 mortal damage on the target.»
 // Texto literal — Blood Sacrifice (Your Hero Phase): «Declare: Pick a friendly unit within this unit's combat range to be the target. Effect: Roll a dice. On a 2+, inflict D3 mortal damage on the target and you gain 1 blood tithe point.»
 // Texto literal — Brass Stampede (Your Charge Phase): «Declare: If this unit charged this phase, pick an enemy unit within 1" of it to be the target, then roll a dice. Effect: On a 2+, inflict 1 mortal damage on the target.»
@@ -7,7 +7,7 @@
 module.exports=function install(g,owner){ if(!g._replay)(g._installs=g._installs||{})[owner]=install;
  g.tithe=g.tithe||[0,0];const A=g.abilities=g.abilities||[[],[]];
  const enh=()=>g.enhPick&&g.enhPick[owner],gen=()=>g.live(owner).find(u=>u.general);
- const wh=(u,c,r)=>u.models.every(m=>c.models.some(mm=>Math.hypot(m.x-mm.x,m.y-mm.y)-m.r-mm.r<=r));
+ const wh=(u,c,r)=>u.models.every(m=>c.models.some(mm=>G.gap(m,mm)<=r));
  const near16=()=>{const x=gen();return x?g.live(owner).filter(u=>(u===x||g.visible(x,u))&&wh(u,x,16)):[];};
  // Resanguination — Your Hero Phase, Declare: "Pick a visible friendly unit wholly within 16" of your general, then make a chanting roll of D6." Effect: "On a 3+, Heal (D3) that unit."
  if(enh()==='Resanguination')A[owner].push({name:'Resanguination',phase:'hero',who:'own',can:()=>!!gen()&&near16().length>0,run(ag){const l=near16();const t=ag.pickUnits?ag.pickUnits(g,owner,l,1,'Resanguination')[0]:l[0];if(g.rng.d6()>=3)g.heal(t,g.rng.d3());}});

@@ -7,7 +7,7 @@ module.exports=function install(g,owner){ if(!g._replay)(g._installs=g._installs
  const pick=()=>g.regimentPick&&g.regimentPick[owner],enh=()=>g.enhPick&&g.enhPick[owner];
  const gen=()=>g.live(owner).find(u=>u.general),tk=()=>g.round*10+g.turn;
  const mine=()=>g.units.filter(u=>u.owner===owner);
- const wh=(u,c,r)=>u.models.every(m=>c.models.some(mm=>Math.hypot(m.x-mm.x,m.y-mm.y)-m.r-mm.r<=r));
+ const wh=(u,c,r)=>u.models.every(m=>c.models.some(mm=>G.gap(m,mm)<=r));
  g.on('fought',(gg,{unit})=>{unit._fightT=tk();});g.on('modelSlain',(gg,{unit})=>{unit._slainT=tk();});
  // Tides of Death — Passive: "In each battle round, all friendly units have the Tides of Death passive ability that corresponds to the current battle round number. R1 LOW TIDE: Subtract 1 from hit rolls for shooting attacks that target this unit. R2 FLOOD TIDE: This unit can use a RUN ability and still use SHOOT and/or CHARGE abilities later in the turn. R3 HIGH TIDE: This unit has STRIKE-FIRST. R4 EBB TIDE: This unit can use a RETREAT ability and still use SHOOT and/or CHARGE abilities later in the turn."
  for(const u of mine()){g.addFx(u,{k:'hit_against',v:-1,until:'battle',cond:(cx)=>g.round===1&&cx.mode==='ranged'});

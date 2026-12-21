@@ -10,7 +10,7 @@ P.deckList=function(name){const f=FILES[name];return cards.filter(c=>c.file===f&
 const tk=g=>g.round*10+g.turn;
 const OBJ_R=2;
 const nearPt=(u,p,r)=>u.models.some(m=>Math.max(0,Math.hypot(m.x-p.x,m.y-p.y)-m.r)<=r);
-const contest=(g,u,o)=>u.models.some(m=>OD(o,m.x,m.y)-m.r<=0);
+const contest=(g,u,o)=>u.models.some(m=>G.objGapM(o,m)<=0);
 const whollyIn=(g,u,p)=>u.models.every(m=>g.cfg.territory(p)({x:m.x,y:m.y}));
 const anyIn=(g,u,p)=>u.models.some(m=>g.cfg.territory(p)({x:m.x,y:m.y}));
 // ---- seguimiento por turno ----
@@ -40,11 +40,11 @@ const whollyObj=(g,o,p)=>{const t=g.cfg.territory(p);if(o.x===undefined||!t({x:o
 const T={
  'WAR OF ATTRITION':(g,p)=>g.tt.destroyed[1-p].length>0&&g.tt.destroyed[1-p].length>g.tt.destroyed[p].length,
  'RAID':(g,p)=>g.live(p).some(u=>whollyIn(g,u,1-p)&&!g.inCombat(u)),
- 'TAKE THE FLANKS':(g,p)=>{const us=g.live(p);return us.some(u=>u.models.some(m=>m.x-m.r<=3))&&us.some(u=>u.models.some(m=>g.W-m.x-m.r<=3));},
+ 'TAKE THE FLANKS':(g,p)=>{const us=g.live(p);return us.some(u=>u.models.some(m=>m.x-G.ext(m)[0]<=3))&&us.some(u=>u.models.some(m=>g.W-m.x-G.ext(m)[0]<=3));},
  'TAKE WITHOUT WARNING':(g,p)=>g.objectives.some((o,i)=>o.ctrl===p&&g.tt.ctrl0[i]===1-p&&![...g.live(0),...g.live(1)].filter(u=>contest(g,u,o)).some(u=>g.tt.fought[u.owner].includes(u))),
- 'HOLD GROUND':(g,p)=>{const L=g.largeTerrain&&g.largeTerrain(p);if(!L)return g.terrain&&g.terrain.some(t=>t.large&&g.cfg.territory(p)({x:(t.x0+t.x1)/2,y:(t.y0+t.y1)/2}))?(()=>{const t=g.terrain.find(t=>t.large&&g.cfg.territory(p)({x:(t.x0+t.x1)/2,y:(t.y0+t.y1)/2}));const sc=[0,0];for(const u of g.live()){if(u.models.some(m=>{const dx=Math.max(t.x0-m.x,0,m.x-t.x1),dy=Math.max(t.y0-m.y,0,m.y-t.y1);return Math.hypot(dx,dy)-m.r<=3;}))sc[u.owner]+=g.ctlOf(u);}return sc[p]>sc[1-p];})():false;return false;},
+ 'HOLD GROUND':(g,p)=>{const L=g.largeTerrain&&g.largeTerrain(p);if(!L)return g.terrain&&g.terrain.some(t=>t.large&&g.cfg.territory(p)({x:(t.x0+t.x1)/2,y:(t.y0+t.y1)/2}))?(()=>{const t=g.terrain.find(t=>t.large&&g.cfg.territory(p)({x:(t.x0+t.x1)/2,y:(t.y0+t.y1)/2}));const sc=[0,0];for(const u of g.live()){if(u.models.some(m=>{return G.rectGapM(m,t)<=3;}))sc[u.owner]+=g.ctlOf(u);}return sc[p]>sc[1-p];})():false;return false;},
  'CUT OFF THE HEAD':(g,p)=>g.tt.slainGen[1-p]||(g.enemyGeneralDead&&g.enemyGeneralDead[p]&&g.tt.destroyed[1-p].length>0),
- 'RAZE':(g,p)=>g.live(p).some(u=>anyIn(g,u,1-p)&&u.models.some(m=>m.y-m.r<=3||g.H-m.y-m.r<=3)&&u.models.some(m=>g.cfg.territory(1-p)({x:m.x,y:m.y})&&(m.y-m.r<=3||g.H-m.y-m.r<=3))),
+ 'RAZE':(g,p)=>g.live(p).some(u=>anyIn(g,u,1-p)&&u.models.some(m=>m.y-G.ext(m)[1]<=3||g.H-m.y-G.ext(m)[1]<=3)&&u.models.some(m=>g.cfg.territory(1-p)({x:m.x,y:m.y})&&(m.y-G.ext(m)[1]<=3||g.H-m.y-G.ext(m)[1]<=3))),
  'ATTACK ON TWO FRONTS':(g,p)=>g.objectives.filter((o,i)=>o.ctrl===p&&g.tt.ctrl0[i]===1-p).length>=2,
  'DO NOT WAVER':(g,p)=>g.tt.fought[p].length>0&&g.tt.destroyed[p].length===0,
  'DIG TWO GRAVES':(g,p)=>g.tt.slainT[p]>0&&g.tt.slainT[1-p]>0,

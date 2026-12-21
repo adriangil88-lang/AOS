@@ -6,7 +6,7 @@ module.exports=function install(g,owner){ if(!g._replay)(g._installs=g._installs
  const pick=()=>g.regimentPick&&g.regimentPick[owner],enh=()=>g.enhPick&&g.enhPick[owner];
  const gen=()=>g.live(owner).find(u=>u.general),tk=()=>g.round*10+g.turn;
  const mine=()=>g.units.filter(u=>u.owner===owner);
- const wh=(u,c,r)=>u.models.every(m=>c.models.some(mm=>Math.hypot(m.x-mm.x,m.y-mm.y)-m.r-mm.r<=r));
+ const wh=(u,c,r)=>u.models.every(m=>c.models.some(mm=>G.gap(m,mm)<=r));
  const mv=(u)=>typeof u.mv==='number'?u.mv:(u.mv&&u.mv.add!==undefined?u.mv.add+3:0);
  // Facets of War — Once Per Battle Round, Start of Battle Round: "You must use this ability at the start of the battle round. Pick 1 FACET OF WAR ability. That FACET OF WAR ability can be used this battle round but the other two cannot." (Shining Company / Power of Hysh / Lightning Reactions)
  const FACETS=['Shining Company','Power of Hysh','Lightning Reactions'];
@@ -28,7 +28,7 @@ module.exports=function install(g,owner){ if(!g._replay)(g._installs=g._installs
  // Protection of Hysh — Your Hero Phase, Declare: "Pick a visible friendly unit wholly within 12" of your general to be the target, then make a casting roll of 2D6." Effect: "On a 7+, the target has WARD (5+) until the start of your next turn."
  if(enh()==='Protection of Hysh')A[owner].push({name:'Protection of Hysh',phase:'hero',who:'own',can:()=>!!gen(),run(ag){const x=gen();const l=g.live(owner).filter(u=>(u===x||g.visible(x,u))&&wh(u,x,12));const t=ag.pickUnits?ag.pickUnits(g,owner,l,1,'Protection of Hysh')[0]:l[0];if(g.cast(owner,x)>=7)g.addFx(t,{k:'ward',v:5,until:'nextturn'});}});
  // Waystone — Your Movement Phase: "Remove your general from the battlefield and set them up again anywhere on the battlefield more than 6" from all enemy units."
- if(enh()==='Waystone')A[owner].push({name:'Waystone',phase:'movement',who:'own',can:()=>!!gen(),run(ag){const x=gen(),foes=g.live(1-owner);for(let i=0;i<900;i++){const p=ag.deployPoint?ag.deployPoint(g,x,i):{x:1+(i*37)%28,y:1+((i*53)%20)};const tmp={models:G.formation(x.models.length,x.r,p.x,p.y)};if(tmp.models.every(m=>m.x>=m.r&&m.y>=m.r&&m.x<=g.W-m.r&&m.y<=g.H-m.r)&&foes.every(e=>G.unitGap(tmp,e)>6)&&!g.overlapAny(x,tmp.models)){x.models=tmp.models;return;}}}});
+ if(enh()==='Waystone')A[owner].push({name:'Waystone',phase:'movement',who:'own',can:()=>!!gen(),run(ag){const x=gen(),foes=g.live(1-owner);for(let i=0;i<900;i++){const p=ag.deployPoint?ag.deployPoint(g,x,i):{x:1+(i*37)%28,y:1+((i*53)%20)};const tmp={models:G.formation(x.models.length,x.shape||x.r,p.x,p.y)};if(tmp.models.every(m=>g.inBoard([m]))&&foes.every(e=>G.unitGap(tmp,e)>6)&&!g.overlapAny(x,tmp.models)){x.models=tmp.models;return;}}}});
  // Speed of Hysh — Your Hero Phase, Declare: "Pick a visible friendly unit wholly within 18" of your general, then make a casting roll of 2D6." Effect: "On a 5+, double the Move characteristic of that unit until the start of your next turn."
  if(enh()==='Speed of Hysh')A[owner].push({name:'Speed of Hysh',phase:'hero',who:'own',can:()=>!!gen(),run(ag){const x=gen();const l=g.live(owner).filter(u=>(u===x||g.visible(x,u))&&wh(u,x,18));const t=ag.pickUnits?ag.pickUnits(g,owner,l,1,'Speed of Hysh')[0]:l[0];if(g.cast(owner,x)>=5)g.addFx(t,{k:'move',v:()=>mv(t),until:'nextturn'});}});
  // Darkness of the Soul — Your Hero Phase, Declare: "Pick an enemy unit within 12" of this unit to be the target, then roll a dice." Effect: "On a 3+, subtract D6 from the control score of the target unit this turn."

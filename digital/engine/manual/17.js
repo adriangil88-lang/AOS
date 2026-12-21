@@ -7,7 +7,7 @@ module.exports=function install(g,owner){ if(!g._replay)(g._installs=g._installs
  const pick=()=>g.regimentPick&&g.regimentPick[owner],enh=()=>g.enhPick&&g.enhPick[owner];
  const gen=()=>g.live(owner).find(u=>u.general),tk=()=>g.round*10+g.turn;
  const mine=()=>g.units.filter(u=>u.owner===owner);
- const wh=(u,c,r)=>u.models.every(m=>c.models.some(mm=>Math.hypot(m.x-mm.x,m.y-mm.y)-m.r-mm.r<=r));
+ const wh=(u,c,r)=>u.models.every(m=>c.models.some(mm=>G.gap(m,mm)<=r));
  // Royal Imperative — Once Per Battle (Army), Any Combat Phase: "You can only use this ability in the third battle round. Effect: Pick 1 of the following effects to apply for the rest of the battle round: Into Them!: Friendly units have STRIKE-FIRST. Strike Sure: Friendly units' melee weapons have Crit (Mortal)."
  A[owner].push({name:'Royal Imperative',phase:'combat',who:'any',oncePerBattle:true,trait:true,can:()=>g.round===3,run(ag){const o=['Into Them!','Strike Sure'];const c=ag.choose?ag.choose(g,'Royal Imperative',o,{}):o[0];
   for(const u of mine()){if(c===o[0])g.addFx(u,{k:'sfirst',flag:true,until:'round'});else g.addFx(u,{k:'critMortal',flag:true,until:'round',cond:(cx)=>cx.w&&cx.w.k==='melee'});}}});

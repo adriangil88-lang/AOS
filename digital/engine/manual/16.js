@@ -29,7 +29,7 @@ module.exports=function install(g,owner){ if(!g._replay)(g._installs=g._installs
  // Amulet of Burning Hate — Once Per Battle, Any Combat Phase: "For the rest of the turn, your general's attacks score critical hits on unmodified hit rolls of 5+."
  if(enh()==='Amulet of Burning Hate')A[owner].push({name:'Amulet of Burning Hate',phase:'combat',who:'any',oncePerBattle:true,can:()=>!!gen(),run(){g.addFx(gen(),{k:'crit5',flag:true,until:'turn'});}});
  // Black-hearted Conqueror — Passive: "Add 3 to the control scores of friendly units while they are wholly within 6" of this unit. Add 3" to the range of this ability for each DPP this unit has."
- const wh=(u,c,r)=>u.models.every(m=>c.models.some(mm=>Math.hypot(m.x-mm.x,m.y-mm.y)-m.r-mm.r<=r));
+ const wh=(u,c,r)=>u.models.every(m=>c.models.some(mm=>G.gap(m,mm)<=r));
  for(const d of mine().filter(x=>x.name==='War Despot'))for(const u of mine())g.addFx(u,{k:'ctl',v:()=>!d.destroyed&&wh(u,d,6+3*dpp(d))?3:0,until:'battle'});
  // Daemonic Strength — Passive: "For each DPP this unit has: Add 1" to its Move characteristic. Add 1 to the Attacks characteristic of its weapons."
  for(const u of mine().filter(x=>x.name.startsWith('Dominator Engine'))){g.addFx(u,{k:'move',v:()=>dpp(u),until:'battle'});g.addFx(u,{k:'atk',v:()=>dpp(u),until:'battle'});}

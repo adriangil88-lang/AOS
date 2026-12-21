@@ -6,8 +6,8 @@ module.exports=function install(g,owner){ if(!g._replay)(g._installs=g._installs
  const pick=()=>g.regimentPick&&g.regimentPick[owner],enh=()=>g.enhPick&&g.enhPick[owner];
  const gen=()=>g.live(owner).find(u=>u.general),tk=()=>g.round*10+g.turn;
  const mine=()=>g.units.filter(u=>u.owner===owner);
- const wh=(u,c,r)=>u.models.every(m=>c.models.some(mm=>Math.hypot(m.x-mm.x,m.y-mm.y)-m.r-mm.r<=r));
- const touching=(u,o)=>u.models.some(m=>require('../geom.js').objDist(o,m.x,m.y)-m.r<=0); // geometría real del objetivo (círculo o rectángulo)
+ const wh=(u,c,r)=>u.models.every(m=>c.models.some(mm=>G.gap(m,mm)<=r));
+ const touching=(u,o)=>u.models.some(m=>require('../geom.js').objGapM(o,m)<=0); // geometría real del objetivo (círculo o rectángulo)
  // Bullstomper — Note: "Your general has the HERO keyword (in addition to the MONSTER keyword) but does not have the REINFORCEMENTS keyword or icon."
  {const x=mine().find(u=>u.general);if(x){if(!x.kw.includes('HERO'))x.kw=x.kw.concat('HERO');x.kw=x.kw.filter(k=>k!=='REINFORCEMENTS');x.reinf=false;}}
  // Bellowing Roar — Any Combat Phase, Declare: "Pick a friendly unit to use this ability, pick an enemy unit in combat with it to be the target, then roll a dice." Effect: "On a 2+, subtract 1 from hit rolls for attacks made by the target unit this phase."

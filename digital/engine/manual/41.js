@@ -8,9 +8,9 @@ module.exports=function install(g,owner){ if(!g._replay)(g._installs=g._installs
  const gen=()=>g.live(owner).find(u=>u.general),tk=()=>g.round*10+g.turn;
  const mine=()=>g.units.filter(u=>u.owner===owner);
  const vis=(a,b)=>!g.visible||g.visible(a,b);
- const inB=ms=>ms.every(m=>m.x>=m.r&&m.y>=m.r&&m.x<=g.W-m.r&&m.y<=g.H-m.r);
+ const inB=ms=>ms.every(m=>g.inBoard([m]));
  const clear=(u,ms,d)=>{const t={models:ms};return g.live(1-owner).every(e=>G.unitGap(t,e)>d)&&!g.overlapAny(u,ms);};
- const spot=(u,n,d,terr,tag)=>{const ag=g.agents[owner];for(let i=0;i<3000;i++){const p=ag.deployPoint?ag.deployPoint(g,u,i):{x:g.rng.next()*g.W,y:g.rng.next()*g.H};const ms=G.formation(n,u.r,p.x,p.y);
+ const spot=(u,n,d,terr,tag)=>{const ag=g.agents[owner];for(let i=0;i<3000;i++){const p=ag.deployPoint?ag.deployPoint(g,u,i):{x:g.rng.next()*g.W,y:g.rng.next()*g.H};const ms=G.formation(n,u.shape||u.r,p.x,p.y);
   if(inB(ms)&&clear(u,ms,d)&&(!terr||ms.every(m=>g.inTerritory(m,owner))))return p;}return null;};
  // The Hunger — Passive: "Each time a friendly VAMPIRE unit uses a FIGHT ability, after all of its attacks have been resolved, Heal (X) that VAMPIRE unit where X is the number of damage points allocated by those attacks."
  g.on('afterFight',(gg,{unit,dealt})=>{if(unit.owner!==owner||!unit.kw.includes('VAMPIRE')||unit.destroyed||!dealt)return;if(g.fx(unit,'noHeal',{}).has)return;g.heal(unit,dealt);});

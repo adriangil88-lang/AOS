@@ -6,7 +6,7 @@ module.exports=function install(g,owner){ if(!g._replay)(g._installs=g._installs
  const pick=()=>g.regimentPick&&g.regimentPick[owner],enh=()=>g.enhPick&&g.enhPick[owner];
  const gen=()=>g.live(owner).find(u=>u.general),tk=()=>g.round*10+g.turn;
  const mine=()=>g.units.filter(u=>u.owner===owner),foes=()=>g.units.filter(u=>u.owner!==owner);
- const wh=(u,c,r)=>u.models.every(m=>c.models.some(mm=>Math.hypot(m.x-mm.x,m.y-mm.y)-m.r-mm.r<=r));
+ const wh=(u,c,r)=>u.models.every(m=>c.models.some(mm=>G.gap(m,mm)<=r));
  let ruckusUsed=false;
  // Mighty Destroyers — Once Per Turn (Army), Any Hero Phase, Declare: "Pick a friendly unit that was not set up this turn to be the target." Effect: "The target can move up to 3". It can move into combat. If it was in combat at the start of the move, it must end that move in combat."
  // A Proper Ruckus — Once Per Battle, Reaction: You declared the 'Mighty Destroyers' ability. Effect: "All friendly units on the battlefield that were not set up this turn are the targets of that ability instead."
@@ -17,7 +17,7 @@ module.exports=function install(g,owner){ if(!g._replay)(g._installs=g._installs
   const u=ag.pickUnits?ag.pickUnits(g,owner,l,1,'Mighty Destroyers')[0]:l[0];md(ag,u);}});
  // 'Ere We Go! — Setup / Your Movement Phase: "Your Brutes are not set up during the deployment phase. Instead, from the third battle round onwards, they can use the following ability: 'ERE WE GO! - Your Movement Phase. Effect: Set up this unit anywhere on the battlefield more than 6" from all enemy units."
  const br=mine().filter(u=>u.name==='Brutes');for(const u of br)u.reserve=true;
- A[owner].push({name:"'Ere We Go!",phase:'movement',who:'own',trait:true,can:()=>g.round>=3&&br.some(u=>u.reserve&&!u.destroyed),run(ag){for(const u of br.filter(x=>x.reserve&&!x.destroyed)){const f=g.live(1-owner);for(let i=0;i<900;i++){const p=ag.deployPoint?ag.deployPoint(g,u,i):{x:1+(i*37)%28,y:1+((i*53)%20)};const ms=G.formation(u.n0,u.r,p.x,p.y),tmp={models:ms};if(ms.every(m=>m.x>=m.r&&m.y>=m.r&&m.x<=g.W-m.r&&m.y<=g.H-m.r)&&f.every(e=>G.unitGap(tmp,e)>6)&&!g.overlapAny(u,ms)){g.place(u,p.x,p.y);u.reserve=false;if(!g.units.includes(u))g.units.push(u);break;}}}}});
+ A[owner].push({name:"'Ere We Go!",phase:'movement',who:'own',trait:true,can:()=>g.round>=3&&br.some(u=>u.reserve&&!u.destroyed),run(ag){for(const u of br.filter(x=>x.reserve&&!x.destroyed)){const f=g.live(1-owner);for(let i=0;i<900;i++){const p=ag.deployPoint?ag.deployPoint(g,u,i):{x:1+(i*37)%28,y:1+((i*53)%20)};const ms=G.formation(u.n0,u.shape||u.r,p.x,p.y),tmp={models:ms};if(ms.every(m=>g.inBoard([m]))&&f.every(e=>G.unitGap(tmp,e)>6)&&!g.overlapAny(u,ms)){g.place(u,p.x,p.y);u.reserve=false;if(!g.units.includes(u))g.units.push(u);break;}}}}});
  // Natural Disaster — Passive: "If you make an unmodified charge roll of 8+ for a friendly unit, add 1 to the Attacks characteristic of that unit's melee weapons for the rest of the turn."
  if(pick()==='Natural Disaster')g.on('chargeRoll',(gg,{unit,raw})=>{if(unit.owner===owner&&raw>=8)g.addFx(unit,{k:'atk',v:1,until:'turn',cond:(cx)=>cx.w&&cx.w.k==='melee'});});
  // Amberbone Whetstone — Passive: "The Rend characteristic of your general's melee weapons is 2."
@@ -31,7 +31,7 @@ module.exports=function install(g,owner){ if(!g._replay)(g._installs=g._installs
  // Get Stuck In, Ladz! — Your Hero Phase, Declare: "Pick a friendly unit wholly within 12" of this unit to be the target." Effect: "Roll a dice. On a 2+, add 1 to the Attacks characteristic of the target's melee weapons until the start of your next turn."
  g.unitAbilities['Megaboss:Get Stuck In, Ladz!']={phase:'hero',run(ag,u){const l=g.live(owner).filter(t=>wh(t,u,12));if(!l.length)return;const t=ag.pickUnits?ag.pickUnits(g,owner,l,1,'Get Stuck In, Ladz!')[0]:l[0];if(g.rng.d6()>=2)g.addFx(t,{k:'atk',v:1,until:'nextturn',cond:(cx)=>cx.w&&cx.w.k==='melee'});}};
  // Shield Bash — Any Combat Phase, Declare: "Pick an enemy unit within 1" of this unit to be the target." Effect: "Make a shield bash roll of D6 for each model in this unit that is within 3" of the target. For each 6, inflict 1 mortal damage on the target."
- g.unitAbilities['Ardboyz:Shield Bash']={phase:'combat',who:'any',run(ag,u){const l=g.live(1-owner).filter(t=>G.unitGap(u,t)<=1);if(!l.length)return;const t=ag.pickTarget?ag.pickTarget(g,u,l,'Shield Bash'):l[0];let k=0;for(const m of u.models)if(t.models.some(tm=>Math.max(0,Math.hypot(m.x-tm.x,m.y-tm.y)-m.r-tm.r)<=3)&&g.rng.d6()===6)k++;if(k)g.mortal(t,k,u);}};
+ g.unitAbilities['Ardboyz:Shield Bash']={phase:'combat',who:'any',run(ag,u){const l=g.live(1-owner).filter(t=>G.unitGap(u,t)<=1);if(!l.length)return;const t=ag.pickTarget?ag.pickTarget(g,u,l,'Shield Bash'):l[0];let k=0;for(const m of u.models)if(t.models.some(tm=>G.gap(m,tm)<=3)&&g.rng.d6()===6)k++;if(k)g.mortal(t,k,u);}};
  // Unleashed Rage — Passive: "This unit has STRIKE-FIRST if it charged in the same turn."
  for(const u of mine().filter(x=>x.name==='Brute Ragerz'))g.addFx(u,{k:'sfirst',flag:true,until:'battle',cond:()=>u.chargedTurn===tk()});
  // You Messin'? — Passive: "Enemy units with a Health characteristic of 1 or 2 cannot contest objectives while they are in combat with this unit."

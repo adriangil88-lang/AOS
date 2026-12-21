@@ -6,7 +6,7 @@ module.exports=function install(g,owner){ if(!g._replay)(g._installs=g._installs
  const pick=()=>g.regimentPick&&g.regimentPick[owner],enh=()=>g.enhPick&&g.enhPick[owner];
  const gen=()=>g.live(owner).find(u=>u.general),tk=()=>g.round*10+g.turn;
  const mine=()=>g.units.filter(u=>u.owner===owner),foes=()=>g.units.filter(u=>u.owner!==owner);
- const wh=(u,c,r)=>u.models.every(m=>c.models.some(mm=>Math.hypot(m.x-mm.x,m.y-mm.y)-m.r-mm.r<=r));
+ const wh=(u,c,r)=>u.models.every(m=>c.models.some(mm=>G.gap(m,mm)<=r));
  // Kruleboyz Waaagh! — Once Per Battle, Any Combat Phase, Declare: "Pick your general to use this ability, then pick another friendly unit wholly within 12" of them to be the target." Effect: "Your general and the target have STRIKE-FIRST this phase."
  A[owner].push({name:'Kruleboyz Waaagh!',phase:'combat',who:'any',trait:true,oncePerBattle:true,can:()=>!!gen()&&kw().length>0,run(ag){const l=kw();const t=ag.pickUnits?ag.pickUnits(g,owner,l,1,'Kruleboyz Waaagh!')[0]:l[0];for(const u of [gen(),t])g.addFx(u,{k:'sfirst',flag:true,until:'phase'});}});
  function kw(){const x=gen();return x?g.live(owner).filter(u=>u!==x&&wh(u,x,12)):[];}

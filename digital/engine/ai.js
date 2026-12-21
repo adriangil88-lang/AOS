@@ -32,7 +32,7 @@ const cent=(g,u)=>g.centroid(u);
 function unitF(g,me,u){ // features de una unidad (propia o enemiga) vista desde el jugador me
  const c=cent(g,u);const own=u.owner===me;const mine=g.live(me),foes=g.live(1-me);
  const near=(own?foes:mine).reduce((m,e)=>Math.min(m,G.unitGap(u,e)),30);
- const onObj=g.objectives.some(o=>u.models.some(m=>OD(o,m.x,m.y)-m.r<=0));
+ const onObj=g.objectives.some(o=>u.models.some(m=>G.objGapM(o,m)<=0));
  return [1,clamp(near/24),u.models.length/Math.max(1,u.n0),clamp(u.dmg/Math.max(1,u.hp)),u.kw.includes('HERO')?1:0,u.general?1:0,onObj?1:0,g.inCombat(u)?1:0,clamp(u.models.length/10),g.round/4];}
 function ctxF(g,me,extra){const vd=g.vp[me]-g.vp[1-me];return [1,g.round/4,clamp(vd/10),clamp(g.live(me).length/6),clamp(g.live(1-me).length/6),g.isUnderdog&&g.isUnderdog(me)?1:0,extra||0,0,0,0];}
 function hash(s){let h=0;for(const ch of String(s))h=(h*31+ch.charCodeAt(0))>>>0;return h;}
@@ -50,7 +50,7 @@ function makeAgent(brain,base,me){
  A.choose=(g,name,list,ctx)=>{if(!list.length)return null;const opts=list.map(it=>itemF(g,me,it));const i=sel('cho:'+String(name).slice(0,24),opts);return list[i];};
  A.pickUnits=(g,o,list,n,name)=>{const out=[];let l=g.pickable(list,o).slice();for(let k=0;k<Math.max(1,n)&&l.length;k++){const i=sel('pu:'+String(name||'').slice(0,24),l.map(u=>unitF(g,me,u)));out.push(l[i]);l.splice(i,1);}return out;};
  A.pickCasualty=(g,u,reason)=>{const n=u.models.length;if(n<=1||n>40)return 'auto';const c=g.centroid(u),auto=g.autoCasualty(u);const foes=g.live(1-me);
-  const opts=u.models.map((m,i)=>{const t=u.models.slice();t.splice(i,1);const coh=n>2?(G.coherent({models:t,coh:u.coh})?1:0):1;const ne=foes.reduce((a,e)=>e.models.reduce((b,x)=>Math.min(b,Math.max(0,G.dist(m,x)-m.r-x.r)),a),30);const onObj=g.objectives.some(o=>OD(o,m.x,m.y)-m.r<=0)?1:0;
+  const opts=u.models.map((m,i)=>{const t=u.models.slice();t.splice(i,1);const coh=n>2?(G.coherent({models:t,coh:u.coh})?1:0):1;const ne=foes.reduce((a,e)=>e.models.reduce((b,x)=>Math.min(b,G.gap(m,x)),a),30);const onObj=g.objectives.some(o=>G.objGapM(o,m)<=0)?1:0;
    return [1,clamp(G.dist(m,c)/6),clamp(ne/12),onObj,m.role?1:0,coh,reason==='coherencia'?1:0,n/Math.max(1,u.n0),0,0,i===auto?1:0];});
   return sel('cas',opts);};
  // colocación de reliquias / icono: el agente genera candidatos legales y elige uno por autoaprendizaje (features: cercanía a objetivos, profundidad en su territorio, distancia al enemigo, centralidad)

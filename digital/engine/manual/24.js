@@ -6,7 +6,7 @@ module.exports=function install(g,owner){ if(!g._replay)(g._installs=g._installs
  const pick=()=>g.regimentPick&&g.regimentPick[owner],enh=()=>g.enhPick&&g.enhPick[owner];
  const gen=()=>g.live(owner).find(u=>u.general),tk=()=>g.round*10+g.turn;
  const mine=()=>g.units.filter(u=>u.owner===owner),foes=()=>g.units.filter(u=>u.owner!==owner);
- const wh=(u,c,r)=>u.models.every(m=>c.models.some(mm=>Math.hypot(m.x-mm.x,m.y-mm.y)-m.r-mm.r<=r));
+ const wh=(u,c,r)=>u.models.every(m=>c.models.some(mm=>G.gap(m,mm)<=r));
  const near=(u,T,r)=>u.models.some(m=>{const dx=Math.max(T.x0-m.x,0,m.x-T.x1),dy=Math.max(T.y0-m.y,0,m.y-T.y1);return Math.hypot(dx,dy)-m.r<=r;});
  const cyc=(n)=>g.cycle[owner]===n;
  // Cycle of Corruption — Start of battle round: "If it is the first battle round, roll a dice to determine which CYCLE ability can be used this battle round (1-4; if you roll a 5 or 6, roll again). If it is not the first battle round, the next CYCLE ability in the sequence (1→2→3→4→1) is used this battle round instead of any previous CYCLE abilities."

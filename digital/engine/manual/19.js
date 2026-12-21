@@ -6,13 +6,13 @@ module.exports=function install(g,owner){ if(!g._replay)(g._installs=g._installs
  const pick=()=>g.regimentPick&&g.regimentPick[owner],enh=()=>g.enhPick&&g.enhPick[owner];
  const gen=()=>g.live(owner).find(u=>u.general),tk=()=>g.round*10+g.turn;
  const mine=()=>g.units.filter(u=>u.owner===owner);
- const wh=(u,c,r)=>u.models.every(m=>c.models.some(mm=>Math.hypot(m.x-mm.x,m.y-mm.y)-m.r-mm.r<=r));
+ const wh=(u,c,r)=>u.models.every(m=>c.models.some(mm=>G.gap(m,mm)<=r));
  const gunhaulers=()=>g.live(owner).filter(u=>u.name==='Grundstok Gunhauler');
  // Gunhauler Escort — Passive: "Subtract 1 from hit rolls for attacks that target friendly KHARADRON OVERLORDS INFANTRY units while they are wholly within 6" of a friendly Grundstok Gunhauler."
  for(const u of mine().filter(x=>x.kw.includes('INFANTRY')))g.addFx(u,{k:'hit_against',v:-1,until:'battle',cond:()=>gunhaulers().some(h=>wh(u,h,6))});
  // Rapid Relocation — Once Per Battle (Army), Your Movement Phase, Declare: "Pick a friendly unit with FLY to be the target." Effect: "Remove the target from the battlefield and set it up again anywhere on the battlefield more than 6" from all enemy units. The target cannot use CHARGE abilities this turn."
  if(pick()==='Rapid Relocation')A[owner].push({name:'Rapid Relocation',phase:'movement',who:'own',oncePerBattle:true,can:()=>g.live(owner).some(u=>u.kw.includes('FLY')),
-  run(ag){const l=g.live(owner).filter(u=>u.kw.includes('FLY'));const u=ag.pickUnits?ag.pickUnits(g,owner,l,1,'Rapid Relocation')[0]:l[0];const foes=g.live(1-owner);for(let i=0;i<900;i++){const p=ag.deployPoint?ag.deployPoint(g,u,i):{x:1+(i*37)%28,y:1+((i*53)%20)};const tmp={models:G.formation(u.models.length,u.r,p.x,p.y)};if(tmp.models.every(m=>m.x>=m.r&&m.y>=m.r&&m.x<=g.W-m.r&&m.y<=g.H-m.r)&&foes.every(e=>G.unitGap(tmp,e)>6)&&!g.overlapAny(u,tmp.models)){u.models=tmp.models;g.addFx(u,{k:'noCharge',flag:true,until:'turn'});return;}}}});
+  run(ag){const l=g.live(owner).filter(u=>u.kw.includes('FLY'));const u=ag.pickUnits?ag.pickUnits(g,owner,l,1,'Rapid Relocation')[0]:l[0];const foes=g.live(1-owner);for(let i=0;i<900;i++){const p=ag.deployPoint?ag.deployPoint(g,u,i):{x:1+(i*37)%28,y:1+((i*53)%20)};const tmp={models:G.formation(u.models.length,u.shape||u.r,p.x,p.y)};if(tmp.models.every(m=>g.inBoard([m]))&&foes.every(e=>G.unitGap(tmp,e)>6)&&!g.overlapAny(u,tmp.models)){u.models=tmp.models;g.addFx(u,{k:'noCharge',flag:true,until:'turn'});return;}}}});
  // Propeller Downdraught — Passive: "Subtract 1 from charge rolls for enemy units while they are within 9" of a friendly Grundstok Gunhauler."
  if(pick()==='Propeller Downdraught'){const pd=(e)=>g.addFx(e,{k:'charge',v:-1,until:'battle',cond:()=>gunhaulers().some(h=>G.unitGap(e,h)<=9)});for(const e of g.units.filter(x=>x.owner!==owner))pd(e);g.on('reinforced',(gg,{unit})=>{if(unit.owner!==owner)pd(unit);});}
  // Emergency Fuel Injection Pods — Once Per Battle (Army), Any Combat Phase: "Your general has STRIKE-FIRST for the rest of the turn."

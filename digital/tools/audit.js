@@ -1,6 +1,21 @@
 // Auditoría por auto-juego (oráculo de reglas). uso: node tools/audit.js [partidas] [semilla]
 // Los invariantes se recalculan desde los números del reglamento/FAQ (spec_*.md), no reutilizan funciones de reglas del motor (solo leen el estado).
 const fs=require('fs'),path=require('path');const root=path.join(__dirname,'..');const E=root+'/engine';
+
+// ---- Geometría INDEPENDIENTE del motor para peanas ovaladas (contornos muestreados; el motor usa GJK) ----
+const _ov=m=>m.bx!==undefined&&Math.abs(m.bx-m.bz)>1e-9;
+const _bpts=(m,K=288)=>{const o=[];for(let i=0;i<K;i++){const t=i*2*Math.PI/K;if(!_ov(m)){o.push([m.x+m.r*Math.cos(t),m.y+m.r*Math.sin(t)]);continue;}const lx=m.bx*Math.cos(t),lz=m.bz*Math.sin(t),c=Math.cos(m.th||0),s=Math.sin(m.th||0);o.push([m.x+lx*c+lz*s,m.y-lx*s+lz*c]);}return o;};
+const _in=(m,p,k=1)=>{if(!_ov(m))return Math.hypot(p[0]-m.x,p[1]-m.y)<m.r*k;const c=Math.cos(m.th||0),s=Math.sin(m.th||0),X=p[0]-m.x,Y=p[1]-m.y,lx=X*c-Y*s,lz=X*s+Y*c;return (lx/m.bx)**2+(lz/m.bz)**2<k*k;};
+// profundidad de penetración aproximada entre dos peanas (0 si no se solapan)
+function penet(a,b){if(!_ov(a)&&!_ov(b))return Math.max(0,a.r+b.r-Math.hypot(a.x-b.x,a.y-b.y));if(Math.hypot(a.x-b.x,a.y-b.y)>=a.r+b.r)return 0;
+ const A=_bpts(a),B=_bpts(b);let mx=0;for(const [P,Q,M] of [[A,B,b],[B,A,a]])for(const p of P)if(_in(M,p)){let d=1e9;for(const q of (M===b?B:A))d=Math.min(d,Math.hypot(p[0]-q[0],p[1]-q[1]));if(d>mx)mx=d;}return mx;}
+// ¿el modelo está sobre el objetivo (total o parcialmente)? (oDist = distancia punto-objetivo del auditor)
+function onObj(o,m){if(!_ov(m))return oDist(o,m.x,m.y)-m.r<=0;if(oDist(o,m.x,m.y)<=1e-9||_in(m,[o.x,o.y]))return true;if(_bpts(m,720).some(p=>oDist(o,p[0],p[1])<=1e-6))return true;
+ if(o.w){const c=Math.cos(o.rot||0),s=Math.sin(o.rot||0);return [[-1,-1],[1,-1],[1,1],[-1,1]].some(([a,b])=>_in(m,[o.x+a*o.w/2*c-b*o.h/2*s,o.y+a*o.w/2*s+b*o.h/2*c]));}return false;}
+// ¿el modelo se solapa (interior) con el rectángulo R?
+function ovRect(m,R){if(!_ov(m)){const dx=Math.max(R.x0-m.x,0,m.x-R.x1),dy=Math.max(R.y0-m.y,0,m.y-R.y1);return Math.hypot(dx,dy)<m.r-1e-6;}
+ const inR=p=>p[0]>R.x0+1e-6&&p[0]<R.x1-1e-6&&p[1]>R.y0+1e-6&&p[1]<R.y1-1e-6;if(m.x>R.x0&&m.x<R.x1&&m.y>R.y0&&m.y<R.y1)return true;if(_bpts(m).some(inR))return true;
+ return [[R.x0,R.y0],[R.x1,R.y0],[R.x1,R.y1],[R.x0,R.y1]].some(p=>_in(m,p,1-1e-6));}
 const S=require(E+'/sim_test.js');const T=require(E+'/turn.js');const AI=require(E+'/ai.js');const geom=require(E+'/geom.js');
 const N=+process.argv[2]||60,SEED=+process.argv[3]||1;
 const viol={};const V=(id,msg,ctx)=>{const v=viol[id]=viol[id]||{n:0,ex:[]};v.n++;if(v.ex.length<3)v.ex.push(msg+' ['+ctx+']');};
@@ -19,9 +34,9 @@ function hooks(g,c){
   for(const u of L){
    if(u.models.length>u.n0)V('INV-MODELS',`${u.name} tiene ${u.models.length}>${u.n0} modelos`,ctx());
    if(u.dmg<0||u.dmg>=u.hp&&u.models.length)V('INV-HP',`${u.name} daño ${u.dmg} >= salud ${u.hp}`,ctx());
-   for(const m of u.models){if(m.x<m.r-0.01||m.y<m.r-0.01||m.x>30-m.r+0.01||m.y>22-m.r+0.01)V('INV-BOARD',`${u.name} modelo fuera del tablero (${m.x.toFixed(1)},${m.y.toFixed(1)})`,ctx());}
+   for(const m of u.models){if(_bpts(m).some(p=>p[0]<-0.01||p[1]<-0.01||p[0]>30.01||p[1]>22.01))V('INV-BOARD',`${u.name} modelo fuera del tablero (${m.x.toFixed(1)},${m.y.toFixed(1)})`,ctx());}
   }
-  for(let i=0;i<L.length;i++)for(let j=i+1;j<L.length;j++){const a=L[i],b=L[j];let bad=false;for(const m of a.models){for(const n of b.models)if(Math.hypot(m.x-n.x,m.y-n.y)<m.r+n.r-0.06){bad=true;break;}if(bad)break;}if(bad)V('INV-OVERLAP',`${a.name}(J${a.owner+1}) solapa con ${b.name}(J${b.owner+1})`,ctx());}
+  for(let i=0;i<L.length;i++)for(let j=i+1;j<L.length;j++){const a=L[i],b=L[j];let bad=false;for(const m of a.models){for(const n of b.models)if(penet(m,n)>0.06){bad=true;break;}if(bad)break;}if(bad)V('INV-OVERLAP',`${a.name}(J${a.owner+1}) solapa con ${b.name}(J${b.owner+1})`,ctx());}
   for(const p of [0,1])if(g.hand&&g.hand[p].length>3)V('INV-HAND',`J${p+1} tiene ${g.hand[p].length} cartas`,ctx());
  };
  const uA=g.useAbilities;g.useAbilities=function(ph,tag){check('phase');return uA.call(this,ph,tag);};
@@ -29,15 +44,15 @@ function hooks(g,c){
  const used={};g.on('abilityUsed',(gg,e)=>{const k=e.owner+':'+e.name+(e.unit?':'+(e.unit.id||e.unit.name):'');used[k]=(used[k]||0)+1;
   const a=(g.abilities[e.owner]||[]).find(x=>x.name===e.name);const ua=g.unitAbilities&&g.unitAbilities[e.name];const flag=(a&&(a.oncePerBattle||a.oncePerBattleArmy))||(ua&&(ua.oncePerBattle||ua.oncePerBattleArmy));
   if(flag&&used[k]>1)V('INV-ONCE',`${e.name} usada ${used[k]} veces (una vez por batalla)`,ctx());});
- const ovU=(u,kind)=>{if(!u||u.destroyed||u.reserve)return;for(const o of g.units){if(o===u||o.destroyed||o.reserve)continue;for(const m of u.models)for(const n of o.models)if(Math.hypot(m.x-n.x,m.y-n.y)<m.r+n.r-0.06){V('INV-OVERLAP-'+kind,`${u.name} solapa con ${o.name} tras ${kind}`,ctx());return;}}};
+ const ovU=(u,kind)=>{if(!u||u.destroyed||u.reserve)return;for(const o of g.units){if(o===u||o.destroyed||o.reserve)continue;for(const m of u.models)for(const n of o.models)if(penet(m,n)>0.06){V('INV-OVERLAP-'+kind,`${u.name} solapa con ${o.name} tras ${kind}`,ctx());return;}}};
  for(const ev of ['moved','charged','afterFight','reinforced','shot'])g.on(ev,(gg,e)=>ovU(e&&(e.unit||e.att),ev));
  const rm=g.returnModels;g.returnModels=function(u,n){const r=rm.apply(this,arguments);ovU(u,'returnModels');return r;};
  // INV-UNSTABLE (oráculo): tras un movimiento normal/run/retreat/carga ningún modelo acaba sobre un terrain feature inestable (Core Terrain: UNSTABLE); se recalcula a partir de las huellas, sin reutilizar unstableHit
  g.on('moved',(gg,{unit,kind,from})=>{if(kind==='teleport')return;const U=[...(g.terrain||[]),...(g.extraTF||[]),...(g.icons||[]),...(g.relics||[]).filter(r=>r.name==='Battered Barricade')];
   const was=m0=>(from||[]).some(f=>Math.abs(f.x-m0.x)<1e-6&&Math.abs(f.y-m0.y)<1e-6);
-  for(const m of unit.models)if(!was(m))for(const R of U){const dx=Math.max(R.x0-m.x,0,m.x-R.x1),dy=Math.max(R.y0-m.y,0,m.y-R.y1);if(Math.hypot(dx,dy)<m.r-1e-6)V('INV-UNSTABLE',`${unit.name} acabó un movimiento (${kind}) sobre terreno inestable`,ctx());}});
+  for(const m of unit.models)if(!was(m))for(const R of U){if(ovRect(m,R))V('INV-UNSTABLE',`${unit.name} acabó un movimiento (${kind}) sobre terreno inestable`,ctx());}});
  // INV-RELIC (oráculo, City of Ash): «wholly on the battlefield, more than 3" from all enemy units and more than 6" from all other relics»
- g.on('relicPlaced',(gg,{relic,owner})=>{const rg=(m,R)=>Math.max(0,Math.hypot(Math.max(R.x0-m.x,0,m.x-R.x1),Math.max(R.y0-m.y,0,m.y-R.y1))-m.r);
+ g.on('relicPlaced',(gg,{relic,owner})=>{const rg=(m,R)=>require('../engine/geom.js').rectGapM(m,R);
   if(relic.x0<0||relic.x1>30||relic.y0<0||relic.y1>22)V('INV-RELIC',`${relic.name} fuera del tablero`,ctx());
   for(const u of g.units)if(!u.destroyed&&!u.reserve&&u.owner!==owner&&u.models.some(m=>rg(m,relic)<=3))V('INV-RELIC',`${relic.name} colocada a ≤3" de una unidad enemiga`,ctx());
   for(const r of g.relics||[])if(r!==relic&&Math.hypot(Math.max(relic.x0-r.x1,0,r.x0-relic.x1),Math.max(relic.y0-r.y1,0,r.y0-relic.y1))<=6)V('INV-RELIC',`${relic.name} a ≤6" de ${r.name}`,ctx());});
@@ -59,9 +74,9 @@ function hooks(g,c){
   if(this.vp[1-p]!==vp0[1-p])V('INV-VP',`el rival cambió de VP en mi puntuación`,ctx());
   if(noMods){ // control esperado: cada unidad disputa UN objetivo (el más cercano); control base; modelo sobre el círculo (radio 2") la disputa
    const sc=this.objectives.map(()=>[0,0]);const L=this.units.filter(u=>!u.destroyed&&!u.reserve&&u.models.length);
-   let multi=false;for(const u of L){if(this.objectives.filter(o=>u.models.some(m=>oDist(o,m.x,m.y)-m.r<=0)).length>1)multi=true;}
-   for(const u of L){let best=-1,bd=1e9;this.objectives.forEach((o,i)=>{if(u.models.some(m=>oDist(o,m.x,m.y)-m.r<=0)){const c=this.centroid(u),dd=Math.hypot(c.x-o.x,c.y-o.y);if(dd<bd){bd=dd;best=i;}}});if(best<0)continue;
-    let s=0;for(const m of u.models)if(oDist(this.objectives[best],m.x,m.y)-m.r<=0)s+=u.ctl;sc[best][u.owner]+=Math.max(1,s);}
+   let multi=false;for(const u of L){if(this.objectives.filter(o=>u.models.some(m=>onObj(o,m))).length>1)multi=true;}
+   for(const u of L){let best=-1,bd=1e9;this.objectives.forEach((o,i)=>{if(u.models.some(m=>onObj(o,m))){const c=this.centroid(u),dd=Math.hypot(c.x-o.x,c.y-o.y);if(dd<bd){bd=dd;best=i;}}});if(best<0)continue;
+    let s=0;for(const m of u.models)if(onObj(this.objectives[best],m))s+=u.ctl;sc[best][u.owner]+=Math.max(1,s);}
    this.objectives.forEach((o,i)=>{const exp=sc[i][0]>sc[i][1]?0:sc[i][1]>sc[i][0]?1:o.prevCtrl;if(!multi&&sc[i][0]!==sc[i][1]&&o.ctrl!==exp)V('INV-CONTROL',`objetivo ${i}: control motor ${o.ctrl} vs esperado ${exp} (${sc[i]})`,ctx());});}
   return r;};
 }

@@ -21,3 +21,10 @@ Uso: `node tools/oracle4.js [muestras] [semilla] [partidas]` (≈15 s). No reuti
 - (P) Partidas IA vs IA: determinismo (misma semilla ⇒ mismo resultado), fin de partida, PV válidos, conservación de modelos/daño.
 Mutaciones detectadas: tirada de impactar, de herir, de salvar, rend, daño de Charge, Crit Mortal/Auto-wound/2 Hits, Anti-X, baja por daño, salud del general (Monstrously Tough), texto de una habilidad.
 Hallazgos al introducirlo: ninguna discrepancia de reglas en las 300 armas; 15 citas imprecisas y 17 textos sin cita literal en comentarios (corregidos: solo documentación).
+
+## v123 — Peanas reales, orientación y alturas
+- `engine/bases.json` (de `tools/mk_bases.py`): semiejes reales de cada peana desde el `base.obj` del mod, ajustados a la medida oficial en mm. Círculos y óvalos; distancia exacta entre convexos (GJK con soporte analítico de la elipse) en `geom.js` (`gap`, `overlap`, `ext`, `objGapM`, `rectGapM`, `sweepHit`).
+- Orientación: libre en el juego real; el motor orienta al avance/carga/pile-in y solo gira un óvalo si la unidad sigue coherente y sin solaparse; la malla de LOS rota con la peana.
+- Alturas: exactas para Tyrant, Crypt Flayers, Spirit Torment, Mantrappers (mallas de Warglutt/Malkavich); aproximadas por modelo equivalente: Ogor Gluttons, Leadbelchers, Flamers of Tzeentch, Chaos Lord; sin malla real en ningún mod: Screamers, Crypt Horrors, Chainghasts, Dreadscythe Harridans, Dreadblade Harrows, Ironblaster, Mournfang Pack, Beast-skewer Killbow, Gothizzar Harvester, Vargheists.
+- Habilidades de las 45 facciones (`engine/manual/*.js`): distancias, bordes, objetivos y trayectos pasan a geometría exacta; `formation` con `cols` cae a la rejilla coherente si la pedida no lo es.
+- Oráculos: oracle3 (lectores exactos), oracle5 (+23 pruebas de peanas/orientación), audit.js (muestreo de contorno independiente).

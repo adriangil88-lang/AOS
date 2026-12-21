@@ -11,12 +11,12 @@ const pickU=(g,p,l,n)=>{const ag=g.agents[p];return ag.pickUnits?ag.pickUnits(g,
 const tgtE=(g,p,u,l,n)=>{const ag=g.agents[p];return ag.pickTarget?ag.pickTarget(g,u,l,n):l[0];};
 const vis=(g,a,b)=>!g.visible||g.visible(a,b);
 const heal=(g,u,n)=>{if(!g.fx(u,'noHeal',{}).has)u.dmg=Math.max(0,u.dmg-n);};
-const farFromEnemy=(g,u,ms,d,p)=>{const t={models:ms};return g.live(1-p).every(e=>G.unitGap(t,e)>d)&&ms.every(m=>m.x>=m.r&&m.y>=m.r&&m.x<=g.W-m.r&&m.y<=g.H-m.r);};
-function resetUnit(g,p,u,n){const ag=g.agents[p];const nm=n||u.models.length;for(let i=0;i<3000;i++){const pt=ag.deployPoint?ag.deployPoint(g,u,i):{x:g.rng.next()*g.W,y:g.rng.next()*g.H};const ms=G.formation(nm,u.r,pt.x,pt.y);if(farFromEnemy(g,u,ms,6,p)&&!g.overlapAny(u,ms)){u.models=ms;return true;}}return false;}
+const farFromEnemy=(g,u,ms,d,p)=>{const t={models:ms};return g.live(1-p).every(e=>G.unitGap(t,e)>d)&&ms.every(m=>g.inBoard([m]));};
+function resetUnit(g,p,u,n){const ag=g.agents[p];const nm=n||u.models.length;for(let i=0;i<3000;i++){const pt=ag.deployPoint?ag.deployPoint(g,u,i):{x:g.rng.next()*g.W,y:g.rng.next()*g.H};const ms=G.formation(nm,u.shape||u.r,pt.x,pt.y);if(farFromEnemy(g,u,ms,6,p)&&!g.overlapAny(u,ms)){u.models=ms;return true;}}return false;}
 function replacement(g,p,mode){ // FINAL BREATH / LAST-DITCH EFFORT
  const l=g.units.filter(u=>u.owner===p&&u.destroyed&&!u.replaced);if(!l.length)return false;const u=pickU(g,p,l,'Final Breath');
  const ag=g.agents[p];let n=Math.max(1,Math.floor(4/u.hp)),dmg=0;if(u.hp>4){n=1;dmg=u.hp-4;}
- n=Math.min(n,u.n0);for(let i=0;i<3000;i++){const pt=ag.deployPoint?ag.deployPoint(g,u,i):{x:g.rng.next()*g.W,y:g.rng.next()*g.H};const ms=G.formation(n,u.r,pt.x,pt.y);if(farFromEnemy(g,u,ms,6,p)&&!g.overlapAny(u,ms)){u.models=ms;u.destroyed=false;u.dmg=dmg;u.replaced=true;if(!g.units.includes(u))g.units.push(u);return true;}}return false;}
+ n=Math.min(n,u.n0);for(let i=0;i<3000;i++){const pt=ag.deployPoint?ag.deployPoint(g,u,i):{x:g.rng.next()*g.W,y:g.rng.next()*g.H};const ms=G.formation(n,u.shape||u.r,pt.x,pt.y);if(farFromEnemy(g,u,ms,6,p)&&!g.overlapAny(u,ms)){u.models=ms;u.destroyed=false;u.dmg=dmg;u.replaced=true;if(!g.units.includes(u))g.units.push(u);return true;}}return false;}
 const own=(g,p)=>g.live(p);
 // «a terrain feature within friendly territory»: alguna parte del elemento dentro del territorio (no «wholly»)
 const monTF=(g,p)=>(g.terrain||[]).filter(T=>{const t=g.cfg.territory(p);for(let i=0;i<=4;i++)for(let k=0;k<=4;k++)if(t({x:T.x0+(T.x1-T.x0)*i/4,y:T.y0+(T.y1-T.y0)*k/4}))return true;return false;});
@@ -33,7 +33,7 @@ const CMD={
  'SCROLL OF ARCANE BOLT':{w:{phase:'hero',side:'any'},can:(g,p)=>own(g,p).some(h=>h.kw.includes('HERO')&&g.live(1-p).some(e=>vis(g,h,e)&&G.unitGap(h,e)<=12)),run(g,p){const hs=own(g,p).filter(h=>h.kw.includes('HERO')&&g.live(1-p).some(e=>vis(g,h,e)&&G.unitGap(h,e)<=12));const h=pickU(g,p,hs,'Scroll of Arcane Bolt');const es=g.live(1-p).filter(e=>vis(g,h,e)&&G.unitGap(h,e)<=12);const t=tgtE(g,p,h,es,'Scroll of Arcane Bolt');if(g.rng.d6()>=2)g.mortal(t,g.rng.d3(),h);}},
  'GO TO GROUND':{w:{react:'shoot'},can:(g,p,c)=>c.tgt.owner===p,run(g,p,ag,c){const t=c.tgt;g.addFx(c.att,{k:'hitOnly6',flag:true,until:'phase',cond:(cx)=>cx.tgt===t});g.addFx(t,{k:'slast',flag:true,until:'turn'});}},
  'INSPIRING PRESENCE':{w:{phase:'hero',side:'any'},can:(g,p)=>own(g,p).some(u=>u.kw.includes('HERO')),run(g,p){const h=pickU(g,p,own(g,p).filter(u=>u.kw.includes('HERO')),'Inspiring Presence');const r=g.rng.d6();g.addFx(h,{k:'ctl',v:r,until:'turn'});}},
- 'CALL REINFORCEMENTS':{w:{phase:'movement',side:'any'},can:(g,p)=>g.units.some(u=>u.owner===p&&u.destroyed&&!u.replaced&&(u.kw.includes('INFANTRY')||u.kw.includes('CAVALRY'))&&u.n0>=5),run(g,p,ag){const l=g.units.filter(u=>u.owner===p&&u.destroyed&&!u.replaced&&(u.kw.includes('INFANTRY')||u.kw.includes('CAVALRY'))&&u.n0>=5);const u=pickU(g,p,l,'Call Reinforcements');const n=Math.min(u.n0,g.rng.d3());for(let i=0;i<3000;i++){const pt=ag.deployPoint?ag.deployPoint(g,u,i):{x:g.rng.next()*g.W,y:g.rng.next()*g.H};const ms=G.formation(n,u.r,pt.x,pt.y);if(farFromEnemy(g,u,ms,6,p)&&!g.overlapAny(u,ms)){u.models=ms;u.destroyed=false;u.dmg=0;u.replaced=true;if(!g.units.includes(u))g.units.push(u);return;}}}},
+ 'CALL REINFORCEMENTS':{w:{phase:'movement',side:'any'},can:(g,p)=>g.units.some(u=>u.owner===p&&u.destroyed&&!u.replaced&&(u.kw.includes('INFANTRY')||u.kw.includes('CAVALRY'))&&u.n0>=5),run(g,p,ag){const l=g.units.filter(u=>u.owner===p&&u.destroyed&&!u.replaced&&(u.kw.includes('INFANTRY')||u.kw.includes('CAVALRY'))&&u.n0>=5);const u=pickU(g,p,l,'Call Reinforcements');const n=Math.min(u.n0,g.rng.d3());for(let i=0;i<3000;i++){const pt=ag.deployPoint?ag.deployPoint(g,u,i):{x:g.rng.next()*g.W,y:g.rng.next()*g.H};const ms=G.formation(n,u.shape||u.r,pt.x,pt.y);if(farFromEnemy(g,u,ms,6,p)&&!g.overlapAny(u,ms)){u.models=ms;u.destroyed=false;u.dmg=0;u.replaced=true;if(!g.units.includes(u))g.units.push(u);return;}}}},
  'FALL BACK AND RALLY':{w:{react:'retreat'},can:(g,p,c)=>c.unit.owner===p,run(g,p,ag,c){const u=c.unit;g.addFx(u,{k:'noRetreatMortal',flag:true,until:'turn'});u._rally=true;}},
  // ---- Sand and Bone ----
  'SPEED OF DEATH':{w:{end:true},can:(g,p)=>own(g,p).some(u=>g.inCombat(u)),run(g,p){const u=pickU(g,p,own(g,p).filter(x=>g.inCombat(x)),'Speed of Death');resetUnit(g,p,u);}},
@@ -99,5 +99,5 @@ P.initCommands=function(){
 
 
 // «contesting an objective»: algún modelo de la unidad dentro del rango del objetivo (misma medida que el control, Core 32.2)
-P.touchObj=function(u,o){return u.models.some(m=>G.objDist(o,m.x,m.y)-m.r<=0);};
+P.touchObj=function(u,o){return u.models.some(m=>G.objGapM(o,m)<=0);};
 Game.CMD=CMD;

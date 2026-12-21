@@ -17,7 +17,7 @@ const DEF={
 };
 const ICON={w:1.73,h:1.97,tall:4.93},CRYPT={w:4.61,h:2.03,tall:1.17};
 // distancia mínima del borde de un modelo (círculo) al rectángulo R (0 si se solapan)
-const rgap=(m,R)=>Math.max(0,Math.hypot(Math.max(R.x0-m.x,0,m.x-R.x1),Math.max(R.y0-m.y,0,m.y-R.y1))-m.r);
+const rgap=(m,R)=>G.rectGapM(m,R);
 const within=(u,R,d)=>u.models.some(m=>rgap(m,R)<=d+1e-9);
 const wholly=(u,R,d)=>u.models.length>0&&u.models.every(m=>rgap(m,R)<=d+1e-9);
 const rr=(a,b)=>Math.hypot(Math.max(a.x0-b.x1,0,b.x0-a.x1),Math.max(a.y0-b.y1,0,b.y0-a.y1)); // distancia entre rectángulos
@@ -97,7 +97,7 @@ P.place=function(u,x,y,cols){op.call(this,u,x,y,cols);
  if(!this.unstableHit||!this.unstableHit(u.models))return;
  const n=u.models.length||u.n0,saved=u.models;
  for(let rad=0.5;rad<=14;rad+=0.5)for(let k=0;k<Math.max(8,Math.round(rad*8));k++){const a=2*Math.PI*k/Math.max(8,Math.round(rad*8));
-  const ms=G.formation(n,u.r,x+Math.cos(a)*rad,y+Math.sin(a)*rad,cols);
+  const ms=G.formation(n,u.shape||u.r,x+Math.cos(a)*rad,y+Math.sin(a)*rad,cols);
   if(this.inBoard(ms)&&!this.unstableHit(ms)&&!this.overlapAny(u,ms)){u.models=ms;return;}}
  u.models=saved;};
 // Carreteras (Shattered Crossroads): «The Shattered Crossroads realm battlefield is split by straight roads»; la junction (círculo grande central) cuenta como parte de las carreteras, pero las carreteras no son la junction.
@@ -105,7 +105,7 @@ P.place=function(u,x,y,cols){op.call(this,u,x,y,cols);
 P.onRoads=function(u){const rd=this.cfg.board&&this.cfg.board.roads;if(!rd)return false;
  const J=this.objectives.find(o=>o.junction),c=Math.cos(rd.ang),s=Math.sin(rd.ang),hw=rd.width/2;
  const inRoad=(x,y)=>{if(J&&Math.hypot(x-J.x,y-J.y)<=J.r)return true;const dx=x-rd.cx,dy=y-rd.cy;return Math.abs(dx*c+dy*s)<=hw||Math.abs(-dx*s+dy*c)<=hw;};
- return u.models.length>0&&u.models.every(m=>{if(!inRoad(m.x,m.y))return false;for(let i=0;i<12;i++){const a=i*Math.PI/6;if(!inRoad(m.x+m.r*Math.cos(a),m.y+m.r*Math.sin(a)))return false;}return true;});};
+ return u.models.length>0&&u.models.every(m=>{if(!inRoad(m.x,m.y))return false;for(let i=0;i<12;i++){const a=i*Math.PI/6;const q=G.sup(m,Math.cos(a),Math.sin(a));if(!inRoad(q[0],q[1]))return false;}return true;});};
 // ---- City of Ash: reliquias iniciales (battleplan, paso 6 de la secuencia pre-batalla) ----
 // «The defender picks a starting relic and sets it up in their territory. The attacker sets up the other starting relic in their territory.»
 // Ashen Bastion: Battered Barricade e Inconspicuous Manhole. Shattered Crossroads: Barrel of Emberstone y Crate of Aqua Ghyranis.
@@ -133,7 +133,7 @@ P.installRelic=function(R){
    const ok=ms=>g.inBoard(ms)&&ms.every(m=>terr({x:m.x,y:m.y}))&&!g.overlapAny(u,ms)&&!g.unstableHit(ms)&&!foes.some(e=>G.unitGap({models:ms},e)<=6);
    const cols=[0,Math.ceil(Math.sqrt(u.n0)*1.8),Math.ceil(u.n0/2),u.n0];let done=false;
    for(let i=0;i<2000&&!done;i++){const pt=ag.deployPoint?ag.deployPoint(g,u,i):{x:g.rng.next()*g.W,y:g.rng.next()*g.H};
-    for(const c of cols){const ms=G.formation(u.models.length,u.r,pt.x,pt.y,c);if(ok(ms)){u.models=ms;done=true;break;}}}
+    for(const c of cols){const ms=G.formation(u.models.length,u.shape||u.r,pt.x,pt.y,c);if(ok(ms)){u.models=ms;done=true;break;}}}
    if(!done)u.models=old;else{u.movedTurn=tkey(g);g.emit('moved',{unit:u,from:old.map(m=>({...m})),kind:'teleport'});}}});
  if(R.name==='Ulguan Steel Caltrops')for(const p of [0,1])abil(g,p,{name:'Ulguan Steel Caltrops',phase:'combat',who:'own',oncePerTurnArmy:true,trait:true,
   can:()=>{const r=relicOf(g,R.name);return !!r&&g.live().some(u=>u.chargedTurn===tkey(g)&&within(u,r,3));},
@@ -150,7 +150,7 @@ P.wardOf=function(t){let e=ow.call(this,t);const c=(this.relics||[]).find(r=>r.n
 // Battered Barricade: «Units wholly within 3" of this relic cannot be targeted by shooting attacks unless the attacking model is within their combat range.»
 P.barricadeBlocks=function(att,tgt){const b=(this.relics||[]).find(r=>r.name==='Battered Barricade');if(!b||!wholly(tgt,b,3))return false;
  // el atacante debe tener un modelo dentro del combat range (3") de la unidad objetivo
- return !att.models.some(m=>tgt.models.some(t=>Math.max(0,Math.hypot(m.x-t.x,m.y-t.y)-m.r-t.r)<=3));};
+ return !att.models.some(m=>tgt.models.some(t=>Math.max(0,G.gap(m,t))<=3));};
 P.installIcon=function(){
  const g=this;if(g._iconInstalled)return;g._iconInstalled=true;
  // INSPIRING — Veiled Promises (Once Per Turn (Army), End of Any Turn)

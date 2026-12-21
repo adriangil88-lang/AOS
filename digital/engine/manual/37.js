@@ -6,7 +6,7 @@ module.exports=function install(g,owner){ if(!g._replay)(g._installs=g._installs
  const pick=()=>g.regimentPick&&g.regimentPick[owner],enh=()=>g.enhPick&&g.enhPick[owner];
  const gen=()=>g.live(owner).find(u=>u.general),tk=()=>g.round*10+g.turn;
  const mine=()=>g.units.filter(u=>u.owner===owner);
- const wh=(u,c,r)=>u.models.every(m=>c.models.some(mm=>Math.hypot(m.x-mm.x,m.y-mm.y)-m.r-mm.r<=r));
+ const wh=(u,c,r)=>u.models.every(m=>c.models.some(mm=>G.gap(m,mm)<=r));
  const pk=()=>g.round+'.'+g.turn+'.'+g.phase;
  const toObj=(ag,u)=>{let d=ag.moveDest?ag.moveDest(g,u,g.maxMove(u),'Normal Move'):null;if(!d){const c=g.centroid(u);const ob=g.objectives.filter(o=>o.ctrl!==owner).sort((a,b)=>Math.hypot(a.x-c.x,a.y-c.y)-Math.hypot(b.x-c.x,b.y-c.y))[0];d=ob?{x:ob.x,y:ob.y}:c;}return d;};
  // Always Three Clawsteps Ahead — Once Per Phase, Enemy Movement Phase, Declare: "Pick a friendly unit that is not in combat." Effect: "That unit can use the 'Normal Move' ability as if it were your movement phase."
@@ -19,7 +19,7 @@ module.exports=function install(g,owner){ if(!g._replay)(g._installs=g._installs
  // Skilled Manipulator — Passive: "Your general has WARD (4+) while they are within 1" of any friendly Clanrats unit."
  if(enh()==='Skilled Manipulator'&&gen())g.addFx(gen(),{k:'ward',v:4,until:'battle',cond:()=>g.live(owner).some(u=>u.name==='Clanrats'&&G.unitGap(gen(),u)<=1)});
  // Skitterleap — Your Hero Phase, Declare: "Make a casting roll of 2D6." Effect: "On a 6+, remove your general from the battlefield and set them up again on the battlefield more than 6" from all enemy units. They cannot use MOVE abilities in the following movement phase."
- if(enh()==='Skitterleap'){A[owner].push({name:'Skitterleap',phase:'hero',who:'own',can:()=>!!gen(),run(ag){if(g.cast(owner,gen())<6)return;const u=gen(),f=g.live(1-owner);const keep=u.models;u.models=[];for(let i=0;i<900;i++){const p=ag.deployPoint?ag.deployPoint(g,u,i):{x:1+(i*37)%28,y:1+((i*53)%20)};const ms=G.formation(u.n0,u.r,p.x,p.y),tmp={models:ms};if(ms.every(m=>m.x>=m.r&&m.y>=m.r&&m.x<=g.W-m.r&&m.y<=g.H-m.r)&&f.every(e=>G.unitGap(tmp,e)>6)&&!g.overlapAny(u,ms)){u.models=keep;g.place(u,p.x,p.y);u._skit=g.round*10+g.turn;return;}}u.models=keep;}});
+ if(enh()==='Skitterleap'){A[owner].push({name:'Skitterleap',phase:'hero',who:'own',can:()=>!!gen(),run(ag){if(g.cast(owner,gen())<6)return;const u=gen(),f=g.live(1-owner);const keep=u.models;u.models=[];for(let i=0;i<900;i++){const p=ag.deployPoint?ag.deployPoint(g,u,i):{x:1+(i*37)%28,y:1+((i*53)%20)};const ms=G.formation(u.n0,u.shape||u.r,p.x,p.y),tmp={models:ms};if(ms.every(m=>g.inBoard([m]))&&f.every(e=>G.unitGap(tmp,e)>6)&&!g.overlapAny(u,ms)){u.models=keep;g.place(u,p.x,p.y);u._skit=g.round*10+g.turn;return;}}u.models=keep;}});
   // «the following movement phase» = la fase de movimiento que sigue a esta fase de héroe (mismo turno)
   g.on('beforeMove',(gg,ev)=>{const u=ev.unit;if(u.owner===owner&&u.general&&u._skit&&ev.kind!=='charge'&&g.phase==='movement'&&u._skit===g.round*10+g.turn)ev.cancel=true;});}
  // Cage Warp of Lightning — Once Per Battle, Any Combat Phase, Declare: "Pick a visible enemy unit within 6" of your general and roll a dice." Effect: "On a 2+, the enemy unit has STRIKE-LAST this phase. On a 1, inflict 1 mortal damage on your general."

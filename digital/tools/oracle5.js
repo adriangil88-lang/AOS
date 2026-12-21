@@ -112,5 +112,56 @@ function mk(g,o,pos,n,kw,weapons,sv='4+',hp=2){const u=makeUnit({n:o.name||'U',m
  {const g=bench();g.units=[];const a=mkN(g,{owner:0},[[10,5]],'Freeguild Steelhelms');const b=mkN(g,{owner:1},[[10,15]],'Treelord');const w=mkN(g,{owner:1},[[10,10]],'Freeguild Steelhelms');
   T('6.0g',g.visible(a,b)===true,'un modelo bajo (2,1") delante de uno alto (5,8") no lo oculta: se ve la parte de arriba («if any part can be seen»)');}
 }
+
+// ---- PEANAS REALES (Core: las distancias se miden de peana a peana; las peanas de la miniatura real son círculos u óvalos) ----
+{
+ const fs=require('fs');const GEO=require(E+'/geom.js');const BJ=require(E+'/bases.json');
+ const brute=(a,b)=>{const P=(e,t)=>{const lx=(e.bx||e.r)*Math.cos(t),lz=(e.bz||e.r)*Math.sin(t),c=Math.cos(e.th||0),s=Math.sin(e.th||0);return [e.x+lx*c+lz*s,e.y-lx*s+lz*c];};let m=1e9;
+  const inside=(e,p)=>{const c=Math.cos(e.th||0),s=Math.sin(e.th||0),X=p[0]-e.x,Y=p[1]-e.y,lx=X*c-Y*s,lz=X*s+Y*c;return (lx/(e.bx||e.r))**2+(lz/(e.bz||e.r))**2<1;};
+  for(let i=0;i<900;i++){const p=P(a,i*Math.PI/450);if(inside(b,p))return 0;for(let j=0;j<900;j++){const q=P(b,j*Math.PI/450);const d=Math.hypot(p[0]-q[0],p[1]-q[1]);if(d<m)m=d;}}return m;};
+ // dimensiones reales: el motor usa las del base.obj de cada miniatura (se recalculan aquí leyendo el .obj original si está en el equipo)
+ const MODD='/home/claude/aos/modelos',hq=require(root+'/ui/models/hq.json');let n=0,bad=[];
+ if(fs.existsSync(MODD)){for(const nn in hq)for(const u in hq[nn]){const f=MODD+'/'+hq[nn][u].d+'/base.obj';if(!fs.existsSync(f))continue;const V=fs.readFileSync(f,'utf8').split('\n').filter(l=>l.startsWith('v ')).map(l=>l.split(' ').slice(1,4).map(Number));
+   const xs=V.map(v=>v[0]),zs=V.map(v=>v[2]);const wx=(Math.max(...xs)-Math.min(...xs))*25.4,wz=(Math.max(...zs)-Math.min(...zs))*25.4;const B=BJ[u];n++;if(!B||Math.abs(B.bx*2*25.4-wx)>0.3||Math.abs(B.bz*2*25.4-wz)>0.3)bad.push(u+' '+(B?B.mm:'?')+' vs '+wx.toFixed(1)+'x'+wz.toFixed(1));}
+  T('BASE-real',n>150&&bad.length===0,'las peanas del motor no coinciden con el base.obj del mod: '+bad.slice(0,4).join('; ')+` (${n} comprobadas)`);}
+ const g=bench();const cav=makeUnit({n:'Freeguild Cavaliers',models:3,mv:10,hp:3,sv:'4+',ctl:1,kw:['CAVALRY'],weapons:[],abil:[]},0);
+ T('BASE-oval',cav.shape&&Math.abs(cav.shape.bx*2*25.4-35)<0.3&&Math.abs(cav.shape.bz*2*25.4-60)<0.3,'Freeguild Cavaliers van en peana ovalada de 60×35 mm (se usaron radios provisionales)');
+ const st=makeUnit({n:'Freeguild Steelhelms',models:5,mv:5,hp:1,sv:'5+',ctl:1,kw:['INFANTRY'],weapons:[],abil:[]},0);T('BASE-round',!st.shape&&Math.abs(st.r*2*25.4-25)<0.3,'Steelhelms: peana redonda de 25 mm');
+ // distancia borde a borde exacta entre óvalos (comparada con un cálculo de fuerza bruta independiente del motor)
+ const E1={x:0,y:0,r:1.18,bx:.69,bz:1.18,th:0};let worst=0;
+ for(const [dx,dy,th2] of [[4,0,0],[0,5,0],[4,0,Math.PI/2],[3.5,2.5,0.7],[2.6,1.9,2.1],[5,-1,1.3],[1.9,3.1,-0.6]]){const E2={x:dx,y:dy,r:1.18,bx:.69,bz:1.18,th:th2};worst=Math.max(worst,Math.abs(GEO.gap(E1,E2)-brute(E1,E2)));}
+ T('BASE-gap-ovals',worst<2e-3,'distancia entre óvalos ≠ cálculo independiente (error '+worst.toFixed(5)+'")');
+ {const A={x:0,y:0,r:1.18,bx:.69,bz:1.18,th:0},B2={x:0,y:5,r:1.18,bx:.69,bz:1.18,th:0};T('BASE-gap-nose',Math.abs(GEO.gap(A,B2)-(5-2.36))<1e-6,'morro con morro: separación = distancia de centros − 2·semieje largo');
+  const C2={x:5,y:0,r:1.18,bx:.69,bz:1.18,th:0};T('BASE-gap-side',Math.abs(GEO.gap(A,C2)-(5-1.38))<1e-6,'lado con lado: separación = distancia de centros − 2·semieje corto');
+  const ci={x:0,y:3,r:.5};T('BASE-gap-circ',Math.abs(GEO.gap(A,ci)-(3-1.18-.5))<1e-6,'óvalo–círculo');}
+ // combat range ESTRICTO (<3" borde a borde) medido desde la peana ovalada
+ {const gg=bench();gg.units=[];const a=mk(gg,{owner:0,name:'C'},[[10,5]],1,['CAVALRY'],[]);a.models=[{x:10,y:5,r:1.18,bx:.69,bz:1.18,th:0}];const b=mk(gg,{owner:1,name:'D'},[[10,5+1.18+2.99+.63]],1,['INFANTRY'],[]);
+  T('BASE-combat-in',GEO.withinC(a,b),'a 2,99" de peana a peana (morro) sí está en combat range');b.models[0].y=5+1.18+3+.63;T('BASE-combat-out',!GEO.withinC(a,b),'a 3,00" ya no está en combat range (estricto)');
+  b.models[0].y=5+.69+2.99+.63;a.models[0].th=Math.PI/2;b.models[0]={x:10+.0,y:5,r:.63};b.models[0].x=10+1.18+2.99+.63;T('BASE-combat-rot',GEO.withinC(a,b),'girado 90°: el semieje largo apunta hacia el enemigo');}
+ // bordes del tablero y solapes
+ {const gg=bench();gg.units=[];const a=mk(gg,{owner:0,name:'C'},[[10,5]],1,['CAVALRY'],[]);const m=(x,y,th)=>({x,y,r:1.18,bx:.69,bz:1.18,th});
+  T('BASE-edge-a',gg.inBoard([m(.69,5,0)])&&!gg.inBoard([m(.68,5,0)]),'con el frente a +y el semieje corto toca el borde x=0 a 0,69"');
+  T('BASE-edge-b',gg.inBoard([m(1.18,5,Math.PI/2)])&&!gg.inBoard([m(1.17,5,Math.PI/2)]),'girado 90° el semieje largo toca el borde x=0 a 1,18"');
+  a.models=[m(10,5,0)];const o2=mk(gg,{owner:1,name:'D'},[[11.32,5]],1,['INFANTRY'],[]);o2.models=[{x:11.32,y:5,r:.63}];T('BASE-ov-touch',!gg.overlapAny(a,a.models),'dos peanas que se tocan por el semieje corto no se solapan');
+  o2.models=[{x:11.2,y:5,r:.63}];T('BASE-ov-over',gg.overlapAny(a,a.models),'sí se solapan si se meten 0,19"');}
+ // coherencia (½") con óvalos
+ {const A={x:0,y:0,r:1.18,bx:.69,bz:1.18,th:0},B2={x:1.38+.5,y:0,r:1.18,bx:.69,bz:1.18,th:0},C2={x:1.38+.51,y:0,r:1.18,bx:.69,bz:1.18,th:0};
+  T('BASE-coh',GEO.coherent({models:[A,B2]})&&!GEO.coherent({models:[A,C2]}),'coherencia: a ≤½" de peana a peana horizontal (óvalos)');}
+ // objetivo (círculo de 2"): un óvalo está «sobre el objetivo» si cualquier parte de su peana lo toca
+ {const gg=bench();const ob={x:15,y:11,r:2};const m1={x:15+2+.69-.01,y:11,r:1.18,bx:.69,bz:1.18,th:0},m2={x:15+2+.69+.01,y:11,r:1.18,bx:.69,bz:1.18,th:0};
+  T('BASE-obj',GEO.objGapM(ob,m1)<=0&&GEO.objGapM(ob,m2)>0,'óvalo sobre objetivo: contacto con el semieje corto hacia el objetivo');
+  const m3={...m1,x:15+2+1.18-.01,th:Math.PI/2},m4={...m1,x:15+2+1.18+.01,th:Math.PI/2};T('BASE-obj-rot',GEO.objGapM(ob,m3)<=0&&GEO.objGapM(ob,m4)>0,'girado 90° contacta con el semieje largo');}
+ // formación y movimiento: la unidad ovalada se coloca en filas con el frente al enemigo y acaba mirando hacia donde se mueve
+ {const ms=GEO.formation(5,cav.shape,15,3,undefined);T('BASE-form',ms.length===5&&GEO.coherent({models:ms})&&ms.every((m,i)=>ms.every((o,j)=>i===j||!GEO.overlap(m,o)))&&ms.every(m=>Math.abs(m.th-Math.atan2(15-15,11-3))<1e-9),'formación de óvalos: coherente, sin solapes y con el frente hacia el centro del tablero');
+  const gg=bench();gg.units=[];const u=makeUnit({n:'Freeguild Cavaliers',models:3,mv:10,hp:3,sv:'4+',ctl:1,kw:['CAVALRY'],weapons:[],abil:[]},0);u.models=GEO.formation(3,u.shape,10,10,undefined,0);gg.units.push(u);
+  const c0=gg.centroid(u);const d=gg.translate(u,{x:16,y:c0.y},5,'x');T('BASE-move-keep',d>0&&u.models.every(m=>m.th===0),'una unidad ovalada formada en filas no puede girar sus peanas sobre su sitio si eso la deja incoherente o solapada: conserva su orientación');
+  const v=makeUnit({n:'Freeguild Cavaliers',models:1,mv:10,hp:3,sv:'4+',ctl:1,kw:['CAVALRY'],weapons:[],abil:[]},0);v.models=[{x:10,y:19,r:1.1811,bx:.689,bz:1.1811,th:0}];gg.units.push(v);const dv=gg.translate(v,{x:16,y:19},5,'x');T('BASE-move-face',dv>0&&Math.abs(v.models[0].th-Math.PI/2)<1e-9,'un modelo ovalado suelto acaba mirando hacia donde se mueve (guiñada π/2 hacia +x)');
+  T('BASE-move-valid',!gg.overlapAny(u,u.models)&&gg.inBoard(u.models)&&GEO.coherent(u),'la unidad ovalada acaba coherente, dentro del tablero');}
+ // la malla gira con la peana: un modelo con una pared a un lado (+z local) solo bloquea la línea cuando la peana mira hacia ese lado
+ {const LOSm=require(E+'/los.js');const N=20,c=.1,lo=new Uint16Array(N*N),hi=new Uint16Array(N*N);for(let iz=0;iz<N;iz++)for(let ix=0;ix<N;ix++)if(iz>=15){lo[iz*N+ix]=0;hi[iz*N+ix]=200;}
+  const d={lo,hi,N,c,S:1,H:2,pts:[[0,1,0]]};const P=[-3,1,.7],Q=[3,1,.7];
+  T('6.0-yaw-a',LOSm.segHits(d,0,0,P,Q,0)===true&&LOSm.segHits(d,0,0,[-3,1,-.7],[3,1,-.7],0)===false,'sin girar, el muro (+z local) está a +0,7: bloquea la línea a +0,7 y no a −0,7');
+  T('6.0-yaw-b',LOSm.segHits(d,0,0,P,Q,Math.PI)===false&&LOSm.segHits(d,0,0,[-3,1,-.7],[3,1,-.7],Math.PI)===true,'girado 180° el muro pasa a −0,7');}
+}
 const g0=bench(11);
 console.log(`oracle5: ok=${ok} viol=${viol.length}`);for(const v of viol)console.log('  '+v);

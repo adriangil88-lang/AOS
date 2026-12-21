@@ -8,7 +8,7 @@ const DECKS={'Aqshy':/^Twist Aqshy/,'Ghyran':/^Twist Ghyran/,'Ossia':/^Ossia/,'D
 const OBJ_R=2;
 // objetivo (su contorno completo) wholly within el territorio de p
 const whollyIn=(g,o,p)=>{const t=g.cfg.territory(p);for(const q of (o.w?G.objOutline(o):G.objOutline(o)))if(!t(q))return false;return t({x:o.x,y:o.y});};
-const contest=(u,o)=>u.models.some(m=>OD(o,m.x,m.y)-m.r<=0);
+const contest=(u,o)=>u.models.some(m=>G.objGapM(o,m)<=0);
 const rollOff=g=>{let a,b;do{a=g.rng.d6();b=g.rng.d6();}while(a===b);return a>b?0:1;};
 // quién decide: underdog, o ganador de tirada enfrentada si no hay
 const decider=g=>g.underdogP>=0?g.underdogP:rollOff(g);
@@ -19,7 +19,7 @@ const tkk=g=>g.round*10+g.turn;
 const objs=g=>g.objectives.filter(o=>!o.temp);
 const heal=(g,u,n)=>{if(!g.fx(u,'noHeal',{}).has)u.dmg=Math.max(0,u.dmg-n);};
 // Control de terrain feature (Core 32.3 + FAQ abril 2026): se disputa dentro del combat range (3"), cada unidad usa su control score; mayor total gana; empate = nadie; no persiste.
-const nearTF0=(u,T)=>u.models.some(m=>{const dx=Math.max(T.x0-m.x,0,m.x-T.x1),dy=Math.max(T.y0-m.y,0,m.y-T.y1);return Math.hypot(dx,dy)-m.r<=3;});
+const nearTF0=(u,T)=>u.models.some(m=>{return G.rectGapM(m,T)<=3;});
 const tfCtl=(g,T)=>g.tfCtl(T); // cada unidad disputa solo 1 terrain feature (Core 32.3): la más cercana dentro de 3"
 
 const TW={
@@ -49,7 +49,7 @@ const TW={
  'ASSASSINATE':{start(g){g.tw.m=[null,null];g.placeRelic(decider(g),'Inconspicuous Manhole');for(const p of [g.active,1-g.active])g.tw.m[p]=pickOne(g,p,'Assassinate',g.live(1-p))||null;},endRound(g){for(const p of [0,1]){const m=g.tw.m&&g.tw.m[p];if(m&&m.destroyed){g.vp[p]++;g.say(`  Twist: J${p+1} +1 VP (objetivo eliminado)`);}}}},
  'AGGRESSIVE VALUATION':{start(g){g.tw.m=[null,null];for(const p of [g.active,1-g.active]){let u=pickOne(g,p,'Guarded loot',g.live(p));g.tw.m[p]=u;if(g.underdogP===1-p&&(!g.agents[1-p].decide||g.agents[1-p].decide(g,'Forzar al rival a elegir otra unidad (tirada 3+)',{}))&&g.rng.d6()>=3){const l=g.live(p).filter(x=>x!==u);if(l.length)g.tw.m[p]=pickOne(g,p,'Guarded loot',l);}}},endRound(g){for(const p of [0,1]){const m=g.tw.m&&g.tw.m[1-p];if(m&&m.destroyed){g.vp[p]++;g.say(`  Twist: J${p+1} +1 VP (botín destruido)`);}}}},
  'GOT YOUR BACK':{start(g){g.placeRelic(decider(g),'Crate of Aqua Ghyranis');for(const u of g.units)g.addFx(u,{k:'save',v:1,until:'round',cond:()=>g.live(u.owner).some(o=>o!==u&&G.unitGap(u,o)<=3)});}},
- 'A TIMELY EXIT':{start(g){if(g.underdogP>=0){g.tw.edge=pickOne(g,g.underdogP,'Timely Exit',['N','S','E','W',null]);}},score:(g,p)=>{let n=0;for(const e of ['N','S','E','W']){if(g.tw.edge===e)continue;const near=u=>u.models.some(m=>e==='N'?m.y-m.r<=3:e==='S'?g.H-m.y-m.r<=3:e==='W'?m.x-m.r<=3:g.W-m.x-m.r<=3);if(!g.live(1-p).some(near))n++;}return n;}},
+ 'A TIMELY EXIT':{start(g){if(g.underdogP>=0){g.tw.edge=pickOne(g,g.underdogP,'Timely Exit',['N','S','E','W',null]);}},score:(g,p)=>{let n=0;for(const e of ['N','S','E','W']){if(g.tw.edge===e)continue;const near=u=>u.models.some(m=>e==='N'?m.y-G.ext(m)[1]<=3:e==='S'?g.H-m.y-G.ext(m)[1]<=3:e==='W'?m.x-G.ext(m)[0]<=3:g.W-m.x-G.ext(m)[0]<=3);if(!g.live(1-p).some(near))n++;}return n;}},
  'STAGING POSTS':{start(g){g.tw.o=[];const os=objs(g);for(const p of [g.active,1-g.active]){let o=pickOne(g,p,'Staging Posts',os.filter(x=>!g.tw.o.includes(x)));if(g.underdogP===1-p&&(!g.agents[1-p].decide||g.agents[1-p].decide(g,'Forzar al rival a elegir otro objetivo (tirada 3+)',{}))&&g.rng.d6()>=3){const l=os.filter(x=>!g.tw.o.includes(x)&&x!==o);if(l.length)o=pickOne(g,p,'Staging Posts',l);}g.tw.o.push(o);}},score:(g,p)=>(g.tw.o||[]).filter(o=>o&&o.ctrl===p).length},
  'TAKE THE LAND':{start(g){if(g.underdogP>=0){const p=g.underdogP;for(const u of g.units)if(u.owner===p)g.addFx(u,{k:'wound',v:1,until:'round',cond:c=>{const t=c.tgt&&g.tfPick(c.tgt);return !!t&&!!t.large;}});}},score:(g,p)=>{const T=(g.terrain||[]).find(t=>t.large&&t.owner===1-p);if(!T)return 0;const sc=g.tfScore(T);return sc[p]>sc[1-p]?1:0;}},
  'DARKENED SKIES':{start(g){const p=decider(g);const o=pickOne(g,p,'Darkened Skies',objs(g));o.phantom={p,round:g.round};g.updateControl();}},

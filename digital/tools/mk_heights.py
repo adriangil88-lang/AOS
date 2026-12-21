@@ -9,7 +9,20 @@ EXTRA={('06','Fusil-Major on Ogor War Hulk'):'Grand Alliance Order/Cities of Sig
  ('06','Alchemite War Forger'):'Grand Alliance Order/Cities of Sigmar - Fusil-Platoon/Alchemite Warforger__05',
  ('07','Witch Aelves'):'Grand Alliance Order/Daughters of Khaine - Heartflayer Troupe/Witch Aelf__03',
  ('27','Mantrappers'):'Grand Alliance Destruction/Ogor Mawtribes - Scrapglutt/Gnoblar__01'}   # Mantrappers: el mod no tiene su miniatura (solo fichas) → aproximado con Gnoblar
-APPROX={('27','Mantrappers')}
+APPROX=set()
+# En el mod de Spearhead la malla de estas unidades es una peana vacía (marcador). Se usa la miniatura REAL de otro lugar:
+#  - exactas: la misma miniatura en otro ejército del mod (Tyrant de Warglutt Marauders) o en el mod de Malkavich (Crypt Flayer, Spirit Torment, Mantrapper Gnoblars)
+#  - aproximadas (approx): la miniatura más parecida (mismo cuerpo/escala): Ogor Irongut para Ogor Gluttons y Leadbelchers, Exalted Flamer para Flamers, Exalted Hero of Chaos para Chaos Lord
+MAL=os.environ.get('MALK','/home/claude/aos_modelos/modelos_malkavich')
+OVR={('28','Tyrant'):[(MOD,'Grand Alliance Destruction/Ogor Mawtribes - Warglutt Marauders/Tyrant__03')],
+ ('11','Crypt Flayers'):[(MAL,'Flesh Eater Courts/Crypt Flayer__01')],
+ ('25','Spirit Torment'):[(MAL,'Nighthaunt/Spirit Torment__01')],
+ ('27','Mantrappers'):[(MAL,'Ogor Mawtribes/Mantrapper Gnoblars__01'),(MAL,'Ogor Mawtribes/Mantrapper Gnoblars__02')],
+ ('28','Ogor Gluttons'):[(MOD,'Grand Alliance Destruction/Ogor Mawtribes - Warglutt Marauders/Irongut__02'),(MOD,'Grand Alliance Destruction/Ogor Mawtribes - Warglutt Marauders/Irongut__07')],
+ ('28','Leadbelchers'):[(MOD,'Grand Alliance Destruction/Ogor Mawtribes - Warglutt Marauders/Irongut__08'),(MOD,'Grand Alliance Destruction/Ogor Mawtribes - Warglutt Marauders/Irongut__02')],
+ ('08','Flamers of Tzeentch'):[(MAL,'Disciples of Tzeentch/Exalted Flamer of Tzeentch__01')],
+ ('38','Chaos Lord'):[(MAL,'Slaves to Darkness/Exalted Hero of Chaos__01')]}
+OVR_APPROX={('28','Ogor Gluttons'):'Ogor Irongut',('28','Leadbelchers'):'Ogor Irongut',('08','Flamers of Tzeentch'):'Exalted Flamer of Tzeentch',('38','Chaos Lord'):'Exalted Hero of Chaos'}
 def load_obj(f):
     V=[];F=[]
     for l in open(f,errors='ignore'):
@@ -25,13 +38,14 @@ def rot_yxz(e):  # grados, orden YXZ como three.js
     cx,sx,cy,sy,cz,sz=math.cos(x),math.sin(x),math.cos(y),math.sin(y),math.cos(z),math.sin(z)
     Rx=np.array([[1,0,0],[0,cx,-sx],[0,sx,cx]]);Ry=np.array([[cy,0,sy],[0,1,0],[-sy,0,cy]]);Rz=np.array([[cz,-sz,0],[sz,cz,0],[0,0,1]])
     return Ry@Rx@Rz
-def tris_of(d):
-    mj=json.load(open(os.path.join(MOD,d,'modelo.json')));T=[]
+def tris_of(d,root=None):
+    root=root or MOD
+    mj=json.load(open(os.path.join(root,d,'modelo.json')));T=[]
     for p in mj['piezas']:
-        V,F=load_obj(os.path.join(MOD,d,p['obj']))
+        V,F=load_obj(os.path.join(root,d,p['obj']))
         V=V*np.array(p['scale']);V=V@rot_yxz(p['rot']).T+np.array(p['pos']);T.append(V[F])
-    if os.path.exists(os.path.join(MOD,d,'base.obj')):
-        V,F=load_obj(os.path.join(MOD,d,'base.obj'));T.append(V[F])
+    if os.path.exists(os.path.join(root,d,'base.obj')):
+        V,F=load_obj(os.path.join(root,d,'base.obj'));T.append(V[F])
     return np.concatenate(T)
 def raster(T,cell):
     S=math.ceil(max(np.abs(T[:,:,0]).max(),np.abs(T[:,:,2]).max())/cell)*cell;N=int(round(2*S/cell))
@@ -56,7 +70,15 @@ def variants(d):
     return [os.path.join(par,x) for x in sib]
 for nn,u,d in items:
     cands=[]
-    for dv in variants(d):
+    for dv in ([None] if (nn,u) in OVR else variants(d)):
+        T=None
+        if dv is None:
+            for rt,dd in OVR[(nn,u)]:
+                T=tris_of(dd,rt);cell=0.1
+                S,N,lo,hi=raster(T,cell)
+                while N>90: cell+=0.05;S,N,lo,hi=raster(T,cell)
+                cands.append({'S':round(S,3),'c':round(cell,3),'N':N,'H':int(hi.max()),'lo':base64.b64encode(lo.tobytes()).decode(),'hi':base64.b64encode(hi.tobytes()).decode(),'src':('K:' if rt==MAL else '')+dd})
+            continue
         T=tris_of(dv);cell=0.1
         S,N,lo,hi=raster(T,cell)
         while N>90: cell+=0.05;S,N,lo,hi=raster(T,cell)
@@ -70,8 +92,8 @@ for nn,u,d in items:
         if len(vs)==3:break
     if not real:
         for c in vs:c['flat']=True
-    if (nn,u) in APPROX:
-        for c in vs:c['approx']=True
+    if (nn,u) in OVR_APPROX:
+        for c in vs:c['approx']=True;c['like']=OVR_APPROX[(nn,u)]
     out.setdefault(nn,{})[u]=vs;cnt+=1
     print(nn,u,['%.2f'%(c['H']/100) for c in vs],'flat' if not real else '',file=sys.stderr)
 # Unidades cuya malla del mod es plana en todas las variantes (proxy/ficha: la miniatura real del mod viene en un asset bundle que no está en la carpeta):

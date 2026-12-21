@@ -1,11 +1,46 @@
-// Geometría: peanas circulares, distancias borde a borde, coherencia, control de objetivos
+// Geometría: PEANAS REALES (círculo u óvalo/elipse) tomadas del base.obj del mod, distancias borde a borde exactas, coherencia, control de objetivos
+// Un modelo es {x,y,r} (círculo de radio r) o {x,y,r,bx,bz,th}: elipse de semiejes bx (eje x local) y bz (eje z local, hacia donde «mira» la miniatura), girada th (guiñada de la vista 3D:
+// el frente es (sin th, cos th) en coordenadas del tablero); r es el radio circunscrito (el mayor semieje). Un círculo con bx===bz no necesita th.
 const dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
-const gap=(a,b)=>Math.max(0,dist(a,b)-a.r-b.r);          // distancia entre peanas
+const isOval=m=>m.bx!==undefined&&m.bz!==undefined&&Math.abs(m.bx-m.bz)>1e-9;
+// punto de la forma más lejano en la dirección (dx,dy) (función soporte; las formas son convexas)
+function sup(m,dx,dy){
+ if(m.poly){let b=-1e18,p=null;for(const q of m.poly){const v=q.x*dx+q.y*dy;if(v>b){b=v;p=q;}}return [p.x,p.y];}
+ if(!isOval(m)){const r=m.rr!==undefined?m.rr:(m.r||0);if(!r)return [m.x,m.y];const L=Math.hypot(dx,dy)||1;return [m.x+dx/L*r,m.y+dy/L*r];}
+ const c=Math.cos(m.th||0),s=Math.sin(m.th||0),lx=dx*c-dy*s,lz=dx*s+dy*c,ax=m.bx-(m.sh||0),az=m.bz-(m.sh||0),k=Math.hypot(ax*lx,az*lz)||1,px=ax*ax*lx/k,pz=az*az*lz/k;
+ return [m.x+px*c+pz*s,m.y-px*s+pz*c];}
+const _cl=(a,b)=>{const ex=b[0]-a[0],ey=b[1]-a[1],L=ex*ex+ey*ey;let t=L?-(a[0]*ex+a[1]*ey)/L:0;t=t<0?0:t>1?1:t;return [a[0]+ex*t,a[1]+ey*t,t];};
+// distancia mínima entre dos formas convexas (GJK exacto, 0 si se tocan o solapan)
+function convexDist(A,B){
+ const S=(dx,dy)=>{const p=sup(A,dx,dy),q=sup(B,-dx,-dy);return [p[0]-q[0],p[1]-q[1]];};
+ let dx=B.x-A.x,dy=B.y-A.y;if(Math.abs(dx)+Math.abs(dy)<1e-12){dx=1;dy=0;}
+ let P=[S(dx,dy)],v=P[0];
+ for(let it=0;it<80;it++){
+  const vv=v[0]*v[0]+v[1]*v[1];if(vv<1e-20)return 0;
+  const w=S(-v[0],-v[1]);if(vv-(v[0]*w[0]+v[1]*w[1])<=1e-12*vv+1e-18)return Math.sqrt(vv);
+  P.push(w);
+  if(P.length===2){const c=_cl(P[0],P[1]);if(c[2]<=0){P=[P[0]];v=P[0];}else if(c[2]>=1){P=[P[1]];v=P[0];}else v=[c[0],c[1]];}
+  else{const [a,b,c3]=P;const cr=(p,q)=>p[0]*q[1]-p[1]*q[0];const d1=cr([b[0]-a[0],b[1]-a[1]],[-a[0],-a[1]]),d2=cr([c3[0]-b[0],c3[1]-b[1]],[-b[0],-b[1]]),d3=cr([a[0]-c3[0],a[1]-c3[1]],[-c3[0],-c3[1]]);
+   if((d1>=0&&d2>=0&&d3>=0)||(d1<=0&&d2<=0&&d3<=0))return 0;
+   let best=null;for(const [p,q] of [[a,b],[b,c3],[c3,a]]){const c=_cl(p,q),dd=c[0]*c[0]+c[1]*c[1];if(!best||dd<best.dd)best={dd,p,q,c};}
+   const c=best.c;if(c[2]<=0){P=[best.p];v=P[0];}else if(c[2]>=1){P=[best.q];v=P[0];}else{P=[best.p,best.q];v=[c[0],c[1]];}}
+ }
+ return Math.hypot(v[0],v[1]);}
+// distancia entre peanas (borde a borde); círculos: fórmula directa, óvalos: GJK
+const gap=(a,b)=>{const d=dist(a,b);if(!isOval(a)&&!isOval(b))return Math.max(0,d-a.r-b.r);if(d-a.r-b.r>60)return d-a.r-b.r;return convexDist(a,b);};
+// ¿se solapan las peanas (interiores que se cortan más de 1e-6")?
+const overlap=(a,b)=>{const d=dist(a,b);if(!isOval(a)&&!isOval(b))return d<a.r+b.r-1e-6;if(d>=a.r+b.r)return false;return convexDist({...a,sh:1e-6,rr:a.r-1e-6},{...b,sh:1e-6,rr:b.r-1e-6})<1e-9;};
+// distancia de un punto a la peana (0 si está dentro)
+const ptGap=(m,x,y)=>isOval(m)?convexDist(m,{x,y,r:0}):Math.max(0,Math.hypot(m.x-x,m.y-y)-m.r);
+// semiextensiones horizontales y verticales (para los bordes del tablero)
+function ext(m){if(!isOval(m))return [m.r,m.r];const c=Math.cos(m.th||0),s=Math.sin(m.th||0);return [Math.hypot(m.bx*c,m.bz*s),Math.hypot(m.bx*s,m.bz*c)];}
+// copia de un modelo desplazado (conserva forma y orientación)
+const mv=(m,x,y,th)=>{const o={x,y,r:m.r};if(m.bx!==undefined){o.bx=m.bx;o.bz=m.bz;}if(th!==undefined||m.th!==undefined)o.th=th!==undefined?th:m.th;return o;};
 const unitGap=(A,B)=>{let m=1e9;for(const a of A.models)for(const b of B.models){const g=gap(a,b);if(g<m)m=g;}return m;};
 const within=(A,B,d)=>unitGap(A,B)<=d+1e-9;
 // FAQ Core 7.0: un modelo en contacto que retrocede 3" ya no está en combate ⇒ el combat range es ESTRICTO (<3" de borde a borde)
 const withinC=(A,B)=>unitGap(A,B)<3-1e-6;
-const modelWithinPoint=(m,p,d)=>Math.max(0,dist(m,p)-m.r)<=d+1e-9;
+const modelWithinPoint=(m,p,d)=>ptGap(m,p.x,p.y)<=d+1e-9;
 // segmento círculo (para terreno rectangular): línea entre dos puntos cruza rectángulo
 function segHitsRect(a,b,R){
  let t0=0,t1=1,dx=b.x-a.x,dy=b.y-a.y;
@@ -18,7 +53,7 @@ function coherent(U){const M=U.models;const CR=(U.coh||0.5)+1e-9;if(M.length<=1)
  const seen=new Set([0]),q=[0];while(q.length){const i=q.pop();M.forEach((o,j)=>{if(!seen.has(j)&&gap(M[i],o)<=CR){seen.add(j);q.push(j);}});}
  return seen.size===M.length;}
 // disposición compacta (anillos) de n modelos de radio r alrededor de (cx,cy)
-function formation(n,r,cx,cy,cols){const out=[];if(n===0)return out;if(cols){const st=2*r+0.05;const c=Math.min(n,cols),rows=Math.ceil(n/c);for(let i=0;i<n;i++)out.push({x:cx+((i%c)-(c-1)/2)*st,y:cy+(Math.floor(i/c)-(rows-1)/2)*st,r});if(coherent({models:out}))return out;out.length=0;} // la cuadrícula debe ser coherente (Core 15.1); si no, retícula hexagonal
+function formationC(n,r,cx,cy,cols){const out=[];if(n===0)return out;if(cols){const st=2*r+0.05;const c=Math.min(n,cols),rows=Math.ceil(n/c);for(let i=0;i<n;i++)out.push({x:cx+((i%c)-(c-1)/2)*st,y:cy+(Math.floor(i/c)-(rows-1)/2)*st,r});if(coherent({models:out}))return out;out.length=0;} // la cuadrícula debe ser coherente (Core 15.1); si no, retícula hexagonal
  // Coherencia (Core 15.1): cada modelo a ≤½" de otro (≥7 modelos: de al menos 2). Retícula hexagonal compacta; cada modelo nuevo toca a ≥2 ya colocados (el primero y el segundo, a 1).
  const step=2*r+0.05,h=step*Math.sqrt(3)/2;const key=(a,b)=>a+','+b;const pos=(a,b)=>({x:(a+b/2)*step,y:b*h});const placed=[{a:0,b:0}],set=new Set([key(0,0)]);
  const NB=[[1,0],[-1,0],[0,1],[0,-1],[1,-1],[-1,1]];
@@ -30,6 +65,16 @@ function formation(n,r,cx,cy,cols){const out=[];if(n===0)return out;if(cols){con
  const P=placed.map(q=>pos(q.a,q.b));const mx=P.reduce((s,q)=>s+q.x,0)/n,my=P.reduce((s,q)=>s+q.y,0)/n;
  for(const q of P)out.push({x:cx+q.x-mx,y:cy+q.y-my,r});return out;}
 
+// disposición de n modelos con la forma de peana R: número (círculo de radio R) u objeto {r,bx,bz} (óvalo si bx!==bz; th = guiñada de la fila, el frente es (sin th, cos th)).
+// Los óvalos van en filas alineadas con el frente (eje largo hacia delante, como en la mesa); la formación debe ser coherente (Core 15.1).
+function formation(n,R,cx,cy,cols,th){
+ if(typeof R!=='object'||R===null||!isOval(R)){const o=formationC(n,typeof R==='object'&&R?R.r:R,cx,cy,cols);const t=th===undefined?Math.atan2(15-cx,11-cy):th;for(const m of o)m.th=t;return o;}
+ th=th===undefined?Math.atan2(15-cx,11-cy):th;const out=[];if(n===0)return out;const c0=Math.cos(th),s0=Math.sin(th),sa=2*R.bx+0.05,sd=2*R.bz+0.05;
+ const build=c=>{const o=[],rows=Math.ceil(n/c);for(let i=0;i<n;i++){const col=i%c,row=Math.floor(i/c),inRow=row===rows-1&&n%c?n%c:c;const lx=(col-(inRow-1)/2)*sa,lz=(row-(rows-1)/2)*sd;
+   o.push({x:cx+lx*c0+lz*s0,y:cy-lx*s0+lz*c0,r:R.r,bx:R.bx,bz:R.bz,th});}return o;};
+ const tryC=cols?[cols]:[];if(true){const c1=Math.max(1,Math.min(n,Math.round(Math.sqrt(n*R.bz/R.bx))));for(let d=0;d<n;d++){for(const c of [c1+d,c1-d])if(c>=1&&c<=n&&!tryC.includes(c))tryC.push(c);}}
+ for(const c of tryC){const o=build(c);if(coherent({models:o}))return o;}
+ return build(tryC[0]);}
 // ---- Objetivos con forma (círculo {x,y,r} o rectángulo girado {x,y,w,h,rot}) ----
 // distancia de un punto a la forma del objetivo (0 si está dentro). Un modelo está sobre el objetivo (total o parcialmente) si objDist(o,m.x,m.y)-m.r<=0.
 function objDist(o,px,py){
@@ -54,4 +99,18 @@ function rectObjDist(R,o){
  const cross=(a,b,c,d)=>{const o1=(b.x-a.x)*(c.y-a.y)-(b.y-a.y)*(c.x-a.x),o2=(b.x-a.x)*(d.y-a.y)-(b.y-a.y)*(d.x-a.x),o3=(d.x-c.x)*(a.y-c.y)-(d.y-c.y)*(a.x-c.x),o4=(d.x-c.x)*(b.y-c.y)-(d.y-c.y)*(b.x-c.x);return o1*o2<0&&o3*o4<0;};
  for(let i=0;i<4;i++)for(let j=0;j<4;j++)if(cross(A[i],A[(i+1)%4],B[j],B[(j+1)%4]))return 0;
  return m;}
-module.exports={withinC,dist,gap,unitGap,within,modelWithinPoint,segHitsRect,coherent,formation,objDist,objCorners,objOutline,rectObjDist};
+// distancia entre un modelo y la forma del objetivo (≤0 = el modelo está sobre el objetivo, total o parcialmente). Círculos: igual que antes; óvalos: GJK.
+function objGapM(o,m){
+ if(!isOval(m))return objDist(o,m.x,m.y)-m.r;
+ const sh=o.w?{x:o.x,y:o.y,poly:objCorners(o)}:{x:o.x,y:o.y,r:o.r||2};return convexDist(m,sh)-1e-9;}
+// distancia entre un modelo y un rectángulo alineado R={x0,y0,x1,y1} (0 si se tocan o solapan)
+function rectGapM(m,R){if(!isOval(m))return Math.max(0,Math.hypot(Math.max(R.x0-m.x,0,m.x-R.x1),Math.max(R.y0-m.y,0,m.y-R.y1))-m.r);
+ return convexDist(m,{x:(R.x0+R.x1)/2,y:(R.y0+R.y1)/2,poly:[{x:R.x0,y:R.y0},{x:R.x1,y:R.y0},{x:R.x1,y:R.y1},{x:R.x0,y:R.y1}]});}
+// ¿el modelo m, al ir de la posición f a la actual (m), solapa en algún punto del trayecto con el modelo em? (círculos: fórmula exacta; óvalos: barrido cada 0,05")
+function sweepHit(f,m,em){
+ if(!isOval(m)&&!isOval(em)){const dx=m.x-f.x,dy=m.y-f.y,L=dx*dx+dy*dy||1e-9;let t=((em.x-f.x)*dx+(em.y-f.y)*dy)/L;t=Math.max(0,Math.min(1,t));return Math.hypot(em.x-(f.x+t*dx),em.y-(f.y+t*dy))<em.r+m.r;}
+ const L=Math.hypot(m.x-f.x,m.y-f.y),n=Math.max(1,Math.ceil(L/0.05));let dth=((m.th||0)-(f.th||0));dth=Math.atan2(Math.sin(dth),Math.cos(dth));
+ for(let k=0;k<=n;k++){const t=k/n;if(overlap({...m,x:f.x+(m.x-f.x)*t,y:f.y+(m.y-f.y)*t,th:(f.th||0)+dth*t},em))return true;}return false;}
+// distancia del punto (px,py) al punto MÁS LEJANO de la peana (para «wholly within X" de un punto»)
+function farDist(m,px,py){if(!isOval(m))return Math.hypot(m.x-px,m.y-py)+m.r;let dx=m.x-px,dy=m.y-py,best=0;for(let i=0;i<6;i++){const q=sup(m,dx,dy);const d=Math.hypot(q[0]-px,q[1]-py);if(d>best)best=d;dx=q[0]-px;dy=q[1]-py;}return best;}
+module.exports={sweepHit,farDist,rectGapM,isOval,sup,convexDist,overlap,ptGap,ext,mv,objGapM,withinC,dist,gap,unitGap,within,modelWithinPoint,segHitsRect,coherent,formation,objDist,objCorners,objOutline,rectObjDist};

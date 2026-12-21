@@ -6,13 +6,13 @@ module.exports=function install(g,owner){ if(!g._replay)(g._installs=g._installs
  const pick=()=>g.regimentPick&&g.regimentPick[owner],enh=()=>g.enhPick&&g.enhPick[owner];
  const gen=()=>g.live(owner).find(u=>u.general),tk=()=>g.round*10+g.turn;
  const mine=()=>g.units.filter(u=>u.owner===owner);
- const wh=(u,c,r)=>u.models.every(m=>c.models.some(mm=>Math.hypot(m.x-mm.x,m.y-mm.y)-m.r-mm.r<=r));
+ const wh=(u,c,r)=>u.models.every(m=>c.models.some(mm=>G.gap(m,mm)<=r));
  // Better Late Than Never — Setup / Your Movement Phase: "A unit of Ironguts with 4 models is not set up during the deployment phase. Instead, in the third battle round, that unit can use the following ability: LET'S GET STUCK IN - Your Movement Phase. Effect: Set up this unit wholly within friendly territory, wholly within 6" of the battlefield edge, and not in combat."
  const late=mine().find(u=>u.name==='Ironguts'&&u.n0===4);if(late)late.reserve=true;
  A[owner].push({name:"Let's Get Stuck In",phase:'movement',who:'own',trait:true,can:()=>!!late&&late.reserve&&!late.destroyed&&g.round===3,run(ag){const u=late,f=g.live(1-owner),terr=g.cfg&&g.cfg.territory?g.cfg.territory(owner):null;
-  const edge=(m)=>Math.min(m.x,m.y,g.W-m.x,g.H-m.y)+m.r<=6; // «wholly within 6"»: el modelo entero (centro + radio)
-  for(let i=0;i<2000;i++){const p=ag.deployPoint?ag.deployPoint(g,u,i):{x:g.rng.next()*g.W,y:g.rng.next()*g.H};const ms=G.formation(u.n0,u.r,p.x,p.y);const tmp={models:ms};
-   if(ms.every(m=>m.x>=m.r&&m.y>=m.r&&m.x<=g.W-m.r&&m.y<=g.H-m.r&&edge(m)&&(!terr||terr(m)))&&f.every(e=>G.unitGap(tmp,e)>3)&&!g.overlapAny(u,ms)){g.place(u,p.x,p.y);u.reserve=false;if(!g.units.includes(u))g.units.push(u);return;}}}});
+  const edge=(m)=>Math.min(m.x+G.ext(m)[0],m.y+G.ext(m)[1],g.W-m.x+G.ext(m)[0],g.H-m.y+G.ext(m)[1])<=6; // «wholly within 6"»: el modelo entero (centro + radio)
+  for(let i=0;i<2000;i++){const p=ag.deployPoint?ag.deployPoint(g,u,i):{x:g.rng.next()*g.W,y:g.rng.next()*g.H};const ms=G.formation(u.n0,u.shape||u.r,p.x,p.y);const tmp={models:ms};
+   if(ms.every(m=>g.inBoard([m])&&edge(m)&&(!terr||terr(m)))&&f.every(e=>G.unitGap(tmp,e)>3)&&!g.overlapAny(u,ms)){g.place(u,p.x,p.y);u.reserve=false;if(!g.units.includes(u))g.units.push(u);return;}}}});
  // It's a Hard Life — Any Hero Phase, Declare: "Pick a friendly Gnoblars unit within your general's combat range to be the target." Effect: "Roll a D3. On a 2+: • Heal (X) your general where X is an amount equal to the roll. • 1 model in that Gnoblars unit is slain."
  if(pick()==="It's a Hard Life")A[owner].push({name:"It's a Hard Life",phase:'hero',who:'any',can:()=>!!gen()&&hl().length>0,run(ag){const l=hl();const t=ag.pickUnits?ag.pickUnits(g,owner,l,1,"It's a Hard Life")[0]:l[0];const r=g.rng.d3();if(r<2)return;if(!g.fx(gen(),'noHeal',{}).has)gen().dmg=Math.max(0,gen().dmg-r);g.slayModel(t,null);}});
  function hl(){const x=gen();return x?g.live(owner).filter(u=>u.name==='Gnoblars'&&G.within(x,u,3)):[];}

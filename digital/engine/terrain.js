@@ -12,12 +12,12 @@ P.cover=function(att,tgt,mode,am){
  // al punto más cercano de un modelo de la unidad objetivo sin pasar por encima de un terreno). Se evalúa por modelo atacante (am) y contra su modelo objetivo más cercano.
  const TF=[...(this.terrain||[]),...(this.extraTF||[]),...(this.icons||[])];if(!TF.length)return false;
  if(tgt.kw.includes('FLY')||tgt.chargedTurn===this.round*10+this.turn)return false;
- if(this.isCoA&&this.isCoA()&&tgt.models.length&&this.objectives.some(o=>this.fortified(o)&&tgt.models.every(m=>G.objDist(o,m.x,m.y)-m.r<=0)))return true; // fortified objective: la unidad está en Cover
+ if(this.isCoA&&this.isCoA()&&tgt.models.length&&this.objectives.some(o=>this.fortified(o)&&tgt.models.every(m=>G.objGapM(o,m)<=0)))return true; // fortified objective: la unidad está en Cover
  for(const T of TF){
-  const on=tgt.models.every(m=>m.x>=T.x0-m.r&&m.x<=T.x1+m.r&&m.y>=T.y0-m.r&&m.y<=T.y1+m.r);
+  const on=tgt.models.every(m=>m.x>=T.x0-G.ext(m)[0]&&m.x<=T.x1+G.ext(m)[0]&&m.y>=T.y0-G.ext(m)[1]&&m.y<=T.y1+G.ext(m)[1]);
   if(on)return true;}
  const A=am?[am]:att.models;
- for(const a of A){let b=null,bg=1e9;for(const t of tgt.models){const d=Math.hypot(a.x-t.x,a.y-t.y)-a.r-t.r;if(d<bg){bg=d;b=t;}}
+ for(const a of A){let b=null,bg=1e9;for(const t of tgt.models){const d=G.gap(a,t);if(d<bg){bg=d;b=t;}}
   if(b&&TF.some(T=>G.segHitsRect(a,b,T)))return true;}
  return false;};
 function rectOk(g,p,R,others){
@@ -76,20 +76,20 @@ P._setupTerrain=function(defender){
 P.deployUnits=function(armyA,armyB,attacker){
  const order=[[attacker,attacker===0?armyA:armyB],[1-attacker,attacker===0?armyB:armyA]];
  for(const [p,arm] of order){const ag=this.agents[p];const dt=this.cfg.distTo(1-p);
-  const legal=(u,ms)=>{if(!ms.every(m=>m.x>=m.r&&m.y>=m.r&&m.x<=this.W-m.r&&m.y<=this.H-m.r))return false;
+  const legal=(u,ms)=>{if(!ms.every(m=>this.inBoard([m])))return false;
    if(!ms.every(m=>this.cfg.territory(p)({x:m.x,y:m.y})))return false;
    if(!ms.every(m=>dt(m)-m.r>6))return false;
-   if(this.terrain.some(T=>ms.some(m=>m.x>=T.x0-m.r&&m.x<=T.x1+m.r&&m.y>=T.y0-m.r&&m.y<=T.y1+m.r)&&T.large))return false;
+   if(this.terrain.some(T=>ms.some(m=>m.x>=T.x0-G.ext(m)[0]&&m.x<=T.x1+G.ext(m)[0]&&m.y>=T.y0-G.ext(m)[1]&&m.y<=T.y1+G.ext(m)[1])&&T.large))return false;
    if(this.unstableHit(ms))return false;
    return !this.overlapAny(u,ms);};
   const shapes=u=>[0,Math.ceil(Math.sqrt(u.n0)*1.8),Math.ceil(u.n0/2),u.n0,Math.ceil(u.n0/3),Math.ceil(u.n0/4)].filter((v,i,a)=>a.indexOf(v)===i);
   const tryUnit=(u)=>{let ok=false,last=null;
    for(let i=0;i<3000&&!ok;i++){const pt=ag.deployPoint?ag.deployPoint(this,u,i):{x:this.rng.next()*this.W,y:this.rng.next()*this.H};last=pt;
-    for(const cols of shapes(u)){const ms=G.formation(u.n0,u.r,pt.x,pt.y,cols);
+    for(const cols of shapes(u)){const ms=G.formation(u.n0,u.shape||u.r,pt.x,pt.y,cols);
      if(legal(u,ms)){this.place(u,pt.x,pt.y,cols);this.units.push(u);ok=true;break;}}}
    if(!ok){ // búsqueda sistemática en cuadrícula, del punto preferido hacia fuera
     const pts=[];for(let x=1;x<=29;x+=0.5)for(let y=1;y<=21;y+=0.5)pts.push([x,y]);const c0=last||{x:15,y:11};pts.sort((a,b)=>Math.hypot(a[0]-c0.x,a[1]-c0.y)-Math.hypot(b[0]-c0.x,b[1]-c0.y));
-    for(const q of pts){for(const cols of shapes(u)){const ms=G.formation(u.n0,u.r,q[0],q[1],cols);if(legal(u,ms)){this.place(u,q[0],q[1],cols);this.units.push(u);ok=true;break;}}if(ok)break;}}
+    for(const q of pts){for(const cols of shapes(u)){const ms=G.formation(u.n0,u.shape||u.r,q[0],q[1],cols);if(legal(u,ms)){this.place(u,q[0],q[1],cols);this.units.push(u);ok=true;break;}}if(ok)break;}}
    return ok;};
   // Si alguna unidad no cabe, se recoloca el ejército entero empezando por las unidades de mayor huella (como al colocar de verdad sobre la mesa).
   let pending=[];
@@ -99,7 +99,7 @@ P.deployUnits=function(armyA,armyB,attacker){
    pending=list.filter(u=>!tryUnit(u));if(!pending.length)break;}
   for(const u of pending){let ok=false;
    if(!ok){ // sin hueco legal: se coloca dentro del territorio propio ignorando la regla de 6"
-    for(let i=0;i<4000&&!ok;i++){const pt={x:1+this.rng.next()*28,y:1+this.rng.next()*20};const cols=shapes(u)[i%shapes(u).length];const ms=G.formation(u.n0,u.r,pt.x,pt.y,cols);if(ms.every(m=>m.x>=m.r&&m.y>=m.r&&m.x<=this.W-m.r&&m.y<=this.H-m.r&&this.cfg.territory(p)({x:m.x,y:m.y}))&&!this.unstableHit(ms)&&!this.overlapAny(u,ms)){this.place(u,pt.x,pt.y,cols);this.units.push(u);ok=true;this.say('  (despliegue relajado: sin hueco legal a >6" para '+u.name+')');if(process.env.DEBUGDEP){console.log(arm.units.map(q=>q.name+':'+(q.models.length?q.models[0].x.toFixed(0)+','+q.models[0].y.toFixed(0):'-')+'/'+q.n0+'x'+q.r).join(' | '));let c1=0,c2=0;for(let x=1;x<=29;x+=0.5)for(let y=1;y<=21;y+=0.5)for(const cols of shapes(u)){const ms=G.formation(u.n0,u.r,x,y,cols);const b=ms.every(m=>m.x>=m.r&&m.y>=m.r&&m.x<=this.W-m.r&&m.y<=this.H-m.r)&&ms.every(m=>this.cfg.territory(p)({x:m.x,y:m.y}))&&ms.every(m=>dt(m)-m.r>6);if(b){c1++;if(!this.overlapAny(u,ms))c2++;}}console.log('legal sin solape',c1,'con solape',c2);}if(process.env.DEBUGDEP)console.log('RELAX',u.name,u.n0,u.r,'armyArea',arm.units.reduce((a,q)=>a+Math.PI*q.r*q.r*q.n0,0).toFixed(0),'units',arm.units.length,this.cfg.mapName,'terr',this.terrain.map(t=>t.x0.toFixed(0)+','+t.y0.toFixed(0)).join(' '));}}
+    for(let i=0;i<4000&&!ok;i++){const pt={x:1+this.rng.next()*28,y:1+this.rng.next()*20};const cols=shapes(u)[i%shapes(u).length];const ms=G.formation(u.n0,u.shape||u.r,pt.x,pt.y,cols);if(ms.every(m=>this.inBoard([m])&&this.cfg.territory(p)({x:m.x,y:m.y}))&&!this.unstableHit(ms)&&!this.overlapAny(u,ms)){this.place(u,pt.x,pt.y,cols);this.units.push(u);ok=true;this.say('  (despliegue relajado: sin hueco legal a >6" para '+u.name+')');if(process.env.DEBUGDEP){console.log(arm.units.map(q=>q.name+':'+(q.models.length?q.models[0].x.toFixed(0)+','+q.models[0].y.toFixed(0):'-')+'/'+q.n0+'x'+q.r).join(' | '));let c1=0,c2=0;for(let x=1;x<=29;x+=0.5)for(let y=1;y<=21;y+=0.5)for(const cols of shapes(u)){const ms=G.formation(u.n0,u.shape||u.r,x,y,cols);const b=ms.every(m=>this.inBoard([m]))&&ms.every(m=>this.cfg.territory(p)({x:m.x,y:m.y}))&&ms.every(m=>dt(m)-m.r>6);if(b){c1++;if(!this.overlapAny(u,ms))c2++;}}console.log('legal sin solape',c1,'con solape',c2);}if(process.env.DEBUGDEP)console.log('RELAX',u.name,u.n0,u.r,'armyArea',arm.units.reduce((a,q)=>a+Math.PI*q.r*q.r*q.n0,0).toFixed(0),'units',arm.units.length,this.cfg.mapName,'terr',this.terrain.map(t=>t.x0.toFixed(0)+','+t.y0.toFixed(0)).join(' '));}}
     if(!ok){let q=null;for(let k=0;k<400&&!q;k++){const c={x:2+this.rng.next()*26,y:2+this.rng.next()*18};if(this.cfg.territory(p)(c))q=c;}q=q||{x:15,y:p===this.cfg.attacker?4:18};this.place(u,q.x,q.y);this.units.push(u);this.say('  (despliegue forzado: sin hueco legal para '+u.name+')');if(process.env.DEBUGDEP)console.log('FORZADO',u.name,u.n0,u.r);}}
   }}
 };

@@ -1,7 +1,8 @@
 'use strict';
 // Motor Spearhead (AoS 4ª ed.) — núcleo. Reglas: Core p6-28 + Spearhead p43-59 + FAQ/errata abril 2026.
 const {RNG}=require('./rng.js');const G=require('./geom.js');const LOS=require('./los.js');
-const BASE={INFANTRY:0.63,CAVALRY:0.95,MONSTER:2.0,'WAR MACHINE':1.2,BEAST:0.9};   // radios provisionales (pulgadas) — sustituir por peanas reales del mod
+const BASE={INFANTRY:0.63,CAVALRY:0.95,MONSTER:2.0,'WAR MACHINE':1.2,BEAST:0.9};   // radios de reserva SOLO para unidades de prueba sin peana en bases.json
+const BASES=require('./bases.json');   // peanas REALES del mod (base.obj): semiejes bx (x local) y bz (z local = frente) en pulgadas; tools/mk_bases.py
 const PHASES=['start','hero','movement','shooting','charge','combat','end'];
 let UID=1;
 function baseR(u){if(u.kw.includes('MONSTER'))return BASE.MONSTER;if(u.kw.includes('WAR MACHINE'))return BASE['WAR MACHINE'];if(u.kw.includes('CAVALRY'))return BASE.CAVALRY;if(u.kw.includes('BEAST'))return BASE.BEAST;return BASE.INFANTRY;}
@@ -9,7 +10,8 @@ function makeUnit(def,owner,opts={}){
  const u={id:UID++,owner,name:def.n,def,mv:parseMove(def.mv),hp:def.hp,sv:parseInt(def.sv)||7,ctl:def.ctl,ward:def.ward?parseInt(def.ward):null,
   kw:def.kw||[],weapons:(def.weapons||[]).map(w=>({...w})),abil:def.abil||[],general:!!def.general,models:[],n0:0,dmg:0,
   fx:[],used:{},flags:{},reinf:!!def.reinforcement||(def.kw||[]).includes('REINFORCEMENTS'),replacement:!!opts.replacement,destroyed:false,reserve:false,enh:[],tokens:{}};
- u.n0=def.models;u.r=baseR(u);return u;}
+ u.n0=def.models;const B=BASES[def.n];
+ if(B){u.r=Math.max(B.bx,B.bz);u.shape=Math.abs(B.bx-B.bz)>1e-9?{r:u.r,bx:B.bx,bz:B.bz}:null;u.mm=B.mm;}else{u.r=baseR(u);u.shape=null;}return u;}
 const COMPK=new Set(['hit','wound','atk','rend','rendSet','crit2','critAW','critMortal','critD6','hitMortal','dmg','dmgSet','damage']);
 function parseMove(m){if(typeof m==='number')return m;const s=String(m);const e=s.match(/^D6\+(\d+)$/);return e?{rand:'D6',add:+e[1]}:parseInt(s)||0;}
 class Game{
@@ -35,7 +37,7 @@ class Game{
  // Terreno: solo bloquean los obscuring (regla Spearhead) salvo ignoreTerrain; los MODELOS (de cualquier unidad, propia o enemiga) bloquean según su malla real (engine/los.js).
  _modelSeesC(A,m,B,mode){const sig=this._sig(A,B);if(this._msSig!==sig){this._msSig=sig;this._msC=new Map();}const i=A.models.indexOf(m);const k=A.id+':'+i+':'+B.id+':'+mode;let v=this._msC.get(k);if(v===undefined){v=i<0?true:this.modelSees(A,i,B,mode==='melee');this._msC.set(k,v);}return v;}
  _terrBlocks(A,a,b,ignoreTerrain){if(ignoreTerrain||A.kw.includes('FLY'))return false;for(const T of this.terrain){if(T.obscuring&&G.segHitsRect(a,b,T))return true;}return false;}
- _sig(A,B){let h=0;for(const u of this.units){if(u.destroyed||u.reserve)continue;h=(h*31+u.id)|0;for(const m of u.models)h=(h*31+((m.x*100)|0)*7+((m.y*100)|0))|0;}
+ _sig(A,B){let h=0;for(const u of this.units){if(u.destroyed||u.reserve)continue;h=(h*31+u.id)|0;for(const m of u.models)h=(h*31+((m.x*100)|0)*7+((m.y*100)|0)+((((m.th||0)*100)|0)*13))|0;}
   for(const u of [A,B])if(!this.units.includes(u))for(const m of u.models)h=(h*31+((m.x*100)|0)*7+((m.y*100)|0))|0;return h;}
  visible(A,B,ignoreTerrain){
   const cloak=B.fx&&B.fx.some(f=>f.k==='cloak');
@@ -44,13 +46,13 @@ class Game{
   const r=this._visible(A,B,ignoreTerrain,cloak);if(key&&!cloak)this._losC.set(key,r);return r;}
  _visible(A,B,ignoreTerrain,cloak){
   const blk=LOS.allBlockers(this,A,B);
-  const pairs=[];for(let i=0;i<A.models.length;i++)for(let j=0;j<B.models.length;j++){const a=A.models[i],b=B.models[j];if(cloak&&Math.hypot(a.x-b.x,a.y-b.y)-a.r-b.r>12)continue;if(this._terrBlocks(A,a,b,ignoreTerrain))continue;pairs.push([i,j]);}
+  const pairs=[];for(let i=0;i<A.models.length;i++)for(let j=0;j<B.models.length;j++){const a=A.models[i],b=B.models[j];if(cloak&&G.gap(a,b)>12)continue;if(this._terrBlocks(A,a,b,ignoreTerrain))continue;pairs.push([i,j]);}
   for(const [i,j] of pairs)if(LOS.pairClear(A,A.models[i],i,B,B.models[j],j,blk,false))return true;
   for(const [i,j] of pairs)if(LOS.pairClear(A,A.models[i],i,B,B.models[j],j,blk,true))return true;
   return false;}
  // ¿ve el modelo a (índice ai) de la unidad A a alguno de los modelos de B? (FAQ Core 16.0: solo atacan los modelos para los que el objetivo es visible)
  modelSees(A,ai,B,ignoreTerrain){const a=A.models[ai];const blk=LOS.allBlockers(this,A,B);const cloak=B.fx&&B.fx.some(f=>f.k==='cloak');const js=[];
-  for(let j=0;j<B.models.length;j++){const b=B.models[j];if(cloak&&Math.hypot(a.x-b.x,a.y-b.y)-a.r-b.r>12)continue;if(this._terrBlocks(A,a,b,ignoreTerrain))continue;js.push(j);}
+  for(let j=0;j<B.models.length;j++){const b=B.models[j];if(cloak&&G.gap(a,b)>12)continue;if(this._terrBlocks(A,a,b,ignoreTerrain))continue;js.push(j);}
   for(const j of js)if(LOS.pairClear(A,a,ai,B,B.models[j],j,blk,false))return true;
   for(const j of js)if(LOS.pairClear(A,a,ai,B,B.models[j],j,blk,true))return true;return false;}
  rerollHook(kind,u,v){
@@ -67,7 +69,7 @@ class Game{
  inCombat(u){return this.enemiesInCombat(u).length>0;}
  centroid(u){const n=u.models.length;return {x:u.models.reduce((s,m)=>s+m.x,0)/n,y:u.models.reduce((s,m)=>s+m.y,0)/n};}
  // ---------- deployment ----------
- place(u,cx,cy,cols){u.models=G.formation(u.n0,u.r,cx,cy,cols);if(u.roles)u.models.forEach((m,i)=>{if(u.roles[i])m.role=u.roles[i];});u.reserve=false;u.destroyed=false;u.placedTurn=this.round*10+this.turn;}
+ place(u,cx,cy,cols){u.models=G.formation(u.n0,u.shape||u.r,cx,cy,cols);if(u.roles)u.models.forEach((m,i)=>{if(u.roles[i])m.role=u.roles[i];});u.reserve=false;u.destroyed=false;u.placedTurn=this.round*10+this.turn;}
  inTerritory(pt,owner){const t=this.cfg.territory(owner);return t(pt);}
  // ---------- ataque ----------
  weaponAbils(w){return (w.ab||'').split(/,\s*/).map(s=>s.trim()).filter(s=>s&&s!=='-');}
@@ -90,7 +92,7 @@ class Game{
    // modelos que atacan: los que alcanzan (simplificación: todos los modelos con el objetivo en alcance/visible)
    const _curv=mode==='ranged'&&att.general&&this.curvedShots&&this.curvedShots[att.owner]&&this.leeward&&this.leeward[att.owner];const _ep=_curv?this.edgePt(att.owner,tgt):null;
    const gf=mode==='ranged'&&this.guardFar(tgt);
-   let models=att.models.filter(m0=>{const m=_ep||m0;if(mode==='ranged'){const rng2=(parseInt(w.rng)||0)+this.fx(att,'range',{w}).sum+0;if(gf&&!tgt.models.some(t=>Math.max(0,G.dist(m,t)-m.r-t.r)<=12+1e-9))return false;return tgt.models.some(t=>Math.max(0,G.dist(m,t)-m.r-t.r)<=rng2);}return tgt.models.some(t=>Math.max(0,G.dist(m,t)-m.r-t.r)<3-1e-6);});
+   let models=att.models.filter(m0=>{const m=_ep||m0;if(mode==='ranged'){const rng2=(parseInt(w.rng)||0)+this.fx(att,'range',{w}).sum+0;if(gf&&!tgt.models.some(t=>G.gap(m,t)<=12+1e-9))return false;return tgt.models.some(t=>G.gap(m,t)<=rng2);}return tgt.models.some(t=>G.gap(m,t)<3-1e-6);});
    if(!_ep&&att.id&&this.units.includes(att))models=models.filter(m0=>{return this._modelSeesC(att,m0,tgt,mode);}); // FAQ Core 16.0: solo atacan los modelos para los que el objetivo es visible
    if(opts.models)models=models.filter(m=>opts.models.includes(m));
    let takeOf=null;if(plan){takeOf=new Map(plan.entries.filter(e=>e.w===w&&e.take>0).map(e=>[e.m,e.take]));models=att.models.filter(m=>takeOf.has(m));}

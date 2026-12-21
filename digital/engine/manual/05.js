@@ -8,7 +8,7 @@ module.exports=function install(g,owner){ if(!g._replay)(g._installs=g._installs
  const A=g.abilities=g.abilities||[[],[]];g.unitAbilities=g.unitAbilities||{};g.consecrated=g.consecrated||[];
  const pick=()=>g.regimentPick&&g.regimentPick[owner],enh=()=>g.enhPick&&g.enhPick[owner];
  const gen=()=>g.live(owner).find(u=>u.general),tk=()=>g.round*10+g.turn;
- const touching=(u,o)=>u.models.some(m=>OD(o,m.x,m.y)-m.r<=0);
+ const touching=(u,o)=>u.models.some(m=>G.objGapM(o,m)<=0);
  // The Officar's Order — Once Per Battle Round, Start of Battle Round: "Pick a battle tactic card in your hand and place it face-down separately... When you use the command on that card, it is not discarded but returns to your hand... you cannot use the command on it in the same phase it went back into your hand." (depende del sistema de cartas: g.cards.officar(owner))
  g.on('startRound',()=>{if(g.cards&&g.cards.officar)g.cards.officar(owner);});
  // For Sigmar, Charge! — Passive: "Friendly CAVALRY units have STRIKE-FIRST if they charged in the same turn."
@@ -25,7 +25,7 @@ module.exports=function install(g,owner){ if(!g._replay)(g._installs=g._installs
  // Glimmering — Passive: "Each phase, you can re-roll 1 hit roll, or 1 wound roll, or 1 save roll made for your general."
  if(enh()==='Glimmering'){const x=gen();if(x)g.addFx(x,{k:'rerollOne',flag:true,until:'battle'});}
  // Decisive Commander — Your Hero Phase, Declare: "Pick a friendly Freeguild Steelhelms unit wholly within 12" of this unit to be the target and roll a dice." Effect: "On a 2+, pick: On Your Feet!: If the target unit is not in combat you can return D3 slain models to it. Yield No Quarter!: Add 3 to the target unit's control score until the start of your next turn."
- g.unitAbilities['Freeguild Cavalier-Marshal:Decisive Commander']={phase:'hero',run(ag,u){const c=g.live(owner).filter(t=>t.name==='Freeguild Steelhelms'&&t.models.every(m=>u.models.some(mm=>Math.hypot(m.x-mm.x,m.y-mm.y)-m.r-mm.r<=12)));if(!c.length)return;const t=ag.pickTarget?ag.pickTarget(g,u,c,'Decisive Commander'):c[0];if(g.rng.d6()<2)return;
+ g.unitAbilities['Freeguild Cavalier-Marshal:Decisive Commander']={phase:'hero',run(ag,u){const c=g.live(owner).filter(t=>t.name==='Freeguild Steelhelms'&&t.models.every(m=>u.models.some(mm=>G.gap(m,mm)<=12)));if(!c.length)return;const t=ag.pickTarget?ag.pickTarget(g,u,c,'Decisive Commander'):c[0];if(g.rng.d6()<2)return;
   const opts=[];if(!g.inCombat(t)&&t.models.length<t.n0)opts.push('On Your Feet!');opts.push('Yield No Quarter!');const o=ag.choose?ag.choose(g,'Decisive Commander',opts,{u,t}):opts[0];
   if(o==='On Your Feet!')g.returnModels(t,g.rng.d3());else g.addFx(t,{k:'ctl',v:3,until:'nextturn'});}};
  // Consecrate the Land — Your Movement Phase, Declare: "If this unit is contesting an objective you control that is not contested by any enemy models, roll a dice." Effect: "On a 3+, that objective is considered by you to be consecrated. Friendly units have WARD (6+) while they are contesting a consecrated objective. If your opponent gains control of a consecrated objective, it is no longer consecrated."

@@ -7,7 +7,7 @@ P.legalTargets=function(user,ab){
  const pool=this.live(d.side==='enemy'?1-user.owner:user.owner);
  return pool.filter(t=>{
   if(d.exceptSelf&&t===user)return false;
-  if(d.within!=null){const g=G.unitGap(user,t);if(d.wholly){if(!t.models.every(m=>user.models.some(a=>Math.max(0,G.dist(a,m)-a.r-m.r)<=d.within)))return false;}else if(g>d.within)return false;}
+  if(d.within!=null){const g=G.unitGap(user,t);if(d.wholly){if(!t.models.every(m=>user.models.some(a=>G.gap(a,m)<=d.within)))return false;}else if(g>d.within)return false;}
   if(d.vis&&!this.visible(user,t))return false;
   if(d.inCombat&&!this.inCombat(t))return false;if(d.notInCombat&&this.inCombat(t))return false;
   return true;});};
@@ -37,14 +37,18 @@ P.returnModels=function(u,n){if(this.fx(u,'noHeal',{}).has)return;const have=u.m
  // a ≤½" de al menos 2 de ellos. Solo pueden quedar en combate con una unidad enemiga si su unidad ya estaba en combate con ella. Sin solapar modelos ni salirse del tablero (no hay otra restricción de distancia a enemigos).
  const G2=require('./geom.js');const pk=this.round+'.'+this.turn+'.'+this.phase;const CR=(u.coh||0.5)+1e-9;
  const combatFoes=new Set(this.enemiesInCombat(u));
- const okPos=(x,y,r)=>{if(x<r||y<r||x>this.W-r||y>this.H-r)return false;if(this.unstableHit&&this.unstableHit([{x,y,r}]))return false;for(const o of this.units){if(o.destroyed||o.reserve)continue;for(const b of o.models)if(Math.hypot(x-b.x,y-b.y)<r+b.r+0.001)return false;}
-  for(const o of this.units){if(o.owner===u.owner||o.destroyed||o.reserve||combatFoes.has(o))continue;for(const f of o.models)if(Math.hypot(x-f.x,y-f.y)-r-f.r<=3)return false;}return true;};
+ const proto=u.models[0]||null;const mk=(x,y,th)=>proto&&proto.bx!==undefined?{x,y,r:u.r,bx:proto.bx,bz:proto.bz,th}:{x,y,r:u.r};
+ const okPos=c=>{if(!this.inBoard([c]))return false;if(this.unstableHit&&this.unstableHit([c]))return false;for(const o of this.units){if(o.destroyed||o.reserve)continue;for(const b of o.models)if(G2.gap(c,b)<0.001)return false;}
+  for(const o of this.units){if(o.owner===u.owner||o.destroyed||o.reserve||combatFoes.has(o))continue;for(const f of o.models)if(G2.gap(c,f)<=3)return false;}return true;};
  for(let k=0;k<n;k++){let placed=false;const orig=u.models.filter(m=>m._addP!==pk);
   for(const gap of [0.05,0.2,0.35,0.5]){if(placed)break;
-   for(const b of orig){if(placed)break;for(let a=0;a<24&&!placed;a++){const ang=a*Math.PI/12,d=b.r+u.r+gap*0.999;const x=b.x+Math.cos(ang)*d,y=b.y+Math.sin(ang)*d;
-    if(!okPos(x,y,u.r))continue;
-    const near=orig.filter(o=>Math.max(0,Math.hypot(x-o.x,y-o.y)-u.r-o.r)<=CR).length;if(near<(u.models.length+1>=7?2:1))continue;
-    const cand=u.models.concat([{x,y,r:u.r}]);if(!G2.coherent({models:cand,coh:u.coh}))continue;u.models.push({x,y,r:u.r,_addP:pk});placed=true;}}}
+   for(const b of orig){if(placed)break;for(let a=0;a<24&&!placed;a++){const ang=a*Math.PI/12,ux=Math.cos(ang),uy=Math.sin(ang),th=b.th||0;
+    // distancia de centros para que la separación borde a borde con b sea gap (círculos: fórmula; óvalos: bisección sobre la distancia exacta)
+    let d=b.r+u.r+gap*0.999;if(G2.isOval(b)||G2.isOval(mk(0,0,th))){let lo=0,hi=b.r+u.r+gap;for(let it=0;it<40;it++){const mid=(lo+hi)/2;if(G2.gap(mk(b.x+ux*mid,b.y+uy*mid,th),b)<gap*0.999)lo=mid;else hi=mid;}d=hi;}
+    const c=mk(b.x+ux*d,b.y+uy*d,th);
+    if(!okPos(c))continue;
+    const near=orig.filter(o=>G2.gap(c,o)<=CR).length;if(near<(u.models.length+1>=7?2:1))continue;
+    const cand=u.models.concat([c]);if(!G2.coherent({models:cand,coh:u.coh}))continue;u.models.push({...c,_addP:pk});placed=true;}}}
   if(!placed)break;}};
 P.heal=function(u,n){if(!u||this.fx(u,'noHeal',{}).has)return 0;const b=u.dmg;u.dmg=Math.max(0,u.dmg-n);return b-u.dmg;};
 module.exports={};

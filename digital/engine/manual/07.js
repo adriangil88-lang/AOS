@@ -8,7 +8,7 @@ module.exports=function install(g,owner){ if(!g._replay)(g._installs=g._installs
  const A=g.abilities=g.abilities||[[],[]];g.unitAbilities=g.unitAbilities||{};
  const pick=()=>g.regimentPick&&g.regimentPick[owner],enh=()=>g.enhPick&&g.enhPick[owner];
  const gen=()=>g.live(owner).find(u=>u.general),tk=()=>g.round*10+g.turn;
- const wh=(u,c,r)=>u.models.every(m=>c.models.some(mm=>Math.hypot(m.x-mm.x,m.y-mm.y)-m.r-mm.r<=r));
+ const wh=(u,c,r)=>u.models.every(m=>c.models.some(mm=>G.gap(m,mm)<=r));
  // Blood Rites — Start of each battle round: «At the start of each battle round, all friendly units gain the Blood Rites passive ability that corresponds to the current battle round number (units keep all Blood Rites abilities gained in previous battle rounds). Round 1: QUICKENING BLOODLUST - Add 1 to run rolls for this unit. Round 2: HEADLONG FURY - Add 1 to charge rolls for this unit. Round 3: ZEALOT'S RAGE - Add 1 to hit rolls for combat attacks made by this unit. Round 4: SLAUGHTERER'S STRENGTH - Add 1 to wound rolls for combat attacks made by this unit.»
  g.rites=g.rites||{};g.rites[owner]=g.rites[owner]||[];
  const RITE=[null,{k:'run',v:1},{k:'charge',v:1},{k:'hit',v:1},{k:'wound',v:1}];

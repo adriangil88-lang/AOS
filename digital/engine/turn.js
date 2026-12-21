@@ -5,25 +5,27 @@ const P=Game.prototype;
 const tk=(g)=>g.round*10+g.turn;
 // ---------- movimiento ----------
 P.maxMove=function(u){let m=u.mv;if(typeof m==='object')m=this.rng.d6()+m.add;m+=this.fx(u,'move',{}).sum;return Math.max(0,m);};
-P.overlapAny=function(u,models){for(const m of models)for(const o of this.units){if(o===u||o.destroyed||o.reserve)continue;for(const b of o.models)if(G.dist(m,b)<m.r+b.r-1e-6)return true;}return false;};
-P.inBoard=function(models){return models.every(m=>m.x-m.r>=-1e-6&&m.y-m.r>=-1e-6&&m.x+m.r<=this.W+1e-6&&m.y+m.r<=this.H+1e-6);};
+P.overlapAny=function(u,models){for(const m of models)for(const o of this.units){if(o===u||o.destroyed||o.reserve)continue;for(const b of o.models)if(G.overlap(m,b))return true;}return false;};
+P.inBoard=function(models){return models.every(m=>{const e=G.ext(m);return m.x-e[0]>=-1e-6&&m.y-e[1]>=-1e-6&&m.x+e[0]<=this.W+1e-6&&m.y+e[1]<=this.H+1e-6;});};
 // traslada rígidamente la unidad hacia dest hasta maxD; devuelve distancia realmente movida (0 si imposible)
 P.retreatDest=function(u,dest,max){const c=this.centroid(u),keep=u.models;const base=Math.atan2(dest.y-c.y,dest.x-c.x);const L=Math.hypot(dest.x-c.x,dest.y-c.y);
  const cand=[dest];for(let k=1;k<=8;k++)for(const sg of [1,-1]){const a=base+sg*k*Math.PI/8;cand.push({x:c.x+Math.cos(a)*Math.max(L,Math.min(max,6)),y:c.y+Math.sin(a)*Math.max(L,Math.min(max,6))});}
  const foes=this.live(1-u.owner);for(const q of cand){const d=this.translate(u,q,max,'retreat');const ok=d>0&&!foes.some(e=>G.withinC(u,e));u.models=keep;if(ok)return q;}return null;};
-P.translate=function(u,dest,maxD,rule){
- const c=this.centroid(u);let dx=dest.x-c.x,dy=dest.y-c.y;const L=Math.hypot(dx,dy);if(L<1e-6||maxD<=0)return 0;
+// la unidad con peanas ovaladas primero intenta acabar «mirando» hacia donde se mueve (como en la mesa); si así no cabe, conserva su orientación
+P.translate=function(u,dest,maxD,rule){if(u.models.some(G.isOval)){const r=this._translate(u,dest,maxD,rule,true);if(r>0)return r;return this._translate(u,dest,maxD,rule,false);}return this._translate(u,dest,maxD,rule,true);};
+P._translate=function(u,dest,maxD,rule,face){
+ const c=this.centroid(u);let dx=dest.x-c.x,dy=dest.y-c.y;const L=Math.hypot(dx,dy);if(L<1e-6||maxD<=0)return 0;const FA=Math.atan2(dx,dy),TH=m=>face?FA:undefined;const ovU=u.models.some(G.isOval),selfOK=nm=>{for(let i=0;i<nm.length;i++)for(let j=i+1;j<nm.length;j++)if(G.overlap(nm[i],nm[j]))return false;return G.coherent({models:nm,coh:u.coh});}; // girar las peanas ovaladas sobre su sitio cambia su huella: solo vale si la unidad sigue coherente y sin solapes
  const fly=u.kw.includes('FLY')||this.fx(u,'flyMove',{}).has;const enemies=this.live(1-u.owner);
  // Core 14.0/Spearhead p59: Normal Move/Run «cannot move into combat during any part of that move» → no vale ninguna posición a lo largo del trayecto que esté en combate
  let dEnter=1e9;if(rule==='noCombat'&&enemies.length&&!fly){ // FAQ 15.4 / Core 29.0: FLY cruza combat ranges enemigos aunque Normal Move diga que no puede entrar en combate (sí sigue sin poder acabar en combate)
- for(let s=0.25;s<=Math.min(maxD,L)+1e-9;s+=0.25){const pm={models:u.models.map(m=>({x:m.x+dx/L*s,y:m.y+dy/L*s,r:m.r})),name:u.name,id:u.id,kw:u.kw,fx:u.fx,owner:u.owner};if(enemies.some(e=>G.withinC(pm,e)&&this.visible(pm,e,true)&&this.visible(e,pm,true))){dEnter=s;break;}}}
+ for(let s=0.25;s<=Math.min(maxD,L)+1e-9;s+=0.25){const pm={models:u.models.map(m=>G.mv(m,m.x+dx/L*s,m.y+dy/L*s,TH(m))),name:u.name,id:u.id,kw:u.kw,fx:u.fx,owner:u.owner};if(enemies.some(e=>G.withinC(pm,e)&&this.visible(pm,e,true)&&this.visible(e,pm,true))){dEnter=s;break;}}}
  for(let d=Math.min(maxD,L);d>0.05;d-=0.25){
   if(d>=dEnter-1e-9)continue;
-  const nm=u.models.map(m=>({x:m.x+dx/L*d,y:m.y+dy/L*d,r:m.r}));
+  const nm=u.models.map(m=>G.mv(m,m.x+dx/L*d,m.y+dy/L*d,TH(m)));
   {const te=u.fx.find(f=>f.k==='moveTowardEdge'&&(!f.cond||f.cond({},this)));if(te){const de=(p,e)=>e==='top'?p.y:e==='bottom'?this.H-p.y:e==='left'?p.x:this.W-p.x;const c1={x:c.x+dx/L*d,y:c.y+dy/L*d};if(de(c1,te.edge)>=de(c,te.edge))continue;}}
-  if(!this.inBoard(nm))continue;if(this.overlapAny(u,nm))continue;if(this.unstableHit&&this.unstableHit(nm))continue; // UNSTABLE: no se puede acabar un movimiento sobre el terreno inestable
+  if(!this.inBoard(nm))continue;if(face&&ovU&&!selfOK(nm))continue;if(this.overlapAny(u,nm))continue;if(this.unstableHit&&this.unstableHit(nm))continue; // UNSTABLE: no se puede acabar un movimiento sobre el terreno inestable
   if(!u.kw.includes('FLY')){ // no se puede atravesar modelos enemigos sin FLY (Riders of Ruin: solo INFANTRY)
-   const bl=new Set();for(const e of enemies)for(const b of e.models)for(const m of u.models){const ex=dx/L*d,ey=dy/L*d,t=Math.max(0,Math.min(1,((b.x-m.x)*ex+(b.y-m.y)*ey)/(ex*ex+ey*ey||1)));if(Math.hypot(m.x+ex*t-b.x,m.y+ey*t-b.y)<m.r+b.r-1e-6)bl.add(e);}
+   const bl=new Set();for(const e of enemies)for(const b of e.models)for(const m of u.models){const ex=dx/L*d,ey=dy/L*d,t=Math.max(0,Math.min(1,((b.x-m.x)*ex+(b.y-m.y)*ey)/(ex*ex+ey*ey||1)));if(G.overlap(G.mv(m,m.x+ex*t,m.y+ey*t,TH(m)),b))bl.add(e);}
    if(bl.size&&!this.fx(u,'flyMove',{blockers:[...bl]}).has)continue;}
   const tmp={models:nm,name:u.name,id:u.id,kw:u.kw,fx:u.fx,owner:u.owner};
   if((rule==='noCombat'||rule==='noCombatEnd')&&enemies.some(e=>G.withinC(tmp,e)&&this.visible(tmp,e,true)))continue;     // no acabar en combate ('noCombat' además no puede entrar en combate en ningún punto del trayecto: ver dEnter)
@@ -45,7 +47,7 @@ P.doMove=function(u,kind,dest){
  if(kind==='retreat'){if(!this.fx(u,'noRetreatMortal',{}).has)this.mortal(u,Math.max(0,this.rng.d3()+this.fx(u,'retreatMortalMod',{}).sum),u);if(!this.fx(u,'retreatThenCharge',{}).has)u.noChargeT=tk(this);if(!this.fx(u,'retreatThenShoot',{}).has)u.noShootT=tk(this);}
  if(u.destroyed)return false;
  const rule=kind==='retreat'?'retreat':'noCombat';
- const from=u.models.map(m=>({x:m.x,y:m.y,r:m.r}));const d=this.translate(u,dest,max,rule);u.movedTurn=tk(this);this.emit('moved',{unit:u,from,kind});this.say(`  ${u.name} J${u.owner+1} ${kind} ${d.toFixed(1)}"`);return d>0;};
+ const from=u.models.map(m=>G.mv(m,m.x,m.y));const d=this.translate(u,dest,max,rule);u.movedTurn=tk(this);this.emit('moved',{unit:u,from,kind});this.say(`  ${u.name} J${u.owner+1} ${kind} ${d.toFixed(1)}"`);return d>0;};
 P.chargeLocked=function(u){return u.noChargeT===tk(this)&&!(u.noChargeBy==='run'&&this.fx(u,'roadCharge',{}).has);};
 P.doCharge=function(u,target){
  if(this.inCombat(u)||this.chargeLocked(u)||this.fx(u,'noCharge',{}).has)return false;
@@ -60,11 +62,12 @@ P.doCharge=function(u,target){
  if(need>r+1e-9){this.say(`  ${u.name} J${u.owner+1} falla la carga a ${target.name} (tirada ${r}, necesita ${need.toFixed(1)})`);return false;}
  const L=Math.hypot(best.b.x-best.a.x,best.b.y-best.a.y);const dx=(best.b.x-best.a.x)/L,dy=(best.b.y-best.a.y)/L;
  let moved=false;
+ for(const fm of (u.models.some(G.isOval)?[true,false]:[true])){if(moved)break;
  for(let d=Math.max(0,need);d>=0;d-=0.1){
-  const nm=u.models.map(m=>({x:m.x+dx*d,y:m.y+dy*d,r:m.r}));
-  if(!this.inBoard(nm)||this.overlapAny(u,nm)||this.unstableHit(nm))continue;
+  const nm=u.models.map(m=>G.mv(m,m.x+dx*d,m.y+dy*d,fm?Math.atan2(dx,dy):undefined));
+  if(!this.inBoard(nm)||this.overlapAny(u,nm)||this.unstableHit(nm))continue;if(fm&&u.models.some(G.isOval)&&!(()=>{for(let i=0;i<nm.length;i++)for(let j=i+1;j<nm.length;j++)if(G.overlap(nm[i],nm[j]))return false;return G.coherent({models:nm,coh:u.coh});})())continue;
   const tmp={models:nm};if(!(target.pseudo?[target]:this.live(1-u.owner)).some(e=>G.unitGap(tmp,e)<=0.5+1e-9))continue;if(raw<7&&this.live(1-u.owner).some(e=>this.fx(e,'noChargeEndNear',{}).has&&G.unitGap(tmp,e)<=0.5+1e-9))continue;
-  u.models=nm;moved=true;break;}
+  u.models=nm;moved=true;break;}}
  if(moved){u.chargedTurn=tk(this);this.emit('charged',{unit:u,from:_fc,target});this.say(`  ${u.name} J${u.owner+1} CARGA a ${target.name} (tirada ${r})`);return true;}
  this.say(`  ${u.name} J${u.owner+1} falla la carga: sitio bloqueado`);return false;};
 P.pileIn=function(u){
@@ -72,18 +75,18 @@ P.pileIn=function(u){
  // no más lejos de la unidad objetivo; al final la unidad debe seguir en combate con TODAS las unidades con las que lo estaba al empezar, ser coherente y no solapar. (Sin combate: 3" en cualquier dirección: el motor no lo usa.)
  const en=this.enemiesInCombat(u);if(!en.length)return;
  const t=en.slice().sort((a,b)=>G.unitGap(u,a)-G.unitGap(u,b))[0];
- const dTo=m=>{let d=1e9;for(const b of t.models)d=Math.min(d,Math.max(0,G.dist(m,b)-m.r-b.r));return d;};
- const nearest=m=>{let bb=null,bd=1e9;for(const b of t.models){const d=G.dist(m,b)-m.r-b.r;if(d<bd){bd=d;bb=b;}}return bb;};
+ const dTo=m=>{let d=1e9;for(const b of t.models)d=Math.min(d,G.gap(m,b));return d;};
+ const nearest=m=>{let bb=null,bd=1e9;for(const b of t.models){const d=G.gap(m,b);if(d<bd){bd=d;bb=b;}}return bb;};
  const fly=u.kw.includes('FLY')||this.fx(u,'flyMove',{}).has;
  const order=u.models.map((m,i)=>i).sort((i,j)=>dTo(u.models[i])-dTo(u.models[j]));
  for(const sc of [1,0.75,0.5,0.25]){
-  const nm=u.models.map(m=>({x:m.x,y:m.y,r:m.r}));let ok=true;
+  const nm=u.models.map(m=>G.mv(m,m.x,m.y));let ok=true;
   for(const i of order){const m=nm[i],b=nearest(u.models[i]);const g0=dTo(u.models[i]);if(g0<=1e-3)continue;
    const L=Math.hypot(b.x-m.x,b.y-m.y)||1,ux=(b.x-m.x)/L,uy=(b.y-m.y)/L;let step=Math.min(3*sc,g0);
-   for(;step>0.01;step-=0.1){const c={x:u.models[i].x+ux*step,y:u.models[i].y+uy*step,r:m.r};
+   for(;step>0.01;step-=0.1){const c=G.mv(m,u.models[i].x+ux*step,u.models[i].y+uy*step,Math.atan2(ux,uy));
     if(!this.inBoard([c])||this.unstableHit([c]))continue;
-    let clash=false;for(const o of this.units){if(o.destroyed||o.reserve)continue;const list=o===u?nm.filter((q,k)=>k!==i):o.models;for(const q of list)if(G.dist(c,q)<c.r+q.r-1e-6){clash=true;break;}if(clash)break;}
-    if(clash)continue;m.x=c.x;m.y=c.y;break;}}
+    let clash=false;for(const o of this.units){if(o.destroyed||o.reserve)continue;const list=o===u?nm.filter((q,k)=>k!==i):o.models;for(const q of list)if(G.overlap(c,q)){clash=true;break;}if(clash)break;}
+    if(clash)continue;m.x=c.x;m.y=c.y;m.th=c.th;break;}}
   if(nm.some((m,i)=>dTo(m)>dTo(u.models[i])+1e-6))continue;                         // «no further from the target unit»
   const tmp={models:nm,name:u.name,id:u.id,kw:u.kw,fx:u.fx,owner:u.owner,coh:u.coh};if(!G.coherent(tmp))continue;                  // coherencia al final
   if(!en.every(e=>G.withinC(tmp,e)&&this.visible(tmp,e,true)&&this.visible(e,tmp,true)))continue;               // sigue en combate con todas las unidades con las que estaba
@@ -101,7 +104,7 @@ P.shootTargets=function(u){
   if(u.general&&this.curvedShots&&this.curvedShots[u.owner]&&this.leeward&&this.leeward[u.owner]&&!inC){const v={models:[this.edgePt(u.owner,e)],kw:[],fx:[]};if(this.visible(v,e)&&G.unitGap(v,e)<=maxr)return true;}
   if(!this.visible(u,e))return false;
   if(inC&&!this.enemiesInCombat(u).includes(e))return false;
-  if(this.guardFar(e)&&!u.models.some(m=>e.models.some(t=>Math.max(0,G.dist(m,t)-m.r-t.r)<=12+1e-9)))return false; // Core 25.0
+  if(this.guardFar(e)&&!u.models.some(m=>e.models.some(t=>G.gap(m,t)<=12+1e-9)))return false; // Core 25.0
   return G.unitGap(u,e)<=maxr;});};
 P.doShoot=function(u,t){
  if(u.noShootT===tk(this))return;
@@ -143,18 +146,18 @@ P.fightPhase=function(){
   if(!remNorm&&lastNonSL!==null){pickP=1-lastNonSL;lastNonSL=null;}
  }};
 // ---------- objetivos y VP ----------
-P.contested=function(o){const res={};for(const u of this.live()){if(this.fx(u,'noContest',{}).has)continue;let sc=0;for(const m of u.models){if(OD(o,m.x,m.y)-m.r<=0)sc+=this.ctlOf(u);}if(sc>0){sc=Math.max(1,sc);res[u.owner]=(res[u.owner]||0)+sc;}}return res;};
+P.contested=function(o){const res={};for(const u of this.live()){if(this.fx(u,'noContest',{}).has)continue;let sc=0;for(const m of u.models){if(G.objGapM(o,m)<=0)sc+=this.ctlOf(u);}if(sc>0){sc=Math.max(1,sc);res[u.owner]=(res[u.owner]||0)+sc;}}return res;};
 P.updateControl=function(){
  // Core 32.2: «cada unidad cuenta como disputando UN solo objetivo; si disputa 2 o más, el jugador activo elige uno para cada una de sus unidades, luego el rival»
  const assign=new Map();const multi=[];
- for(const u of this.live()){const near=this.objectives.filter(o=>u.models.some(m=>OD(o,m.x,m.y)-m.r<=0));if(near.length===1)assign.set(u,near[0]);else if(near.length>1)multi.push({u,near});}
- const tally=()=>{const r=new Map();for(const o of this.objectives)r.set(o,[0,0]);for(const [u,ob] of assign){if(this.fx(u,'noContest',{}).has)continue;let s=0;for(const m of u.models)if(OD(ob,m.x,m.y)-m.r<=0)s+=this.ctlOf(u);r.get(ob)[u.owner]+=Math.max(1,s);}return r;};
+ for(const u of this.live()){const near=this.objectives.filter(o=>u.models.some(m=>G.objGapM(o,m)<=0));if(near.length===1)assign.set(u,near[0]);else if(near.length>1)multi.push({u,near});}
+ const tally=()=>{const r=new Map();for(const o of this.objectives)r.set(o,[0,0]);for(const [u,ob] of assign){if(this.fx(u,'noContest',{}).has)continue;let s=0;for(const m of u.models)if(G.objGapM(ob,m)<=0)s+=this.ctlOf(u);r.get(ob)[u.owner]+=Math.max(1,s);}return r;};
  for(const pl of [this.active,1-this.active])for(const {u,near} of multi.filter(x=>x.u.owner===pl)){const ag=this.agents[pl];let pick=null;
   if(ag&&ag.choose)pick=ag.choose(this,'Objetivo que disputa '+u.name+' para el control',near,{u});
   if(!pick||!near.includes(pick)){ // sin decisión del agente: el objetivo donde su ejército obtiene más objetivos ganados/empatados (a igualdad, el más cercano)
    let bestV=-1e9;for(const o of near){assign.set(u,o);const t=tally();let v=0;for(const [ob,sc] of t){const d=sc[pl]-sc[1-pl];v+=d>0?2:d===0?1:0;}v-=Math.hypot(this.centroid(u).x-o.x,this.centroid(u).y-o.y)*1e-3;if(v>bestV){bestV=v;pick=o;}}}
   assign.set(u,pick);}
- for(const o of this.objectives){if(o.lockRound===this.round){o.ctrl=null;continue;}const sc=[0,0];for(const [u,ob] of assign){if(ob!==o)continue;if(this.fx(u,'noContest',{}).has)continue;let s=0;for(const m of u.models)if(OD(o,m.x,m.y)-m.r<=0)s+=this.ctlOf(u);sc[u.owner]+=Math.max(1,s);}
+ for(const o of this.objectives){if(o.lockRound===this.round){o.ctrl=null;continue;}const sc=[0,0];for(const [u,ob] of assign){if(ob!==o)continue;if(this.fx(u,'noContest',{}).has)continue;let s=0;for(const m of u.models)if(G.objGapM(o,m)<=0)s+=this.ctlOf(u);sc[u.owner]+=Math.max(1,s);}
   if(o.phantom&&o.phantom.round===this.round)sc[o.phantom.p]+=1; // Darkened Skies: unidad amiga ficticia con control score 1 no modificable
   if(sc[0]>sc[1])o.ctrl=0;else if(sc[1]>sc[0])o.ctrl=1;}};
 P.scoreTurn=function(){

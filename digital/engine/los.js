@@ -19,7 +19,9 @@ function decode(v){if(v._d)return v._d;const lo=b64(v.lo),hi=b64(v.hi),N=v.N,c=v
 function meshOf(u,i){const vs=byName()[u.name];if(!vs)return null;return decode(vs[i%vs.length]);}
 const solid=(d,x,y,z)=>{const ix=Math.floor((x+d.S)/d.c),iz=Math.floor((z+d.S)/d.c);if(ix<0||iz<0||ix>=d.N||iz>=d.N)return false;const k=iz*d.N+ix,h=d.hi[k];if(!h)return false;const yy=y*100;return yy>=d.lo[k]-1&&yy<=h+1;};
 // ¿el segmento P→Q (3D, pulgadas) corta el volumen de la miniatura d centrada en (cx,cz)?
-function segHits(d,cx,cz,P,Q){const o=[P[0]-cx,P[1],P[2]-cz],e=[Q[0]-P[0],Q[1]-P[1],Q[2]-P[2]];let t0=0,t1=1;
+// th = guiñada del modelo (la malla se gira con la peana: el frente local +z apunta a (sin th, cos th) en el tablero); se lleva el segmento al sistema local de la malla
+function segHits(d,cx,cz,P,Q,th){const c=Math.cos(th||0),sn=Math.sin(th||0),ox=P[0]-cx,oz=P[2]-cz,ex=Q[0]-P[0],ez=Q[2]-P[2];
+ const o=[ox*c-oz*sn,P[1],ox*sn+oz*c],e=[ex*c-ez*sn,Q[1]-P[1],ex*sn+ez*c];let t0=0,t1=1;
  const lim=[[-d.S,d.S],[0,d.H+0.02],[-d.S,d.S]];
  for(let a=0;a<3;a++){if(Math.abs(e[a])<1e-12){if(o[a]<lim[a][0]||o[a]>lim[a][1])return false;continue;}let ta=(lim[a][0]-o[a])/e[a],tb=(lim[a][1]-o[a])/e[a];if(ta>tb){const t=ta;ta=tb;tb=t;}if(ta>t0)t0=ta;if(tb<t1)t1=tb;if(t0>t1)return false;}
  const L=Math.hypot(e[0],e[1],e[2])*(t1-t0),n=Math.max(1,Math.ceil(L/0.05));
@@ -32,11 +34,11 @@ function allBlockers(g,A,B){const out=[];if(process.env.AOS_NO_MODEL_LOS)return 
 function samples(u,i,m){const d=u.name?meshOf(u,i):null;return d?d.pts:[[0,1,0]];}
 // ¿ve el modelo a (de la unidad A, índice ai) al modelo b (de B, índice bi)? blk = bloqueadores (modelos de todas las unidades)
 function pairClear(A,a,ai,B,b,bi,blk,full){
- const pa=samples(A,ai,a),pb=samples(B,bi,b),na=full?pa.length:1,nb=full?pb.length:1;
+ const pa=samples(A,ai,a),pb=samples(B,bi,b),na=full?pa.length:1,nb=full?pb.length:1,ca=Math.cos(a.th||0),sa=Math.sin(a.th||0),cb=Math.cos(b.th||0),sb=Math.sin(b.th||0);
  const L=Math.hypot(b.x-a.x,b.y-a.y)||1e-9,ux=(b.x-a.x)/L,uy=(b.y-a.y)/L,reach=(pa===pb?0:1)*0+Math.max(...(pa.map(p=>Math.hypot(p[0],p[2]))),0)+Math.max(...(pb.map(p=>Math.hypot(p[0],p[2]))),0);
  const near=[];for(const k of blk){if(k.u===A||k.m===b)continue;const dx=k.m.x-a.x,dy=k.m.y-a.y,t=dx*ux+dy*uy,px=Math.max(-1,Math.min(L+1,t)),cx=a.x+ux*px,cy=a.y+uy*px;if(Math.hypot(k.m.x-cx,k.m.y-cy)<=k.d.S*1.5+reach*0.5+1)near.push(k);}
  if(!near.length)return true;
- for(let i=0;i<na;i++)for(let j=0;j<nb;j++){const P=[a.x+pa[i][0],pa[i][1],a.y+pa[i][2]],Q=[b.x+pb[j][0],pb[j][1],b.y+pb[j][2]];let hit=false;
-  for(const k of near){if(segHits(k.d,k.m.x,k.m.y,P,Q)){hit=true;break;}}if(!hit)return true;}
+ for(let i=0;i<na;i++)for(let j=0;j<nb;j++){const P=[a.x+pa[i][0]*ca+pa[i][2]*sa,pa[i][1],a.y-pa[i][0]*sa+pa[i][2]*ca],Q=[b.x+pb[j][0]*cb+pb[j][2]*sb,pb[j][1],b.y-pb[j][0]*sb+pb[j][2]*cb];let hit=false;
+  for(const k of near){if(segHits(k.d,k.m.x,k.m.y,P,Q,k.m.th)){hit=true;break;}}if(!hit)return true;}
  return false;}
 module.exports={meshOf,allBlockers,pairClear,segHits,decode,byName};

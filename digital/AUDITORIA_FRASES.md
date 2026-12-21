@@ -541,3 +541,6 @@ Auditoría de reglas: FLY cruza combat ranges (FAQ 15.4), Anti-X repetidas no se
 
 ## v122 — oráculo
 Visibilidad 3D (Core 6.0) con alturas y formas reales de las mallas del mod: los modelos bloquean la línea de visión; solo atacan los modelos que ven el objetivo (FAQ 16.0); heights.json + los.js + mk_heights.py; 17 unidades con malla plana aproximadas
+
+## v123 — oráculo
+Peanas reales (bases.json, GJK), orientacion, alturas exactas

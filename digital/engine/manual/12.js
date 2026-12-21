@@ -7,7 +7,7 @@ module.exports=function install(g,owner){ if(!g._replay)(g._installs=g._installs
  const pick=()=>g.regimentPick&&g.regimentPick[owner],enh=()=>g.enhPick&&g.enhPick[owner];
  const gen=()=>g.live(owner).find(u=>u.general),tk=()=>g.round*10+g.turn;
  const mine=()=>g.units.filter(u=>u.owner===owner);
- const wh=(u,c,r)=>u.models.every(m=>c.models.some(mm=>Math.hypot(m.x-mm.x,m.y-mm.y)-m.r-mm.r<=r));
+ const wh=(u,c,r)=>u.models.every(m=>c.models.some(mm=>G.gap(m,mm)<=r));
  const melee=(cx)=>cx.w&&cx.w.k==='melee';
  // Awaken the Runes — Once Per Battle Round, Start of Your Turn, Declare: "Pick 1 of the ur-gold runes on the right, then make an activation roll of D6. Each ur-gold rune can only be activated once per battle." Effect: "On a 1-5, the rune's standard effect applies. On a 6, the rune's enhanced effect applies as well. The effects last until the start of your next turn."
  const RUNES={
@@ -27,7 +27,7 @@ module.exports=function install(g,owner){ if(!g._replay)(g._installs=g._installs
   g.say(`  J${owner+1} activa ${r} (tirada ${roll})`);g._rune[owner]={r,roll};for(const u of mine()){RUNES[r][0](u);if(roll===6)RUNES[r][1](u);}});
  // Magmic Tunnels — Once Per Battle, Start of the First Battle Round: "Pick up to 2 friendly units. Remove them from the battlefield and set them up again anywhere on the battlefield more than 6" from all enemy units."
  if(pick()==='Magmic Tunnels')g.on('startRound',(gg,{round})=>{if(round!==1)return;const ag=g.agents[owner];const l=g.live(owner);const ps=ag.pickUnits?ag.pickUnits(g,owner,l,2,'Magmic Tunnels'):l.slice(0,2);
-  for(const u of ps){const foes=g.live(1-owner);let best=null;for(let i=0;i<900&&!best;i++){const p=ag.deployPoint?ag.deployPoint(g,u,i):{x:1+(i*37)%28,y:1+((i*53)%20)};const tmp={models:G.formation(u.models.length,u.r,p.x,p.y)};if(tmp.models.every(m=>m.x>=m.r&&m.y>=m.r&&m.x<=g.W-m.r&&m.y<=g.H-m.r)&&foes.every(e=>G.unitGap(tmp,e)>6)&&!g.overlapAny(u,tmp.models))best=tmp.models;}if(best)u.models=best;}});
+  for(const u of ps){const foes=g.live(1-owner);let best=null;for(let i=0;i<900&&!best;i++){const p=ag.deployPoint?ag.deployPoint(g,u,i):{x:1+(i*37)%28,y:1+((i*53)%20)};const tmp={models:G.formation(u.models.length,u.shape||u.r,p.x,p.y)};if(tmp.models.every(m=>g.inBoard([m]))&&foes.every(e=>G.unitGap(tmp,e)>6)&&!g.overlapAny(u,tmp.models))best=tmp.models;}if(best)u.models=best;}});
  // Fyresteel Throwing Axes — Once Per Turn (Army), Your Shooting Phase, Declare: "Pick any number of friendly units that are not in combat and are within 10" of any enemy units." Effect: "For each of those units, pick a visible enemy unit within 10" of it and roll a dice. On a 4+, inflict D3 mortal damage on that enemy unit."
  if(pick()==='Fyresteel Throwing Axes')A[owner].push({name:'Fyresteel Throwing Axes',phase:'shooting',who:'own',oncePerTurn:true,can:()=>g.live(owner).some(fa),
   run(ag){for(const u of g.live(owner).filter(fa)){if(ag.decide&&!ag.decide(g,'Fyresteel Throwing Axes',{u}))continue;const l=g.live(1-owner).filter(t=>g.visible(u,t)&&G.unitGap(u,t)<=10);if(!l.length)continue;const t=ag.pickTarget?ag.pickTarget(g,u,l,'Fyresteel Throwing Axes'):l[0];if(g.rng.d6()>=4)g.mortal(t,g.rng.d3(),u);}}});

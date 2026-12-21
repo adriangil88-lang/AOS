@@ -7,9 +7,9 @@ module.exports=function install(g,owner){ if(!g._replay)(g._installs=g._installs
  const pick=()=>g.regimentPick&&g.regimentPick[owner],enh=()=>g.enhPick&&g.enhPick[owner];
  const gen=()=>g.live(owner).find(u=>u.general),tk=()=>g.round*10+g.turn;
  const mine=()=>g.units.filter(u=>u.owner===owner);
- const wh=(u,c,r)=>u.models.every(m=>c.models.some(mm=>Math.hypot(m.x-mm.x,m.y-mm.y)-m.r-mm.r<=r));
+ const wh=(u,c,r)=>u.models.every(m=>c.models.some(mm=>G.gap(m,mm)<=r));
  for(const u of mine())if(!u.kw.includes('DEATHRATTLE'))u.kw=u.kw.concat('DEATHRATTLE'); // palabra clave de facción (todas las unidades de esta banda son DEATHRATTLE)
- const inB=ms=>ms.every(m=>m.x>=m.r&&m.y>=m.r&&m.x<=g.W-m.r&&m.y<=g.H-m.r);
+ const inB=ms=>ms.every(m=>g.inBoard([m]));
  // Aura of Antiquity — Once Per Turn (Army), Any Combat Phase, Declare: "Pick an enemy unit in combat with any friendly units to be the target." Effect: "Roll a dice. On a 3+, subtract 1 from the Rend characteristic of the target's melee weapons until the start of your next turn."
  let aaKey='';A[owner].push({name:'Aura of Antiquity',phase:'combat',who:'any',trait:true,can:()=>aaKey!==tk()&&g.live(owner).some(u=>g.enemiesInCombat(u).length),run(ag){aaKey=tk();const es=[...new Set(g.live(owner).flatMap(u=>g.enemiesInCombat(u)))];const t=ag.pickTarget?ag.pickTarget(g,gen()||g.live(owner)[0],es,'Aura of Antiquity'):es[0];if(g.rng.d6()>=3)g.addFx(t,{k:'rend',v:-1,until:'nextturn',cond:(c)=>c.w&&c.w.k==='melee'});}});
  // The Unquiet Dead — Setup: "One of your Deathrattle Skeletons units is not set up during the deployment phase. Instead, from the third battle round onwards, it can use the following ability:"
@@ -17,8 +17,8 @@ module.exports=function install(g,owner){ if(!g._replay)(g._installs=g._installs
  // THE RISING DEAD — Once Per Battle (Army), Your Movement Phase, Effect: "Set up this unit anywhere on the battlefield wholly within 3" of a battlefield edge and more than 6" from all enemy units."
  A[owner].push({name:'The Rising Dead',phase:'movement',who:'own',trait:true,oncePerBattleArmy:true,can:()=>g.round>=3&&mine().some(u=>u.rising&&u.reserve&&!u.destroyed),run(ag){const u=mine().find(x=>x.rising&&x.reserve&&!x.destroyed);const f=g.live(1-owner);
   for(let i=0;i<3000;i++){let p=ag.deployPoint?ag.deployPoint(g,u,i):null;if(!p){const e=Math.floor(g.rng.next()*4),q=g.rng.next();const o=u.r+g.rng.next()*2.8;p=e===0?{x:o,y:q*g.H}:e===1?{x:g.W-o,y:q*g.H}:e===2?{x:q*g.W,y:o}:{x:q*g.W,y:g.H-o};} // un pelotón de 10 no cabe en la franja de 3" con la formación por defecto (3 filas): se prueban formaciones más planas
-   for(const cols of [undefined,u.n0,1,2,3]){const ms=G.formation(u.n0,u.r,p.x,p.y,cols),t={models:ms};
-    if(inB(ms)&&ms.every(m=>Math.min(m.x,m.y,g.W-m.x,g.H-m.y)+m.r<=3)&&f.every(e=>G.unitGap(t,e)>6)&&!g.overlapAny(u,ms)){g.place(u,p.x,p.y,cols);u.rising=false;if(!g.units.includes(u))g.units.push(u);return;}}}}});
+   for(const cols of [undefined,u.n0,1,2,3]){const ms=G.formation(u.n0,u.shape||u.r,p.x,p.y,cols),t={models:ms};
+    if(inB(ms)&&ms.every(m=>Math.min(m.x+G.ext(m)[0],m.y+G.ext(m)[1],g.W-m.x+G.ext(m)[0],g.H-m.y+G.ext(m)[1])<=3)&&f.every(e=>G.unitGap(t,e)>6)&&!g.overlapAny(u,ms)){g.place(u,p.x,p.y,cols);u.rising=false;if(!g.units.includes(u))g.units.push(u);return;}}}}});
  // Overwhelming Hordes — Passive: "Add 1 to wound rolls for combat attacks made by friendly non-HERO units that target a unit that has fewer models than the attacking unit."
  if(pick()==='Overwhelming Hordes')for(const u of mine())if(!u.kw.includes('HERO'))g.addFx(u,{k:'wound',v:1,until:'battle',cond:(cx)=>cx.w&&cx.w.k==='melee'&&cx.tgt&&cx.tgt.models.length<u.models.length});
  // Deathmarch — Once Per Turn (Army), Your Hero Phase, Declare: "Pick a friendly non-HERO unit that is not in combat." Effect: "For the rest of the turn, add 1" to the target's Move characteristic and add 3 to its control score."

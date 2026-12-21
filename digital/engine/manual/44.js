@@ -7,14 +7,14 @@ module.exports=function install(g,owner){ if(!g._replay)(g._installs=g._installs
  const pick=()=>g.regimentPick&&g.regimentPick[owner],enh=()=>g.enhPick&&g.enhPick[owner];
  const gen=()=>g.live(owner).find(u=>u.general),tk=()=>g.round*10+g.turn;
  const mine=()=>g.units.filter(u=>u.owner===owner);
- const wh=(u,c,r)=>u.models.every(m=>c.models.some(mm=>Math.hypot(m.x-mm.x,m.y-mm.y)-m.r-mm.r<=r));
- const touching=(u,o)=>u.models.some(m=>require('../geom.js').objDist(o,m.x,m.y)-m.r<=0); // geometría real del objetivo (círculo o rectángulo)
- const inB=ms=>ms.every(m=>m.x>=m.r&&m.y>=m.r&&m.x<=g.W-m.r&&m.y<=g.H-m.r);
+ const wh=(u,c,r)=>u.models.every(m=>c.models.some(mm=>G.gap(m,mm)<=r));
+ const touching=(u,o)=>u.models.some(m=>require('../geom.js').objGapM(o,m)<=0); // geometría real del objetivo (círculo o rectángulo)
+ const inB=ms=>ms.every(m=>g.inBoard([m]));
  // Scions of the Storm — Setup: "Yndrasta and your Annihilators unit are not set up during the deployment phase. Instead, from the third battle round onwards, they can use the following ability:"
  g.on('startRound',()=>{if(g.round!==1)return;for(const u of mine())if(/^Yndrasta/.test(u.name)||u.name==='Annihilators'){u.reserve=true;u.arrival=true;}});
  // LIGHTNING-STRIKE ARRIVAL (Your Movement Phase, CORE) — Effect: "Set up this unit anywhere on the battlefield more than 6" from all enemy units."
  A[owner].push({name:'Lightning-Strike Arrival',phase:'movement',who:'own',trait:true,can:()=>g.round>=3&&mine().some(u=>u.arrival&&u.reserve&&!u.destroyed),run(ag){const l=mine().filter(u=>u.arrival&&u.reserve&&!u.destroyed);const u=ag.pickUnits?ag.pickUnits(g,owner,l,1,'Lightning-Strike Arrival')[0]:l[0];const f=g.live(1-owner);
-  for(let i=0;i<3000;i++){const p=ag.deployPoint?ag.deployPoint(g,u,i):{x:g.rng.next()*g.W,y:g.rng.next()*g.H};const ms=G.formation(u.n0,u.r,p.x,p.y),t={models:ms};if(inB(ms)&&f.every(e=>G.unitGap(t,e)>6)&&!g.overlapAny(u,ms)){g.place(u,p.x,p.y);u.arrival=false;if(!g.units.includes(u))g.units.push(u);return;}}}});
+  for(let i=0;i<3000;i++){const p=ag.deployPoint?ag.deployPoint(g,u,i):{x:g.rng.next()*g.W,y:g.rng.next()*g.H};const ms=G.formation(u.n0,u.shape||u.r,p.x,p.y),t={models:ms};if(inB(ms)&&f.every(e=>G.unitGap(t,e)>6)&&!g.overlapAny(u,ms)){g.place(u,p.x,p.y);u.arrival=false;if(!g.units.includes(u))g.units.push(u);return;}}}});
  // Drive Them Back — End of Any Turn, Declare: "Pick any number of friendly units that are both contesting an objective and in combat." Effect: "Each of those units can make a pile-in move. For each unit that did so, pick an enemy unit within 1" of it and roll a dice. On a 4+ inflict 1 mortal damage on that enemy unit."
  if(pick()==='Drive Them Back')g.on('endTurn',()=>{const l=g.live(owner).filter(u=>g.inCombat(u)&&g.objectives.some(o=>touching(u,o)));if(!l.length)return;const ag=g.agents[owner];for(const u of l){if(u.destroyed||ag.decide&&!ag.decide(g,'Drive Them Back',{u}))continue;g.pileIn(u);const es=g.live(1-owner).filter(e=>G.unitGap(u,e)<=1);if(!es.length)continue;const e=ag.pickTarget?ag.pickTarget(g,u,es,'Drive Them Back'):es[0];if(g.rng.d6()>=4)g.mortal(e,1,u);}});
  // Defend to the Last — Passive: "Friendly units have WARD (6+) while they are contesting an objective you control."

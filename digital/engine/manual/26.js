@@ -6,7 +6,7 @@ module.exports=function install(g,owner){ if(!g._replay)(g._installs=g._installs
  const pick=()=>g.regimentPick&&g.regimentPick[owner],enh=()=>g.enhPick&&g.enhPick[owner];
  const gen=()=>g.live(owner).find(u=>u.general),tk=()=>g.round*10+g.turn;
  const mine=()=>g.units.filter(u=>u.owner===owner);
- const wh=(u,c,r)=>u.models.every(m=>c.models.some(mm=>Math.hypot(m.x-mm.x,m.y-mm.y)-m.r-mm.r<=r));
+ const wh=(u,c,r)=>u.models.every(m=>c.models.some(mm=>G.gap(m,mm)<=r));
  // Wave of Terror — Any Charge Phase, Declare: "Pick a friendly unit to use this ability if it charged this phase and the charge roll was 10+. Then, pick an enemy unit within 1" of it to be the target." Effect: "The target has STRIKE-LAST this turn."
  g.on('chargeRoll',(gg,{unit,raw})=>{if(unit.owner===owner)unit._wot=(raw+g.fx(unit,'charge',{}).sum>=10)?tk():0;});
  A[owner].push({name:'Wave of Terror',phase:'charge',who:'any',trait:true,can:()=>mine().some(w),run(ag){const l=mine().filter(w);const u=ag.pickUnits?ag.pickUnits(g,owner,l,1,'Wave of Terror')[0]:l[0];const e=g.live(1-owner).filter(t=>G.unitGap(u,t)<=1);if(!e.length)return;const t=ag.pickTarget?ag.pickTarget(g,u,e,'Wave of Terror'):e[0];g.addFx(t,{k:'slast',flag:true,until:'turn'});}});
