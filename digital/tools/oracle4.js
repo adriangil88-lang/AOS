@@ -88,19 +88,19 @@ const words=t=>t.replace(/[^a-z0-9' ]/g,' ').split(/\s+/).filter(Boolean);
 const shingleOK=(q,corpus,k=3,thr=0.85)=>{const w=words(q);if(w.length<k+1)return corpus.includes(q);const cw=' '+words(corpus).join(' ')+' ';let ok=0,tot=0;for(let i=0;i+k<=w.length;i++){tot++;if(cw.includes(' '+w.slice(i,i+k).join(' ')+' '))ok++;}return ok/tot>=thr;};
 let EXTRA='';for(const f of fs.readdirSync(root))if(/^(spec|cartas).*\.(md|txt)$/i.test(f)||/^cards.*\.json$/.test(f)||/^data_.*\.(json)$/.test(f))EXTRA+=' '+norm(fs.readFileSync(path.join(root,f),'utf8'));
 function textBlock(){
- for(const f of files){const nn=f.slice(0,2);const d=JSON.parse(fs.readFileSync(path.join(dd,f)));const raw=fs.readFileSync(root+'/engine/manual/'+nn+'.js','utf8');const src=norm(raw);
+ for(const f of files){const nn=f.slice(0,2);const d=JSON.parse(fs.readFileSync(path.join(dd,f)));const raw=fs.readFileSync(root+'/engine/manual/'+nn+'.js','utf8');const src=norm(raw).replace(/•/g,' ').replace(/\s+/g,' ');
   const items=[];for(const k of ['traits','regiment','enh'])for(const a of d[k]||[])items.push([k,a.n,a.text,a.t]);for(const u of d.units)for(const a of u.abil||[])items.push(['unidad '+u.n,a.n,a.text,a.t]);
-  let all=norm(JSON.stringify(d));
+  const strs=[];(function w(o){if(typeof o==='string')strs.push(o);else if(o&&typeof o==='object')for(const k in o)w(o[k]);})(d);let all=norm(strs.join(' ')).replace(/•/g,' ').replace(/\s+/g,' ');
   for(const [k,n,t,tm] of items){cov.texts++;
    if(!src.includes(norm(n))){V('TEXTO-SIN-IMPL',`${nn} ${k} «${n}»: el nombre no aparece en manual/${nn}.js`);continue;}
-   const sents=norm(t).split(/(?<=[.!?:])\s+/).map(s=>s.replace(/^(declare|effect):\s*/,'').replace(/[."]+$/,'').trim()).filter(s=>s.length>12);
-   const miss=sents.filter(s=>!src.includes(s)&&!shingleOK(s,src,3,0.9));
+   const sents=norm(t).replace(/•/g,' ').replace(/\s+/g,' ').split(/(?<=[.!?:])\s+/).map(s=>s.replace(/^(declare|effect):\s*/,'').replace(/[."]+$/,'').trim()).filter(s=>s.length>12);
+   const miss=sents.filter(s=>!src.includes(s));
    if(sents.length&&miss.length===sents.length)V('TEXTO-SIN-CITA',`${nn} ${k} «${n}»: ninguna frase del texto está citada literalmente en manual/${nn}.js`);
    else if(miss.length)V('TEXTO-CITA-PARCIAL',`${nn} ${k} «${n}»: ${miss.length}/${sents.length} frases sin cita literal (p. ej. «${miss[0].slice(0,90)}»)`);}
   // citas del manual que no existen en los datos
   const re=/[«"“]([^«»"“”]{30,400})[»"”]/g;let m;const jsonAll=all+' '+EXTRA;
-  const comm=raw.split('\n').map(l=>{const i=l.indexOf('// ');return i>=0?l.slice(i+3):'';}).join('\n');while((m=re.exec(comm))){const q=norm(m[1]).replace(/\.\.\.|…/g,'|').split('|').map(s=>s.trim()).filter(s=>s.length>=25);cov.quotes++;
-   for(const part of q){const pn=part.replace(/[."]+$/,'');if(/ — | - effect|\b(de la|que se|el agente|la unidad|para el|por defecto|decisión)\b|[áéíóúñ]/.test(pn))continue;if(!shingleOK(pn,jsonAll))V('TEXTO-CITA-FALSA',`${nn}: cita del manual que no está en el JSON: «${pn.slice(0,110)}»`);}}}}
+  const comm=raw.split('\n').map(l=>{const i=l.indexOf('// ');return i>=0?l.slice(i+3):'';}).join('\n');while((m=re.exec(comm))){const q=norm(m[1]).replace(/•/g,' ').replace(/\s+/g,' ').replace(/\.\.\.|…/g,'|').split('|').map(s=>s.trim()).filter(s=>s.length>=25);cov.quotes++;
+   for(const part of q){const pn=part.replace(/[."]+$/,'');if(/ — | - effect|\b(de la|que se|el agente|la unidad|para el|por defecto|decisión)\b|[áéíóúñ]/.test(pn))continue;if(!jsonAll.includes(pn)){let lo=0,hi=pn.length;while(lo<hi){const mid=(lo+hi+1)>>1;if(jsonAll.includes(pn.slice(0,mid)))lo=mid;else hi=mid-1;}const at=jsonAll.indexOf(pn.slice(0,Math.max(lo,1)));V('TEXTO-CITA-FALSA',`${nn}: cita inexacta: «${pn.slice(0,lo)}» ⟦manual: ${pn.slice(lo,lo+50)}⟧ ⟦json: ${jsonAll.slice(at+lo,at+lo+50)}⟧`);}}}}}
 // ---------- (P) ----------
 function gameBlock(){
  const levels=['easy','medium','hard'];

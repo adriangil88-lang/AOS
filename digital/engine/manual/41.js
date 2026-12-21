@@ -1,4 +1,5 @@
 'use strict';
+// Texto literal — Death's Descent (Setup / Your Movement Phase): «Your Vargheists unit is not set up during the deployment phase. Instead, from the third battle round onwards, it can use the following ability: SWOOP DOWN (Your Movement Phase, CORE) - Effect: Set up this unit anywhere on the battlefield more than 6" from all enemy units.»
 // 41 Soulblight Gravelords — Bloodcrave Hunt. Cada bloque cita el texto exacto (auditoría).
 const G=require('../geom.js');
 module.exports=function install(g,owner){ if(!g._replay)(g._installs=g._installs||{})[owner]=install;

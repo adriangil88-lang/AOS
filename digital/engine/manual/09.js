@@ -10,7 +10,7 @@ module.exports=function install(g,owner){ if(!g._replay)(g._installs=g._installs
  const vis=(a,b)=>a===b||g.visible(a,b);
  // Predict the Future — Your Hero Phase: "You can look at up to 3 cards from the top of your battle tactic deck without adding them to your hand. Then, in any order, return each card face down to either the top or the bottom of your battle tactic deck." (requiere g.cards.predict)
  A[owner].push({name:'Predict the Future',phase:'hero',who:'own',trait:true,can:()=>!!(g.cards&&g.cards.predict),run(ag){g.cards.predict(owner,3,ag);}});
- // Cheat Destiny — Reaction: "You used a command on a battle tactic card. Effect: Instead of discarding that card, return it face down to the bottom of your battle tactic deck." (requiere g.cards: evento 'commandUsed')
+ // Cheat Destiny — Reaction: "You used a command on a battle tactic card" "Effect: Instead of discarding that card, return it face down to the bottom of your battle tactic deck." (requiere g.cards: evento 'commandUsed')
  g.on('commandUsed',(gg,{player,card})=>{if(player!==owner||!g.cards||!g.cards.toBottom)return;const ag=g.agents[owner];if(ag.decide&&!ag.decide(g,'Cheat Destiny',{card}))return;g.cards.toBottom(owner,card);});
  // Fated Arrival — Your Movement Phase: "Your Tzaangor Enlightened unit is not set up during the deployment phase. Instead, from the second battle round onwards, it can use this ability. Effect: Set up this unit wholly within friendly territory, within 1" of a battlefield edge and more than 6" from all enemy units."
  const en=g.units.find(u=>u.owner===owner&&u.name==='Tzaangor Enlightened');if(en){en.reserve=true;en.fatedArrival=true;}

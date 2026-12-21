@@ -15,7 +15,7 @@ module.exports=function install(g,owner){ if(!g._replay)(g._installs=g._installs
  // Delusions and Madness — Once Per Battle Round (Army), Start of Battle Round, Declare: "You must use this ability at the start of each battle round. If it is the first battle round, pick a DELUSION. Otherwise, make a delusion roll by rolling a D6." Effect: "On a 1-3, you must pick a different DELUSION to the one you picked last time. On a 4+, you must pick the same DELUSION as last time. For the rest of the battle round, you believe the DELUSION you picked."
  g.on('startRound',(gg,{round})=>{const ag=g.agents[owner],opts=options(),last=g.delusionLast[owner];let choices=opts;
   if(round>1){let r=g.rng.d6();
-   // Almost Lucid — Once Per Battle, Reaction: "You declared the 'Delusions and Madness' ability. Effect: You can re-roll the delusion roll."
+   // Almost Lucid — Once Per Battle, Reaction: "You declared the 'Delusions and Madness' ability" "Effect: You can re-roll the delusion roll."
    if(enh()==='Almost Lucid'&&!g._lucid&&(!ag.decide||ag.decide(g,'Almost Lucid',{r,last}))){g._lucid=true;r=g.rng.d6();}
    choices=r>=4?[last]:opts.filter(o=>o!==last);}
   const d=choices.length===1?choices[0]:(ag.choose?ag.choose(g,'Delusion',choices,{round}):choices[0]);g.delusion[owner]=d;g.delusionLast[owner]=d;g.say(`  J${owner+1} cree en la Ilusión: ${d}`);});
@@ -29,7 +29,7 @@ module.exports=function install(g,owner){ if(!g._replay)(g._installs=g._installs
  if(pick()==='Delusion of the Hunter')for(const u of mine())g.addFx(u,{k:'wound',v:1,until:'battle',cond:(cx)=>cx.mode==='melee'&&believes('Hunter')&&!u.models.some(contesting)});
  // Companion of the Hunt — End of Any Turn: "If your general is not in combat, they can move 3". They cannot move into combat during any part of that move."
  if(enh()==='Companion of the Hunt')g.on('endTurn',()=>{const x=gen();if(!x||g.inCombat(x))return;const ag=g.agents[owner];const dest=ag.moveDest?ag.moveDest(g,x,3):g.centroid(x);g.translate(x,dest,3,'noCombat');});
- // A Worthy Challenge — Once Per Battle, Any Combat Phase, Declare: "Pick an enemy unit that started the battle with 3 or fewer models and is in combat with your general to be the target." Effect: "Your opponent must decide whether the target will accept or refuse... Accept: for the rest of the phase, when your general and the target are picked to use a FIGHT ability, all of their attacks must target each other. Refuse: the target has STRIKE-LAST for the rest of the phase."
+ // A Worthy Challenge — Once Per Battle, Any Combat Phase, Declare: "Pick an enemy unit that started the battle with 3 or fewer models and is in combat with your general to be the target." Effect: "Your opponent must decide whether the target will accept or refuse your general's challenge. If they accept, for the rest of the phase, when your general and the target are picked to use a FIGHT ability, all of their attacks must target each other. If they refuse, the target has STRIKE-LAST for the rest of the phase."
  if(enh()==='A Worthy Challenge')A[owner].push({name:'A Worthy Challenge',phase:'combat',who:'any',oncePerBattle:true,can:()=>!!gen()&&wc().length>0,
   run(ag){const x=gen(),l=wc();const t=ag.pickTarget?ag.pickTarget(g,x,l,'A Worthy Challenge'):l[0];const op=g.agents[1-owner];const acc=op.decide?op.decide(g,'Accept challenge',{x,t}):true;if(acc){x._forceTarget=t;t._forceTarget=x;x._forceTurn=t._forceTurn=tk();}else g.addFx(t,{k:'slast',flag:true,until:'phase'});}});
  function wc(){const x=gen();return x?g.enemiesInCombat(x).filter(t=>t.n0<=3):[];}

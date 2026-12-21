@@ -1,4 +1,5 @@
 'use strict';
+// Texto literal — The Unquiet Dead (Setup): «One of your Deathrattle Skeletons units is not set up during the deployment phase. Instead, from the third battle round onwards, it can use the following ability: THE RISING DEAD (Once Per Battle (Army), Your Movement Phase) - Effect: Set up this unit anywhere on the battlefield wholly within 3" of a battlefield edge and more than 6" from all enemy units.»
 // 42 Soulblight Gravelords — Deathrattle Wight King. Cada bloque cita el texto exacto (auditoría).
 const G=require('../geom.js');
 module.exports=function install(g,owner){ if(!g._replay)(g._installs=g._installs||{})[owner]=install;

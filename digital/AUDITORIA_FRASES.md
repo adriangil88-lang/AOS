@@ -523,3 +523,6 @@ Dissent in the Ranks: territorio amigo = el de quien elige (texto limpio)
 
 ## v117 — oráculo
 Cuarto oráculo independiente (armas, datos, texto, partidas) y citas literales en manuales
+
+## v118 — oráculo
+Oraculo 4: citas literales al 100 por cien (sin umbral)
