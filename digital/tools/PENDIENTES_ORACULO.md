@@ -9,14 +9,6 @@ Formato: ejército|unidad|habilidad|texto (OCR con 's' perdidas)
 29|-|A Proper Ruckus|Effect: All friendly unit  on the battlefield that were not  et up thi  turn are the target  of that ability in tead.
 35|-|Sunblood Pack composition|The model  in Sunblood Pack unit are 1 Sunblood and 2 Sauru  Bodyguard. Each model i  armed with Cele tite Weapon . Sunblood Pack unit'  Venomite  are a token. 
 35|-|Blessed by the Old Ones|Declare: Your general mu t u e thi  ability if it ha  been de troyed. Roll a dice. Effect: On a 2+, you can  et up a replacement unit with 1 Sunblood model anyw
-43|-|Shield of Azyr|Declare: Pick a friendly unit. Effect: Until the  tart of your next turn, that unit ha  WARD (5+).
-43|-|Storm Charge|Declare: Pick a friendly unit that i  not in combat. Effect: That unit can u e CHARGE abilitie  thi  turn even if it u ed a RUN ability in the  ame turn.
-43|-|Strike Where Needed|U ed By: The unit u ing that RETREAT ability. Effect: No mortal damage i  inflicted on that unit by that RETREAT ability. In addition, that unit can  till u e C
-43|Lord-Vigilant on Gryph-stalker|Deliver Judgement|Declare: Pick a friendly non-HERO unit wholly within 12" of thi  unit to be the target. Effect: The target can u e 2 FIGHT abilitie  thi  pha e. After the fir t
-43|Lord-Vigilant on Gryph-stalker|Plan the Attack|Declare: Pick an objective you do not control. Effect: For the re t of the turn, add 1 to hit roll  for combat attack  made by friendly unit  that target enemy 
-43|-|Blaze of Glory|Declare: Pick a friendly unit that i  in combat. Effect: Until the end of the pha e, each time a model in that unit i   lain, make a vengeance roll of D6. On a 
-43|-|Quicksilver Draught|Effect: Your general ha  STRIKE-FIRST thi  pha e.
-43|-|Null Pendant|Declare: Roll a dice for each enemy unit conte ting the  ame objective a  your general. Effect: On a 2+,  ubtract the roll from the control  core of that enemy 
 44|-|Scions of the Storm|Yndra ta and your Annihilator  unit are not  et up during the deployment pha e. In tead, from the third battle round onward , they can u e the following ability
 44|Yndrasta, The Celestial Spear|Champion of Sigmar|Effect: Thi  unit ha  WARD (5+) thi  pha e.
 44|-|Hawk of the Celestial Skies|Effect: Until the end of the pha e, add 1 to hit roll  for attack  made by friendly unit  while they are wholly within 12" of your general.
@@ -47,3 +39,4 @@ Nota v107: ejército 39 cubierto (10 mutaciones detectadas).
 Nota v108: ejército 40 cubierto (10 mutaciones detectadas); el oráculo admite solo:true (ejército de una unidad) y regName.
 Nota v109: ejército 41 cubierto (9/12 mutaciones; sobreviven Swoop Down >6 y Cloud of Bats >6 por falta de caso de margen y Endless Legions territorio porque el agente del juego elige el punto).
 Nota v110: ejército 42 cubierto (+ The Rising Dead); sonda halló fallo real (The Rising Dead nunca volvía: 10 esqueletos no caben en 3" con formación por defecto) y arreglado; el oráculo aísla ahora los agentes por partida. Sobreviven por margen/equivalentes: Rising Dead >6, Propelled can 12→13, Soul-drain can sobre cualquier unidad.
+Nota v111: ejército 43 cubierto (26/26 mutaciones detectadas tras reforzar). Ajustes de exactitud: Storm Charge y Deliver Judgement ya no exigen más de lo que dice el texto (antes: haber corrido / estar en combate); por defecto se prefiere la unidad útil.
