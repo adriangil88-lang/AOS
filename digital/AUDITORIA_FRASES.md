@@ -469,3 +469,6 @@ Oráculo: armas 29 ('Ere We Go!) y 30 (Kruleboyz Waaagh!, All Part of da Plan, B
 
 ## v099 — oráculo
 Oráculo: ejército 31 (Kavalos Lance, Feigned Retreat, Signal the Advance, Wheel About, Reinforced Constructs, Cold Savagery)
+
+## v100 — oráculo
+Oráculo: ejército 32 (Relentless Discipline, Peerless Cohesion, Refined Creations, Switch Aspects, Helm of Tyranny)
