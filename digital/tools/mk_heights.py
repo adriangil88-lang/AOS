@@ -14,6 +14,7 @@ APPROX=set()
 #  - exactas: la misma miniatura en otro ejército del mod (Tyrant de Warglutt Marauders) o en el mod de Malkavich (Crypt Flayer, Spirit Torment, Mantrapper Gnoblars)
 #  - aproximadas (approx): la miniatura más parecida (mismo cuerpo/escala): Ogor Irongut para Ogor Gluttons y Leadbelchers, Exalted Flamer para Flamers, Exalted Hero of Chaos para Chaos Lord
 MAL=os.environ.get('MALK','/home/claude/aos_modelos/modelos_malkavich')
+XT=os.environ.get('XTRA','/home/claude/aos_modelos/modelos_extra')  # mallas reales de mods antiguos de Steam (Nighthaunt/Tzeentch/FEC), escala TTS del propio objeto
 OVR={('28','Tyrant'):[(MOD,'Grand Alliance Destruction/Ogor Mawtribes - Warglutt Marauders/Tyrant__03')],
  ('11','Crypt Flayers'):[(MAL,'Flesh Eater Courts/Crypt Flayer__01')],
  ('25','Spirit Torment'):[(MAL,'Nighthaunt/Spirit Torment__01')],
@@ -22,7 +23,8 @@ OVR={('28','Tyrant'):[(MOD,'Grand Alliance Destruction/Ogor Mawtribes - Warglutt
  ('28','Leadbelchers'):[(MOD,'Grand Alliance Destruction/Ogor Mawtribes - Warglutt Marauders/Irongut__08'),(MOD,'Grand Alliance Destruction/Ogor Mawtribes - Warglutt Marauders/Irongut__02')],
  ('08','Flamers of Tzeentch'):[(MAL,'Disciples of Tzeentch/Exalted Flamer of Tzeentch__01')],
  ('38','Chaos Lord'):[(MAL,'Slaves to Darkness/Exalted Hero of Chaos__01')]}
-OVR_APPROX={('28','Ogor Gluttons'):'Ogor Irongut',('28','Leadbelchers'):'Ogor Irongut',('08','Flamers of Tzeentch'):'Exalted Flamer of Tzeentch',('38','Chaos Lord'):'Exalted Hero of Chaos'}
+OVR.update({('25','Chainghasts'):[(XT,'Chainghasts__01'),(XT,'Chainghasts__02')],('25','Dreadscythe Harridans'):[(XT,'Dreadscythe Harridans__01'),(XT,'Dreadscythe Harridans__02')],('25','Dreadblade Harrows'):[(XT,'Dreadblade Harrows__01'),(XT,'Dreadblade Harrows__02')],('08','Screamers of Tzeentch'):[(XT,'Screamers of Tzeentch__01'),(XT,'Screamers of Tzeentch__02')],('11','Crypt Horrors'):[(XT,'Crypt Horrors__01')],('33','Gothizzar Harvester'):[(XT,'Gothizzar Harvester__01')],('28','Ironblaster'):[(XT,'Ironblaster__01')]})
+OVR_APPROX={('28','Ironblaster'):'Gnoblar Scraplauncher (misma caja)',('28','Ogor Gluttons'):'Ogor Irongut',('28','Leadbelchers'):'Ogor Irongut',('08','Flamers of Tzeentch'):'Exalted Flamer of Tzeentch',('38','Chaos Lord'):'Exalted Hero of Chaos'}
 def load_obj(f):
     V=[];F=[]
     for l in open(f,errors='ignore'):
@@ -77,7 +79,7 @@ for nn,u,d in items:
                 T=tris_of(dd,rt);cell=0.1
                 S,N,lo,hi=raster(T,cell)
                 while N>90: cell+=0.05;S,N,lo,hi=raster(T,cell)
-                cands.append({'S':round(S,3),'c':round(cell,3),'N':N,'H':int(hi.max()),'lo':base64.b64encode(lo.tobytes()).decode(),'hi':base64.b64encode(hi.tobytes()).decode(),'src':('K:' if rt==MAL else '')+dd})
+                cands.append({'S':round(S,3),'c':round(cell,3),'N':N,'H':int(hi.max()),'lo':base64.b64encode(lo.tobytes()).decode(),'hi':base64.b64encode(hi.tobytes()).decode(),'src':('K:' if rt==MAL else 'X:' if rt==XT else '')+dd})
             continue
         T=tris_of(dv);cell=0.1
         S,N,lo,hi=raster(T,cell)

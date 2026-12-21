@@ -28,3 +28,6 @@ Hallazgos al introducirlo: ninguna discrepancia de reglas en las 300 armas; 15 c
 - Alturas: exactas para Tyrant, Crypt Flayers, Spirit Torment, Mantrappers (mallas de Warglutt/Malkavich); aproximadas por modelo equivalente: Ogor Gluttons, Leadbelchers, Flamers of Tzeentch, Chaos Lord; sin malla real en ningún mod: Screamers, Crypt Horrors, Chainghasts, Dreadscythe Harridans, Dreadblade Harrows, Ironblaster, Mournfang Pack, Beast-skewer Killbow, Gothizzar Harvester, Vargheists.
 - Habilidades de las 45 facciones (`engine/manual/*.js`): distancias, bordes, objetivos y trayectos pasan a geometría exacta; `formation` con `cols` cae a la rejilla coherente si la pedida no lo es.
 - Oráculos: oracle3 (lectores exactos), oracle5 (+23 pruebas de peanas/orientación), audit.js (muestreo de contorno independiente).
+
+## v124 — Alturas: mallas reales de mods antiguos de Steam
+Las mallas del mod Spearhead para 10 unidades son peanas vacías. Se descargaron (API pública de Steam + cdn.steamusercontent.com) las mallas reales de los mods antiguos (Nighthaunt 1649099838, Disciples of Tzeentch 1701860120, Flesh Eater Courts 1662954211, Ossiarch 2490784889, AoS V4 Spearhead Bands 3275038906) y se rasterizaron con su escala TTS (`/home/claude/aos_modelos/modelos_extra`, `mk_heights.py` XT). Sin malla real en ninguna parte: Mournfang, Killbow, Vargheists.

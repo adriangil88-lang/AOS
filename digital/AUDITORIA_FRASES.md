@@ -544,3 +544,6 @@ Visibilidad 3D (Core 6.0) con alturas y formas reales de las mallas del mod: los
 
 ## v123 — oráculo
 Peanas reales (bases.json, GJK), orientacion, alturas exactas
+
+## v124 — alturas reales
+Mallas reales para Chainghasts, Harridans, Harrows, Screamers, Crypt Horrors, Gothizzar; Ironblaster aprox. con Scraplauncher
