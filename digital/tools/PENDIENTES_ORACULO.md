@@ -9,12 +9,6 @@ Formato: ejército|unidad|habilidad|texto (OCR con 's' perdidas)
 29|-|A Proper Ruckus|Effect: All friendly unit  on the battlefield that were not  et up thi  turn are the target  of that ability in tead.
 35|-|Sunblood Pack composition|The model  in Sunblood Pack unit are 1 Sunblood and 2 Sauru  Bodyguard. Each model i  armed with Cele tite Weapon . Sunblood Pack unit'  Venomite  are a token. 
 35|-|Blessed by the Old Ones|Declare: Your general mu t u e thi  ability if it ha  been de troyed. Roll a dice. Effect: On a 2+, you can  et up a replacement unit with 1 Sunblood model anyw
-41|-|Death's Descent|Your Varghei t  unit i  not  et up during the deployment pha e. In tead, from the third battle round onward , it can u e the following ability: SWOOP DOWN (Your
-41|-|Endless Legions|Declare: Pick a friendly Deathrattle Skeleton  unit that ha  been de troyed. Effect: You can  et up a replacement unit with D6 model  in friendly territory more
-41|-|Grave-sand Shard|Effect: Add 1 to each legion roll made for that unit.
-41|-|Ruinous Chargers|Declare: Pick your Blood Knight  unit to u e thi  ability if it charged thi  turn. Effect: Inflict D3 mortal damage on each enemy unit it pa ed acro  during tha
-41|-|Cloud of Bats|Effect: Remove your general from the battlefield and  et them up again anywhere on the battlefield more than 6" from all enemy unit .
-41|-|Spirit Gale|Declare: Make a ca ting roll of 2D6. Effect: On a 7+, inflict 1 mortal damage on each enemy unit on the battlefield.
 42|-|Aura of Antiquity|Declare: Pick an enemy unit in combat with any friendly unit  to be the target. Effect: Roll a dice. On a 3+,  ubtract 1 from the Rend characteri tic of the tar
 42|-|The Unquiet Dead|One of your Deathrattle Skeleton  unit  i  not  et up during the deployment pha e. In tead, from the third battle round onward , it can u e the following abilit
 42|Wight King|King of Shambling Bones|Declare: Pick a friendly DEATHRATTLE unit wholly within 12" of thi  unit to be the target. Effect: Roll a dice. On a 2+, add 1 to hit roll  for combat attack  m
@@ -56,3 +50,4 @@ Nota v105: ejército 37 cubierto (sobrevive Skitterleap >6→>5: falta caso de m
 Nota v106: ejército 38 y On the Mawpath cubiertos; arreglos reales: Dreaded Arrival y Bellowing Arrival (despliegue en borde con formación completa). Sobreviven por falta de caso de margen: Dreaded Arrival >6, Mark of Tzeentch ≤6.
 Nota v107: ejército 39 cubierto (10 mutaciones detectadas).
 Nota v108: ejército 40 cubierto (10 mutaciones detectadas); el oráculo admite solo:true (ejército de una unidad) y regName.
+Nota v109: ejército 41 cubierto (9/12 mutaciones; sobreviven Swoop Down >6 y Cloud of Bats >6 por falta de caso de margen y Endless Legions territorio porque el agente del juego elige el punto).

@@ -496,3 +496,6 @@ Oráculo: ejército 39 (Slaves to Darkness) completo
 
 ## v108 — oráculo
 Oráculo: ejército 40 (Sons of Behemat) completo
+
+## v109 — oráculo
+Oráculo: ejército 41 (Soulblight Gravelords) completo
