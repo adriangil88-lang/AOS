@@ -6,16 +6,9 @@ Formato: ejército|unidad|habilidad|texto (OCR con 's' perdidas)
 13|-|Under the Light of the Bad Moon|Declare: Pick a territory (either friendly territory or enemy territory) to be under the Light of the Bad Moon. If both player  can u e thi  ability, the player
 23|-|The Infectious Hosts|One of your Pu goyle Blightlord  and one of your Plaguebearer  unit  are not  et up during the deployment pha e. In tead, from the third battle round onward , t
 27|-|Better Late Than Never|A unit of Irongut  with 4 model  i  not  et up during the deployment pha e. In tead, in the third battle round, that unit can u e the following ability: LET'S G
-28|-|On the Mawpath|Your Ironbla ter, Mournfang Pack and 1 unit of Ogor Glutton  are not  et up during the deployment pha e. In tead, from the third battle round onward , they can 
 29|-|A Proper Ruckus|Effect: All friendly unit  on the battlefield that were not  et up thi  turn are the target  of that ability in tead.
 35|-|Sunblood Pack composition|The model  in Sunblood Pack unit are 1 Sunblood and 2 Sauru  Bodyguard. Each model i  armed with Cele tite Weapon . Sunblood Pack unit'  Venomite  are a token. 
 35|-|Blessed by the Old Ones|Declare: Your general mu t u e thi  ability if it ha  been de troyed. Roll a dice. Effect: On a 2+, you can  et up a replacement unit with 1 Sunblood model anyw
-38|-|Eye of the Gods|Declare: Pick one of the following friendly unit  to u e thi  ability: • A unit that i  conte ting an objective not controlled by your opponent and i  not in co
-38|-|Dreaded Arrival|Your Chao  Knight  unit i  not  et up during the deployment pha e. In tead, from the  econd battle round onward , they can u e the following ability: DREADED AR
-38|-|The Dread Banner|Declare: Pick a friendly Chao  Warrior  unit. Effect: You can immediately roll on the Eye of the God  table for that unit.
-38|Chaos Lord|Favoured of the Pantheon|Effect: Roll a dice. On a 4+, you can roll on the Eye of the God  table for thi  unit.
-38|Chaos Lord|Iron-willed Champion|Declare: Pick a friendly unit wholly within 12" of thi  unit to be the target and roll a dice. You cannot pick thi  unit. Effect: On a 2+, add 1 to hit roll  fo
-38|-|Mark of Tzeentch|Declare: Pick a friendly unit on the battlefield. You cannot pick your general. Effect: Remove that unit from the battlefield and  et it up again wholly within 
 39|-|Oaths of Darkness|Effect: You can reveal 1 battle tactic card in your hand. If you do  o, that battle tactic card become  your oath for the re t of the turn. While thi  battle ta
 39|-|Age of Arkhar|Declare: Pick a friendly unit in combat to be the target. Effect: For the re t of the turn, add 1 to the Rend characteri tic of the target'  melee weapon . De i
 39|Darkoath Warqueen|Oath of Supremacy|Declare: Pick a friendly unit wholly within 12" of your general to be the target. Effect: Until the  tart of your next turn, add 1 to hit roll  for attack  made
@@ -71,3 +64,4 @@ Nota v102: ejército 34 cubierto (10 mutaciones detectadas).
 Nota v103: ejército 35 cubierto salvo Sunblood Pack composition y Blessed by the Old Ones (10 mutaciones detectadas).
 Nota v104: ejército 36 cubierto (9/10 mutaciones; sobrevive Gnawhole Ambush >9→>8 por falta de caso de margen).
 Nota v105: ejército 37 cubierto (sobrevive Skitterleap >6→>5: falta caso de margen).
+Nota v106: ejército 38 y On the Mawpath cubiertos; arreglos reales: Dreaded Arrival y Bellowing Arrival (despliegue en borde con formación completa). Sobreviven por falta de caso de margen: Dreaded Arrival >6, Mark of Tzeentch ≤6.
