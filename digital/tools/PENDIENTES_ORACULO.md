@@ -9,12 +9,6 @@ Formato: ejército|unidad|habilidad|texto (OCR con 's' perdidas)
 29|-|A Proper Ruckus|Effect: All friendly unit  on the battlefield that were not  et up thi  turn are the target  of that ability in tead.
 35|-|Sunblood Pack composition|The model  in Sunblood Pack unit are 1 Sunblood and 2 Sauru  Bodyguard. Each model i  armed with Cele tite Weapon . Sunblood Pack unit'  Venomite  are a token. 
 35|-|Blessed by the Old Ones|Declare: Your general mu t u e thi  ability if it ha  been de troyed. Roll a dice. Effect: On a 2+, you can  et up a replacement unit with 1 Sunblood model anyw
-39|-|Oaths of Darkness|Effect: You can reveal 1 battle tactic card in your hand. If you do  o, that battle tactic card become  your oath for the re t of the turn. While thi  battle ta
-39|-|Age of Arkhar|Declare: Pick a friendly unit in combat to be the target. Effect: For the re t of the turn, add 1 to the Rend characteri tic of the target'  melee weapon . De i
-39|Darkoath Warqueen|Oath of Supremacy|Declare: Pick a friendly unit wholly within 12" of your general to be the target. Effect: Until the  tart of your next turn, add 1 to hit roll  for attack  made
-39|Darkoath Savagers|Visions of Glory|Effect: If thi  unit include  a God peaker, roll 8 dice. For each 6, until the  tart of your next turn, you can re-roll 1 hit roll, 1 wound roll, 1 run roll or 
-39|-|Fearless Invaders|Declare: Pick a friendly unit in combat to be the target. Effect: If the target u e  a RETREAT ability thi  turn, no mortal damage i  inflicted on it and it can
-39|-|Champion of Raids|Declare: Pick another friendly unit wholly within 12" of your general to be the target. Effect: The target can re-roll charge roll  for the re t of the turn.
 40|-|Bellowing Roar|Declare: Pick a friendly unit to u e thi  ability, pick an enemy unit in combat with it to be the target, then roll a dice. Effect: On a 2+,  ubtract 1 from hit
 40|-|'Grab Those Rocks and Chuck 'Em!'|Declare: Pick your general to u e thi  ability, then pick another friendly unit wholly within 12" of them. Effect: Add 1 to the Attack  characteri tic of that u
 40|-|Bullstomper|Your general ha  the HERO keyword (in addition to the MONSTER keyword) but doe  not have the REINFORCEMENTS keyword or icon.
@@ -65,3 +59,4 @@ Nota v103: ejército 35 cubierto salvo Sunblood Pack composition y Blessed by th
 Nota v104: ejército 36 cubierto (9/10 mutaciones; sobrevive Gnawhole Ambush >9→>8 por falta de caso de margen).
 Nota v105: ejército 37 cubierto (sobrevive Skitterleap >6→>5: falta caso de margen).
 Nota v106: ejército 38 y On the Mawpath cubiertos; arreglos reales: Dreaded Arrival y Bellowing Arrival (despliegue en borde con formación completa). Sobreviven por falta de caso de margen: Dreaded Arrival >6, Mark of Tzeentch ≤6.
+Nota v107: ejército 39 cubierto (10 mutaciones detectadas).

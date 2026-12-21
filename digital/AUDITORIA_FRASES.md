@@ -490,3 +490,6 @@ Oráculo: ejército 37 (Skaven Pestilens/Skryre) completo
 
 ## v106 — oráculo
 Oráculo: ejército 38 + On the Mawpath; arreglo real: Dreaded Arrival y Bellowing Arrival ahora pueden desplegarse
+
+## v107 — oráculo
+Oráculo: ejército 39 (Slaves to Darkness) completo
