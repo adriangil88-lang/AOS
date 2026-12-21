@@ -499,3 +499,6 @@ Oráculo: ejército 40 (Sons of Behemat) completo
 
 ## v109 — oráculo
 Oráculo: ejército 41 (Soulblight Gravelords) completo
+
+## v110 — oráculo
+Oráculo: ejército 42 completo; arreglado The Rising Dead (no volvía a la mesa)

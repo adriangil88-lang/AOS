@@ -9,11 +9,6 @@ Formato: ejército|unidad|habilidad|texto (OCR con 's' perdidas)
 29|-|A Proper Ruckus|Effect: All friendly unit  on the battlefield that were not  et up thi  turn are the target  of that ability in tead.
 35|-|Sunblood Pack composition|The model  in Sunblood Pack unit are 1 Sunblood and 2 Sauru  Bodyguard. Each model i  armed with Cele tite Weapon . Sunblood Pack unit'  Venomite  are a token. 
 35|-|Blessed by the Old Ones|Declare: Your general mu t u e thi  ability if it ha  been de troyed. Roll a dice. Effect: On a 2+, you can  et up a replacement unit with 1 Sunblood model anyw
-42|-|Aura of Antiquity|Declare: Pick an enemy unit in combat with any friendly unit  to be the target. Effect: Roll a dice. On a 3+,  ubtract 1 from the Rend characteri tic of the tar
-42|-|The Unquiet Dead|One of your Deathrattle Skeleton  unit  i  not  et up during the deployment pha e. In tead, from the third battle round onward , it can u e the following abilit
-42|Wight King|King of Shambling Bones|Declare: Pick a friendly DEATHRATTLE unit wholly within 12" of thi  unit to be the target. Effect: Roll a dice. On a 2+, add 1 to hit roll  for combat attack  m
-42|-|Propelled by Hate|Declare: Pick another friendly unit wholly within 12" of your general to be the target. Effect: You can re-roll charge roll  for the target for the re t of the 
-42|-|Soul-drain Pendant|Declare: Pick an enemy unit in combat with your general to be the target. Effect: Roll a dice. On a 2+, the target ha  STRIKE-LAST for the re t of the turn.
 43|-|Shield of Azyr|Declare: Pick a friendly unit. Effect: Until the  tart of your next turn, that unit ha  WARD (5+).
 43|-|Storm Charge|Declare: Pick a friendly unit that i  not in combat. Effect: That unit can u e CHARGE abilitie  thi  turn even if it u ed a RUN ability in the  ame turn.
 43|-|Strike Where Needed|U ed By: The unit u ing that RETREAT ability. Effect: No mortal damage i  inflicted on that unit by that RETREAT ability. In addition, that unit can  till u e C
@@ -51,3 +46,4 @@ Nota v106: ejército 38 y On the Mawpath cubiertos; arreglos reales: Dreaded Arr
 Nota v107: ejército 39 cubierto (10 mutaciones detectadas).
 Nota v108: ejército 40 cubierto (10 mutaciones detectadas); el oráculo admite solo:true (ejército de una unidad) y regName.
 Nota v109: ejército 41 cubierto (9/12 mutaciones; sobreviven Swoop Down >6 y Cloud of Bats >6 por falta de caso de margen y Endless Legions territorio porque el agente del juego elige el punto).
+Nota v110: ejército 42 cubierto (+ The Rising Dead); sonda halló fallo real (The Rising Dead nunca volvía: 10 esqueletos no caben en 3" con formación por defecto) y arreglado; el oráculo aísla ahora los agentes por partida. Sobreviven por margen/equivalentes: Rising Dead >6, Propelled can 12→13, Soul-drain can sobre cualquier unidad.
