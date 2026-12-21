@@ -532,3 +532,6 @@ Auditoría de reglas (oracle5): Guarded Hero (Core 25.0), trayecto del Normal Mo
 
 ## v120 — oráculo
 Auditoría de reglas: habilidades de movimiento con su texto literal; combat range estricto (FAQ 7.0); Guarded Hero, trayecto, pile-in, devolver modelos (oracle5)
+
+## v120 — oráculo
+Auditoría de reglas v120
