@@ -14,7 +14,10 @@ P.retreatDest=function(u,dest,max){const c=this.centroid(u),keep=u.models;const 
 P.translate=function(u,dest,maxD,rule){
  const c=this.centroid(u);let dx=dest.x-c.x,dy=dest.y-c.y;const L=Math.hypot(dx,dy);if(L<1e-6||maxD<=0)return 0;
  const fly=u.kw.includes('FLY')||this.fx(u,'flyMove',{}).has;const enemies=this.live(1-u.owner);
+ // Core 14.0/Spearhead p59: Normal Move/Run «cannot move into combat during any part of that move» → no vale ninguna posición a lo largo del trayecto que esté en combate
+ let dEnter=1e9;if(rule==='noCombat'&&enemies.length){for(let s=0.25;s<=Math.min(maxD,L)+1e-9;s+=0.25){const pm={models:u.models.map(m=>({x:m.x+dx/L*s,y:m.y+dy/L*s,r:m.r}))};if(enemies.some(e=>G.within(pm,e,3)&&this.visible(pm,e,true))){dEnter=s;break;}}}
  for(let d=Math.min(maxD,L);d>0.05;d-=0.25){
+  if(d>=dEnter-1e-9)continue;
   const nm=u.models.map(m=>({x:m.x+dx/L*d,y:m.y+dy/L*d,r:m.r}));
   {const te=u.fx.find(f=>f.k==='moveTowardEdge'&&(!f.cond||f.cond({},this)));if(te){const de=(p,e)=>e==='top'?p.y:e==='bottom'?this.H-p.y:e==='left'?p.x:this.W-p.x;const c1={x:c.x+dx/L*d,y:c.y+dy/L*d};if(de(c1,te.edge)>=de(c,te.edge))continue;}}
   if(!this.inBoard(nm))continue;if(this.overlapAny(u,nm))continue;if(this.unstableHit&&this.unstableHit(nm))continue; // UNSTABLE: no se puede acabar un movimiento sobre el terreno inestable
@@ -64,10 +67,27 @@ P.doCharge=function(u,target){
  if(moved){u.chargedTurn=tk(this);this.emit('charged',{unit:u,from:_fc,target});this.say(`  ${u.name} J${u.owner+1} CARGA a ${target.name} (tirada ${r})`);return true;}
  this.say(`  ${u.name} J${u.owner+1} falla la carga: sitio bloqueado`);return false;};
 P.pileIn=function(u){
+ // Core 15.3 Pile-in (unidad en combate): se elige una unidad enemiga con la que está en combate como objetivo; cada modelo puede moverse hasta 3" (puede atravesar combat ranges enemigos), pero debe acabar
+ // no más lejos de la unidad objetivo; al final la unidad debe seguir en combate con TODAS las unidades con las que lo estaba al empezar, ser coherente y no solapar. (Sin combate: 3" en cualquier dirección: el motor no lo usa.)
  const en=this.enemiesInCombat(u);if(!en.length)return;
- // cada modelo hasta 3" hacia la unidad enemiga más cercana; mover rígido simplificado
- let t=en.sort((a,b)=>G.unitGap(u,a)-G.unitGap(u,b))[0];const tc=this.centroid(t);
- const g=G.unitGap(u,t);if(g<=0.05)return;this.translate(u,tc,Math.min(3,g),'x');};
+ const t=en.slice().sort((a,b)=>G.unitGap(u,a)-G.unitGap(u,b))[0];
+ const dTo=m=>{let d=1e9;for(const b of t.models)d=Math.min(d,Math.max(0,G.dist(m,b)-m.r-b.r));return d;};
+ const nearest=m=>{let bb=null,bd=1e9;for(const b of t.models){const d=G.dist(m,b)-m.r-b.r;if(d<bd){bd=d;bb=b;}}return bb;};
+ const fly=u.kw.includes('FLY')||this.fx(u,'flyMove',{}).has;
+ const order=u.models.map((m,i)=>i).sort((i,j)=>dTo(u.models[i])-dTo(u.models[j]));
+ for(const sc of [1,0.75,0.5,0.25]){
+  const nm=u.models.map(m=>({x:m.x,y:m.y,r:m.r}));let ok=true;
+  for(const i of order){const m=nm[i],b=nearest(u.models[i]);const g0=dTo(u.models[i]);if(g0<=1e-3)continue;
+   const L=Math.hypot(b.x-m.x,b.y-m.y)||1,ux=(b.x-m.x)/L,uy=(b.y-m.y)/L;let step=Math.min(3*sc,g0);
+   for(;step>0.01;step-=0.1){const c={x:u.models[i].x+ux*step,y:u.models[i].y+uy*step,r:m.r};
+    if(!this.inBoard([c])||this.unstableHit([c]))continue;
+    let clash=false;for(const o of this.units){if(o.destroyed||o.reserve)continue;const list=o===u?nm.filter((q,k)=>k!==i):o.models;for(const q of list)if(G.dist(c,q)<c.r+q.r-1e-6){clash=true;break;}if(clash)break;}
+    if(clash)continue;m.x=c.x;m.y=c.y;break;}}
+  if(nm.some((m,i)=>dTo(m)>dTo(u.models[i])+1e-6))continue;                         // «no further from the target unit»
+  const tmp={models:nm,kw:u.kw,fx:u.fx,owner:u.owner,coh:u.coh};if(!G.coherent(tmp))continue;                  // coherencia al final
+  if(!en.every(e=>G.within(tmp,e,3)&&this.visible(tmp,e,true)&&this.visible(e,tmp,true)))continue;               // sigue en combate con todas las unidades con las que estaba
+  u.models=nm;return;}
+};
 // ---------- disparo ----------
 P.shootTargets=function(u){
  if(this.fx(u,'noAbilities',{}).has)return [];
@@ -80,6 +100,7 @@ P.shootTargets=function(u){
   if(u.general&&this.curvedShots&&this.curvedShots[u.owner]&&this.leeward&&this.leeward[u.owner]&&!inC){const v={models:[this.edgePt(u.owner,e)],kw:[],fx:[]};if(this.visible(v,e)&&G.unitGap(v,e)<=maxr)return true;}
   if(!this.visible(u,e))return false;
   if(inC&&!this.enemiesInCombat(u).includes(e))return false;
+  if(this.guardFar(e)&&!u.models.some(m=>e.models.some(t=>Math.max(0,G.dist(m,t)-m.r-t.r)<=12+1e-9)))return false; // Core 25.0
   return G.unitGap(u,e)<=maxr;});};
 P.doShoot=function(u,t){
  if(u.noShootT===tk(this))return;

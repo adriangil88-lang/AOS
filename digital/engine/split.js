@@ -4,7 +4,7 @@
 // de ese modelo. 17.0: «resolve all the attacks made against one unit before moving on to the next, in an order of your choosing».
 const {Game}=require('./game.js');const G=require('./geom.js');const P=Game.prototype;
 P.reach=function(att,m,w,t,mode){
- if(mode==='ranged'){const r2=(parseInt(w.rng)||0)+this.fx(att,'range',{w}).sum;return t.models.some(x=>Math.max(0,G.dist(m,x)-m.r-x.r)<=r2);}
+ if(mode==='ranged'){const r2=(parseInt(w.rng)||0)+this.fx(att,'range',{w}).sum;if(this.guardFar(t)&&!t.models.some(x=>Math.max(0,G.dist(m,x)-m.r-x.r)<=12+1e-9))return false;return t.models.some(x=>Math.max(0,G.dist(m,x)-m.r-x.r)<=r2);}
  return t.models.some(x=>Math.max(0,G.dist(m,x)-m.r-x.r)<=3);};
 // plan: perfil de armas elegido una vez + Ataques generados una vez por modelo y arma (se generan al declarar la habilidad)
 P.prepPlan=function(att,mode,tgts){

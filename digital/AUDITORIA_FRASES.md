@@ -526,3 +526,6 @@ Cuarto oráculo independiente (armas, datos, texto, partidas) y citas literales 
 
 ## v118 — oráculo
 Oraculo 4: citas literales al 100 por cien (sin umbral)
+
+## v119 — oráculo
+Auditoría de reglas (oracle5): Guarded Hero (Core 25.0), trayecto del Normal Move/Run, pile-in (15.3) y devolver modelos (22.0) ahora exactos; libro de cuentas tools/RULES_LEDGER.md

@@ -39,6 +39,10 @@ class Game{
   for(const f of (this.rerollFns||[])){if(f(kind,u,v))return true;}return false;}
  oaBlocked(att,tgt){if(!this.fx(tgt,'oneAttacker',{}).has)return false;const k=this.round*10+this.turn+'.'+this.phase;return !!(tgt._oa&&tgt._oa.k===k&&tgt._oa.u!==att);}
  inCombatRange(A,B){return G.within(A,B,3);}
+ // Core 25.0 Guarded Hero: HERO que no sea MONSTER ni WAR MACHINE y esté en el combat range de una unidad amiga que no sea HERO.
+ isGuarded(t){if(!t.kw.includes('HERO')||t.kw.includes('MONSTER')||t.kw.includes('WAR MACHINE'))return false;return this.live(t.owner).some(f=>f!==t&&!f.kw.includes('HERO')&&this.inCombatRange(t,f));}
+ // «If this HERO is INFANTRY, it cannot be picked as the target of shooting attacks made by models more than 12" from them.»
+ guardFar(t){return t.kw.includes('INFANTRY')&&this.isGuarded(t);}
  enemiesInCombat(u){return this.live(1-u.owner).filter(e=>this.inCombatRange(u,e)&&this.visible(u,e,true)&&this.visible(e,u,true));}
  inCombat(u){return this.enemiesInCombat(u).length>0;}
  centroid(u){const n=u.models.length;return {x:u.models.reduce((s,m)=>s+m.x,0)/n,y:u.models.reduce((s,m)=>s+m.y,0)/n};}
@@ -65,7 +69,8 @@ class Game{
   for(const w of ws){
    // modelos que atacan: los que alcanzan (simplificación: todos los modelos con el objetivo en alcance/visible)
    const _curv=mode==='ranged'&&att.general&&this.curvedShots&&this.curvedShots[att.owner]&&this.leeward&&this.leeward[att.owner];const _ep=_curv?this.edgePt(att.owner,tgt):null;
-   let models=att.models.filter(m0=>{const m=_ep||m0;if(mode==='ranged'){const rng2=(parseInt(w.rng)||0)+this.fx(att,'range',{w}).sum;return tgt.models.some(t=>Math.max(0,G.dist(m,t)-m.r-t.r)<=rng2);}return tgt.models.some(t=>Math.max(0,G.dist(m,t)-m.r-t.r)<=3);});
+   const gf=mode==='ranged'&&this.guardFar(tgt);
+   let models=att.models.filter(m0=>{const m=_ep||m0;if(mode==='ranged'){const rng2=(parseInt(w.rng)||0)+this.fx(att,'range',{w}).sum+0;if(gf&&!tgt.models.some(t=>Math.max(0,G.dist(m,t)-m.r-t.r)<=12+1e-9))return false;return tgt.models.some(t=>Math.max(0,G.dist(m,t)-m.r-t.r)<=rng2);}return tgt.models.some(t=>Math.max(0,G.dist(m,t)-m.r-t.r)<=3);});
    if(opts.models)models=models.filter(m=>opts.models.includes(m));
    let takeOf=null;if(plan){takeOf=new Map(plan.entries.filter(e=>e.w===w&&e.take>0).map(e=>[e.m,e.take]));models=att.models.filter(m=>takeOf.has(m));}
    if(w.damagedOnly&&!att.dmg)continue;
@@ -80,14 +85,14 @@ class Game{
     for(const ab of this.weaponAbils(w)){const a=ab.match(/^Anti-([A-Za-z\- ]+)\s*\(\+1 Rend\)/i);if(a){const k=a[1].trim().toUpperCase();if(tgt.kw.includes(k)||(k==='CHARGE'&&tgt.chargedTurn===this.round*10+this.turn)||(k==='HERO'&&tgt.kw.includes('HERO')))rend++;}}
     rend+=this.fx(att,'rend',ctx).sum+this.fx(tgt,'rend_against',ctx).sum;if(!comp)rend+=0;rend=Math.max(0,rend);
     let dmgChar=w.d;
-    const _hv=this.human(att.owner)||this.human(tgt.owner);if(_hv){this._rec=[];this.note('table',{att:att.name,tgt:tgt.name,w:w.n,models:models.length,A:w.a,hit:parseInt(w.h)||6,hitMod:this.fx(att,'hit',ctx).sum+this.fx(tgt,'hit_against',ctx).sum-(this.cover(att,tgt,mode)?1:0),wound:parseInt(w.w)||6,woundMod:this.fx(att,'wound',ctx).sum+this.fx(tgt,'wound_against',ctx).sum,save:tgt.sv,rend,ward:this.wardOf(tgt),dmg:w.d,owner:att.owner,tgtOwner:tgt.owner},[att.owner,tgt.owner]);}
+    const _hv=this.human(att.owner)||this.human(tgt.owner);if(_hv){this._rec=[];this.note('table',{att:att.name,tgt:tgt.name,w:w.n,models:models.length,A:w.a,hit:parseInt(w.h)||6,hitMod:this.fx(att,'hit',ctx).sum+this.fx(tgt,'hit_against',ctx).sum-(this.cover(att,tgt,mode)?1:0)-(mode==='ranged'&&this.isGuarded(tgt)?1:0),wound:parseInt(w.w)||6,woundMod:this.fx(att,'wound',ctx).sum+this.fx(tgt,'wound_against',ctx).sum,save:tgt.sv,rend,ward:this.wardOf(tgt),dmg:w.d,owner:att.owner,tgtOwner:tgt.owner},[att.owner,tgt.owner]);}
     for(let i=0;i<A;i++){
      this.stats.attacks++;
      if(w.noSequence){if(this.rng.d6()>=w.noSequence.roll)pool+=w.noSequence.mortal;continue;}
      // HIT
      const hitNeed=parseInt(w.h)||6;let hr=this.roll(att.owner,'hit');const repH=this._rep;if(this.emit)this.emit('hitRoll',{att,roll:hr,mode});let hmod=this.fx(att,'hit',ctx).sum+this.fx(tgt,'hit_against',ctx).sum;
      if(this.cover(att,tgt,mode,m))hmod-=1;
-     if(tgt.guardedHero&&mode==='ranged')hmod-=1;
+     if(mode==='ranged'&&this.isGuarded(tgt))hmod-=1; // Core 25.0: -1 a los disparos contra un Guarded Hero (también si una habilidad ignora la restricción de objetivo: FAQ 25.0)
      hmod=Math.max(-1,Math.min(1,hmod));if(repH)hmod=0; // dado de destino: «count as unmodified rolls and cannot be re-rolled or modified»
      let critHit=hr===6||(att.fx.some(f=>f.k==='crit5'&&(!f.cond||f.cond(ctx,this)))&&hr>=5);
      let hit=(hr!==1)&&(hr+hmod>=hitNeed||critHit&&hr+hmod>=hitNeed);

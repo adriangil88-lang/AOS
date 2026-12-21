@@ -1,0 +1,12 @@
+# Libro de cuentas de la auditoría frase a frase de las REGLAS (Core / Spearhead / FAQ abril 2026)
+Cada fila: regla → veredicto → prueba en `tools/oracle5.js`. Las FAQ/erratas de abril 2026 mandan sobre el libro.
+
+| Regla (texto) | Veredicto | Prueba |
+|---|---|---|
+| Core 25.0 Guarded Hero: HERO (no MONSTER/WAR MACHINE) en combat range de unidad amiga no-HERO: −1 a impactar a disparos contra él | **Corregido (v119)**: no estaba implementado | 25.0a,d–h |
+| Core 25.0: si es INFANTRY no puede ser objetivo de disparos hechos por modelos a >12" | **Corregido (v119)** (por modelo, también en el reparto de ataques) | 25.0b,c |
+| FAQ 25.0: ignorar Guarded Hero al elegir objetivo no evita el −1 | **Cumple** (el −1 se calcula siempre) | 25.0h |
+| Spearhead p59 / Core 14.0 Normal Move y Run: «cannot move into combat during any part of that move» | **Corregido (v119)**: solo se comprobaba la posición final; ahora también el trayecto | 14.0a–c |
+| Core 15.3 Pile-in: cada modelo ≤3", no más lejos de la unidad objetivo, sigue en combate con todas las unidades que tenía, coherencia | **Corregido (v119)**: era un desplazamiento rígido sin comprobaciones | 15.3a–g |
+| Core 22.0 Devolver/añadir modelos: a ½" de modelos no devueltos en la fase (≥2 si 7+), en combate solo con unidades con las que ya hay combate | **Corregido (v119)** | 22.0a–f |
+| Core 6.0 Visibilidad: otros modelos bloquean la línea de visión | **Limitación documentada**: la altura/forma 3D de cada miniatura no está en los datos; se bloquea solo por terreno obscuring (los modelos no bloquean). No se puede ser exacto sin geometría 3D por modelo | — |
