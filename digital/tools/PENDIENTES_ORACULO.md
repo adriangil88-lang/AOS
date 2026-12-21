@@ -8,11 +8,6 @@ Formato: ejército|unidad|habilidad|texto (OCR con 's' perdidas)
 27|-|Better Late Than Never|A unit of Irongut  with 4 model  i  not  et up during the deployment pha e. In tead, in the third battle round, that unit can u e the following ability: LET'S G
 28|-|On the Mawpath|Your Ironbla ter, Mournfang Pack and 1 unit of Ogor Glutton  are not  et up during the deployment pha e. In tead, from the third battle round onward , they can 
 29|-|A Proper Ruckus|Effect: All friendly unit  on the battlefield that were not  et up thi  turn are the target  of that ability in tead.
-34|-|Beast of the Dark Jungles|Declare: Pick your general to u e thi  ability if they are in combat. Effect: Pick one of the following: • Gargantuan Jaw : Pick an enemy unit in combat with yo
-34|-|Predatory Fighters|Declare: Roll a dice for each enemy unit in combat with any friendly unit. Effect: On a 3+, inflict 1 mortal damage on the unit being rolled for.
-34|-|Sotek's Gaze|Effect: Roll a dice. Add the roll to your general'  control  core thi  turn.
-34|Saurus Oldblood on Carnosaur|Ancient Warlord|Declare: Pick a friendly unit wholly within 12" of thi  unit to be the target. You cannot pick thi  unit. Effect: Until the  tart of your next turn, add 1 to ch
-34|-|Ancient Strategist|Declare: Pick a friendly unit wholly within 12" of your general. You cannot pick your general. Effect: That unit can u e the 'Normal Move' ability a  if it were
 35|-|Vengeance of Azyr|Declare: Pick each enemy unit in combat with a friendly SAURUS unit to be the target . Effect: Roll a dice for each target. On a 4+, inflict 1 mortal damage on 
 35|-|Hidden Hunters|Your 2 Hunter  of Huanchi unit  and the Spawn of Chotec are not  et up during the deployment pha e. In tead, from the third battle round onward , they can u e t
 35|-|Sunblood Pack composition|The model  in Sunblood Pack unit are 1 Sunblood and 2 Sauru  Bodyguard. Each model i  armed with Cele tite Weapon . Sunblood Pack unit'  Venomite  are a token. 
@@ -93,3 +88,4 @@ Nota v094: Keep Counting (orden de opciones, equivalente), Unholy Visage (guarda
 Nota v095: Spectral Procession probado por Cackling Arrival (llegada >6", ronda>=2); la reserva inicial (1 Bladegheist + 1 Dreadscythe) no se prueba (el banco reinicia reserve).
 Nota v100: ejército 32 cubierto (Relentless Discipline/Peerless Cohesion, Refined Creations, Switch Aspects, Helm of Tyranny); Heralds of Nagash pendiente.
 Nota v101: ejércitos 32 (Heralds) y 33 cubiertos; arreglo real: Contingent Arrival nunca podía desplegar (formación hexagonal/línea incoherente y punto fijo al borde); mutante '>6→>5' de Contingent Arrival sobrevive (hueco de sonda de distancia).
+Nota v102: ejército 34 cubierto (10 mutaciones detectadas).

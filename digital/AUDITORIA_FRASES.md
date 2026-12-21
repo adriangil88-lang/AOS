@@ -475,3 +475,6 @@ Oráculo: ejército 32 (Relentless Discipline, Peerless Cohesion, Refined Creati
 
 ## v101 — oráculo
 Oráculo: ejércitos 32-33 completos; arreglo real: Contingent Arrival (Mortek Guard) ahora puede desplegarse
+
+## v102 — oráculo
+Oráculo: ejército 34 (Seraphon) completo
