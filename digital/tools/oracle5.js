@@ -65,5 +65,15 @@ function mk(g,o,pos,n,kw,weapons,sv='4+',hp=2){const u=makeUnit({n:o.name||'U',m
  T('15.3e',g.inCombat(u)&&g.enemiesInCombat(u).includes(e),'sigue en combate con la unidad con la que estaba');
  T('15.3f',!g.overlapAny(u,u.models)&&u.models.every((m,i)=>u.models.every((o,j)=>i===j||G.dist(m,o)>=m.r+o.r-1e-6)),'sin solapar peanas');
  T('15.3g',u.models.some((m,i)=>dT(m)<dT(before[i])-0.01),'el pile-in debe acercar a los modelos');}
+// ---- habilidades con su propio texto de movimiento (no «entrar» vs «acabar» en combate) ----
+{const mkc=()=>{const g=bench();g.phase='movement';const a=mk(g,{owner:0},[[5,5]],1,['INFANTRY'],[],'4+',2);a.mv=12;mk(g,{owner:1},[[15,7]],1,['INFANTRY'],[],'4+',2);return {g,a};};
+ {const {g,a}=mkc();g.translate(a,{x:30,y:5},20,'noCombatEnd');const x=a.models[0].x;T('MOV-end',x>19,'una habilidad que solo prohíbe ACABAR en combate puede cruzar el combat range (x='+x.toFixed(1)+')');}
+ {const {g,a}=mkc();g.translate(a,{x:30,y:5},20,'noCombat');T('MOV-path',a.models[0].x<15,'«cannot move into combat during any part» no puede cruzarlo');}
+ {const {g,a}=mkc();g.translate(a,{x:30,y:5},12,'x');T('MOV-free',a.models[0].x>=16.9,'sin restricción (Murderlust, Grinding Advance) mueve libremente');}}
+// ---- FAQ 7.0: modelo en contacto que retrocede 3" directamente ya no está en combate ----
+{const g=bench();g.phase='movement';const a=mk(g,{owner:0},[[10,10]],1,['INFANTRY'],[],'4+',5);mk(g,{owner:1},[[10,11.26]],1,['INFANTRY'],[],'4+',5);
+ T('7.0a',g.inCombat(a),'en contacto peana con peana está en combate');a.models=[{x:10,y:10-3,r:.63}];
+ T('7.0b',!g.inCombat(a),'tras retroceder 3" directamente (hueco exacto 3") ya no está en combate (FAQ 7.0)');
+ a.models=[{x:10,y:10-2.9,r:.63}];T('7.0c',g.inCombat(a),'a menos de 3" sigue en combate');}
 const g0=bench(11);
 console.log(`oracle5: ok=${ok} viol=${viol.length}`);for(const v of viol)console.log('  '+v);

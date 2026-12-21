@@ -29,7 +29,7 @@ module.exports=function install(g,owner){ if(!g._replay)(g._installs=g._installs
   run(ag){const picks=ag.pickUnits(g,owner,g.live(owner),3,'Heads Must Roll');g.tithe[owner]-=3;for(const u of picks)g.addFx(u,{k:'rend',v:1,until:'nextturn',cond:(c)=>c.w&&c.w.k==='melee'});}});
  // Murderlust — Once Per Turn, Any Hero Phase: "Declare: Spend 1 blood tithe points and pick up to D3 friendly units. Effect: Each of those units can move D6" (roll for each)."
  A[owner].push({name:'Murderlust',phase:'hero',who:'any',oncePerTurn:true,can:()=>g.tithe[owner]>=1,
-  run(ag){g.tithe[owner]-=1;const picks=ag.pickUnits(g,owner,g.live(owner),g.rng.d3(),'Murderlust');for(const u of picks){const d=g.rng.d6();const dest=ag.moveDest?ag.moveDest(g,u,d):g.centroid(u);g.translate(u,dest,d,'noCombat');}}});
+  run(ag){g.tithe[owner]-=1;const picks=ag.pickUnits(g,owner,g.live(owner),g.rng.d3(),'Murderlust');for(const u of picks){const d=g.rng.d6();const dest=ag.moveDest?ag.moveDest(g,u,d):g.centroid(u);g.translate(u,dest,d,'x');}}});
  // Slaughterpriest — Blood Boil / Blood Sacrifice; Skullcrushers — Brass Stampede; Blood Warriors — No Respite; Bloodreavers — Frenzied Devotion: ver unit handlers
  g.unitAbilities=g.unitAbilities||{};
  g.unitAbilities['Slaughterpriest:Blood Boil']={phase:'hero',run(ag,u){const ts=g.live(1-owner).filter(t=>g.visible(u,t)&&require('../geom.js').unitGap(u,t)<=16);if(!ts.length)return;const t=ag.pickTarget(g,u,ts,'Blood Boil');if(g.rng.d6()>=4)g.mortal(t,g.rng.d3(),u);}};

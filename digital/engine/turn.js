@@ -10,12 +10,12 @@ P.inBoard=function(models){return models.every(m=>m.x-m.r>=-1e-6&&m.y-m.r>=-1e-6
 // traslada rígidamente la unidad hacia dest hasta maxD; devuelve distancia realmente movida (0 si imposible)
 P.retreatDest=function(u,dest,max){const c=this.centroid(u),keep=u.models;const base=Math.atan2(dest.y-c.y,dest.x-c.x);const L=Math.hypot(dest.x-c.x,dest.y-c.y);
  const cand=[dest];for(let k=1;k<=8;k++)for(const sg of [1,-1]){const a=base+sg*k*Math.PI/8;cand.push({x:c.x+Math.cos(a)*Math.max(L,Math.min(max,6)),y:c.y+Math.sin(a)*Math.max(L,Math.min(max,6))});}
- const foes=this.live(1-u.owner);for(const q of cand){const d=this.translate(u,q,max,'retreat');const ok=d>0&&!foes.some(e=>G.within(u,e,3));u.models=keep;if(ok)return q;}return null;};
+ const foes=this.live(1-u.owner);for(const q of cand){const d=this.translate(u,q,max,'retreat');const ok=d>0&&!foes.some(e=>G.withinC(u,e));u.models=keep;if(ok)return q;}return null;};
 P.translate=function(u,dest,maxD,rule){
  const c=this.centroid(u);let dx=dest.x-c.x,dy=dest.y-c.y;const L=Math.hypot(dx,dy);if(L<1e-6||maxD<=0)return 0;
  const fly=u.kw.includes('FLY')||this.fx(u,'flyMove',{}).has;const enemies=this.live(1-u.owner);
  // Core 14.0/Spearhead p59: Normal Move/Run «cannot move into combat during any part of that move» → no vale ninguna posición a lo largo del trayecto que esté en combate
- let dEnter=1e9;if(rule==='noCombat'&&enemies.length){for(let s=0.25;s<=Math.min(maxD,L)+1e-9;s+=0.25){const pm={models:u.models.map(m=>({x:m.x+dx/L*s,y:m.y+dy/L*s,r:m.r}))};if(enemies.some(e=>G.within(pm,e,3)&&this.visible(pm,e,true))){dEnter=s;break;}}}
+ let dEnter=1e9;if(rule==='noCombat'&&enemies.length){for(let s=0.25;s<=Math.min(maxD,L)+1e-9;s+=0.25){const pm={models:u.models.map(m=>({x:m.x+dx/L*s,y:m.y+dy/L*s,r:m.r}))};if(enemies.some(e=>G.withinC(pm,e)&&this.visible(pm,e,true))){dEnter=s;break;}}}
  for(let d=Math.min(maxD,L);d>0.05;d-=0.25){
   if(d>=dEnter-1e-9)continue;
   const nm=u.models.map(m=>({x:m.x+dx/L*d,y:m.y+dy/L*d,r:m.r}));
@@ -25,9 +25,9 @@ P.translate=function(u,dest,maxD,rule){
    const bl=new Set();for(const e of enemies)for(const b of e.models)for(const m of u.models){const ex=dx/L*d,ey=dy/L*d,t=Math.max(0,Math.min(1,((b.x-m.x)*ex+(b.y-m.y)*ey)/(ex*ex+ey*ey||1)));if(Math.hypot(m.x+ex*t-b.x,m.y+ey*t-b.y)<m.r+b.r-1e-6)bl.add(e);}
    if(bl.size&&!this.fx(u,'flyMove',{blockers:[...bl]}).has)continue;}
   const tmp={models:nm};
-  if(rule==='noCombat'&&enemies.some(e=>G.within(tmp,e,3)&&this.visible(tmp,e,true)))continue;     // Normal/Run: no puede entrar en combate
-  if(rule==='retreat'&&enemies.some(e=>G.within(tmp,e,3)))continue;                                  // Retreat: no acabar en combat range
-  if(rule==='mustCombat'&&!enemies.some(e=>G.within(tmp,e,3)&&this.visible(tmp,e,true)))continue;
+  if((rule==='noCombat'||rule==='noCombatEnd')&&enemies.some(e=>G.withinC(tmp,e)&&this.visible(tmp,e,true)))continue;     // no acabar en combate ('noCombat' además no puede entrar en combate en ningún punto del trayecto: ver dEnter)
+  if(rule==='retreat'&&enemies.some(e=>G.withinC(tmp,e)))continue;                                  // Retreat: no acabar en combat range
+  if(rule==='mustCombat'&&!enemies.some(e=>G.withinC(tmp,e)&&this.visible(tmp,e,true)))continue;
   if(rule==='charge'&&!enemies.some(e=>G.unitGap(tmp,e)<=0.5+1e-9))continue;                         // Charge: acabar a ≤½"
   u.models=nm;return d;}
  return 0;};
@@ -85,7 +85,7 @@ P.pileIn=function(u){
     if(clash)continue;m.x=c.x;m.y=c.y;break;}}
   if(nm.some((m,i)=>dTo(m)>dTo(u.models[i])+1e-6))continue;                         // «no further from the target unit»
   const tmp={models:nm,kw:u.kw,fx:u.fx,owner:u.owner,coh:u.coh};if(!G.coherent(tmp))continue;                  // coherencia al final
-  if(!en.every(e=>G.within(tmp,e,3)&&this.visible(tmp,e,true)&&this.visible(e,tmp,true)))continue;               // sigue en combate con todas las unidades con las que estaba
+  if(!en.every(e=>G.withinC(tmp,e)&&this.visible(tmp,e,true)&&this.visible(e,tmp,true)))continue;               // sigue en combate con todas las unidades con las que estaba
   u.models=nm;return;}
 };
 // ---------- disparo ----------

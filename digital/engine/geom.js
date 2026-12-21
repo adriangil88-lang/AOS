@@ -3,6 +3,8 @@ const dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
 const gap=(a,b)=>Math.max(0,dist(a,b)-a.r-b.r);          // distancia entre peanas
 const unitGap=(A,B)=>{let m=1e9;for(const a of A.models)for(const b of B.models){const g=gap(a,b);if(g<m)m=g;}return m;};
 const within=(A,B,d)=>unitGap(A,B)<=d+1e-9;
+// FAQ Core 7.0: un modelo en contacto que retrocede 3" ya no está en combate ⇒ el combat range es ESTRICTO (<3" de borde a borde)
+const withinC=(A,B)=>unitGap(A,B)<3-1e-6;
 const modelWithinPoint=(m,p,d)=>Math.max(0,dist(m,p)-m.r)<=d+1e-9;
 // segmento círculo (para terreno rectangular): línea entre dos puntos cruza rectángulo
 function segHitsRect(a,b,R){
@@ -52,4 +54,4 @@ function rectObjDist(R,o){
  const cross=(a,b,c,d)=>{const o1=(b.x-a.x)*(c.y-a.y)-(b.y-a.y)*(c.x-a.x),o2=(b.x-a.x)*(d.y-a.y)-(b.y-a.y)*(d.x-a.x),o3=(d.x-c.x)*(a.y-c.y)-(d.y-c.y)*(a.x-c.x),o4=(d.x-c.x)*(b.y-c.y)-(d.y-c.y)*(b.x-c.x);return o1*o2<0&&o3*o4<0;};
  for(let i=0;i<4;i++)for(let j=0;j<4;j++)if(cross(A[i],A[(i+1)%4],B[j],B[(j+1)%4]))return 0;
  return m;}
-module.exports={dist,gap,unitGap,within,modelWithinPoint,segHitsRect,coherent,formation,objDist,objCorners,objOutline,rectObjDist};
+module.exports={withinC,dist,gap,unitGap,within,modelWithinPoint,segHitsRect,coherent,formation,objDist,objCorners,objOutline,rectObjDist};

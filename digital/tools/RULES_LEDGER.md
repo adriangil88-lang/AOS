@@ -10,3 +10,7 @@ Cada fila: regla → veredicto → prueba en `tools/oracle5.js`. Las FAQ/erratas
 | Core 15.3 Pile-in: cada modelo ≤3", no más lejos de la unidad objetivo, sigue en combate con todas las unidades que tenía, coherencia | **Corregido (v119)**: era un desplazamiento rígido sin comprobaciones | 15.3a–g |
 | Core 22.0 Devolver/añadir modelos: a ½" de modelos no devueltos en la fase (≥2 si 7+), en combate solo con unidades con las que ya hay combate | **Corregido (v119)** | 22.0a–f |
 | Core 6.0 Visibilidad: otros modelos bloquean la línea de visión | **Limitación documentada**: la altura/forma 3D de cada miniatura no está en los datos; se bloquea solo por terreno obscuring (los modelos no bloquean). No se puede ser exacto sin geometría 3D por modelo | — |
+| Habilidades con movimiento propio: Careening Destruction, Fight Another Day, Stalk the Prey, Pulled by the Winds («cannot end that move in combat») | **Ajustado (v120)**: usan «solo acabar» (`noCombatEnd`), no el trayecto | MOV-end |
+| Murderlust, Grinding Advance («can move D6"/3"» sin restricción de combate) | **Corregido (v120)**: el motor añadía «no entrar en combate» que el texto no tiene | MOV-free |
+| Companion of the Hunt, Redeploy, Predicted Strike («cannot move into/through combat ranges») | **Cumple**: trayecto completo | MOV-path |
+| FAQ 7.0: retroceder 3" desde contacto peana-peana ⇒ ya no en combate (combat range estricto <3") | **Corregido (v120)**: el motor usaba ≤3" | 7.0a–c |

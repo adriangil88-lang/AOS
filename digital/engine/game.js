@@ -38,7 +38,7 @@ class Game{
   if(u&&(kind==='hit'||kind==='wound'||kind==='save')&&this.fx(u,'rerollOne',{}).has){const k=this.round+'.'+this.turn+'.'+this.phase;if(u._r1!==k){const ag=this.agents[u.owner];if(!ag.decide||ag.decide(this,'Re-roll',{kind,u,v})){u._r1=k;return true;}}}
   for(const f of (this.rerollFns||[])){if(f(kind,u,v))return true;}return false;}
  oaBlocked(att,tgt){if(!this.fx(tgt,'oneAttacker',{}).has)return false;const k=this.round*10+this.turn+'.'+this.phase;return !!(tgt._oa&&tgt._oa.k===k&&tgt._oa.u!==att);}
- inCombatRange(A,B){return G.within(A,B,3);}
+ inCombatRange(A,B){return G.withinC(A,B);}
  // Core 25.0 Guarded Hero: HERO que no sea MONSTER ni WAR MACHINE y esté en el combat range de una unidad amiga que no sea HERO.
  isGuarded(t){if(!t.kw.includes('HERO')||t.kw.includes('MONSTER')||t.kw.includes('WAR MACHINE'))return false;return this.live(t.owner).some(f=>f!==t&&!f.kw.includes('HERO')&&this.inCombatRange(t,f));}
  // «If this HERO is INFANTRY, it cannot be picked as the target of shooting attacks made by models more than 12" from them.»
@@ -70,7 +70,7 @@ class Game{
    // modelos que atacan: los que alcanzan (simplificación: todos los modelos con el objetivo en alcance/visible)
    const _curv=mode==='ranged'&&att.general&&this.curvedShots&&this.curvedShots[att.owner]&&this.leeward&&this.leeward[att.owner];const _ep=_curv?this.edgePt(att.owner,tgt):null;
    const gf=mode==='ranged'&&this.guardFar(tgt);
-   let models=att.models.filter(m0=>{const m=_ep||m0;if(mode==='ranged'){const rng2=(parseInt(w.rng)||0)+this.fx(att,'range',{w}).sum+0;if(gf&&!tgt.models.some(t=>Math.max(0,G.dist(m,t)-m.r-t.r)<=12+1e-9))return false;return tgt.models.some(t=>Math.max(0,G.dist(m,t)-m.r-t.r)<=rng2);}return tgt.models.some(t=>Math.max(0,G.dist(m,t)-m.r-t.r)<=3);});
+   let models=att.models.filter(m0=>{const m=_ep||m0;if(mode==='ranged'){const rng2=(parseInt(w.rng)||0)+this.fx(att,'range',{w}).sum+0;if(gf&&!tgt.models.some(t=>Math.max(0,G.dist(m,t)-m.r-t.r)<=12+1e-9))return false;return tgt.models.some(t=>Math.max(0,G.dist(m,t)-m.r-t.r)<=rng2);}return tgt.models.some(t=>Math.max(0,G.dist(m,t)-m.r-t.r)<3-1e-6);});
    if(opts.models)models=models.filter(m=>opts.models.includes(m));
    let takeOf=null;if(plan){takeOf=new Map(plan.entries.filter(e=>e.w===w&&e.take>0).map(e=>[e.m,e.take]));models=att.models.filter(m=>takeOf.has(m));}
    if(w.damagedOnly&&!att.dmg)continue;

@@ -529,3 +529,6 @@ Oraculo 4: citas literales al 100 por cien (sin umbral)
 
 ## v119 — oráculo
 Auditoría de reglas (oracle5): Guarded Hero (Core 25.0), trayecto del Normal Move/Run, pile-in (15.3) y devolver modelos (22.0) ahora exactos; libro de cuentas tools/RULES_LEDGER.md
+
+## v120 — oráculo
+Auditoría de reglas: habilidades de movimiento con su texto literal; combat range estricto (FAQ 7.0); Guarded Hero, trayecto, pile-in, devolver modelos (oracle5)
