@@ -517,3 +517,6 @@ Oráculo: ejércitos 09, 13, 23, 27; arreglados Fated Arrival y Let's Get Stuck 
 
 ## v115 — oráculo
 Oráculo: A Proper Ruckus, Sunblood Pack, Blessed by the Old Ones (reintento cada turno)
+
+## v116 — oráculo
+Dissent in the Ranks: territorio amigo = el de quien elige (texto limpio)

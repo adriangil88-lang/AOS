@@ -548,9 +548,9 @@ function twistRoundOracle(){const {Game}=require(E+'/game.js');require(E+'/twist
  const w=W('melee');
  // INVINCIBLE REDOUBTS: Precision Strike (STRIKE-FIRST solo wholly en territorio amigo) y Dissent in the Ranks (STRIKE-LAST al enemigo solo wholly en territorio)
  for(const eff of [0,1])for(const pos of [[3,3],[3,10.2],[3,10.8],[3,11.3],[3,18]]){const {g,A,B}=mk();g.underdogP=0;const ag0=g.agents[0];ag0.choose=(gg,n,l)=>l[eff];ag0.pickUnits=(gg,pl,l)=>[l.find(u=>u.owner===(eff?1:0))||l[0]];const tgtU=eff?B:A;tgtU.models=[{x:pos[0],y:pos[1],r:.5},{x:pos[0]+1.2,y:pos[1]+(pos[1]>10&&pos[1]<12?1:0.2),r:.5}];g.tw={name:'INVINCIBLE REDOUBTS'};TW['INVINCIBLE REDOUBTS'].start(g);
-  const owner=tgtU.owner;const whollyOwn=tgtU.models.every(m=>(owner===0?m.y<11:m.y>11));const got=g.fx(tgtU,eff?'slast':'sfirst',{}).has?1:0;cov.twistRound=(cov.twistRound||0)+1;
+  const owner=eff?1-tgtU.owner:tgtU.owner;/* friendly territory = la del jugador que elige (texto limpio de Wahapedia/Sand and Bone): Dissent afecta al enemigo wholly en territorio del que elige */const whollyOwn=tgtU.models.every(m=>(owner===0?m.y<11:m.y>11));const got=g.fx(tgtU,eff?'slast':'sfirst',{}).has?1:0;cov.twistRound=(cov.twistRound||0)+1;
   if(!!got!==whollyOwn&&eff===0)V('TWIST-RONDA',`INVINCIBLE REDOUBTS Precision Strike en y=${pos[1]}: STRIKE-FIRST=${got} (wholly en territorio amigo=${whollyOwn})`);
-  if(eff===1&&!!got!==whollyOwn)V('TWIST-RONDA',`INVINCIBLE REDOUBTS Dissent en y=${pos[1]}: STRIKE-LAST=${got} (wholly en su territorio=${whollyOwn}; ver nota de texto truncado)`);}
+  if(eff===1&&!!got!==whollyOwn)V('TWIST-RONDA',`INVINCIBLE REDOUBTS Dissent en y=${pos[1]}: STRIKE-LAST=${got} (wholly en territorio de quien elige=${whollyOwn})`);}
  // TAKE THE LAND: el underdog suma 1 a herir contra unidades que disputan una característica de terreno grande (a ≤3"); el no-underdog no
  for(const ud of [0,1])for(const near of [true,false])for(const large of [true,false]){const {g,A,B}=mk();g.terrain=[{x0:10,x1:12,y0:3,y1:5,large,owner:1}];g.underdogP=ud;B.models=[{x:near?13:20,y:4,r:.5}];A.models=[{x:near?13:20,y:3.1,r:.5}];g.tw={name:'TAKE THE LAND'};TW['TAKE THE LAND'].start(g);
   chk(`TAKE THE LAND underdog=${ud?'rival':'atacante'} ${near?'cerca':'lejos'} ${large?'grande':'pequeño'}`,meas(g,A,B),expEnum(w,(ud===0&&near&&large)?{w:1}:{},4));}
