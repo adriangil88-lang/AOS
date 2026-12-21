@@ -82,7 +82,7 @@ class Game{
     const critMortal=this.hasAb(w,'Crit (Mortal)')||this.fx(att,'critMortal',ctx).has,crit2=this.hasAb(w,'Crit (2 Hits)')||this.fx(att,'crit2',ctx).has,critAW=this.hasAb(w,'Crit (Auto-wound)')||this.fx(att,'critAW',ctx).has;
     let rend=(parseInt(w.r)||0);
     {const rs=this.fx(att,'rendSet',ctx).set;if(rs!==null&&rs!==undefined)rend=rs;}
-    for(const ab of this.weaponAbils(w)){const a=ab.match(/^Anti-([A-Za-z\- ]+)\s*\(\+1 Rend\)/i);if(a){const k=a[1].trim().toUpperCase();if(tgt.kw.includes(k)||(k==='CHARGE'&&tgt.chargedTurn===this.round*10+this.turn)||(k==='HERO'&&tgt.kw.includes('HERO')))rend++;}}
+    const _anti=new Set();for(const ab of this.weaponAbils(w)){const a=ab.match(/^Anti-([A-Za-z\- ]+)\s*\(\+1 Rend\)/i);if(a){const k=a[1].trim().toUpperCase();if(_anti.has(k))continue;_anti.add(k);if(tgt.kw.includes(k)||(k==='CHARGE'&&tgt.chargedTurn===this.round*10+this.turn)||(k==='HERO'&&tgt.kw.includes('HERO')))rend++;}}
     rend+=this.fx(att,'rend',ctx).sum+this.fx(tgt,'rend_against',ctx).sum;if(!comp)rend+=0;rend=Math.max(0,rend);
     let dmgChar=w.d;
     const _hv=this.human(att.owner)||this.human(tgt.owner);if(_hv){this._rec=[];this.note('table',{att:att.name,tgt:tgt.name,w:w.n,models:models.length,A:w.a,hit:parseInt(w.h)||6,hitMod:this.fx(att,'hit',ctx).sum+this.fx(tgt,'hit_against',ctx).sum-(this.cover(att,tgt,mode)?1:0)-(mode==='ranged'&&this.isGuarded(tgt)?1:0),wound:parseInt(w.w)||6,woundMod:this.fx(att,'wound',ctx).sum+this.fx(tgt,'wound_against',ctx).sum,save:tgt.sv,rend,ward:this.wardOf(tgt),dmg:w.d,owner:att.owner,tgtOwner:tgt.owner},[att.owner,tgt.owner]);}

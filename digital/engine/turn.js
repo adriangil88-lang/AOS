@@ -15,7 +15,8 @@ P.translate=function(u,dest,maxD,rule){
  const c=this.centroid(u);let dx=dest.x-c.x,dy=dest.y-c.y;const L=Math.hypot(dx,dy);if(L<1e-6||maxD<=0)return 0;
  const fly=u.kw.includes('FLY')||this.fx(u,'flyMove',{}).has;const enemies=this.live(1-u.owner);
  // Core 14.0/Spearhead p59: Normal Move/Run «cannot move into combat during any part of that move» → no vale ninguna posición a lo largo del trayecto que esté en combate
- let dEnter=1e9;if(rule==='noCombat'&&enemies.length){for(let s=0.25;s<=Math.min(maxD,L)+1e-9;s+=0.25){const pm={models:u.models.map(m=>({x:m.x+dx/L*s,y:m.y+dy/L*s,r:m.r}))};if(enemies.some(e=>G.withinC(pm,e)&&this.visible(pm,e,true))){dEnter=s;break;}}}
+ let dEnter=1e9;if(rule==='noCombat'&&enemies.length&&!fly){ // FAQ 15.4 / Core 29.0: FLY cruza combat ranges enemigos aunque Normal Move diga que no puede entrar en combate (sí sigue sin poder acabar en combate)
+ for(let s=0.25;s<=Math.min(maxD,L)+1e-9;s+=0.25){const pm={models:u.models.map(m=>({x:m.x+dx/L*s,y:m.y+dy/L*s,r:m.r}))};if(enemies.some(e=>G.withinC(pm,e)&&this.visible(pm,e,true))){dEnter=s;break;}}}
  for(let d=Math.min(maxD,L);d>0.05;d-=0.25){
   if(d>=dEnter-1e-9)continue;
   const nm=u.models.map(m=>({x:m.x+dx/L*d,y:m.y+dy/L*d,r:m.r}));

@@ -535,3 +535,6 @@ Auditoría de reglas: habilidades de movimiento con su texto literal; combat ran
 
 ## v120 — oráculo
 Auditoría de reglas v120
+
+## v121 — oráculo
+Auditoría de reglas: FLY cruza combat ranges (FAQ 15.4), Anti-X repetidas no se acumulan (FAQ 20.0), pruebas de críticos 5+ (FAQ 17.0); oracle5 con 37 pruebas y mutaciones detectadas

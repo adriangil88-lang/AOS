@@ -14,3 +14,9 @@ Cada fila: regla → veredicto → prueba en `tools/oracle5.js`. Las FAQ/erratas
 | Murderlust, Grinding Advance («can move D6"/3"» sin restricción de combate) | **Corregido (v120)**: el motor añadía «no entrar en combate» que el texto no tiene | MOV-free |
 | Companion of the Hunt, Redeploy, Predicted Strike («cannot move into/through combat ranges») | **Cumple**: trayecto completo | MOV-path |
 | FAQ 7.0: retroceder 3" desde contacto peana-peana ⇒ ya no en combate (combat range estricto <3") | **Corregido (v120)**: el motor usaba ≤3" | 7.0a–c |
+| FAQ 15.4 / Core 29.0: FLY cruza combat ranges aunque Normal Move lo prohíba | **Corregido (v121)**: la restricción de trayecto no se aplica a FLY (sí no acabar en combate) | 15.4a |
+| FAQ 17.0: críticos con 5+ cuando se necesita 6 para impactar (crítico pero no hit; Crit (Mortal) sí) | **Cumple** | 17.0a–c |
+| FAQ 20.0 / Spearhead p59: instancias repetidas de la misma Anti-X no se acumulan; Anti-X distintas sí | **Corregido (v121)**: las repetidas se sumaban | 20.0a–c |
+| Core 24.1 reservas Deploy destruidas en la 4ª ronda | **No aplica en Spearhead**: las reservas de los ejércitos tienen su propio texto (verificado por oracle4 bloque X) | — |
+| Core Advanced: Commands / puntos de mando (4 por ronda…) | **No aplica**: Spearhead no usa Commands avanzados; los commands salen de las cartas de táctica (spec_02) | — |
+| Core 32.2 control de objetivos, 12.0 prioridad/underdog, 31.0 fin de turno, Spearhead p56–58 puntos de victoria | **Revisado contra el código**: cumple (oracle3/4 P cubren VP y rondas) | oracle4 P |
