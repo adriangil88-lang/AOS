@@ -508,3 +508,6 @@ Oráculo: ejército 43 (Stormcast) completo; Storm Charge y Deliver Judgement se
 
 ## v112 — oráculo
 Oráculo: ejército 44 (Stormcast Vigilant/Yndrasta) completo
+
+## v113 — oráculo
+Oráculo: ejército 45 (Sylvaneth) completo
