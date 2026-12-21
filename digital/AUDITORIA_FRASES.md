@@ -505,3 +505,6 @@ Oráculo: ejército 42 completo; arreglado The Rising Dead (no volvía a la mesa
 
 ## v111 — oráculo
 Oráculo: ejército 43 (Stormcast) completo; Storm Charge y Deliver Judgement según texto
+
+## v112 — oráculo
+Oráculo: ejército 44 (Stormcast Vigilant/Yndrasta) completo
