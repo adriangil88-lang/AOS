@@ -493,3 +493,6 @@ Oráculo: ejército 38 + On the Mawpath; arreglo real: Dreaded Arrival y Bellowi
 
 ## v107 — oráculo
 Oráculo: ejército 39 (Slaves to Darkness) completo
+
+## v108 — oráculo
+Oráculo: ejército 40 (Sons of Behemat) completo

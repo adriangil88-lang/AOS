@@ -9,11 +9,6 @@ Formato: ejército|unidad|habilidad|texto (OCR con 's' perdidas)
 29|-|A Proper Ruckus|Effect: All friendly unit  on the battlefield that were not  et up thi  turn are the target  of that ability in tead.
 35|-|Sunblood Pack composition|The model  in Sunblood Pack unit are 1 Sunblood and 2 Sauru  Bodyguard. Each model i  armed with Cele tite Weapon . Sunblood Pack unit'  Venomite  are a token. 
 35|-|Blessed by the Old Ones|Declare: Your general mu t u e thi  ability if it ha  been de troyed. Roll a dice. Effect: On a 2+, you can  et up a replacement unit with 1 Sunblood model anyw
-40|-|Bellowing Roar|Declare: Pick a friendly unit to u e thi  ability, pick an enemy unit in combat with it to be the target, then roll a dice. Effect: On a 2+,  ubtract 1 from hit
-40|-|'Grab Those Rocks and Chuck 'Em!'|Declare: Pick your general to u e thi  ability, then pick another friendly unit wholly within 12" of them. Effect: Add 1 to the Attack  characteri tic of that u
-40|-|Bullstomper|Your general ha  the HERO keyword (in addition to the MONSTER keyword) but doe  not have the REINFORCEMENTS keyword or icon.
-40|Mancrusher Gargant|Stuff 'Em in Me Bag|Declare: Pick an enemy unit in combat with thi  unit to be the target, then roll a dice. Effect: If the roll i  at lea t double the target unit'  Health charact
-40|-|Earth-shaking Charge|Declare: Pick a friendly unit that charged thi  pha e to u e thi  ability, then roll a dice for each enemy unit in combat with it. Effect: On a 3+, that enemy u
 41|-|Death's Descent|Your Varghei t  unit i  not  et up during the deployment pha e. In tead, from the third battle round onward , it can u e the following ability: SWOOP DOWN (Your
 41|-|Endless Legions|Declare: Pick a friendly Deathrattle Skeleton  unit that ha  been de troyed. Effect: You can  et up a replacement unit with D6 model  in friendly territory more
 41|-|Grave-sand Shard|Effect: Add 1 to each legion roll made for that unit.
@@ -60,3 +55,4 @@ Nota v104: ejército 36 cubierto (9/10 mutaciones; sobrevive Gnawhole Ambush >9�
 Nota v105: ejército 37 cubierto (sobrevive Skitterleap >6→>5: falta caso de margen).
 Nota v106: ejército 38 y On the Mawpath cubiertos; arreglos reales: Dreaded Arrival y Bellowing Arrival (despliegue en borde con formación completa). Sobreviven por falta de caso de margen: Dreaded Arrival >6, Mark of Tzeentch ≤6.
 Nota v107: ejército 39 cubierto (10 mutaciones detectadas).
+Nota v108: ejército 40 cubierto (10 mutaciones detectadas); el oráculo admite solo:true (ejército de una unidad) y regName.
