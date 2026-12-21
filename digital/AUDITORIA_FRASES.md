@@ -511,3 +511,6 @@ Oráculo: ejército 44 (Stormcast Vigilant/Yndrasta) completo
 
 ## v113 — oráculo
 Oráculo: ejército 45 (Sylvaneth) completo
+
+## v114 — oráculo
+Oráculo: ejércitos 09, 13, 23, 27; arreglados Fated Arrival y Let's Get Stuck In

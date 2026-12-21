@@ -2,10 +2,6 @@
 
 Formato: ejército|unidad|habilidad|texto (OCR con 's' perdidas)
 
-09|-|Fated Arrival|Your Tzaangor Enlightened unit i  not  et up during the deployment pha e. In tead, from the  econd battle round onward , it can u e thi  ability. Effect: Set up
-13|-|Under the Light of the Bad Moon|Declare: Pick a territory (either friendly territory or enemy territory) to be under the Light of the Bad Moon. If both player  can u e thi  ability, the player
-23|-|The Infectious Hosts|One of your Pu goyle Blightlord  and one of your Plaguebearer  unit  are not  et up during the deployment pha e. In tead, from the third battle round onward , t
-27|-|Better Late Than Never|A unit of Irongut  with 4 model  i  not  et up during the deployment pha e. In tead, in the third battle round, that unit can u e the following ability: LET'S G
 29|-|A Proper Ruckus|Effect: All friendly unit  on the battlefield that were not  et up thi  turn are the target  of that ability in tead.
 35|-|Sunblood Pack composition|The model  in Sunblood Pack unit are 1 Sunblood and 2 Sauru  Bodyguard. Each model i  armed with Cele tite Weapon . Sunblood Pack unit'  Venomite  are a token. 
 35|-|Blessed by the Old Ones|Declare: Your general mu t u e thi  ability if it ha  been de troyed. Roll a dice. Effect: On a 2+, you can  et up a replacement unit with 1 Sunblood model anyw
@@ -35,3 +31,4 @@ Nota v110: ejército 42 cubierto (+ The Rising Dead); sonda halló fallo real (T
 Nota v111: ejército 43 cubierto (26/26 mutaciones detectadas tras reforzar). Ajustes de exactitud: Storm Charge y Deliver Judgement ya no exigen más de lo que dice el texto (antes: haber corrido / estar en combate); por defecto se prefiere la unidad útil.
 Nota v112: ejército 44 cubierto (+ Lightning-Strike Arrival); 14/14 mutaciones detectadas tras afinar el margen de 6".
 Nota v113: ejército 45 cubierto (24/24 mutaciones detectadas tras reforzar márgenes de terreno).
+Nota v114: ejércitos 09 (Fated Arrival), 13 (Bad Moon), 23 (Infectious Hosts), 27 (Better Late Than Never) cubiertos. Fallos reales corregidos: Fated Arrival nunca llegaba sin deployPoint de la IA (puntos por defecto imposibles) y exigía todos los modelos a ≤1" del borde (el texto solo pide la unidad a ≤1"); Let's Get Stuck In medía 'a ≤6"' sin 'wholly' (modelo entero). Sobrevive solo la función muerta under() de 13 (no se usa).
