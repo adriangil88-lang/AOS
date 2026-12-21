@@ -10,13 +10,6 @@ Formato: ejército|unidad|habilidad|texto (OCR con 's' perdidas)
 29|-|A Proper Ruckus|Effect: All friendly unit  on the battlefield that were not  et up thi  turn are the target  of that ability in tead.
 35|-|Sunblood Pack composition|The model  in Sunblood Pack unit are 1 Sunblood and 2 Sauru  Bodyguard. Each model i  armed with Cele tite Weapon . Sunblood Pack unit'  Venomite  are a token. 
 35|-|Blessed by the Old Ones|Declare: Your general mu t u e thi  ability if it ha  been de troyed. Roll a dice. Effect: On a 2+, you can  et up a replacement unit with 1 Sunblood model anyw
-36|-|The Lurking Vermintide|Declare: Pick a friendly unit that ha  not been deployed to be the target. Effect: The target unit i   et up in re erve in the tunnel  below. Unit  in the tunne
-36|-|Gnawhole Ambush|Declare: Pick a friendly unit that i  in the tunnel  below to u e thi  ability. Effect: Set up that unit wholly within 6" of a corner of the battlefield and mor
-36|-|Warpstone-laced Bullets|Declare: Pick a ranged weapon a friendly unit i  armed with. Effect: That weapon ha  Crit (Mortal) thi  pha e.
-36|-|Lead the Seething Horde|Effect: In tead of the 'Call for Reinforcement '  et-up in truction , the replacement unit can be  et up wholly within 13" of thi  unit and not in combat.
-36|Grey Seer|Will of the Horned Rat|Declare: Pick a friendly unit wholly within 13" of thi  unit to be the target, then roll a dice. Effect: On a 3+, add the roll to the target'  control  core unt
-36|Warlock Engineer|More-more Warp Energy!|Effect: Roll a dice. On a 2+,  et the Damage characteri tic of it  Warplock Mu ket to 3 thi  pha e. On a 1, inflict D3 mortal damage on thi  unit.
-36|Rat Ogors|Unleashed Warp-fury|Effect: Inflict D3 mortal damage on thi  unit. Then, add 1 to the Attack  characteri tic of it  melee weapon  thi  pha e.
 37|-|Warpstone-laced Armour|Reaction: Opponent declared an ATTACK ability and targeted your Stormfiend  unit. U ed By: Your Stormfiend  unit. Effect: Your Stormfiend  unit ha  WARD (5+) fo
 37|Grey Seer|Will of the Horned Rat|Declare: Pick a friendly unit wholly within 13" of thi  unit to be the target, then roll a dice. Effect: On a 3+, add the roll to the target'  control  core unt
 37|-|Skitterleap|Declare: Make a ca ting roll of 2D6. Effect: On a 6+, remove your general from the battlefield and  et them up again on the battlefield more than 6" from all en
@@ -81,3 +74,4 @@ Nota v100: ejército 32 cubierto (Relentless Discipline/Peerless Cohesion, Refin
 Nota v101: ejércitos 32 (Heralds) y 33 cubiertos; arreglo real: Contingent Arrival nunca podía desplegar (formación hexagonal/línea incoherente y punto fijo al borde); mutante '>6→>5' de Contingent Arrival sobrevive (hueco de sonda de distancia).
 Nota v102: ejército 34 cubierto (10 mutaciones detectadas).
 Nota v103: ejército 35 cubierto salvo Sunblood Pack composition y Blessed by the Old Ones (10 mutaciones detectadas).
+Nota v104: ejército 36 cubierto (9/10 mutaciones; sobrevive Gnawhole Ambush >9→>8 por falta de caso de margen).

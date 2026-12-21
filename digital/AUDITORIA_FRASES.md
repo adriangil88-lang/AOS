@@ -481,3 +481,6 @@ Oráculo: ejército 34 (Seraphon) completo
 
 ## v103 — oráculo
 Oráculo: ejército 35 (Seraphon Fangs of Sotek) casi completo
+
+## v104 — oráculo
+Oráculo: ejército 36 (Skaven) completo
