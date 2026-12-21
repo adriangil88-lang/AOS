@@ -7,15 +7,7 @@ Formato: ejército|unidad|habilidad|texto (OCR con 's' perdidas)
 23|-|The Infectious Hosts|One of your Pu goyle Blightlord  and one of your Plaguebearer  unit  are not  et up during the deployment pha e. In tead, from the third battle round onward , t
 27|-|Better Late Than Never|A unit of Irongut  with 4 model  i  not  et up during the deployment pha e. In tead, in the third battle round, that unit can u e the following ability: LET'S G
 28|-|On the Mawpath|Your Ironbla ter, Mournfang Pack and 1 unit of Ogor Glutton  are not  et up during the deployment pha e. In tead, from the third battle round onward , they can 
-29|-|'Ere We Go!|Your Brute  are not  et up during the deployment pha e. In tead, from the third battle round onward , they can u e the following ability: 'ERE WE GO! - Your Mov
 29|-|A Proper Ruckus|Effect: All friendly unit  on the battlefield that were not  et up thi  turn are the target  of that ability in tead.
-30|-|Kruleboyz Waaagh!|Declare: Pick your general to u e thi  ability, then pick another friendly unit wholly within 12" of them to be the target. Effect: Your general and the target 
-30|Killaboss on Great Gnashtoof|All Part of da Plan|Declare: Pick a friendly unit wholly within 9" of thi  unit to be the target. You cannot pick thi  unit. Effect: Add 3 to the target'  control  core until the  
-30|Murknob with Belcha-Banna|Breath of the Mire-drakes|Declare: Roll a dice for each enemy unit in combat with thi  unit. Effect: On a 1, nothing happen . On a 2-5, inflict 1 mortal damage on that enemy unit. On a 6
-30|Gutrippaz|Scare Taktikz|Effect: Roll a dice. On a 3+,  ubtract 1 from hit roll  for attack  that target thi  unit thi  pha e. Thi  ability ha  no effect on attack  made by HEROES.
-30|-|Cover in Mud|Declare: Pick a friendly unit to u e thi  ability. Effect: In thi  battle, that unit i  not vi ible to enemy model  that are more than 12" away from it.
-30|-|Kunnin' Plan|Declare: Pick a friendly unit wholly within 12" of your general. Effect: If that unit u e  a RETREAT ability thi  turn, no mortal damage i  inflicted on it and 
-30|-|Eye-Biter Ash|Declare: Pick an enemy unit in combat with your general and roll a dice. Effect: On a 1-4,  ubtract 1 from hit roll  for attack  made by that unit for the re t 
 31|-|Kavalos Lance|Declare: Pick a friendly unit to be the target. Effect: For the re t of the turn, the target can pa  acro  enemy model  a  if it had FLY.
 31|-|Feigned Retreat|Effect: For the re t of the turn, friendly unit  can u e CHARGE abilitie  even if they u ed a RETREAT ability in the  ame turn.
 31|Liege-Kavalos|Signal the Advance|Declare: Pick a vi ible friendly unit wholly within 12" of thi  unit to be the target. Effect: Roll a dice. On a 3+, add 1 to charge roll  for the target for th

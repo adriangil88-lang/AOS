@@ -463,3 +463,6 @@ Oráculo: ejército 27 (It's a Hard Life, Savage Instincts, No Slacking!, Nasty 
 
 ## v097 — oráculo
 Oráculo: ejército 28 (Pulverising Girth, Bully of the First Degree, Booming Roar)
+
+## v098 — oráculo
+Oráculo: armas 29 ('Ere We Go!) y 30 (Kruleboyz Waaagh!, All Part of da Plan, Breath of the Mire-drakes, Scare Taktikz, Cover in Mud, Kunnin' Plan, Eye-Biter Ash)
