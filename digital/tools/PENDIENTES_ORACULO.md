@@ -8,12 +8,6 @@ Formato: ejército|unidad|habilidad|texto (OCR con 's' perdidas)
 27|-|Better Late Than Never|A unit of Irongut  with 4 model  i  not  et up during the deployment pha e. In tead, in the third battle round, that unit can u e the following ability: LET'S G
 28|-|On the Mawpath|Your Ironbla ter, Mournfang Pack and 1 unit of Ogor Glutton  are not  et up during the deployment pha e. In tead, from the third battle round onward , they can 
 29|-|A Proper Ruckus|Effect: All friendly unit  on the battlefield that were not  et up thi  turn are the target  of that ability in tead.
-31|-|Kavalos Lance|Declare: Pick a friendly unit to be the target. Effect: For the re t of the turn, the target can pa  acro  enemy model  a  if it had FLY.
-31|-|Feigned Retreat|Effect: For the re t of the turn, friendly unit  can u e CHARGE abilitie  even if they u ed a RETREAT ability in the  ame turn.
-31|Liege-Kavalos|Signal the Advance|Declare: Pick a vi ible friendly unit wholly within 12" of thi  unit to be the target. Effect: Roll a dice. On a 3+, add 1 to charge roll  for the target for th
-31|Kavalos Deathriders|Wheel About|Effect: If thi  unit charged thi  turn, roll a dice. On a 3+, thi  unit can move a di tance up to it  Move characteri tic. It can move through the combat range 
-31|-|Reinforced Constructs|Declare: Pick a friendly unit to be the target. Effect: The target ha  WARD (5+) for the re t of the turn.
-31|-|Cold Savagery|Declare: If your general ha  not charged thi  turn and i  in combat, pick a vi ible friendly unit wholly within 12" of them to be the target. Effect: Roll a dic
 32|-|Relentless Discipline|Declare: Pick a friendly unit to be the target. Effect: Make a di cipline roll of D6. Add 1 to the roll if the target i  wholly within 12" of your general. On a
 32|-|Heralds of Nagash|Your unit of Morgha t Archai i  not  et up during the deployment pha e. In tead, from the  econd battle round onward , it can u e the following ability: DREAD D
 32|-|Peerless Cohesion|Effect: You can u e the 'Relentle  Di cipline' ability for a  econd time thi  pha e but you mu t pick a different target to the one you picked the fir t time.

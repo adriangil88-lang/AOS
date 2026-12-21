@@ -466,3 +466,6 @@ Oráculo: ejército 28 (Pulverising Girth, Bully of the First Degree, Booming Ro
 
 ## v098 — oráculo
 Oráculo: armas 29 ('Ere We Go!) y 30 (Kruleboyz Waaagh!, All Part of da Plan, Breath of the Mire-drakes, Scare Taktikz, Cover in Mud, Kunnin' Plan, Eye-Biter Ash)
+
+## v099 — oráculo
+Oráculo: ejército 31 (Kavalos Lance, Feigned Retreat, Signal the Advance, Wheel About, Reinforced Constructs, Cold Savagery)
