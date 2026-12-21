@@ -478,3 +478,6 @@ Oráculo: ejércitos 32-33 completos; arreglo real: Contingent Arrival (Mortek G
 
 ## v102 — oráculo
 Oráculo: ejército 34 (Seraphon) completo
+
+## v103 — oráculo
+Oráculo: ejército 35 (Seraphon Fangs of Sotek) casi completo

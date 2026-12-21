@@ -8,16 +8,7 @@ Formato: ejército|unidad|habilidad|texto (OCR con 's' perdidas)
 27|-|Better Late Than Never|A unit of Irongut  with 4 model  i  not  et up during the deployment pha e. In tead, in the third battle round, that unit can u e the following ability: LET'S G
 28|-|On the Mawpath|Your Ironbla ter, Mournfang Pack and 1 unit of Ogor Glutton  are not  et up during the deployment pha e. In tead, from the third battle round onward , they can 
 29|-|A Proper Ruckus|Effect: All friendly unit  on the battlefield that were not  et up thi  turn are the target  of that ability in tead.
-35|-|Vengeance of Azyr|Declare: Pick each enemy unit in combat with a friendly SAURUS unit to be the target . Effect: Roll a dice for each target. On a 4+, inflict 1 mortal damage on 
-35|-|Hidden Hunters|Your 2 Hunter  of Huanchi unit  and the Spawn of Chotec are not  et up during the deployment pha e. In tead, from the third battle round onward , they can u e t
 35|-|Sunblood Pack composition|The model  in Sunblood Pack unit are 1 Sunblood and 2 Sauru  Bodyguard. Each model i  armed with Cele tite Weapon . Sunblood Pack unit'  Venomite  are a token. 
-35|-|Scaled Aegis|Declare: Pick a friendly SAURUS unit to be the target. Effect: Roll a dice. On a 3+, that unit ha  WARD (6+) until the  tart of your next turn.
-35|Sunblood Pack|Savage Bellow|Declare: Pick a vi ible friendly unit wholly within 12" of thi  unit to be the target and roll a dice. Effect: On a 3+, the target'  weapon  have Crit (2 Hit ) 
-35|Hunters of Huanchi|Star-venom|Declare: Pick an enemy unit that had any damage point  allocated to it thi  turn by attack  made with thi  unit'  Dartpipe  to be the target. Effect: Roll a dic
-35|Terrawings|Nerve-shredding Screeches|Declare: Pick an enemy unit in combat with thi  unit to be the target. Effect: Roll a dice. On a 4+,  ubtract 1 from hit roll  for the target'  combat attack  f
-35|-|Followers of Huanchi|Declare: Pick a friendly SKINK unit to be the target. Effect: Roll a dice. On a 3+, the target'  ranged weapon  have Crit (Auto-wound) for the re t of the turn,
-35|-|Savage Mauling|Declare: Pick an enemy unit in combat with your general to be the target. Effect: Ward roll  cannot be made for the target for the re t of the turn.
-35|-|Venomite Swarm|Declare: Pick an enemy unit in combat with your general to be the target. Effect: If your general'  Venomite  token i  on the battlefield, roll a D3. On a 1, re
 35|-|Blessed by the Old Ones|Declare: Your general mu t u e thi  ability if it ha  been de troyed. Roll a dice. Effect: On a 2+, you can  et up a replacement unit with 1 Sunblood model anyw
 36|-|The Lurking Vermintide|Declare: Pick a friendly unit that ha  not been deployed to be the target. Effect: The target unit i   et up in re erve in the tunnel  below. Unit  in the tunne
 36|-|Gnawhole Ambush|Declare: Pick a friendly unit that i  in the tunnel  below to u e thi  ability. Effect: Set up that unit wholly within 6" of a corner of the battlefield and mor
@@ -89,3 +80,4 @@ Nota v095: Spectral Procession probado por Cackling Arrival (llegada >6", ronda>
 Nota v100: ejército 32 cubierto (Relentless Discipline/Peerless Cohesion, Refined Creations, Switch Aspects, Helm of Tyranny); Heralds of Nagash pendiente.
 Nota v101: ejércitos 32 (Heralds) y 33 cubiertos; arreglo real: Contingent Arrival nunca podía desplegar (formación hexagonal/línea incoherente y punto fijo al borde); mutante '>6→>5' de Contingent Arrival sobrevive (hueco de sonda de distancia).
 Nota v102: ejército 34 cubierto (10 mutaciones detectadas).
+Nota v103: ejército 35 cubierto salvo Sunblood Pack composition y Blessed by the Old Ones (10 mutaciones detectadas).
