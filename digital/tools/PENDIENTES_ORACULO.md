@@ -2,9 +2,6 @@
 
 Formato: ejército|unidad|habilidad|texto (OCR con 's' perdidas)
 
-29|-|A Proper Ruckus|Effect: All friendly unit  on the battlefield that were not  et up thi  turn are the target  of that ability in tead.
-35|-|Sunblood Pack composition|The model  in Sunblood Pack unit are 1 Sunblood and 2 Sauru  Bodyguard. Each model i  armed with Cele tite Weapon . Sunblood Pack unit'  Venomite  are a token. 
-35|-|Blessed by the Old Ones|Declare: Your general mu t u e thi  ability if it ha  been de troyed. Roll a dice. Effect: On a 2+, you can  et up a replacement unit with 1 Sunblood model anyw
 
 ## Notas de cobertura (v083)
 - Fold Reality (09): las cotas de la búsqueda de colocación (>6" y ≤12") se verifican con anillo de enemigos; los mutantes de umbral exacto (>5, ≤13) son equivalentes en la práctica porque la búsqueda en espiral acepta la primera posición válida y no hay un candidato determinista en el borde.
@@ -32,3 +29,4 @@ Nota v111: ejército 43 cubierto (26/26 mutaciones detectadas tras reforzar). Aj
 Nota v112: ejército 44 cubierto (+ Lightning-Strike Arrival); 14/14 mutaciones detectadas tras afinar el margen de 6".
 Nota v113: ejército 45 cubierto (24/24 mutaciones detectadas tras reforzar márgenes de terreno).
 Nota v114: ejércitos 09 (Fated Arrival), 13 (Bad Moon), 23 (Infectious Hosts), 27 (Better Late Than Never) cubiertos. Fallos reales corregidos: Fated Arrival nunca llegaba sin deployPoint de la IA (puntos por defecto imposibles) y exigía todos los modelos a ≤1" del borde (el texto solo pide la unidad a ≤1"); Let's Get Stuck In medía 'a ≤6"' sin 'wholly' (modelo entero). Sobrevive solo la función muerta under() de 13 (no se usa).
+Nota v115: 29 A Proper Ruckus, 35 Sunblood Pack composición y 35 Blessed by the Old Ones cubiertos y mutados; Blessed ya no es de un solo uso (el texto no dice Once Per) y se repite la tirada cada fin de turno mientras el general siga destruido; solo equivalente: pick()!=='Natural Disaster'.

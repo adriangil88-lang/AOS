@@ -514,3 +514,6 @@ Oráculo: ejército 45 (Sylvaneth) completo
 
 ## v114 — oráculo
 Oráculo: ejércitos 09, 13, 23, 27; arreglados Fated Arrival y Let's Get Stuck In
+
+## v115 — oráculo
+Oráculo: A Proper Ruckus, Sunblood Pack, Blessed by the Old Ones (reintento cada turno)
