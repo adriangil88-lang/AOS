@@ -10,11 +10,6 @@ Formato: ejército|unidad|habilidad|texto (OCR con 's' perdidas)
 29|-|A Proper Ruckus|Effect: All friendly unit  on the battlefield that were not  et up thi  turn are the target  of that ability in tead.
 35|-|Sunblood Pack composition|The model  in Sunblood Pack unit are 1 Sunblood and 2 Sauru  Bodyguard. Each model i  armed with Cele tite Weapon . Sunblood Pack unit'  Venomite  are a token. 
 35|-|Blessed by the Old Ones|Declare: Your general mu t u e thi  ability if it ha  been de troyed. Roll a dice. Effect: On a 2+, you can  et up a replacement unit with 1 Sunblood model anyw
-37|-|Warpstone-laced Armour|Reaction: Opponent declared an ATTACK ability and targeted your Stormfiend  unit. U ed By: Your Stormfiend  unit. Effect: Your Stormfiend  unit ha  WARD (5+) fo
-37|Grey Seer|Will of the Horned Rat|Declare: Pick a friendly unit wholly within 13" of thi  unit to be the target, then roll a dice. Effect: On a 3+, add the roll to the target'  control  core unt
-37|-|Skitterleap|Declare: Make a ca ting roll of 2D6. Effect: On a 6+, remove your general from the battlefield and  et them up again on the battlefield more than 6" from all en
-37|-|Cage Warp of Lightning|Declare: Pick a vi ible enemy unit within 6" of your general and roll a dice. Effect: On a 2+, the enemy unit ha  STRIKE-LAST thi  pha e. On a 1, inflict 1 mort
-37|-|Scurry Away|Effect: Roll a dice. On a 3+, thi  unit can immediately u e the 'Retreat' ability a  if it were your movement pha e. If it doe   o, no mortal damage i  inflicte
 38|-|Eye of the Gods|Declare: Pick one of the following friendly unit  to u e thi  ability: • A unit that i  conte ting an objective not controlled by your opponent and i  not in co
 38|-|Dreaded Arrival|Your Chao  Knight  unit i  not  et up during the deployment pha e. In tead, from the  econd battle round onward , they can u e the following ability: DREADED AR
 38|-|The Dread Banner|Declare: Pick a friendly Chao  Warrior  unit. Effect: You can immediately roll on the Eye of the God  table for that unit.
@@ -75,3 +70,4 @@ Nota v101: ejércitos 32 (Heralds) y 33 cubiertos; arreglo real: Contingent Arri
 Nota v102: ejército 34 cubierto (10 mutaciones detectadas).
 Nota v103: ejército 35 cubierto salvo Sunblood Pack composition y Blessed by the Old Ones (10 mutaciones detectadas).
 Nota v104: ejército 36 cubierto (9/10 mutaciones; sobrevive Gnawhole Ambush >9→>8 por falta de caso de margen).
+Nota v105: ejército 37 cubierto (sobrevive Skitterleap >6→>5: falta caso de margen).
