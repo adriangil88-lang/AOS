@@ -547,3 +547,6 @@ Peanas reales (bases.json, GJK), orientacion, alturas exactas
 
 ## v124 — alturas reales
 Mallas reales para Chainghasts, Harridans, Harrows, Screamers, Crypt Horrors, Gothizzar; Ironblaster aprox. con Scraplauncher
+
+## v125 — Vargheists reales
+Malla real de Vargheists (2,22-2,33"); escaneo de ~2000 mods de Steam: Mournfang y Killbow sin malla real
