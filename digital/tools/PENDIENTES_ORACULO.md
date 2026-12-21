@@ -8,14 +8,6 @@ Formato: ejército|unidad|habilidad|texto (OCR con 's' perdidas)
 27|-|Better Late Than Never|A unit of Irongut  with 4 model  i  not  et up during the deployment pha e. In tead, in the third battle round, that unit can u e the following ability: LET'S G
 28|-|On the Mawpath|Your Ironbla ter, Mournfang Pack and 1 unit of Ogor Glutton  are not  et up during the deployment pha e. In tead, from the third battle round onward , they can 
 29|-|A Proper Ruckus|Effect: All friendly unit  on the battlefield that were not  et up thi  turn are the target  of that ability in tead.
-32|-|Heralds of Nagash|Your unit of Morgha t Archai i  not  et up during the deployment pha e. In tead, from the  econd battle round onward , it can u e the following ability: DREAD D
-33|-|Reserve Contingent|One of your Mortek Guard unit  i  not  et up during the deployment pha e. In tead, from the third battle round onward , it can u e the following ability: CONTIN
-33|-|Ossiarch Commands|OSSIARCH COMMANDS are abilitie  that can only be u ed by  pending O iarch command point . At the  tart of the battle round, you receive 2 O iarch command point 
-33|-|Impenetrable Ranks|Declare: Pick a friendly unit to u e thi  ability. Effect: Until the end of the pha e, add 1 to ward roll  for that unit.
-33|-|Empower Nadirite Weapons|Declare: Pick a vi ible friendly Mortek Guard unit wholly within 12" of your general, then make a ca ting roll of 2D6. Effect: On a 5+, until the  tart of your 
-33|Mortisan Soulreaper|Drain Vitality|Declare: Pick a vi ible enemy unit within 18" of thi  unit to be the target, then make a ca ting roll of 2D6. Effect: On a 6+,  ubtract 1 from hit roll  for att
-33|Mortek Guard|Nadirite Assault|Effect: Until the end of the pha e, thi  unit'  melee weapon  have Crit (2 Hit ).
-33|-|Re-form Ranks|Declare: Pick a friendly Mortek Guard unit in combat to u e thi  ability. Effect: That unit can u e a RETREAT ability thi  pha e without any mortal damage being
 34|-|Beast of the Dark Jungles|Declare: Pick your general to u e thi  ability if they are in combat. Effect: Pick one of the following: • Gargantuan Jaw : Pick an enemy unit in combat with yo
 34|-|Predatory Fighters|Declare: Roll a dice for each enemy unit in combat with any friendly unit. Effect: On a 3+, inflict 1 mortal damage on the unit being rolled for.
 34|-|Sotek's Gaze|Effect: Roll a dice. Add the roll to your general'  control  core thi  turn.
@@ -100,3 +92,4 @@ Nota v093: Leap into the Storm — mutante «dEdge+r<=5» y quitar la guarda inC
 Nota v094: Keep Counting (orden de opciones, equivalente), Unholy Visage (guarda inCombat antes de retreat, equivalente: sin enemigo en combate retreat no mueve). Phantasmal Discorporation >6" verificado con mutación manual (mut.sh no la detectó por un fallo del script).
 Nota v095: Spectral Procession probado por Cackling Arrival (llegada >6", ronda>=2); la reserva inicial (1 Bladegheist + 1 Dreadscythe) no se prueba (el banco reinicia reserve).
 Nota v100: ejército 32 cubierto (Relentless Discipline/Peerless Cohesion, Refined Creations, Switch Aspects, Helm of Tyranny); Heralds of Nagash pendiente.
+Nota v101: ejércitos 32 (Heralds) y 33 cubiertos; arreglo real: Contingent Arrival nunca podía desplegar (formación hexagonal/línea incoherente y punto fijo al borde); mutante '>6→>5' de Contingent Arrival sobrevive (hueco de sonda de distancia).

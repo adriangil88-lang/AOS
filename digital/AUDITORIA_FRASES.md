@@ -472,3 +472,6 @@ Oráculo: ejército 31 (Kavalos Lance, Feigned Retreat, Signal the Advance, Whee
 
 ## v100 — oráculo
 Oráculo: ejército 32 (Relentless Discipline, Peerless Cohesion, Refined Creations, Switch Aspects, Helm of Tyranny)
+
+## v101 — oráculo
+Oráculo: ejércitos 32-33 completos; arreglo real: Contingent Arrival (Mortek Guard) ahora puede desplegarse
