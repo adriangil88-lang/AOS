@@ -8,7 +8,7 @@ const NAMES=['Into the Fire','Bloodstained Coasts','Avalanche of Ash','Caverns o
 const TYPE_NAME={lion:'Golden Lions',sun:'Sun Seekers',hammer:'Heldenhain',comet:'Comet'};
 const W=60,H=44,CW=15,CH=11,OBJ_R=2;
 // Territorio: 'A' = atacante, 'D' = defensor, 'N' = neutral (celda de la rejilla 4×4 de la foto del plan)
-function cellOf(x,y){const cx=Math.max(0,Math.min(3,Math.floor(x/CW))),cy=Math.max(0,Math.min(3,Math.floor(y/CH)));return [cx,cy];}
+function cellOf(x,y){if(!(x===x)||!(y===y))return [0,0];const cx=Math.max(0,Math.min(3,Math.floor(x/CW))),cy=Math.max(0,Math.min(3,Math.floor(y/CH)));return [cx,cy];}
 function terrAt(plan,x,y){const [cx,cy]=cellOf(x,y);return MAPS[plan].territory[cy][cx];}
 // pares de objetivos (planes 4 y 7): mismo tipo de objetivo
 function pairsOf(plan){const o=MAPS[plan].objectives,by={};for(const x of o)(by[x.type]=by[x.type]||[]).push(x);return Object.values(by).filter(a=>a.length===2);}
