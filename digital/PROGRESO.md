@@ -142,3 +142,10 @@ Erratas abril 2026 aplicadas a data/*.json (script tools/apply_errata.py). Pendi
 ## Modo GH 2026-27 (en curso)
 - engine/gh.js: datos de los 12 battleplans (objetivos y territorios 4×4 por rectificación de fotos, tolerancia <0,5"), puntuación por plan, furia/rabia (Raising the Heat, Simmering Rage, Eruption of Fury, Fight Through the Pain, Ignite Fury).
 - Pendiente: tablero 60×44 en game.js/terrain.js/ai.js, twists como popups, Battle Tactics, oráculo (límites: terreno del mod sin orientación verificable respecto a los objetivos; nº de rondas GH tomado del Core, no de las fotos; frase cortada del plan 6).
+
+## Modo GH 2026-27 (estado 22-dic)
+- 12 planes de batalla (60×44, 5 rondas), terreno del mod Poro, territorios/objetivos de las fotos, furia/rabia, twists, Place of Power, Battle Tactics (6 cartas, hideout/fugitivo, 5 VP, iniciativa), IA con autoaprendizaje en decisiones `choose`.
+- Corregido: el tablero interno estaba en 30×22 en GH (ahora `ghSetup` fija W/H/BOARD).
+- UI: selector «Campo de batalla» (clásico o plan GH 1-12), vista 3D escalada; sw `aos-v129`.
+- Oráculo: `audit/gh_oracle.js` (invariantes + lista de LÍMITES dentro del propio oráculo).
+- Pendiente: tácticas nunca cumplidas (1A,1C,2B,3B,3C,5A,5C,6B), elección de cartas por autoaprendizaje, popups GH arrastrables en la UI, carátula cozy, recálculo completo de puntuaciones especiales en el oráculo.

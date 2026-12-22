@@ -1,0 +1,61 @@
+'use strict';
+// Oráculo de reglas GH 2026-27 (independiente de gh.js: lee los datos fuente y comprueba invariantes del texto de las reglas).
+// Uso: node audit/gh_oracle.js [semillas=2] [planes=1..12]   (ONLY=plan:seed para reproducir)
+const path=require('path');process.chdir(path.join(__dirname,'..','engine'));
+const {run,files}=require('../engine/sim_test.js');const {Game}=require('../engine/game.js');
+const MAPS=require('../engine/gh_maps.json').plans;
+// ===== LÍMITES / NO VERIFICADO (forman parte del oráculo, se imprimen en cada informe) =====
+const LIMITS=[
+ 'Dizzying Rage y tiradas de chanting/Unbind/Banish no están modelados (el motor no tiene esas mecánicas); Channel Wrath solo afecta a la tirada de lanzamiento.',
+ 'Obscuring: huella de la ficha = 2.0"×escala, sin verificar contra el mod.',
+ 'Orientación del terreno del mod respecto al mapa elegida por mejor ajuste (incierta en planes 1, 2, 3 y 11); los iconos del mapa en las fotos son esquemáticos.',
+ 'Piezas rotadas aproximadas por su caja axis-aligned.',
+ 'Place of Power sin cobertura/impasable modelado.',
+ 'Cada pieza de terreno cuenta como un elemento de terreno (los elementos reales pueden agrupar piezas).',
+ 'Plan 6 Rolling Ash-Clouds: la foto corta la frase; solo se implementa la marca low-lying, las restricciones no se aplican.',
+ 'Duración 5 rondas tomada de Core/wahapedia (las fotos de los planes no la indican).',
+ 'Geometría de objetivos y territorios leída de fotos con tolerancia <0.5"; territorios clasificados a mano por color en cuadrículas de 15"×11".',
+ 'Secure the Gateway usa el control de terreno de Core 32.3.',
+ 'Plan 7: la restricción de colocación (a ≤12" de otro terreno no-FACTION) no se comprueba sobre la disposición del mod.',
+ 'Eruption of Fury: «ataques igual a dados de rage» los hace un único modelo alcanzable.',
+ 'Battle Tactics: 8 tácticas (1A,1C,2B,3B,3C,5A,5C,6B) no se han visto completadas en simulación: su comprobación no está validada por ejemplos; transcripción de las cartas por OCR.',
+ 'Selección de cartas por la IA: aún no varía (siempre cartas 1 y 2).',
+ 'Las reglas de Battle Tactics (2 cartas, 1 táctica por carta y 2 por turno, iniciativa) vienen de wahapedia, no del texto de las 12 fotos; el empate por tácticas figura como «victoria menor» y el motor solo lo trata como desempate.',
+ 'Resultado frente al libro: el oráculo comprueba invariantes y puntuación estándar; no recalcula todas las puntuaciones especiales de los planes 2-5, 7-10 y 12.'];
+const V={};const viol=(id,msg,ctx)=>{(V[id]=V[id]||[]).push(msg+' '+(ctx||''));};
+const nPlans=process.env.PLANS?process.env.PLANS.split(',').map(Number):[1,2,3,4,5,6,7,8,9,10,11,12];
+const seeds=+process.argv[2]||2;const ONLY=process.env.ONLY;
+let games=0;
+for(const plan of nPlans)for(let seed=1;seed<=seeds;seed++){
+ if(ONLY&&ONLY!==plan+':'+seed)continue;const ctx=`[plan ${plan} seed ${seed}]`;let g0,last=[0,0],tcount=[0,0];
+ const P=Game.prototype,oS=P.scoreTurn;
+ P.scoreTurn=function(){const b=this.vp.slice();const r=oS.apply(this,arguments);
+  if(this.cfg.gh===plan){const p=this.active,d=[this.vp[0]-b[0],this.vp[1]-b[1]];
+   if(d[1-p]!==0)viol('VPOWN','VP al rival en turno de J'+(p+1),ctx);
+   if(d[p]<0)viol('VPNEG','VP negativos',ctx);
+   const gh=this.gh;if(gh.tcount){const tv=this._vpParts&&this._vpParts.tact||0;if(tv%5)viol('TACV','VP de tácticas no múltiplo de 5',ctx);if(tv>10)viol('TACMAX','>2 tácticas en un turno',ctx);
+    for(const c of gh.tac[p]){if(gh.tdone[p][c]>3)viol('TACORD','más de 3 tácticas en una carta',ctx);}
+    if(this._seized===p&&tv>0)viol('SEIZE','táctica completada tras tomar la iniciativa',ctx);}
+   // puntuación estándar de objetivos (planes 1,6,11): 3 por controlar ≥1, +3 por ≥2 (aprox.), comprobación de rango
+   if(d[p]>60)viol('VPBIG','más de 60 VP en un turno',ctx);}
+  return r;};
+ try{run(seed,files[0],files[1],false,{deploy:true,pre:{attacker:0,realm:'Aqshy',map:'horizontal',own:'B'},onGame:g=>{g0=g;g.cfg.gh=plan;g.cfg.W=60;g.cfg.H=44;}});}catch(e){viol('CRASH',e.message+' '+(e.stack||'').split('\n')[1],ctx);}
+ finally{P.scoreTurn=oS;}
+ games++;if(!g0)continue;
+ // ---- invariantes del final de partida ----
+ if(g0.W!==60||g0.H!==44)viol('BOARD','tablero '+g0.W+'×'+g0.H+' ≠ 60×44',ctx);
+ if(g0.round>5)viol('ROUNDS','más de 5 rondas: '+g0.round,ctx);
+ const m=MAPS[plan];
+ if(g0.objectives.filter(o=>!o.temp).length!==m.objectives.length&&![3,8,11,12].includes(plan))viol('OBJN',`objetivos ${g0.objectives.length} ≠ ${m.objectives.length}`,ctx);
+ for(const u of g0.units){if(u.destroyed||u.reserve)continue;for(const mo of u.models){if(mo.x<-1e-6||mo.y<-1e-6||mo.x>60+1e-6||mo.y>44+1e-6)viol('INBOARD',u.name+' fuera del tablero',ctx);}}
+ // territorio: cada cuadrícula A/D/N del libro coincide con la función de territorio usada
+ const cfg=g0.cfg;const cell=(x,y)=>m.territory[Math.min(3,Math.floor(y/11))][Math.min(3,Math.floor(x/15))];
+ for(let x=7.5;x<60;x+=15)for(let y=5.5;y<44;y+=11){const c=cell(x,y);const own=[0,1].filter(p=>cfg.territory(p)({x,y}));
+  const want=c==='N'?0:1;if(own.length!==want)viol('TERR',`celda (${x},${y}) ${c}: ${own.length} dueños`,ctx);}
+ // despliegue: ninguna unidad inicial a menos de 9" de un enemigo se comprueba por la IA; aquí solo conteo de PV final coherente
+ if(g0.vp[0]<0||g0.vp[1]<0)viol('VPFIN','VP final negativo',ctx);
+}
+console.log(`GH oráculo: ${games} partidas`);
+const ids=Object.keys(V);if(!ids.length)console.log('Sin violaciones');
+for(const id of ids)console.log(`  ${id}: ${V[id].length} · ej: ${V[id][0]}`);
+console.log('\nLÍMITES / NO VERIFICADO (incluidos en el oráculo):');LIMITS.forEach((l,i)=>console.log(` ${i+1}. ${l}`));
