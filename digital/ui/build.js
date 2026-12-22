@@ -5,7 +5,7 @@ for(const f of fs.readdirSync(root+'/data'))if(f.endsWith('.json'))files[f]=JSON
 for(const f of ['gh_maps.json','gh_terrain.json','gh_terrain2.json','gh_orient.json'])files[f]=JSON.parse(fs.readFileSync(root+'/engine/'+f));
 files['data_maps.json']=JSON.parse(fs.readFileSync(root+'/data_maps.json'));
 files['cards.json']=JSON.parse(fs.readFileSync(root+'/cards.json'));
-for(const l of ['easy','medium','hard']){const p=root+'/ai_weights_'+l+'.json';if(fs.existsSync(p))files['ai_weights_'+l+'.json']=JSON.parse(fs.readFileSync(p));}
+for(const l of ['easy','medium','hard','gh_hard']){const p=root+'/ai_weights_'+l+'.json';if(fs.existsSync(p))files['ai_weights_'+l+'.json']=JSON.parse(fs.readFileSync(p));}
 for(const f of fs.readdirSync(root))if(/^ai_best_/.test(f)&&f.endsWith('.json'))files[f]=JSON.parse(fs.readFileSync(root+'/'+f));
 fs.writeFileSync(__dirname+'/data.js','globalThis.__DATA='+JSON.stringify({files})+';');
 const esb=require('/tmp/bundler/node_modules/esbuild');
