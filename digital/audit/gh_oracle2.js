@@ -18,7 +18,7 @@ const LIMITS=[
  'Place of Power: se verifica la condición «HÉROE a ≤3" de un Place of Power»; la tirada (1 / 2+) y el efecto elegido no se recalculan.',
  'Tácticas: evaluador independiente solo de 2A,2C,3B,4B,4C,5A,5B,6B (las que dependen de geometría simple); 1A,1B,1C,2B,3A,3C,5C,6A,6C no tienen evaluador independiente aquí.',
  'Despliegue: se comprueba territorio propio (cuadrícula del libro) y ≥9" de unidades enemigas; no se comprueba el orden de despliegue ni las reglas de reserva/Advanced.',
- 'Priority/iniciativa: se comprueba que cada ronda tiene 2 turnos y que cada jugador juega 1 turno por ronda; la tirada de prioridad no se reproduce.'];
+ 'Priority/iniciativa: aquí solo la estructura de turnos; la tirada de prioridad, iniciativa y underdog se verifican en gh_oracle7.js.'];
 const V={},CHK={};const hit=id=>{CHK[id]=(CHK[id]||0)+1;};const viol=(id,msg,ctx)=>{(V[id]=V[id]||[]).push(msg+' '+ctx);};
 const dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);const gapM=(a,b)=>dist(a,b)-a.r-b.r;
 const live=(g,p)=>g.units.filter(u=>!u.destroyed&&!u.reserve&&u.models&&u.models.length&&(p===undefined||u.owner===p));
