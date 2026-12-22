@@ -41,7 +41,7 @@ P._translate=function(u,dest,maxD,rule,face){
   if((rule==='noCombat'||rule==='noCombatEnd')&&enemies.some(e=>G.withinC(tmp,e)&&this.visible(tmp,e,true)))continue;     // no acabar en combate ('noCombat' además no puede entrar en combate en ningún punto del trayecto: ver dEnter)
   if(rule==='retreat'&&enemies.some(e=>G.withinC(tmp,e)))continue;                                  // Retreat: no acabar en combat range
   if(rule==='mustCombat'&&!enemies.some(e=>G.withinC(tmp,e)&&this.visible(tmp,e,true)&&this.visible(e,tmp,true)))continue;
-  if(rule==='charge'&&!enemies.some(e=>G.unitGap(tmp,e)<=0.5+1e-9))continue;                         // Charge: acabar a ≤½"
+  if(rule==='charge'&&!enemies.some(e=>G.unitGap(tmp,e)<=0.5+1e-6))continue;                         // Charge: acabar a ≤½"
   u.models=nm;u._mvT=this._tick;return d;}
  return 0;};
 // Core 15.0: los modelos no pueden moverse a través de otros modelos. Devuelve true si el desplazamiento (ex,ey) de algún modelo de u choca con un modelo de otra unidad (propia o enemiga);
@@ -71,10 +71,10 @@ P.doCharge=function(u,target){
  {const bc={unit:u,kind:'charge'};this.emit('beforeMove',bc);if(bc.cancel)return false;}
  const _fc=this.centroid(u);
  const _hv=this.human(u.owner)||this.human(target.owner);let _b0=null;if(_hv){for(const a of u.models)for(const b of target.models){const g=G.gap(a,b);if(_b0===null||g<_b0)_b0=g;}}
- const xd=this.fx(u,'chargeDice',{target}).sum;const nd=Math.max(1,2+(xd>0?Math.min(1,xd):xd));let raw;if(_hv){this._rec=[];this.note('table2',{title:`${u.name} carga a ${target.name}`,rows:[['Dados de carga',nd+'D6'+(this.fx(u,'chargeKeep',{target}).has?' (se descarta el menor)':'')],['Distancia al objetivo',_b0.toFixed(1)+'"'],['Necesitas sacar al menos',Math.max(0,_b0-0.3).toFixed(1)]]},[u.owner,target.owner]);}if(this.fx(u,'chargeKeep',{target}).has){const d=[this.rng.d6(),this.rng.d6(),this.rng.d6()].sort((a,b)=>a-b);raw=d[1]+d[2];}else raw=this.roll(u.owner,'charge',nd);const repC=this._rep===true;let r=Math.max(1,raw+(repC?0:this.fx(u,'charge',{}).sum));if(xd>0)u._mustQuarry=target;if(_hv&&this._rec){const rec=this._rec;this._rec=null;this.note('dice',{rec,att:u.name,tgt:target.name,w:'Carga'},[u.owner,target.owner]);}this.emit('chargeRoll',{unit:u,raw,target});
+ const xd=this.fx(u,'chargeDice',{target}).sum;const nd=Math.max(1,2+(xd>0?Math.min(1,xd):xd));let raw;if(_hv){this._rec=[];this.note('table2',{title:`${u.name} carga a ${target.name}`,rows:[['Dados de carga',nd+'D6'+(this.fx(u,'chargeKeep',{target}).has?' (se descarta el menor)':'')],['Distancia al objetivo',_b0.toFixed(1)+'"'],['Necesitas sacar al menos',Math.max(0,_b0-0.5).toFixed(1)]]},[u.owner,target.owner]);}if(this.fx(u,'chargeKeep',{target}).has){const d=[this.rng.d6(),this.rng.d6(),this.rng.d6()].sort((a,b)=>a-b);raw=d[1]+d[2];}else raw=this.roll(u.owner,'charge',nd);const repC=this._rep===true;let r=Math.max(1,raw+(repC?0:this.fx(u,'charge',{}).sum));if(xd>0)u._mustQuarry=target;if(_hv&&this._rec){const rec=this._rec;this._rec=null;this.note('dice',{rec,att:u.name,tgt:target.name,w:'Carga'},[u.owner,target.owner]);}this.emit('chargeRoll',{unit:u,raw,target});
  // par de modelos más cercano (unidad cargadora / objetivo)
  let best=null;for(const a of u.models)for(const b of target.models){const g=G.gap(a,b);if(!best||g<best.g)best={a,b,g};}
- const need=best.g-0.3; // acabar a ≤½" (queda 0,3")
+ const need=best.g-0.5; // Core 14.3: debe acabar a ≤½" de una unidad enemiga visible → basta con recorrer (distancia - ½")
  if(need>r+1e-9&&!repC&&this.fx(u,'rerollCharge',{}).has){raw=this.roll(u.owner,'charge',2);r=Math.max(1,raw+this.fx(u,'charge',{}).sum);u.fx=u.fx.filter(f=>!(f.k==='rerollCharge'&&f.once));this.emit('chargeRoll',{unit:u,raw,target,reroll:true});}
  if(need>r+1e-9){this.say(`  ${u.name} J${u.owner+1} falla la carga a ${target.name} (tirada ${r}, necesita ${need.toFixed(1)})`);return false;}
  const L=Math.hypot(best.b.x-best.a.x,best.b.y-best.a.y);const dx=(best.b.x-best.a.x)/L,dy=(best.b.y-best.a.y)/L;
@@ -85,7 +85,7 @@ P.doCharge=function(u,target){
   if(!this.inBoard(nm)||this.overlapAny(u,nm)||this.unstableHit(nm))continue;if(fm&&u.models.some(G.isOval)&&!(()=>{for(let i=0;i<nm.length;i++)for(let j=i+1;j<nm.length;j++)if(G.overlap(nm[i],nm[j]))return false;return G.coherent({models:nm,coh:u.coh});})())continue;
   if(!u.kw.includes('FLY')&&!target.pseudo&&this.pathBlocked(u,dx*d,dy*d,m=>fm?Math.atan2(dx,dy):undefined))continue; // la carga tampoco atraviesa modelos sin FLY
   if(!u.kw.includes('FLY')&&this.moveCost(u,dx*d,dy*d)>r+1e-9)continue; // la distancia vertical también cuenta en la carga (Core 15.2)
-  const tmp={models:nm};if(!(target.pseudo?[target]:this.live(1-u.owner)).some(e=>G.unitGap(tmp,e)<=0.5+1e-9))continue;if(raw<7&&this.live(1-u.owner).some(e=>this.fx(e,'noChargeEndNear',{}).has&&G.unitGap(tmp,e)<=0.5+1e-9))continue;
+  const tmp={models:nm};if(!(target.pseudo?[target]:this.live(1-u.owner)).some(e=>G.unitGap(tmp,e)<=0.5+1e-6))continue;if(raw<7&&this.live(1-u.owner).some(e=>this.fx(e,'noChargeEndNear',{}).has&&G.unitGap(tmp,e)<=0.5+1e-6))continue;
   u.models=nm;u._mvT=this._tick;moved=true;break;}}
  if(moved){u.chargedTurn=tk(this);this.emit('charged',{unit:u,from:_fc,target});this.say(`  ${u.name} J${u.owner+1} CARGA a ${target.name} (tirada ${r})`);return true;}
  this.say(`  ${u.name} J${u.owner+1} falla la carga: sitio bloqueado`);return false;};

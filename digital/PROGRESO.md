@@ -181,3 +181,9 @@ Motor corregido: (1) Channel Wrath ahora suma +1 también a las tiradas de CANTO
 - FALLOS REALES corregidos (Core 10.0/10.1): (1) el despliegue GH no alternaba (colocaba todo el atacante y luego el defensor) → ahora alterna unidad a unidad, el jugador elige la unidad; (2) distancia mínima 6" (Spearhead) → 9" del territorio enemigo; (3) «wholly within» solo miraba el centro de cada peana → ahora toda la peana (cfg.distOut).
 - Mutantes detectados: 9"→6", sin alternar, solo centros.
 - Límites impresos en el oráculo (ovaladas excluidas, cajas del mod para terreno, orientación del terreno sin segunda fuente, etc.).
+
+## Oráculo 9 (reglas centrales: movimiento, carga, retirada, coherencia, pile-in, orden de combate)
+- `audit/gh_oracle9.js`: 60 partidas GH observadas (envuelve doMove/doCharge/pileIn/fightPhase) + experimentos dirigidos (probabilidad de carga por distancia, retirada D3, correr, normal move). Comprueba: no mover en combate, fin fuera de rango de combate (combate = ≤3" Y visibles, Core 7.0), distancias máximas, coherencia ½" (2 vecinos con 7+), solape/tablero, carga acaba a ≤½", pile-in ≤3" / sigue en combate / no más lejos, alternancia de Fight, Strike-first/last, «cada unidad en combate debe luchar».
+- FALLO REAL corregido (Core 14.3): la carga exigía recorrer distancia−0,3" (tirada ≥ gap−0,3) cuando la regla solo pide acabar a ≤½" (tirada ≥ gap−0,5"). Ej.: a 7,4" el motor pedía 8+ (15/36) en vez de 7+ (21/36). Ahora necesita gap−0,5". Nueva línea base sim_test 0 1 1: {"w":0,"vp":[14,8]}.
+- Mutantes detectados: carga 0,3", mover en combate, retirada D3+1.
+- Límites en el oráculo: ovaladas, camino del movimiento no verificado (solo posición final), visibilidad del motor, objetivo del pile-in aceptado si existe uno válido.
