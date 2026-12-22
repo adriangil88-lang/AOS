@@ -57,3 +57,12 @@ P.ghSetup=function(plan,att){const cfg=this.cfg;cfg.gh=plan;const cls=p=>p===cfg
 P.ghScore=function(){this.updateControl();const g=this.gh,p=this.active;const start=o=>o._startCtrl;
  const r=scorePlan(g.plan,{plan:g.plan,p,round:this.round,objs:this.objectives,ctrl:o=>o.ctrl,start,stable:o=>o.stable!==false,coveted:this.ghCoveted?this.ghCoveted():null,primary:this.ghPrimary?this.ghPrimary():null,usedBack:this._usedBack&&this._usedBack[p]});
  this._vpParts={obj:r.vp,twist:0,tact:0,gh:r.parts};this.vp[p]+=r.vp;this.say(`  VP J${p+1} (GH ${g.plan}): +${r.vp} ${JSON.stringify(r.parts)} → ${this.vp.join('-')}`);return r.vp;};
+
+// ---------- temporada 2026-27 en la partida ----------
+P.ghStart=function(){const g=this.gh,att=this.cfg.attacker;g.fury=[fury0(0,att),fury0(1,att)];g.rage=[0,0];
+ this.note('table2',{title:'Raising the Heat: nivel de furia inicial',rows:[['Atacante (J'+(att+1)+')',g.fury[att]],['Defensor (J'+(2-att)+')',g.fury[1-att]]]},[0,1]);
+ this.say(`  Raising the Heat: furia J1=${g.fury[0]} J2=${g.fury[1]}`);};
+P.ghStartRound=function(){const g=this.gh;simmering(g);
+ this.note('table2',{title:'Simmering Rage: dados de rabia = nivel de furia',rows:[['J1',g.rage[0]+' dados (furia '+g.fury[0]+')'],['J2',g.rage[1]+' dados (furia '+g.fury[1]+')']]},[0,1]);
+};
+P.ghEndRound=function(){endRound(this.gh);};

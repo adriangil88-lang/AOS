@@ -84,12 +84,12 @@ P.deployUnits=function(armyA,armyB,attacker){
    return !this.overlapAny(u,ms);};
   const shapes=u=>[0,Math.ceil(Math.sqrt(u.n0)*1.8),Math.ceil(u.n0/2),u.n0,Math.ceil(u.n0/3),Math.ceil(u.n0/4)].filter((v,i,a)=>a.indexOf(v)===i);
   const tryUnit=(u)=>{let ok=false,last=null;
-   for(let i=0;i<3000&&!ok;i++){const pt=ag.deployPoint?ag.deployPoint(this,u,i):{x:this.rng.next()*this.W,y:this.rng.next()*this.H};last=pt;
+   for(let i=0;i<3000&&!ok;i++){const pt=ag.deployPoint?ag.deployPoint(this,u,i):{x:this.rng.next()*this.W,y:this.rng.next()*this.H};last=pt;if(this.cfg.gh&&!this.cfg.territory(p)(pt))continue; // GH: el centro de la formación debe estar en territorio propio (descarte barato)
     for(const cols of shapes(u)){const ms=G.formation(u.n0,u.shape||u.r,pt.x,pt.y,cols);
      if(legal(u,ms)){this.place(u,pt.x,pt.y,cols);this.units.push(u);ok=true;break;}}}
    if(!ok){ // búsqueda sistemática en cuadrícula, del punto preferido hacia fuera
     const pts=[];for(let x=1;x<=this.W-1;x+=0.5)for(let y=1;y<=this.H-1;y+=0.5)pts.push([x,y]);const c0=last||{x:this.W/2,y:this.H/2};pts.sort((a,b)=>Math.hypot(a[0]-c0.x,a[1]-c0.y)-Math.hypot(b[0]-c0.x,b[1]-c0.y));
-    for(const q of pts){for(const cols of shapes(u)){const ms=G.formation(u.n0,u.shape||u.r,q[0],q[1],cols);if(legal(u,ms)){this.place(u,q[0],q[1],cols);this.units.push(u);ok=true;break;}}if(ok)break;}}
+    for(const q of pts){if(this.cfg.gh&&!this.cfg.territory(p)({x:q[0],y:q[1]}))continue;for(const cols of shapes(u)){const ms=G.formation(u.n0,u.shape||u.r,q[0],q[1],cols);if(legal(u,ms)){this.place(u,q[0],q[1],cols);this.units.push(u);ok=true;break;}}if(ok)break;}}
    return ok;};
   // Si alguna unidad no cabe, se recoloca el ejército entero empezando por las unidades de mayor huella (como al colocar de verdad sobre la mesa).
   let pending=[];
