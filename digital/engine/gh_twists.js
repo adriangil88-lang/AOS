@@ -36,9 +36,9 @@ P.ghTwistStartRound=function(){const g=this.gh,pl=g.plan,ud=underdog(this);
  if(pl===11&&ud>=0){const p=ud;const t=this.objectives.filter(o=>o.type==='hammer'||o.type==='sun');if(t.length&&yesno(this,p,'To the Ships!: ¿usar?')){const o=ask(this,p,'To the Ships!: objetivo a retirar',t);announce(this,p,'To the Ships!',[['Retirado',label(o)]]);this.objectives=this.objectives.filter(x=>x!==o);}}
  if(pl===12){if(!g.primary||!this.objectives.includes(g.primary)){g.primary=this.objectives.find(o=>o.type==='sun')||null;}
   if(ud>=0&&g.primary){const p=ud;const pops=(this.ghPlaces?this.ghPlaces():[]).filter(q=>this.ghPlaceCtl&&this.ghPlaceCtl(q)===p);
-   if(pops.length&&yesno(this,p,'Arcane Charge: ¿usar?')){const q=pops.length===1?pops[0]:pops[Math.floor(this.rng.next()*pops.length)];
+   if(pops.length&&yesno(this,p,'Arcane Charge: ¿usar?')){const q=pops.length===1?pops[0]:(()=>{const nm=Q=>'Place of Power ('+Q.x.toFixed(0)+','+Q.y.toFixed(0)+')';const c=ask(this,p,'Arcane Charge: Place of Power que controlas',pops.map(nm));return pops.find(Q=>nm(Q)===c)||pops[0];})();
     const sec=this.objectives.filter(o=>o!==g.primary);let best=null,bd=1e9;for(const o of sec){const dx=q.x-g.primary.x,dy=q.y-g.primary.y,L=Math.hypot(dx,dy)||1;const t=((o.x-g.primary.x)*dx+(o.y-g.primary.y)*dy)/(L*L);if(t<0||t>1)continue;
-      const px=g.primary.x+dx*t,py=g.primary.y+dy*t;if(Math.hypot(o.x-px,o.y-py)<=2+1e-9&&t*L<bd){bd=t*L;best=o;}}
+      const px=g.primary.x+dx*t,py=g.primary.y+dy*t;if(Math.hypot(o.x-px,o.y-py)<=(o.r||0.7874)+1e-9&&t*L<bd){bd=t*L;best=o;}}
     if(best){g.primary=best;announce(this,p,'Arcane Charge',[['Nuevo objetivo primario',label(best)]]);}}}}};
 P.ghCoveted=function(){const g=this.gh;if(g.plan!==5||!g.coveted)return null;return this.objectives.filter(o=>o.type===g.coveted);};
 P.ghPrimary=function(){const g=this.gh;if(g.plan!==12)return null;if(!g.primary||!this.objectives.includes(g.primary))g.primary=this.objectives.find(o=>o.type==='sun')||null;return g.primary;};
@@ -92,7 +92,7 @@ P.ghTerrainStartRound=function(){const g=this.gh,pl=g.plan,ud=underdog(this);
    const rest=fs.filter(T=>T!==A);const b=ask(this,p,'Shifting Passages: segundo terreno',rest.map(T=>T.kind+' ('+T.cx.toFixed(0)+','+T.cy.toFixed(0)+')'));const B=rest.find(T=>T.kind+' ('+T.cx.toFixed(0)+','+T.cy.toFixed(0)+')'===b)||rest[0];
    for(const T of this.terrain)T.passage=false;A.passage=true;B.passage=true;announce(this,p,'Shifting Passages',[['Pasajes ocultos en',a+' y '+b]]);this.say(`  Shifting Passages: ${a} / ${b}`);}}
  if(pl===7&&ud>=0){const p=ud;const fs=feats(this),fl=fs.filter(T=>T.flaming);
-   const cand=fl.length?fs.filter(T=>!T.flaming&&fl.some(F=>Math.hypot(T.cx-F.cx,T.cy-F.cy)<=12+Math.max(T.x1-T.x0,T.y1-T.y0)/2+Math.max(F.x1-F.x0,F.y1-F.y0)/2)):fs;
+   const cand=fl.length?fs.filter(T=>!T.flaming&&fl.some(F=>Math.hypot(Math.max(T.x0-F.x1,0,F.x0-T.x1),Math.max(T.y0-F.y1,0,F.y0-T.y1))<=12+1e-9)):fs;
    if(cand.length){announce(this,p,'Spreading Warpfire (obligatorio)',[['Candidatos',cand.length+' terrenos'],['Efecto','el elegido arde el resto de la batalla; D3 mortales a cada unidad a ≤6" de cualquier terreno en llamas']]);
     const nm=T=>T.kind+' ('+T.cx.toFixed(0)+','+T.cy.toFixed(0)+')';const c=ask(this,p,'Spreading Warpfire: terreno que arde',cand.map(nm));const T=cand.find(x=>nm(x)===c)||cand[0];T.flaming=true;
     const fl2=fs.filter(x=>x.flaming);for(const u of this.live().slice()){if(fl2.some(F=>near(u,F,6)))this.mortal(u,d3(this),null);}this.say(`  Spreading Warpfire: arde ${c}`);}}};

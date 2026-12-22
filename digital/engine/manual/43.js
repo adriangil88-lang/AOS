@@ -38,7 +38,7 @@ module.exports=function install(g,owner){ if(!g._replay)(g._installs=g._installs
  for(const u of mine())if(u.name==='Lord-Veritant'){u.crow=true;g.addFx(u,{k:'ward',v:5,until:'battle',cond:()=>u.crow});}
  g.on('wardOne',(gg,{unit})=>{if(unit.owner===owner&&unit.name==='Lord-Veritant')unit.crow=false;});
  // Cleansing Fires — Your Hero Phase, Declare: "Pick a visible enemy unit within 12" of this unit to be the target, then make a chanting roll of D6." Effect: "On a 3+, roll a dice for each model in the target unit. For each 5+, inflict 1 mortal damage on the target unit."
- g.unitAbilities['Lord-Veritant:Cleansing Fires']={phase:'hero',run(ag,u){const l=g.live(1-owner).filter(t=>vis(u,t)&&G.unitGap(u,t)<=12);if(!l.length)return;const t=ag.pickTarget?ag.pickTarget(g,u,l,'Cleansing Fires'):l[0];if(g.rng.d6()<3)return;let k=0;for(let i=0;i<t.models.length;i++)if(g.rng.d6()>=5)k++;if(k)g.mortal(t,k,u);}};
+ g.unitAbilities['Lord-Veritant:Cleansing Fires']={phase:'hero',run(ag,u){const l=g.live(1-owner).filter(t=>vis(u,t)&&G.unitGap(u,t)<=12);if(!l.length)return;const t=ag.pickTarget?ag.pickTarget(g,u,l,'Cleansing Fires'):l[0];if(g.chant(owner,u)<3)return;let k=0;for(let i=0;i<t.models.length;i++)if(g.rng.d6()>=5)k++;if(k)g.mortal(t,k,u);}};
  // Skirmishers — Passive: "This unit has a coherency range of 2"." (dato de unidad: coherencia)
  for(const u of mine())if(u.name==='Prosecutors')u.coh=2;
  // Heralds of Righteousness — Passive: "When you make a charge roll for this unit, roll 1 additional dice." (chargeDice +1)

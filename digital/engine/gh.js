@@ -62,7 +62,7 @@ P.ghScore=function(){this.updateControl();const g=this.gh,p=this.active;const st
 // ---------- temporada 2026-27 en la partida ----------
 P.ghStart=function(){const g=this.gh,att=this.cfg.attacker;g.fury=[fury0(0,att),fury0(1,att)];g.rage=[0,0];
  this.note('table2',{title:'Raising the Heat: nivel de furia inicial',rows:[['Atacante (J'+(att+1)+')',g.fury[att]],['Defensor (J'+(2-att)+')',g.fury[1-att]]]},[0,1]);
- this.on('castBonus',(gm,{owner,unit,bonus})=>{const c=gm.gh&&gm.gh.channel;if(c&&c[owner]===gm.round*10+gm.turn&&unit&&(unit.kw.includes('WIZARD')||unit.kw.includes('PRIEST')))bonus.v=(bonus.v||0)+1;});
+ for(const ev of ['castBonus','chantBonus'])this.on(ev,(gm,{owner,unit,bonus})=>{const c=gm.gh&&gm.gh.channel;if(c&&c[owner]&&c[owner].k===gm.round*10+gm.turn&&unit&&c[owner].hero===unit&&(unit.kw.includes('WIZARD')||unit.kw.includes('PRIEST')))bonus.v=(bonus.v||0)+1;});
  this.ghTacticsInit();
  this.say(`  Raising the Heat: furia J1=${g.fury[0]} J2=${g.fury[1]}`);};
 P.ghStartRound=function(){const g=this.gh;simmering(g);if(g.plan===8&&!g.instability)g.instability=1;
@@ -107,5 +107,5 @@ P.ghActivate=function(p){const g=this.gh;g.used=g.used||{};const k=this.round*10
  if(r===1){this.mortal(hero,d3(this),hero);this.say('  Activate Place of Power: 1 → D3 mortales al héroe');return;}
  const opts=['Ignite Fury'];if(hero.kw.includes('WIZARD')||hero.kw.includes('PRIEST'))opts.push('Channel Wrath');
  const c=ag.choose?ag.choose(this,'Activate Place of Power: elige efecto',opts,{unit:hero}):opts[0];
- if(c==='Channel Wrath'){g.channel=g.channel||{};g.channel[p]=k;}else{ignite(g,p);}
+ if(c==='Channel Wrath'){g.channel=g.channel||{};g.channel[p]={k,hero};}else{ignite(g,p);}
  this.say(`  Activate Place of Power (${hero.name}): ${r} → ${c}; furia J${p+1}=${g.fury[p]} rabia=${g.rage[p]}`);};
