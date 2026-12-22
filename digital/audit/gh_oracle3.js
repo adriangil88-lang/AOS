@@ -84,7 +84,7 @@ for(let plan=1;plan<=12;plan++){const g=mkGame(plan);const M=MAPS[plan],att=g.cf
  const E={ // evaluadores independientes (texto de cartas), jugador p
   '1A':(p)=>[...g.gh.dmgPh.values()].some(s=>s.size>=3),
   '2A':(p)=>{const L=U(p).filter(u=>u.models.every(m=>!T0(p,m.x,m.y)&&dT(p,m.x,m.y)>=m.r-1e-9&&dT(p,m.x,m.y)+m.r<=6+1e-9));for(let i=0;i<L.length;i++)for(let j=i+1;j<L.length;j++)if(ug(L[i],L[j])<=3+1e-9)return true;return false;},
-  '2B':(p)=>{const k=g.round*10+g.turn;return g.objectives.some(o=>o.ctrl===p&&T0(1-p,o.x,o.y)&&U(p).some(u=>u.models.some(m=>inRange(o,m))&&u.movedTurn!==k)&&U(p).some(u=>u.models.some(m=>inRange(o,m))&&u.chargedTurn===k));},
+  '2B':(p)=>{const k=g.round*10+g.turn;return g.objectives.some(o=>{if(!(o.ctrl===p&&T0(1-p,o.x,o.y)))return false;const c=U(p).filter(u=>u.models.some(m=>inRange(o,m)));const A=c.filter(u=>u.movedTurn!==k),B=c.filter(u=>u.chargedTurn===k);return A.some(a=>B.some(b=>b!==a));});},
   '2C':(p)=>U(p).filter(u=>u.models.some(m=>Math.hypot(m.x-30,m.y-22)-m.r<=3)&&!U(1-p).some(e=>ug(u,e)<=3)).length>=3,
   '3B':(p)=>{const cs=[[0,0],[60,0],[0,44],[60,44]];const L=U(p).filter(u=>u.models.every(m=>!T0(p,m.x,m.y)&&dT(p,m.x,m.y)>=m.r-1e-9));for(let a=0;a<4;a++)for(let b=a+1;b<4;b++)for(const x of L)for(const y of L)if(x!==y&&x.models.some(m=>Math.hypot(m.x-cs[a][0],m.y-cs[a][1])-m.r<=9)&&y.models.some(m=>Math.hypot(m.x-cs[b][0],m.y-cs[b][1])-m.r<=9))return true;return false;},
   '4A':(p)=>g.objectives.some(o=>o.ctrl===p&&U(1-p).some(u=>u.models.some(m=>inRange(o,m)))),

@@ -158,3 +158,10 @@ Habilidades de arma (Crit Auto-wound/Mortal/2 Hits, Charge, Anti-X, Anti-charge)
 ## Oráculo 4 GH (audit/gh_oracle4.js) — geometría independiente + prueba de mutación
 Cover (5800 casos: wholly on, behind, FLY, carga, Place of Power), control de terreno Core 32.3 (4539), frontera estricta de 3", tácticas 1B/1C/3A/3C/5C/6C (9000 cada una, 4 planes). 0 violaciones reales; 13 mutantes (reglas rotas a propósito) detectados. Hueco hallado en el oráculo 3: el ejército rival tenía bases ovaladas y quedaba fuera del fuzz → corregido (se tratan como redondas) y 2A recalculado con "wholly fuera" exacto. Pendiente anotado: el motor asigna el terreno que disputa una unidad al más cercano (Core 32.3 deja elegir al jugador) — 180 casos ambiguos en 500 estados.
 Corrección derivada del oráculo 4: el control de terreno (Core 32.3) ya no asigna siempre el elemento más cercano; si una unidad está a ≤3" de varios, su jugador (humano por popup, IA por autoaprendizaje) elige cuál disputa. sw aos-v135.
+
+## Oráculo 5 GH (audit/gh_oracle5.js) — cartas, 6A/2B, bordes exactos, mutación automática
+- Las 6 cartas de Battle Tactics releídas de sus imágenes originales: texto sin diferencias con lo implementado.
+- Motor corregido: 2B Outpost Resupply exige dos unidades DISTINTAS (una sin MOVE, "otra" que cargó); 6A Daring Rescue exige ataque de combate = arma cuerpo a cuerpo (antes valía cualquier baja en fase de combate, incluidos mortales de habilidades); fronteras "within 3/9/12" y "more than 6/9" robustas a error de coma flotante (1e-9).
+- Cover: la errata de abril 2026 (TERRAIN, "Add the following") añade la definición por puntos más cercanos; la unión con Core 1.1 equivale a la errata, ya implementada; la altura no interviene (la regla habla de pasar sobre la huella).
+- Mutación automática de gh_tactics.js: 113/123 mutantes detectados (91.9%), supervivientes equivalentes o de medida cero listados en el oráculo. Escenarios de borde exacto (≤X incluye X, "más de X" lo excluye) para 2A,2C,3A,3B,5A,5B,6B.
+- sw aos-v136.
