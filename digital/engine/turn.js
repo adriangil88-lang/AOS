@@ -4,7 +4,7 @@ const OBJ_R=2; // Spearhead 6.0/6.1: el objetivo es todo el círculo impreso (ra
 const P=Game.prototype;
 const tk=(g)=>g.round*10+g.turn;
 // ---------- movimiento ----------
-P.maxMove=function(u){let m=u.mv;if(typeof m==='object')m=this.rng.d6()+m.add;m+=this.fx(u,'move',{}).sum;return Math.max(0,m);};
+P.maxMove=function(u){let m=u.mv;if(typeof m==='object')m=this.rng.d6()+m.add;m+=this.fx(u,'move',{}).sum;return u.mv===0?0:Math.max(1,m);}; // Core 27.0: una característica no baja de 1
 P.overlapAny=function(u,models){for(const m of models)for(const o of this.units){if(o===u||o.destroyed||o.reserve)continue;for(const b of o.models)if(G.overlap(m,b))return true;}return false;};
 P.inBoard=function(models){return models.every(m=>{const e=G.ext(m);return m.x-e[0]>=-1e-6&&m.y-e[1]>=-1e-6&&m.x+e[0]<=this.W+1e-6&&m.y+e[1]<=this.H+1e-6;});};
 // traslada rígidamente la unidad hacia dest hasta maxD; devuelve distancia realmente movida (0 si imposible)
@@ -24,16 +24,21 @@ P._translate=function(u,dest,maxD,rule,face){
   const nm=u.models.map(m=>G.mv(m,m.x+dx/L*d,m.y+dy/L*d,TH(m)));
   {const te=u.fx.find(f=>f.k==='moveTowardEdge'&&(!f.cond||f.cond({},this)));if(te){const de=(p,e)=>e==='top'?p.y:e==='bottom'?this.H-p.y:e==='left'?p.x:this.W-p.x;const c1={x:c.x+dx/L*d,y:c.y+dy/L*d};if(de(c1,te.edge)>=de(c,te.edge))continue;}}
   if(!this.inBoard(nm))continue;if(face&&ovU&&!selfOK(nm))continue;if(this.overlapAny(u,nm))continue;if(this.unstableHit&&this.unstableHit(nm))continue; // UNSTABLE: no se puede acabar un movimiento sobre el terreno inestable
-  if(!u.kw.includes('FLY')){ // no se puede atravesar modelos enemigos sin FLY (Riders of Ruin: solo INFANTRY)
-   const bl=new Set();for(const e of enemies)for(const b of e.models)for(const m of u.models){const ex=dx/L*d,ey=dy/L*d,t=Math.max(0,Math.min(1,((b.x-m.x)*ex+(b.y-m.y)*ey)/(ex*ex+ey*ey||1)));if(G.overlap(G.mv(m,m.x+ex*t,m.y+ey*t,TH(m)),b))bl.add(e);}
-   if(bl.size&&!this.fx(u,'flyMove',{blockers:[...bl]}).has)continue;}
+  if(!u.kw.includes('FLY')&&this.pathBlocked(u,dx/L*d,dy/L*d,TH))continue; // no se puede atravesar modelos (Core 15.0) sin FLY
   const tmp={models:nm,name:u.name,id:u.id,kw:u.kw,fx:u.fx,owner:u.owner};
   if((rule==='noCombat'||rule==='noCombatEnd')&&enemies.some(e=>G.withinC(tmp,e)&&this.visible(tmp,e,true)))continue;     // no acabar en combate ('noCombat' además no puede entrar en combate en ningún punto del trayecto: ver dEnter)
   if(rule==='retreat'&&enemies.some(e=>G.withinC(tmp,e)))continue;                                  // Retreat: no acabar en combat range
   if(rule==='mustCombat'&&!enemies.some(e=>G.withinC(tmp,e)&&this.visible(tmp,e,true)&&this.visible(e,tmp,true)))continue;
   if(rule==='charge'&&!enemies.some(e=>G.unitGap(tmp,e)<=0.5+1e-9))continue;                         // Charge: acabar a ≤½"
-  u.models=nm;return d;}
+  u.models=nm;u._mvT=this._tick;return d;}
  return 0;};
+// Core 15.0: los modelos no pueden moverse a través de otros modelos. Devuelve true si el desplazamiento (ex,ey) de algún modelo de u choca con un modelo de otra unidad (propia o enemiga);
+// excepción de habilidades que permiten atravesar enemigos (flyMove con blockers: p. ej. Riders of Ruin).
+P.pathBlocked=function(u,ex,ey,TH){
+ const bl=new Set(),fr=new Set();
+ for(const o of this.units){if(o===u||o.destroyed||o.reserve)continue;for(const b of o.models)for(const m of u.models){const t=Math.max(0,Math.min(1,((b.x-m.x)*ex+(b.y-m.y)*ey)/(ex*ex+ey*ey||1)));if(G.overlap(G.mv(m,m.x+ex*t,m.y+ey*t,TH(m)),b)){(o.owner===u.owner?fr:bl).add(o);}}}
+ // los modelos propios se esquivan individualmente (el desplazamiento rígido de la unidad es una simplificación): solo bloquean los enemigos
+ return bl.size>0&&!this.fx(u,'flyMove',{blockers:[...bl]}).has;};
 P.ctlOf=function(u){const x=this.fx(u,'ctl',{}).sum;let v=u.ctl+(this.fx(u,'ignoreNegCtl',{}).has?Math.max(0,x):x);const cm=this.fx(u,'ctlMax',{});if(cm.set!==null&&cm.set!==undefined)v=Math.min(v,cm.set);return u.ctl>0?Math.max(1,v):Math.max(0,v);};
 P.doMove=function(u,kind,dest){
  if(this.fx(u,'noAbilities',{}).has)return; // «cannot use abilities» (Scroll of Petrification): tampoco Move
@@ -42,7 +47,7 @@ P.doMove=function(u,kind,dest){
  if((kind==='normal'||kind==='run')&&inC)return false;if(kind==='retreat'&&!inC)return false;
  const bm={unit:u,kind};this.emit('beforeMove',bm);if(bm.cancel)return false;
  let max=this.maxMove(u);
- if(kind==='run'){let r0=this.roll(u.owner,'run');let repR=this._rep;if(!repR&&r0<4&&this.rerollHook('run',u,r0)){r0=this.roll(u.owner,'run');repR=this._rep;}const r=r0+(repR?0:this.fx(u,'run',{}).sum);max+=r;u.ranTurn=tk(this);if(!this.fx(u,'runThenShoot',{}).has)u.noShootT=tk(this);if(!this.fx(u,'runThenCharge',{}).has){if(u.noChargeT!==tk(this))u.noChargeBy='run';u.noChargeT=tk(this);}}
+ if(kind==='run'){let r0=this.roll(u.owner,'run');let repR=this._rep;if(!repR&&r0<4&&this.rerollHook('run',u,r0)){r0=this.roll(u.owner,'run');repR=this._rep;}const r=Math.max(1,r0+(repR?0:this.fx(u,'run',{}).sum));max+=r;u.ranTurn=tk(this);if(!this.fx(u,'runThenShoot',{}).has)u.noShootT=tk(this);if(!this.fx(u,'runThenCharge',{}).has){if(u.noChargeT!==tk(this))u.noChargeBy='run';u.noChargeT=tk(this);}}
  if(kind==='retreat'){const nd=this.retreatDest(u,dest,max);if(!nd)return false;dest=nd;} // Retreat (Core 14.0): no puede terminar en combat range enemigo; si no hay destino legal, la habilidad no puede usarse (ni sufre mortales)
  if(kind==='retreat'){if(!this.fx(u,'noRetreatMortal',{}).has)this.mortal(u,Math.max(0,this.rng.d3()+this.fx(u,'retreatMortalMod',{}).sum),u);if(!this.fx(u,'retreatThenCharge',{}).has)u.noChargeT=tk(this);if(!this.fx(u,'retreatThenShoot',{}).has)u.noShootT=tk(this);}
  if(u.destroyed)return false;
@@ -54,11 +59,11 @@ P.doCharge=function(u,target){
  {const bc={unit:u,kind:'charge'};this.emit('beforeMove',bc);if(bc.cancel)return false;}
  const _fc=this.centroid(u);
  const _hv=this.human(u.owner)||this.human(target.owner);let _b0=null;if(_hv){for(const a of u.models)for(const b of target.models){const g=G.gap(a,b);if(_b0===null||g<_b0)_b0=g;}}
- const xd=this.fx(u,'chargeDice',{target}).sum;const nd=Math.max(1,2+(xd>0?Math.min(1,xd):xd));let raw;if(_hv){this._rec=[];this.note('table2',{title:`${u.name} carga a ${target.name}`,rows:[['Dados de carga',nd+'D6'+(this.fx(u,'chargeKeep',{target}).has?' (se descarta el menor)':'')],['Distancia al objetivo',_b0.toFixed(1)+'"'],['Necesitas sacar al menos',Math.max(0,_b0-0.3).toFixed(1)]]},[u.owner,target.owner]);}if(this.fx(u,'chargeKeep',{target}).has){const d=[this.rng.d6(),this.rng.d6(),this.rng.d6()].sort((a,b)=>a-b);raw=d[1]+d[2];}else raw=this.roll(u.owner,'charge',nd);const repC=this._rep===true;let r=raw+(repC?0:this.fx(u,'charge',{}).sum);if(xd>0)u._mustQuarry=target;if(_hv&&this._rec){const rec=this._rec;this._rec=null;this.note('dice',{rec,att:u.name,tgt:target.name,w:'Carga'},[u.owner,target.owner]);}this.emit('chargeRoll',{unit:u,raw,target});
+ const xd=this.fx(u,'chargeDice',{target}).sum;const nd=Math.max(1,2+(xd>0?Math.min(1,xd):xd));let raw;if(_hv){this._rec=[];this.note('table2',{title:`${u.name} carga a ${target.name}`,rows:[['Dados de carga',nd+'D6'+(this.fx(u,'chargeKeep',{target}).has?' (se descarta el menor)':'')],['Distancia al objetivo',_b0.toFixed(1)+'"'],['Necesitas sacar al menos',Math.max(0,_b0-0.3).toFixed(1)]]},[u.owner,target.owner]);}if(this.fx(u,'chargeKeep',{target}).has){const d=[this.rng.d6(),this.rng.d6(),this.rng.d6()].sort((a,b)=>a-b);raw=d[1]+d[2];}else raw=this.roll(u.owner,'charge',nd);const repC=this._rep===true;let r=Math.max(1,raw+(repC?0:this.fx(u,'charge',{}).sum));if(xd>0)u._mustQuarry=target;if(_hv&&this._rec){const rec=this._rec;this._rec=null;this.note('dice',{rec,att:u.name,tgt:target.name,w:'Carga'},[u.owner,target.owner]);}this.emit('chargeRoll',{unit:u,raw,target});
  // par de modelos más cercano (unidad cargadora / objetivo)
  let best=null;for(const a of u.models)for(const b of target.models){const g=G.gap(a,b);if(!best||g<best.g)best={a,b,g};}
  const need=best.g-0.3; // acabar a ≤½" (queda 0,3")
- if(need>r+1e-9&&!repC&&this.fx(u,'rerollCharge',{}).has){raw=this.roll(u.owner,'charge',2);r=raw+this.fx(u,'charge',{}).sum;u.fx=u.fx.filter(f=>!(f.k==='rerollCharge'&&f.once));this.emit('chargeRoll',{unit:u,raw,target,reroll:true});}
+ if(need>r+1e-9&&!repC&&this.fx(u,'rerollCharge',{}).has){raw=this.roll(u.owner,'charge',2);r=Math.max(1,raw+this.fx(u,'charge',{}).sum);u.fx=u.fx.filter(f=>!(f.k==='rerollCharge'&&f.once));this.emit('chargeRoll',{unit:u,raw,target,reroll:true});}
  if(need>r+1e-9){this.say(`  ${u.name} J${u.owner+1} falla la carga a ${target.name} (tirada ${r}, necesita ${need.toFixed(1)})`);return false;}
  const L=Math.hypot(best.b.x-best.a.x,best.b.y-best.a.y);const dx=(best.b.x-best.a.x)/L,dy=(best.b.y-best.a.y)/L;
  let moved=false;
@@ -66,14 +71,16 @@ P.doCharge=function(u,target){
  for(let d=Math.max(0,need);d>=0;d-=0.1){
   const nm=u.models.map(m=>G.mv(m,m.x+dx*d,m.y+dy*d,fm?Math.atan2(dx,dy):undefined));
   if(!this.inBoard(nm)||this.overlapAny(u,nm)||this.unstableHit(nm))continue;if(fm&&u.models.some(G.isOval)&&!(()=>{for(let i=0;i<nm.length;i++)for(let j=i+1;j<nm.length;j++)if(G.overlap(nm[i],nm[j]))return false;return G.coherent({models:nm,coh:u.coh});})())continue;
+  if(!u.kw.includes('FLY')&&!target.pseudo&&this.pathBlocked(u,dx*d,dy*d,m=>fm?Math.atan2(dx,dy):undefined))continue; // la carga tampoco atraviesa modelos sin FLY
   const tmp={models:nm};if(!(target.pseudo?[target]:this.live(1-u.owner)).some(e=>G.unitGap(tmp,e)<=0.5+1e-9))continue;if(raw<7&&this.live(1-u.owner).some(e=>this.fx(e,'noChargeEndNear',{}).has&&G.unitGap(tmp,e)<=0.5+1e-9))continue;
-  u.models=nm;moved=true;break;}}
+  u.models=nm;u._mvT=this._tick;moved=true;break;}}
  if(moved){u.chargedTurn=tk(this);this.emit('charged',{unit:u,from:_fc,target});this.say(`  ${u.name} J${u.owner+1} CARGA a ${target.name} (tirada ${r})`);return true;}
  this.say(`  ${u.name} J${u.owner+1} falla la carga: sitio bloqueado`);return false;};
 P.pileIn=function(u){
  // Core 15.3 Pile-in (unidad en combate): se elige una unidad enemiga con la que está en combate como objetivo; cada modelo puede moverse hasta 3" (puede atravesar combat ranges enemigos), pero debe acabar
  // no más lejos de la unidad objetivo; al final la unidad debe seguir en combate con TODAS las unidades con las que lo estaba al empezar, ser coherente y no solapar. (Sin combate: 3" en cualquier dirección: el motor no lo usa.)
- const en=this.enemiesInCombat(u);if(!en.length)return;
+ let en=this.enemiesInCombat(u);const free=!en.length; // sin combate (p. ej. cargó pero no ve al enemigo): cada modelo 3" en cualquier dirección y puede acabar en combat range enemigo (Core 15.3)
+ if(free){const near=this.live(1-u.owner).sort((a,b)=>G.unitGap(u,a)-G.unitGap(u,b))[0];if(!near||G.unitGap(u,near)>6.5)return;en=[near];}
  const t=en.slice().sort((a,b)=>G.unitGap(u,a)-G.unitGap(u,b))[0];
  const dTo=m=>{let d=1e9;for(const b of t.models)d=Math.min(d,G.gap(m,b));return d;};
  const nearest=m=>{let bb=null,bd=1e9;for(const b of t.models){const d=G.gap(m,b);if(d<bd){bd=d;bb=b;}}return bb;};
@@ -87,10 +94,10 @@ P.pileIn=function(u){
     if(!this.inBoard([c])||this.unstableHit([c]))continue;
     let clash=false;for(const o of this.units){if(o.destroyed||o.reserve)continue;const list=o===u?nm.filter((q,k)=>k!==i):o.models;for(const q of list)if(G.overlap(c,q)){clash=true;break;}if(clash)break;}
     if(clash)continue;m.x=c.x;m.y=c.y;m.th=c.th;break;}}
-  if(nm.some((m,i)=>dTo(m)>dTo(u.models[i])+1e-6))continue;                         // «no further from the target unit»
+  if(!free&&nm.some((m,i)=>dTo(m)>dTo(u.models[i])+1e-6))continue;                         // «no further from the target unit»
   const tmp={models:nm,name:u.name,id:u.id,kw:u.kw,fx:u.fx,owner:u.owner,coh:u.coh};if(!G.coherent(tmp))continue;                  // coherencia al final
-  if(!en.every(e=>G.withinC(tmp,e)&&this.visible(tmp,e,true)&&this.visible(e,tmp,true)))continue;               // sigue en combate con todas las unidades con las que estaba
-  u.models=nm;return;}
+  if(!free&&!en.every(e=>G.withinC(tmp,e)&&this.visible(tmp,e,true)&&this.visible(e,tmp,true)))continue;               // sigue en combate con todas las unidades con las que estaba
+  u.models=nm;u._mvT=this._tick;return;}
 };
 // ---------- disparo ----------
 P.shootTargets=function(u){
@@ -98,8 +105,8 @@ P.shootTargets=function(u){
  if(u.noShootT===tk(this))return [];
  const inC=this.inCombat(u);
  return this.live(1-u.owner).filter(e=>{
-  const rw=u.weapons.filter(w=>w.k==='ranged');if(!rw.length)return false;
-  if(inC&&!rw.some(w=>this.hasAb(w,'Shoot in Combat'))&&!this.fx(u,'shootInCombat',{}).has)return false;if(this.fx(e,'noShootTarget',{att:u}).has||this.oaBlocked(u,e)||this.barricadeBlocks(u,e))return false;
+  let rw=u.weapons.filter(w=>w.k==='ranged');if(inC&&!this.fx(u,'shootInCombat',{}).has)rw=rw.filter(w=>this.hasAb(w,'Shoot in Combat')); // Core 16.0/20.0: en combate solo disparan las armas con Shoot in Combat
+  if(!rw.length)return false;if(this.fx(e,'noShootTarget',{att:u}).has||this.oaBlocked(u,e)||this.barricadeBlocks(u,e))return false;
   const maxr=Math.max(...rw.map(w=>(parseInt(w.rng)||0)+this.fx(u,'range',{w}).sum));
   if(u.general&&this.curvedShots&&this.curvedShots[u.owner]&&this.leeward&&this.leeward[u.owner]&&!inC){const v={models:[this.edgePt(u.owner,e)],kw:[],fx:[]};if(this.visible(v,e)&&G.unitGap(v,e)<=maxr)return true;}
   if(!this.visible(u,e))return false;
@@ -125,25 +132,26 @@ P.fightPhase=function(){
  const act=this.active;let pickP=act;
  for(const u of this.units)u.fought=false;
  const elig=(p)=>this.live(p).filter(u=>this.canFight(u));
- const sf=(u)=>this.fx(u,'sfirst',{}).has||false, sl=(u)=>this.fx(u,'slast',{}).has||false;
+ // Core 19.0 (barra lateral): Strike-first/Strike-last no tienen efecto sobre una unidad que NO estaba en combate al empezar la fase y es «arrastrada» después por un pile-in
+ const inC0=new Set([...elig(0),...elig(1)]);
+ const sf=(u)=>inC0.has(u)&&(this.fx(u,'sfirst',{}).has||false), sl=(u)=>inC0.has(u)&&(this.fx(u,'slast',{}).has||false);
  const eff=(u)=>{const a=sf(u),b=sl(u);return a&&b?0:a?1:b?-1:0;};
+ // Core 19.0 + FAQ abril 2026 19.0: con unidades Strike-first sin luchar solo pueden elegirse ellas (también para un Fight inmediato); con unidades normales sin luchar no pueden elegirse las Strike-last
+ const allowed=(u)=>{const all=[...elig(0),...elig(1)];if(all.some(x=>eff(x)===1))return eff(u)===1;if(all.some(x=>eff(x)===0))return eff(u)===0;return true;};
  let lastNonSL=null;
  for(let guard=0;guard<200;guard++){
   const all=[...elig(0),...elig(1)];if(!all.length)break;
-  const hasSF=all.some(u=>eff(u)===1);const hasNorm=all.some(u=>eff(u)===0);
-  const allowed=(u)=>{if(hasSF)return eff(u)===1;if(hasNorm)return eff(u)===0;return true;};
   let mine=elig(pickP).filter(allowed);
   if(!mine.length){pickP=1-pickP;mine=elig(pickP).filter(allowed);if(!mine.length)break;}
   const ag=this.agents[pickP];const u=ag.pickFighter?ag.pickFighter(this,mine):mine[0];
-  this.doFight(u);
-  for(const f of (this.fightReactions||[])){const u2=f(u,pickP);if(u2&&this.canFight(u2))this.doFight(u2);}
-  if(this.fightDouble&&this.fightDouble[pickP]&&this.fightDouble[pickP]()){const m2=elig(pickP).filter(x=>x!==u).filter(allowed2(elig));const ag2=this.agents[pickP];if(m2.length&&(!ag2.decide||ag2.decide(this,'Lightning Reactions',{m2}))){const u2=ag2.pickFighter?ag2.pickFighter(this,m2):m2[0];this.emit('lightning',{unit:u2});this.doFight(u2);}}
-  if(eff(u)===0)lastNonSL=pickP;
-  // siguiente: alterna; si se agotaron no-strike-last, elige primero quien NO eligió la última no-strike-last (FAQ 19.0)
-  const next=1-pickP;
-  const rem=[...elig(0),...elig(1)];const remNorm=rem.some(x=>eff(x)===0)||rem.some(x=>eff(x)===1);
-  pickP=next;
-  if(!remNorm&&lastNonSL!==null){pickP=1-lastNonSL;lastNonSL=null;}
+  const e0=eff(u);this.doFight(u);
+  for(const f of (this.fightReactions||[])){const u2=f(u,pickP);if(u2&&this.canFight(u2)&&allowed(u2))this.doFight(u2);}
+  if(this.fightDouble&&this.fightDouble[pickP]&&this.fightDouble[pickP]()){const m2=elig(pickP).filter(x=>x!==u).filter(allowed);const ag2=this.agents[pickP];if(m2.length&&(!ag2.decide||ag2.decide(this,'Lightning Reactions',{m2}))){const u2=ag2.pickFighter?ag2.pickFighter(this,m2):m2[0];this.emit('lightning',{unit:u2});this.doFight(u2);}}
+  if(e0>=0)lastNonSL=pickP;
+  // siguiente: alterna; si se agotaron las unidades que no son Strike-last, elige primero quien NO eligió la última de ellas (FAQ 19.0)
+  const rem=[...elig(0),...elig(1)];const remNonSL=rem.some(x=>eff(x)>=0);
+  pickP=1-pickP;
+  if(!remNonSL&&lastNonSL!==null){pickP=1-lastNonSL;lastNonSL=null;}
  }};
 // ---------- objetivos y VP ----------
 P.contested=function(o){const res={};for(const u of this.live()){if(this.fx(u,'noContest',{}).has)continue;let sc=0;for(const m of u.models){if(G.objGapM(o,m)<=0)sc+=this.ctlOf(u);}if(sc>0){sc=Math.max(1,sc);res[u.owner]=(res[u.owner]||0)+sc;}}return res;};
@@ -197,7 +205,7 @@ P.runBattle=function(){
    this.noDraw=[false,false];if(w!==prevFirst&&this.firstPlayer===w){const ud=this.vp[0]===this.vp[1]?-1:(this.vp[0]<this.vp[1]?0:1);this.noDraw[w]=!(ud===w&&Math.abs(this.vp[0]-this.vp[1])>=5);}}
   this.underdog=this.vp[0]===this.vp[1]?null:(this.vp[0]<this.vp[1]?0:1);this.active=this.firstPlayer;
   this.emit('startRound',{round:this.round});
-  for(const p of [this.firstPlayer,1-this.firstPlayer]){if(this.live(0).length===0||this.live(1).length===0)break;this.runTurn(p);}
+  for(const p of [this.firstPlayer,1-this.firstPlayer])this.runTurn(p); // Core 33.0: la batalla dura todas las rondas del battleplan (el superviviente sigue puntuando)
   this.emit('endRound',{round:this.round});if(this.hooks.endRound)this.hooks.endRound(this);this.expire('round');
  }
  this.round=4;this.over=true;this.say(`FIN: VP ${this.vp.join(' - ')}`);return this.vp[0]===this.vp[1]?-1:(this.vp[0]>this.vp[1]?0:1);};

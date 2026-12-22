@@ -550,3 +550,6 @@ Mallas reales para Chainghasts, Harridans, Harrows, Screamers, Crypt Horrors, Go
 
 ## v125 — Vargheists reales
 Malla real de Vargheists (2,22-2,33"); escaneo de ~2000 mods de Steam: Mournfang y Killbow sin malla real
+
+## v126 — auditoría frase a frase
+Secciones Core 15–33 y Spearhead 7.0 revisadas contra el texto; 9 desviaciones corregidas (ver RULES_LEDGER).

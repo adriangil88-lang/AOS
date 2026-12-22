@@ -36,7 +36,7 @@ class Game{
  // Core 6.0 (3D): el modelo b es visible para a si existe una línea recta desde CUALQUIER punto de a a CUALQUIER punto de b que no corte ningún objeto salvo otros modelos de la unidad de a.
  // Terreno: solo bloquean los obscuring (regla Spearhead) salvo ignoreTerrain; los MODELOS (de cualquier unidad, propia o enemiga) bloquean según su malla real (engine/los.js).
  _modelSeesC(A,m,B,mode){const sig=this._sig(A,B);if(this._msSig!==sig){this._msSig=sig;this._msC=new Map();}const i=A.models.indexOf(m);const k=A.id+':'+i+':'+B.id+':'+mode;let v=this._msC.get(k);if(v===undefined){v=i<0?true:this.modelSees(A,i,B,mode==='melee');this._msC.set(k,v);}return v;}
- _terrBlocks(A,a,b,ignoreTerrain){if(ignoreTerrain||A.kw.includes('FLY'))return false;for(const T of this.terrain){if(T.obscuring&&G.segHitsRect(a,b,T))return true;}return false;}
+ _terrBlocks(A,a,b,ignoreTerrain){if(ignoreTerrain||A.kw.includes('FLY'))return false;const w=G.closestPts(a,b);for(const T of this.terrain){if(T.obscuring&&G.segHitsRect(w[0],w[1],T))return true;}return false;} // FAQ abril 2026 (Terrain): la línea va del punto más cercano de la peana del atacante al punto más cercano de la peana del objetivo
  _sig(A,B){let h=0;for(const u of this.units){if(u.destroyed||u.reserve)continue;h=(h*31+u.id)|0;for(const m of u.models)h=(h*31+((m.x*100)|0)*7+((m.y*100)|0)+((((m.th||0)*100)|0)*13))|0;}
   for(const u of [A,B])if(!this.units.includes(u))for(const m of u.models)h=(h*31+((m.x*100)|0)*7+((m.y*100)|0))|0;return h;}
  visible(A,B,ignoreTerrain){
@@ -79,6 +79,7 @@ class Game{
  pickable(list,owner){const l=list.filter(x=>!(x.owner===owner&&this.fx(x,'noAbilities',{}).has));return l.length?l:list;}
  profileWeapons(att,mode,tgt){
   let ws=att.weapons.filter(w=>w.k===mode);
+  if(mode==='ranged'&&this.units.includes(att)&&this.inCombat(att)&&!this.fx(att,'shootInCombat',{}).has)ws=ws.filter(w=>this.hasAb(w,'Shoot in Combat')); // Core 16.0/20.0: una unidad en combate solo dispara con las armas que tienen Shoot in Combat
   {const groups={};for(const w of ws){const i=w.n.indexOf(': ');if(i>0)(groups[w.n.slice(0,i)]=groups[w.n.slice(0,i)]||[]).push(w);}
    for(const gname in groups){if(groups[gname].length<2)continue;let opts=groups[gname].map(w=>w.n);this.emit('chooseProfile',{unit:att,mode,group:gname,options:opts,target:tgt});if(!opts.length)opts=groups[gname].map(w=>w.n);
     const ag=this.agents[att.owner];const pick=(att._chosen&&att._chosen[gname]&&opts.includes(att._chosen[gname]))?att._chosen[gname]:(ag.chooseProfile?ag.chooseProfile(this,att,opts,tgt):opts[0]);

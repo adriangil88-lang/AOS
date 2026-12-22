@@ -1,7 +1,7 @@
 'use strict';
 // CALL FOR REINFORCEMENTS (Spearhead 7.0 / Core 24.2): "Once Per Turn, Your Movement Phase. Elegir unidad amiga REINFORCEMENTS destruida; colocar una unidad de reemplazo idéntica wholly en territorio propio, wholly a ≤6" del borde del campo y no en combate. Cada una solo puede reemplazarse una vez; los reemplazos no se reemplazan."
 const {Game,makeUnit}=require('./game.js');const G=require('./geom.js');const P=Game.prototype;
-const edgeD=m=>{const e=G.ext(m);return Math.min(m.x-e[0],m.y-e[1],30-m.x-e[0],22-m.y-e[1]);};
+const edgeFar=m=>{let mx=0;const N=16,b=G.isOval(m)?null:m.r;for(let k=0;k<N;k++){const a=2*Math.PI*k/N;const p=G.sup(m,Math.cos(a),Math.sin(a));mx=Math.max(mx,Math.min(p[0],p[1],30-p[0],22-p[1]));}return mx;}; // punto de la peana más alejado del borde del campo (wholly within 6" ⇒ ≤6)
 P.reinfCandidates=function(p){return this.units.filter(u=>u.owner===p&&u.destroyed&&u.reinf&&!u.replaced&&!u.replacement);};
 P.reinfSpot=function(p,u,n,ag){
  const alt=this.reinfAlt&&this.reinfAlt[p];const f=this.live(1-p);
@@ -9,10 +9,10 @@ P.reinfSpot=function(p,u,n,ag){
   const pt=ag.deployPoint?ag.deployPoint(this,u,i):{x:this.rng.next()*this.W,y:this.rng.next()*this.H};
   const ms=G.formation(n,u.shape||u.r,pt.x,pt.y),t={models:ms};
   if(!ms.every(m=>this.inBoard([m])))continue;
-  if(f.some(e=>G.unitGap(t,e)<=3))continue; // no en combate (combat range 3")
+  if(f.some(e=>G.withinC(t,e)))continue; // no en combate (combat range estricto <3")
   if(this.overlapAny(u,ms)||this.unstableHit(ms))continue;
   if(alt){const c=alt.from();if(!c||!ms.every(m=>c.models.some(mm=>G.gap(m,mm)<=alt.r)))continue;}
-  else{if(!ms.every(m=>this.cfg.territory(p)({x:m.x,y:m.y})))continue;if(!ms.every(m=>edgeD(m)<=6))continue;}
+  else{const dt=this.cfg.distTo(1-p);if(!ms.every(m=>this.cfg.territory(p)({x:m.x,y:m.y})&&dt({x:m.x,y:m.y})>=Math.max(...G.ext(m))-1e-9))continue;if(!ms.every(m=>edgeFar(m)<=6+1e-9))continue;} // wholly en territorio propio y wholly a ≤6" del borde (Spearhead 7.0)
   return ms;}
  return null;};
 // Core 24.2: la unidad de reemplazo es NUEVA con la misma warscroll: recibe lo que warscroll, regimiento, rasgos y mejoras dan a las unidades al inicio de la batalla,
@@ -39,7 +39,7 @@ P.initReinforce=function(){
   const l=this.reinfCandidates(p);const old=ag.pickUnits?ag.pickUnits(this,p,l,1,'Call for Reinforcements')[0]:l[0];
   let n=old.n0;if(old.flags&&old.flags.talesOfHorror)n=Math.ceil(n/2);
   const ms=this.reinfSpot(p,old,n,ag);if(!ms)return;
-  const nu=makeUnit(old.def,p,{replacement:true});nu.general=false;nu.n0=old.n0;nu.models=ms;this.units.push(nu);old.replaced=true;nu.isReplacement=true;
+  const nu=makeUnit(old.def,p,{replacement:true});nu.general=false;nu.n0=old.n0;nu.models=ms;nu.placedTurn=this.round*10+this.turn;this.units.push(nu);old.replaced=true;nu.isReplacement=true;
   this.replayInstall(nu,old);
   this.say(`  J${p+1} pide refuerzos: ${old.name} (${n} modelos)`);this.emit('reinforced',{player:p,old,unit:nu});}});
 };

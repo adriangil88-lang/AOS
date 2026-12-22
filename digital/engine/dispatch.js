@@ -7,6 +7,14 @@ const {Game}=require('./game.js');const P=Game.prototype;
 const tk=g=>g.round*10+g.turn;
 function withDefaults(ag){const x=Object.create(ag);if(!ag.pickUnits)x.pickUnits=(g,o,l,n)=>l.slice(0,Math.max(1,n));if(!ag.pickTarget)x.pickTarget=(g,u,l)=>l[0];return x;}
 P.abilityLog=function(){return this._ab=this._ab||{battle:{},turn:{},phase:{}};};
+// Core 24.0 / FAQ 24.0: una unidad colocada en el campo fuera de la fase de despliegue no puede usar habilidades Move en la fase de movimiento de ese mismo turno.
+// Se detecta cualquier recolocación hecha por una habilidad que no sea un movimiento normal (translate/carga/pile-in marcan _mvT) y también la llegada desde reserva o la reposición de una unidad destruida.
+P.trackSetup=function(fn){
+ const t=this._tick=(this._tick||0)+1,snap=new Map(),pos=u=>(u.reserve||u.destroyed||!u.models.length)?null:this.centroid(u);
+ for(const u of this.units)snap.set(u,pos(u));
+ const r=fn();
+ for(const u of this.units){const now=pos(u);if(!now)continue;const was=snap.has(u)?snap.get(u):null;if(was===null||Math.hypot(now.x-was.x,now.y-was.y)>1e-4&&u._mvT!==t)u.placedTurn=this.round*10+this.turn;}
+ return r;};
 P.useAbilities=function(phase,tag){
  const L=this.abilityLog(),order=[this.active,1-this.active];if(this.useCommands&&tag!=='post')this.useCommands({phase},{});
  const phKey=this.round+'.'+this.turn+'.'+phase; // el límite por defecto es una vez por fase (antes y después de las cargas es la misma fase)
@@ -26,7 +34,7 @@ P.useAbilities=function(phase,tag){
    if(!a.trait&&ag.decide&&!ag.decide(this,a.name,{phase,owner:o}))continue;
    const before=this.snapshotKey?this.snapshotKey():null;
    if(!this.human(o)||a.trait)this.note('auto',{owner:o,name:a.name,trait:!!a.trait,text:(this.human(o)?'Se aplica automáticamente: ':`La IA (J${o+1}) usa `)+a.name});
-   a.run(ag);
+   this.trackSetup(()=>a.run(ag));
    L.phase[kop]=true;L.phase[kb+':'+phKey]=true;if(a.oncePerBattle||a.oncePerBattleArmy)L.battle[kb]=true;if(a.oncePerTurn||a.oncePerTurnArmy)L.turn[kt]=true;
    this.emit('abilityUsed',{owner:o,name:a.name,phase});this.say(`  ${'J'+(o+1)} usa ${a.name}`);
   }
@@ -43,7 +51,7 @@ P.useAbilities=function(phase,tag){
     if((ua.oncePerBattle||ua.oncePerBattleArmy)&&L.battle[ua.oncePerBattleArmy?kb:ku])continue;
     if(ag.decide&&!ag.decide(this,key.slice(i+1),{phase,owner:o,unit:u}))continue;
     if(!this.human(o))this.note('auto',{owner:o,name:key,text:`La IA (J${o+1}) usa ${key.slice(i+1)} con ${u.name}`});
-    ua.run(ag,u);
+    this.trackSetup(()=>ua.run(ag,u));
     L.phase[kuo]=true;L.phase[ku+':'+phKey]=true;if(ua.oncePerBattle)L.battle[ku]=true;if(ua.oncePerBattleArmy)L.battle[kb]=true;
     this.emit('abilityUsed',{owner:o,name:key,phase,unit:u});this.say(`  J${o+1} usa ${key}`);
    }

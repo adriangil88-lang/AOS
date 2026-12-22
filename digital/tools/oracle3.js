@@ -147,12 +147,13 @@ function modOracle(){
      // el escenario va en una partida nueva con la misma configuración del ejército para no ensuciar
      const L2=loadArmy(nn,i,i);const g2=L2.g;const rep=x=>x===unit||x===gen||x===sc.att||x===sc.tgt;
      const au=sc.att==='foe'?att:(sc.att===gen?L2.g.units.find(u=>u.general):L2.g.units.find(u=>u.name===(unit)));const tu=sc.tgt==='foe'?tgt:(sc.tgt===gen?L2.g.units.find(u=>u.general):L2.g.units.find(u=>u.name===(unit)));
-     if(!au||!tu)continue;au.models=[{x:15,y:8,r:au.r||.5}];tu.models=[{x:15,y:9.2,r:tu.r||.5}];au.owner=sc.att==='foe'?1:0;tu.owner=sc.tgt==='foe'?1:0;
+     if(!au||!tu)continue;au.models=[{x:15,y:8,r:au.r||.5}];tu.models=[{x:15,y:9.2,r:tu.r||.5}];au._probeSep=1;au.owner=sc.att==='foe'?1:0;tu.owner=sc.tgt==='foe'?1:0;
      if(sc.att==='foe'||sc.tgt==='foe'){g2.units.push(sc.att==='foe'?au:tu);}
      g2.round=1;g2.turn=1;if(cs.setup)cs.setup(tu,au);
      let w;if(sc.wname){w=(au.weapons||[]).find(x=>x.n===sc.wname||x.n.includes(sc.wname));if(!w){V('PASIVA-MOD',`${nn} ${a.n}: arma «${sc.wname}» no encontrada en ${au.name}`);continue;}}else {let md=sc.mode;if(sc.att!=='foe'&&md==='melee'&&!(au.weapons||[]).some(x=>x.k==='melee'))md='ranged';w=PROBE(md);}
      const mode=w.k;
      g2.round=1;g2.turn=1;
+     if(mode==='ranged')g2.inCombat=()=>false; // la sonda mide solo la secuencia de ataque: el atacante a distancia se considera fuera de combate (Core 16.0/20.0 se prueba en oracle5)
      let obs;try{obs=runProbe(g2,au,tu,mode,w,N);}catch(e){V('PASIVA-MOD',`${nn} ${a.n}: excepción ${e.message}`);continue;}
      const exp=expEnum(w,cs.mods,tu.sv>=7?7:tu.sv);cov.mod=(cov.mod||0)+1;const tol=5*obs.se+0.01*Math.max(1,exp)+0.02;
      if(Math.abs(obs.m-exp)>tol)V('PASIVA-MOD',`${nn} ${unit||'(ejército)'} ${a.n} [${cs.l}]: esperado ${exp.toFixed(3)} obs ${obs.m.toFixed(3)}±${obs.se.toFixed(3)}`);}}}}}
@@ -394,6 +395,7 @@ function commandEffectOracle2(){
  const W=(k,h,w,r)=>({n:'Sonda',k,rng:k==='ranged'?'30"':undefined,a:'4',h:h||'2+',w:w||'2+',r:r||'-2',d:'1',ab:''});
  const probe=(cmd,mode,setupWeapon,expMods,mul,ctxMake)=>{let t=0,t2=0;const sv='4+';const w0=setupWeapon;const exp=expEnum(w0,expMods,4)*(mul||1);
   const {g,me,foe}=mk({n:1,far:false,hp:100000});foe.owner=1;const a=foe,tg=me;a.models=[{x:15,y:5.2,r:.5}];tg.models=[{x:15,y:4,r:.5}];tg.sv=4;a.weapons=[w0];
+  if(mode==='ranged')g.inCombat=()=>false;
   CMD[cmd].run(g,0,g.agents[0],{tgt:tg,att:a,unit:tg});
   a.weapons=[w0];let s1=0,s2=0;for(let i=0;i<N;i++){const pool=g.attack(a,tg,mode,{});const x=g.applyDamage(tg,pool,a).dealt;s1+=x;s2+=x*x;}const mm=s1/N;const r={m:mm,se:Math.sqrt(Math.max(1e-9,s2/N-mm*mm)/N)};cov.cmdEff++;if(Math.abs(r.m-exp)>5*r.se+0.02*Math.max(1,exp)+0.01)V('COMMAND-EFECTO',`${cmd}: esperado ${exp.toFixed(3)} obs ${r.m.toFixed(3)}±${r.se.toFixed(3)}`);};
  probe('STEEL DEFENCE','melee',W('melee','3+','3+','-2'),{rSet:0});

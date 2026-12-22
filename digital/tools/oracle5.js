@@ -163,5 +163,15 @@ function mk(g,o,pos,n,kw,weapons,sv='4+',hp=2){const u=makeUnit({n:o.name||'U',m
   T('6.0-yaw-a',LOSm.segHits(d,0,0,P,Q,0)===true&&LOSm.segHits(d,0,0,[-3,1,-.7],[3,1,-.7],0)===false,'sin girar, el muro (+z local) está a +0,7: bloquea la línea a +0,7 y no a −0,7');
   T('6.0-yaw-b',LOSm.segHits(d,0,0,P,Q,Math.PI)===false&&LOSm.segHits(d,0,0,[-3,1,-.7],[3,1,-.7],Math.PI)===true,'girado 180° el muro pasa a −0,7');}
 }
+
+ // ---- auditoría frase a frase v126 ----
+ {const gg=bench();gg.units=[];gg.round=1;gg.turn=1;gg.active=0;
+  const mkS=(o,x,y,w)=>{const u=makeUnit({n:'S'+o,models:1,mv:5,hp:5,sv:'4+',ctl:1,kw:['INFANTRY'],weapons:w,abil:[]},o);u.models=[{x,y,r:.63}];return u;};
+  const A=mkS(0,10,5,[{n:'Bow',k:'ranged',a:2,h:'3+',w:'3+',r:'12',d:1,rend:0,ab:''},{n:'Axe',k:'melee',a:2,h:'3+',w:'3+',r:'1',d:1,rend:0,ab:''}]);const B=mkS(1,10,6.3,[]);gg.units.push(A,B);
+  T('16.0-sic',gg.profileWeapons(A,'ranged').length===0,'en combate sin Shoot in Combat ninguna arma a distancia puede disparar');
+  A.weapons[0].ab='Shoot in Combat';T('16.0-sic2',gg.profileWeapons(A,'ranged').length>0,'con Shoot in Combat sí dispara en combate');
+  const C=G=>require(E+'/geom.js').closestPts({x:0,y:0,r:1},{x:5,y:0,r:1});const cp=C();T('TERR-closest',Math.abs(cp[0].x-1)<1e-6&&Math.abs(cp[1].x-4)<1e-6,'línea de visibilidad: del punto más cercano de la peana al más cercano de la otra');
+  const D=mkS(0,10,10,[]);const E2=mkS(1,10.5,10,[]);D.models[0].r=.63;gg.units.push(D,E2);T('15.0-path',gg.pathBlocked(D,1,0,()=>undefined)===true,'un modelo no atraviesa a otro modelo sin FLY');
+  const H=makeUnit({n:'H',models:1,mv:5,hp:5,sv:'4+',ctl:1,kw:['INFANTRY'],weapons:[],abil:[]},0);H.mv=5;H.fx=[];T('27.0-min1',gg.maxMove(H)>=1,'una característica no baja de 1');}
 const g0=bench(11);
 console.log(`oracle5: ok=${ok} viol=${viol.length}`);for(const v of viol)console.log('  '+v);

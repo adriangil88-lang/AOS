@@ -85,7 +85,7 @@ P.useCommands=function(win,ctx){
    if(this.hand[p].includes(card))this.hand[p].splice(this.hand[p].indexOf(card),1);else this.aside[p].splice(this.aside[p].indexOf(card),1);this.discard[p].push(card);
    if(!this.human(p))this.note('auto',{owner:p,name:cn,text:`La IA (J${p+1}) usa el command ${cn} (carta ${card})`});
    this.say(`  J${p+1} usa el command ${cn} (carta ${card})`);this.emit('commandUsed',{player:p,command:cn,card});
-   c.run(this,p,ag,ctx||{});
+   this.trackSetup(()=>c.run(this,p,ag,ctx||{}));
   }
  }
 };

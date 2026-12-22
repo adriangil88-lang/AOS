@@ -14,11 +14,11 @@ P.cover=function(att,tgt,mode,am){
  if(tgt.kw.includes('FLY')||tgt.chargedTurn===this.round*10+this.turn)return false;
  if(this.isCoA&&this.isCoA()&&tgt.models.length&&this.objectives.some(o=>this.fortified(o)&&tgt.models.every(m=>G.objGapM(o,m)<=0)))return true; // fortified objective: la unidad está en Cover
  for(const T of TF){
-  const on=tgt.models.every(m=>m.x>=T.x0-G.ext(m)[0]&&m.x<=T.x1+G.ext(m)[0]&&m.y>=T.y0-G.ext(m)[1]&&m.y<=T.y1+G.ext(m)[1]);
+  const on=tgt.models.every(m=>m.x-G.ext(m)[0]>=T.x0-1e-9&&m.x+G.ext(m)[0]<=T.x1+1e-9&&m.y-G.ext(m)[1]>=T.y0-1e-9&&m.y+G.ext(m)[1]<=T.y1+1e-9); // «wholly on»: toda la peana de todos los modelos sobre el elemento
   if(on)return true;}
  const A=am?[am]:att.models;
  for(const a of A){let b=null,bg=1e9;for(const t of tgt.models){const d=G.gap(a,t);if(d<bg){bg=d;b=t;}}
-  if(b&&TF.some(T=>G.segHitsRect(a,b,T)))return true;}
+  if(b){const w=G.closestPts(a,b);if(TF.some(T=>G.segHitsRect(w[0],w[1],T)))return true;}}
  return false;};
 function rectOk(g,p,R,others){
  if(R.y0<=3||R.y1>=g.H-3)return false; // >3" de ambos bordes largos

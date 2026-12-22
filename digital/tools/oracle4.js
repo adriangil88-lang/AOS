@@ -44,7 +44,7 @@ function weaponBlock(){
     const g=bench(SEED*131+cov.cases);g.units=[];g.round=1;g.turn=1;g.active=0;g.phase=w.k==='ranged'?'shooting':'combat';
     const wc={...w};let A=makeUnit({n:'ATT',models:n,mv:5,hp:5,sv:'4+',ctl:1,kw:['INFANTRY'],weapons:[wc],abil:[]},0);
     A.models=Array.from({length:n},(_,i)=>({x:10+0.01*i,y:5,r:.63}));
-    const B=makeUnit({n:'DEF',models:1,mv:5,hp:9999,sv:dfn.sv+'+',ctl:1,kw:dfn.kw,weapons:[],abil:[]},1);B.models=[{x:10,y:6.3,r:.63}];
+    const B=makeUnit({n:'DEF',models:1,mv:5,hp:9999,sv:dfn.sv+'+',ctl:1,kw:dfn.kw,weapons:[],abil:[]},1);B.models=[{x:10,y:w.k==='ranged'?12:6.3,r:.63}]; // Core 16.0/20.0: un ataque de disparo exige que el atacante no esté en combate (salvo Shoot in Combat)
     g.units.push(A,B);if(ch)A.chargedTurn=g.round*10+g.turn;if(tch)B.chargedTurn=g.round*10+g.turn;
     const special=(w.w==='-'||w.h==='see');let exp;
     if(special){ // armas fuera de la secuencia (texto de la habilidad pasiva): se carga el manual del ejército para que aplique su efecto

@@ -33,6 +33,8 @@ const overlap=(a,b)=>{const d=dist(a,b);if(!isOval(a)&&!isOval(b))return d<a.r+b
 // distancia de un punto a la peana (0 si está dentro)
 const ptGap=(m,x,y)=>isOval(m)?convexDist(m,{x,y,r:0}):Math.max(0,Math.hypot(m.x-x,m.y-y)-m.r);
 // semiextensiones horizontales y verticales (para los bordes del tablero)
+// puntos más cercanos de dos peanas (punto fijo: cada extremo es el punto de su forma más alejado hacia la otra; exacto en círculos y convergente en óvalos)
+function closestPts(a,b){let pa={x:a.x,y:a.y},pb={x:b.x,y:b.y};for(let it=0;it<8;it++){let dx=pb.x-pa.x,dy=pb.y-pa.y;if(Math.abs(dx)+Math.abs(dy)<1e-12){dx=b.x-a.x;dy=b.y-a.y;if(Math.abs(dx)+Math.abs(dy)<1e-12){dx=1;dy=0;}}const p=sup(a,dx,dy),q=sup(b,-dx,-dy);const np={x:p[0],y:p[1]},nq={x:q[0],y:q[1]};if(Math.hypot(np.x-pa.x,np.y-pa.y)<1e-9&&Math.hypot(nq.x-pb.x,nq.y-pb.y)<1e-9)break;pa=np;pb=nq;}return [pa,pb];}
 function ext(m){if(!isOval(m))return [m.r,m.r];const c=Math.cos(m.th||0),s=Math.sin(m.th||0);return [Math.hypot(m.bx*c,m.bz*s),Math.hypot(m.bx*s,m.bz*c)];}
 // copia de un modelo desplazado (conserva forma y orientación)
 const mv=(m,x,y,th)=>{const o={x,y,r:m.r};if(m.bx!==undefined){o.bx=m.bx;o.bz=m.bz;}if(th!==undefined||m.th!==undefined)o.th=th!==undefined?th:m.th;return o;};
@@ -113,4 +115,4 @@ function sweepHit(f,m,em){
  for(let k=0;k<=n;k++){const t=k/n;if(overlap({...m,x:f.x+(m.x-f.x)*t,y:f.y+(m.y-f.y)*t,th:(f.th||0)+dth*t},em))return true;}return false;}
 // distancia del punto (px,py) al punto MÁS LEJANO de la peana (para «wholly within X" de un punto»)
 function farDist(m,px,py){if(!isOval(m))return Math.hypot(m.x-px,m.y-py)+m.r;let dx=m.x-px,dy=m.y-py,best=0;for(let i=0;i<6;i++){const q=sup(m,dx,dy);const d=Math.hypot(q[0]-px,q[1]-py);if(d>best)best=d;dx=q[0]-px;dy=q[1]-py;}return best;}
-module.exports={sweepHit,farDist,rectGapM,isOval,sup,convexDist,overlap,ptGap,ext,mv,objGapM,withinC,dist,gap,unitGap,within,modelWithinPoint,segHitsRect,coherent,formation,objDist,objCorners,objOutline,rectObjDist};
+module.exports={closestPts,sweepHit,farDist,rectGapM,isOval,sup,convexDist,overlap,ptGap,ext,mv,objGapM,withinC,dist,gap,unitGap,within,modelWithinPoint,segHitsRect,coherent,formation,objDist,objCorners,objOutline,rectObjDist};
