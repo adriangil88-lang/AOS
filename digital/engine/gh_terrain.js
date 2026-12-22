@@ -14,8 +14,17 @@ function pieces(plan){const o=OR[plan];const out=[];
  return out;}
 P.ghSetupTerrain=function(){this.terrain=pieces(this.cfg.gh);this.say(`  Terreno GH ${this.cfg.gh}: ${this.terrain.length} piezas del mod`);};
 // control de un elemento de terreno (Core 32.3): puntuación de control de las unidades con algún modelo a ≤3"; cada unidad disputa 1 elemento (el más cercano)
-P.ghTerrainCtl=function(T){const s=[0,0];for(const u of this.live()){let best=null,bd=1e9;for(const F of this.terrain){const d=Math.min(...u.models.map(m=>Math.hypot(Math.max(F.x0-m.x,0,m.x-F.x1),Math.max(F.y0-m.y,0,m.y-F.y1))-m.r));if(d<bd){bd=d;best=F;}}
-  if(best===T&&bd<=3)s[u.owner]+=Math.max(1,this.ctlOf(u));}
+P.ghTerrainCtl=function(T){const s=[0,0];const tk=this.round*10+this.turn;this._tpick=this._tpick&&this._tpick.tk===tk?this._tpick:{tk,m:new Map()};
+ for(const u of this.live()){const ds=this.terrain.map(F=>Math.min(...u.models.map(m=>Math.hypot(Math.max(F.x0-m.x,0,m.x-F.x1),Math.max(F.y0-m.y,0,m.y-F.y1))-m.r)));
+  const near=this.terrain.filter((F,i)=>ds[i]<=3);if(!near.length)continue;let best=near[0];
+  if(near.length>1){ // Core 32.3: cada unidad disputa 1 elemento de terreno → lo elige su jugador (el motor ya no decide por él)
+   const key=u.id+'|'+near.map(F=>this.terrain.indexOf(F)).join(',');let pk=this._tpick.m.get(key);
+   if(!pk){const ag=this.agents[u.owner];const names=near.map((F,i)=>(F.kind||'Terreno')+' #'+(this.terrain.indexOf(F)+1)+' ('+F.cx.toFixed(0)+','+F.cy.toFixed(0)+')');
+    const r=ag&&ag.choose?ag.choose(this,'Elemento de terreno que disputa '+u.name+' para el control',names,{u}):null;const ix=names.indexOf(r);
+    if(ix>=0)pk=near[ix];else{let bd=1e9;for(const F of near){const d=ds[this.terrain.indexOf(F)];if(d<bd){bd=d;pk=F;}}}
+    this._tpick.m.set(key,pk);}
+   best=pk;}
+  if(best===T)s[u.owner]+=Math.max(1,this.ctlOf(u));}
  return s[0]>s[1]?0:s[1]>s[0]?1:-1;};
 P.ghTerrainCtlCount=function(p,inEnemyOnly){return this.terrain.filter(T=>!T.faction&&this.ghTerrainCtl(T)===p&&(!inEnemyOnly||this.cfg.territory(1-p)({x:T.cx,y:T.cy}))).length;};
 module.exports={pieces};

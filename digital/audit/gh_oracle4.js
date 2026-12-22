@@ -8,7 +8,7 @@ const {run,files}=require('../engine/sim_test.js');const {Game}=require('../engi
 const MAPS=require('../engine/gh_maps.json').plans;const MUL=+process.argv[2]||1;const P=Game.prototype;
 const LIMITS=[
  'Cover: solo bases redondas; el rectángulo del terreno se trata como caja 2D sin altura (la altura/volumen real del modelo 3D no se contrasta); "behind" se evalúa con la segunda interpretación de la FAQ de abril 2026 (línea recta entre los puntos más cercanos de las peanas sin cruzar el terreno), no con línea de visión 3D.',
- 'Elección del jugador al disputar terreno: Core 32.3 dice que cada unidad disputa 1 elemento de terreno; el motor asigna automáticamente el MÁS CERCANO (no pregunta). Este oráculo lo recalcula igual, así que NO detecta que debería ser decisión del jugador cuando una unidad está a ≤3" de dos elementos; esos casos se cuentan aparte (TERR-AMBIGUO).',
+ 'Elección del jugador al disputar terreno (Core 32.3, 1 elemento por unidad): el motor ahora PREGUNTA (popup/IA) cuando una unidad está a ≤3" de varios; el oráculo fuerza la elección "último elemento" y recalcula; no verifica que el popup de un humano llegue a la UI (sí que la decisión existe). Sin decisión del agente cae al más cercano. Casos ambiguos contados en TERR-AMBIGUO.',
  'Tácticas 3A/3C/5C/6C/1B/1C: fuzz con estados aleatorios sin terreno bloqueando y con visibilidad abierta (AOS_NO_MODEL_LOS) porque "en combate" exige visibilidad 3D; 6A y 6B(visibilidad real) no se prueban aquí.',
  'Las evaluaciones esperadas salen del texto OCR de las cartas (battle_tactics_GH2026-27.md); si el OCR o wahapedia difieren del impreso, el oráculo hereda el error.',
  'La prueba de mutación usa ~10 mutantes manuales; no es cobertura exhaustiva de mutaciones.',
@@ -46,11 +46,12 @@ function T_cover(g){let n=0;const att=g.units.find(x=>x.owner===0&&!x.reserve),t
  g.terrain=[];return n;}
 // C3. control de terreno (Core 32.3) vs recálculo independiente
 function T_terrCtl(g){let n=0,amb=0;const mk=()=>{g.terrain=[];const k=ri(2,4);for(let i=0;i<k;i++){const x0=4+rnd()*45,y0=4+rnd()*30,w=2+rnd()*5,h=2+rnd()*4;g.terrain.push({x0,y0,x1:x0+w,y1:y0+h,cx:x0+w/2,cy:y0+h/2,kind:'Obstacle'});}};
- for(let it=0;it<500*MUL;it++){mk();placeAll(g);const L=g.live();const near=new Map();const sc=g.terrain.map(()=>[0,0]);
+ const ag0=g.agents.map(a=>a.choose);g.agents.forEach(a=>{a.choose=(gm,name,list)=>/terreno/.test(name)?list[list.length-1]:(ag0[0]?list[0]:list[0]);});
+ for(let it=0;it<500*MUL;it++){mk();g._tpick=null;placeAll(g);const L=g.live();const near=new Map();const sc=g.terrain.map(()=>[0,0]);
   for(const u of L){const ds=g.terrain.map(T=>Math.min(...u.models.map(m=>rectGap(m,T))));const within=ds.map((d,i)=>d<=3?i:-1).filter(i=>i>=0);if(within.length>1)amb++;
-   const best=ds.indexOf(Math.min(...ds));if(ds[best]<=3)sc[best][u.owner]+=Math.max(1,u.ctl||0);}
+   let best=-1;ds.forEach((d,i)=>{if(d<=3)best=i;});if(best>=0)sc[best][u.owner]+=Math.max(1,u.ctl||0);} // el jugador elige: aquí siempre el último elemento a ≤3"
   g.terrain.forEach((T,i)=>{const exp=sc[i][0]>sc[i][1]?0:sc[i][1]>sc[i][0]?1:-1;hit('C3');const got=g.ghTerrainCtl(T);if(got!==exp){n++;bad('C3',`terreno ${i}: motor ${got}, esperado ${exp} (${sc[i]})`);}});}
- CHK['TERR-AMBIGUO']=amb;g.terrain=[];return n;}
+ CHK['TERR-AMBIGUO']=amb;g.agents.forEach((a,i)=>{a.choose=ag0[i];});g.terrain=[];return n;}
 // C4. tácticas sin cubrir (3A,3C,5C,6C,1B,1C) con evaluadores independientes
 function T_tactics(g,plan){let n=0;const M=MAPS[plan],att=g.cfg.attacker;
  const T0=(p,x,y)=>M.territory[Math.max(0,Math.min(3,Math.floor(y/11)))][Math.max(0,Math.min(3,Math.floor(x/15)))]===(p===att?'A':'D');
