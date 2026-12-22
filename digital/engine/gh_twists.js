@@ -81,3 +81,32 @@ P.ghEndTurn=function(p){const g=this.gh;if(g.plan!==9)return;this._usedBack=this
  if(el.length&&yesno(this,p,'Back to Base Camp: ¿usar? (quita la nugget; puntúa 3 PV)')){const u=el.length===1?el[0]:ask(this,p,'Back to Base Camp: unidad',el);
   announce(this,p,'Back to Base Camp',[['Unidad',u.name],['Efecto','se quita su emberstone nugget']]);u.tokens.nugget=0;this._usedBack[p]=true;this.say(`  Back to Base Camp J${p+1}: ${u.name}`);}};
 module.exports={};
+// ---------- planes con terreno ----------
+const near=(u,T,d)=>u.models.some(m=>Math.hypot(Math.max(T.x0-m.x,0,m.x-T.x1),Math.max(T.y0-m.y,0,m.y-T.y1))-m.r<=d+1e-9);
+const wholly=(u,T,d)=>u.models.every(m=>Math.hypot(Math.max(T.x0-m.x,0,m.x-T.x1),Math.max(T.y0-m.y,0,m.y-T.y1))+m.r<=d+1e-9||(m.x>=T.x0&&m.x<=T.x1&&m.y>=T.y0&&m.y<=T.y1));
+const feats=g=>g.terrain.filter(T=>!T.faction&&!T.pop?true:!T.faction);
+P.ghTerrainStartRound=function(){const g=this.gh,pl=g.plan,ud=underdog(this);
+ if(pl===1){for(const u of this.units)if(!u._gw){u._gw=1;const p=u.owner;this.addFx(u,{k:'rend',v:1,until:'battle',cond:(ctx)=>ctx.mode==='melee'&&ctx.att===u&&ctx.tgt&&ctx.tgt.chargedTurn===this.round*10+this.turn&&this.ghGateway(p)&&this.objectives.some(o=>o.ctrl===p&&u.models.some(m=>G.objGapM(o,m)<=0))});}}
+ if(pl===4&&ud>=0){const p=ud,fs=feats(this).filter(T=>!T.pop||true);if(fs.length>=2&&yesno(this,p,'Shifting Passages: ¿usar?')){
+   const a=ask(this,p,'Shifting Passages: primer terreno',fs.map(T=>T.kind+' ('+T.cx.toFixed(0)+','+T.cy.toFixed(0)+')'));const A=fs.find(T=>T.kind+' ('+T.cx.toFixed(0)+','+T.cy.toFixed(0)+')'===a)||fs[0];
+   const rest=fs.filter(T=>T!==A);const b=ask(this,p,'Shifting Passages: segundo terreno',rest.map(T=>T.kind+' ('+T.cx.toFixed(0)+','+T.cy.toFixed(0)+')'));const B=rest.find(T=>T.kind+' ('+T.cx.toFixed(0)+','+T.cy.toFixed(0)+')'===b)||rest[0];
+   for(const T of this.terrain)T.passage=false;A.passage=true;B.passage=true;announce(this,p,'Shifting Passages',[['Pasajes ocultos en',a+' y '+b]]);this.say(`  Shifting Passages: ${a} / ${b}`);}}
+ if(pl===7&&ud>=0){const p=ud;const fs=feats(this),fl=fs.filter(T=>T.flaming);
+   const cand=fl.length?fs.filter(T=>!T.flaming&&fl.some(F=>Math.hypot(T.cx-F.cx,T.cy-F.cy)<=12+Math.max(T.x1-T.x0,T.y1-T.y0)/2+Math.max(F.x1-F.x0,F.y1-F.y0)/2)):fs;
+   if(cand.length){announce(this,p,'Spreading Warpfire (obligatorio)',[['Candidatos',cand.length+' terrenos'],['Efecto','el elegido arde el resto de la batalla; D3 mortales a cada unidad a ≤6" de cualquier terreno en llamas']]);
+    const nm=T=>T.kind+' ('+T.cx.toFixed(0)+','+T.cy.toFixed(0)+')';const c=ask(this,p,'Spreading Warpfire: terreno que arde',cand.map(nm));const T=cand.find(x=>nm(x)===c)||cand[0];T.flaming=true;
+    const fl2=fs.filter(x=>x.flaming);for(const u of this.live().slice()){if(fl2.some(F=>near(u,F,6)))this.mortal(u,d3(this),null);}this.say(`  Spreading Warpfire: arde ${c}`);}}};
+// Secure the Gateway: controla el Place of Power wholly en territorio propio (el único PoP de ese tipo en su lado)
+P.ghGateway=function(p){return this.terrain.some(T=>T.pop&&[[T.x0,T.y0],[T.x1,T.y0],[T.x0,T.y1],[T.x1,T.y1]].every(([x,y])=>this.cfg.territory(p)({x,y}))&&this.ghTerrainCtl(T)===p);};
+// P4 Navigate the Tunnels (Once Per Turn (Army), Your Movement Phase)
+P.ghMovement=function(p){const g=this.gh;if(g.plan!==4)return;const tok=this.terrain.filter(T=>T.passage);if(tok.length<2)return;
+ const el=this.live(p).filter(u=>tok.some(T=>wholly(u,T,6))&&!this.inCombat(u)||tok.some(T=>wholly(u,T,6)));if(!el.length)return;
+ if(!yesno(this,p,'Navigate the Tunnels: ¿usar?'))return;const u=el.length===1?el[0]:(this.agents[p].pickUnits?this.agents[p].pickUnits(this,p,el,1,'Navigate the Tunnels')[0]:ask(this,p,'Navigate the Tunnels: unidad',el));
+ const from=tok.find(T=>wholly(u,T,6));const dests=tok.filter(T=>T!==from);if(!dests.length)return;
+ const nm=T=>T.kind+' ('+T.cx.toFixed(0)+','+T.cy.toFixed(0)+')';const c=ask(this,p,'Navigate the Tunnels: terreno de destino',dests.map(nm));const D=dests.find(T=>nm(T)===c)||dests[0];
+ const c0=this.centroid(u),orig=u.models.map(m=>({...m}));let done=false;
+ announce(this,p,'Navigate the Tunnels',[['Unidad',u.name],['Destino',c],['Condición','wholly a ≤6" del terreno y a >9" de enemigos']]);
+ for(let i=0;i<400&&!done;i++){const ang=this.rng.next()*Math.PI*2,rr=this.rng.next()*8;const tx=D.cx+Math.cos(ang)*(Math.max(D.x1-D.x0,D.y1-D.y0)/2+rr),ty=D.cy+Math.sin(ang)*(Math.max(D.x1-D.x0,D.y1-D.y0)/2+rr);
+  const nm2=orig.map(m=>({...m,x:m.x+tx-c0.x,y:m.y+ty-c0.y}));u.models=nm2;
+  if(this.inBoard(nm2)&&!this.overlapAny(u,nm2)&&wholly(u,D,6)&&this.live(1-p).every(e=>G.unitGap(u,e)>9)&&!this.terrain.some(T=>T.large&&T!==D&&nm2.some(m=>m.x>T.x0&&m.x<T.x1&&m.y>T.y0&&m.y<T.y1)))done=true;}
+ if(!done)u.models=orig;else{u._mvT=this._tick;this.say(`  Navigate the Tunnels J${p+1}: ${u.name} → ${c}`);}};

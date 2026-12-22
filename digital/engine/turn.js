@@ -193,7 +193,7 @@ P.runTurn=function(p){
  for(const u of this.units)u.fx=u.fx.filter(f=>!(f.until==='nextturn'&&f.src===p));
  this.say(`— Turno de J${p+1} (ronda ${this.round}) —`);this.emit('startTurn',{player:p});if(this.cfg.gh)for(const o of this.objectives)o._startCtrl=o.ctrl;if(this.cfg.gh){this.ghActivate(p);this.ghActivate(1-p);}
  this.phase='hero';if(this.hooks.phase)this.hooks.phase(this,'hero');this.useAbilities('hero');if(this.cfg.gh)this.ghHero(p);
- this.phase='movement';this.useAbilities('movement');
+ this.phase='movement';this.useAbilities('movement');if(this.cfg.gh)this.ghMovement(p);
  for(const u of this.live(p).slice()){if(u.destroyed)continue;const a=ag.moveOrder?ag.moveOrder(this,u):{kind:'normal',dest:this.centroid(u)};if(a.kind!=='none')this.doMove(u,a.kind,a.dest);}
  this.expire('phase');this.phase='shooting';this.useAbilities('shooting');
  for(const u of this.live(p).slice()){if(u.destroyed)continue;const ts=this.shootTargets(u);if(!ts.length)continue;const t=ag.shootTarget?ag.shootTarget(this,u,ts):ts[0];if(t)this.doShoot(u,t);}
@@ -219,7 +219,7 @@ P.runBattle=function(){
    // Seizing the initiative: quien fue segundo en la ronda anterior y gana la tirada y elige ir primero no roba cartas, salvo que sea el underdog con diferencia de VP >= 5
    this.noDraw=[false,false];if(w!==prevFirst&&this.firstPlayer===w){const ud=this.vp[0]===this.vp[1]?-1:(this.vp[0]<this.vp[1]?0:1);this.noDraw[w]=!(ud===w&&Math.abs(this.vp[0]-this.vp[1])>=5);}}
   this.underdog=this.vp[0]===this.vp[1]?null:(this.vp[0]<this.vp[1]?0:1);this.active=this.firstPlayer;
-  this.emit('startRound',{round:this.round});if(this.cfg.gh){this.ghStartRound();this.ghTwistStartRound();}
+  this.emit('startRound',{round:this.round});if(this.cfg.gh){this.ghStartRound();this.ghTwistStartRound();this.ghTerrainStartRound();}
   for(const p of [this.firstPlayer,1-this.firstPlayer])this.runTurn(p); // Core 33.0: la batalla dura todas las rondas del battleplan (el superviviente sigue puntuando)
   this.emit('endRound',{round:this.round});if(this.cfg.gh)this.ghEndRound();if(this.hooks.endRound)this.hooks.endRound(this);this.expire('round');
  }

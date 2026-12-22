@@ -10,7 +10,7 @@ P.objNames=function(o){return Math.abs(o.x-15)<0.5&&Math.abs(o.y-11)<0.5?'Dracot
 P.cover=function(att,tgt,mode,am){
  // Cover: objetivo wholly sobre el terreno, o "behind" (FAQ abril 2026, Fire and Jade: si es imposible trazar una línea recta desde el punto más cercano de la peana del modelo atacante
  // al punto más cercano de un modelo de la unidad objetivo sin pasar por encima de un terreno). Se evalúa por modelo atacante (am) y contra su modelo objetivo más cercano.
- const TF=[...(this.terrain||[]),...(this.extraTF||[]),...(this.icons||[])];if(!TF.length)return false;
+ const TF=[...(this.terrain||[]).filter(T=>!T.noCover),...(this.extraTF||[]),...(this.icons||[])];if(!TF.length)return false;
  if(tgt.kw.includes('FLY')||tgt.chargedTurn===this.round*10+this.turn)return false;
  if(this.isCoA&&this.isCoA()&&tgt.models.length&&this.objectives.some(o=>this.fortified(o)&&tgt.models.every(m=>G.objGapM(o,m)<=0)))return true; // fortified objective: la unidad está en Cover
  for(const T of TF){
@@ -32,6 +32,7 @@ function rectOk(g,p,R,others){
 // defender coloca 1 grande y 1 pequeño, luego el atacante igual. ag.terrainPoint(g,p,kind,i) opcional (autoaprendizaje).
 P._rectOk=rectOk;
 P.setupTerrain=function(defender){
+ if(this.cfg.gh){this.ghSetupTerrain();return;}
  if(this.isCoA&&this.isCoA()){this._setupTerrainCoA(defender);this.setupStartRelics();return;}
  for(let tr=0;tr<800;tr++){this._tfree=tr>=10;this._setupTerrain(defender);if(this.terrain.length===4)return;}
 };

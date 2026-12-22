@@ -55,7 +55,7 @@ P.ghSetup=function(plan,att){const cfg=this.cfg;cfg.gh=plan;const cls=p=>p===cfg
  cfg.map={objectives:makeObjectives(plan)};this.objectives=cfg.map.objectives.map(o=>({...o}));
  this.gh={plan,fury:[0,0],rage:[0,0],attacker:cfg.attacker};};
 P.ghScore=function(){this.updateControl();const g=this.gh,p=this.active;const start=o=>o._startCtrl;
- const r=scorePlan(g.plan,{plan:g.plan,p,round:this.round,objs:this.objectives,ctrl:o=>o.ctrl,start,stable:o=>o.stable!==false,coveted:this.ghCoveted?this.ghCoveted():null,primary:this.ghPrimary?this.ghPrimary():null,usedBack:this._usedBack&&this._usedBack[p]});
+ const r=scorePlan(g.plan,{plan:g.plan,p,round:this.round,objs:this.objectives,ctrl:o=>o.ctrl,start,stable:o=>o.stable!==false,coveted:this.ghCoveted?this.ghCoveted():null,primary:this.ghPrimary?this.ghPrimary():null,usedBack:this._usedBack&&this._usedBack[p],terrainInEnemy:q=>this.ghTerrainCtlCount(q,true),terrainCtl:q=>this.ghTerrainCtlCount(q,false)});
  this._vpParts={obj:r.vp,twist:0,tact:0,gh:r.parts};this.vp[p]+=r.vp;this.say(`  VP J${p+1} (GH ${g.plan}): +${r.vp} ${JSON.stringify(r.parts)} → ${this.vp.join('-')}`);return r.vp;};
 
 // ---------- temporada 2026-27 en la partida ----------
@@ -67,7 +67,7 @@ P.ghStartRound=function(){const g=this.gh;simmering(g);if(g.plan===8&&!g.instabi
  this.note('table2',{title:'Simmering Rage: dados de rabia = nivel de furia',rows:[['J1',g.rage[0]+' dados (furia '+g.fury[0]+')'],['J2',g.rage[1]+' dados (furia '+g.fury[1]+')']]},[0,1]);
 };
 P.ghEndRound=function(){endRound(this.gh);};
-require('./gh_twists.js');
+require('./gh_terrain.js');require('./gh_twists.js');
 
 // ----- Fight Through the Pain (pasiva): antes de asignar daño a una unidad propia -----
 P.ghFightThroughPain=function(tgt,pool){const g=this.gh,p=tgt.owner;if(!g||g.rage[p]<=0||g.fury[p]<=0||pool<=0||tgt.destroyed)return 0;
@@ -94,7 +94,7 @@ P.ghEruption=function(u,t,tgs){const g=this.gh,p=u.owner;if(!g||g.rage[p]<=0||u.
  for(let i=0;i<one;i++){const dm=d3(this);u._noFTP=true;u.fx.push({k:'noWard',flag:true,until:'_eruption'});try{this.mortal(u,dm,u);}finally{u.fx=u.fx.filter(f=>f.until!=='_eruption');u._noFTP=false;}}
  this.say(`  Eruption of Fury (${u.name}): ${n} dados, hits ${rolls.join(',')}; 6s=${six} 1s=${one}; furia J${2-p}=${st.fury[1-p]}`);};
 // ----- Activate Place of Power (Once Per Turn (Army), Start of Any Turn) -----
-P.ghPlaces=function(){const L=TERR[this.gh.plan]||[];return L.filter(t=>t[0]==='Place of Power').map(t=>({x:t[1]+30,y:t[2]+22}));};
+P.ghPlaces=function(){return (this.terrain||[]).filter(T=>T.pop).map(T=>({x:T.cx,y:T.cy}));};
 P.ghActivate=function(p){const g=this.gh;g.used=g.used||{};const k=this.round*10+this.turn;if(g.used[k+':'+p])return;const pl=this.ghPlaces();if(!pl.length)return;
  const G=require('./geom.js');const heroes=this.live(p).filter(u=>u.kw.includes('HERO')&&u.models.some(m=>pl.some(q=>Math.hypot(m.x-q.x,m.y-q.y)-m.r<=3)));if(!heroes.length)return;
  const ag=this.agents[p];this.note('table2',{title:'Activate Place of Power',rows:[['Héroes a ≤3" de un Place of Power',heroes.map(h=>h.name).join(', ')],['1','D3 mortales al HÉROE'],['2+','Ignite Fury / Channel Wrath / Dizzying Rage']]},[p]);
