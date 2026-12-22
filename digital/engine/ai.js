@@ -38,7 +38,7 @@ function ctxF(g,me,extra){const vd=g.vp[me]-g.vp[1-me];return [1,g.round/4,clamp
 function hash(s){let h=0;for(const ch of String(s))h=(h*31+ch.charCodeAt(0))>>>0;return h;}
 function itemF(g,me,it){
  if(it&&it.models)return unitF(g,me,it);
- if(it&&typeof it.x==='number'){const d=Math.hypot(it.x-G.BOARD.W/2,it.y-G.BOARD.H/2)*(30/G.BOARD.W);return [1,clamp(d/20),it.ctrl===me?1:it.ctrl===null?0:-1,clamp(it.x/G.BOARD.W),clamp(it.y/G.BOARD.H),0,0,0,0,0];}
+ if(it&&typeof it.x==='number'){const d=Math.hypot(it.x-G.BOARD.W/2,it.y-G.BOARD.H/2)*(30/G.BOARD.W);return [1,clamp(d/20),it.ctrl===me?1:it.ctrl===null?0:-1,clamp(it.x/G.BOARD.W),clamp(it.y/G.BOARD.H),it.stable===false?-1:it.stable?1:0,(g.gh&&((g.gh.plan===5&&it.type===g.gh.coveted)||(g.gh.plan===12&&it===g.gh.primary)))?1:0,0,0,0];}
  if(typeof it==='string'){const f=Z();f[0]=1;f[1+(hash(it)%8)]=1;return f;}
  return Z();}
 // ---- agente ----
