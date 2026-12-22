@@ -219,7 +219,7 @@ P.runBattle=function(){
    // Seizing the initiative: quien fue segundo en la ronda anterior y gana la tirada y elige ir primero no roba cartas, salvo que sea el underdog con diferencia de VP >= 5
    this.noDraw=[false,false];if(w!==prevFirst&&this.firstPlayer===w){const ud=this.vp[0]===this.vp[1]?-1:(this.vp[0]<this.vp[1]?0:1);this.noDraw[w]=!(ud===w&&Math.abs(this.vp[0]-this.vp[1])>=5);}}
   this.underdog=this.vp[0]===this.vp[1]?null:(this.vp[0]<this.vp[1]?0:1);this.active=this.firstPlayer;
-  this.emit('startRound',{round:this.round});if(this.cfg.gh)this.ghStartRound();this.ghTwistStartRound();
+  this.emit('startRound',{round:this.round});if(this.cfg.gh){this.ghStartRound();this.ghTwistStartRound();}
   for(const p of [this.firstPlayer,1-this.firstPlayer])this.runTurn(p); // Core 33.0: la batalla dura todas las rondas del battleplan (el superviviente sigue puntuando)
   this.emit('endRound',{round:this.round});if(this.cfg.gh)this.ghEndRound();if(this.hooks.endRound)this.hooks.endRound(this);this.expire('round');
  }
