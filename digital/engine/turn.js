@@ -48,7 +48,7 @@ P._translate=function(u,dest,maxD,rule,face){
 // excepción de habilidades que permiten atravesar enemigos (flyMove con blockers: p. ej. Riders of Ruin).
 P.pathBlocked=function(u,ex,ey,TH){
  const bl=new Set(),fr=new Set();
- for(const o of this.units){if(o===u||o.destroyed||o.reserve)continue;for(const b of o.models)for(const m of u.models){const t=Math.max(0,Math.min(1,((b.x-m.x)*ex+(b.y-m.y)*ey)/(ex*ex+ey*ey||1)));if(G.overlap(G.mv(m,m.x+ex*t,m.y+ey*t,TH(m)),b)){(o.owner===u.owner?fr:bl).add(o);}}}
+ for(const o of this.units){if(o===u||o.destroyed||o.reserve)continue;for(const b of o.models)for(const m of u.models){const t=Math.max(0,Math.min(1,((b.x-m.x)*ex+(b.y-m.y)*ey)/(ex*ex+ey*ey||1)));if(Math.hypot(b.x-(m.x+ex*t),b.y-(m.y+ey*t))>Math.max(...G.ext(m))+Math.max(...G.ext(b))+0.05)continue;if(G.overlap(G.mv(m,m.x+ex*t,m.y+ey*t,TH(m)),b)){(o.owner===u.owner?fr:bl).add(o);}}}
  // los modelos propios se esquivan individualmente (el desplazamiento rígido de la unidad es una simplificación): solo bloquean los enemigos
  return bl.size>0&&!this.fx(u,'flyMove',{blockers:[...bl]}).has;};
 P.ctlOf=function(u){const x=this.fx(u,'ctl',{}).sum;let v=u.ctl+(this.fx(u,'ignoreNegCtl',{}).has?Math.max(0,x):x);const cm=this.fx(u,'ctlMax',{});if(cm.set!==null&&cm.set!==undefined)v=Math.min(v,cm.set);return u.ctl>0?Math.max(1,v):Math.max(0,v);};

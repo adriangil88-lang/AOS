@@ -32,7 +32,7 @@ P.unstableRects=function(){return [...(this.terrain||[]),...(this.extraTF||[]),.
 const HF=require('./terrain_hf.js');const CELL=0.25;
 // malla de la pieza: gran terreno = Ruined Domicile (6,0×2,0"), pequeño = Ravaged Shrine, Manor (CoA) y Crypt of Blood; la variante 0/1 sigue al propietario (las dos mallas del mod miden casi lo mismo)
 P.hfOf=function(R){if(R.hfm!==undefined)return R.hfm;let key=null,v=0;
- if(R.kind==='large'&&R.manor){key='Ruined_Manor';v=R.manor==='Ruined Manor 1'?1:0;}else if(R.kind==='large'){key='Ruined_Domicile';v=R.owner===1?1:0;}else if(R.kind==='small'){key='Ravaged_Shrine';v=R.owner===1?1:0;}else if(R.kind==='crypt')key='Crypt_of';
+ if(R.kind==='large'&&R.manor){key='Ruined_Manor';v=R.manor==='Ruined Manor 1'?1:0;}else if(R.kind==='large'){key='Ruined_Domicile';v=R.owner===1?1:0;}else if(R.kind==='small'){key='Ravaged_Shrine';v=R.owner===1?0:1;} // juegos de terreno del mod: jugador A (rotY 225) = Domicile 224308 + Shrine 200468; jugador B (rotY 315) = Domicile 224176 + Shrine 215257else if(R.kind==='crypt')key='Crypt_of';
  if(!key||!HF[key]){R.hfm=null;return null;}const m=HF[key][v];if(!m._d){m._d=Buffer.from(m.h,'base64');m._mx=Math.max(...m._d)*0.05;}
  const W=R.x1-R.x0,D=R.y1-R.y0;const rot=Math.abs(W-m.w)+Math.abs(D-m.d)>Math.abs(W-m.d)+Math.abs(D-m.w);
  R.hfm={m,rot,mx:m._mx};return R.hfm;};
@@ -41,10 +41,15 @@ P.featH=function(R,x,y){if(x<R.x0||x>R.x1||y<R.y0||y>R.y1)return 0;const hf=this
  if(!hf)return R.tallH&&R.tallH>1?R.tallH:0;if(hf.mx<=1)return 0;
  const m=hf.m,cx=(R.x0+R.x1)/2,cy=(R.y0+R.y1)/2;let u=x-cx,v=y-cy;if(hf.rot){const t=u;u=v;v=-t;}
  const i=Math.floor((u+m.w/2)/CELL),j=Math.floor((v+m.d/2)/CELL);if(i<0||j<0||i>=m.nx||j>=m.nz)return 0;return m._d[j*m.nx+i]*0.05;};
-P.surfH=function(x,y){let h=0;for(const R of this.features()){const t=this.featH(R,x,y);if(t>h)h=t;}return h;};
+P.surfH=function(x,y){let h=0;for(const R of (this._tallF||this.features())){const t=this.featH(R,x,y);if(t>h)h=t;}return h;};
 // Core 15.2: un modelo que sube o baja terreno de más de 1" cuenta la distancia vertical como parte de su movimiento. Devuelve el mayor recorrido (horizontal d + vertical) de entre los modelos de u si se desplazan (ex,ey) (|(ex,ey)|=d).
-P.moveCost=function(u,ex,ey){const d=Math.hypot(ex,ey);if(d<1e-9)return 0;if(!this.features().some(R=>this.hfOf(R)?this.hfOf(R).mx>1:(R.tallH>1)))return d;let worst=d;
- const n=Math.max(1,Math.ceil(d/CELL));for(const m of u.models){let h0=this.surfH(m.x,m.y),c=0;for(let k=1;k<=n;k++){const h1=this.surfH(m.x+ex*k/n,m.y+ey*k/n);c+=Math.abs(h1-h0);h0=h1;}if(d+c>worst)worst=d+c;}return worst;};
+P.moveCost=function(u,ex,ey){const d=Math.hypot(ex,ey);if(d<1e-9)return 0;
+ const F=this._tallF&&this._tallFn===(this.terrain||[]).length+(this.extraTF||[]).length+(this.icons||[]).length+(this.relics||[]).length?this._tallF:(this._tallFn=(this.terrain||[]).length+(this.extraTF||[]).length+(this.icons||[]).length+(this.relics||[]).length,this._tallF=this.features().filter(R=>{const h=this.hfOf(R);return h?h.mx>1:R.tallH>1;}));
+ if(!F.length)return d;
+ // solo si el recorrido (con margen de la peana) toca alguna pieza alta
+ let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;for(const m of u.models){x0=Math.min(x0,m.x,m.x+ex);x1=Math.max(x1,m.x,m.x+ex);y0=Math.min(y0,m.y,m.y+ey);y1=Math.max(y1,m.y,m.y+ey);}
+ if(!F.some(R=>R.x1>=x0-0.1&&R.x0<=x1+0.1&&R.y1>=y0-0.1&&R.y0<=y1+0.1))return d;
+ let worst=d;const n=Math.max(1,Math.ceil(d/CELL));for(const m of u.models){let h0=this.surfH(m.x,m.y),c=0;for(let k=1;k<=n;k++){const h1=this.surfH(m.x+ex*k/n,m.y+ey*k/n);c+=Math.abs(h1-h0);h0=h1;}if(d+c>worst)worst=d+c;}return worst;};
 // ¿alguna parte de la peana de algún modelo está sobre una zona de más de 1" de altura de un elemento inestable? (UNSTABLE: no set up / no acabar un movimiento)
 P.unstableHit=function(models){const U=this.unstableRects();if(!U.length)return false;
  return models.some(m=>U.some(R=>{const hf=this.hfOf(R);if(!hf&&rgap(m,R)>0)return false;if(!hf)return true;if(hf.mx<=1)return false;

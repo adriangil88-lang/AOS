@@ -192,5 +192,10 @@ function mk(g,o,pos,n,kw,weapons,sv='4+',hp=2){const u=makeUnit({n:o.name||'U',m
   if(tall&&low){const mm=(x,y)=>[{x,y,r:.2}];T('UNSTABLE-zona',g.unstableHit(mm(tall[0],tall[1]))===true&&g.unstableHit(mm(low[0],low[1]))===false,'solo es inestable la parte de más de 1" (la zona baja del mismo elemento sí se puede pisar)');
    const u=makeUnit({n:'W',models:1,mv:5,hp:5,sv:'4+',ctl:1,kw:['INFANTRY'],weapons:[],abil:[]},0);u.models=mm(low[0],low[1]);g.units.push(u);
    const c=g.moveCost(u,tall[0]-low[0],tall[1]-low[1]);const dd=Math.hypot(tall[0]-low[0],tall[1]-low[1]);T('15.2-vertical',c>=dd+tall[2]-1e-6||g.featH(R,tall[0],tall[1])>1&&c>dd,'subir a una zona alta suma la distancia vertical al movimiento');}}
+
+ // Core 28.0: «si un efecto obligatorio no puede resolverse, ninguna parte se aplica pero la habilidad se considera usada» y 28.2 «Once Per»
+ {const g=bench();g.units=[];g.active=0;g.round=1;g.turn=1;g.phase='movement';let used=0,ran=0;g.on('abilityUsed',()=>{used++;});
+  g.abilities=[[{name:'Imposible',phase:'movement',who:'own',oncePerBattle:true,can:()=>true,run(){ran++;/* efecto imposible: no hace nada */}}],[]];
+  g.useAbilities('movement');g.useAbilities('movement');T('28.0-usada',used===1&&ran===1,'una habilidad cuyo efecto no puede resolverse cuenta como usada y «Once Per Battle» no se repite (usada '+used+', ejecutada '+ran+')');}
 const g0=bench(11);
 console.log(`oracle5: ok=${ok} viol=${viol.length}`);for(const v of viol)console.log('  '+v);

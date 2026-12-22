@@ -4,7 +4,7 @@
 // Cover: "Subtract 1 from hit rolls for attacks that target a unit that is behind or wholly on this terrain feature, unless that unit charged or has the Fly keyword."
 // Tamaños de las piezas (VERIFICAR contra el mod/terreno real): grande 6"x4", pequeño 3"x3".
 const {Game}=require('./game.js');const G=require('./geom.js');const P=Game.prototype;
-const SIZE={large:{w:6,h:2},small:{w:3,h:1.5}}; // medidas de los modelos del mod (Ruined Domicile ≈6,0×2,0", Ravaged Shrine ≈3,2×1,5"); se puede colocar girado 90°
+const SIZEV={large:[{w:5.991,h:1.978},{w:6.188,h:1.938}],small:[{w:3.196,h:1.477},{w:2.965,h:1.183}]};const SIZE={large:{w:6,h:2},small:{w:3,h:1.5}}; // medidas de los modelos del mod (Ruined Domicile ≈6,0×2,0", Ravaged Shrine ≈3,2×1,5"); se puede colocar girado 90°
 // Nombre de objetivo: el centro del campo es Dracothion (libro Spearhead p54). Los demás nombres no están en el texto del libro: VERIFICAR con la imagen del tablero del mod.
 P.objNames=function(o){return Math.abs(o.x-15)<0.5&&Math.abs(o.y-11)<0.5?'Dracothion':(o.name||null);};
 P.cover=function(att,tgt,mode,am){
@@ -67,7 +67,7 @@ P._setupTerrain=function(defender){
  this.terrain=[];if((this.cfg.twist)==='Ossia')this.setupCrypt(); // Sand and Bone (errata abril 2026): Crypt of Blood en el centro antes de colocar el terreno
  for(const p of [defender,1-defender])for(const kind of ['large','small']){
   const ag=this.agents[p];let ok=false;
-  for(let i=0;i<4000&&!ok;i++){const c=(ag.terrainPoint&&i<1500&&!this._tfree)?ag.terrainPoint(this,p,kind,i):{x:this.rng.next()*this.W,y:this.rng.next()*this.H};const s0=SIZE[kind];
+  for(let i=0;i<4000&&!ok;i++){const c=(ag.terrainPoint&&i<1500&&!this._tfree)?ag.terrainPoint(this,p,kind,i):{x:this.rng.next()*this.W,y:this.rng.next()*this.H};const s0=SIZEV[kind][p===1?1:0]; // medidas exactas de la malla de cada jugador (mod: juego de terreno A/B)
    for(const s of [s0,{w:s0.h,h:s0.w}]){const R={x0:c.x-s.w/2,x1:c.x+s.w/2,y0:c.y-s.h/2,y1:c.y+s.h/2,large:kind==='large',obscuring:kind==='large',owner:p,kind};
    if(rectOk(this,p,R,this.terrain)){this.terrain.push(R);ok=true;break;}}}
  }

@@ -19,7 +19,7 @@ function ovRect(m,R){if(!_ov(m)){const dx=Math.max(R.x0-m.x,0,m.x-R.x1),dy=Math.
 
 // ---- alturas reales (oráculo independiente): lectura directa de los mapas de altura generados desde las mallas del mod ----
 const HFD=require(E+'/terrain_hf.js');
-function hfKey(R){if(R.kind==='large'&&R.manor)return ['Ruined_Manor',R.manor==='Ruined Manor 1'?1:0];if(R.kind==='large')return ['Ruined_Domicile',R.owner===1?1:0];if(R.kind==='small')return ['Ravaged_Shrine',R.owner===1?1:0];if(R.kind==='crypt')return ['Crypt_of',0];return null;}
+function hfKey(R){if(R.kind==='large'&&R.manor)return ['Ruined_Manor',R.manor==='Ruined Manor 1'?1:0];if(R.kind==='large')return ['Ruined_Domicile',R.owner===1?1:0];if(R.kind==='small')return ['Ravaged_Shrine',R.owner===1?0:1];if(R.kind==='crypt')return ['Crypt_of',0];return null;}
 function hAt(R,px,py){const k=hfKey(R);if(!k)return 99;const m=HFD[k[0]][k[1]];const W=R.x1-R.x0,D=R.y1-R.y0;const rot=Math.abs(W-m.w)+Math.abs(D-m.d)>Math.abs(W-m.d)+Math.abs(D-m.w);
  let u=px-(R.x0+R.x1)/2,v=py-(R.y0+R.y1)/2;if(rot){const t=u;u=v;v=-t;}const i=Math.floor((u+m.w/2)/0.25),j=Math.floor((v+m.d/2)/0.25);if(i<0||j<0||i>=m.nx||j>=m.nz)return 0;
  const b=Buffer.from(m.h,'base64');let mx=0;for(const q of b)mx=Math.max(mx,q);if(mx*0.05<=1)return 0;return b[j*m.nx+i]*0.05;}
