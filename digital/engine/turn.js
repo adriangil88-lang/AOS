@@ -12,7 +12,18 @@ P.retreatDest=function(u,dest,max){const c=this.centroid(u),keep=u.models;const 
  const cand=[dest];for(let k=1;k<=8;k++)for(const sg of [1,-1]){const a=base+sg*k*Math.PI/8;cand.push({x:c.x+Math.cos(a)*Math.max(L,Math.min(max,6)),y:c.y+Math.sin(a)*Math.max(L,Math.min(max,6))});}
  const foes=this.live(1-u.owner);for(const q of cand){const d=this.translate(u,q,max,'retreat');const ok=d>0&&!foes.some(e=>G.withinC(u,e));u.models=keep;if(ok)return q;}return null;};
 // la unidad con peanas ovaladas primero intenta acabar «mirando» hacia donde se mueve (como en la mesa); si así no cabe, conserva su orientación
-P.translate=function(u,dest,maxD,rule){if(u.models.some(G.isOval)){const r=this._translate(u,dest,maxD,rule,true);if(r>0)return r;return this._translate(u,dest,maxD,rule,false);}return this._translate(u,dest,maxD,rule,true);};
+P._translate0=function(u,dest,maxD,rule){if(u.models.some(G.isOval)){const r=this._translate(u,dest,maxD,rule,true);if(r>0)return r;return this._translate(u,dest,maxD,rule,false);}return this._translate(u,dest,maxD,rule,true);};
+// Core 15.0: cada modelo elige su propio trayecto (puede rodear modelos y terreno) mientras ninguna parte de su peana recorra más que el máximo. El desplazamiento rígido de la unidad es un caso particular;
+// si choca antes de alcanzar el destino, se prueban trayectos rectos alternativos (rodeos) con el mismo recorrido máximo y se elige el que acaba más cerca del destino pedido.
+P.translate=function(u,dest,maxD,rule){
+ const c0=this.centroid(u),L=Math.hypot(dest.x-c0.x,dest.y-c0.y);const want=Math.min(maxD,L);
+ const orig=u.models.map(m=>({...m}));const r0=this._translate0(u,dest,maxD,rule);
+ if(r0>=want-1||L<1e-6||this._noDetour)return r0;
+ const fin0=u.models.map(m=>({...m})),sc=(ms)=>{const c={x:ms.reduce((a,m)=>a+m.x,0)/ms.length,y:ms.reduce((a,m)=>a+m.y,0)/ms.length};return Math.hypot(dest.x-c.x,dest.y-c.y);};
+ let best={r:r0,ms:fin0,sc:r0>0?sc(fin0):1e9};const ang=Math.atan2(dest.y-c0.y,dest.x-c0.x);
+ for(const da of [0.5,-0.5,1.0,-1.0]){u.models=orig.map(m=>({...m}));const d2={x:c0.x+L*Math.cos(ang+da),y:c0.y+L*Math.sin(ang+da)};const r=this._translate0(u,d2,maxD,rule);if(r<=0)continue;const s2=sc(u.models);if(s2<best.sc-1e-6||(r0<=0&&best.r<=0)){best={r,ms:u.models.map(m=>({...m})),sc:s2};}}
+ if(best.r>0&&best.r!==r0||best.ms!==fin0){u.models=best.ms;}else u.models=best.r>0?best.ms:orig;
+ return best.r;};
 P._translate=function(u,dest,maxD,rule,face){
  const c=this.centroid(u);let dx=dest.x-c.x,dy=dest.y-c.y;const L=Math.hypot(dx,dy);if(L<1e-6||maxD<=0)return 0;const FA=Math.atan2(dx,dy),TH=m=>face?FA:undefined;const ovU=u.models.some(G.isOval),selfOK=nm=>{for(let i=0;i<nm.length;i++)for(let j=i+1;j<nm.length;j++)if(G.overlap(nm[i],nm[j]))return false;return G.coherent({models:nm,coh:u.coh});}; // girar las peanas ovaladas sobre su sitio cambia su huella: solo vale si la unidad sigue coherente y sin solapes
  const fly=u.kw.includes('FLY')||this.fx(u,'flyMove',{}).has;const enemies=this.live(1-u.owner);
@@ -25,6 +36,7 @@ P._translate=function(u,dest,maxD,rule,face){
   {const te=u.fx.find(f=>f.k==='moveTowardEdge'&&(!f.cond||f.cond({},this)));if(te){const de=(p,e)=>e==='top'?p.y:e==='bottom'?this.H-p.y:e==='left'?p.x:this.W-p.x;const c1={x:c.x+dx/L*d,y:c.y+dy/L*d};if(de(c1,te.edge)>=de(c,te.edge))continue;}}
   if(!this.inBoard(nm))continue;if(face&&ovU&&!selfOK(nm))continue;if(this.overlapAny(u,nm))continue;if(this.unstableHit&&this.unstableHit(nm))continue; // UNSTABLE: no se puede acabar un movimiento sobre el terreno inestable
   if(!u.kw.includes('FLY')&&this.pathBlocked(u,dx/L*d,dy/L*d,TH))continue; // no se puede atravesar modelos (Core 15.0) sin FLY
+  if(this.moveCost(u,dx/L*d,dy/L*d)>maxD+1e-9&&!fly)continue; // Core 15.2: subir/bajar terreno >1" cuenta la distancia vertical dentro del movimiento
   const tmp={models:nm,name:u.name,id:u.id,kw:u.kw,fx:u.fx,owner:u.owner};
   if((rule==='noCombat'||rule==='noCombatEnd')&&enemies.some(e=>G.withinC(tmp,e)&&this.visible(tmp,e,true)))continue;     // no acabar en combate ('noCombat' además no puede entrar en combate en ningún punto del trayecto: ver dEnter)
   if(rule==='retreat'&&enemies.some(e=>G.withinC(tmp,e)))continue;                                  // Retreat: no acabar en combat range
@@ -72,6 +84,7 @@ P.doCharge=function(u,target){
   const nm=u.models.map(m=>G.mv(m,m.x+dx*d,m.y+dy*d,fm?Math.atan2(dx,dy):undefined));
   if(!this.inBoard(nm)||this.overlapAny(u,nm)||this.unstableHit(nm))continue;if(fm&&u.models.some(G.isOval)&&!(()=>{for(let i=0;i<nm.length;i++)for(let j=i+1;j<nm.length;j++)if(G.overlap(nm[i],nm[j]))return false;return G.coherent({models:nm,coh:u.coh});})())continue;
   if(!u.kw.includes('FLY')&&!target.pseudo&&this.pathBlocked(u,dx*d,dy*d,m=>fm?Math.atan2(dx,dy):undefined))continue; // la carga tampoco atraviesa modelos sin FLY
+  if(!u.kw.includes('FLY')&&this.moveCost(u,dx*d,dy*d)>r+1e-9)continue; // la distancia vertical también cuenta en la carga (Core 15.2)
   const tmp={models:nm};if(!(target.pseudo?[target]:this.live(1-u.owner)).some(e=>G.unitGap(tmp,e)<=0.5+1e-9))continue;if(raw<7&&this.live(1-u.owner).some(e=>this.fx(e,'noChargeEndNear',{}).has&&G.unitGap(tmp,e)<=0.5+1e-9))continue;
   u.models=nm;u._mvT=this._tick;moved=true;break;}}
  if(moved){u.chargedTurn=tk(this);this.emit('charged',{unit:u,from:_fc,target});this.say(`  ${u.name} J${u.owner+1} CARGA a ${target.name} (tirada ${r})`);return true;}

@@ -34,7 +34,7 @@ P.useAbilities=function(phase,tag){
    if(!a.trait&&ag.decide&&!ag.decide(this,a.name,{phase,owner:o}))continue;
    const before=this.snapshotKey?this.snapshotKey():null;
    if(!this.human(o)||a.trait)this.note('auto',{owner:o,name:a.name,trait:!!a.trait,text:(this.human(o)?'Se aplica automáticamente: ':`La IA (J${o+1}) usa `)+a.name});
-   this.trackSetup(()=>a.run(ag));
+   this.trackSetup(()=>{this._abOwner=o;try{return a.run(ag);}finally{this._abOwner=undefined;}});
    L.phase[kop]=true;L.phase[kb+':'+phKey]=true;if(a.oncePerBattle||a.oncePerBattleArmy)L.battle[kb]=true;if(a.oncePerTurn||a.oncePerTurnArmy)L.turn[kt]=true;
    this.emit('abilityUsed',{owner:o,name:a.name,phase});this.say(`  ${'J'+(o+1)} usa ${a.name}`);
   }
@@ -51,7 +51,7 @@ P.useAbilities=function(phase,tag){
     if((ua.oncePerBattle||ua.oncePerBattleArmy)&&L.battle[ua.oncePerBattleArmy?kb:ku])continue;
     if(ag.decide&&!ag.decide(this,key.slice(i+1),{phase,owner:o,unit:u}))continue;
     if(!this.human(o))this.note('auto',{owner:o,name:key,text:`La IA (J${o+1}) usa ${key.slice(i+1)} con ${u.name}`});
-    this.trackSetup(()=>ua.run(ag,u));
+    this.trackSetup(()=>{this._abOwner=o;try{return ua.run(ag,u);}finally{this._abOwner=undefined;}});
     L.phase[kuo]=true;L.phase[ku+':'+phKey]=true;if(ua.oncePerBattle)L.battle[ku]=true;if(ua.oncePerBattleArmy)L.battle[kb]=true;
     this.emit('abilityUsed',{owner:o,name:key,phase,unit:u});this.say(`  J${o+1} usa ${key}`);
    }

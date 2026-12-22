@@ -34,7 +34,7 @@ function mk(g,o,pos,n,kw,weapons,sv='4+',hp=2){const u=makeUnit({n:o.name||'U',m
  const r=dm[1]/dm[0];T('25.0h',Math.abs(r-0.75)<0.04,'cociente de daño con Guarded Hero = '+r.toFixed(3)+' (esperado 0.75)');
 }
 // ---- 14.0 NORMAL MOVE / RUN: «cannot move into combat during any part of that move» ----
-{const g=bench();g.phase='movement';const a=mk(g,{owner:0},[[5,5]],1,['INFANTRY'],[],'4+',2);a.mv=12;mk(g,{owner:1},[[15,7]],1,['INFANTRY'],[],'4+',2);
+{const g=bench();g.phase='movement';const a=mk(g,{owner:0},[[5,5]],1,['INFANTRY'],[],'4+',2);a.mv=12;mk(g,{owner:1},[[15,7]],1,['INFANTRY'],[],'4+',2);g._noDetour=true; // trayecto recto
  g.doMove(a,'normal',{x:30,y:5});const x=a.models[0].x;
  T('14.0a',x<15-2*0+1e-9&&!g.inCombat(a),'Normal Move atravesó el combat range enemigo (x='+x.toFixed(2)+')');
  // tras moverse no está en combate y nunca cruzó: la posición final queda antes de que el borde de la peana esté a 3" del enemigo
@@ -66,7 +66,7 @@ function mk(g,o,pos,n,kw,weapons,sv='4+',hp=2){const u=makeUnit({n:o.name||'U',m
  T('15.3f',!g.overlapAny(u,u.models)&&u.models.every((m,i)=>u.models.every((o,j)=>i===j||G.dist(m,o)>=m.r+o.r-1e-6)),'sin solapar peanas');
  T('15.3g',u.models.some((m,i)=>dT(m)<dT(before[i])-0.01),'el pile-in debe acercar a los modelos');}
 // ---- habilidades con su propio texto de movimiento (no «entrar» vs «acabar» en combate) ----
-{const mkc=()=>{const g=bench();g.phase='movement';const a=mk(g,{owner:0},[[5,5]],1,['INFANTRY'],[],'4+',2);a.mv=12;mk(g,{owner:1},[[15,7]],1,['INFANTRY'],[],'4+',2);return {g,a};};
+{const mkc=()=>{const g=bench();g.phase='movement';g._noDetour=true;const a=mk(g,{owner:0},[[5,5]],1,['INFANTRY'],[],'4+',2);a.mv=12;mk(g,{owner:1},[[15,7]],1,['INFANTRY'],[],'4+',2);return {g,a};};
  {const {g,a}=mkc();g.translate(a,{x:30,y:5},20,'noCombatEnd');const x=a.models[0].x;T('MOV-end',x>19,'una habilidad que solo prohíbe ACABAR en combate puede cruzar el combat range (x='+x.toFixed(1)+')');}
  {const {g,a}=mkc();g.translate(a,{x:30,y:5},20,'noCombat');T('MOV-path',a.models[0].x<15,'«cannot move into combat during any part» no puede cruzarlo');}
  {const {g,a}=mkc();g.translate(a,{x:30,y:5},12,'x');T('MOV-free',a.models[0].x>=16.9,'sin restricción (Murderlust, Grinding Advance) mueve libremente');}}
@@ -173,5 +173,24 @@ function mk(g,o,pos,n,kw,weapons,sv='4+',hp=2){const u=makeUnit({n:o.name||'U',m
   const C=G=>require(E+'/geom.js').closestPts({x:0,y:0,r:1},{x:5,y:0,r:1});const cp=C();T('TERR-closest',Math.abs(cp[0].x-1)<1e-6&&Math.abs(cp[1].x-4)<1e-6,'línea de visibilidad: del punto más cercano de la peana al más cercano de la otra');
   const D=mkS(0,10,10,[]);const E2=mkS(1,10.5,10,[]);D.models[0].r=.63;gg.units.push(D,E2);T('15.0-path',gg.pathBlocked(D,1,0,()=>undefined)===true,'un modelo no atraviesa a otro modelo sin FLY');
   const H=makeUnit({n:'H',models:1,mv:5,hp:5,sv:'4+',ctl:1,kw:['INFANTRY'],weapons:[],abil:[]},0);H.mv=5;H.fx=[];T('27.0-min1',gg.maxMove(H)>=1,'una característica no baja de 1');}
+
+ // Core 30.0: entre dos efectos «set» contradictorios gana el del jugador activo aunque se aplicase antes
+ {const g3=bench();g3.units=[];g3.active=0;const X=makeUnit({n:'X',models:1,mv:5,hp:5,sv:'4+',ctl:1,kw:['INFANTRY'],weapons:[],abil:[]},0);X.models=[{x:10,y:10,r:.63}];g3.units.push(X);
+  g3._abOwner=0;g3.addFx(X,{k:'rendSet',set:2,until:'battle'});g3._abOwner=1;g3.addFx(X,{k:'rendSet',set:7,until:'battle'});g3._abOwner=undefined;
+  T('30.0-set',g3.fx(X,'rendSet',{}).set===2,'el efecto del jugador activo es más reciente que el del rival aunque se aplicase antes');
+  g3.active=1;T('30.0-set2',g3.fx(X,'rendSet',{}).set===7,'cambiado el jugador activo, gana el suyo');}
+
+ // Core 15.0: un modelo puede rodear al enemigo (trayecto alternativo) sin entrar nunca en su combat range y sin superar el Move
+ {const g=bench();g.phase='movement';const a=mk(g,{owner:0},[[5,5]],1,['INFANTRY'],[],'4+',2);a.mv=12;const e=mk(g,{owner:1},[[15,5]],1,['INFANTRY'],[],'4+',2);const x0=a.models[0].x,y0=a.models[0].y;
+  const d=g.translate(a,{x:30,y:5},12,'noCombat');const mv=Math.hypot(a.models[0].x-x0,a.models[0].y-y0);
+  T('15.0-rodeo',d>0&&mv<=12+1e-6&&!g.inCombat(a)&&a.models[0].x>5,'rodeo legal: avanza sin entrar en combate y sin pasar de 12"');}
+
+ // Core 15.2 / UNSTABLE con alturas reales de las mallas del mod
+ {const g=bench();g.units=[];const R={x0:10,x1:16,y0:10,y1:12,large:true,obscuring:true,owner:0,kind:'large'};g.terrain=[R];const hf=g.hfOf(R);
+  let tall=null,low=null;for(let x=R.x0+.125;x<R.x1;x+=.25)for(let y=R.y0+.125;y<R.y1;y+=.25){const h=g.featH(R,x,y);if(h>1&&!tall)tall=[x,y,h];if(h===0&&!low)low=[x,y];}
+  T('HF-malla',!!hf&&hf.mx>2&&!!tall&&!!low,'Ruined Domicile: mapa de altura con zonas de más de 1" y zonas a nivel del suelo');
+  if(tall&&low){const mm=(x,y)=>[{x,y,r:.2}];T('UNSTABLE-zona',g.unstableHit(mm(tall[0],tall[1]))===true&&g.unstableHit(mm(low[0],low[1]))===false,'solo es inestable la parte de más de 1" (la zona baja del mismo elemento sí se puede pisar)');
+   const u=makeUnit({n:'W',models:1,mv:5,hp:5,sv:'4+',ctl:1,kw:['INFANTRY'],weapons:[],abil:[]},0);u.models=mm(low[0],low[1]);g.units.push(u);
+   const c=g.moveCost(u,tall[0]-low[0],tall[1]-low[1]);const dd=Math.hypot(tall[0]-low[0],tall[1]-low[1]);T('15.2-vertical',c>=dd+tall[2]-1e-6||g.featH(R,tall[0],tall[1])>1&&c>dd,'subir a una zona alta suma la distancia vertical al movimiento');}}
 const g0=bench(11);
 console.log(`oracle5: ok=${ok} viol=${viol.length}`);for(const v of viol)console.log('  '+v);

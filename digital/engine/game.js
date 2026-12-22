@@ -28,10 +28,11 @@ class Game{
  live(p){return this.units.filter(u=>!u.destroyed&&!u.reserve&&(p===undefined||u.owner===p));}
  // ---------- modificadores ----------
  // effect: {k:'hit'|'wound'|'save'|'rend'|'atk'|'dmg'|'move'|'ctl'|'charge'|'ward'|'sfirst'|'slast'|..., v, until:'phase'|'turn'|'nextturn'|'battle', scope:'atk'|'tgt', cond:fn, id}
- addFx(u,fx){if(!u)return fx;fx.src=this.active;fx.born={round:this.round,turn:this.turn,phase:this.phase};u.fx.push(fx);return fx;}
+ addFx(u,fx){if(!u)return fx;fx.src=this.active;fx.own=this._curOwner!==undefined?this._curOwner:(this._abOwner!==undefined?this._abOwner:this.active);fx.born={round:this.round,turn:this.turn,phase:this.phase};u.fx.push(fx);return fx;}
  expire(kind){for(const u of this.units)u.fx=u.fx.filter(f=>!(f.until===kind));}
- fx(u,k,ctx){let s=0,set=null,has=false;const _cw=ctx&&ctx.w&&ctx.att===u&&COMPK.has(k)&&this.hasAb(ctx.w,'Companion');for(const f of u.fx){if(f.k!==k)continue;if(f.cond&&!f.cond(ctx||{},this))continue;if(_cw&&!f.comp){const v=f.set!==undefined?f.set:(f.flag?1:(typeof f.v==='function'?f.v(ctx||{},this):f.v));if(f.set!==undefined||f.flag||!(v<0))continue;} // Companion: solo se aplican modificadores negativos
-  if(f.set!==undefined)set=f.set;else if(f.flag)has=true;else s+=(typeof f.v==='function'?f.v(ctx||{},this):f.v);}return {sum:s,set,has};}
+ fx(u,k,ctx){let s=0,set=null,has=false,setRk=null;const _cw=ctx&&ctx.w&&ctx.att===u&&COMPK.has(k)&&this.hasAb(ctx.w,'Companion');for(const f of u.fx){if(f.k!==k)continue;if(f.cond&&!f.cond(ctx||{},this))continue;if(_cw&&!f.comp){const v=f.set!==undefined?f.set:(f.flag?1:(typeof f.v==='function'?f.v(ctx||{},this):f.v));if(f.set!==undefined||f.flag||!(v<0))continue;} // Companion: solo se aplican modificadores negativos
+  if(f.set!==undefined){ // Core 29.0/30.0: gana el efecto «aplicado más recientemente»; los pasivos (y efectos persistentes, 28.1) del jugador activo son más recientes que los del rival y estos que los neutrales
+   const rk=f.own===undefined||f.own===null?0:(f.own===this.active?2:1);if(setRk===null||rk>=setRk){set=f.set;setRk=rk;}}else if(f.flag)has=true;else s+=(typeof f.v==='function'?f.v(ctx||{},this):f.v);}return {sum:s,set,has};}
  // ---------- distancias / combate ----------
  // Core 6.0 (3D): el modelo b es visible para a si existe una línea recta desde CUALQUIER punto de a a CUALQUIER punto de b que no corte ningún objeto salvo otros modelos de la unidad de a.
  // Terreno: solo bloquean los obscuring (regla Spearhead) salvo ignoreTerrain; los MODELOS (de cualquier unidad, propia o enemiga) bloquean según su malla real (engine/los.js).

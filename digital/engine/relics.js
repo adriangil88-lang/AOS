@@ -21,14 +21,36 @@ const rgap=(m,R)=>G.rectGapM(m,R);
 const within=(u,R,d)=>u.models.some(m=>rgap(m,R)<=d+1e-9);
 const wholly=(u,R,d)=>u.models.length>0&&u.models.every(m=>rgap(m,R)<=d+1e-9);
 const rr=(a,b)=>Math.hypot(Math.max(a.x0-b.x1,0,b.x0-a.x1),Math.max(a.y0-b.y1,0,b.y0-a.y1)); // distancia entre rectángulos
-const mk=(name,d,x,y,rot)=>{const w=rot?d.h:d.w,h=rot?d.w:d.h;return{name,x,y,x0:x-w/2,x1:x+w/2,y0:y-h/2,y1:y+h/2,unstable:d.tall>1};};
+const mk=(name,d,x,y,rot)=>{const w=rot?d.h:d.w,h=rot?d.w:d.h;return{name,x,y,x0:x-w/2,x1:x+w/2,y0:y-h/2,y1:y+h/2,unstable:d.tall>1,tallH:d.tall};};
 P.tfWithin=within;P.tfWholly=wholly;P.tfGap=rgap;
 // ---- elementos de terreno (terrain features) ----
 // todas las terrain features: terrenos de los jugadores + Crypt + Icon + reliquias
 P.features=function(){return [...(this.terrain||[]),...(this.extraTF||[]),...(this.icons||[]),...(this.relics||[])];};
 P.unstableRects=function(){return [...(this.terrain||[]),...(this.extraTF||[]),...(this.icons||[]),...(this.relics||[]).filter(r=>r.unstable)];};
 // ¿algún modelo de la lista queda sobre un elemento inestable? (set up / acabar un movimiento)
-P.unstableHit=function(models){const U=this.unstableRects();if(!U.length)return false;return models.some(m=>U.some(R=>rgap(m,R)<=0));};
+// ---- alturas reales (mallas del mod, tools/mk_hf.py): mapa de altura de la superficie superior de cada pieza ----
+const HF=require('./terrain_hf.js');const CELL=0.25;
+// malla de la pieza: gran terreno = Ruined Domicile (6,0×2,0"), pequeño = Ravaged Shrine, Manor (CoA) y Crypt of Blood; la variante 0/1 sigue al propietario (las dos mallas del mod miden casi lo mismo)
+P.hfOf=function(R){if(R.hfm!==undefined)return R.hfm;let key=null,v=0;
+ if(R.kind==='large'&&R.manor){key='Ruined_Manor';v=R.manor==='Ruined Manor 1'?1:0;}else if(R.kind==='large'){key='Ruined_Domicile';v=R.owner===1?1:0;}else if(R.kind==='small'){key='Ravaged_Shrine';v=R.owner===1?1:0;}else if(R.kind==='crypt')key='Crypt_of';
+ if(!key||!HF[key]){R.hfm=null;return null;}const m=HF[key][v];if(!m._d){m._d=Buffer.from(m.h,'base64');m._mx=Math.max(...m._d)*0.05;}
+ const W=R.x1-R.x0,D=R.y1-R.y0;const rot=Math.abs(W-m.w)+Math.abs(D-m.d)>Math.abs(W-m.d)+Math.abs(D-m.w);
+ R.hfm={m,rot,mx:m._mx};return R.hfm;};
+// altura de la superficie de la pieza en (x,y); 0 si fuera de la malla. Las piezas de 1" o menos se ignoran (Core 15.2: se atraviesan como si no estuvieran).
+P.featH=function(R,x,y){if(x<R.x0||x>R.x1||y<R.y0||y>R.y1)return 0;const hf=this.hfOf(R);
+ if(!hf)return R.tallH&&R.tallH>1?R.tallH:0;if(hf.mx<=1)return 0;
+ const m=hf.m,cx=(R.x0+R.x1)/2,cy=(R.y0+R.y1)/2;let u=x-cx,v=y-cy;if(hf.rot){const t=u;u=v;v=-t;}
+ const i=Math.floor((u+m.w/2)/CELL),j=Math.floor((v+m.d/2)/CELL);if(i<0||j<0||i>=m.nx||j>=m.nz)return 0;return m._d[j*m.nx+i]*0.05;};
+P.surfH=function(x,y){let h=0;for(const R of this.features()){const t=this.featH(R,x,y);if(t>h)h=t;}return h;};
+// Core 15.2: un modelo que sube o baja terreno de más de 1" cuenta la distancia vertical como parte de su movimiento. Devuelve el mayor recorrido (horizontal d + vertical) de entre los modelos de u si se desplazan (ex,ey) (|(ex,ey)|=d).
+P.moveCost=function(u,ex,ey){const d=Math.hypot(ex,ey);if(d<1e-9)return 0;if(!this.features().some(R=>this.hfOf(R)?this.hfOf(R).mx>1:(R.tallH>1)))return d;let worst=d;
+ const n=Math.max(1,Math.ceil(d/CELL));for(const m of u.models){let h0=this.surfH(m.x,m.y),c=0;for(let k=1;k<=n;k++){const h1=this.surfH(m.x+ex*k/n,m.y+ey*k/n);c+=Math.abs(h1-h0);h0=h1;}if(d+c>worst)worst=d+c;}return worst;};
+// ¿alguna parte de la peana de algún modelo está sobre una zona de más de 1" de altura de un elemento inestable? (UNSTABLE: no set up / no acabar un movimiento)
+P.unstableHit=function(models){const U=this.unstableRects();if(!U.length)return false;
+ return models.some(m=>U.some(R=>{const hf=this.hfOf(R);if(!hf&&rgap(m,R)>0)return false;if(!hf)return true;if(hf.mx<=1)return false;
+  const e=G.ext(m);const i0=Math.max(R.x0,m.x-e[0]),i1=Math.min(R.x1,m.x+e[0]),j0=Math.max(R.y0,m.y-e[1]),j1=Math.min(R.y1,m.y+e[1]);
+  const st=0.05;for(let x=i0;x<=i1+1e-9;x+=st)for(let y=j0;y<=j1+1e-9;y+=st){if(this.featH(R,x,y)>1&&G.overlap(m,{x,y,r:0.04}))return true;}
+  return false;}));};
 // Cada unidad disputa solo 1 terrain feature (Core 32.3): la más cercana dentro de 3" (empate: la primera de la lista)
 P.tfPick=function(u){let best=null,bd=1e9;for(const T of this.features()){let d=1e9;for(const m of u.models)d=Math.min(d,rgap(m,T));if(d<=3+1e-9&&d<bd-1e-9){bd=d;best=T;}}return best;};
 P.tfScore=function(T){const sc=[0,0];for(const u of this.live())if(this.fx(u,'noContest',{}).has?false:this.tfPick(u)===T)sc[u.owner]+=this.ctlOf(u);return sc;};

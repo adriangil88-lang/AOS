@@ -93,8 +93,12 @@ P.deployUnits=function(armyA,armyB,attacker){
    return ok;};
   // Si alguna unidad no cabe, se recoloca el ejército entero empezando por las unidades de mayor huella (como al colocar de verdad sobre la mesa).
   let pending=[];
+  // Unidades que «no se despliegan» (rasgos que las dejan fuera del despliegue, p. ej. On the Mawpath, Squigalanche): se colocan al final porque el manual las retira después; así no ocupan hueco a las demás
+  const NOSETUP=/^(Tzaangor Enlightened|Squig Hoppers|Pusgoyle Blightlord|Plaguebearers|Bladegheist Revenants|Dreadscythe Harridans|Ironguts|Ironblaster|Mournfang Pack|Ogor Gluttons|Brutes|Morghast Archai|Mortek Guard|Chaos Knights|Hunters of Huanchi|Spawn of Chotec|Vargheists|Yndrasta.*|Annihilators)$/;
+  const byLate=(a,b)=>(NOSETUP.test(a.name)?1:0)-(NOSETUP.test(b.name)?1:0);
+  const base=arm.units.slice().sort(byLate);
   for(let attempt=0;attempt<4;attempt++){
-   const list=attempt===0?arm.units.slice():arm.units.slice().sort((a,b)=>b.n0*b.r*b.r-a.n0*a.r*a.r+(attempt>1?(this.rng.next()-0.5)*b.n0*b.r*b.r*0.5:0));
+   const list=attempt===0?base.slice():base.slice().sort((a,b)=>b.n0*b.r*b.r-a.n0*a.r*a.r+(attempt>1?(this.rng.next()-0.5)*b.n0*b.r*b.r*0.5:0));
    for(const u of arm.units){const k=this.units.indexOf(u);if(k>=0)this.units.splice(k,1);}
    pending=list.filter(u=>!tryUnit(u));if(!pending.length)break;}
   for(const u of pending){let ok=false;
