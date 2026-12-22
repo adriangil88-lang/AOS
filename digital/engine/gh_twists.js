@@ -44,4 +44,40 @@ P.ghCoveted=function(){const g=this.gh;if(g.plan!==5||!g.coveted)return null;ret
 P.ghPrimary=function(){const g=this.gh;if(g.plan!==12)return null;if(!g.primary||!this.objectives.includes(g.primary))g.primary=this.objectives.find(o=>o.type==='sun')||null;return g.primary;};
 // control de un Place of Power: puntuación de control de las unidades con algún modelo a ≤3" (Core 32.3: igual que un objetivo); -1 si empate/nadie
 P.ghPlaceCtl=function(q){const s=[0,0];for(const u of this.live()){if(u.models.some(m=>Math.hypot(m.x-q.x,m.y-q.y)-m.r<=3))s[u.owner]+=Math.max(1,this.ctlOf(u));}return s[0]>s[1]?0:s[1]>s[0]?1:-1;};
+
+const tkey=g=>g.round*10+g.turn;
+const slivers=u=>(u.tokens&&u.tokens.sliver)||0;
+// ---- fase de héroe propia: P2 Emberstone Cache ----
+P.ghHero=function(p){const g=this.gh;if(g.plan!==2||this.round<2)return;this.updateControl();
+ const el=this.live(p).filter(u=>this.objectives.some(o=>o.ctrl===p&&u.models.some(m=>G.objGapM(o,m)<=0)));if(!el.length)return;
+ if(!yesno(this,p,'Emberstone Cache: ¿usar? (una unidad que disputa un objetivo controlado recibe 1 emberstone sliver)'))return;
+ const u=el.length===1?el[0]:(this.agents[p].pickUnits?this.agents[p].pickUnits(this,p,el,1,'Emberstone Cache')[0]:ask(this,p,'Emberstone Cache: unidad',el));
+ announce(this,p,'Emberstone Cache',[['Unidad',u.name],['Slivers',slivers(u)+' → '+(slivers(u)+1)]]);u.tokens=u.tokens||{};u.tokens.sliver=slivers(u)+1;this.say(`  Emberstone Cache J${p+1}: ${u.name} (${u.tokens.sliver} slivers)`);};
+// ---- inicio de la fase de combate: P2 Emberstone-Augmented Weapons ----
+P.ghCombatStart=function(p){const g=this.gh;if(g.plan!==2||this.round<2)return;
+ const el=this.live(p).filter(u=>slivers(u)>0&&u.chargedTurn===tkey(this));if(!el.length)return;
+ if(!yesno(this,p,'Emberstone-Augmented Weapons: ¿usar?'))return;
+ const u=el.length===1?el[0]:ask(this,p,'Emberstone-Augmented Weapons: unidad que cargó',el);
+ const c=ask(this,p,'Emberstone-Augmented Weapons: efecto hasta final del turno',['+1 a impactar','+1 a herir']);
+ announce(this,p,'Emberstone-Augmented Weapons',[['Unidad',u.name],['Efecto',c],[this.underdogP===p?'Underdog':'No underdog',this.underdogP===p?'se quitan los slivers de la unidad objetivo':'se quitan los slivers de todas las unidades amigas']]);
+ this.addFx(u,{k:c==='+1 a impactar'?'hit':'wound',v:1,until:'turn',cond:ctx=>ctx.mode==='melee'});
+ if(this.underdogP===p){u.tokens.sliver=0;}else for(const x of this.live(p))if(x.tokens)x.tokens.sliver=0;
+ this.say(`  Emberstone-Augmented Weapons J${p+1}: ${u.name} ${c}`);};
+// ---- final del turno (antes de puntuar): P9 Search the Ruin / Back to Base Camp ----
+P.ghEndTurn=function(p){const g=this.gh;if(g.plan!==9)return;this._usedBack=this._usedBack||[false,false];this._usedBack[p]=false;this.updateControl();
+ const searched=new Set();const nug=u=>u.tokens&&u.tokens.nugget;
+ const contests=(u,type)=>this.objectives.some(o=>o.type===type&&u.models.some(m=>G.objGapM(o,m)<=0));
+ // Search the Ruin: cualquier número de veces (cada vez una unidad distinta sin pepita que dispute un Sun Seekers)
+ for(;;){const el=this.live(p).filter(u=>!nug(u)&&contests(u,'sun')&&!searched.has(u));if(!el.length)break;
+  if(!yesno(this,p,'Search the Ruin: ¿dar una emberstone nugget a una unidad?'))break;
+  const u=el.length===1?el[0]:(this.agents[p].pickUnits?this.agents[p].pickUnits(this,p,el,1,'Search the Ruin')[0]:ask(this,p,'Search the Ruin: unidad',el));
+  searched.add(u);u.tokens=u.tokens||{};u.tokens.nugget=1;const ud=this.underdogP===p;
+  announce(this,p,'Search the Ruin',[['Unidad',u.name],['Underdog','puede mover 6" (sin acabar en combate): '+(ud?'sí':'no')],['Efecto','recibe emberstone nugget; no podrá usar Back to Base Camp ni Power Through este turno']]);
+  if(ud){const a=this.agents[p].moveOrder?this.agents[p].moveOrder(this,u):null;let dest=a&&a.kind!=='none'&&a.dest?a.dest:null;if(!dest){const l=this.objectives.filter(o=>o.type==='lion').sort((x,y)=>Math.hypot(x.x-this.centroid(u).x,x.y-this.centroid(u).y)-Math.hypot(y.x-this.centroid(u).x,y.y-this.centroid(u).y))[0];dest=l?{x:l.x,y:l.y}:null;}
+   if(dest)this.translate(u,dest,6,'noCombatEnd');}
+  this.say(`  Search the Ruin J${p+1}: ${u.name}`);}
+ // Back to Base Camp: una vez por turno
+ const el=this.live(p).filter(u=>nug(u)&&!searched.has(u)&&u.placedTurn!==tkey(this)&&contests(u,'lion'));
+ if(el.length&&yesno(this,p,'Back to Base Camp: ¿usar? (quita la nugget; puntúa 3 PV)')){const u=el.length===1?el[0]:ask(this,p,'Back to Base Camp: unidad',el);
+  announce(this,p,'Back to Base Camp',[['Unidad',u.name],['Efecto','se quita su emberstone nugget']]);u.tokens.nugget=0;this._usedBack[p]=true;this.say(`  Back to Base Camp J${p+1}: ${u.name}`);}};
 module.exports={};

@@ -192,15 +192,15 @@ P.runTurn=function(p){
  this.active=p;this.turn=p===this.firstPlayer?1:2;const ag=this.agents[p];
  for(const u of this.units)u.fx=u.fx.filter(f=>!(f.until==='nextturn'&&f.src===p));
  this.say(`— Turno de J${p+1} (ronda ${this.round}) —`);this.emit('startTurn',{player:p});if(this.cfg.gh)for(const o of this.objectives)o._startCtrl=o.ctrl;if(this.cfg.gh){this.ghActivate(p);this.ghActivate(1-p);}
- this.phase='hero';if(this.hooks.phase)this.hooks.phase(this,'hero');this.useAbilities('hero');
+ this.phase='hero';if(this.hooks.phase)this.hooks.phase(this,'hero');this.useAbilities('hero');if(this.cfg.gh)this.ghHero(p);
  this.phase='movement';this.useAbilities('movement');
  for(const u of this.live(p).slice()){if(u.destroyed)continue;const a=ag.moveOrder?ag.moveOrder(this,u):{kind:'normal',dest:this.centroid(u)};if(a.kind!=='none')this.doMove(u,a.kind,a.dest);}
  this.expire('phase');this.phase='shooting';this.useAbilities('shooting');
  for(const u of this.live(p).slice()){if(u.destroyed)continue;const ts=this.shootTargets(u);if(!ts.length)continue;const t=ag.shootTarget?ag.shootTarget(this,u,ts):ts[0];if(t)this.doShoot(u,t);}
  this.expire('phase');this.phase='charge';this.useAbilities('charge','pre');
  for(const u of this.live(p).slice()){if(u.destroyed)continue;if(this.inCombat(u)||this.chargeLocked(u)||this.fx(u,'noCharge',{}).has||this.fx(u,'noAbilities',{}).has)continue;const ts=this.live(1-p);let t=ag.chargeTarget?ag.chargeTarget(this,u,ts):null;if(t)this.doCharge(u,t);else if(u.models.length&&this.raceLoot&&this.raceLoot.p===p&&this.raceLoot.k===tk(this)&&this.relics.includes(this.raceLoot.r)&&(!ag.decide||ag.decide(this,'Race for the Loot: cargar a la reliquia',{owner:p,unit:u})))this.doCharge(u,this.relicAsTarget(this.raceLoot.r,p));}
- this.useAbilities('charge','post');this.expire('phase');this.phase='combat';this.useAbilities('combat');this.fightPhase();
- this.expire('phase');this.phase='end';this.useAbilities('end');this.emit('endTurn',{player:p});this.scoreTurn();if(this.twistAfter)this.twistAfter(p);this.objectives=this.objectives.filter(o=>!o.temp); // habilidades de 'End of Your/Any Turn' antes de puntuar (orden fijo; TODO: dejar elegir al jugador activo)
+ this.useAbilities('charge','post');this.expire('phase');this.phase='combat';this.useAbilities('combat');if(this.cfg.gh)this.ghCombatStart(p);this.fightPhase();
+ this.expire('phase');this.phase='end';this.useAbilities('end');this.emit('endTurn',{player:p});if(this.cfg.gh)this.ghEndTurn(p);this.scoreTurn();if(this.twistAfter)this.twistAfter(p);this.objectives=this.objectives.filter(o=>!o.temp); // habilidades de 'End of Your/Any Turn' antes de puntuar (orden fijo; TODO: dejar elegir al jugador activo)
  for(const u of this.units){u.fx=u.fx.filter(f=>!(f.until==='turn'));}
 };
 P.deploy=function(order){ // order: lista de [unit,x,y] ya validada por el agente
