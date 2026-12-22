@@ -50,6 +50,7 @@ const rectDist=(pt,x0,y0,x1,y1)=>{const dx=Math.max(x0-pt.x,0,pt.x-x1),dy=Math.m
 P.ghSetup=function(plan,att){const cfg=this.cfg;cfg.gh=plan;cfg.W=W;cfg.H=H;this.W=W;this.H=H;require('./geom.js').BOARD.W=W;require('./geom.js').BOARD.H=H;const cls=p=>p===cfg.attacker?'A':'D';
  const tr=MAPS[plan].territory;const cells=c=>{const L=[];for(let cy=0;cy<4;cy++)for(let cx=0;cx<4;cx++)if(tr[cy][cx]===c)L.push([cx*CW,cy*CH,(cx+1)*CW,(cy+1)*CH]);return L;};
  cfg.territory=p=>{const c=cls(p);return pt=>terrAt(plan,pt.x,pt.y)===c;};
+ cfg.distOut=p=>{const L=[];for(let cy=0;cy<4;cy++)for(let cx=0;cx<4;cx++)if(tr[cy][cx]!==cls(p))L.push([cx*CW,cy*CH,(cx+1)*CW,(cy+1)*CH]);return pt=>L.reduce((m,r)=>Math.min(m,rectDist(pt,...r)),1e9);}; // distancia al exterior del territorio de p (wholly within: >= radio)
  cfg.distTo=q=>{const L=cells(cls(q));return pt=>L.reduce((m,r)=>Math.min(m,rectDist(pt,...r)),1e9);};
  cfg.terrPoly=[0,1].map(p=>cells(cls(p)).map(r=>[[r[0],r[1]],[r[2],r[1]],[r[2],r[3]],[r[0],r[3]]]));
  cfg.mapName='gh'+plan;cfg.terrOwner='A';

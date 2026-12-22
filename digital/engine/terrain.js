@@ -76,10 +76,11 @@ P._setupTerrain=function(defender){
 // Despliegue (Spearhead p55): el atacante coloca todas sus unidades primero, luego el defensor; cada unidad wholly en territorio propio y a más de 6" del territorio enemigo.
 P.deployUnits=function(armyA,armyB,attacker){
  const order=[[attacker,attacker===0?armyA:armyB],[1-attacker,attacker===0?armyB:armyA]];
- for(const [p,arm] of order){const ag=this.agents[p];const dt=this.cfg.distTo(1-p);
+ const mk=([p,arm])=>{const ag=this.agents[p];const dt=this.cfg.distTo(1-p);
   const legal=(u,ms)=>{if(!ms.every(m=>this.inBoard([m])))return false;
    if(!ms.every(m=>this.cfg.territory(p)({x:m.x,y:m.y})))return false;
-   if(!ms.every(m=>dt(m)-m.r>6))return false;
+   if(this.cfg.gh&&this.cfg.distOut){const dO=this.cfg.distOut(p);if(!ms.every(m=>{const e=G.ext(m);return dO(m)>=Math.max(e[0],e[1])-1e-9;}))return false;} // Core 10.1: wholly within friendly territory (toda la peana, no solo el centro)
+   if(!ms.every(m=>dt(m)-m.r>(this.cfg.gh?9:6)))return false;
    if(this.terrain.some(T=>ms.some(m=>m.x>=T.x0-G.ext(m)[0]&&m.x<=T.x1+G.ext(m)[0]&&m.y>=T.y0-G.ext(m)[1]&&m.y<=T.y1+G.ext(m)[1])&&T.large))return false;
    if(this.unstableHit(ms))return false;
    return !this.overlapAny(u,ms);};
@@ -98,14 +99,26 @@ P.deployUnits=function(armyA,armyB,attacker){
   const NOSETUP=/^(Tzaangor Enlightened|Squig Hoppers|Pusgoyle Blightlord|Plaguebearers|Bladegheist Revenants|Dreadscythe Harridans|Ironguts|Ironblaster|Mournfang Pack|Ogor Gluttons|Brutes|Morghast Archai|Mortek Guard|Chaos Knights|Hunters of Huanchi|Spawn of Chotec|Vargheists|Yndrasta.*|Annihilators)$/;
   const byLate=(a,b)=>(NOSETUP.test(a.name)?1:0)-(NOSETUP.test(b.name)?1:0);
   const base=arm.units.slice().sort(byLate);
+  const full=()=>{
   for(let attempt=0;attempt<4;attempt++){
    const list=attempt===0?base.slice():base.slice().sort((a,b)=>b.n0*b.r*b.r-a.n0*a.r*a.r+(attempt>1?(this.rng.next()-0.5)*b.n0*b.r*b.r*0.5:0));
    for(const u of arm.units){const k=this.units.indexOf(u);if(k>=0)this.units.splice(k,1);}
    pending=list.filter(u=>!tryUnit(u));if(!pending.length)break;}
   for(const u of pending){let ok=false;
    if(!ok){ // sin hueco legal: se coloca dentro del territorio propio ignorando la regla de 6"
-    for(let i=0;i<4000&&!ok;i++){const pt={x:1+this.rng.next()*(this.W-2),y:1+this.rng.next()*(this.H-2)};const cols=shapes(u)[i%shapes(u).length];const ms=G.formation(u.n0,u.shape||u.r,pt.x,pt.y,cols);if(ms.every(m=>this.inBoard([m])&&this.cfg.territory(p)({x:m.x,y:m.y}))&&!this.unstableHit(ms)&&!this.overlapAny(u,ms)){this.place(u,pt.x,pt.y,cols);this.units.push(u);ok=true;this.say('  (despliegue relajado: sin hueco legal a >6" para '+u.name+')');if(process.env.DEBUGDEP){console.log(arm.units.map(q=>q.name+':'+(q.models.length?q.models[0].x.toFixed(0)+','+q.models[0].y.toFixed(0):'-')+'/'+q.n0+'x'+q.r).join(' | '));let c1=0,c2=0;for(let x=1;x<=29;x+=0.5)for(let y=1;y<=21;y+=0.5)for(const cols of shapes(u)){const ms=G.formation(u.n0,u.shape||u.r,x,y,cols);const b=ms.every(m=>this.inBoard([m]))&&ms.every(m=>this.cfg.territory(p)({x:m.x,y:m.y}))&&ms.every(m=>dt(m)-m.r>6);if(b){c1++;if(!this.overlapAny(u,ms))c2++;}}console.log('legal sin solape',c1,'con solape',c2);}if(process.env.DEBUGDEP)console.log('RELAX',u.name,u.n0,u.r,'armyArea',arm.units.reduce((a,q)=>a+Math.PI*q.r*q.r*q.n0,0).toFixed(0),'units',arm.units.length,this.cfg.mapName,'terr',this.terrain.map(t=>t.x0.toFixed(0)+','+t.y0.toFixed(0)).join(' '));}}
+    for(let i=0;i<4000&&!ok;i++){const pt={x:1+this.rng.next()*(this.W-2),y:1+this.rng.next()*(this.H-2)};const cols=shapes(u)[i%shapes(u).length];const ms=G.formation(u.n0,u.shape||u.r,pt.x,pt.y,cols);if(ms.every(m=>this.inBoard([m])&&this.cfg.territory(p)({x:m.x,y:m.y})&&(!this.cfg.gh||!this.cfg.distOut||this.cfg.distOut(p)(m)>=Math.max(...G.ext(m))-1e-9))&&!this.unstableHit(ms)&&!this.overlapAny(u,ms)){this.place(u,pt.x,pt.y,cols);this.units.push(u);ok=true;this.say('  (despliegue relajado: sin hueco legal a >6" para '+u.name+')');if(process.env.DEBUGDEP){console.log(arm.units.map(q=>q.name+':'+(q.models.length?q.models[0].x.toFixed(0)+','+q.models[0].y.toFixed(0):'-')+'/'+q.n0+'x'+q.r).join(' | '));let c1=0,c2=0;for(let x=1;x<=29;x+=0.5)for(let y=1;y<=21;y+=0.5)for(const cols of shapes(u)){const ms=G.formation(u.n0,u.shape||u.r,x,y,cols);const b=ms.every(m=>this.inBoard([m]))&&ms.every(m=>this.cfg.territory(p)({x:m.x,y:m.y}))&&ms.every(m=>dt(m)-m.r>(this.cfg.gh?9:6));if(b){c1++;if(!this.overlapAny(u,ms))c2++;}}console.log('legal sin solape',c1,'con solape',c2);}if(process.env.DEBUGDEP)console.log('RELAX',u.name,u.n0,u.r,'armyArea',arm.units.reduce((a,q)=>a+Math.PI*q.r*q.r*q.n0,0).toFixed(0),'units',arm.units.length,this.cfg.mapName,'terr',this.terrain.map(t=>t.x0.toFixed(0)+','+t.y0.toFixed(0)).join(' '));}}
     if(!ok){let q=null;for(let k=0;k<400&&!q;k++){const c={x:2+this.rng.next()*(this.W-4),y:2+this.rng.next()*(this.H-4)};if(this.cfg.territory(p)(c))q=c;}q=q||{x:this.W/2,y:p===this.cfg.attacker?4:this.H-4};this.place(u,q.x,q.y);this.units.push(u);this.say('  (despliegue forzado: sin hueco legal para '+u.name+')');if(process.env.DEBUGDEP)console.log('FORZADO',u.name,u.n0,u.r);}}
-  }}
+  }
+  };return {p,base,tryUnit,full,failed:false};};
+ const S=order.map(mk);
+ if(this.cfg.gh){ // GH 2026-27: «El atacante empieza el despliegue (Core 10.0)»: los jugadores se alternan unidad a unidad (Deploy abilities); cuando uno se queda sin unidades, el otro sigue. El jugador elige qué unidad despliega.
+  const rem=S.map(s=>s.base.slice());const late=u=>/^(Tzaangor Enlightened|Squig Hoppers|Pusgoyle Blightlord|Plaguebearers|Bladegheist Revenants|Dreadscythe Harridans|Ironguts|Ironblaster|Mournfang Pack|Ogor Gluttons|Brutes|Morghast Archai|Mortek Guard|Chaos Knights|Hunters of Huanchi|Spawn of Chotec|Vargheists|Yndrasta.*|Annihilators)$/.test(u.name);
+  this._depOrder=[];
+  while(rem.some(r=>r.length)){for(const s of S){const r=rem[S.indexOf(s)];if(!r.length)continue;
+   const pool=r.some(u=>!late(u))?r.filter(u=>!late(u)):r;let u=pool[0];
+   if(pool.length>1){const ag=this.agents[s.p];const labels=pool.map(x=>x.name+' #'+x.id);const c=ag.choose?ag.choose(this,'Despliegue: elige la unidad que despliegas ahora',labels,{player:s.p}):labels[0];u=pool[Math.max(0,labels.indexOf(c))];}
+   r.splice(r.indexOf(u),1);this._depOrder.push([s.p,u.id]);if(!s.tryUnit(u))s.failed=true;}}
+  for(const s of S)if(s.failed)s.full();
+ }else S.forEach(s=>s.full());
 };
 

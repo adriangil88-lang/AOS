@@ -175,3 +175,9 @@ Motor corregido: (1) Channel Wrath ahora suma +1 también a las tiradas de CANTO
 - FALLO REAL corregido en `engine/turn.js`: el underdog se recalculaba por PV cada ronda; ahora se bloquea (`_udLock`) tras una iniciativa tomada.
 - Mutantes detectados: quitar el bloqueo (7 violaciones) y umbral 11→5 (5 violaciones).
 - Límites impresos en el oráculo: sin puntos de mando en el motor, ronda 1 decide el atacante, texto GH parcial de Wahapedia.
+
+## Oráculo 8 (preparación: terreno, objetivos, despliegue, fury inicial)
+- `audit/gh_oracle8.js`: objetivos = libro en los 12 planes; terreno (>3" borde, >6" entre elementos como AVISOS de datos del mod; plan 7 ≤12"); despliegue de 12 planes × semillas × 2 atacantes: orden alternado desde el atacante, wholly en territorio propio, >9" del territorio enemigo, sin solape; banda 6–9" con agente adversario; fury inicial atacante 1 / defensor 2.
+- FALLOS REALES corregidos (Core 10.0/10.1): (1) el despliegue GH no alternaba (colocaba todo el atacante y luego el defensor) → ahora alterna unidad a unidad, el jugador elige la unidad; (2) distancia mínima 6" (Spearhead) → 9" del territorio enemigo; (3) «wholly within» solo miraba el centro de cada peana → ahora toda la peana (cfg.distOut).
+- Mutantes detectados: 9"→6", sin alternar, solo centros.
+- Límites impresos en el oráculo (ovaladas excluidas, cajas del mod para terreno, orientación del terreno sin segunda fuente, etc.).
