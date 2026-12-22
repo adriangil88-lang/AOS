@@ -18,7 +18,7 @@ const LIMITS=[
  'Secure the Gateway usa el control de terreno de Core 32.3.',
  'Plan 7: la restricción de colocación (a ≤12" de otro terreno no-FACTION) no se comprueba sobre la disposición del mod.',
  'Eruption of Fury: «ataques igual a dados de rage» los hace un único modelo alcanzable.',
- 'Battle Tactics: en simulación IA vs IA no se vieron completadas 1A,1C,2B,3B,3C,5A,5C,6B; con estados forzados a mano se validaron 2A,2C,3B,5A (sí se cumplen); 1A,1C,2B,3C,5C,6B quedan sin validar con ejemplo. 3C: «más unidades propias en territorio enemigo que unidades enemigas» se interpreta como unidades enemigas también dentro de su territorio (ambiguo en la carta, transcripción por OCR).',
+ 'Battle Tactics: en simulación IA vs IA no se vieron completadas 1A,1C,2B,3B,3C,5A,5C,6B; con estados forzados a mano se validaron 1A,1B,1C,2A,2B,2C,3B,4C,5A,5B,6A (sí se cumplen); 3A,3C,4A,4B,5C,6B,6C quedan sin validar con ejemplo (6B necesita 2 héroes y el ejército de prueba tiene 1). 3C: «más unidades propias en territorio enemigo que unidades enemigas» se interpreta como unidades enemigas también dentro de su territorio (ambiguo en la carta, transcripción por OCR).',
  'Selección de cartas por la IA: aún no varía (siempre cartas 1 y 2).',
  'Las reglas de Battle Tactics (2 cartas, 1 táctica por carta y 2 por turno, iniciativa) vienen de wahapedia, no del texto de las 12 fotos; el empate por tácticas figura como «victoria menor» y el motor solo lo trata como desempate.',
  'Puntuación recalculada de forma independiente para los 12 planes salvo los extras de terreno del plan 3 (3 y 7 VP) y las condiciones de Secure the Gateway; control de objetivos y _startCtrl/stable/coveted/primary/usedBack se leen del motor.'];
