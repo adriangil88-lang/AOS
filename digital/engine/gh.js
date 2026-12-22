@@ -12,7 +12,7 @@ function cellOf(x,y){if(!(x===x)||!(y===y))return [0,0];const cx=Math.max(0,Math
 function terrAt(plan,x,y){const [cx,cy]=cellOf(x,y);return MAPS[plan].territory[cy][cx];}
 // pares de objetivos (planes 4 y 7): mismo tipo de objetivo
 function pairsOf(plan){const o=MAPS[plan].objectives,by={};for(const x of o)(by[x.type]=by[x.type]||[]).push(x);return Object.values(by).filter(a=>a.length===2);}
-function makeObjectives(plan){return MAPS[plan].objectives.map((o,i)=>({id:i,x:o.x,y:o.y,type:o.type,name:TYPE_NAME[o.type],ctrl:null,gh:true}));}
+function makeObjectives(plan){return MAPS[plan].objectives.map((o,i)=>({id:i,x:o.x,y:o.y,type:o.type,name:TYPE_NAME[o.type],ctrl:null,gh:true,r:0.7874,cr:3.7874}));}
 // ---------- puntuación al final del turno de p (VP): s = {mine,theirs,objs,...} ----------
 // ctx: {plan,round,p,objs(array vivos),ctrl(o)->0|1|null,start(o)->control al inicio del turno,units?,usedBack?,primary?,stable?(o),coveted?,terrain?}
 function scorePlan(plan,ctx){

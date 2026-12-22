@@ -81,7 +81,7 @@ function formation(n,R,cx,cy,cols,th){
 // ---- Objetivos con forma (círculo {x,y,r} o rectángulo girado {x,y,w,h,rot}) ----
 // distancia de un punto a la forma del objetivo (0 si está dentro). Un modelo está sobre el objetivo (total o parcialmente) si objDist(o,m.x,m.y)-m.r<=0.
 function objDist(o,px,py){
- if(!o.w){return Math.max(0,Math.hypot(px-o.x,py-o.y)-(o.r||2));}
+ if(!o.w){return Math.max(0,Math.hypot(px-o.x,py-o.y)-(o.cr||o.r||2));}
  const c=Math.cos(o.rot||0),s=Math.sin(o.rot||0),dx=px-o.x,dy=py-o.y,lx=dx*c+dy*s,ly=-dx*s+dy*c;
  return Math.hypot(Math.max(Math.abs(lx)-o.w/2,0),Math.max(Math.abs(ly)-o.h/2,0));}
 // esquinas de un objetivo rectangular (orden horario en coordenadas de tablero)
@@ -94,7 +94,7 @@ const _segD=(p,a,b)=>{const dx=b.x-a.x,dy=b.y-a.y,L=dx*dx+dy*dy;let t=L?((p.x-a.
 const _inPoly=(p,P)=>{let c=false;for(let i=0,j=P.length-1;i<P.length;j=i++){if((P[i].y>p.y)!==(P[j].y>p.y)&&p.x<(P[j].x-P[i].x)*(p.y-P[i].y)/(P[j].y-P[i].y)+P[i].x)c=!c;}return c;};
 // distancia entre un rectángulo alineado R={x0,y0,x1,y1} y la forma del objetivo (0 si se tocan o solapan)
 function rectObjDist(R,o){
- if(!o.w){const dx=Math.max(R.x0-o.x,0,o.x-R.x1),dy=Math.max(R.y0-o.y,0,o.y-R.y1);return Math.max(0,Math.hypot(dx,dy)-(o.r||2));}
+ if(!o.w){const dx=Math.max(R.x0-o.x,0,o.x-R.x1),dy=Math.max(R.y0-o.y,0,o.y-R.y1);return Math.max(0,Math.hypot(dx,dy)-(o.cr||o.r||2));}
  const A=[{x:R.x0,y:R.y0},{x:R.x1,y:R.y0},{x:R.x1,y:R.y1},{x:R.x0,y:R.y1}],B=objCorners(o);
  if(A.some(p=>_inPoly(p,B))||B.some(p=>_inPoly(p,A)))return 0;
  let m=1e9;for(const p of A)for(let i=0;i<4;i++)m=Math.min(m,_segD(p,B[i],B[(i+1)%4]));for(const p of B)for(let i=0;i<4;i++)m=Math.min(m,_segD(p,A[i],A[(i+1)%4]));
@@ -105,7 +105,7 @@ function rectObjDist(R,o){
 // distancia entre un modelo y la forma del objetivo (≤0 = el modelo está sobre el objetivo, total o parcialmente). Círculos: igual que antes; óvalos: GJK.
 function objGapM(o,m){
  if(!isOval(m))return objDist(o,m.x,m.y)-m.r;
- const sh=o.w?{x:o.x,y:o.y,poly:objCorners(o)}:{x:o.x,y:o.y,r:o.r||2};return convexDist(m,sh)-1e-9;}
+ const sh=o.w?{x:o.x,y:o.y,poly:objCorners(o)}:{x:o.x,y:o.y,r:o.cr||o.r||2};return convexDist(m,sh)-1e-9;}
 // distancia entre un modelo y un rectángulo alineado R={x0,y0,x1,y1} (0 si se tocan o solapan)
 function rectGapM(m,R){if(!isOval(m))return Math.max(0,Math.hypot(Math.max(R.x0-m.x,0,m.x-R.x1),Math.max(R.y0-m.y,0,m.y-R.y1))-m.r);
  return convexDist(m,{x:(R.x0+R.x1)/2,y:(R.y0+R.y1)/2,poly:[{x:R.x0,y:R.y0},{x:R.x1,y:R.y0},{x:R.x1,y:R.y1},{x:R.x0,y:R.y1}]});}
