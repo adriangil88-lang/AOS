@@ -2,6 +2,7 @@
 const fs=require('fs'),path=require('path');const root=path.join(__dirname,'..');
 const files={};
 for(const f of fs.readdirSync(root+'/data'))if(f.endsWith('.json'))files[f]=JSON.parse(fs.readFileSync(root+'/data/'+f));
+for(const f of ['gh_maps.json','gh_terrain.json','gh_terrain2.json','gh_orient.json'])files[f]=JSON.parse(fs.readFileSync(root+'/engine/'+f));
 files['data_maps.json']=JSON.parse(fs.readFileSync(root+'/data_maps.json'));
 files['cards.json']=JSON.parse(fs.readFileSync(root+'/cards.json'));
 for(const l of ['easy','medium','hard']){const p=root+'/ai_weights_'+l+'.json';if(fs.existsSync(p))files['ai_weights_'+l+'.json']=JSON.parse(fs.readFileSync(p));}

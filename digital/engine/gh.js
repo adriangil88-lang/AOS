@@ -46,7 +46,7 @@ module.exports={MAPS,TERR,NAMES,TYPE_NAME,W,H,CW,CH,OBJ_R,cellOf,terrAt,pairsOf,
 // ---------- integración con el motor ----------
 const {Game}=require('./game.js');const P=Game.prototype;
 const rectDist=(pt,x0,y0,x1,y1)=>{const dx=Math.max(x0-pt.x,0,pt.x-x1),dy=Math.max(y0-pt.y,0,pt.y-y1);return Math.hypot(dx,dy);};
-P.ghSetup=function(plan,att){const cfg=this.cfg;cfg.gh=plan;const cls=p=>p===cfg.attacker?'A':'D';
+P.ghSetup=function(plan,att){const cfg=this.cfg;cfg.gh=plan;cfg.W=W;cfg.H=H;this.W=W;this.H=H;require('./geom.js').BOARD.W=W;require('./geom.js').BOARD.H=H;const cls=p=>p===cfg.attacker?'A':'D';
  const tr=MAPS[plan].territory;const cells=c=>{const L=[];for(let cy=0;cy<4;cy++)for(let cx=0;cx<4;cx++)if(tr[cy][cx]===c)L.push([cx*CW,cy*CH,(cx+1)*CW,(cy+1)*CH]);return L;};
  cfg.territory=p=>{const c=cls(p);return pt=>terrAt(plan,pt.x,pt.y)===c;};
  cfg.distTo=q=>{const L=cells(cls(q));return pt=>L.reduce((m,r)=>Math.min(m,rectDist(pt,...r)),1e9);};
