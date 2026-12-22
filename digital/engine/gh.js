@@ -17,15 +17,16 @@ function makeObjectives(plan){return MAPS[plan].objectives.map((o,i)=>({id:i,x:o
 // ctx: {plan,round,p,objs(array vivos),ctrl(o)->0|1|null,start(o)->control al inicio del turno,units?,usedBack?,primary?,stable?(o),coveted?,terrain?}
 function scorePlan(plan,ctx){
  const {p,objs,ctrl}=ctx;const mine=objs.filter(o=>ctrl(o)===p),theirs=objs.filter(o=>ctrl(o)===1-p);const parts={};let s=0;const add=(k,v)=>{if(v){parts[k]=(parts[k]||0)+v;s+=v;}};
+ const livePairs=()=>{const by={};for(const o of objs)(by[o.type]=by[o.type]||[]).push(o);return Object.values(by).filter(a=>a.length===2);};
  const std=()=>{if(mine.length>=1)add('≥1',3);if(mine.length>=2)add('≥2',3);if(mine.length>theirs.length)add('más',4);};
  switch(plan){
   case 1:case 6:case 11:std();break;
   case 2:if(mine.length>=1)add('≥1',3);if(mine.length>=2)add('≥2',3);
    if(ctx.round===1){if(mine.length>theirs.length)add('más',4);}else if(mine.some(o=>ctx.start(o)===1-p))add('quitado',4);break;
   case 3:std();{const n=objs.length;if(n<=1&&ctx.terrainInEnemy&&ctx.terrainInEnemy(p)>=1)add('terreno',3);if(n===0&&ctx.terrainCtl&&ctx.terrainCtl(p)>ctx.terrainCtl(1-p))add('terrenos',7);}break;
-  case 4:if(mine.length>=1)add('≥1',3);if(mine.length>=2)add('≥2',3);if(pairsOf(4).length===0?false:pairsOf(4).some(pr=>pr.every(o=>ctrl(o)===p)))add('par',4);break;
+  case 4:if(mine.length>=1)add('≥1',3);if(mine.length>=2)add('≥2',3);if(livePairs().some(pr=>pr.every(o=>ctrl(o)===p)))add('par',4);break;
   case 5:{const t=ctx.coveted;if(mine.length>=1)add('≥1',3);if(t&&t.length&&t.every(o=>ctrl(o)===p))add('par codiciado',3);if(mine.length>theirs.length)add('más',4);}break;
-  case 7:if(mine.length>=1)add('≥1',3);if(pairsOf(7).some(pr=>pr.every(o=>ctrl(o)===p)))add('par',3);if(mine.length>theirs.length)add('más',4);break;
+  case 7:if(mine.length>=1)add('≥1',3);if(livePairs().some(pr=>pr.every(o=>ctrl(o)===p)))add('par',3);if(mine.length>theirs.length)add('más',4);break;
   case 8:if(mine.some(o=>o.type==='lion'))add('leones',3);if(mine.some(o=>o.type==='sun'))add('sol',3);if(mine.length>theirs.length)add('más',4);break;
   case 9:if(mine.length>=1)add('≥1',3);if(ctx.round===1){if(mine.length>=2)add('≥2',3);}else if(ctx.usedBack)add('base',3);if(mine.length>theirs.length)add('más',4);break;
   case 10:{const st=objs.filter(o=>ctx.stable(o)),m2=st.filter(o=>ctrl(o)===p),t2=st.filter(o=>ctrl(o)===1-p);if(m2.length>=1)add('≥1 est.',3);if(m2.length>=2)add('≥2 est.',3);if(m2.length>t2.length)add('más est.',4);}break;

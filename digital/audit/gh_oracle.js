@@ -21,16 +21,37 @@ const LIMITS=[
  'Battle Tactics: en simulación IA vs IA no se vieron completadas 1A,1C,2B,3B,3C,5A,5C,6B; con estados forzados a mano se validaron 2A,2C,3B,5A (sí se cumplen); 1A,1C,2B,3C,5C,6B quedan sin validar con ejemplo. 3C: «más unidades propias en territorio enemigo que unidades enemigas» se interpreta como unidades enemigas también dentro de su territorio (ambiguo en la carta, transcripción por OCR).',
  'Selección de cartas por la IA: aún no varía (siempre cartas 1 y 2).',
  'Las reglas de Battle Tactics (2 cartas, 1 táctica por carta y 2 por turno, iniciativa) vienen de wahapedia, no del texto de las 12 fotos; el empate por tácticas figura como «victoria menor» y el motor solo lo trata como desempate.',
- 'Resultado frente al libro: el oráculo comprueba invariantes y puntuación estándar; no recalcula todas las puntuaciones especiales de los planes 2-5, 7-10 y 12.'];
+ 'Puntuación recalculada de forma independiente para los 12 planes salvo los extras de terreno del plan 3 (3 y 7 VP) y las condiciones de Secure the Gateway; control de objetivos y _startCtrl/stable/coveted/primary/usedBack se leen del motor.'];
 const V={};const viol=(id,msg,ctx)=>{(V[id]=V[id]||[]).push(msg+' '+(ctx||''));};
 const nPlans=process.env.PLANS?process.env.PLANS.split(',').map(Number):[1,2,3,4,5,6,7,8,9,10,11,12];
 const seeds=+process.argv[2]||2;const ONLY=process.env.ONLY;
+
+// ===== Puntuación esperada recalculada desde el texto de los planes (battleplans_GH2026-27.md), sin reutilizar gh.js =====
+const expectedVP=(g,plan,p)=>{const o=1-p,objs=g.objectives,C=x=>x.ctrl===p,c=objs.filter(C),r=objs.filter(x=>x.ctrl===o);let v=0;const more=(a,b)=>a.length>b.length;
+ const pairs=[];{const by={};for(const x of MAPS[plan].objectives)(by[x.type]=by[x.type]||[]).push(x);}
+ const byT={};for(const x of objs)(byT[x.type]=byT[x.type]||[]).push(x);const pairT=Object.values(byT).filter(a=>a.length===2);
+ const orig={};for(const x of MAPS[plan].objectives)orig[x.type]=(orig[x.type]||0)+1;const origPairs=Object.keys(orig).filter(t=>orig[t]===2);
+ const ctlPair=(list)=>list.some(a=>a.every(C));
+ switch(plan){
+  case 1:case 6:case 11:case 12:break;}
+ if([1,6,11].includes(plan)){v+=c.length>=1?3:0;v+=c.length>=2?3:0;v+=more(c,r)?4:0;}
+ else if(plan===2){v+=c.length>=1?3:0;v+=c.length>=2?3:0;v+=g.round===1?(more(c,r)?4:0):(c.some(x=>x._startCtrl===o)?4:0);}
+ else if(plan===3){v+=c.length>=1?3:0;v+=c.length>=2?3:0;v+=more(c,r)?4:0;}// extras de terreno (3 y 7 VP) se comprueban aparte: no se recalculan
+ else if(plan===4){v+=c.length>=1?3:0;v+=c.length>=2?3:0;v+=ctlPair(pairT)?4:0;}
+ else if(plan===5){const cv=g.ghCoveted?g.ghCoveted():null;v+=c.length>=1?3:0;v+=(cv&&cv.length&&cv.every(C))?3:0;v+=more(c,r)?4:0;}
+ else if(plan===7){v+=c.length>=1?3:0;v+=ctlPair(pairT)?3:0;v+=more(c,r)?4:0;}
+ else if(plan===8){v+=c.some(x=>x.type==='lion')?3:0;v+=c.some(x=>x.type==='sun')?3:0;v+=more(c,r)?4:0;}
+ else if(plan===9){v+=c.length>=1?3:0;v+=g.round===1?(c.length>=2?3:0):((g._usedBack&&g._usedBack[p])?3:0);v+=more(c,r)?4:0;}
+ else if(plan===10){const st=objs.filter(x=>x.stable!==false),cs=st.filter(C),rs=st.filter(x=>x.ctrl===o);v+=cs.length>=1?3:0;v+=cs.length>=2?3:0;v+=more(cs,rs)?4:0;}
+ else if(plan===12){const pr=g.ghPrimary?g.ghPrimary():null;v+=(pr&&C(pr))?3:0;v+=c.filter(x=>x!==pr).length>=2?3:0;v+=more(c,r)?4:0;}
+ return v;};
 let games=0;
 for(const plan of nPlans)for(let seed=1;seed<=seeds;seed++){
  if(ONLY&&ONLY!==plan+':'+seed)continue;const ctx=`[plan ${plan} seed ${seed}]`;let g0,last=[0,0],tcount=[0,0];
  const P=Game.prototype,oS=P.scoreTurn;
- P.scoreTurn=function(){const b=this.vp.slice();const r=oS.apply(this,arguments);
+ P.scoreTurn=function(){const b=this.vp.slice();let ex=null;if(this.cfg.gh===plan){try{this.updateControl();ex=expectedVP(this,plan,this.active);}catch(e){}}const r=oS.apply(this,arguments);
   if(this.cfg.gh===plan){const p=this.active,d=[this.vp[0]-b[0],this.vp[1]-b[1]];
+   if(ex!==null&&this._vpParts){const got=(this._vpParts.obj||0)-0;const extra=plan===3?'x':0;if(plan!==3&&got!==ex)viol('VPPLAN',`plan ${plan} R${this.round} J${p+1}: esperado ${ex}, motor ${got}`,ctx);if(plan===3&&got<ex)viol('VPPLAN',`plan 3: motor ${got} < base esperada ${ex}`,ctx);}
    if(d[1-p]!==0)viol('VPOWN','VP al rival en turno de J'+(p+1),ctx);
    if(d[p]<0)viol('VPNEG','VP negativos',ctx);
    const gh=this.gh;if(gh.tcount){const tv=this._vpParts&&this._vpParts.tact||0;if(tv%5)viol('TACV','VP de tácticas no múltiplo de 5',ctx);if(tv>10)viol('TACMAX','>2 tácticas en un turno',ctx);

@@ -149,3 +149,4 @@ Erratas abril 2026 aplicadas a data/*.json (script tools/apply_errata.py). Pendi
 - UI: selector «Campo de batalla» (clásico o plan GH 1-12), vista 3D escalada; sw `aos-v129`.
 - Oráculo: `audit/gh_oracle.js` (invariantes + lista de LÍMITES dentro del propio oráculo).
 - Pendiente: tácticas nunca cumplidas (1A,1C,2B,3B,3C,5A,5C,6B), elección de cartas por autoaprendizaje, popups GH arrastrables en la UI, carátula cozy, recálculo completo de puntuaciones especiales en el oráculo.
+- 22-dic: el oráculo GH (puntuación recalculada de los 12 planes) halló un fallo real: los «pares de objetivos» (planes 4, 7 y Violent Tremor del 10) comparaban objetivos del mapa y no los de la partida → nunca puntuaban. Corregido (sw aos-v132).

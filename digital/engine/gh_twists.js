@@ -30,7 +30,7 @@ P.ghTwistStartRound=function(){const g=this.gh,pl=g.plan,ud=underdog(this);
    for(const u of contesters(this,o))this.mortal(u,lvl,null);g.instability=1;}}
  if(pl===10){if(this.round===1){for(const o of this.objectives)o.stable=true;for(const p of [this.cfg.attacker,this.cfg.defender]){const mine=this.objectives.filter(o=>o.stable&&this.cfg.territory(p)({x:o.x,y:o.y}));
     if(mine.length){const o=ask(this,p,'Tread Carefully: objetivo en tu territorio que deja de ser estable',mine);o.stable=false;this.say(`  Tread Carefully J${p+1}: ${label(o)} ya no es estable`);announce(this,p,'Tread Carefully',[['Deja de ser estable',label(o)]]);}}}
-  else if(ud>=0){const p=ud;const prs=gh.pairsOf(10).filter(pr=>pr.some(o=>o.stable)&&pr.some(o=>!o.stable)&&pr.every(o=>this.objectives.includes(o)));
+  else if(ud>=0){const p=ud;const prs=(()=>{const by={};for(const o of this.objectives)(by[o.type]=by[o.type]||[]).push(o);return Object.values(by).filter(a=>a.length===2);})().filter(pr=>pr.some(o=>o.stable)&&pr.some(o=>!o.stable));
    if(prs.length&&yesno(this,p,'Violent Tremor: ¿usar?')){const pr=ask(this,p,'Violent Tremor: par de objetivos',prs.map(x=>x.map(label).join(' ↔ ')));const sel=prs.find(x=>x.map(label).join(' ↔ ')===pr)||prs[0];
     for(const o of sel)o.stable=!o.stable;announce(this,p,'Violent Tremor',[['Par',pr]]);}}}
  if(pl===11&&ud>=0){const p=ud;const t=this.objectives.filter(o=>o.type==='hammer'||o.type==='sun');if(t.length&&yesno(this,p,'To the Ships!: ¿usar?')){const o=ask(this,p,'To the Ships!: objetivo a retirar',t);announce(this,p,'To the Ships!',[['Retirado',label(o)]]);this.objectives=this.objectives.filter(x=>x!==o);}}
