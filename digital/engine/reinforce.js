@@ -1,7 +1,7 @@
 'use strict';
 // CALL FOR REINFORCEMENTS (Spearhead 7.0 / Core 24.2): "Once Per Turn, Your Movement Phase. Elegir unidad amiga REINFORCEMENTS destruida; colocar una unidad de reemplazo idéntica wholly en territorio propio, wholly a ≤6" del borde del campo y no en combate. Cada una solo puede reemplazarse una vez; los reemplazos no se reemplazan."
 const {Game,makeUnit}=require('./game.js');const G=require('./geom.js');const P=Game.prototype;
-const edgeFar=m=>{let mx=0;const N=16,b=G.isOval(m)?null:m.r;for(let k=0;k<N;k++){const a=2*Math.PI*k/N;const p=G.sup(m,Math.cos(a),Math.sin(a));mx=Math.max(mx,Math.min(p[0],p[1],30-p[0],22-p[1]));}return mx;}; // punto de la peana más alejado del borde del campo (wholly within 6" ⇒ ≤6)
+const edgeFar=(m,W,H)=>{let mx=0;const N=16,b=G.isOval(m)?null:m.r;for(let k=0;k<N;k++){const a=2*Math.PI*k/N;const p=G.sup(m,Math.cos(a),Math.sin(a));mx=Math.max(mx,Math.min(p[0],p[1],W-p[0],H-p[1]));}return mx;}; // punto de la peana más alejado del borde del campo (wholly within 6" ⇒ ≤6)
 P.reinfCandidates=function(p){return this.units.filter(u=>u.owner===p&&u.destroyed&&u.reinf&&!u.replaced&&!u.replacement);};
 P.reinfSpot=function(p,u,n,ag){
  const alt=this.reinfAlt&&this.reinfAlt[p];const f=this.live(1-p);
@@ -12,7 +12,7 @@ P.reinfSpot=function(p,u,n,ag){
   if(f.some(e=>G.withinC(t,e)))continue; // no en combate (combat range estricto <3")
   if(this.overlapAny(u,ms)||this.unstableHit(ms))continue;
   if(alt){const c=alt.from();if(!c||!ms.every(m=>c.models.some(mm=>G.gap(m,mm)<=alt.r)))continue;}
-  else{const dt=this.cfg.distTo(1-p);if(!ms.every(m=>this.cfg.territory(p)({x:m.x,y:m.y})&&dt({x:m.x,y:m.y})>=Math.max(...G.ext(m))-1e-9))continue;if(!ms.every(m=>edgeFar(m)<=6+1e-9))continue;} // wholly en territorio propio y wholly a ≤6" del borde (Spearhead 7.0)
+  else{/* GH: «wholly within friendly territory» = ninguna parte de la peana fuera de las casillas propias (también respecto de las neutrales) */const dt=this.cfg.distTo(1-p);if(!ms.every(m=>this.cfg.territory(p)({x:m.x,y:m.y})&&(this.cfg.distOut?this.cfg.distOut(p)(m)>=Math.max(...G.ext(m))-1e-9:dt({x:m.x,y:m.y})>=Math.max(...G.ext(m))-1e-9)))continue;if(!ms.every(m=>edgeFar(m,this.W,this.H)<=6+1e-9))continue;} // wholly en territorio propio y wholly a ≤6" del borde (Spearhead 7.0)
   return ms;}
  return null;};
 // Core 24.2: la unidad de reemplazo es NUEVA con la misma warscroll: recibe lo que warscroll, regimiento, rasgos y mejoras dan a las unidades al inicio de la batalla,

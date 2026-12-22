@@ -8,7 +8,7 @@ module.exports=function install(g,owner){ if(!g._replay)(g._installs=g._installs
  const mine=()=>g.units.filter(u=>u.owner===owner);
  const wh=(u,c,r)=>u.models.every(m=>c.models.some(mm=>G.gap(m,mm)<=r));
  const touching=(u,o)=>u.models.some(m=>require('../geom.js').objGapM(o,m)<=0); // geometría real del objetivo (círculo o rectángulo)
- const terr=()=>g.cfg&&g.cfg.territory?g.cfg.territory(owner):null;
+ const terr=()=>g.cfg&&g.cfg.territory?(m=>g.whollyWithin(owner,m)):null;
  const pk=()=>g.round+'.'+g.turn+'.'+g.phase;
  // Eye of the Gods table (PDF LuckyGoat pg38): 1 Snubbed by the Gods: No effect. 2 Ward of Tzeentch: This unit has WARD (6+). 3 Grace of Slaanesh: Add 1 to run rolls for this unit. 4 Blessing of Nurgle: Subtract 1 from wound rolls for attacks that target this unit. 5 Fury of Khorne: Add 1 to the Rend characteristic of this unit's melee weapons. 6 Champion of Chaos: Pick any ability from the table.
  const NAMES=['','Snubbed by the Gods','Ward of Tzeentch','Grace of Slaanesh','Blessing of Nurgle','Fury of Khorne','Champion of Chaos'];

@@ -9,7 +9,7 @@ module.exports=function install(g,owner){ if(!g._replay)(g._installs=g._installs
  const wh=(u,c,r)=>u.models.every(m=>c.models.some(mm=>G.gap(m,mm)<=r));
  // Better Late Than Never — Setup / Your Movement Phase: "A unit of Ironguts with 4 models is not set up during the deployment phase. Instead, in the third battle round, that unit can use the following ability: LET'S GET STUCK IN - Your Movement Phase. Effect: Set up this unit wholly within friendly territory, wholly within 6" of the battlefield edge, and not in combat."
  const late=mine().find(u=>u.name==='Ironguts'&&u.n0===4);if(late)late.reserve=true;
- A[owner].push({name:"Let's Get Stuck In",phase:'movement',who:'own',trait:true,can:()=>!!late&&late.reserve&&!late.destroyed&&g.round===3,run(ag){const u=late,f=g.live(1-owner),terr=g.cfg&&g.cfg.territory?g.cfg.territory(owner):null;
+ A[owner].push({name:"Let's Get Stuck In",phase:'movement',who:'own',trait:true,can:()=>!!late&&late.reserve&&!late.destroyed&&g.round===3,run(ag){const u=late,f=g.live(1-owner),terr=g.cfg&&g.cfg.territory?(m=>g.whollyWithin(owner,m)):null;
   const edge=(m)=>Math.min(m.x+G.ext(m)[0],m.y+G.ext(m)[1],g.W-m.x+G.ext(m)[0],g.H-m.y+G.ext(m)[1])<=6; // «wholly within 6"»: el modelo entero (centro + radio)
   for(let i=0;i<2000;i++){const p=ag.deployPoint?ag.deployPoint(g,u,i):{x:g.rng.next()*g.W,y:g.rng.next()*g.H};const ms=G.formation(u.n0,u.shape||u.r,p.x,p.y);const tmp={models:ms};
    if(ms.every(m=>g.inBoard([m])&&edge(m)&&(!terr||terr(m)))&&f.every(e=>G.unitGap(tmp,e)>3)&&!g.overlapAny(u,ms)){g.place(u,p.x,p.y);u.reserve=false;if(!g.units.includes(u))g.units.push(u);return;}}}});

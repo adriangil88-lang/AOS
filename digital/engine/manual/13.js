@@ -9,7 +9,7 @@ module.exports=function install(g,owner){ if(!g._replay)(g._installs=g._installs
  const gen=()=>g.live(owner).find(u=>u.general),tk=()=>g.round*10+g.turn;
  const mine=()=>g.units.filter(u=>u.owner===owner);
  const wh=(u,c,r)=>u.models.every(m=>c.models.some(mm=>G.gap(m,mm)<=r));
- const whTerr=(u,p)=>u.models.every(m=>g.cfg.territory(p)(m));
+ const whTerr=(u,p)=>u.models.every(m=>g.whollyWithin(p,m));
  // Under the Light of the Bad Moon — Once Per Battle, Start of the First Battle Round, Declare: "Pick a territory (either friendly territory or enemy territory) to be under the Light of the Bad Moon. If both players can use this ability, the players roll off and the winner picks... The territory picked remains under the Light of the Bad Moon in the first and second battle rounds. In the third and fourth battle rounds, the other territory is under the Light of the Bad Moon." Effect: Frothing Zealots / Lunar Squigs / Moonlit Hide (ver abajo).
  g.on('startRound',(gg,{round})=>{if(round!==1||g.moon)return;let w=owner;if(g.moonUsers[0]&&g.moonUsers[1]){let a,b;do{a=g.rng.d6();b=g.rng.d6();}while(a===b);w=a>b?0:1;}
   const ag=g.agents[w],c=ag.choose?ag.choose(g,'Under the Light of the Bad Moon',['friendly','enemy'],{}):'friendly';g.moon={user:w,first:c==='friendly'?w:1-w};g.say(`  Luz de la Luna Mala sobre el territorio de J${g.moon.first+1} (rondas 1-2)`);});

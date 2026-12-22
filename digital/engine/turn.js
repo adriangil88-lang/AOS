@@ -1,5 +1,5 @@
 'use strict';const OD=require('./geom.js').objDist;
-const {Game,makeUnit}=require('./game.js');require('./events.js');require('./abilities.js');require('./dispatch.js');require('./cards.js');require('./commands.js');require('./twists.js');require('./relics.js');require('./prebattle.js');require('./gh.js');require('./reinforce.js');require('./split.js');require('./terrain.js');const G=require('./geom.js');
+const {Game,makeUnit}=require('./game.js');require('./events.js');require('./abilities.js');require('./dispatch.js');require('./cards.js');require('./commands.js');require('./twists.js');require('./relics.js');require('./prebattle.js');require('./gh.js');require('./reinforce.js');require('./split.js');require('./terrain.js');require('./paths.js');const G=require('./geom.js');
 const OBJ_R=2; // Spearhead 6.0/6.1: el objetivo es todo el círculo impreso (radio 2"); un modelo sobre él (total o parcialmente) lo disputa
 const P=Game.prototype;
 const tk=(g)=>g.round*10+g.turn;
@@ -19,10 +19,10 @@ P.translate=function(u,dest,maxD,rule){
  const c0=this.centroid(u),L=Math.hypot(dest.x-c0.x,dest.y-c0.y);const want=Math.min(maxD,L);
  const orig=u.models.map(m=>({...m}));const r0=this._translate0(u,dest,maxD,rule);
  if(r0>=want-1||L<1e-6||this._noDetour)return r0;
- const fin0=u.models.map(m=>({...m})),sc=(ms)=>{const c={x:ms.reduce((a,m)=>a+m.x,0)/ms.length,y:ms.reduce((a,m)=>a+m.y,0)/ms.length};return Math.hypot(dest.x-c.x,dest.y-c.y);};
- let best={r:r0,ms:fin0,sc:r0>0?sc(fin0):1e9};const ang=Math.atan2(dest.y-c0.y,dest.x-c0.x);
- for(const da of [0.5,-0.5,1.0,-1.0]){u.models=orig.map(m=>({...m}));const d2={x:c0.x+L*Math.cos(ang+da),y:c0.y+L*Math.sin(ang+da)};const r=this._translate0(u,d2,maxD,rule);if(r<=0)continue;const s2=sc(u.models);if(s2<best.sc-1e-6||(r0<=0&&best.r<=0)){best={r,ms:u.models.map(m=>({...m})),sc:s2};}}
- if(best.r>0&&best.r!==r0||best.ms!==fin0){u.models=best.ms;}else u.models=best.r>0?best.ms:orig;
+ const fin0=u.models.map(m=>({...m})),ps0=u._paths,sc=(ms)=>{const c={x:ms.reduce((a,m)=>a+m.x,0)/ms.length,y:ms.reduce((a,m)=>a+m.y,0)/ms.length};return Math.hypot(dest.x-c.x,dest.y-c.y);};
+ let best={r:r0,ms:fin0,ps:ps0,sc:r0>0?sc(fin0):1e9};const ang=Math.atan2(dest.y-c0.y,dest.x-c0.x);
+ for(const da of [0.5,-0.5,1.0,-1.0]){u.models=orig.map(m=>({...m}));const d2={x:c0.x+L*Math.cos(ang+da),y:c0.y+L*Math.sin(ang+da)};const r=this._translate0(u,d2,maxD,rule);if(r<=0)continue;const s2=sc(u.models);if(s2<best.sc-1e-6||(r0<=0&&best.r<=0)){best={r,ms:u.models.map(m=>({...m})),ps:u._paths,sc:s2};}}
+ if(best.r>0&&best.r!==r0||best.ms!==fin0){u.models=best.ms;}else u.models=best.r>0?best.ms:orig;u._paths=best.r>0?best.ps:null;
  return best.r;};
 P._translate=function(u,dest,maxD,rule,face){
  const c=this.centroid(u);let dx=dest.x-c.x,dy=dest.y-c.y;const L=Math.hypot(dx,dy);if(L<1e-6||maxD<=0)return 0;const FA=Math.atan2(dx,dy),TH=m=>face?FA:undefined;const ovU=u.models.some(G.isOval),selfOK=nm=>{for(let i=0;i<nm.length;i++)for(let j=i+1;j<nm.length;j++)if(G.overlap(nm[i],nm[j]))return false;return G.coherent({models:nm,coh:u.coh});}; // girar las peanas ovaladas sobre su sitio cambia su huella: solo vale si la unidad sigue coherente y sin solapes
@@ -31,18 +31,19 @@ P._translate=function(u,dest,maxD,rule,face){
  let dEnter=1e9;if(rule==='noCombat'&&enemies.length&&!fly){ // FAQ 15.4 / Core 29.0: FLY cruza combat ranges enemigos aunque Normal Move diga que no puede entrar en combate (sí sigue sin poder acabar en combate)
  for(let s=0.25;s<=Math.min(maxD,L)+1e-9;s+=0.25){const pm={models:u.models.map(m=>G.mv(m,m.x+dx/L*s,m.y+dy/L*s,TH(m))),name:u.name,id:u.id,kw:u.kw,fx:u.fx,owner:u.owner};if(enemies.some(e=>G.withinC(pm,e)&&this.visible(pm,e,true)&&this.visible(e,pm,true))){dEnter=s;break;}}}
  for(let d=Math.min(maxD,L);d>0.05;d-=0.25){
-  if(d>=dEnter-1e-9)continue;
   const nm=u.models.map(m=>G.mv(m,m.x+dx/L*d,m.y+dy/L*d,TH(m)));
   {const te=u.fx.find(f=>f.k==='moveTowardEdge'&&(!f.cond||f.cond({},this)));if(te){const de=(p,e)=>e==='top'?p.y:e==='bottom'?this.H-p.y:e==='left'?p.x:this.W-p.x;const c1={x:c.x+dx/L*d,y:c.y+dy/L*d};if(de(c1,te.edge)>=de(c,te.edge))continue;}}
   if(!this.inBoard(nm))continue;if(face&&ovU&&!selfOK(nm))continue;if(this.overlapAny(u,nm))continue;if(this.unstableHit&&this.unstableHit(nm))continue; // UNSTABLE: no se puede acabar un movimiento sobre el terreno inestable
-  if(!u.kw.includes('FLY')&&this.pathBlocked(u,dx/L*d,dy/L*d,TH))continue; // no se puede atravesar modelos (Core 15.0) sin FLY
-  if(this.moveCost(u,dx/L*d,dy/L*d)>maxD+1e-9&&!fly)continue; // Core 15.2: subir/bajar terreno >1" cuenta la distancia vertical dentro del movimiento
+  let pcT=null;if(!u.kw.includes('FLY')){pcT=this.movePaths(u,dx/L*d,dy/L*d,TH,maxD);if(!pcT)continue;} // Core 15.0: no se atraviesa ningún modelo (propio o enemigo): cada modelo rodea por su camino más corto, recorrido ≤ máximo
+  if(!(pcT&&pcT.detour)&&d>=dEnter-1e-9)continue; // trayecto recto: no entrar en combate en ninguna parte del movimiento
+  if(pcT&&pcT.detour&&rule==='noCombat'&&!fly&&enemies.length){let hitC=false;const Lm=pcT.maxLen;for(let s=0.25;s<=Lm+1e-9&&!hitC;s+=0.25){const pm={models:u.models.map((m,i)=>{const q=this.pathPos(pcT.paths[i],Math.min(s,pcT.paths[i].len));return G.mv(m,q[0],q[1],TH(m));}),name:u.name,id:u.id,kw:u.kw,fx:u.fx,owner:u.owner};if(enemies.some(e=>G.withinC(pm,e)&&this.visible(pm,e,true)&&this.visible(e,pm,true)))hitC=true;}if(hitC)continue;}
+  if(this.moveCost(u,dx/L*d,dy/L*d)+(pcT&&pcT.detour?Math.max(0,pcT.maxLen-d):0)>maxD+1e-9&&!fly)continue; // Core 15.2: subir/bajar terreno >1" cuenta la distancia vertical dentro del movimiento
   const tmp={models:nm,name:u.name,id:u.id,kw:u.kw,fx:u.fx,owner:u.owner};
   if((rule==='noCombat'||rule==='noCombatEnd')&&enemies.some(e=>G.withinC(tmp,e)&&this.visible(tmp,e,true)))continue;     // no acabar en combate ('noCombat' además no puede entrar en combate en ningún punto del trayecto: ver dEnter)
   if(rule==='retreat'&&enemies.some(e=>G.withinC(tmp,e)))continue;                                  // Retreat: no acabar en combat range
   if(rule==='mustCombat'&&!enemies.some(e=>G.withinC(tmp,e)&&this.visible(tmp,e,true)&&this.visible(e,tmp,true)))continue;
   if(rule==='charge'&&!enemies.some(e=>G.unitGap(tmp,e)<=0.5+1e-6))continue;                         // Charge: acabar a ≤½"
-  u.models=nm;u._mvT=this._tick;return d;}
+  u.models=nm;u._mvT=this._tick;u._paths=pcT?pcT.paths:null;return d;}
  return 0;};
 // Core 15.0: los modelos no pueden moverse a través de otros modelos. Devuelve true si el desplazamiento (ex,ey) de algún modelo de u choca con un modelo de otra unidad (propia o enemiga);
 // excepción de habilidades que permiten atravesar enemigos (flyMove con blockers: p. ej. Riders of Ruin).
@@ -51,6 +52,10 @@ P.pathBlocked=function(u,ex,ey,TH){
  for(const o of this.units){if(o===u||o.destroyed||o.reserve)continue;for(const b of o.models)for(const m of u.models){const t=Math.max(0,Math.min(1,((b.x-m.x)*ex+(b.y-m.y)*ey)/(ex*ex+ey*ey||1)));if(Math.hypot(b.x-(m.x+ex*t),b.y-(m.y+ey*t))>Math.max(...G.ext(m))+Math.max(...G.ext(b))+0.05)continue;if(G.overlap(G.mv(m,m.x+ex*t,m.y+ey*t,TH(m)),b)){(o.owner===u.owner?fr:bl).add(o);}}}
  // los modelos propios se esquivan individualmente (el desplazamiento rígido de la unidad es una simplificación): solo bloquean los enemigos
  return bl.size>0&&!this.fx(u,'flyMove',{blockers:[...bl]}).has;};
+// unidades ENEMIGAS cuyos modelos corta la trayectoria recta rígida (para la excepción flyMove con blockers: p. ej. Riders of Ruin)
+P.enemyCross=function(u,ex,ey,TH){const bl=new Set();for(const o of this.units){if(o===u||o.destroyed||o.reserve||o.owner===u.owner)continue;for(const b of o.models)for(const m of u.models){const t=Math.max(0,Math.min(1,((b.x-m.x)*ex+(b.y-m.y)*ey)/(ex*ex+ey*ey||1)));if(Math.hypot(b.x-(m.x+ex*t),b.y-(m.y+ey*t))>Math.max(...G.ext(m))+Math.max(...G.ext(b))+0.05)continue;if(G.overlap(G.mv(m,m.x+ex*t,m.y+ey*t,TH(m)),b))bl.add(o);}}return bl;};
+// Core 15.0: cada modelo rodea por el camino más corto los modelos de otras unidades (propias y enemigas); devuelve el resultado de pathCheck o null si no se puede
+P.movePaths=function(u,ex,ey,TH,limit){const bl=this.enemyCross(u,ex,ey,TH);const skip=bl.size&&this.fx(u,'flyMove',{blockers:[...bl]}).has?bl:null;const pc=this.pathCheck(u,ex,ey,limit,{skip,TH});return pc.ok?pc:null;};
 P.ctlOf=function(u){const x=this.fx(u,'ctl',{}).sum;let v=u.ctl+(this.fx(u,'ignoreNegCtl',{}).has?Math.max(0,x):x);const cm=this.fx(u,'ctlMax',{});if(cm.set!==null&&cm.set!==undefined)v=Math.min(v,cm.set);return u.ctl>0?Math.max(1,v):Math.max(0,v);};
 P.doMove=function(u,kind,dest){
  if(this.fx(u,'noAbilities',{}).has)return; // «cannot use abilities» (Scroll of Petrification): tampoco Move
@@ -83,10 +88,10 @@ P.doCharge=function(u,target){
  for(let d=Math.max(0,need);d>=0;d-=0.1){
   const nm=u.models.map(m=>G.mv(m,m.x+dx*d,m.y+dy*d,fm?Math.atan2(dx,dy):undefined));
   if(!this.inBoard(nm)||this.overlapAny(u,nm)||this.unstableHit(nm))continue;if(fm&&u.models.some(G.isOval)&&!(()=>{for(let i=0;i<nm.length;i++)for(let j=i+1;j<nm.length;j++)if(G.overlap(nm[i],nm[j]))return false;return G.coherent({models:nm,coh:u.coh});})())continue;
-  if(!u.kw.includes('FLY')&&!target.pseudo&&this.pathBlocked(u,dx*d,dy*d,m=>fm?Math.atan2(dx,dy):undefined))continue; // la carga tampoco atraviesa modelos sin FLY
-  if(!u.kw.includes('FLY')&&this.moveCost(u,dx*d,dy*d)>r+1e-9)continue; // la distancia vertical también cuenta en la carga (Core 15.2)
+  let pcC=null;if(!u.kw.includes('FLY')&&!target.pseudo){pcC=this.movePaths(u,dx*d,dy*d,m=>fm?Math.atan2(dx,dy):undefined,r);if(!pcC)continue;} // la carga tampoco atraviesa modelos sin FLY (rodeo por el camino más corto ≤ tirada de carga)
+  if(!u.kw.includes('FLY')&&this.moveCost(u,dx*d,dy*d)+(pcC&&pcC.detour?Math.max(0,pcC.maxLen-d):0)>r+1e-9)continue; // la distancia vertical también cuenta en la carga (Core 15.2)
   const tmp={models:nm};if(!(target.pseudo?[target]:this.live(1-u.owner)).some(e=>G.unitGap(tmp,e)<=0.5+1e-6))continue;if(raw<7&&this.live(1-u.owner).some(e=>this.fx(e,'noChargeEndNear',{}).has&&G.unitGap(tmp,e)<=0.5+1e-6))continue;
-  u.models=nm;u._mvT=this._tick;moved=true;break;}}
+  u.models=nm;u._mvT=this._tick;u._paths=pcC?pcC.paths:null;moved=true;break;}}
  if(moved){u.chargedTurn=tk(this);this.emit('charged',{unit:u,from:_fc,target});this.say(`  ${u.name} J${u.owner+1} CARGA a ${target.name} (tirada ${r})`);return true;}
  this.say(`  ${u.name} J${u.owner+1} falla la carga: sitio bloqueado`);return false;};
 P.pileIn=function(u){
@@ -106,7 +111,8 @@ P.pileIn=function(u){
    for(;step>0.01;step-=0.1){const c=G.mv(m,u.models[i].x+ux*step,u.models[i].y+uy*step,Math.atan2(ux,uy));
     if(!this.inBoard([c])||this.unstableHit([c]))continue;
     let clash=false;for(const o of this.units){if(o.destroyed||o.reserve)continue;const list=o===u?nm.filter((q,k)=>k!==i):o.models;for(const q of list)if(G.overlap(c,q)){clash=true;break;}if(clash)break;}
-    if(clash)continue;m.x=c.x;m.y=c.y;m.th=c.th;break;}}
+    if(clash)continue;if(!fly&&!this.modelPathOK(u,u.models[i],c.x-u.models[i].x,c.y-u.models[i].y,3))continue; // Core 15.0/15.3: no se atraviesan modelos en el pile-in
+    m.x=c.x;m.y=c.y;m.th=c.th;break;}}
   if(!free&&nm.some((m,i)=>dTo(m)>dTo(u.models[i])+1e-6))continue;                         // «no further from the target unit»
   const tmp={models:nm,name:u.name,id:u.id,kw:u.kw,fx:u.fx,owner:u.owner,coh:u.coh};if(!G.coherent(tmp))continue;                  // coherencia al final
   if(!free&&!en.every(e=>G.withinC(tmp,e)&&this.visible(tmp,e,true)&&this.visible(e,tmp,true)))continue;               // sigue en combate con todas las unidades con las que estaba

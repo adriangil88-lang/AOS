@@ -40,7 +40,7 @@ module.exports=function install(g,owner){ if(!g._replay)(g._installs=g._installs
  function distSeg(p,a,b){const dx=b.x-a.x,dy=b.y-a.y,L=dx*dx+dy*dy||1e-9;let t=((p.x-a.x)*dx+(p.y-a.y)*dy)/L;t=Math.max(0,Math.min(1,t));return Math.hypot(p.x-(a.x+t*dx),p.y-(a.y+t*dy));}
  g.unitAbilities['Screamers of Tzeentch:Slashing Fins']={phase:'movement',run(ag,u){if(u._passedTurn!==tk())return;const l=Object.values(u._passed).filter(x=>!x.e.destroyed);if(!l.length)return;const p=ag.pickTarget?{e:ag.pickTarget(g,u,l.map(x=>x.e),'Slashing Fins')}:l[0];const rec=l.find(x=>x.e===p.e)||l[0];let k=0;for(let i=0;i<rec.n;i++)if(g.rng.d6()>=4)k++;if(k)g.mortal(rec.e,k,u);}};
  // Long-planned Strike — Passive: "While this unit is wholly within enemy territory, its melee weapons have Crit (2 Hits)."
- for(const u of g.units.filter(x=>x.owner===owner&&x.name==='Tzaangors'))g.addFx(u,{k:'crit2',flag:true,until:'battle',cond:(cx)=>cx.w&&cx.w.k==='melee'&&u.models.every(m=>g.cfg.territory(1-owner)(m))});
+ for(const u of g.units.filter(x=>x.owner===owner&&x.name==='Tzaangors'))g.addFx(u,{k:'crit2',flag:true,until:'battle',cond:(cx)=>cx.w&&cx.w.k==='melee'&&u.models.every(m=>g.whollyWithin(1-owner,m))});
  // Capricious Wyrdflame — Passive: "Add 1 to hit rolls for attacks made by this unit if the target unit has 5 or more models."
  for(const u of g.units.filter(x=>x.owner===owner&&x.name==='Flamers of Tzeentch'))g.addFx(u,{k:'hit',v:1,until:'battle',cond:(cx)=>cx.tgt&&cx.tgt.models.length>=5});
 };

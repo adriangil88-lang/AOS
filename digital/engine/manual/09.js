@@ -6,7 +6,7 @@ module.exports=function install(g,owner){ if(!g._replay)(g._installs=g._installs
  const pick=()=>g.regimentPick&&g.regimentPick[owner],enh=()=>g.enhPick&&g.enhPick[owner];
  const gen=()=>g.live(owner).find(u=>u.general),tk=()=>g.round*10+g.turn;
  const wh=(u,c,r)=>u.models.every(m=>c.models.some(mm=>G.gap(m,mm)<=r));
- const terr=(u,p)=>u.models.every(m=>g.cfg.territory(p)(m));
+ const terr=(u,p)=>u.models.every(m=>g.whollyWithin(p,m));
  const vis=(a,b)=>a===b||g.visible(a,b);
  // Predict the Future — Your Hero Phase: "You can look at up to 3 cards from the top of your battle tactic deck without adding them to your hand. Then, in any order, return each card face down to either the top or the bottom of your battle tactic deck." (requiere g.cards.predict)
  A[owner].push({name:'Predict the Future',phase:'hero',who:'own',trait:true,can:()=>!!(g.cards&&g.cards.predict),run(ag){g.cards.predict(owner,3,ag);}});
@@ -15,7 +15,7 @@ module.exports=function install(g,owner){ if(!g._replay)(g._installs=g._installs
  // Fated Arrival — Your Movement Phase: "Your Tzaangor Enlightened unit is not set up during the deployment phase. Instead, from the second battle round onwards, it can use this ability. Effect: Set up this unit wholly within friendly territory, within 1" of a battlefield edge and more than 6" from all enemy units."
  const en=g.units.find(u=>u.owner===owner&&u.name==='Tzaangor Enlightened');if(en){en.reserve=true;en.fatedArrival=true;}
  A[owner].push({name:'Fated Arrival',phase:'movement',who:'own',trait:true,can:()=>g.round>=2&&!!en&&en.reserve&&!en.destroyed,
-  run(ag){const foes=g.live(1-owner);for(let i=0;i<600;i++){const p=ag.deployPoint?ag.deployPoint(g,en,i):edgePt(i);const tmp={models:G.formation(en.n0,en.shape||en.r,p.x,p.y)};if(tmp.models.every(m=>g.inBoard([m])&&g.cfg.territory(owner)(m))&&tmp.models.some(m=>Math.min(m.x-G.ext(m)[0],m.y-G.ext(m)[1],g.W-m.x-G.ext(m)[0],g.H-m.y-G.ext(m)[1])<=1)/* «within 1" of a battlefield edge»: basta una parte de la unidad (solo «wholly» exige todos los modelos) */&&foes.every(e=>G.unitGap(tmp,e)>6)&&!g.overlapAny(en,tmp.models)){g.place(en,p.x,p.y);if(!g.units.includes(en))g.units.push(en);return;}}}});
+  run(ag){const foes=g.live(1-owner);for(let i=0;i<600;i++){const p=ag.deployPoint?ag.deployPoint(g,en,i):edgePt(i);const tmp={models:G.formation(en.n0,en.shape||en.r,p.x,p.y)};if(tmp.models.every(m=>g.inBoard([m])&&g.whollyWithin(owner,m))&&tmp.models.some(m=>Math.min(m.x-G.ext(m)[0],m.y-G.ext(m)[1],g.W-m.x-G.ext(m)[0],g.H-m.y-G.ext(m)[1])<=1)/* «within 1" of a battlefield edge»: basta una parte de la unidad (solo «wholly» exige todos los modelos) */&&foes.every(e=>G.unitGap(tmp,e)>6)&&!g.overlapAny(en,tmp.models)){g.place(en,p.x,p.y);if(!g.units.includes(en))g.units.push(en);return;}}}});
  function edgePt(i){const s=i%4,t=(i*7919%1000)/1000,off=(((i>>2)*13)%10+1)/10;const ms=G.formation(en.n0,en.shape||en.r,0,0);const mnx=Math.min(...ms.map(m=>m.x-m.r)),mxx=Math.max(...ms.map(m=>m.x+m.r)),mny=Math.min(...ms.map(m=>m.y-m.r)),mxy=Math.max(...ms.map(m=>m.y+m.r)); // la formación entera pegada al borde (parte de la unidad a ≤1")
   return s===0?{x:t*g.W,y:off-mny}:s===1?{x:t*g.W,y:g.H-off-mxy}:s===2?{x:off-mnx,y:t*g.H}:{x:g.W-off-mxx,y:t*g.H};}
  // Constant Flux — Passive: "Subtract 1 from the Rend characteristic of weapons used for attacks that target friendly units while you are the underdog."

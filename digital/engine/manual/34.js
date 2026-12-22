@@ -8,7 +8,7 @@ module.exports=function install(g,owner){ if(!g._replay)(g._installs=g._installs
  const mine=()=>g.units.filter(u=>u.owner===owner);
  const wh=(u,c,r)=>u.models.every(m=>c.models.some(mm=>G.gap(m,mm)<=r));
  const touching=(u,o)=>u.models.some(m=>require('../geom.js').objGapM(o,m)<=0); // geometría real del objetivo (círculo o rectángulo)
- const terr=()=>g.cfg&&g.cfg.territory?g.cfg.territory(owner):null;
+ const terr=()=>g.cfg&&g.cfg.territory?(m=>g.whollyWithin(owner,m)):null;
  // Beast of the Dark Jungles — Any Combat Phase, Declare: "Pick your general to use this ability if they are in combat." Effect: "Pick one of the following: • Gargantuan Jaws: Pick an enemy unit in combat with your general and roll a dice. If the roll exceeds that unit's Health characteristic, 1 model in that unit is slain. • Roar: Pick an enemy unit in combat with your general. Subtract D6 from that unit's control score this turn."
  A[owner].push({name:'Beast of the Dark Jungles',phase:'combat',who:'any',trait:true,can:()=>!!gen()&&g.inCombat(gen()),run(ag){const l=g.enemiesInCombat(gen());if(!l.length)return;const o=['Gargantuan Jaws','Roar'];const c=ag.choose?ag.choose(g,'Beast of the Dark Jungles',o,{}):o[0];const t=ag.pickTarget?ag.pickTarget(g,gen(),l,c):l[0];
   if(c===o[0]){if(g.rng.d6()>t.hp)g.slayModel(t,gen());}else g.addFx(t,{k:'ctl',v:-g.rng.d6(),until:'turn'});}});

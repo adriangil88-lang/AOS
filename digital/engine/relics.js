@@ -49,7 +49,7 @@ P.moveCost=function(u,ex,ey){const d=Math.hypot(ex,ey);if(d<1e-9)return 0;
  // solo si el recorrido (con margen de la peana) toca alguna pieza alta
  let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;for(const m of u.models){x0=Math.min(x0,m.x,m.x+ex);x1=Math.max(x1,m.x,m.x+ex);y0=Math.min(y0,m.y,m.y+ey);y1=Math.max(y1,m.y,m.y+ey);}
  if(!F.some(R=>R.x1>=x0-0.1&&R.x0<=x1+0.1&&R.y1>=y0-0.1&&R.y0<=y1+0.1))return d;
- let worst=d;const n=Math.max(1,Math.ceil(d/CELL));for(const m of u.models){let h0=this.surfH(m.x,m.y),c=0;for(let k=1;k<=n;k++){const h1=this.surfH(m.x+ex*k/n,m.y+ey*k/n);c+=Math.abs(h1-h0);h0=h1;}if(d+c>worst)worst=d+c;}return worst;};
+ let worst=d;const n=Math.max(1,Math.ceil(d/(CELL/5)));for(const m of u.models){let h0=this.surfH(m.x,m.y),c=0;for(let k=1;k<=n;k++){const h1=this.surfH(m.x+ex*k/n,m.y+ey*k/n);c+=Math.abs(h1-h0);h0=h1;}if(d+c>worst)worst=d+c;}return worst;};
 // ¿alguna parte de la peana de algún modelo está sobre una zona de más de 1" de altura de un elemento inestable? (UNSTABLE: no set up / no acabar un movimiento)
 P.unstableHit=function(models){const U=this.unstableRects();if(!U.length)return false;
  return models.some(m=>U.some(R=>{const hf=this.hfOf(R);if(!hf&&rgap(m,R)>0)return false;if(!hf)return true;if(hf.mx<=1)return false;
