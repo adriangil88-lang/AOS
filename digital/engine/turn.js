@@ -191,7 +191,7 @@ P.scoreTurn=function(){
 P.runTurn=function(p){
  this.active=p;this.turn=p===this.firstPlayer?1:2;const ag=this.agents[p];
  for(const u of this.units)u.fx=u.fx.filter(f=>!(f.until==='nextturn'&&f.src===p));
- this.say(`— Turno de J${p+1} (ronda ${this.round}) —`);this.emit('startTurn',{player:p});if(this.cfg.gh)for(const o of this.objectives)o._startCtrl=o.ctrl;if(this.cfg.gh){this.ghActivate(p);this.ghActivate(1-p);}
+ this.say(`— Turno de J${p+1} (ronda ${this.round}) —`);this.emit('startTurn',{player:p});if(this.cfg.gh)for(const o of this.objectives)o._startCtrl=o.ctrl;if(this.cfg.gh){this.ghTacticsTurnStart(p);this.ghActivate(p);this.ghActivate(1-p);}
  this.phase='hero';if(this.hooks.phase)this.hooks.phase(this,'hero');this.useAbilities('hero');if(this.cfg.gh)this.ghHero(p);
  this.phase='movement';this.useAbilities('movement');if(this.cfg.gh)this.ghMovement(p);
  for(const u of this.live(p).slice()){if(u.destroyed)continue;const a=ag.moveOrder?ag.moveOrder(this,u):{kind:'normal',dest:this.centroid(u)};if(a.kind!=='none')this.doMove(u,a.kind,a.dest);}
@@ -209,7 +209,7 @@ P.runBattle=function(){
  if(!this.cfg.gh){this.initCards(this.cfg);this.initTwists(this.cfg);}this.initReinforce();
  this.units.forEach(u=>{if(!u.models.length&&!u.reserve)u.destroyed=false;});
  this.updateControl();
- if(this.cfg.gh)this.ghStart();const NR=this.cfg.gh?5:4;for(this.round=1;this.round<=NR&&!this.over;this.round++){
+ if(this.cfg.gh)this.ghStart();const NR=this.cfg.gh?5:4;this._seized=null;for(this.round=1;this.round<=NR&&!this.over;this.round++){
   if(this.round===1)for(const u of this.units)u._w0=u.weapons.map(w=>({...w}));
   this.say(`===== RONDA ${this.round} =====`);this.underdogP=this.vp[0]===this.vp[1]?-1:(this.vp[0]<this.vp[1]?0:1);
   // priority roll (ronda 1: el atacante decide)
@@ -217,11 +217,12 @@ P.runBattle=function(){
   else{const prevFirst=this.firstPlayer;const a=this.rng.d6(),b=this.rng.d6();const w=a===b?prevFirst:(a>b?0:1); // Core 12.0: si empata, decide quien jugó primero la ronda anterior
    this.note('table2',{title:'Tirada de prioridad (ronda '+this.round+')',rows:[['J1',a],['J2',b],[a===b?'Empate: decide quien jugó primero':'Gana','Jugador '+(w+1)]]},[0,1]);this.note('dice',{rec:[{k:'prioridad',v:a},{k:'prioridad',v:b}],att:'',tgt:'',w:'Prioridad'},[0,1]);this.firstPlayer=this.agents[w].goFirst?(this.agents[w].goFirst(this)?w:1-w):w;
    // Seizing the initiative: quien fue segundo en la ronda anterior y gana la tirada y elige ir primero no roba cartas, salvo que sea el underdog con diferencia de VP >= 5
+   if(this.cfg.gh){this._seized=(w!==prevFirst&&this.firstPlayer===w&&!(this.vp[1-w]-this.vp[w]>=11))?w:null;if(this._seized!==null)this.underdogP=1-w;}
    this.noDraw=[false,false];if(w!==prevFirst&&this.firstPlayer===w){const ud=this.vp[0]===this.vp[1]?-1:(this.vp[0]<this.vp[1]?0:1);this.noDraw[w]=!(ud===w&&Math.abs(this.vp[0]-this.vp[1])>=5);}}
   this.underdog=this.vp[0]===this.vp[1]?null:(this.vp[0]<this.vp[1]?0:1);this.active=this.firstPlayer;
   this.emit('startRound',{round:this.round});if(this.cfg.gh){this.ghStartRound();this.ghTwistStartRound();this.ghTerrainStartRound();}
   for(const p of [this.firstPlayer,1-this.firstPlayer])this.runTurn(p); // Core 33.0: la batalla dura todas las rondas del battleplan (el superviviente sigue puntuando)
   this.emit('endRound',{round:this.round});if(this.cfg.gh)this.ghEndRound();if(this.hooks.endRound)this.hooks.endRound(this);this.expire('round');
  }
- this.round=NR;this.over=true;this.say(`FIN: VP ${this.vp.join(' - ')}`);return this.vp[0]===this.vp[1]?-1:(this.vp[0]>this.vp[1]?0:1);};
+ this.round=NR;this.over=true;this.say(`FIN: VP ${this.vp.join(' - ')}`);if(this.cfg.gh&&this.vp[0]===this.vp[1]&&this.gh.tcount&&this.gh.tcount[0]!==this.gh.tcount[1])return this.gh.tcount[0]>this.gh.tcount[1]?0:1;return this.vp[0]===this.vp[1]?-1:(this.vp[0]>this.vp[1]?0:1);};
 module.exports={Game,makeUnit,OBJ_R};

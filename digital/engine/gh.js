@@ -56,18 +56,19 @@ P.ghSetup=function(plan,att){const cfg=this.cfg;cfg.gh=plan;const cls=p=>p===cfg
  this.gh={plan,fury:[0,0],rage:[0,0],attacker:cfg.attacker};};
 P.ghScore=function(){this.updateControl();const g=this.gh,p=this.active;const start=o=>o._startCtrl;
  const r=scorePlan(g.plan,{plan:g.plan,p,round:this.round,objs:this.objectives,ctrl:o=>o.ctrl,start,stable:o=>o.stable!==false,coveted:this.ghCoveted?this.ghCoveted():null,primary:this.ghPrimary?this.ghPrimary():null,usedBack:this._usedBack&&this._usedBack[p],terrainInEnemy:q=>this.ghTerrainCtlCount(q,true),terrainCtl:q=>this.ghTerrainCtlCount(q,false)});
- this._vpParts={obj:r.vp,twist:0,tact:0,gh:r.parts};this.vp[p]+=r.vp;this.say(`  VP J${p+1} (GH ${g.plan}): +${r.vp} ${JSON.stringify(r.parts)} → ${this.vp.join('-')}`);return r.vp;};
+ const tv=this.ghTacticsScore(p);r.vp+=tv;if(tv)r.parts.tácticas=tv;this._vpParts={obj:r.vp-tv,twist:0,tact:tv,gh:r.parts};this.vp[p]+=r.vp;this.say(`  VP J${p+1} (GH ${g.plan}): +${r.vp} ${JSON.stringify(r.parts)} → ${this.vp.join('-')}`);return r.vp;};
 
 // ---------- temporada 2026-27 en la partida ----------
 P.ghStart=function(){const g=this.gh,att=this.cfg.attacker;g.fury=[fury0(0,att),fury0(1,att)];g.rage=[0,0];
  this.note('table2',{title:'Raising the Heat: nivel de furia inicial',rows:[['Atacante (J'+(att+1)+')',g.fury[att]],['Defensor (J'+(2-att)+')',g.fury[1-att]]]},[0,1]);
  this.on('castBonus',(gm,{owner,unit,bonus})=>{const c=gm.gh&&gm.gh.channel;if(c&&c[owner]===gm.round*10+gm.turn&&unit&&(unit.kw.includes('WIZARD')||unit.kw.includes('PRIEST')))bonus.v=(bonus.v||0)+1;});
+ this.ghTacticsInit();
  this.say(`  Raising the Heat: furia J1=${g.fury[0]} J2=${g.fury[1]}`);};
 P.ghStartRound=function(){const g=this.gh;simmering(g);if(g.plan===8&&!g.instability)g.instability=1;
  this.note('table2',{title:'Simmering Rage: dados de rabia = nivel de furia',rows:[['J1',g.rage[0]+' dados (furia '+g.fury[0]+')'],['J2',g.rage[1]+' dados (furia '+g.fury[1]+')']]},[0,1]);
 };
 P.ghEndRound=function(){endRound(this.gh);};
-require('./gh_terrain.js');require('./gh_twists.js');
+require('./gh_terrain.js');require('./gh_tactics.js');require('./gh_twists.js');
 
 // ----- Fight Through the Pain (pasiva): antes de asignar daño a una unidad propia -----
 P.ghFightThroughPain=function(tgt,pool){const g=this.gh,p=tgt.owner;if(!g||g.rage[p]<=0||g.fury[p]<=0||pool<=0||tgt.destroyed)return 0;
