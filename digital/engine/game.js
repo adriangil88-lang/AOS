@@ -15,7 +15,7 @@ function makeUnit(def,owner,opts={}){
 const COMPK=new Set(['hit','wound','atk','rend','rendSet','crit2','critAW','critMortal','critD6','hitMortal','dmg','dmgSet','damage']);
 function parseMove(m){if(typeof m==='number')return m;const s=String(m);const e=s.match(/^D6\+(\d+)$/);return e?{rand:'D6',add:+e[1]}:parseInt(s)||0;}
 class Game{
- constructor(cfg){this.rng=new RNG(cfg.seed||1);this.log=[];this.cfg=cfg;this.W=30;this.H=22;this.round=0;this.turn=0;this.phase='';this.vp=[0,0];
+ constructor(cfg){this.rng=new RNG(cfg.seed||1);this.log=[];this.cfg=cfg;this.W=cfg.W||30;this.H=cfg.H||22;G.BOARD.W=this.W;G.BOARD.H=this.H;this.round=0;this.turn=0;this.phase='';this.vp=[0,0];
   this.units=[];this.agents=cfg.agents;this.objectives=cfg.map.objectives.map((o,i)=>({...o,id:i,ctrl:null}));this.terrain=cfg.terrain||[];
   this.active=0;this.underdog=null;this.over=false;this.hooks=cfg.hooks||{};this.firstPlayer=null;this.tacticsScored=[0,0];this.stats={attacks:0,dmg:[0,0],kills:[0,0]};}
  say(m){if(this.cfg.verbose)console.log(m);this.log.push(m);}

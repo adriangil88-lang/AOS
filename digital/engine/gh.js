@@ -43,3 +43,17 @@ function fightThroughPain(st,p,spend,rolls){const n=Math.min(spend,st.rage[p],st
 // Eruption of Fury: rolls = tiradas de impactar sin modificar; devuelve {mortalFoe: nº de seises (D3 cada uno a cada enemigo en combate), selfD3: nº de unos, fury rival +seises}
 function eruption(st,p,spend,rolls){const n=Math.min(3,spend,st.rage[p]);st.rage[p]-=n;const r=rolls.slice(0,n);const six=r.filter(x=>x===6).length,one=r.filter(x=>x===1).length;st.fury[1-p]=Math.min(FURY_MAX,st.fury[1-p]+six);return {n,six,one};}
 module.exports={MAPS,TERR,NAMES,TYPE_NAME,W,H,CW,CH,OBJ_R,cellOf,terrAt,pairsOf,makeObjectives,scorePlan,FURY_MAX,fury0,ignite,simmering,endRound,fightThroughPain,eruption};
+// ---------- integración con el motor ----------
+const {Game}=require('./game.js');const P=Game.prototype;
+const rectDist=(pt,x0,y0,x1,y1)=>{const dx=Math.max(x0-pt.x,0,pt.x-x1),dy=Math.max(y0-pt.y,0,pt.y-y1);return Math.hypot(dx,dy);};
+P.ghSetup=function(plan,att){const cfg=this.cfg;cfg.gh=plan;const cls=p=>p===cfg.attacker?'A':'D';
+ const tr=MAPS[plan].territory;const cells=c=>{const L=[];for(let cy=0;cy<4;cy++)for(let cx=0;cx<4;cx++)if(tr[cy][cx]===c)L.push([cx*CW,cy*CH,(cx+1)*CW,(cy+1)*CH]);return L;};
+ cfg.territory=p=>{const c=cls(p);return pt=>terrAt(plan,pt.x,pt.y)===c;};
+ cfg.distTo=q=>{const L=cells(cls(q));return pt=>L.reduce((m,r)=>Math.min(m,rectDist(pt,...r)),1e9);};
+ cfg.terrPoly=[0,1].map(p=>cells(cls(p)).map(r=>[[r[0],r[1]],[r[2],r[1]],[r[2],r[3]],[r[0],r[3]]]));
+ cfg.mapName='gh'+plan;cfg.terrOwner='A';
+ cfg.map={objectives:makeObjectives(plan)};this.objectives=cfg.map.objectives.map(o=>({...o}));
+ this.gh={plan,fury:[0,0],rage:[0,0],attacker:cfg.attacker};};
+P.ghScore=function(){this.updateControl();const g=this.gh,p=this.active;const start=o=>o._startCtrl;
+ const r=scorePlan(g.plan,{plan:g.plan,p,round:this.round,objs:this.objectives,ctrl:o=>o.ctrl,start,stable:o=>o.stable!==false,coveted:this.ghCoveted?this.ghCoveted():null,primary:this.ghPrimary?this.ghPrimary():null,usedBack:this._usedBack&&this._usedBack[p]});
+ this._vpParts={obj:r.vp,twist:0,tact:0,gh:r.parts};this.vp[p]+=r.vp;this.say(`  VP J${p+1} (GH ${g.plan}): +${r.vp} ${JSON.stringify(r.parts)} → ${this.vp.join('-')}`);return r.vp;};

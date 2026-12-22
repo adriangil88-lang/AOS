@@ -1,3 +1,4 @@
+const BOARD={W:30,H:22}; // dimensiones del tablero activo (Spearhead 30×22; modo GH 60×44)
 // Geometría: PEANAS REALES (círculo u óvalo/elipse) tomadas del base.obj del mod, distancias borde a borde exactas, coherencia, control de objetivos
 // Un modelo es {x,y,r} (círculo de radio r) o {x,y,r,bx,bz,th}: elipse de semiejes bx (eje x local) y bz (eje z local, hacia donde «mira» la miniatura), girada th (guiñada de la vista 3D:
 // el frente es (sin th, cos th) en coordenadas del tablero); r es el radio circunscrito (el mayor semieje). Un círculo con bx===bz no necesita th.
@@ -70,8 +71,8 @@ function formationC(n,r,cx,cy,cols){const out=[];if(n===0)return out;if(cols){co
 // disposición de n modelos con la forma de peana R: número (círculo de radio R) u objeto {r,bx,bz} (óvalo si bx!==bz; th = guiñada de la fila, el frente es (sin th, cos th)).
 // Los óvalos van en filas alineadas con el frente (eje largo hacia delante, como en la mesa); la formación debe ser coherente (Core 15.1).
 function formation(n,R,cx,cy,cols,th){
- if(typeof R!=='object'||R===null||!isOval(R)){const o=formationC(n,typeof R==='object'&&R?R.r:R,cx,cy,cols);const t=th===undefined?Math.atan2(15-cx,11-cy):th;for(const m of o)m.th=t;return o;}
- th=th===undefined?Math.atan2(15-cx,11-cy):th;const out=[];if(n===0)return out;const c0=Math.cos(th),s0=Math.sin(th),sa=2*R.bx+0.05,sd=2*R.bz+0.05;
+ if(typeof R!=='object'||R===null||!isOval(R)){const o=formationC(n,typeof R==='object'&&R?R.r:R,cx,cy,cols);const t=th===undefined?Math.atan2(BOARD.W/2-cx,BOARD.H/2-cy):th;for(const m of o)m.th=t;return o;}
+ th=th===undefined?Math.atan2(BOARD.W/2-cx,BOARD.H/2-cy):th;const out=[];if(n===0)return out;const c0=Math.cos(th),s0=Math.sin(th),sa=2*R.bx+0.05,sd=2*R.bz+0.05;
  const build=c=>{const o=[],rows=Math.ceil(n/c);for(let i=0;i<n;i++){const col=i%c,row=Math.floor(i/c),inRow=row===rows-1&&n%c?n%c:c;const lx=(col-(inRow-1)/2)*sa,lz=(row-(rows-1)/2)*sd;
    o.push({x:cx+lx*c0+lz*s0,y:cy-lx*s0+lz*c0,r:R.r,bx:R.bx,bz:R.bz,th});}return o;};
  const tryC=cols?[cols]:[];if(true){const c1=Math.max(1,Math.min(n,Math.round(Math.sqrt(n*R.bz/R.bx))));for(let d=0;d<n;d++){for(const c of [c1+d,c1-d])if(c>=1&&c<=n&&!tryC.includes(c))tryC.push(c);}}
@@ -115,4 +116,4 @@ function sweepHit(f,m,em){
  for(let k=0;k<=n;k++){const t=k/n;if(overlap({...m,x:f.x+(m.x-f.x)*t,y:f.y+(m.y-f.y)*t,th:(f.th||0)+dth*t},em))return true;}return false;}
 // distancia del punto (px,py) al punto MÁS LEJANO de la peana (para «wholly within X" de un punto»)
 function farDist(m,px,py){if(!isOval(m))return Math.hypot(m.x-px,m.y-py)+m.r;let dx=m.x-px,dy=m.y-py,best=0;for(let i=0;i<6;i++){const q=sup(m,dx,dy);const d=Math.hypot(q[0]-px,q[1]-py);if(d>best)best=d;dx=q[0]-px;dy=q[1]-py;}return best;}
-module.exports={closestPts,sweepHit,farDist,rectGapM,isOval,sup,convexDist,overlap,ptGap,ext,mv,objGapM,withinC,dist,gap,unitGap,within,modelWithinPoint,segHitsRect,coherent,formation,objDist,objCorners,objOutline,rectObjDist};
+module.exports={BOARD,closestPts,sweepHit,farDist,rectGapM,isOval,sup,convexDist,overlap,ptGap,ext,mv,objGapM,withinC,dist,gap,unitGap,within,modelWithinPoint,segHitsRect,coherent,formation,objDist,objCorners,objOutline,rectObjDist};

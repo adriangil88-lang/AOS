@@ -38,7 +38,7 @@ function ctxF(g,me,extra){const vd=g.vp[me]-g.vp[1-me];return [1,g.round/4,clamp
 function hash(s){let h=0;for(const ch of String(s))h=(h*31+ch.charCodeAt(0))>>>0;return h;}
 function itemF(g,me,it){
  if(it&&it.models)return unitF(g,me,it);
- if(it&&typeof it.x==='number'){const d=Math.hypot(it.x-15,it.y-11);return [1,clamp(d/20),it.ctrl===me?1:it.ctrl===null?0:-1,clamp(it.x/30),clamp(it.y/22),0,0,0,0,0];}
+ if(it&&typeof it.x==='number'){const d=Math.hypot(it.x-G.BOARD.W/2,it.y-G.BOARD.H/2)*(30/G.BOARD.W);return [1,clamp(d/20),it.ctrl===me?1:it.ctrl===null?0:-1,clamp(it.x/G.BOARD.W),clamp(it.y/G.BOARD.H),0,0,0,0,0];}
  if(typeof it==='string'){const f=Z();f[0]=1;f[1+(hash(it)%8)]=1;return f;}
  return Z();}
 // ---- agente ----
@@ -58,7 +58,7 @@ function makeAgent(brain,base,me){
   const cands=[];for(let k=0;k<400&&cands.length<10;k++){const x=1+brain.rng()*(g.W-2),y=1+brain.rng()*(g.H-2);const R={x,y,x0:x-d.w/2,x1:x+d.w/2,y0:y-d.h/2,y1:y+d.h/2};if(g.relicSpotOk(R,{...opt,p}))cands.push(R);}
   if(!cands.length)return {x:g.rng.next()*g.W,y:g.rng.next()*g.H};
   const foes=g.live(1-me);const opts=cands.map(R=>{const od=g.objectives.reduce((m,o)=>Math.min(m,OD(o,R.x,R.y)),30);const ne=foes.reduce((m,e)=>e.models.reduce((b,x)=>Math.min(b,Math.hypot(x.x-R.x,x.y-R.y)),m),40);const own=g.cfg.territory(me)({x:R.x,y:R.y})?1:-1;
-   return [1,clamp(od/12),clamp(ne/20),clamp(Math.hypot(R.x-15,R.y-11)/18),own,clamp(R.x/30),clamp(R.y/22),0,0,0,0];});
+   return [1,clamp(od/12),clamp(ne/20),clamp(Math.hypot(R.x-G.BOARD.W/2,R.y-G.BOARD.H/2)*(30/G.BOARD.W)/18),own,clamp(R.x/G.BOARD.W),clamp(R.y/G.BOARD.H),0,0,0,0];});
   const c=cands[sel('relicpos:'+String(name).slice(0,16),opts)];return {x:c.x,y:c.y};};
  A.pickTarget=(g,u,list0,name)=>{const list=u?g.pickable(list0,u.owner):list0;const i=sel('pt:'+String(name||'').slice(0,24),list.map(e=>unitF(g,me,e).map((x,j)=>j===1?clamp((u?G.unitGap(u,e):0)/24):x)));return list[i];};
  const pri=(f,on)=>{f[10]=on?1:0;return f;};
@@ -75,7 +75,7 @@ function makeAgent(brain,base,me){
   const objs=g.objectives;const nearest=(l,f)=>l.slice().sort((a,b)=>Math.hypot(f(a).x-c.x,f(a).y-c.y)-Math.hypot(f(b).x-c.x,f(b).y-c.y))[0];
   const toObj=nearest(objs.filter(o=>o.ctrl!==me).length?objs.filter(o=>o.ctrl!==me):objs,o=>o);
   const mineObj=nearest(objs.filter(o=>o.ctrl===me).length?objs.filter(o=>o.ctrl===me):objs,o=>o);
-  const en=foes.length?nearest(foes,e=>cent(g,e)):null;const enc=en?cent(g,en):{x:15,y:11};
+  const en=foes.length?nearest(foes,e=>cent(g,e)):null;const enc=en?cent(g,en):{x:G.BOARD.W/2,y:G.BOARD.H/2};
   const f=unitF(g,me,u);
   let acts;
   if(inC){const away={x:c.x+(c.x-enc.x)*3,y:c.y+(c.y-enc.y)*3};acts=[{n:'hold',r:{kind:'none'}},{n:'retreat',r:{kind:'retreat',dest:{x:Math.max(1,Math.min(29,away.x)),y:Math.max(1,Math.min(21,away.y))}}}];}
@@ -88,9 +88,9 @@ function makeAgent(brain,base,me){
  A.retreatDest=(g,u)=>{const c=cent(g,u);const e=g.enemiesInCombat(u)[0];const ec=e?cent(g,e):c;return{x:Math.max(1,Math.min(29,c.x+(c.x-ec.x)*3)),y:Math.max(1,Math.min(21,c.y+(c.y-ec.y)*3))};};
  // despliegue / terreno: zona (columna x fila) elegida por aprendizaje, jitter por intento
  const ZONES=[[5,0.25],[15,0.25],[25,0.25],[5,0.7],[15,0.7],[25,0.7]];
- A.deployPoint=(g,u,i)=>{if(i>300)return g.zonePoint(me,1+g.rng.next()*28,g.depthGrid(me).mx*g.rng.next(),30);if(i===0||u._dz===undefined){const opts=ZONES.map((z,k)=>{const f=unitF(g,me,u);f[1]=z[0]/30;f[2]=z[1];f[3]=u.weapons.some(w=>w.k==='ranged')?1:0;f[4]=u.kw.includes('HERO')?1:0;return f;});u._dz=sel('deploy',opts);}
-  const z=ZONES[u._dz];const jitter=Math.min(1+i*0.05,8);return g.zonePoint(me,z[0],g.depthGrid(me).mx*(1-z[1]),jitter);};
- A.terrainPoint=(g,p,kind,i)=>{if(i===0)A._tz=sel('terrain'+kind,ZONES.map(z=>[1,z[0]/30,z[1],0,0,0,0,0,0,0]));const z=ZONES[A._tz||0];const j=Math.min(1+i*0.01,10);return g.zonePoint(p,z[0],Math.max(3.5,8-9*z[1]),j);};
+ A.deployPoint=(g,u,i)=>{if(i>300)return g.zonePoint(me,1+g.rng.next()*(g.W-2),g.depthGrid(me).mx*g.rng.next(),30);if(i===0||u._dz===undefined){const opts=ZONES.map((z,k)=>{const f=unitF(g,me,u);f[1]=z[0]/30;f[2]=z[1];f[3]=u.weapons.some(w=>w.k==='ranged')?1:0;f[4]=u.kw.includes('HERO')?1:0;return f;});u._dz=sel('deploy',opts);}
+  const z=ZONES[u._dz];const jitter=Math.min(1+i*0.05,8);return g.zonePoint(me,z[0]*g.W/30,g.depthGrid(me).mx*(1-z[1]),jitter*g.W/30);};
+ A.terrainPoint=(g,p,kind,i)=>{if(i===0)A._tz=sel('terrain'+kind,ZONES.map(z=>[1,z[0]/30,z[1],0,0,0,0,0,0,0]));const z=ZONES[A._tz||0];const j=Math.min(1+i*0.01,10);return g.zonePoint(p,z[0]*g.W/30,Math.max(3.5,8-9*z[1])*g.W/30,j*g.W/30);};
  A.goFirst=(g)=>sel('goFirst',[Z(),(()=>{const f=ctxF(g,me,0);f[10]=1;return f;})()])===1;
  A.discardCards=(g,p,hand)=>hand.filter(c=>sel('discard:'+c,[Z(),ctxF(g,me,0)])===1);
  return A;}

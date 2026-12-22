@@ -1,5 +1,5 @@
 'use strict';const OD=require('./geom.js').objDist;
-const {Game,makeUnit}=require('./game.js');require('./events.js');require('./abilities.js');require('./dispatch.js');require('./cards.js');require('./commands.js');require('./twists.js');require('./relics.js');require('./prebattle.js');require('./reinforce.js');require('./split.js');require('./terrain.js');const G=require('./geom.js');
+const {Game,makeUnit}=require('./game.js');require('./events.js');require('./abilities.js');require('./dispatch.js');require('./cards.js');require('./commands.js');require('./twists.js');require('./relics.js');require('./prebattle.js');require('./gh.js');require('./reinforce.js');require('./split.js');require('./terrain.js');const G=require('./geom.js');
 const OBJ_R=2; // Spearhead 6.0/6.1: el objetivo es todo el círculo impreso (radio 2"); un modelo sobre él (total o parcialmente) lo disputa
 const P=Game.prototype;
 const tk=(g)=>g.round*10+g.turn;
@@ -182,6 +182,7 @@ P.updateControl=function(){
   if(o.phantom&&o.phantom.round===this.round)sc[o.phantom.p]+=1; // Darkened Skies: unidad amiga ficticia con control score 1 no modificable
   if(sc[0]>sc[1])o.ctrl=0;else if(sc[1]>sc[0])o.ctrl=1;}};
 P.scoreTurn=function(){
+ if(this.cfg.gh)return this.ghScore();
  this.updateControl();const p=this.active;const mine=this.objectives.filter(o=>o.ctrl===p).length,theirs=this.objectives.filter(o=>o.ctrl===1-p).length;
  let s=0;if(mine>=1)s++;if(mine>=2)s++;if(mine>theirs)s++;const so=s;let st=0,sc=0;if(this.twistScore){st=this.twistScore(p);s+=st;}if(this.scoreTactics){sc=this.scoreTactics(p);s+=sc;}this._vpParts={obj:so,twist:st,tact:sc};
  this.vp[p]+=s;this.say(`  VP J${p+1}: +${s} (obj ${mine} vs ${theirs}) → ${this.vp.join('-')}`);return s;};
@@ -204,10 +205,10 @@ P.runTurn=function(p){
 P.deploy=function(order){ // order: lista de [unit,x,y] ya validada por el agente
  for(const [u,x,y] of order){this.place(u,x,y);this.units.push(u);}};
 P.runBattle=function(){
- this.initCards(this.cfg);this.initTwists(this.cfg);this.initReinforce();
+ if(!this.cfg.gh){this.initCards(this.cfg);this.initTwists(this.cfg);}this.initReinforce();
  this.units.forEach(u=>{if(!u.models.length&&!u.reserve)u.destroyed=false;});
  this.updateControl();
- for(this.round=1;this.round<=4&&!this.over;this.round++){
+ const NR=this.cfg.gh?5:4;for(this.round=1;this.round<=NR&&!this.over;this.round++){
   if(this.round===1)for(const u of this.units)u._w0=u.weapons.map(w=>({...w}));
   this.say(`===== RONDA ${this.round} =====`);this.underdogP=this.vp[0]===this.vp[1]?-1:(this.vp[0]<this.vp[1]?0:1);
   // priority roll (ronda 1: el atacante decide)
@@ -221,5 +222,5 @@ P.runBattle=function(){
   for(const p of [this.firstPlayer,1-this.firstPlayer])this.runTurn(p); // Core 33.0: la batalla dura todas las rondas del battleplan (el superviviente sigue puntuando)
   this.emit('endRound',{round:this.round});if(this.hooks.endRound)this.hooks.endRound(this);this.expire('round');
  }
- this.round=4;this.over=true;this.say(`FIN: VP ${this.vp.join(' - ')}`);return this.vp[0]===this.vp[1]?-1:(this.vp[0]>this.vp[1]?0:1);};
+ this.round=NR;this.over=true;this.say(`FIN: VP ${this.vp.join(' - ')}`);return this.vp[0]===this.vp[1]?-1:(this.vp[0]>this.vp[1]?0:1);};
 module.exports={Game,makeUnit,OBJ_R};

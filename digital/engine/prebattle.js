@@ -56,14 +56,15 @@ P.prebattle=function(info){ // info[p]={regs:[nombres],enhs:[nombres]}; cfg.pre=
  const mn=F.map||ch(def,'Defensor: elige el mapa de despliegue',['horizontal','diagonal'].map(m=>NAMES[m]));
  const mapName=mn==='horizontal'||mn==='diagonal'?mn:(mn===NAMES.diagonal?'diagonal':'horizontal');
  let own=F.own;if(!own){const t=ch(def,'Defensor: elige tu territorio',[geoOf(cfg).TN[mapName].A,geoOf(cfg).TN[mapName].B]);own=t===geoOf(cfg).TN[mapName].B?'B':'A';}
+ if(cfg.gh){this.ghSetup(cfg.gh,att);this.say(`  Battleplan GH ${cfg.gh}`);return;}
  this.setMap(mapName,own);this.say(`  Mapa ${mapName}; el defensor (J${def+1}) toma el territorio ${own}`);};
 // Geometría genérica para la IA: profundidad (distancia al territorio enemigo) de cada punto de MI territorio, en cuadrícula de 1".
 P.depthGrid=function(p){const key=this.cfg.mapName+this.cfg.terrOwner+'/'+this.cfg.defender+'/'+p;this._dg=this._dg||{};if(this._dg[key])return this._dg[key];
  const ter=this.cfg.territory(p),dt=this.cfg.distTo(1-p);const d=[];let mx=0;
- for(let x=0;x<=30;x++){d[x]=[];for(let y=0;y<=22;y++){const pt={x,y};if(!ter(pt)){d[x][y]=-1;continue;}const v=dt(pt);d[x][y]=v;if(v>mx)mx=v;}}
+ for(let x=0;x<=this.W;x++){d[x]=[];for(let y=0;y<=this.H;y++){const pt={x,y};if(!ter(pt)){d[x][y]=-1;continue;}const v=dt(pt);d[x][y]=v;if(v>mx)mx=v;}}
  return this._dg[key]={d,mx};};
 // Punto aleatorio de mi territorio cerca de (x, profundidad dep) con holgura j; rng = this.rng
 P.zonePoint=function(p,x0,dep,j){const {d,mx}=this.depthGrid(p);let best=null;
- for(let k=0;k<40;k++){const x=Math.max(1,Math.min(29,x0+(this.rng.next()-0.5)*2*j)),y=1+this.rng.next()*20;const v=d[Math.round(x)][Math.round(y)];if(v<0)continue;best=best||{x,y};if(Math.abs(v-dep)<=1+0.4*j)return{x,y};}
- return best||{x:1+this.rng.next()*28,y:1+this.rng.next()*20};};
+ for(let k=0;k<40;k++){const x=Math.max(1,Math.min(this.W-1,x0+(this.rng.next()-0.5)*2*j)),y=1+this.rng.next()*(this.H-2);const v=d[Math.round(x)][Math.round(y)];if(v<0)continue;best=best||{x,y};if(Math.abs(v-dep)<=1+0.4*j)return{x,y};}
+ return best||{x:1+this.rng.next()*(this.W-2),y:1+this.rng.next()*(this.H-2)};};
 module.exports={MAPS,TERR,POLY};
