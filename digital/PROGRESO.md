@@ -154,3 +154,6 @@ Erratas abril 2026 aplicadas a data/*.json (script tools/apply_errata.py). Pendi
 
 ## Oráculo 3 GH (audit/gh_oracle3.js) — por experimento
 Habilidades de arma (Crit Auto-wound/Mortal/2 Hits, Charge, Anti-X, Anti-charge) vs fórmula analítica; Eruption of Fury, Fight Through the Pain y Activate Place of Power repetidos miles de veces; territorio/distTo vs cuadrícula del libro (96000 puntos); control de objetivos por fuzz (11812); fuzz diferencial de 12 tácticas; χ² de d6 y 2D6. Resultado: sin violaciones (falso positivo 3B: la base entera fuera del territorio, el motor ya era correcto). Límites impresos dentro del oráculo.
+
+## Oráculo 4 GH (audit/gh_oracle4.js) — geometría independiente + prueba de mutación
+Cover (5800 casos: wholly on, behind, FLY, carga, Place of Power), control de terreno Core 32.3 (4539), frontera estricta de 3", tácticas 1B/1C/3A/3C/5C/6C (9000 cada una, 4 planes). 0 violaciones reales; 13 mutantes (reglas rotas a propósito) detectados. Hueco hallado en el oráculo 3: el ejército rival tenía bases ovaladas y quedaba fuera del fuzz → corregido (se tratan como redondas) y 2A recalculado con "wholly fuera" exacto. Pendiente anotado: el motor asigna el terreno que disputa una unidad al más cercano (Core 32.3 deja elegir al jugador) — 180 casos ambiguos en 500 estados.

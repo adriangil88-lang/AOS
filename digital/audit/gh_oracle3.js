@@ -14,6 +14,7 @@ const LIMITS=[
  'Control de objetivos probado por fuzz con unidades de base redonda y solo cuando ninguna unidad toca dos objetivos; no se prueba el uso de dos objetivos por una unidad, ni los modificadores de habilidades.',
  'Tácticas: fuzz diferencial de 1A, 2A, 2B, 2C, 3B, 4A, 4B, 4C, 5A, 5B, 6A, 6B con estados aleatorios (4 planes); NO verificadas por fuzz: 1B, 1C, 3A, 3C, 5C, 6C; 6A solo comprueba la bandera dareOK; 6B sin línea de vista; la transcripción de las cartas (OCR) no se contrasta con una segunda fuente.',
  'Territorio: se compara territory()/distTo() con la cuadrícula A/D/N del libro en 4000 puntos por plan y jugador; la cuadrícula en sí sale de las fotos (clasificada por color).',
+ 'Unidades de base ovalada se tratan como redondas en los fuzz (oráculos 3 y 4) para poder usar a ambos ejércitos.',
  'RNG: uniformidad χ² de los d6 de impactar/salvar y 2D6 de carga con p≈1e-4; no es una prueba criptográfica.'];
 const V={},CHK={};const hit=id=>{CHK[id]=(CHK[id]||0)+1;};const viol=(id,msg)=>{(V[id]=V[id]||[]).push(msg);};
 let q=+process.env.SEED||424242;const rnd=()=>{q=(q*16807)%2147483647;return q/2147483647;};const ri=(a,b)=>a+Math.floor(rnd()*(b-a+1));
@@ -74,7 +75,7 @@ for(let plan=1;plan<=12;plan++){const g=mkGame(plan);const M=MAPS[plan],att=g.cf
    const dg=g.cfg.distTo(p)({x,y}),de=dd(p,x,y);if(Math.abs(dg-de)>0.06&&!(exp&&dg<=0))viol('DISTT',`plan ${plan} J${p+1} (${x.toFixed(1)},${y.toFixed(1)}): distTo ${dg.toFixed(2)} vs ${de.toFixed(2)}`);}}}
 // ---------- D. fuzz de control de objetivos y tácticas ----------
 {for(const plan of [1,4,9,11]){const g=mkGame(plan);const M=MAPS[plan],att=g.cfg.attacker;
- for(const u of g.units)if(u.shape)u.reserve=true;
+ for(const u of g.units)if(u.shape){u.shape=undefined;for(const m of u.models){delete m.bx;delete m.bz;m.r=Math.max(m.r||0.6,0.6);}}
  const U=p=>g.units.filter(u=>u.owner===p&&!u.reserve&&!u.destroyed);
  const T0=(p,x,y)=>M.territory[Math.max(0,Math.min(3,Math.floor(y/11)))][Math.max(0,Math.min(3,Math.floor(x/15)))]===(p===att?'A':'D');
  const dT=(p,x,y)=>{let b=1e9;for(let cx=0;cx<4;cx++)for(let cy=0;cy<4;cy++){if(M.territory[cy][cx]!==(p===att?'A':'D'))continue;b=Math.min(b,Math.hypot(Math.max(cx*15-x,0,x-(cx+1)*15),Math.max(cy*11-y,0,y-(cy+1)*11)));}return b;};
@@ -82,7 +83,7 @@ for(let plan=1;plan<=12;plan++){const g=mkGame(plan);const M=MAPS[plan],att=g.cf
  const inRange=(o,m)=>Math.hypot(m.x-o.x,m.y-o.y)-m.r-0.7874<=3;
  const E={ // evaluadores independientes (texto de cartas), jugador p
   '1A':(p)=>[...g.gh.dmgPh.values()].some(s=>s.size>=3),
-  '2A':(p)=>{const L=U(p).filter(u=>u.models.every(m=>!T0(p,m.x,m.y)&&dT(p,m.x,m.y)+m.r<=6+1e-9));for(let i=0;i<L.length;i++)for(let j=i+1;j<L.length;j++)if(ug(L[i],L[j])<=3+1e-9)return true;return false;},
+  '2A':(p)=>{const L=U(p).filter(u=>u.models.every(m=>!T0(p,m.x,m.y)&&dT(p,m.x,m.y)>=m.r-1e-9&&dT(p,m.x,m.y)+m.r<=6+1e-9));for(let i=0;i<L.length;i++)for(let j=i+1;j<L.length;j++)if(ug(L[i],L[j])<=3+1e-9)return true;return false;},
   '2B':(p)=>{const k=g.round*10+g.turn;return g.objectives.some(o=>o.ctrl===p&&T0(1-p,o.x,o.y)&&U(p).some(u=>u.models.some(m=>inRange(o,m))&&u.movedTurn!==k)&&U(p).some(u=>u.models.some(m=>inRange(o,m))&&u.chargedTurn===k));},
   '2C':(p)=>U(p).filter(u=>u.models.some(m=>Math.hypot(m.x-30,m.y-22)-m.r<=3)&&!U(1-p).some(e=>ug(u,e)<=3)).length>=3,
   '3B':(p)=>{const cs=[[0,0],[60,0],[0,44],[60,44]];const L=U(p).filter(u=>u.models.every(m=>!T0(p,m.x,m.y)&&dT(p,m.x,m.y)>=m.r-1e-9));for(let a=0;a<4;a++)for(let b=a+1;b<4;b++)for(const x of L)for(const y of L)if(x!==y&&x.models.some(m=>Math.hypot(m.x-cs[a][0],m.y-cs[a][1])-m.r<=9)&&y.models.some(m=>Math.hypot(m.x-cs[b][0],m.y-cs[b][1])-m.r<=9))return true;return false;},
