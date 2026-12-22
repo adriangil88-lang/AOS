@@ -8,7 +8,7 @@ function snap(g,label){if(label==='Decisión')label=g.round?(PH[g.phase]||g.phas
  units:g.units.filter(u=>!u.destroyed&&!u.reserve&&u.models.length).map(u=>({id:u.id,name:u.name,o:u.owner,hp:u.hp,dmg:u.dmg,n0:u.n0,gen:!!u.general,m:u.models.map(m=>[+m.x.toFixed(2),+m.y.toFixed(2),m.r,m.role||null,m.th!==undefined?+m.th.toFixed(3):null,m.bx!==undefined&&Math.abs(m.bx-m.bz)>1e-9?m.bx:0,m.bz||0])}))};}
 function play(o){
  const lv=[o.levelA||'medium',o.levelB||'medium'];let s=(o.seed||1)*7919%2147483646+1;
- const brains=lv.map((l,k)=>{const b=AI.loadBrain(l);let q=s+k*97;b.rng=()=>{q=(q*16807)%2147483647;return q/2147483647;};return b;});
+ const brains=lv.map((l,k)=>{const b=AI.loadBrain(l,!!o.gh);let q=s+k*97;b.rng=()=>{q=(q*16807)%2147483647;return q/2147483647;};return b;});
  const fa=S.files.find(f=>f.startsWith(o.nnA)),fb=S.files.find(f=>f.startsWith(o.nnB));
  const frames=[];const orig=T.Game.prototype.runBattle;
  T.Game.prototype.runBattle=function(){const g=this;
@@ -24,7 +24,7 @@ const H=require('../engine/human.js');
 function playHuman(o,answers){
  const session={answers,n:0};const seat=o.seat||0;
  const lv=[o.levelA||'medium',o.levelB||'medium'];let s=(o.seed||1)*7919%2147483646+1;
- const brains=lv.map((l,k)=>{const b=AI.loadBrain(l);let q=s+k*97;b.rng=()=>{q=(q*16807)%2147483647;return q/2147483647;};return b;});
+ const brains=lv.map((l,k)=>{const b=AI.loadBrain(l,!!o.gh);let q=s+k*97;b.rng=()=>{q=(q*16807)%2147483647;return q/2147483647;};return b;});
  const fa=S.files.find(f=>f.startsWith(o.nnA)),fb=S.files.find(f=>f.startsWith(o.nnB));
  const frames=[];const orig=T.Game.prototype.runBattle;let G0=null;
  T.Game.prototype.runBattle=function(){const g=this;

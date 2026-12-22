@@ -94,6 +94,6 @@ function makeAgent(brain,base,me){
  A.goFirst=(g)=>sel('goFirst',[Z(),(()=>{const f=ctxF(g,me,0);f[10]=1;return f;})()])===1;
  A.discardCards=(g,p,hand)=>hand.filter(c=>sel('discard:'+c,[Z(),ctxF(g,me,0)])===1);
  return A;}
-function loadBrain(level){const f=path.join(__dirname,'..','ai_weights_'+(LEVELS[level].src||level)+'.json');let w={},base={};try{const j=JSON.parse(fs.readFileSync(f));w=j.w;base=j.base||{};}catch(e){}const b=new Brain(w);b.base=base;b.T=LEVELS[level].T;b.eps=LEVELS[level].eps||0;return b;}
+function loadBrain(level,gh){let nm=(LEVELS[level].src||level);if(gh&&fs.existsSync(path.join(__dirname,'..','ai_weights_gh_'+nm+'.json')))nm='gh_'+nm;const f=path.join(__dirname,'..','ai_weights_'+nm+'.json');let w={},base={};try{const j=JSON.parse(fs.readFileSync(f));w=j.w;base=j.base||{};}catch(e){}const b=new Brain(w);b.base=base;b.T=LEVELS[level].T;b.eps=LEVELS[level].eps||0;return b;}
 function saveBrain(level,b){fs.writeFileSync(path.join(__dirname,'..','ai_weights_'+level+'.json'),JSON.stringify({level,w:b.w,base:b.base,trainedGames:(b.trained||0)}));}
 module.exports={Brain,makeAgent,LEVELS,loadBrain,saveBrain};
