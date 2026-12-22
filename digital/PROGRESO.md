@@ -187,3 +187,8 @@ Motor corregido: (1) Channel Wrath ahora suma +1 también a las tiradas de CANTO
 - FALLO REAL corregido (Core 14.3): la carga exigía recorrer distancia−0,3" (tirada ≥ gap−0,3) cuando la regla solo pide acabar a ≤½" (tirada ≥ gap−0,5"). Ej.: a 7,4" el motor pedía 8+ (15/36) en vez de 7+ (21/36). Ahora necesita gap−0,5". Nueva línea base sim_test 0 1 1: {"w":0,"vp":[14,8]}.
 - Mutantes detectados: carga 0,3", mover en combate, retirada D3+1.
 - Límites en el oráculo: ovaladas, camino del movimiento no verificado (solo posición final), visibilidad del motor, objetivo del pile-in aceptado si existe uno válido.
+
+## Oráculo 10 (secuencia de ataque, modificadores y topes, daño, objetivos de ataque, Guarded Hero, devolver modelos)
+- `audit/gh_oracle10.js`: probabilidades recalculadas del texto del Core: impactar/herir con suma de modificadores y tope ±1 (13 combinaciones × 5 valores), salvación con tope +1 y sin mínimo + Rend (220 combinaciones), 1 sin modificar siempre falla; secuencia de daño (salud, bajas, residuo, destrucción, ward por punto, mortales); rango de cuerpo a cuerpo (<3") y disparo (≤Rango); disparo prohibido en combate / tras correr o retirarse / solo contra unidades en combate; Guarded Hero (−1, 12", Monster, guardián Hero); coherencia tras bajas (18.3); devolver modelos (22.0).
+- Sin fallos del motor encontrados (el motor ya cumplía todas). 7 mutantes manuales detectados (tope de salvación, tope de impactar, ward >, 12"→9", sin fixCoherence, melee ≤3", herir sin tope).
+- Límites impresos en el oráculo.
