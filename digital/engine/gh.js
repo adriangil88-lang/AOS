@@ -61,8 +61,48 @@ P.ghScore=function(){this.updateControl();const g=this.gh,p=this.active;const st
 // ---------- temporada 2026-27 en la partida ----------
 P.ghStart=function(){const g=this.gh,att=this.cfg.attacker;g.fury=[fury0(0,att),fury0(1,att)];g.rage=[0,0];
  this.note('table2',{title:'Raising the Heat: nivel de furia inicial',rows:[['Atacante (J'+(att+1)+')',g.fury[att]],['Defensor (J'+(2-att)+')',g.fury[1-att]]]},[0,1]);
+ this.on('castBonus',(gm,{owner,unit,bonus})=>{const c=gm.gh&&gm.gh.channel;if(c&&c[owner]===gm.round*10+gm.turn&&unit&&(unit.kw.includes('WIZARD')||unit.kw.includes('PRIEST')))bonus.v=(bonus.v||0)+1;});
  this.say(`  Raising the Heat: furia J1=${g.fury[0]} J2=${g.fury[1]}`);};
 P.ghStartRound=function(){const g=this.gh;simmering(g);
  this.note('table2',{title:'Simmering Rage: dados de rabia = nivel de furia',rows:[['J1',g.rage[0]+' dados (furia '+g.fury[0]+')'],['J2',g.rage[1]+' dados (furia '+g.fury[1]+')']]},[0,1]);
 };
 P.ghEndRound=function(){endRound(this.gh);};
+
+// ----- Fight Through the Pain (pasiva): antes de asignar daño a una unidad propia -----
+P.ghFightThroughPain=function(tgt,pool){const g=this.gh,p=tgt.owner;if(!g||g.rage[p]<=0||g.fury[p]<=0||pool<=0||tgt.destroyed)return 0;
+ const max=Math.min(g.rage[p],g.fury[p],pool);const ag=this.agents[p];const opts=[];for(let i=0;i<=max;i++)opts.push(String(i));
+ this.note('table2',{title:'Fight Through the Pain: '+tgt.name,rows:[['Daño por asignar',pool],['Dados de rabia',g.rage[p]],['Furia',g.fury[p]],['Cada dado gastado','−1 furia; tirada 3+ quita 1 de daño']]},[p]);
+ const pick=ag.choose?ag.choose(this,'Fight Through the Pain: ¿cuántos dados de rabia gastas?',opts,{unit:tgt}):String(max);const n=Math.max(0,Math.min(max,parseInt(pick)||0));
+ if(!n)return 0;const rolls=[];this._rec=this.humanSeats&&this.humanSeats.length?[]:null;for(let i=0;i<n;i++)rolls.push(this.roll(p,'rage'));
+ if(this._rec)this.note('dice',{rec:this._rec,att:'',tgt:tgt.name,w:'Fight Through the Pain'},[0,1]);this._rec=null;
+ const heal=fightThroughPain(g,p,n,rolls);this.say(`  Fight Through the Pain (${tgt.name}): ${n} dados, −${heal} daño; furia J${p+1}=${g.fury[p]}`);return heal;};
+// ----- Eruption of Fury (Attack/Fight): unidad propia + enemigo en combate; elegir arma melee y gastar hasta 3 dados -----
+const d3=g=>Math.ceil(g.rng.d6()/2);
+P.ghEruption=function(u,t,tgs){const g=this.gh,p=u.owner;if(!g||g.rage[p]<=0||u.destroyed||!t||t.destroyed)return;
+ const ws=u.weapons.filter(w=>w.k==='melee');if(!ws.length)return;const max=Math.min(3,g.rage[p]);const ag=this.agents[p];
+ const opts=['0'];for(let i=1;i<=max;i++)opts.push(String(i));
+ this.note('table2',{title:'Eruption of Fury: '+u.name+' vs '+t.name,rows:[['Dados de rabia',g.rage[p]],['Máximo a gastar',max],['6 sin modificar','D3 mortales a cada enemigo en combate; el rival sube furia +1'],['1 sin modificar','D3 mortales a '+u.name+' (sin ward)']]},[p]);
+ const pk=ag.choose?ag.choose(this,'Eruption of Fury: ¿cuántos dados de rabia gastas?',opts,{unit:u}):String(max);const n=Math.max(0,Math.min(max,parseInt(pk)||0));if(!n)return;
+ let w=ws[0];if(ws.length>1&&ag.choose){const lab=ws.map(x=>x.n);const wn=ag.choose(this,'Eruption of Fury: arma',lab,{unit:u});w=ws.find(x=>x.n===wn)||ws[0];}
+ const m=u.models.find(mm=>t.models.some(tm=>require('./geom.js').gap(mm,tm)<3-1e-6));if(!m)return;
+ const st=g;const rolls=[];st.rage[p]-=n;this._noCrit=true;this._hitLog=rolls;
+ let pool=0;try{pool=this.attack(u,t,'melee',{plan:{ws:[w],entries:[{w,m,take:n}]}});}finally{this._noCrit=false;this._hitLog=null;}
+ const six=rolls.filter(x=>x===6).length,one=rolls.filter(x=>x===1).length;st.rage[p]+=n;eruption(st,p,n,rolls); // contabiliza gasto y furia del rival
+ this.applyDamage(t,pool,u);
+ for(let i=0;i<six;i++)for(const e of this.live(1-p).filter(x=>require('./geom.js').withinC(u,x)))this.mortal(e,d3(this),u);
+ for(let i=0;i<one;i++){const dm=d3(this);u._noFTP=true;u.fx.push({k:'noWard',flag:true,until:'_eruption'});try{this.mortal(u,dm,u);}finally{u.fx=u.fx.filter(f=>f.until!=='_eruption');u._noFTP=false;}}
+ this.say(`  Eruption of Fury (${u.name}): ${n} dados, hits ${rolls.join(',')}; 6s=${six} 1s=${one}; furia J${2-p}=${st.fury[1-p]}`);};
+// ----- Activate Place of Power (Once Per Turn (Army), Start of Any Turn) -----
+P.ghPlaces=function(){const L=TERR[this.gh.plan]||[];return L.filter(t=>t[0]==='Place of Power').map(t=>({x:t[1]+30,y:t[2]+22}));};
+P.ghActivate=function(p){const g=this.gh;g.used=g.used||{};const k=this.round*10+this.turn;if(g.used[k+':'+p])return;const pl=this.ghPlaces();if(!pl.length)return;
+ const G=require('./geom.js');const heroes=this.live(p).filter(u=>u.kw.includes('HERO')&&u.models.some(m=>pl.some(q=>Math.hypot(m.x-q.x,m.y-q.y)-m.r<=3)));if(!heroes.length)return;
+ const ag=this.agents[p];this.note('table2',{title:'Activate Place of Power',rows:[['Héroes a ≤3" de un Place of Power',heroes.map(h=>h.name).join(', ')],['1','D3 mortales al HÉROE'],['2+','Ignite Fury / Channel Wrath / Dizzying Rage']]},[p]);
+ const yes=ag.choose?ag.choose(this,'Activate Place of Power: ¿activar?',['Sí','No'],{}):'Sí';if(yes!=='Sí')return;
+ const hero=heroes.length===1||!ag.pickUnits?heroes[0]:ag.pickUnits(this,p,heroes,1,'Activate Place of Power')[0];
+ g.used[k+':'+p]=1;this._rec=this.humanSeats&&this.humanSeats.length?[]:null;const r=this.roll(p,'place');if(this._rec)this.note('dice',{rec:this._rec,att:'',tgt:hero.name,w:'Activate Place of Power'},[0,1]);this._rec=null;
+ g.instability=Math.min(6,(g.instability||1)+(g.plan===8?1:0)); // plan 8: cada uso suma 1 al nivel de inestabilidad (máx. 6), también si sale 1
+ if(r===1){this.mortal(hero,d3(this),hero);this.say('  Activate Place of Power: 1 → D3 mortales al héroe');return;}
+ const opts=['Ignite Fury'];if(hero.kw.includes('WIZARD')||hero.kw.includes('PRIEST'))opts.push('Channel Wrath');
+ const c=ag.choose?ag.choose(this,'Activate Place of Power: elige efecto',opts,{unit:hero}):opts[0];
+ if(c==='Channel Wrath'){g.channel=g.channel||{};g.channel[p]=k;}else{ignite(g,p);}
+ this.say(`  Activate Place of Power (${hero.name}): ${r} → ${c}; furia J${p+1}=${g.fury[p]} rabia=${g.rage[p]}`);};

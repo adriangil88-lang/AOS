@@ -119,12 +119,12 @@ class Game{
      if(this.cover(att,tgt,mode,m))hmod-=1;
      if(mode==='ranged'&&this.isGuarded(tgt))hmod-=1; // Core 25.0: -1 a los disparos contra un Guarded Hero (también si una habilidad ignora la restricción de objetivo: FAQ 25.0)
      hmod=Math.max(-1,Math.min(1,hmod));if(repH)hmod=0; // dado de destino: «count as unmodified rolls and cannot be re-rolled or modified»
-     let critHit=hr===6||(att.fx.some(f=>f.k==='crit5'&&(!f.cond||f.cond(ctx,this)))&&hr>=5);
+     let critHit=!this._noCrit&&(hr===6||(att.fx.some(f=>f.k==='crit5'&&(!f.cond||f.cond(ctx,this)))&&hr>=5));
      let hit=(hr!==1)&&(hr+hmod>=hitNeed||critHit&&hr+hmod>=hitNeed);
      if(hit&&hr<=3&&this.fx(tgt,'failLow',ctx).has)hit=false;
      if(hit&&att.fx.some(f=>f.k==='hitOnly6'&&(!f.cond||f.cond(ctx,this)))&&hr!==6)hit=false;
      if(critHit&&hit&&this.emit)this.emit('crit',{att});
-     if(!hit&&!repH&&this.rerollHook('hit',att)){hr=this.roll(att.owner,'hit');critHit=hr===6;hit=(hr!==1)&&(hr+hmod>=hitNeed);}
+     if(!hit&&!repH&&this.rerollHook('hit',att)){hr=this.roll(att.owner,'hit');critHit=!this._noCrit&&hr===6;hit=(hr!==1)&&(hr+hmod>=hitNeed);}if(this._hitLog)this._hitLog.push(hr);
      if(!hit&&this.failHook&&this.failHook('hit',att,att,tgt)){hr=6;hit=true;critHit=true;}
      if(critHit&&critMortal){const d=this.dmgVal(att,tgt,w,mode,ctx);pool+=d;continue;}
      if(!hit)continue;
@@ -158,6 +158,8 @@ class Game{
  applyDamage(tgt,pool,src){
   if(pool<=0)return{dealt:0,slain:0};
   if(this.fx(tgt,'egomaniak',{}).has){let r=0;for(let i=0;i<pool;i++)if(this.rng.d6()>=4)r++;const others=this.live(tgt.owner).filter(x=>x!==tgt&&G.within(tgt,x,3));if(r&&others.length){const ag=this.agents[tgt.owner];const o=ag.pickUnits?ag.pickUnits(this,tgt.owner,others,1,'Egomaniak')[0]:others[0];const rr=this.applyDamage(o,r,src);pool-=r;if(pool<=0)return rr;}}
+  const _pw=pool;let _ftp=0;if(this.cfg.gh&&this.ghFightThroughPain&&!tgt._noFTP)_ftp=this.ghFightThroughPain(tgt,pool);
+  pool-=_ftp;if(pool<=0)return{dealt:0,slain:0};
   const ward=(this.fx(tgt,'noWard',{}).has||(src&&this.fx(src,'noWardAtk',{}).has))?null:this.wardOf(tgt);let p=pool;
   const _wv=ward&&(this.human(tgt.owner)||(src&&this.human(src.owner)));if(_wv)this.note('table2',{title:`Protección de ${tgt.name}`,rows:[['Ward',ward+'+'],['Tiradas (una por daño)',pool]]},[0,1]);const _wr=_wv?[]:null;
   if(ward){let k=0,ones=0;for(let i=0;i<pool;i++){const rw=this.rng.d6();if(_wr)_wr.push({k:'ward',v:rw});if(rw===1)ones++;if(rw+this.fx(tgt,'wardRoll',{}).sum>=ward)k++;}p=pool-k;if(_wr)this.note('dice',{rec:_wr,att:'',tgt:tgt.name,w:'Protección'},[0,1]);if(ones&&this.emit)this.emit('wardOne',{unit:tgt,n:ones});if(k&&this.emit)this.emit('wardSaved',{unit:tgt,n:k});}

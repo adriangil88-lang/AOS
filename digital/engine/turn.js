@@ -137,6 +137,7 @@ P.doFight=function(u){
  const tg=this.enemiesInCombat(u).filter(e=>!this.oaBlocked(u,e));if(!tg.length)return;
  // todos los ataques melee: reparto simple — el agente elige objetivos; aquí todo al elegido por agente
  let forced=false;const ag=this.agents[u.owner];let t=ag.fightTarget?ag.fightTarget(this,u,tg):tg[0];if(u._forceTarget&&tg.includes(u._forceTarget)&&u._forceTurn===this.round*10+this.turn){t=u._forceTarget;forced=true;}
+ if(this.cfg.gh&&this.ghEruption)this.ghEruption(u,t,tg);
  const r=this.resolveAttacks(u,t,tg,'melee',forced);
  this.say(`  ${u.name} J${u.owner+1} lucha vs ${t.name}: ${r.dealt} daño, ${r.slain} bajas`);this.emit('afterFight',{unit:u,dealt:r.dealt,slain:r.slain});this._twoFights(u);};
 P._twoFights=function(u){const k=this.round*10+this.turn;if(u.destroyed||!this.fx(u,'twoFights',{}).has||u._tf===k)return;u._tf=k;u.fought=false;this.addFx(u,{k:'slast',flag:true,until:'phase'});};
@@ -190,7 +191,7 @@ P.scoreTurn=function(){
 P.runTurn=function(p){
  this.active=p;this.turn=p===this.firstPlayer?1:2;const ag=this.agents[p];
  for(const u of this.units)u.fx=u.fx.filter(f=>!(f.until==='nextturn'&&f.src===p));
- this.say(`— Turno de J${p+1} (ronda ${this.round}) —`);this.emit('startTurn',{player:p});if(this.cfg.gh)for(const o of this.objectives)o._startCtrl=o.ctrl;
+ this.say(`— Turno de J${p+1} (ronda ${this.round}) —`);this.emit('startTurn',{player:p});if(this.cfg.gh)for(const o of this.objectives)o._startCtrl=o.ctrl;if(this.cfg.gh){this.ghActivate(p);this.ghActivate(1-p);}
  this.phase='hero';if(this.hooks.phase)this.hooks.phase(this,'hero');this.useAbilities('hero');
  this.phase='movement';this.useAbilities('movement');
  for(const u of this.live(p).slice()){if(u.destroyed)continue;const a=ag.moveOrder?ag.moveOrder(this,u):{kind:'normal',dest:this.centroid(u)};if(a.kind!=='none')this.doMove(u,a.kind,a.dest);}
