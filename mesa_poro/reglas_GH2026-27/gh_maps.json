@@ -1,0 +1,445 @@
+{
+ "_nota": "Geometria extraida por rectificacion de perspectiva de las fotos de los 12 battleplans del mod (tolerancia <0.5\"); objetivos ajustados a la rejilla 7.5\"x5.5\". Territorios: rejilla 4x4 de celdas 15\"x11\" (A atacante, D defensor, N neutral). Origen (0,0) = esquina superior izquierda de la foto; la orientacion respecto a las bolsas de terreno del mod se casa aparte.",
+ "plans": {
+  "1": {
+   "territory": [
+    "ANNN",
+    "AADD",
+    "AADD",
+    "NNND"
+   ],
+   "objectives": [
+    {
+     "type": "lion",
+     "x": 15,
+     "y": 22
+    },
+    {
+     "type": "comet",
+     "x": 30,
+     "y": 22
+    },
+    {
+     "type": "lion",
+     "x": 45,
+     "y": 22
+    },
+    {
+     "type": "sun",
+     "x": 30,
+     "y": 5.5
+    },
+    {
+     "type": "hammer",
+     "x": 30,
+     "y": 38.5
+    }
+   ]
+  },
+  "2": {
+   "territory": [
+    "NAAA",
+    "NAAA",
+    "NDDD",
+    "NDDD"
+   ],
+   "objectives": [
+    {
+     "type": "lion",
+     "x": 45,
+     "y": 11
+    },
+    {
+     "type": "sun",
+     "x": 30,
+     "y": 16.5
+    },
+    {
+     "type": "sun",
+     "x": 30,
+     "y": 27.5
+    },
+    {
+     "type": "hammer",
+     "x": 45,
+     "y": 22
+    },
+    {
+     "type": "lion",
+     "x": 45,
+     "y": 33
+    },
+    {
+     "type": "comet",
+     "x": 15,
+     "y": 22
+    }
+   ]
+  },
+  "3": {
+   "territory": [
+    "AANN",
+    "AADD",
+    "AADD",
+    "NNDD"
+   ],
+   "objectives": [
+    {
+     "type": "lion",
+     "x": 15,
+     "y": 11
+    },
+    {
+     "type": "hammer",
+     "x": 30,
+     "y": 11
+    },
+    {
+     "type": "sun",
+     "x": 45,
+     "y": 11
+    },
+    {
+     "type": "sun",
+     "x": 15,
+     "y": 33
+    },
+    {
+     "type": "comet",
+     "x": 30,
+     "y": 33
+    },
+    {
+     "type": "lion",
+     "x": 45,
+     "y": 33
+    }
+   ]
+  },
+  "4": {
+   "territory": [
+    "NNNN",
+    "AADD",
+    "AADD",
+    "NNNN"
+   ],
+   "objectives": [
+    {
+     "type": "lion",
+     "x": 15,
+     "y": 11
+    },
+    {
+     "type": "sun",
+     "x": 30,
+     "y": 11
+    },
+    {
+     "type": "comet",
+     "x": 30,
+     "y": 22
+    },
+    {
+     "type": "lion",
+     "x": 30,
+     "y": 33
+    },
+    {
+     "type": "sun",
+     "x": 45,
+     "y": 33
+    }
+   ]
+  },
+  "5": {
+   "territory": [
+    "AANA",
+    "AANN",
+    "DDNN",
+    "DDND"
+   ],
+   "objectives": [
+    {
+     "type": "lion",
+     "x": 15,
+     "y": 22
+    },
+    {
+     "type": "comet",
+     "x": 30,
+     "y": 22
+    },
+    {
+     "type": "lion",
+     "x": 45,
+     "y": 22
+    },
+    {
+     "type": "sun",
+     "x": 45,
+     "y": 11
+    },
+    {
+     "type": "sun",
+     "x": 45,
+     "y": 33
+    }
+   ]
+  },
+  "6": {
+   "territory": [
+    "AAAA",
+    "ANNA",
+    "DNND",
+    "DDDD"
+   ],
+   "objectives": [
+    {
+     "type": "sun",
+     "x": 15,
+     "y": 22
+    },
+    {
+     "type": "comet",
+     "x": 30,
+     "y": 22
+    },
+    {
+     "type": "sun",
+     "x": 45,
+     "y": 22
+    },
+    {
+     "type": "lion",
+     "x": 37.5,
+     "y": 11
+    },
+    {
+     "type": "lion",
+     "x": 22.5,
+     "y": 33
+    }
+   ]
+  },
+  "7": {
+   "territory": [
+    "AAAA",
+    "AAAA",
+    "DDDD",
+    "DDDD"
+   ],
+   "objectives": [
+    {
+     "type": "sun",
+     "x": 22.5,
+     "y": 11
+    },
+    {
+     "type": "lion",
+     "x": 37.5,
+     "y": 11
+    },
+    {
+     "type": "hammer",
+     "x": 15,
+     "y": 22
+    },
+    {
+     "type": "comet",
+     "x": 45,
+     "y": 22
+    },
+    {
+     "type": "lion",
+     "x": 22.5,
+     "y": 33
+    },
+    {
+     "type": "sun",
+     "x": 37.5,
+     "y": 33
+    }
+   ]
+  },
+  "8": {
+   "territory": [
+    "NDDD",
+    "ANDD",
+    "AANN",
+    "AAAN"
+   ],
+   "objectives": [
+    {
+     "type": "lion",
+     "x": 15,
+     "y": 11
+    },
+    {
+     "type": "hammer",
+     "x": 22.5,
+     "y": 22
+    },
+    {
+     "type": "comet",
+     "x": 37.5,
+     "y": 22
+    },
+    {
+     "type": "sun",
+     "x": 45,
+     "y": 33
+    }
+   ]
+  },
+  "9": {
+   "territory": [
+    "ADDD",
+    "ANDD",
+    "AAAD",
+    "AAAD"
+   ],
+   "objectives": [
+    {
+     "type": "sun",
+     "x": 15,
+     "y": 11
+    },
+    {
+     "type": "lion",
+     "x": 45,
+     "y": 11
+    },
+    {
+     "type": "hammer",
+     "x": 30,
+     "y": 22
+    },
+    {
+     "type": "lion",
+     "x": 15,
+     "y": 33
+    },
+    {
+     "type": "sun",
+     "x": 45,
+     "y": 33
+    }
+   ]
+  },
+  "10": {
+   "territory": [
+    "AAAA",
+    "NAAN",
+    "NDDN",
+    "DDDD"
+   ],
+   "objectives": [
+    {
+     "type": "sun",
+     "x": 15,
+     "y": 11
+    },
+    {
+     "type": "sun",
+     "x": 45,
+     "y": 11
+    },
+    {
+     "type": "comet",
+     "x": 7.5,
+     "y": 22
+    },
+    {
+     "type": "hammer",
+     "x": 52.5,
+     "y": 22
+    },
+    {
+     "type": "lion",
+     "x": 15,
+     "y": 33
+    },
+    {
+     "type": "lion",
+     "x": 45,
+     "y": 33
+    }
+   ]
+  },
+  "11": {
+   "territory": [
+    "AAAA",
+    "AANN",
+    "DDNN",
+    "DDDD"
+   ],
+   "objectives": [
+    {
+     "type": "lion",
+     "x": 7.5,
+     "y": 11
+    },
+    {
+     "type": "lion",
+     "x": 7.5,
+     "y": 33
+    },
+    {
+     "type": "comet",
+     "x": 22.5,
+     "y": 22
+    },
+    {
+     "type": "sun",
+     "x": 45,
+     "y": 11
+    },
+    {
+     "type": "hammer",
+     "x": 45,
+     "y": 22
+    },
+    {
+     "type": "sun",
+     "x": 45,
+     "y": 33
+    }
+   ]
+  },
+  "12": {
+   "territory": [
+    "AAAA",
+    "AAAA",
+    "DDDD",
+    "DDDD"
+   ],
+   "objectives": [
+    {
+     "type": "lion",
+     "x": 30,
+     "y": 11
+    },
+    {
+     "type": "comet",
+     "x": 15,
+     "y": 22
+    },
+    {
+     "type": "sun",
+     "x": 30,
+     "y": 22
+    },
+    {
+     "type": "hammer",
+     "x": 45,
+     "y": 22
+    },
+    {
+     "type": "lion",
+     "x": 30,
+     "y": 33
+    }
+   ]
+  }
+ }
+}
