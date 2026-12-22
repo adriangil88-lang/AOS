@@ -18,7 +18,7 @@ const LIMITS=[
  'Secure the Gateway usa el control de terreno de Core 32.3.',
  'Plan 7: la restricción de colocación (a ≤12" de otro terreno no-FACTION) no se comprueba sobre la disposición del mod.',
  'Eruption of Fury: «ataques igual a dados de rage» los hace un único modelo alcanzable.',
- 'Battle Tactics: 8 tácticas (1A,1C,2B,3B,3C,5A,5C,6B) no se han visto completadas en simulación: su comprobación no está validada por ejemplos; transcripción de las cartas por OCR.',
+ 'Battle Tactics: en simulación IA vs IA no se vieron completadas 1A,1C,2B,3B,3C,5A,5C,6B; con estados forzados a mano se validaron 2A,2C,3B,5A (sí se cumplen); 1A,1C,2B,3C,5C,6B quedan sin validar con ejemplo. 3C: «más unidades propias en territorio enemigo que unidades enemigas» se interpreta como unidades enemigas también dentro de su territorio (ambiguo en la carta, transcripción por OCR).',
  'Selección de cartas por la IA: aún no varía (siempre cartas 1 y 2).',
  'Las reglas de Battle Tactics (2 cartas, 1 táctica por carta y 2 por turno, iniciativa) vienen de wahapedia, no del texto de las 12 fotos; el empate por tácticas figura como «victoria menor» y el motor solo lo trata como desempate.',
  'Resultado frente al libro: el oráculo comprueba invariantes y puntuación estándar; no recalcula todas las puntuaciones especiales de los planes 2-5, 7-10 y 12.'];
