@@ -26,7 +26,7 @@ function textCmp(a,b){const A=TX(a),B=TX(b);if(A===B)return 'eq';if(LIG(A)===LIG
 function wdiff(a,b){const tk=x=>norm(x).split(' ').filter(w=>w&&w!=='effect'&&w!=='declare');const A=tk(a),B=tk(b);const cnt=m=>m.reduce((o,w)=>(o[w]=(o[w]||0)+1,o),{});const ca=cnt(A),cb=cnt(B);const only=(x,y)=>Object.keys(x).filter(w=>(x[w]||0)>(y[w]||0));return `solo en datos [${only(ca,cb).join(' ')}]; solo en oficial [${only(cb,ca).join(' ')}]`;}
 function lev(a,b){const m=a.length,n=b.length;if(!m)return n;if(!n)return m;let p=Array.from({length:n+1},(_,j)=>j);for(let i=1;i<=m;i++){const c=[i];for(let j=1;j<=n;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=c;}return p[n];}
 const sim=(a,b)=>{a=nameKey(a);b=nameKey(b);const m=Math.max(a.length,b.length)||1;return 1-lev(a,b)/m;};
-const sameName=(a,b)=>{a=nameKey(a);b=nameKey(b);return a===b||(Math.min(a.length,b.length)>=6&&(a.startsWith(b)||b.startsWith(a)));};
+const sameName=(a,b)=>{a=nameKey(a);b=nameKey(b);return a===b||(Math.min(a.length,b.length)>=6&&(a.startsWith(b)||b.startsWith(a)||a.endsWith(b)||b.endsWith(a)));}; // endsWith: el PDF antepone la subfacción («Freeguild Command Corps Whisperblade»)
 const pickName=(list,get,target)=>{const ex=list.filter(x=>get(x)&&nameKey(get(x))===nameKey(target));if(ex.length)return ex;return list.filter(x=>get(x)&&sameName(get(x),target));};
 const statEq=(dv,ov)=>String(ov).split('|').some(o=>stat(dv)===stat(o));  // texto sin espacios: inmune a las ligaduras partidas del PDF («Eff ect»)
 
@@ -214,6 +214,8 @@ console.log('Límites:');
  'La categoría de cada regla de ejército (rasgo de batalla / regimiento / mejora) no se verifica: el PDF las agrupa por cabecera de columna y el analizador solo asocia nombre, tiempo y texto.',
  'El texto se compara normalizado (minúsculas, sin acentos ni puntuación); no se detecta una diferencia que solo sea de mayúsculas o signos.',
  'Spearhead Doubles, Desolation of the Mortal Realms (módulo), City of Ash y Spearhead Reference (reglas generales) no se contrastan aquí; quedan para el oráculo de reglas generales (pos. 2-14).',
+ 'Ejércitos 46–55 (añadidos el 23-dic-2026): sus datos se GENERARON desde el mismo PDF que este oráculo compara (tools/gen_from_official.py), así que la comparación es circular y NO es una verificación independiente; la independencia viene solo de la revisión manual frente al texto crudo y de los demás oráculos.',
+ 'Los PDF de dos ejércitos (Khazalite Holds: Drakkblud y Magmic Fyrd; Ogor Mawtribes: Warglutt y Mawseeker) solo se analizan para el primer ejército en el snapshot: Magmic Fyrd (49) y Mawseeker Mob (53) no se contrastan aquí.',
  'Documento «Rules Updates» de diciembre 2026: no localizado; no se pueden descartar erratas posteriores a 18-nov.',
  'Una frase partida o ilegible en el PDF por culpa de la maqueta podría salir como diferencia falsa; cada diferencia debe revisarse con el PDF delante.'
 ].forEach((l,i)=>console.log(' '+(i+1)+'. '+l));
@@ -221,6 +223,7 @@ console.log('Límites:');
 const REV_RULES=[
  [/no existe en el PDF oficial|regla oficial «.*» sin equivalente en los datos/,'estructura: el PDF reparte una regla en sub-reglas (o la une) con otros nombres que los datos; el texto de las sub-reglas se compara aparte cuando coincide el nombre'],
  [/composición datos .* ≠ oficial|no figura en la composición oficial/,'composición: el PDF colapsa dos unidades idénticas o añade notas de diseño; contado a mano (Sunblood Pack = 3 miniaturas)'],
+ [/Oathkeeper Cannon\/Oathkeeper Shot»: daño|Oathkeeper Cannon»: habilidades de arma/,'columna de daño desplazada en el PDF (D3+2 cae en la columna Ability); verificado en el texto crudo: Range 24", Attacks 3, Hit 4+, Wound 2+, Rend 2, Damage D3+2, Ability -'],
  [/Tormentor Bombard»: habilidades de arma/,'línea de habilidad partida en el PDF (verificado en el texto crudo: Anti-Cavalry (+1 Rend) presente)'],
  [/\/Battle Damaged»: no existe/,'tabla de daño del warscroll, no es una habilidad en el PDF'],
  [/nombre casi igual al oficial|cifras oficiales ilegibles|habilidades de arma datos .* ≠ oficial \[.*see below|keywords datos .* ≠ oficial \[.*(Wicked|War Machine)/,'glifo perdido o celdas superpuestas en el PDF'],

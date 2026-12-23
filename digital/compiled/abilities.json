@@ -14154,5 +14154,3331 @@
     }
    ]
   }
+ },
+ "46_sylvaneth_spitewing_flight": {
+  "traits": [
+   {
+    "n": "Target of Vengeance",
+    "src": "Declare: If there is no enemy quarry on the battlefield, pick an enemy unit on the battlefield to be the target. Effect: The target is the quarry for the rest of the battle.",
+    "timing": {
+     "raw": "Once Per Battle Round (Army), Start of Battle Round",
+     "once": "battle round",
+     "army": true,
+     "phase": "roundstart",
+     "kind": "active"
+    },
+    "kw": [],
+    "declare": {
+     "raw": "If there is no enemy quarry on the battlefield, pick an enemy unit on the battlefield to be the target.",
+     "vis": false,
+     "side": "enemy"
+    },
+    "ops": [
+     {
+      "todo": "The target is the quarry for the rest of the battle."
+     }
+    ],
+    "status": "todo"
+   },
+   {
+    "n": "Airborne Cohesion",
+    "src": "Effect: Friendly units have a coherency range of 2\".",
+    "timing": {
+     "raw": "Passive",
+     "kind": "passive"
+    },
+    "kw": [],
+    "declare": null,
+    "ops": [
+     {
+      "todo": "Friendly units have a coherency range of 2\"."
+     }
+    ],
+    "status": "todo"
+   },
+   {
+    "n": "Song of the Hunt",
+    "src": "Effect: You gain 1 chord each time an enemy quarry is destroyed. The following cumulative effects apply depending on the number of chords you have: • 1 chord (Simple): Add 1 to run rolls and charge rolls for friendly units while they are within 9\" of the enemy quarry. • 2 chords (Tuneful): Add 1 to hit rolls for friendly units' attacks while they are within 9\" of the enemy quarry. • 3+ chords (Melodic): Add 1 to wound rolls for friendly units' attacks while they are within 9\" of the enemy quarry.",
+    "timing": {
+     "raw": "Passive",
+     "kind": "passive"
+    },
+    "kw": [],
+    "declare": null,
+    "ops": [
+     {
+      "todo": "You gain 1 chord each time an enemy quarry is destroyed."
+     },
+     {
+      "todo": "The following cumulative effects apply depending on the number of chords you have: • 1 chord (Simple): Add 1 to run rolls and charge rolls for friendly units while they are within 9\" of the enemy quarry."
+     },
+     {
+      "todo": "• 2 chords (Tuneful): Add 1 to hit rolls for friendly units' attacks while they are within 9\" of the enemy quarry."
+     },
+     {
+      "todo": "• 3+ chords (Melodic): Add 1 to wound rolls for friendly units' attacks while they are within 9\" of the enemy quarry."
+     }
+    ],
+    "status": "todo"
+   }
+  ],
+  "regiment": [
+   {
+    "n": "Leaves on the Wind",
+    "src": "Declare: Pick a friendly unit that is in combat to be the target. Effect: The target can immediately use the 'Retreat' ability as if it were your movement phase and no mortal damage is inflicted on it if it does so.",
+    "timing": {
+     "raw": "Once Per Battle (Army), End of Any Turn",
+     "once": "battle",
+     "army": true,
+     "who": "any",
+     "phase": "end",
+     "kind": "active"
+    },
+    "kw": [],
+    "declare": {
+     "raw": "Pick a friendly unit that is in combat to be the target.",
+     "vis": false,
+     "side": "friendly",
+     "inCombat": true
+    },
+    "ops": [
+     {
+      "todo": "The target can immediately use the 'Retreat' ability as if it were your movement phase and no mortal damage is inflicted on it if it does so."
+     }
+    ],
+    "status": "todo"
+   },
+   {
+    "n": "Lifebringers",
+    "src": "Effect: Heal (D3) each friendly unit.",
+    "timing": {
+     "raw": "Once Per Turn (Army), End of Any Turn",
+     "once": "turn",
+     "army": true,
+     "who": "any",
+     "phase": "end",
+     "kind": "active"
+    },
+    "kw": [],
+    "declare": null,
+    "ops": [
+     {
+      "todo": "Heal (D3) each friendly unit."
+     }
+    ],
+    "status": "todo"
+   }
+  ],
+  "enh": [
+   {
+    "n": "Zephyrkin",
+    "src": "Effect: If your general charged this turn, they can move up to 2D6\" after that Fight ability has been resolved. They cannot end that move in combat.",
+    "timing": {
+     "raw": "Reaction: You declared a Fight ability for your general",
+     "kind": "reaction",
+     "who": "your"
+    },
+    "kw": [],
+    "declare": null,
+    "ops": [
+     {
+      "todo": "If your general charged this turn, they can move up to 2D6\" after that Fight ability has been resolved."
+     },
+     {
+      "todo": "They cannot end that move in combat."
+     }
+    ],
+    "status": "todo"
+   },
+   {
+    "n": "Bold Spirit",
+    "src": "Effect: For the rest of the turn, add 1 to wound rolls for friendly units' combat attacks while they are within your general's combat range.",
+    "timing": {
+     "raw": "Once Per Battle (Army), Any Hero Phase",
+     "once": "battle",
+     "army": true,
+     "phase": "hero",
+     "who": "any",
+     "kind": "active"
+    },
+    "kw": [],
+    "declare": null,
+    "ops": [
+     {
+      "fx": {
+       "k": "wound",
+       "v": 1
+      },
+      "ctx": " friendly units' combat attacks while they are within your general's combat range.",
+      "until": "turn"
+     }
+    ],
+    "status": "ok"
+   },
+   {
+    "n": "Cunning Pursuer",
+    "src": "Effect: While your general is in combat, add 1 to charge rolls for friendly units wholly within 12\" of them. Add 2 instead while your general is in combat with the quarry.",
+    "timing": {
+     "raw": "Passive",
+     "kind": "passive"
+    },
+    "kw": [],
+    "declare": null,
+    "ops": [
+     {
+      "todo": "While your general is in combat, add 1 to charge rolls for friendly units wholly within 12\" of them."
+     },
+     {
+      "todo": "Add 2 instead while your general is in combat with the quarry."
+     }
+    ],
+    "status": "todo"
+   },
+   {
+    "n": "Head of the Hunt",
+    "src": "Effect: Add 1 to the Rend characteristic of your general's melee weapons while the enemy quarry is within 9\" of and visible to them.",
+    "timing": {
+     "raw": "Passive",
+     "kind": "passive"
+    },
+    "kw": [],
+    "declare": null,
+    "ops": [
+     {
+      "fx": {
+       "k": "rend",
+       "v": 1
+      },
+      "ctx": "your general's melee weapons while the enemy quarry is within 9\" of and visible to them.",
+      "until": null
+     }
+    ],
+    "status": "ok"
+   }
+  ],
+  "units": {
+   "Arch-Revenant": [
+    {
+     "n": "Heartwood Hunting Horn",
+     "src": "Declare: Pick a visible friendly unit wholly within 12\" of this unit to be the target. Effect: Until the start of your next turn, when determining which effects of the 'Song of the Hunt' ability apply to the target, you count as having 1 additional chord.",
+     "timing": {
+      "raw": "Your Hero Phase",
+      "phase": "hero",
+      "who": "your",
+      "kind": "active"
+     },
+     "kw": [],
+     "declare": {
+      "raw": "Pick a visible friendly unit wholly within 12\" of this unit to be the target.",
+      "vis": true,
+      "side": "friendly",
+      "within": 12,
+      "wholly": true
+     },
+     "ops": [
+      {
+       "todo": "Until the start of your next turn, when determining which effects of the 'Song of the Hunt' ability apply to the target, you count as having 1 additional chord."
+      }
+     ],
+     "status": "todo"
+    }
+   ],
+   "Gossamid Archers": [
+    {
+     "n": "Zephyrspites",
+     "src": "Effect: After that Shoot ability has been resolved, this unit can move up to D6\". It cannot move into combat during any part of that move.",
+     "timing": {
+      "raw": "Reaction: You declared a Shoot ability for this unit",
+      "kind": "reaction"
+     },
+     "kw": [],
+     "declare": null,
+     "ops": [
+      {
+       "todo": "After that Shoot ability has been resolved, this unit can move up to D6\"."
+      },
+      {
+       "todo": "It cannot move into combat during any part of that move."
+      }
+     ],
+     "status": "todo"
+    }
+   ],
+   "Spiterider Lancers": [
+    {
+     "n": "Spiterider Charge",
+     "src": "Declare: If this unit charged this phase, pick a visible enemy unit within 1\" of it to be the target. Effect: Roll a D3. Add 1 to the roll if the target is the enemy quarry. On a 2+, inflict an amount of mortal damage on the target equal to the roll.",
+     "timing": {
+      "raw": "Any Charge Phase",
+      "phase": "charge",
+      "who": "any",
+      "kind": "active"
+     },
+     "kw": [],
+     "declare": {
+      "raw": "If this unit charged this phase, pick a visible enemy unit within 1\" of it to be the target.",
+      "vis": true,
+      "side": "enemy",
+      "within": 1,
+      "wholly": false
+     },
+     "ops": [
+      {
+       "roll": "D3"
+      },
+      {
+       "todo": "Add 1 to the roll if the target is the enemy quarry."
+      },
+      {
+       "ifroll": {
+        "ge": 2
+       },
+       "then": [
+        {
+         "mortal": "roll",
+         "to": "target"
+        }
+       ]
+      }
+     ],
+     "status": "partial"
+    }
+   ],
+   "Revenant Seekers": [
+    {
+     "n": "Deafening Drone",
+     "src": "Declare: If this unit did not charge this turn, pick an enemy unit in combat with it to be the target. Effect: Roll a dice. If the roll exceeds the target's Control characteristic, subtract 1 from the Attacks characteristic of the target's melee weapons for the rest of the turn.",
+     "timing": {
+      "raw": "Any Combat Phase",
+      "phase": "combat",
+      "who": "any",
+      "kind": "active"
+     },
+     "kw": [],
+     "declare": {
+      "raw": "If this unit did not charge this turn, pick an enemy unit in combat with it to be the target.",
+      "vis": false,
+      "side": "enemy",
+      "inCombat": true
+     },
+     "ops": [
+      {
+       "roll": "D6"
+      },
+      {
+       "todo": "If the roll exceeds the target's Control characteristic, subtract 1 from the Attacks characteristic of the target's melee weapons for the rest of the turn."
+      }
+     ],
+     "status": "partial"
+    }
+   ]
+  }
+ },
+ "47_cities_of_sigmar_zenestras_zealots": {
+  "traits": [
+   {
+    "n": "Shadowy Spymaster",
+    "src": "Your Whisperblade is not set up during the deployment phase. Instead, from the second battle round onwards, it can use the following ability: SUDDEN AMBUSH (Your Movement Phase) - Effect: Set up this unit within 6\" of an enemy unit and not in combat.",
+    "timing": {
+     "raw": "Setup",
+     "setup": true,
+     "kind": "active"
+    },
+    "kw": [],
+    "declare": null,
+    "ops": [
+     {
+      "todo": "Set up this unit within 6\" of an enemy unit and not in combat."
+     }
+    ],
+    "status": "todo"
+   },
+   {
+    "n": "Sudden Ambush",
+    "src": "Effect: Setup this unit within 6\" of an enemy unit and not in combat.",
+    "timing": {
+     "raw": "Your Movement Phase",
+     "phase": "movement",
+     "who": "your",
+     "kind": "active"
+    },
+    "kw": [],
+    "declare": null,
+    "ops": [
+     {
+      "todo": "Setup this unit within 6\" of an enemy unit and not in combat."
+     }
+    ],
+    "status": "todo"
+   },
+   {
+    "n": "Lady of the Wheel",
+    "src": "Effect: Each time a friendly model is slain by a combat attack, roll a number of dice equal to that model's Health characteristic. For each 5+, inflict 1 mortal damage on the attacking unit after the Fight ability has been resolved.",
+    "timing": {
+     "raw": "Passive",
+     "kind": "passive"
+    },
+    "kw": [],
+    "declare": null,
+    "ops": [
+     {
+      "todo": "Each time a friendly model is slain by a combat attack, roll a number of dice equal to that model's Health characteristic."
+     },
+     {
+      "foreach": {
+       "ge": 5
+      },
+      "mortal": "1",
+      "to": "target"
+     }
+    ],
+    "status": "partial"
+   }
+  ],
+  "regiment": [
+   {
+    "n": "Fierce Zealots",
+    "src": "Effect: Add 3 to the control scores of friendly Freeguild Steelhelms units.",
+    "timing": {
+     "raw": "Passive",
+     "kind": "passive"
+    },
+    "kw": [],
+    "declare": null,
+    "ops": [
+     {
+      "fx": {
+       "k": "ctl",
+       "v": 3
+      },
+      "ctx": "the s of friendly Freeguild Steelhelms units.",
+      "until": null
+     }
+    ],
+    "status": "ok"
+   },
+   {
+    "n": "Fervent Rush",
+    "src": "Declare: Pick a friendly unit to use this ability. Effect: This unit can use Charge abilities this turn even if it used a Run ability in the same turn.",
+    "timing": {
+     "raw": "Once Per Turn (Army), Your Movement Phase",
+     "once": "turn",
+     "army": true,
+     "phase": "movement",
+     "who": "your",
+     "kind": "active"
+    },
+    "kw": [],
+    "declare": {
+     "raw": "Pick a friendly unit to use this ability.",
+     "vis": false,
+     "side": "friendly"
+    },
+    "ops": [
+     {
+      "todo": "This unit can use Charge abilities this turn even if it used a Run ability in the same turn."
+     }
+    ],
+    "status": "todo"
+   }
+  ],
+  "enh": [
+   {
+    "n": "Stand Fast, Comrades",
+    "src": "Declare: Pick a visible friendly non-Hero unit wholly within 12\" of your general to be the target. Effect: The target has Ward (4+) until the start of the next battle round.",
+    "timing": {
+     "raw": "Once Per Battle, Your Hero Phase",
+     "once": "battle",
+     "army": false,
+     "phase": "hero",
+     "who": "your",
+     "kind": "active"
+    },
+    "kw": [],
+    "declare": {
+     "raw": "Pick a visible friendly non-Hero unit wholly within 12\" of your general to be the target.",
+     "vis": true,
+     "side": "friendly",
+     "within": 12,
+     "wholly": true
+    },
+    "ops": [
+     {
+      "ward": 4,
+      "to": "target",
+      "until": null
+     }
+    ],
+    "status": "ok"
+   },
+   {
+    "n": "Step to It!",
+    "src": "Effect: Do not make a run roll as part of that Run ability. Instead, add 6\" to that non-Hero unit's Move characteristic to determine the distance each model in that unit can move as part of that Run ability.",
+    "timing": {
+     "raw": "Once Per Turn, Reaction: You declared a Run ability for a non-Hero unit wholly within 12\" of your general",
+     "once": "turn",
+     "army": false,
+     "kind": "reaction",
+     "who": "your"
+    },
+    "kw": [],
+    "declare": null,
+    "ops": [
+     {
+      "todo": "Do not make a run roll as part of that Run ability."
+     },
+     {
+      "todo": "Instead, add 6\" to that non-Hero unit's Move characteristic to determine the distance each model in that unit can move as part of that Run ability."
+     }
+    ],
+    "status": "todo"
+   },
+   {
+    "n": "Ardent Demand",
+    "src": "Declare: Pick a visible friendly non-Hero unit wholly within 12\" of your general to be the target. Effect: Add 1 to hit rolls for the target's combat attacks for the rest of the turn.",
+    "timing": {
+     "raw": "Any Combat Phase",
+     "phase": "combat",
+     "who": "any",
+     "kind": "active"
+    },
+    "kw": [],
+    "declare": {
+     "raw": "Pick a visible friendly non-Hero unit wholly within 12\" of your general to be the target.",
+     "vis": true,
+     "side": "friendly",
+     "within": 12,
+     "wholly": true
+    },
+    "ops": [
+     {
+      "fx": {
+       "k": "hit",
+       "v": 1
+      },
+      "ctx": " the target's combat attacks for the rest of the turn.",
+      "until": "turn"
+     }
+    ],
+    "status": "ok"
+   },
+   {
+    "n": "Devout Commander",
+    "src": "Effect: Add 1 to the Attacks characteristic and the Rend characteristic of your general's Master-forged Weapon.",
+    "timing": {
+     "raw": "Passive",
+     "kind": "passive"
+    },
+    "kw": [],
+    "declare": null,
+    "ops": [
+     {
+      "todo": "Add 1 to the Attacks characteristic and the Rend characteristic of your general's Master-forged Weapon."
+     }
+    ],
+    "status": "todo"
+   }
+  ],
+  "units": {
+   "Freeguild Marshal": [
+    {
+     "n": "Marshal's Orders",
+     "src": "Declare: Pick a visible friendly unit wholly within 12\" of this unit to be the target. Effect: Remove this unit's Relic Envoy token from the battlefield, then give it to the target.",
+     "timing": {
+      "raw": "Your Hero Phase",
+      "phase": "hero",
+      "who": "your",
+      "kind": "active"
+     },
+     "kw": [],
+     "declare": {
+      "raw": "Pick a visible friendly unit wholly within 12\" of this unit to be the target.",
+      "vis": true,
+      "side": "friendly",
+      "within": 12,
+      "wholly": true
+     },
+     "ops": [
+      {
+       "todo": "Remove this unit's Relic Envoy token from the battlefield, then give it to the target."
+      }
+     ],
+     "status": "todo"
+    },
+    {
+     "n": "Relic Envoy",
+     "src": "Effect: While a friendly unit other than this unit has the Relic Envoy token, add 1 to wound rolls for that unit's combat attacks. If this unit is destroyed, remove the Relic Envoy token from the battlefield.",
+     "timing": {
+      "raw": "Passive",
+      "kind": "passive"
+     },
+     "kw": [],
+     "declare": null,
+     "ops": [
+      {
+       "todo": "While a friendly unit other than this unit has the Relic Envoy token, add 1 to wound rolls for that unit's combat attacks."
+      },
+      {
+       "todo": "If this unit is destroyed, remove the Relic Envoy token from the battlefield."
+      }
+     ],
+     "status": "todo"
+    }
+   ],
+   "Pontifex Zenestra": [
+    {
+     "n": "Vessel of Sigmar",
+     "src": "Declare: Pick up to 3 visible friendly or enemy units to be the targets. Effect: Roll a D3 for each target. On a 2+: • \u0007If it is a friendly target, it has Ward (5+) until the start of your next turn. • \u0007If it is an enemy target, inflict an amount of mortal damage on it equal to the roll.",
+     "timing": {
+      "raw": "Your Hero Phase",
+      "phase": "hero",
+      "who": "your",
+      "kind": "active"
+     },
+     "kw": [],
+     "declare": {
+      "raw": "Pick up to 3 visible friendly or enemy units to be the targets."
+     },
+     "ops": [
+      {
+       "todo": "Roll a D3 for each target."
+      },
+      {
+       "ifroll": {
+        "ge": 2
+       },
+       "then": [
+        {
+         "todo": ": • \u0007If it is a friendly target, it has Ward (5+) until the start of your next turn."
+        }
+       ]
+      },
+      {
+       "todo": "• \u0007If it is an enemy target, inflict an amount of mortal damage on it equal to the roll."
+      }
+     ],
+     "status": "todo"
+    }
+   ],
+   "Whisperblade": [
+    {
+     "n": "Forewarned Is Forearmed",
+     "src": "Effect: While it is your turn, this unit has Strike-first.",
+     "timing": {
+      "raw": "Passive",
+      "kind": "passive"
+     },
+     "kw": [],
+     "declare": null,
+     "ops": [
+      {
+       "todo": "While it is your turn, this unit has Strike-first."
+      }
+     ],
+     "status": "todo"
+    }
+   ],
+   "Arch-Knight and Retinue": [
+    {
+     "n": "Talented Champions",
+     "src": "Effect: After that command has been resolved, return the card to your hand.",
+     "timing": {
+      "raw": "Once Per Turn, Reaction: You used a command",
+      "once": "turn",
+      "army": false,
+      "kind": "reaction"
+     },
+     "kw": [],
+     "declare": null,
+     "ops": [
+      {
+       "todo": "After that command has been resolved, return the card to your hand."
+      }
+     ],
+     "status": "todo"
+    }
+   ],
+   "Freeguild Steelhelms": [
+    {
+     "n": "Fanatical Followers",
+     "src": "Effect: Return 1 slain model to this unit.",
+     "timing": {
+      "raw": "Any Combat Phase",
+      "phase": "combat",
+      "who": "any",
+      "kind": "active"
+     },
+     "kw": [],
+     "declare": null,
+     "ops": [
+      {
+       "ret": "1",
+       "to": "this unit"
+      }
+     ],
+     "status": "ok"
+    }
+   ]
+  }
+ },
+ "48_khazalite_holds_drakkbluds_clanguard": {
+  "traits": [
+   {
+    "n": "Honour Those with Gazul",
+    "src": "Effect: Give 1 grudge mark to a friendly unit.",
+    "timing": {
+     "raw": "Once Per Turn, Your Hero Phase",
+     "once": "turn",
+     "army": false,
+     "phase": "hero",
+     "who": "your",
+     "kind": "active"
+    },
+    "kw": [],
+    "declare": null,
+    "ops": [
+     {
+      "todo": "Give 1 grudge mark to a friendly unit."
+     }
+    ],
+    "status": "todo"
+   }
+  ],
+  "regiment": [
+   {
+    "n": "Guided By Inghilde",
+    "src": "Declare: Pick a friendly Infantry unit to be the target. Effect: Remove the target from the battlefield and set it up again on the battlefield more than 6\" from all enemy units.",
+    "timing": {
+     "raw": "Once Per Battle, Any Hero Phase",
+     "once": "battle",
+     "army": false,
+     "phase": "hero",
+     "who": "any",
+     "kind": "active"
+    },
+    "kw": [],
+    "declare": {
+     "raw": "Pick a friendly Infantry unit to be the target.",
+     "vis": false,
+     "side": "friendly"
+    },
+    "ops": [
+     {
+      "todo": "Remove the target from the battlefield and set it up again on the battlefield more than 6\" from all enemy units."
+     }
+    ],
+    "status": "todo"
+   },
+   {
+    "n": "Settle the Grudge",
+    "src": "Declare: Pick an enemy unit to be grudged. Effect: For the rest of the battle, you can re-roll hit rolls of 1 for combat attacks made by friendly Infantry units that target the grudged unit.",
+    "timing": {
+     "raw": "Once Per Battle, Deployment Phase",
+     "once": "battle",
+     "army": false,
+     "phase": "deployment",
+     "kind": "active"
+    },
+    "kw": [],
+    "declare": {
+     "raw": "Pick an enemy unit to be grudged.",
+     "vis": false,
+     "side": "enemy"
+    },
+    "ops": [
+     {
+      "todo": "For the rest of the battle, you can re-roll hit rolls of 1 for combat attacks made by friendly Infantry units that target the grudged unit."
+     }
+    ],
+    "status": "todo"
+   }
+  ],
+  "enh": [
+   {
+    "n": "Well-Honed Tactics",
+    "src": "Declare: Pick a visible friendly unit wholly within 12\" of your general to be the target. Effect: The target can use Retreat abilities and still use Charge abilities later in the turn. In addition, no mortal damage is inflicted on the target by Retreat abilities it uses this turn.",
+    "timing": {
+     "raw": "Once Per Battle, Your Movement Phase",
+     "once": "battle",
+     "army": false,
+     "phase": "movement",
+     "who": "your",
+     "kind": "active"
+    },
+    "kw": [],
+    "declare": {
+     "raw": "Pick a visible friendly unit wholly within 12\" of your general to be the target.",
+     "vis": true,
+     "side": "friendly",
+     "within": 12,
+     "wholly": true
+    },
+    "ops": [
+     {
+      "todo": "The target can use Retreat abilities and still use Charge abilities later in the turn."
+     },
+     {
+      "todo": "In addition, no mortal damage is inflicted on the target by Retreat abilities it uses this turn."
+     }
+    ],
+    "status": "todo"
+   },
+   {
+    "n": "Ragnisson's Cobalt Ale",
+    "src": "Effect: Add 2 to the Attacks characteristic of your general's melee weapon.",
+    "timing": {
+     "raw": "Passive",
+     "kind": "passive"
+    },
+    "kw": [],
+    "declare": null,
+    "ops": [
+     {
+      "fx": {
+       "k": "atk",
+       "v": 2
+      },
+      "ctx": "your general's melee weapon.",
+      "until": null
+     }
+    ],
+    "status": "ok"
+   },
+   {
+    "n": "Grudge-Led Retribution",
+    "src": "Declare: Pick a friendly unit that is not in combat and had any damage points allocated to it this phase to be the target. Effect: The target can use the 'Normal Move' ability as if it were your movement phase.",
+    "timing": {
+     "raw": "Enemy Shooting Phase",
+     "phase": "shooting",
+     "who": "enemy",
+     "kind": "active"
+    },
+    "kw": [],
+    "declare": {
+     "raw": "Pick a friendly unit that is not in combat and had any damage points allocated to it this phase to be the target.",
+     "vis": false,
+     "side": "friendly",
+     "inCombat": false,
+     "notInCombat": true
+    },
+    "ops": [
+     {
+      "useAbility": "Normal Move",
+      "who": "target"
+     }
+    ],
+    "status": "ok"
+   },
+   {
+    "n": "Brazen Intimidation",
+    "src": "Declare: Pick a visible enemy unit within 12\" of your general to be the target. Effect: Subtract D6 from the target's control score until the start of your next turn.",
+    "timing": {
+     "raw": "Once Per Battle, Your Hero Phase",
+     "once": "battle",
+     "army": false,
+     "phase": "hero",
+     "who": "your",
+     "kind": "active"
+    },
+    "kw": [],
+    "declare": {
+     "raw": "Pick a visible enemy unit within 12\" of your general to be the target.",
+     "vis": true,
+     "side": "enemy",
+     "within": 12,
+     "wholly": false
+    },
+    "ops": [
+     {
+      "todo": "Subtract D6 from the target's control score until the start of your next turn."
+     }
+    ],
+    "status": "todo"
+   }
+  ],
+  "units": {
+   "Hjulda Drakkblud": [
+    {
+     "n": "Browbeater",
+     "src": "Declare: Pick a visible friendly Clanshields unit wholly within 12\" of this unit to be the target. Effect: Roll a dice. If this unit has any grudge marks, you can re-roll the roll. On a 3+, add 1 to the Rend characteristic of the target's melee weapons until the start of your next turn.",
+     "timing": {
+      "raw": "Your Hero Phase",
+      "phase": "hero",
+      "who": "your",
+      "kind": "active"
+     },
+     "kw": [],
+     "declare": {
+      "raw": "Pick a visible friendly Clanshields unit wholly within 12\" of this unit to be the target.",
+      "vis": true,
+      "side": "friendly",
+      "within": 12,
+      "wholly": true
+     },
+     "ops": [
+      {
+       "roll": "D6"
+      },
+      {
+       "todo": "If this unit has any grudge marks, you can re-roll the roll."
+      },
+      {
+       "ifroll": {
+        "ge": 3
+       },
+       "then": [
+        {
+         "fx": {
+          "k": "rend",
+          "v": 1
+         },
+         "ctx": "the target's melee weapons until the start of your next turn.",
+         "until": "nextturn"
+        }
+       ]
+      }
+     ],
+     "status": "partial"
+    }
+   ],
+   "Clanshields": [
+    {
+     "n": "Tough As Stone",
+     "src": "Effect: Subtract 1 from the Rend characteristic of weapons used for combat attacks that target this unit while every model in this unit is contesting an objective you control. While this unit has any grudge marks, instead, subtract 1 from the Rend characteristic of weapons used for attacks that target this unit while this unit is wholly within enemy territory.",
+     "timing": {
+      "raw": "Passive",
+      "kind": "passive"
+     },
+     "kw": [],
+     "declare": null,
+     "ops": [
+      {
+       "todo": "Subtract 1 from the Rend characteristic of weapons used for combat attacks that target this unit while every model in this unit is contesting an objective you control."
+      },
+      {
+       "todo": "While this unit has any grudge marks, instead, subtract 1 from the Rend characteristic of weapons used for attacks that target this unit while this unit is wholly within enemy territory."
+      }
+     ],
+     "status": "todo"
+    }
+   ],
+   "Gholems of Gazul": [
+    {
+     "n": "Gazul's Might",
+     "src": "Effect: Add 2 to this unit's control score if it charged in the same turn.",
+     "timing": {
+      "raw": "Passive",
+      "kind": "passive"
+     },
+     "kw": [],
+     "declare": null,
+     "ops": [
+      {
+       "fx": {
+        "k": "ctl",
+        "v": 2
+       },
+       "ctx": "this unit's  if it charged in the same turn.",
+       "until": null
+      }
+     ],
+     "status": "ok"
+    }
+   ],
+   "Oathkeeper Cannon": [
+    {
+     "n": "Oathkeeper Apprentice Runestriker",
+     "src": "Declare: Pick an enemy unit that was targeted by all of this unit's shooting attacks this turn to be the target. Effect: Roll a dice. While this unit has any grudge marks, you can re-roll the roll. On a 3+, pick 1 of the following effects: • Rune of Sundering: Until the start of your next turn, subtract 1 from wound rolls for the target's combat attacks. You cannot pick this effect in your next turn. • Rune of Burning: For the rest of the turn, add 1 to hit rolls for combat attacks that target that enemy unit. You cannot pick this effect in your next turn. • Rune of Shock: The target has Strike-last for the rest of the turn. You cannot pick this effect in your next turn.",
+     "timing": {
+      "raw": "Once Per Turn (Army), Your Shooting Phase",
+      "once": "turn",
+      "army": true,
+      "phase": "shooting",
+      "who": "your",
+      "kind": "active"
+     },
+     "kw": [],
+     "declare": {
+      "raw": "Pick an enemy unit that was targeted by all of this unit's shooting attacks this turn to be the target.",
+      "vis": false,
+      "side": "enemy"
+     },
+     "ops": [
+      {
+       "roll": "D6"
+      },
+      {
+       "todo": "While this unit has any grudge marks, you can re-roll the roll."
+      },
+      {
+       "ifroll": {
+        "ge": 3
+       },
+       "then": [
+        {
+         "todo": "pick 1 of the following effects: • Rune of Sundering: Until the start of your next turn, subtract 1 from wound rolls for the target's combat attacks."
+        }
+       ]
+      },
+      {
+       "todo": "You cannot pick this effect in your next turn."
+      },
+      {
+       "todo": "• Rune of Burning: For the rest of the turn, add 1 to hit rolls for combat attacks that target that enemy unit."
+      },
+      {
+       "todo": "You cannot pick this effect in your next turn."
+      },
+      {
+       "todo": "• Rune of Shock: The target has Strike-last for the rest of the turn."
+      },
+      {
+       "todo": "You cannot pick this effect in your next turn."
+      }
+     ],
+     "status": "partial"
+    }
+   ]
+  }
+ },
+ "49_khazalite_holds_magmic_fyrd": {
+  "traits": [
+   {
+    "n": "Hearthguard Reserve",
+    "src": "Your Auric Hearthguard unit is not set up during the deployment phase. Instead, from the third battle round onwards, it can use the following ability: FIERY REINFORCEMENTS (Start of Your Turn) - Effect: Set up this unit on the battlefield, within 1\" of a battlefield edge and more than 6\" from all enemy units.",
+    "timing": {
+     "raw": "Setup",
+     "setup": true,
+     "kind": "active"
+    },
+    "kw": [],
+    "declare": null,
+    "ops": [
+     {
+      "todo": "Set up this unit on the battlefield, within 1\" of a battlefield edge and more than 6\" from all enemy units."
+     }
+    ],
+    "status": "todo"
+   },
+   {
+    "n": "Fury For the Fallen",
+    "src": "Effect: Add 1 to the Attacks characteristic of melee weapons used by your Vulkyn Flameseekers and Auric Hearthguard units while they have half or less than half of their starting models. \u0007Add 1 to the Attacks characteristic of your Auric Runesmiter's melee weapons while it has 3 or more damage points. \u0007Add 1 to the Attacks characteristic of your general's melee weapons while they have 8 or more damage points.",
+    "timing": {
+     "raw": "Passive",
+     "kind": "passive"
+    },
+    "kw": [],
+    "declare": null,
+    "ops": [
+     {
+      "fx": {
+       "k": "atk",
+       "v": 1
+      },
+      "ctx": "melee weapons used by your Vulkyn Flameseekers and Auric Hearthguard units while they have half or less than half of their starting models. \u0007Add 1 to the Attacks characteristic of your Auric Runesmiter's melee weapons while it has 3 or more damage points. \u0007Add 1 to the Attacks characteristic of your general's melee weapons while they have 8 or more damage points.",
+      "until": null
+     }
+    ],
+    "status": "ok"
+   },
+   {
+    "n": "Fiery Reinforcements",
+    "src": "Effect: Setup this unit on the battlefield, within 1\" of a battlefield edge and more than 6\" from all enemy units.",
+    "timing": {
+     "raw": "Start of Your Turn",
+     "who": "your",
+     "phase": "start",
+     "kind": "active"
+    },
+    "kw": [],
+    "declare": null,
+    "ops": [
+     {
+      "todo": "Setup this unit on the battlefield, within 1\" of a battlefield edge and more than 6\" from all enemy units."
+     }
+    ],
+    "status": "todo"
+   },
+   {
+    "n": "Berserk Charge",
+    "src": "Effect: You can re-roll the charge roll. If you do, until the start of your next turn, the unit using that Charge ability has Strike-first if it charged in the same turn.",
+    "timing": {
+     "raw": "Once Per Battle (Army), Reaction: You declared a Charge ability for a friendly unit",
+     "once": "battle",
+     "army": true,
+     "kind": "reaction"
+    },
+    "kw": [],
+    "declare": null,
+    "ops": [
+     {
+      "todo": "You can re-roll the charge roll."
+     },
+     {
+      "todo": "If you do, until the start of your next turn, the unit using that Charge ability has Strike-first if it charged in the same turn."
+     }
+    ],
+    "status": "todo"
+   }
+  ],
+  "regiment": [
+   {
+    "n": "Eager For Battle",
+    "src": "Declare: Pick a friendly non-Monster unit to be the target. Effect: The target can use the 'Normal Move' ability as if it were your movement phase.",
+    "timing": {
+     "raw": "Once Per Battle (Army), Deployment Phase",
+     "once": "battle",
+     "army": true,
+     "phase": "deployment",
+     "kind": "active"
+    },
+    "kw": [],
+    "declare": {
+     "raw": "Pick a friendly non-Monster unit to be the target.",
+     "vis": false,
+     "side": "friendly"
+    },
+    "ops": [
+     {
+      "useAbility": "Normal Move",
+      "who": "target"
+     }
+    ],
+    "status": "ok"
+   },
+   {
+    "n": "Flaming Runes",
+    "src": "Declare: Pick a friendly unit to use this ability, then pick an enemy unit in combat with it to be the target. Effect: Roll 6 dice. For each 4+, inflict 1 mortal damage on the target. The unit using this ability cannot use this ability for the rest of the battle.",
+    "timing": {
+     "raw": "Once Per Turn (Army), End of Enemy Turn",
+     "once": "turn",
+     "army": true,
+     "who": "enemy",
+     "phase": "end",
+     "kind": "active"
+    },
+    "kw": [],
+    "declare": {
+     "raw": "Pick a friendly unit to use this ability, then pick an enemy unit in combat with it to be the target.",
+     "vis": false,
+     "side": "friendly",
+     "inCombat": true
+    },
+    "ops": [
+     {
+      "todo": "Roll 6 dice."
+     },
+     {
+      "foreach": {
+       "ge": 4
+      },
+      "mortal": "1",
+      "to": "target"
+     },
+     {
+      "todo": "The unit using this ability cannot use this ability for the rest of the battle."
+     }
+    ],
+    "status": "partial"
+   }
+  ],
+  "enh": [
+   {
+    "n": "Stoke the Fire",
+    "src": "Effect: For the rest of the phase: • The Attacks characteristic of your general's Roaring Fyrestream is D3+4 instead of 4. • For each unmodified hit roll of 1 for your general's shooting attacks, allocate D3 damage points to your general after the Shoot ability has been resolved (ward rolls cannot be made for those damage points).",
+    "timing": {
+     "raw": "Once Per Battle, Your Shooting Phase",
+     "once": "battle",
+     "army": false,
+     "phase": "shooting",
+     "who": "your",
+     "kind": "active"
+    },
+    "kw": [],
+    "declare": null,
+    "ops": [
+     {
+      "todo": "For the rest of the phase: • The Attacks characteristic of your general's Roaring Fyrestream is D3+4 instead of 4."
+     },
+     {
+      "todo": "• For each unmodified hit roll of 1 for your general's shooting attacks, allocate D3 damage points to your general after the Shoot ability has been resolved (ward rolls cannot be made for those damage points)."
+     }
+    ],
+    "status": "todo"
+   },
+   {
+    "n": "Lodgefather",
+    "src": "Effect: Add 1 to ward rolls for friendly non-Monster units while they are wholly within 3\" of your general.",
+    "timing": {
+     "raw": "Passive",
+     "kind": "passive"
+    },
+    "kw": [],
+    "declare": null,
+    "ops": [
+     {
+      "todo": "Add 1 to ward rolls for friendly non-Monster units while they are wholly within 3\" of your general."
+     }
+    ],
+    "status": "todo"
+   },
+   {
+    "n": "Halo of Flames",
+    "src": "Effect: Your general has Ward (4+) for the rest of the turn. Then, from the start of the next turn, subtract 1 from ward rolls for your general for the rest of the battle.",
+    "timing": {
+     "raw": "Once Per Battle, Any Combat Phase",
+     "once": "battle",
+     "army": false,
+     "phase": "combat",
+     "who": "any",
+     "kind": "active"
+    },
+    "kw": [],
+    "declare": null,
+    "ops": [
+     {
+      "ward": 4,
+      "to": "general",
+      "until": "turn"
+     },
+     {
+      "todo": "Then, from the start of the next turn, subtract 1 from ward rolls for your general for the rest of the battle."
+     }
+    ],
+    "status": "partial"
+   },
+   {
+    "n": "Fyrespawn",
+    "src": "Declare: Pick an enemy unit in combat with your general to be the target. Effect: Inflict 1 mortal damage on the target.",
+    "timing": {
+     "raw": "End of Any Turn",
+     "who": "any",
+     "phase": "end",
+     "kind": "active"
+    },
+    "kw": [],
+    "declare": {
+     "raw": "Pick an enemy unit in combat with your general to be the target.",
+     "vis": false,
+     "side": "enemy",
+     "inCombat": true
+    },
+    "ops": [
+     {
+      "mortal": "1",
+      "to": "target"
+     }
+    ],
+    "status": "ok"
+   }
+  ],
+  "units": {
+   "Auric Runefather on Magmadroth": [
+    {
+     "n": "Volcanic Blood",
+     "src": "Effect: Subtract 1 from the control scores of enemy units while they are in combat with this unit.",
+     "timing": {
+      "raw": "Passive",
+      "kind": "passive"
+     },
+     "kw": [],
+     "declare": null,
+     "ops": [
+      {
+       "todo": "Subtract 1 from the control scores of enemy units while they are in combat with this unit."
+      }
+     ],
+     "status": "todo"
+    },
+    {
+     "n": "Battle Damaged",
+     "src": "Effect: While this unit has 10 or more damage points, the Attacks characteristic of its Magmadroth's Maw, Claws and Horns is 4.",
+     "timing": {
+      "raw": "Passive",
+      "kind": "passive"
+     },
+     "kw": [],
+     "declare": null,
+     "ops": [
+      {
+       "todo": "While this unit has 10 or more damage points, the Attacks characteristic of its Magmadroth's Maw, Claws and Horns is 4."
+      }
+     ],
+     "status": "todo"
+    }
+   ],
+   "Auric Runesmiter": [
+    {
+     "n": "Awaken the Runes",
+     "src": "Declare: Pick a visible friendly unit wholly within 12\" of this unit to be the target, then make a chanting roll of D6. Effect: On a 3+, subtract 1 from wound rolls for combat attacks that target that friendly unit until the start of your next turn.",
+     "timing": {
+      "raw": "Your Hero Phase",
+      "phase": "hero",
+      "who": "your",
+      "kind": "active"
+     },
+     "kw": [],
+     "declare": {
+      "raw": "Pick a visible friendly unit wholly within 12\" of this unit to be the target, then make a chanting roll of D6.",
+      "vis": true,
+      "side": "friendly",
+      "within": 12,
+      "wholly": true
+     },
+     "ops": [
+      {
+       "ifroll": {
+        "ge": 3
+       },
+       "then": [
+        {
+         "fx": {
+          "k": "wound_against",
+          "v": -1
+         },
+         "ctx": " for combat attacks that target that friendly unit until the start of your next turn.",
+         "until": "nextturn",
+         "on": "self"
+        }
+       ]
+      }
+     ],
+     "status": "ok"
+    }
+   ],
+   "Vulkyn Flameseekers": [
+    {
+     "n": "Confounded Beast!",
+     "src": "Declare: If this unit has a Kyndledroth, pick an enemy unit in combat with this unit to be the target. Effect: Roll a dice. On a 3+, subtract 1 from hit rolls for the target's combat attacks for the rest of the turn.",
+     "timing": {
+      "raw": "Any Combat Phase",
+      "phase": "combat",
+      "who": "any",
+      "kind": "active"
+     },
+     "kw": [],
+     "declare": {
+      "raw": "If this unit has a Kyndledroth, pick an enemy unit in combat with this unit to be the target.",
+      "vis": false,
+      "side": "enemy",
+      "inCombat": true
+     },
+     "ops": [
+      {
+       "roll": "D6"
+      },
+      {
+       "ifroll": {
+        "ge": 3
+       },
+       "then": [
+        {
+         "fx": {
+          "k": "hit",
+          "v": -1
+         },
+         "ctx": " for the target's combat attacks for the rest of the turn.",
+         "until": "turn"
+        }
+       ]
+      }
+     ],
+     "status": "ok"
+    }
+   ],
+   "Auric Hearthguard": [
+    {
+     "n": "Molten Rockbolts",
+     "src": "Declare: Pick an enemy unit that had any damage points allocated to it this turn by this unit's shooting attacks to be the target. Effect: Roll a dice. On a 3+, subtract 1\" from the target's Move characteristic until the start of your next turn.",
+     "timing": {
+      "raw": "Your Shooting Phase",
+      "phase": "shooting",
+      "who": "your",
+      "kind": "active"
+     },
+     "kw": [],
+     "declare": {
+      "raw": "Pick an enemy unit that had any damage points allocated to it this turn by this unit's shooting attacks to be the target.",
+      "vis": false,
+      "side": "enemy"
+     },
+     "ops": [
+      {
+       "roll": "D6"
+      },
+      {
+       "ifroll": {
+        "ge": 3
+       },
+       "then": [
+        {
+         "todo": "subtract 1\" from the target's Move characteristic until the start of your next turn."
+        }
+       ]
+      }
+     ],
+     "status": "partial"
+    }
+   ]
+  }
+ },
+ "50_sons_of_behemat_stone_lobbas": {
+  "traits": [
+   {
+    "n": "Boulder Basher",
+    "src": "Add the Hero keyword to your general's warscroll and remove the Reinforcements keyword.",
+    "timing": {
+     "raw": "Note",
+     "kind": "passive"
+    },
+    "kw": [],
+    "declare": null,
+    "ops": [
+     {
+      "todo": "Add the Hero keyword to your general's warscroll and remove the Reinforcements keyword."
+     }
+    ],
+    "status": "todo"
+   },
+   {
+    "n": "Bowled Over",
+    "src": "Declare: Pick an enemy unit that was allocated any damage points by a friendly unit's shooting attacks this turn to be the target. Effect: Roll a dice. On a 3+, until the start of your next turn, each time your opponent makes a charge roll for the target, they must change the highest D6 to match the lowest D6.",
+    "timing": {
+     "raw": "Your Shooting Phase",
+     "phase": "shooting",
+     "who": "your",
+     "kind": "active"
+    },
+    "kw": [],
+    "declare": {
+     "raw": "Pick an enemy unit that was allocated any damage points by a friendly unit's shooting attacks this turn to be the target.",
+     "vis": false,
+     "side": "enemy"
+    },
+    "ops": [
+     {
+      "roll": "D6"
+     },
+     {
+      "ifroll": {
+       "ge": 3
+      },
+      "then": [
+       {
+        "todo": "until the start of your next turn, each time your opponent makes a charge roll for the target, they must change the highest D6 to match the lowest D6."
+       }
+      ]
+     }
+    ],
+    "status": "partial"
+   },
+   {
+    "n": "Close One Eye!",
+    "src": "Declare: Pick your general to use this ability, then pick another friendly unit wholly within 12\" of them to be the target. Effect: Add 1 to hit rolls for the target's shooting attacks for the rest of the turn.",
+    "timing": {
+     "raw": "Your Hero Phase",
+     "phase": "hero",
+     "who": "your",
+     "kind": "active"
+    },
+    "kw": [],
+    "declare": {
+     "raw": "Pick your general to use this ability, then pick another friendly unit wholly within 12\" of them to be the target.",
+     "vis": false,
+     "side": "friendly",
+     "within": 12,
+     "wholly": true
+    },
+    "ops": [
+     {
+      "fx": {
+       "k": "hit",
+       "v": 1
+      },
+      "ctx": " the target's shooting attacks for the rest of the turn.",
+      "until": "turn"
+     }
+    ],
+    "status": "ok"
+   }
+  ],
+  "regiment": [
+   {
+    "n": "Surly Sorts",
+    "src": "Declare: Pick a friendly unit in combat to be the target. Effect: Add 1 to the Attacks characteristic of the target's melee weapons for the rest of the turn.",
+    "timing": {
+     "raw": "Once Per Battle, Any Combat Phase",
+     "once": "battle",
+     "army": false,
+     "phase": "combat",
+     "who": "any",
+     "kind": "active"
+    },
+    "kw": [],
+    "declare": {
+     "raw": "Pick a friendly unit in combat to be the target.",
+     "vis": false,
+     "side": "friendly",
+     "inCombat": true
+    },
+    "ops": [
+     {
+      "fx": {
+       "k": "atk",
+       "v": 1
+      },
+      "ctx": "the target's melee weapons for the rest of the turn.",
+      "until": "turn"
+     }
+    ],
+    "status": "ok"
+   },
+   {
+    "n": "Greedy and Grabby",
+    "src": "Effect: Add 5 to the control scores of friendly units.",
+    "timing": {
+     "raw": "Passive",
+     "kind": "passive"
+    },
+    "kw": [],
+    "declare": null,
+    "ops": [
+     {
+      "fx": {
+       "k": "ctl",
+       "v": 5
+      },
+      "ctx": "the s of friendly units.",
+      "until": null
+     }
+    ],
+    "status": "ok"
+   }
+  ],
+  "enh": [
+   {
+    "n": "'Ard 'Ead",
+    "src": "Effect: Add 1 to hit rolls for combat attacks made with your general's 'Eadbutt for the rest of the turn.",
+    "timing": {
+     "raw": "Once Per Battle, Any Combat Phase",
+     "once": "battle",
+     "army": false,
+     "phase": "combat",
+     "who": "any",
+     "kind": "active"
+    },
+    "kw": [],
+    "declare": null,
+    "ops": [
+     {
+      "fx": {
+       "k": "hit",
+       "v": 1
+      },
+      "ctx": " combat attacks made with your general's 'Eadbutt for the rest of the turn.",
+      "until": "turn"
+     }
+    ],
+    "status": "ok"
+   },
+   {
+    "n": "Hungry Gobbler",
+    "src": "Effect: If any enemy models were slain by your general's combat attacks this turn, Heal (D3) your general.",
+    "timing": {
+     "raw": "End of Any Turn",
+     "who": "any",
+     "phase": "end",
+     "kind": "active"
+    },
+    "kw": [],
+    "declare": null,
+    "ops": [
+     {
+      "todo": "If any enemy models were slain by your general's combat attacks this turn, Heal (D3) your general."
+     }
+    ],
+    "status": "todo"
+   },
+   {
+    "n": "Humongous Strides",
+    "src": "Effect: Add 1 to charge rolls for your general.",
+    "timing": {
+     "raw": "Passive",
+     "kind": "passive"
+    },
+    "kw": [],
+    "declare": null,
+    "ops": [
+     {
+      "fx": {
+       "k": "charge",
+       "v": 1
+      },
+      "ctx": " your general.",
+      "until": null
+     }
+    ],
+    "status": "ok"
+   },
+   {
+    "n": "Lucky Rock",
+    "src": "Effect: Add 1 to the Attacks characteristic of your general's Hurlin' Rocks for the rest of the turn.",
+    "timing": {
+     "raw": "Once Per Battle, Your Shooting Phase",
+     "once": "battle",
+     "army": false,
+     "phase": "shooting",
+     "who": "your",
+     "kind": "active"
+    },
+    "kw": [],
+    "declare": null,
+    "ops": [
+     {
+      "fx": {
+       "k": "atk",
+       "v": 1
+      },
+      "ctx": "your general's Hurlin' Rocks for the rest of the turn.",
+      "until": "turn"
+     }
+    ],
+    "status": "ok"
+   }
+  ],
+  "units": {
+   "Rock-Hurler": [
+    {
+     "n": "Drop, Toss Or Roll",
+     "src": "Effect: Pick 1 of the following effects to apply to this unit for the rest of the turn. You cannot pick the same effect to apply to any other friendly units this turn. • Drop: This unit's ranged weapons have Shoot in Combat. • Toss: Add 6\" to the Range characteristic of this unit's ranged weapons. • Roll: Add 1 to hit rolls for this unit's shooting attacks.",
+     "timing": {
+      "raw": "Your Shooting Phase",
+      "phase": "shooting",
+      "who": "your",
+      "kind": "active"
+     },
+     "kw": [],
+     "declare": null,
+     "ops": [
+      {
+       "todo": "Pick 1 of the following effects to apply to this unit for the rest of the turn."
+      },
+      {
+       "todo": "You cannot pick the same effect to apply to any other friendly units this turn."
+      },
+      {
+       "todo": "• Drop: This unit's ranged weapons have Shoot in Combat."
+      },
+      {
+       "todo": "• Toss: Add 6\" to the Range characteristic of this unit's ranged weapons."
+      },
+      {
+       "todo": "• Roll: Add 1 to hit rolls for this unit's shooting attacks."
+      }
+     ],
+     "status": "todo"
+    }
+   ]
+  }
+ },
+ "51_seraphon_claws_of_tepok": {
+  "traits": [
+   {
+    "n": "Dispersed Formations",
+    "src": "Effect: Friendly Terradon Riders and Ripperdactyl Riders units have a coherency range of 2\".",
+    "timing": {
+     "raw": "Passive",
+     "kind": "passive"
+    },
+    "kw": [],
+    "declare": null,
+    "ops": [
+     {
+      "todo": "Friendly Terradon Riders and Ripperdactyl Riders units have a coherency range of 2\"."
+     }
+    ],
+    "status": "todo"
+   },
+   {
+    "n": "Harmless Hopping",
+    "src": "Declare: Pick a friendly Blot Toad marker to be the target. Effect: Pick a point on the battlefield within D6\" of the target. Remove the target from the battlefield and place it so that its base is touching that point.",
+    "timing": {
+     "raw": "Once Per Turn (Army), Any Hero Phase",
+     "once": "turn",
+     "army": true,
+     "phase": "hero",
+     "who": "any",
+     "kind": "active"
+    },
+    "kw": [],
+    "declare": {
+     "raw": "Pick a friendly Blot Toad marker to be the target."
+    },
+    "ops": [
+     {
+      "todo": "Pick a point on the battlefield within D6\" of the target."
+     },
+     {
+      "todo": "Remove the target from the battlefield and place it so that its base is touching that point."
+     }
+    ],
+    "status": "todo"
+   },
+   {
+    "n": "Circling Flocks",
+    "src": "Declare: Pick a friendly Terradon Riders or Ripperdactyl Riders unit to be the target. Effect: Return D3 slain models to the target unit. Then, remove the target from the battlefield and set it up again wholly within 6\" of a battlefield edge and more than 6\" from all enemy units.",
+    "timing": {
+     "raw": "Once Per Turn (Army), Any Hero Phase",
+     "once": "turn",
+     "army": true,
+     "phase": "hero",
+     "who": "any",
+     "kind": "active"
+    },
+    "kw": [],
+    "declare": {
+     "raw": "Pick a friendly Terradon Riders or Ripperdactyl Riders unit to be the target.",
+     "vis": false,
+     "side": "friendly"
+    },
+    "ops": [
+     {
+      "ret": "D3",
+      "to": "the target unit"
+     },
+     {
+      "todo": "Then, remove the target from the battlefield and set it up again wholly within 6\" of a battlefield edge and more than 6\" from all enemy units."
+     }
+    ],
+    "status": "partial"
+   },
+   {
+    "n": "Blot Toad",
+    "src": "Effect: Place a friendly Blot Toad marker anywhere wholly within friendly territory. Then, place a friendly Blot Toad marker anywhere within enemy territory more than 6\" from all enemy units. Models (friendly and enemy) can move through Blot Toad markers but cannot end a move on them, and they cannot be moved other than by using the 'Harmless Hopping' ability. Blot Toad markers cannot be placed on models or terrain.",
+    "timing": {
+     "raw": "Once Per Battle (Army), Deployment Phase",
+     "once": "battle",
+     "army": true,
+     "phase": "deployment",
+     "kind": "active"
+    },
+    "kw": [],
+    "declare": null,
+    "ops": [
+     {
+      "todo": "Place a friendly Blot Toad marker anywhere wholly within friendly territory."
+     },
+     {
+      "todo": "Then, place a friendly Blot Toad marker anywhere within enemy territory more than 6\" from all enemy units."
+     },
+     {
+      "todo": "Models (friendly and enemy) can move through Blot Toad markers but cannot end a move on them, and they cannot be moved other than by using the 'Harmless Hopping' ability."
+     },
+     {
+      "todo": "Blot Toad markers cannot be placed on models or terrain."
+     }
+    ],
+    "status": "todo"
+   }
+  ],
+  "regiment": [
+   {
+    "n": "Toad Stink",
+    "src": "Effect: Subtract 3 from the control scores of enemy units while they are within 1\" of a friendly Blot Toad marker.",
+    "timing": {
+     "raw": "Passive",
+     "kind": "passive"
+    },
+    "kw": [],
+    "declare": null,
+    "ops": [
+     {
+      "todo": "Subtract 3 from the control scores of enemy units while they are within 1\" of a friendly Blot Toad marker."
+     }
+    ],
+    "status": "todo"
+   },
+   {
+    "n": "Toad Bait",
+    "src": "Effect: You can pick a point on the battlefield within 6\" of the target instead of D6\".",
+    "timing": {
+     "raw": "Once Per Battle (Army), Reaction: You declared the 'Harmless Hopping' ability",
+     "once": "battle",
+     "army": true,
+     "kind": "reaction"
+    },
+    "kw": [],
+    "declare": null,
+    "ops": [
+     {
+      "todo": "You can pick a point on the battlefield within 6\" of the target instead of D6\"."
+     }
+    ],
+    "status": "todo"
+   }
+  ],
+  "enh": [
+   {
+    "n": "Shield of Tepok",
+    "src": "Effect: If the unmodified hit roll for a shooting attack that targets a friendly unit wholly within 6\" of your general is 1-4, the attack fails and the attack sequence ends.",
+    "timing": {
+     "raw": "Passive",
+     "kind": "passive"
+    },
+    "kw": [],
+    "declare": null,
+    "ops": [
+     {
+      "todo": "If the unmodified hit roll for a shooting attack that targets a friendly unit wholly within 6\" of your general is 1-4, the attack fails and the attack sequence ends."
+     }
+    ],
+    "status": "todo"
+   },
+   {
+    "n": "Swift Prognostication",
+    "src": "Effect: Each friendly Infantry unit can use the 'Normal Move' ability as if it were your movement phase.",
+    "timing": {
+     "raw": "Once Per Battle, Deployment Phase",
+     "once": "battle",
+     "army": false,
+     "phase": "deployment",
+     "kind": "active"
+    },
+    "kw": [],
+    "declare": null,
+    "ops": [
+     {
+      "todo": "Each friendly Infantry unit can use the 'Normal Move' ability as if it were your movement phase."
+     }
+    ],
+    "status": "todo"
+   },
+   {
+    "n": "Wrath of Xapati",
+    "src": "Declare: Pick a visible friendly unit wholly within 12\" of your general to be the target, then make a chanting roll of 2D6. Effect: On a 4+, for the rest of the turn, add 1 to the Damage characteristic of the target's melee weapons while it is within 6\" of any damaged enemy units.",
+    "timing": {
+     "raw": "Your Hero Phase",
+     "phase": "hero",
+     "who": "your",
+     "kind": "active"
+    },
+    "kw": [],
+    "declare": {
+     "raw": "Pick a visible friendly unit wholly within 12\" of your general to be the target, then make a chanting roll of 2D6.",
+     "vis": true,
+     "side": "friendly",
+     "within": 12,
+     "wholly": true
+    },
+    "ops": [
+     {
+      "ifroll": {
+       "ge": 4
+      },
+      "then": [
+       {
+        "fx": {
+         "k": "dmg",
+         "v": 1
+        },
+        "ctx": "the target's melee weapons while it is within 6\" of any damaged enemy units.",
+        "until": "turn"
+       }
+      ]
+     }
+    ],
+    "status": "ok"
+   },
+   {
+    "n": "Fury of the Flock",
+    "src": "Declare: Pick a friendly Blot Toad marker within 3\" of your general to be the target. Effect: Remove the target from the battlefield. Set the Attacks characteristic of this unit's Astromancer's Staff to 2D6 for the rest of the turn.",
+    "timing": {
+     "raw": "Any Combat Phase",
+     "phase": "combat",
+     "who": "any",
+     "kind": "active"
+    },
+    "kw": [],
+    "declare": {
+     "raw": "Pick a friendly Blot Toad marker within 3\" of your general to be the target.",
+     "within": 3,
+     "wholly": false
+    },
+    "ops": [
+     {
+      "todo": "Remove the target from the battlefield."
+     },
+     {
+      "todo": "Set the Attacks characteristic of this unit's Astromancer's Staff to 2D6 for the rest of the turn."
+     }
+    ],
+    "status": "todo"
+   }
+  ],
+  "units": {
+   "Skink Starseer": [
+    {
+     "n": "Marked For Doom",
+     "src": "Declare: Pick up to 3 visible enemy units within 12\" of this unit to be the targets, then make a chanting roll of D6. Effect: On a 3+, roll 3 dice for each target. Add 1 to each roll if the target is within 3\" of any friendly Blot Toad markers. For each 4+, inflict 1 mortal damage on the target.",
+     "timing": {
+      "raw": "Your Hero Phase",
+      "phase": "hero",
+      "who": "your",
+      "kind": "active"
+     },
+     "kw": [],
+     "declare": {
+      "raw": "Pick up to 3 visible enemy units within 12\" of this unit to be the targets, then make a chanting roll of D6.",
+      "within": 12,
+      "wholly": false
+     },
+     "ops": [
+      {
+       "ifroll": {
+        "ge": 3
+       },
+       "then": [
+        {
+         "todo": "roll 3 dice for each target."
+        }
+       ]
+      },
+      {
+       "todo": "Add 1 to each roll if the target is within 3\" of any friendly Blot Toad markers."
+      },
+      {
+       "foreach": {
+        "ge": 4
+       },
+       "mortal": "1",
+       "to": "target"
+      }
+     ],
+     "status": "partial"
+    }
+   ],
+   "Terradon Riders": [
+    {
+     "n": "Swooping Assault",
+     "src": "Effect: This unit can use the 'Retreat' ability as if it were your movement phase. No mortal damage is inflicted on this unit as part of that ability.",
+     "timing": {
+      "raw": "End of Your Turn",
+      "who": "your",
+      "phase": "end",
+      "kind": "active"
+     },
+     "kw": [],
+     "declare": null,
+     "ops": [
+      {
+       "todo": "This unit can use the 'Retreat' ability as if it were your movement phase."
+      },
+      {
+       "todo": "No mortal damage is inflicted on this unit as part of that ability."
+      }
+     ],
+     "status": "todo"
+    }
+   ],
+   "Ripperdactyl Riders": [
+    {
+     "n": "Toad Rage",
+     "src": "Effect: Add 1 to the Rend and Attacks characteristics of this unit's Ripperdactyl's Jaws while it is within 3\" of any friendly Blot Toad markers.",
+     "timing": {
+      "raw": "Passive",
+      "kind": "passive"
+     },
+     "kw": [],
+     "declare": null,
+     "ops": [
+      {
+       "todo": "Add 1 to the Rend and Attacks characteristics of this unit's Ripperdactyl's Jaws while it is within 3\" of any friendly Blot Toad markers."
+      }
+     ],
+     "status": "todo"
+    }
+   ],
+   "Skinks": [
+    {
+     "n": "Peppered with Hallucinogens",
+     "src": "Declare: Pick a non-Monster enemy unit in combat with this unit to be the target. Effect: For the rest of the turn, subtract 1 from hit rolls for the target's attacks while it is in combat with this unit.",
+     "timing": {
+      "raw": "Once Per Turn (Army), Any Combat Phase",
+      "once": "turn",
+      "army": true,
+      "phase": "combat",
+      "who": "any",
+      "kind": "active"
+     },
+     "kw": [],
+     "declare": {
+      "raw": "Pick a non-Monster enemy unit in combat with this unit to be the target.",
+      "vis": false,
+      "side": "friendly",
+      "inCombat": true
+     },
+     "ops": [
+      {
+       "fx": {
+        "k": "hit",
+        "v": -1
+       },
+       "ctx": " for the target's attacks while it is in combat with this unit.",
+       "until": "turn"
+      }
+     ],
+     "status": "ok"
+    }
+   ]
+  }
+ },
+ "52_ogor_mawtribes_warglutt_marauders": {
+  "traits": [
+   {
+    "n": "Nomadic Warriors",
+    "src": "Your unit of Gluttons with 3 models and 1 of your Maulbeast Cavalry units are not set up during the deployment phase. Instead, from the third battle round onwards, they can use the following ability: MORE OGORS, MY LORD! (Your Movement Phase) - Effect: Set up this unit anywhere on the battlefield so that every model is within 1\" of a battlefield edge and more than 6\" from all enemy units.",
+    "timing": {
+     "raw": "Setup",
+     "setup": true,
+     "kind": "active"
+    },
+    "kw": [],
+    "declare": null,
+    "ops": [
+     {
+      "setup": " so that every model is within 1\" of a battlefield edge and more than 6\" from all enemy units."
+     }
+    ],
+    "status": "ok"
+   },
+   {
+    "n": "More Ogors, My Lord!",
+    "src": "Effect: Setup this unit anywhere on the battlefield so that every model is within 1\" of a battlefield edge and more than 6\" from all enemy units.",
+    "timing": {
+     "raw": "Your Movement Phase",
+     "phase": "movement",
+     "who": "your",
+     "kind": "active"
+    },
+    "kw": [],
+    "declare": null,
+    "ops": [
+     {
+      "todo": "Setup this unit anywhere on the battlefield so that every model is within 1\" of a battlefield edge and more than 6\" from all enemy units."
+     }
+    ],
+    "status": "todo"
+   },
+   {
+    "n": "Scoff Down Fresh Flesh",
+    "src": "Declare: If an enemy unit was destroyed this turn, pick a friendly unit that used a Fight ability this turn to use this ability. Effect: Pick 1 of the following effects to apply to that friendly unit for the rest of the battle: • \u0007Raw and Bloody Flesh: Add 1 to hit rolls for that unit's combat attacks if it charged in the same turn. • \u0007Exotic Giblets: Subtract 1 from ward rolls for damage points inflicted by that unit's combat attacks. • \u0007Steaming Brains: Add 3 to that unit's control score.",
+    "timing": {
+     "raw": "End of Any Turn",
+     "who": "any",
+     "phase": "end",
+     "kind": "active"
+    },
+    "kw": [],
+    "declare": {
+     "raw": "If an enemy unit was destroyed this turn, pick a friendly unit that used a Fight ability this turn to use this ability.",
+     "vis": false,
+     "side": "friendly"
+    },
+    "ops": [
+     {
+      "todo": "Pick 1 of the following effects to apply to that friendly unit for the rest of the battle: • \u0007Raw and Bloody Flesh: Add 1 to hit rolls for that unit's combat attacks if it charged in the same turn."
+     },
+     {
+      "todo": "• \u0007Exotic Giblets: Subtract 1 from ward rolls for damage points inflicted by that unit's combat attacks."
+     },
+     {
+      "todo": "• \u0007Steaming Brains: Add 3 to that unit's control score."
+     }
+    ],
+    "status": "todo"
+   }
+  ],
+  "regiment": [
+   {
+    "n": "Brutish Barging",
+    "src": "Declare: Pick a friendly unit that charged this turn to be the target. Effect: The target can move up to 2D6\". It can move through the combat ranges of enemy units that it was in combat with at the start of that move but cannot end that move in combat.",
+    "timing": {
+     "raw": "Once Per Battle, End of Your Turn",
+     "once": "battle",
+     "army": false,
+     "who": "your",
+     "phase": "end",
+     "kind": "active"
+    },
+    "kw": [],
+    "declare": {
+     "raw": "Pick a friendly unit that charged this turn to be the target.",
+     "vis": false,
+     "side": "friendly"
+    },
+    "ops": [
+     {
+      "todo": "The target can move up to 2D6\"."
+     },
+     {
+      "todo": "It can move through the combat ranges of enemy units that it was in combat with at the start of that move but cannot end that move in combat."
+     }
+    ],
+    "status": "todo"
+   },
+   {
+    "n": "Blinding Dust Clouds",
+    "src": "Effect: Subtract 1 from hit rolls for attacks that target friendly units that were setup in the same turn.",
+    "timing": {
+     "raw": "Passive",
+     "kind": "passive"
+    },
+    "kw": [],
+    "declare": null,
+    "ops": [
+     {
+      "fx": {
+       "k": "hit_against",
+       "v": -1
+      },
+      "ctx": " for attacks that target friendly units that were setup in the same turn.",
+      "until": null,
+      "on": "self"
+     }
+    ],
+    "status": "ok"
+   }
+  ],
+  "enh": [
+   {
+    "n": "Lungburster",
+    "src": "Effect: When making run rolls for friendly units wholly within 9\" of your general, if you roll a 1-3, you can use a value of 4 instead.",
+    "timing": {
+     "raw": "Passive",
+     "kind": "passive"
+    },
+    "kw": [],
+    "declare": null,
+    "ops": [
+     {
+      "todo": "When making run rolls for friendly units wholly within 9\" of your general, if you roll a 1-3, you can use a value of 4 instead."
+     }
+    ],
+    "status": "todo"
+   },
+   {
+    "n": "Deathcheater",
+    "src": "Effect: Your general has Ward (6+) while they are more than 3\" from all other friendly units.",
+    "timing": {
+     "raw": "Passive",
+     "kind": "passive"
+    },
+    "kw": [],
+    "declare": null,
+    "ops": [
+     {
+      "ward": 6,
+      "to": "general",
+      "until": null
+     }
+    ],
+    "status": "ok"
+   },
+   {
+    "n": "Gristlegobbler",
+    "src": "Declare: Pick each enemy unit in combat with your general to be the targets. Effect: Inflict D3 mortal damage on each target. Then, Heal (3) your general.",
+    "timing": {
+     "raw": "Once Per Battle, End of Any Turn",
+     "once": "battle",
+     "army": false,
+     "who": "any",
+     "phase": "end",
+     "kind": "active"
+    },
+    "kw": [],
+    "declare": {
+     "raw": "Pick each enemy unit in combat with your general to be the targets.",
+     "vis": false,
+     "side": "enemy",
+     "inCombat": true
+    },
+    "ops": [
+     {
+      "mortal": "D3",
+      "to": "target"
+     },
+     {
+      "todo": "Then, Heal (3) your general."
+     }
+    ],
+    "status": "partial"
+   },
+   {
+    "n": "Wallwrecker",
+    "src": "Effect: Your general can pass across terrain features as if they had Fly.",
+    "timing": {
+     "raw": "Passive",
+     "kind": "passive"
+    },
+    "kw": [],
+    "declare": null,
+    "ops": [
+     {
+      "todo": "Your general can pass across terrain features as if they had Fly."
+     }
+    ],
+    "status": "todo"
+   }
+  ],
+  "units": {
+   "Tyrant": [
+    {
+     "n": "Roaring Warlord",
+     "src": "Declare: Pick a visible friendly unit within 12\" of this unit to be the target. Effect: Roll a dice. On a 3+, for the rest of the turn, add 1 to charge rolls for the target.",
+     "timing": {
+      "raw": "Your Hero Phase",
+      "phase": "hero",
+      "who": "your",
+      "kind": "active"
+     },
+     "kw": [],
+     "declare": {
+      "raw": "Pick a visible friendly unit within 12\" of this unit to be the target.",
+      "vis": true,
+      "side": "friendly",
+      "within": 12,
+      "wholly": false
+     },
+     "ops": [
+      {
+       "roll": "D6"
+      },
+      {
+       "ifroll": {
+        "ge": 3
+       },
+       "then": [
+        {
+         "fx": {
+          "k": "charge",
+          "v": 1
+         },
+         "ctx": " the target.",
+         "until": "turn"
+        }
+       ]
+      }
+     ],
+     "status": "ok"
+    }
+   ],
+   "Gluttons": [
+    {
+     "n": "Wall of Meat",
+     "src": "Effect: Add 1 to save rolls for this unit if it has not charged in the same turn.",
+     "timing": {
+      "raw": "Passive",
+      "kind": "passive"
+     },
+     "kw": [],
+     "declare": null,
+     "ops": [
+      {
+       "fx": {
+        "k": "save",
+        "v": 1
+       },
+       "ctx": " this unit if it has not charged in the same turn.",
+       "until": null
+      }
+     ],
+     "status": "ok"
+    }
+   ],
+   "Ironguts": [
+    {
+     "n": "Stomping Marauders",
+     "src": "Effect: Add 2 to the this unit's control score if it charged in the same turn.",
+     "timing": {
+      "raw": "Passive",
+      "kind": "passive"
+     },
+     "kw": [],
+     "declare": null,
+     "ops": [
+      {
+       "fx": {
+        "k": "ctl",
+        "v": 2
+       },
+       "ctx": "the this unit's  if it charged in the same turn.",
+       "until": null
+      }
+     ],
+     "status": "ok"
+    }
+   ],
+   "Maulbeast Cavalry": [
+    {
+     "n": "Shock and Gore",
+     "src": "Declare: If this unit charged this turn, pick an enemy unit in combat with it to be the target. Effect: Roll a dice. On a 3+, for the rest of the turn, subtract 1 from wound rolls for the target's attacks.",
+     "timing": {
+      "raw": "Your Combat Phase",
+      "phase": "combat",
+      "who": "your",
+      "kind": "active"
+     },
+     "kw": [],
+     "declare": {
+      "raw": "If this unit charged this turn, pick an enemy unit in combat with it to be the target.",
+      "vis": false,
+      "side": "enemy",
+      "inCombat": true
+     },
+     "ops": [
+      {
+       "roll": "D6"
+      },
+      {
+       "ifroll": {
+        "ge": 3
+       },
+       "then": [
+        {
+         "fx": {
+          "k": "wound",
+          "v": -1
+         },
+         "ctx": " for the target's attacks.",
+         "until": "turn"
+        }
+       ]
+      }
+     ],
+     "status": "ok"
+    }
+   ]
+  }
+ },
+ "53_ogor_mawtribes_mawseeker_mob": {
+  "traits": [
+   {
+    "n": "From Out the Caverns",
+    "src": "Your Gorger Mawpack is not set up during the deployment phase. Instead, from the second battle round onwards, they can use the following ability: FRENZIED HUNTERS (Once Per Battle, Start of Battle Round) - Effect: Set up this unit within 1\" of a battlefield edge and more than 6\" from all enemy units.",
+    "timing": {
+     "raw": "Setup",
+     "setup": true,
+     "kind": "active"
+    },
+    "kw": [],
+    "declare": null,
+    "ops": [
+     {
+      "todo": "Set up this unit within 1\" of a battlefield edge and more than 6\" from all enemy units."
+     }
+    ],
+    "status": "todo"
+   },
+   {
+    "n": "Frenzied Hunters",
+    "src": "Effect: Setup this unit within 1\" of a battlefield edge and more than 6\" from all enemy units.",
+    "timing": {
+     "raw": "Once Per Battle, Start of Battle Round",
+     "once": "battle",
+     "army": false,
+     "phase": "roundstart",
+     "kind": "active"
+    },
+    "kw": [],
+    "declare": null,
+    "ops": [
+     {
+      "todo": "Setup this unit within 1\" of a battlefield edge and more than 6\" from all enemy units."
+     }
+    ],
+    "status": "todo"
+   },
+   {
+    "n": "Chuck 'Em in the Pot",
+    "src": "Declare: You must use this ability if an enemy unit was destroyed this turn. Effect: Your general's Butcher's Cauldron becomes full.",
+    "timing": {
+     "raw": "End of Any Turn",
+     "who": "any",
+     "phase": "end",
+     "kind": "active"
+    },
+    "kw": [],
+    "declare": {
+     "raw": "You must use this ability if an enemy unit was destroyed this turn."
+    },
+    "ops": [
+     {
+      "todo": "Your general's Butcher's Cauldron becomes full."
+     }
+    ],
+    "status": "todo"
+   },
+   {
+    "n": "Wot? No Meat!?",
+    "src": "Effect: Your general's Butcher's Cauldron starts the battle empty.",
+    "timing": {
+     "raw": "Passive",
+     "kind": "passive"
+    },
+    "kw": [],
+    "declare": null,
+    "ops": [
+     {
+      "todo": "Your general's Butcher's Cauldron starts the battle empty."
+     }
+    ],
+    "status": "todo"
+   }
+  ],
+  "regiment": [
+   {
+    "n": "Dish Testers",
+    "src": "Declare: If your general's Butcher's Cauldron is full, pick a visible friendly unit wholly within 12\" of them to be the target. Effect: Add 1 to hit rolls for the target's combat attacks for the rest of the turn. Then, your general's Butcher's Cauldron becomes empty.",
+    "timing": {
+     "raw": "Any Combat Phase",
+     "phase": "combat",
+     "who": "any",
+     "kind": "active"
+    },
+    "kw": [],
+    "declare": {
+     "raw": "If your general's Butcher's Cauldron is full, pick a visible friendly unit wholly within 12\" of them to be the target.",
+     "vis": true,
+     "side": "friendly",
+     "within": 12,
+     "wholly": true
+    },
+    "ops": [
+     {
+      "fx": {
+       "k": "hit",
+       "v": 1
+      },
+      "ctx": " the target's combat attacks for the rest of the turn.",
+      "until": "turn"
+     },
+     {
+      "todo": "Then, your general's Butcher's Cauldron becomes empty."
+     }
+    ],
+    "status": "partial"
+   },
+   {
+    "n": "Eager Procurers",
+    "src": "Effect: While your general's Butcher's Cauldron is empty, add 2\" to the Move characteristic of friendly units while they are wholly within 12\" of your general.",
+    "timing": {
+     "raw": "Passive",
+     "kind": "passive"
+    },
+    "kw": [],
+    "declare": null,
+    "ops": [
+     {
+      "todo": "While your general's Butcher's Cauldron is empty, add 2\" to the Move characteristic of friendly units while they are wholly within 12\" of your general."
+     }
+    ],
+    "status": "todo"
+   }
+  ],
+  "enh": [
+   {
+    "n": "Generous Portions",
+    "src": "Effect: If your general's Butcher's Cauldron is full, Heal (1) each visible friendly unit wholly within 9\" of your general.",
+    "timing": {
+     "raw": "End of Any Turn",
+     "who": "any",
+     "phase": "end",
+     "kind": "active"
+    },
+    "kw": [],
+    "declare": null,
+    "ops": [
+     {
+      "todo": "If your general's Butcher's Cauldron is full, Heal (1) each visible friendly unit wholly within 9\" of your general."
+     }
+    ],
+    "status": "todo"
+   },
+   {
+    "n": "Disgusting Eater",
+    "src": "Effect: Subtract D3 from the charge roll. If your general's Butcher's Cauldron is full, you can subtract 3 from the charge roll instead, but if you do so, their Butcher's Cauldron becomes empty after that Charge ability has been resolved.",
+    "timing": {
+     "raw": "Once Per Battle, Reaction: Opponent declared a Charge ability for a visible enemy unit within 12\" of this unit",
+     "once": "battle",
+     "army": false,
+     "kind": "reaction",
+     "who": "enemy"
+    },
+    "kw": [],
+    "declare": null,
+    "ops": [
+     {
+      "todo": "Subtract D3 from the charge roll."
+     },
+     {
+      "todo": "If your general's Butcher's Cauldron is full, you can subtract 3 from the charge roll instead, but if you do so, their Butcher's Cauldron becomes empty after that Charge ability has been resolved."
+     }
+    ],
+    "status": "todo"
+   },
+   {
+    "n": "Hunger Pangs",
+    "src": "Effect: Each friendly unit that is not in combat can move up to D3\". Friendly units that are not in combat and are wholly within 9\" of your general while their Butcher's Cauldron is empty can move up to D6\" instead. They cannot end those moves in combat.",
+    "timing": {
+     "raw": "Once Per Battle, Enemy Movement Phase",
+     "once": "battle",
+     "army": false,
+     "phase": "movement",
+     "who": "enemy",
+     "kind": "active"
+    },
+    "kw": [],
+    "declare": null,
+    "ops": [
+     {
+      "todo": "Each friendly unit that is not in combat can move up to D3\"."
+     },
+     {
+      "todo": "Friendly units that are not in combat and are wholly within 9\" of your general while their Butcher's Cauldron is empty can move up to D6\" instead."
+     },
+     {
+      "todo": "They cannot end those moves in combat."
+     }
+    ],
+    "status": "todo"
+   },
+   {
+    "n": "Well-Stocked Larder",
+    "src": "Effect: Your general's Butcher's Cauldron becomes full.",
+    "timing": {
+     "raw": "Start of First Battle Round",
+     "kind": "passive"
+    },
+    "kw": [],
+    "declare": null,
+    "ops": [
+     {
+      "todo": "Your general's Butcher's Cauldron becomes full."
+     }
+    ],
+    "status": "todo"
+   }
+  ],
+  "units": {
+   "Butcher": [
+    {
+     "n": "Rust-Maw",
+     "src": "Declare: Pick a visible enemy unit within 12\" of this unit to be the target. Then, make a casting roll of 2D6. Effect: On a 6+, until the start of your next turn, subtract 1 from the Rend characteristic of the target's melee weapons.",
+     "timing": {
+      "raw": "Your Hero Phase",
+      "phase": "hero",
+      "who": "your",
+      "kind": "active"
+     },
+     "kw": [],
+     "declare": {
+      "raw": "Pick a visible enemy unit within 12\" of this unit to be the target. Then, make a casting roll of 2D6.",
+      "vis": true,
+      "side": "enemy",
+      "within": 12,
+      "wholly": false
+     },
+     "ops": [
+      {
+       "ifroll": {
+        "ge": 6
+       },
+       "then": [
+        {
+         "todo": "until the start of your next turn, subtract 1 from the Rend characteristic of the target's melee weapons."
+        }
+       ]
+      }
+     ],
+     "status": "todo"
+    },
+    {
+     "n": "Butcher's Cauldron",
+     "src": "Effect: If this unit's Butcher's Cauldron is full, roll a D3. On a 1, this unit's Butcher's Cauldron becomes empty. On a 2+, you can add 2 to the casting roll.",
+     "timing": {
+      "raw": "Reaction: You declared the 'Rust-maw' ability",
+      "kind": "reaction"
+     },
+     "kw": [],
+     "declare": null,
+     "ops": [
+      {
+       "todo": "If this unit's Butcher's Cauldron is full, roll a D3."
+      },
+      {
+       "ifroll": {
+        "eq": 1
+       },
+       "then": [
+        {
+         "todo": "this unit's Butcher's Cauldron becomes empty."
+        }
+       ]
+      },
+      {
+       "ifroll": {
+        "ge": 2
+       },
+       "then": [
+        {
+         "todo": "you can add 2 to the casting roll."
+        }
+       ]
+      }
+     ],
+     "status": "todo"
+    }
+   ],
+   "Cleavers": [
+    {
+     "n": "A Taste For the Arcane",
+     "src": "Effect: This unit's melee weapons have Crit (2 Hits) while it is in combat with an enemy Wizard or Priest.",
+     "timing": {
+      "raw": "Passive",
+      "kind": "passive"
+     },
+     "kw": [],
+     "declare": null,
+     "ops": [
+      {
+       "todo": "This unit's melee weapons have Crit (2 Hits) while it is in combat with an enemy Wizard or Priest."
+      }
+     ],
+     "status": "todo"
+    }
+   ],
+   "Gorger Mawpack": [
+    {
+     "n": "Bestial Hunger",
+     "src": "Effect: In your charge phase, if this unit is not in combat and there are any enemy units within 12\" of it, this unit must use the 'Charge' ability, and if the charge roll would allow it to end the move within ½\" of a visible enemy unit, it must do so.",
+     "timing": {
+      "raw": "Passive",
+      "kind": "passive"
+     },
+     "kw": [],
+     "declare": null,
+     "ops": [
+      {
+       "todo": "In your charge phase, if this unit is not in combat and there are any enemy units within 12\" of it, this unit must use the 'Charge' ability, and if the charge roll would allow it to end the move within ½\" of a visible enemy unit, it must do so."
+      }
+     ],
+     "status": "todo"
+    }
+   ],
+   "Gutseers": [
+    {
+     "n": "Conduits of Gut Magic",
+     "src": "Effect: The next time the 'Rust-maw' ability is used by your general, measure the range and visibility of that ability from this unit instead of your general.",
+     "timing": {
+      "raw": "Any Hero Phase",
+      "phase": "hero",
+      "who": "any",
+      "kind": "active"
+     },
+     "kw": [],
+     "declare": null,
+     "ops": [
+      {
+       "todo": "The next time the 'Rust-maw' ability is used by your general, measure the range and visibility of that ability from this unit instead of your general."
+      }
+     ],
+     "status": "todo"
+    }
+   ]
+  }
+ },
+ "54_daughters_of_khaine_khainite_shadow_coven": {
+  "traits": [
+   {
+    "n": "Shadowmasked",
+    "src": "Declare: Pick a friendly Infantry unit that is in combat and did not charge this turn to be the target. Effect: Subtract 1 from hit rolls and wound rolls for combat attacks that target that friendly unit for the rest of the turn.",
+    "timing": {
+     "raw": "Once Per Turn, Any Charge Phase",
+     "once": "turn",
+     "army": false,
+     "phase": "charge",
+     "who": "any",
+     "kind": "active"
+    },
+    "kw": [],
+    "declare": {
+     "raw": "Pick a friendly Infantry unit that is in combat and did not charge this turn to be the target.",
+     "vis": false,
+     "side": "friendly",
+     "inCombat": true
+    },
+    "ops": [
+     {
+      "fx": {
+       "k": "hit_against",
+       "v": -1
+      },
+      "ctx": " and wound rolls for combat attacks that target that friendly unit for the rest of the turn.",
+      "until": "turn",
+      "on": "self"
+     }
+    ],
+    "status": "ok"
+   }
+  ],
+  "regiment": [
+   {
+    "n": "Bleed Them Pale",
+    "src": "Declare: Pick a friendly Infantry unit that is in combat and did not charge this turn to be the target. Effect: The target can move 6\" but cannot end that move in combat.",
+    "timing": {
+     "raw": "Once Per Battle, Any Combat Phase",
+     "once": "battle",
+     "army": false,
+     "phase": "combat",
+     "who": "any",
+     "kind": "active"
+    },
+    "kw": [],
+    "declare": {
+     "raw": "Pick a friendly Infantry unit that is in combat and did not charge this turn to be the target.",
+     "vis": false,
+     "side": "friendly",
+     "inCombat": true
+    },
+    "ops": [
+     {
+      "moveExtra": "6",
+      "who": "target",
+      "raw": " but cannot end that move in combat."
+     }
+    ],
+    "status": "ok"
+   },
+   {
+    "n": "Murderous Strike",
+    "src": "Effect: Add 1 to the Rend characteristic of melee weapons used by friendly Infantry units that charged in the same turn.",
+    "timing": {
+     "raw": "Passive",
+     "kind": "passive"
+    },
+    "kw": [],
+    "declare": null,
+    "ops": [
+     {
+      "fx": {
+       "k": "rend",
+       "v": 1
+      },
+      "ctx": "melee weapons used by friendly Infantry units that charged in the same turn.",
+      "until": null
+     }
+    ],
+    "status": "ok"
+   }
+  ],
+  "enh": [
+   {
+    "n": "Frenzied Exhortations",
+    "src": "Declare: Pick a visible friendly unit wholly within 12\" of your general to be the target. Effect: Roll a dice. On a 3+, add 1 to ward rolls for the target for the rest of the turn.",
+    "timing": {
+     "raw": "Your Hero Phase",
+     "phase": "hero",
+     "who": "your",
+     "kind": "active"
+    },
+    "kw": [],
+    "declare": {
+     "raw": "Pick a visible friendly unit wholly within 12\" of your general to be the target.",
+     "vis": true,
+     "side": "friendly",
+     "within": 12,
+     "wholly": true
+    },
+    "ops": [
+     {
+      "roll": "D6"
+     },
+     {
+      "ifroll": {
+       "ge": 3
+      },
+      "then": [
+       {
+        "todo": "add 1 to ward rolls for the target for the rest of the turn."
+       }
+      ]
+     }
+    ],
+    "status": "partial"
+   },
+   {
+    "n": "Boiling Blood",
+    "src": "Declare: Pick a visible enemy unit within 12\" of your general to be the target. Effect: Roll a dice. If the roll equals or exceeds the target's Save characteristic, halve the target's Move characteristic until the start of your next turn.",
+    "timing": {
+     "raw": "Your Shooting Phase",
+     "phase": "shooting",
+     "who": "your",
+     "kind": "active"
+    },
+    "kw": [],
+    "declare": {
+     "raw": "Pick a visible enemy unit within 12\" of your general to be the target.",
+     "vis": true,
+     "side": "enemy",
+     "within": 12,
+     "wholly": false
+    },
+    "ops": [
+     {
+      "roll": "D6"
+     },
+     {
+      "todo": "If the roll equals or exceeds the target's Save characteristic, halve the target's Move characteristic until the start of your next turn."
+     }
+    ],
+    "status": "partial"
+   },
+   {
+    "n": "Bladed Impact",
+    "src": "Declare: If your general charged this phase, pick an enemy unit within 1\" of them to be the target. Effect: Roll a D3. On a 2+, inflict an amount of mortal damage on the target equal to the roll.",
+    "timing": {
+     "raw": "Any Charge Phase",
+     "phase": "charge",
+     "who": "any",
+     "kind": "active"
+    },
+    "kw": [],
+    "declare": {
+     "raw": "If your general charged this phase, pick an enemy unit within 1\" of them to be the target.",
+     "vis": false,
+     "side": "enemy",
+     "within": 1,
+     "wholly": false
+    },
+    "ops": [
+     {
+      "roll": "D3"
+     },
+     {
+      "ifroll": {
+       "ge": 2
+      },
+      "then": [
+       {
+        "mortal": "roll",
+        "to": "target"
+       }
+      ]
+     }
+    ],
+    "status": "ok"
+   },
+   {
+    "n": "Shadow Avatar",
+    "src": "Effect: Add 1 to the Rend characteristic of your general's melee weapons for the rest of the turn.",
+    "timing": {
+     "raw": "Once Per Battle, Your Combat Phase",
+     "once": "battle",
+     "army": false,
+     "phase": "combat",
+     "who": "your",
+     "kind": "active"
+    },
+    "kw": [],
+    "declare": null,
+    "ops": [
+     {
+      "fx": {
+       "k": "rend",
+       "v": 1
+      },
+      "ctx": "your general's melee weapons for the rest of the turn.",
+      "until": "turn"
+     }
+    ],
+    "status": "ok"
+   }
+  ],
+  "units": {
+   "Slaughter Queen on Cauldron of Blood": [
+    {
+     "n": "Consecrated Revulsion",
+     "src": "Declare: Pick a visible friendly Infantry unit wholly within 12\" of this unit to be the target. Effect: Roll a dice. On a 3+, add 1 to save rolls for the target until the start of your next turn.",
+     "timing": {
+      "raw": "Your Hero Phase",
+      "phase": "hero",
+      "who": "your",
+      "kind": "active"
+     },
+     "kw": [],
+     "declare": {
+      "raw": "Pick a visible friendly Infantry unit wholly within 12\" of this unit to be the target.",
+      "vis": true,
+      "side": "friendly",
+      "within": 12,
+      "wholly": true
+     },
+     "ops": [
+      {
+       "roll": "D6"
+      },
+      {
+       "ifroll": {
+        "ge": 3
+       },
+       "then": [
+        {
+         "fx": {
+          "k": "save",
+          "v": 1
+         },
+         "ctx": " the target until the start of your next turn.",
+         "until": "nextturn"
+        }
+       ]
+      }
+     ],
+     "status": "ok"
+    }
+   ],
+   "Hag Queen": [
+    {
+     "n": "Bloody Incitement",
+     "src": "Declare: Pick a visible friendly unit wholly within 12\" of this unit to be the target. Effect: If this unit is in combat, the target's melee weapons have Crit (Auto-wound) for the rest of the turn. If this unit is not in combat, roll a dice. On a 3+, the target's melee weapons have Crit (Auto-wound) for the rest of the turn.",
+     "timing": {
+      "raw": "Any Combat Phase",
+      "phase": "combat",
+      "who": "any",
+      "kind": "active"
+     },
+     "kw": [],
+     "declare": {
+      "raw": "Pick a visible friendly unit wholly within 12\" of this unit to be the target.",
+      "vis": true,
+      "side": "friendly",
+      "within": 12,
+      "wholly": true
+     },
+     "ops": [
+      {
+       "todo": "If this unit is in combat, the target's melee weapons have Crit (Auto-wound) for the rest of the turn."
+      },
+      {
+       "todo": "If this unit is not in combat, roll a dice."
+      },
+      {
+       "ifroll": {
+        "ge": 3
+       },
+       "then": [
+        {
+         "todo": "the target's melee weapons have Crit (Auto-wound) for the rest of the turn."
+        }
+       ]
+      }
+     ],
+     "status": "todo"
+    }
+   ],
+   "Bloodwrack Medusa": [
+    {
+     "n": "Exsanguinating Glare",
+     "src": "Declare: If this unit is in combat, pick an enemy unit in combat with it to be the target. Otherwise, pick a visible enemy unit within 12\" of it to be the target. Effect: Roll a dice. On a 3+, inflict 1 mortal damage on the target. Then, if any enemy models were slain by that mortal damage, inflict an additional 1 mortal damage on the target.",
+     "timing": {
+      "raw": "Your Shooting Phase",
+      "phase": "shooting",
+      "who": "your",
+      "kind": "active"
+     },
+     "kw": [],
+     "declare": {
+      "raw": "If this unit is in combat, pick an enemy unit in combat with it to be the target. Otherwise, pick a visible enemy unit within 12\" of it to be the target.",
+      "vis": false,
+      "side": "enemy",
+      "within": 12,
+      "wholly": false,
+      "inCombat": true
+     },
+     "ops": [
+      {
+       "roll": "D6"
+      },
+      {
+       "ifroll": {
+        "ge": 3
+       },
+       "then": [
+        {
+         "mortal": "1",
+         "to": "target"
+        }
+       ]
+      },
+      {
+       "todo": "Then, if any enemy models were slain by that mortal damage, inflict an additional 1 mortal damage on the target."
+      }
+     ],
+     "status": "partial"
+    }
+   ],
+   "Sisters of Slaughter": [
+    {
+     "n": "Dance of Death",
+     "src": "Effect: If this unit is in combat, it can move 2D6\". It can move through the combat ranges of enemy units but must end that move in combat.",
+     "timing": {
+      "raw": "Once Per Turn (Army), Enemy Combat Phase",
+      "once": "turn",
+      "army": true,
+      "phase": "combat",
+      "who": "enemy",
+      "kind": "active"
+     },
+     "kw": [],
+     "declare": null,
+     "ops": [
+      {
+       "todo": "If this unit is in combat, it can move 2D6\"."
+      },
+      {
+       "todo": "It can move through the combat ranges of enemy units but must end that move in combat."
+      }
+     ],
+     "status": "todo"
+    }
+   ],
+   "Khainite Shadowstalkers": [
+    {
+     "n": "Shadow Leap",
+     "src": "Effect: Remove this unit from the battlefield and set it up again on the battlefield more than 6\" from all enemy units.",
+     "timing": {
+      "raw": "Once Per Battle, Your Movement Phase",
+      "once": "battle",
+      "army": false,
+      "phase": "movement",
+      "who": "your",
+      "kind": "active"
+     },
+     "kw": [],
+     "declare": null,
+     "ops": [
+      {
+       "todo": "Remove this unit from the battlefield and set it up again on the battlefield more than 6\" from all enemy units."
+      }
+     ],
+     "status": "todo"
+    }
+   ]
+  }
+ },
+ "55_hedonites_of_slaanesh_epicurean_revellers": {
+  "traits": [
+   {
+    "n": "Favour Most Fickle",
+    "src": "Effect: The following effects apply based on the number of friendly units on the battlefield. These effects are not cumulative: • \u00075 or more units: Add 2 to the Control characteristic of friendly units. • \u00074 units: Add 1 to hit rolls and wound rolls for friendly units' combat attacks, including attacks made with Companion weapons. • \u00073 units: Add 1 to run rolls and charge rolls for friendly units. • \u00072 units: Friendly units have Ward (5+). • \u00071 unit: Add 2 to the Attacks characteristic of friendly units' melee weapons, including Companion weapons.",
+    "timing": {
+     "raw": "Passive",
+     "kind": "passive"
+    },
+    "kw": [],
+    "declare": null,
+    "ops": [
+     {
+      "todo": "The following effects apply based on the number of friendly units on the battlefield."
+     },
+     {
+      "todo": "These effects are not cumulative: • \u00075 or more units: Add 2 to the Control characteristic of friendly units."
+     },
+     {
+      "todo": "• \u00074 units: Add 1 to hit rolls and wound rolls for friendly units' combat attacks, including attacks made with Companion weapons."
+     },
+     {
+      "todo": "• \u00073 units: Add 1 to run rolls and charge rolls for friendly units."
+     },
+     {
+      "todo": "• \u00072 units: Friendly units have Ward (5+)."
+     },
+     {
+      "todo": "• \u00071 unit: Add 2 to the Attacks characteristic of friendly units' melee weapons, including Companion weapons."
+     }
+    ],
+    "status": "todo"
+   }
+  ],
+  "regiment": [
+   {
+    "n": "Daemonic Onslaught",
+    "src": "Declare: Pick a friendly Seekers or Fiends unit wholly within 12\" of your general to be the target. Effect: The target can use the 'Normal Move' ability as if it were your movement phase.",
+    "timing": {
+     "raw": "Once Per Battle, Deployment Phase",
+     "once": "battle",
+     "army": false,
+     "phase": "deployment",
+     "kind": "active"
+    },
+    "kw": [],
+    "declare": {
+     "raw": "Pick a friendly Seekers or Fiends unit wholly within 12\" of your general to be the target.",
+     "vis": false,
+     "side": "friendly",
+     "within": 12,
+     "wholly": true
+    },
+    "ops": [
+     {
+      "useAbility": "Normal Move",
+      "who": "target"
+     }
+    ],
+    "status": "ok"
+   },
+   {
+    "n": "Bringers of Degradation",
+    "src": "Effect: When players are alternating picking units to use a Fight ability, when it is your turn to pick a unit, you can pick 2 friendly Daemonettes units instead of 1 unit. Resolve the second Fight ability immediately after the first.",
+    "timing": {
+     "raw": "Passive",
+     "kind": "passive"
+    },
+    "kw": [],
+    "declare": null,
+    "ops": [
+     {
+      "todo": "When players are alternating picking units to use a Fight ability, when it is your turn to pick a unit, you can pick 2 friendly Daemonettes units instead of 1 unit."
+     },
+     {
+      "todo": "Resolve the second Fight ability immediately after the first."
+     }
+    ],
+    "status": "todo"
+   }
+  ],
+  "enh": [
+   {
+    "n": "High Courtiers",
+    "src": "Effect: While your general is wholly within the combat range of a friendly Daemonettes unit, both units have Ward (5+).",
+    "timing": {
+     "raw": "Passive",
+     "kind": "passive"
+    },
+    "kw": [],
+    "declare": null,
+    "ops": [
+     {
+      "todo": "While your general is wholly within the combat range of a friendly Daemonettes unit, both units have Ward (5+)."
+     }
+    ],
+    "status": "todo"
+   },
+   {
+    "n": "Irresistible Soul-Musk",
+    "src": "Declare: Pick a visible friendly Seekers or Fiends unit wholly within 12\" of your general to be the target. Effect: Remove the target from the battlefield and set it up again on the battlefield more than 6\" from all enemy units.",
+    "timing": {
+     "raw": "Once Per Battle, Your Movement Phase",
+     "once": "battle",
+     "army": false,
+     "phase": "movement",
+     "who": "your",
+     "kind": "active"
+    },
+    "kw": [],
+    "declare": {
+     "raw": "Pick a visible friendly Seekers or Fiends unit wholly within 12\" of your general to be the target.",
+     "vis": true,
+     "side": "friendly",
+     "within": 12,
+     "wholly": true
+    },
+    "ops": [
+     {
+      "todo": "Remove the target from the battlefield and set it up again on the battlefield more than 6\" from all enemy units."
+     }
+    ],
+    "status": "todo"
+   },
+   {
+    "n": "Twisted Grace",
+    "src": "Effect: When your general makes a pile-in move, if they charged in the same turn, add D6\" to the distance they can move.",
+    "timing": {
+     "raw": "Passive",
+     "kind": "passive"
+    },
+    "kw": [],
+    "declare": null,
+    "ops": [
+     {
+      "todo": "When your general makes a pile-in move, if they charged in the same turn, add D6\" to the distance they can move."
+     }
+    ],
+    "status": "todo"
+   },
+   {
+    "n": "Excess of Violence",
+    "src": "Declare: Pick a visible friendly unit wholly within 12\" of your general to be the target. Effect: The target's melee weapons, including Companion weapons, have Crit (2 Hits) until the start of your next turn.",
+    "timing": {
+     "raw": "Once Per Battle, Any Combat Phase",
+     "once": "battle",
+     "army": false,
+     "phase": "combat",
+     "who": "any",
+     "kind": "active"
+    },
+    "kw": [],
+    "declare": {
+     "raw": "Pick a visible friendly unit wholly within 12\" of your general to be the target.",
+     "vis": true,
+     "side": "friendly",
+     "within": 12,
+     "wholly": true
+    },
+    "ops": [
+     {
+      "todo": "The target's melee weapons, including Companion weapons, have Crit (2 Hits) until the start of your next turn."
+     }
+    ],
+    "status": "todo"
+   }
+  ],
+  "units": {
+   "Thricefold Discord": [
+    {
+     "n": "Dispensers of Favour",
+     "src": "Declare: Pick up to X different friendly units wholly within 12\" of this unit to be the targets, where X is the number of models in this unit. Then, make a casting roll of 2D6. Effect: On a 6+, apply the relevant effect to each target: • \u0007Daemonettes: The target's weapons have Anti-charge (+1 Rend) until the start of your next turn. • \u0007Seekers: Add 2\" to the target's Move characteristic until the start of your next turn. • \u0007Fiends: Add 1 to hit rolls for the target's combat attacks until the start of your next turn.",
+     "timing": {
+      "raw": "Your Hero Phase",
+      "phase": "hero",
+      "who": "your",
+      "kind": "active"
+     },
+     "kw": [],
+     "declare": {
+      "raw": "Pick up to X different friendly units wholly within 12\" of this unit to be the targets, where X is the number of models in this unit. Then, make a casting roll of 2D6.",
+      "vis": false,
+      "side": "friendly",
+      "within": 12,
+      "wholly": true
+     },
+     "ops": [
+      {
+       "ifroll": {
+        "ge": 6
+       },
+       "then": [
+        {
+         "todo": "apply the relevant effect to each target: • \u0007Daemonettes: The target's weapons have Anti-charge (+1 Rend) until the start of your next turn."
+        }
+       ]
+      },
+      {
+       "todo": "• \u0007Seekers: Add 2\" to the target's Move characteristic until the start of your next turn."
+      },
+      {
+       "todo": "• \u0007Fiends: Add 1 to hit rolls for the target's combat attacks until the start of your next turn."
+      }
+     ],
+     "status": "todo"
+    },
+    {
+     "n": "Thricefold Court",
+     "src": "Effect: Each model in this unit is treated as an individual unit when determining the effect of the 'Favour Most Fickle' battle trait.",
+     "timing": {
+      "raw": "Passive",
+      "kind": "passive"
+     },
+     "kw": [],
+     "declare": null,
+     "ops": [
+      {
+       "todo": "Each model in this unit is treated as an individual unit when determining the effect of the 'Favour Most Fickle' battle trait."
+      }
+     ],
+     "status": "todo"
+    }
+   ],
+   "Fiends": [
+    {
+     "n": "Soporific Musk",
+     "src": "Declare: If this unit is not in combat, pick a visible enemy unit within 9\" of it to be the target. If this unit is in combat, pick an enemy unit in combat with it to be the target. Effect: Roll a dice. On a 4+, the target has Strike-last for the rest of the turn.",
+     "timing": {
+      "raw": "Any Charge Phase",
+      "phase": "charge",
+      "who": "any",
+      "kind": "active"
+     },
+     "kw": [],
+     "declare": {
+      "raw": "If this unit is not in combat, pick a visible enemy unit within 9\" of it to be the target. If this unit is in combat, pick an enemy unit in combat with it to be the target.",
+      "vis": true,
+      "side": "enemy",
+      "within": 9,
+      "wholly": false,
+      "inCombat": false,
+      "notInCombat": true
+     },
+     "ops": [
+      {
+       "roll": "D6"
+      },
+      {
+       "ifroll": {
+        "ge": 4
+       },
+       "then": [
+        {
+         "flag": "strikelast",
+         "to": "target",
+         "until": "turn"
+        }
+       ]
+      }
+     ],
+     "status": "ok"
+    }
+   ],
+   "Daemonettes": [
+    {
+     "n": "Lithe and Swift",
+     "src": "Effect: Add 1 to the Attacks characteristic of this unit's Piercing Claws if it charged in the same turn.",
+     "timing": {
+      "raw": "Passive",
+      "kind": "passive"
+     },
+     "kw": [],
+     "declare": null,
+     "ops": [
+      {
+       "fx": {
+        "k": "atk",
+        "v": 1
+       },
+       "ctx": "this unit's Piercing Claws if it charged in the same turn.",
+       "until": null
+      }
+     ],
+     "status": "ok"
+    }
+   ],
+   "Seekers": [
+    {
+     "n": "Quicksilver Speed",
+     "src": "Effect: When making run rolls for this unit, if you roll a 1-3, you can use a value of 4 instead.",
+     "timing": {
+      "raw": "Passive",
+      "kind": "passive"
+     },
+     "kw": [],
+     "declare": null,
+     "ops": [
+      {
+       "todo": "When making run rolls for this unit, if you roll a 1-3, you can use a value of 4 instead."
+      }
+     ],
+     "status": "todo"
+    }
+   ]
+  }
  }
 }
