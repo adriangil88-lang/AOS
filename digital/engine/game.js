@@ -166,7 +166,7 @@ class Game{
   pool-=_ftp;if(pool<=0)return{dealt:0,slain:0};
   const ward=(this.fx(tgt,'noWard',{}).has||(src&&this.fx(src,'noWardAtk',{}).has))?null:this.wardOf(tgt);let p=pool;
   const _wv=ward&&(this.human(tgt.owner)||(src&&this.human(src.owner)));if(_wv)this.note('table2',{title:`Protección de ${tgt.name}`,rows:[['Ward',ward+'+'],['Tiradas (una por daño)',pool]]},[0,1]);const _wr=_wv?[]:null;
-  if(ward){let k=0,ones=0;for(let i=0;i<pool;i++){const rw=this.rng.d6();if(_wr)_wr.push({k:'ward',v:rw});if(rw===1)ones++;if(rw+this.fx(tgt,'wardRoll',{}).sum>=ward)k++;}p=pool-k;if(_wr)this.note('dice',{rec:_wr,att:'',tgt:tgt.name,w:'Protección'},[0,1]);if(ones&&this.emit)this.emit('wardOne',{unit:tgt,n:ones});if(k&&this.emit)this.emit('wardSaved',{unit:tgt,n:k});}
+  if(ward){let k=0,ones=0;for(let i=0;i<pool;i++){const rw=this.rng.d6();if(_wr)_wr.push({k:'ward',v:rw});if(rw===1)ones++;if(rw+this.fx(tgt,'wardRoll',{}).sum+(src?this.fx(src,'wardRollBy',{combat:this._inFight===src}).sum:0)>=ward)k++;}p=pool-k;if(_wr)this.note('dice',{rec:_wr,att:'',tgt:tgt.name,w:'Protección'},[0,1]);if(ones&&this.emit)this.emit('wardOne',{unit:tgt,n:ones});if(k&&this.emit)this.emit('wardSaved',{unit:tgt,n:k});}
   if(p>0&&this.fx(tgt,'ignoreFirst',{}).has){const k=this.round+'.'+this.turn+'.'+this.phase;if(tgt._ign!==k){tgt._ign=k;p--;}}
   tgt.dmg+=p;let slain=0;if(p>0&&this.emit)this.emit('damaged',{unit:tgt,src,n:p});
   this._casEv=(this._casEv||0)+1;while(tgt.dmg>=tgt.hp&&tgt.models.length>0){tgt.dmg-=tgt.hp;if(tgt.models.length===1&&this.emit){const bd={unit:tgt,src};this.emit('beforeDestroy',bd);if(bd.cancel){tgt.dmg=Math.max(0,tgt.hp-1);break;}}const rmM=this.removeModel(tgt);slain++;if(this.emit)this.emit('modelSlain',{unit:tgt,model:rmM,src});}
