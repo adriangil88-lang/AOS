@@ -49,10 +49,12 @@ P.useAbilities=function(phase,tag){
     const kuo=ku+':OP:'+this.round+'.'+this.turn+'.'+phase;if(ua.oncePerPhase&&L.phase[kuo])continue;
     if(ua.can&&!ua.can(u))continue;
     if((ua.oncePerBattle||ua.oncePerBattleArmy)&&L.battle[ua.oncePerBattleArmy?kb:ku])continue;
+    if(ua.oncePerTurnArmy&&L.turn[kb+':'+tk(this)])continue; // «Once Per Turn (Army)»: una vez por turno en todo el ejército (antes no se aplicaba a habilidades de unidad)
+    if(ua.oncePerTurn&&L.turn[ku+':'+tk(this)])continue;
     if(ag.decide&&!ag.decide(this,key.slice(i+1),{phase,owner:o,unit:u}))continue;
     if(!this.human(o))this.note('auto',{owner:o,name:key,text:`La IA (J${o+1}) usa ${key.slice(i+1)} con ${u.name}`});
     this.trackSetup(()=>{this._abOwner=o;try{return ua.run(ag,u);}finally{this._abOwner=undefined;}});
-    L.phase[kuo]=true;L.phase[ku+':'+phKey]=true;if(ua.oncePerBattle)L.battle[ku]=true;if(ua.oncePerBattleArmy)L.battle[kb]=true;
+    L.phase[kuo]=true;L.phase[ku+':'+phKey]=true;if(ua.oncePerTurnArmy)L.turn[kb+':'+tk(this)]=true;if(ua.oncePerTurn)L.turn[ku+':'+tk(this)]=true;if(ua.oncePerBattle)L.battle[ku]=true;if(ua.oncePerBattleArmy)L.battle[kb]=true;
     this.emit('abilityUsed',{owner:o,name:key,phase,unit:u});this.say(`  J${o+1} usa ${key}`);
    }
   }
