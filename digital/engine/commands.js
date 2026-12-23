@@ -76,7 +76,7 @@ P.useCommands=function(win,ctx){
    let ok=false;
    if(win.react)ok=w.react===win.react&&(!ctx||!ctx.att||ctx.att.owner!==p||w.react==='charge');
    else if(win.end)ok=!!w.end;
-   else if(w.phase===win.phase)ok=w.side==='any'||(w.side==='own'&&p===this.active)||(w.side==='enemy'&&p!==this.active);
+   else if(w.phase===win.phase)ok=win.stage==='end'?((w.side==='enemy'||w.side==='any')&&p!==this.active):((w.side==='own'||w.side==='any')&&p===this.active);
    if(!ok)continue;
    if(!this.hand[p].includes(card)&&!(this.aside&&this.aside[p].includes(card)))continue;
    if(!c.can(this,p,ctx||{}))continue;

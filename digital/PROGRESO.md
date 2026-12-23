@@ -207,3 +207,10 @@ Motor corregido: (1) Channel Wrath ahora suma +1 también a las tiradas de CANTO
 - Límites declarados dentro de cada oráculo. SW `aos-v141`.
 - **Puntos de mando de GH**: no aplican. Core p.28: sin la sección Commands se ignoran las habilidades con símbolo de CP; Spearhead no usa Advanced Rules. Los comandos de las cartas de battle tactic ya están en `commands.js`. Declarado como límite en el oráculo 12.
 - **Módulo opcional «Reglas avanzadas: Comandos»** (`engine/cp.js`, casilla en Opciones de la partida; desactivado por defecto): 4 CP por ronda (+1 underdog, se pierden al acabar la ronda), 1 comando por unidad y fase, 1 vez por ejército y fase; Rally, Redeploy, At the Double, Magical Intervention, Covering Fire, Counter-charge, Forward to Victory, All-out Attack (+1 impactar/−1 salvación, GH 2026-27) y All-out Defence. El humano decide con popup; la IA con el selector de autoaprendizaje. Oráculo 14 (7 mutantes detectados). Power Through no figura en el glosario GH 2026-27: no implementado. SW `aos-v142`.
+
+## Comandos CP (módulo opcional) — verificación frase a frase (22-dic-2026)
+- Fuentes: Wahapedia (Core Rules, «Commands 2026-27»), Rules Update nov-2026, Core Advanced p.29-30.
+- Power Through implementado (D3 mortales al objetivo con menor Health + movimiento hasta su Move; puede atravesar/acabar en el combat range solo de las unidades que estaban en combate con ella: regla `noCombatExcept`). Oráculo 14 D8/D8b con mutantes detectados.
+- All-out Attack: +1 impactar (incl. Companion) solo para esa habilidad; −1 salvación hasta fin de turno sin acumular. All-out Defence: +1 salvación hasta resolverse la habilidad.
+- Ventanas de comandos «Enemy…» al FINAL de la fase (Core 12.0: primero actúa el jugador activo); oráculo 14 `CP-orden` y cobertura de todos los comandos.
+- Regresión: oráculos 1–14 sin violaciones; sim_test base idéntico.

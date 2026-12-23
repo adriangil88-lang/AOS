@@ -26,7 +26,8 @@ P.translate=function(u,dest,maxD,rule){
  return best.r;};
 P._translate=function(u,dest,maxD,rule,face){
  const c=this.centroid(u);let dx=dest.x-c.x,dy=dest.y-c.y;const L=Math.hypot(dx,dy);if(L<1e-6||maxD<=0)return 0;const FA=Math.atan2(dx,dy),TH=m=>face?FA:undefined;const ovU=u.models.some(G.isOval),selfOK=nm=>{for(let i=0;i<nm.length;i++)for(let j=i+1;j<nm.length;j++)if(G.overlap(nm[i],nm[j]))return false;return G.coherent({models:nm,coh:u.coh});}; // girar las peanas ovaladas sobre su sitio cambia su huella: solo vale si la unidad sigue coherente y sin solapes
- const fly=u.kw.includes('FLY')||this.fx(u,'flyMove',{}).has;const enemies=this.live(1-u.owner);
+ let exSet=null;if(rule==='noCombatExcept'){exSet=u._ptEx||[];rule='noCombat';} // Power Through: se puede atravesar y acabar en el combat range de las unidades que estaban en combate con ella al empezar, pero no en el de otras
+ const fly=u.kw.includes('FLY')||this.fx(u,'flyMove',{}).has;const enemies=this.live(1-u.owner).filter(e=>!exSet||!exSet.includes(e));
  // Core 14.0/Spearhead p59: Normal Move/Run «cannot move into combat during any part of that move» → no vale ninguna posición a lo largo del trayecto que esté en combate
  let dEnter=1e9;if(rule==='noCombat'&&enemies.length&&!fly){ // FAQ 15.4 / Core 29.0: FLY cruza combat ranges enemigos aunque Normal Move diga que no puede entrar en combate (sí sigue sin poder acabar en combate)
  for(let s=0.25;s<=Math.min(maxD,L)+1e-9;s+=0.25){const pm={models:u.models.map(m=>G.mv(m,m.x+dx/L*s,m.y+dy/L*s,TH(m))),name:u.name,id:u.id,kw:u.kw,fx:u.fx,owner:u.owner};if(enemies.some(e=>G.withinC(pm,e)&&this.visible(pm,e,true)&&this.visible(e,pm,true))){dEnter=s;break;}}}
@@ -194,18 +195,20 @@ P.scoreTurn=function(){
  let s=0;if(mine>=1)s++;if(mine>=2)s++;if(mine>theirs)s++;const so=s;let st=0,sc=0;if(this.twistScore){st=this.twistScore(p);s+=st;}if(this.scoreTactics){sc=this.scoreTactics(p);s+=sc;}this._vpParts={obj:so,twist:st,tact:sc};
  this.vp[p]+=s;this.say(`  VP J${p+1}: +${s} (obj ${mine} vs ${theirs}) → ${this.vp.join('-')}`);return s;};
 // ---------- turno ----------
+// Core 12.0: en cada fase el jugador activo usa sus habilidades y DESPUÉS el rival usa las «Enemy …» (comandos incluidos): ventana de cierre de fase
+P.windowEnd=function(ph){if(this.useCommands)this.useCommands({phase:ph,stage:'end'},{});if(this.cpUse)this.cpUse({phase:ph,stage:'end'},{});};
 P.runTurn=function(p){
  this.active=p;this.turn=p===this.firstPlayer?1:2;const ag=this.agents[p];
  for(const u of this.units)u.fx=u.fx.filter(f=>!(f.until==='nextturn'&&f.src===p));
  this.say(`— Turno de J${p+1} (ronda ${this.round}) —`);this.emit('startTurn',{player:p});if(this.cfg.gh)for(const o of this.objectives)o._startCtrl=o.ctrl;if(this.cfg.gh){this.ghTacticsTurnStart(p);this.ghActivate(p);this.ghActivate(1-p);}
- this.phase='hero';if(this.hooks.phase)this.hooks.phase(this,'hero');this.useAbilities('hero');if(this.cfg.gh)this.ghHero(p);
+ this.phase='hero';if(this.hooks.phase)this.hooks.phase(this,'hero');this.useAbilities('hero');if(this.cfg.gh)this.ghHero(p);this.windowEnd('hero');
  this.phase='movement';this.useAbilities('movement');if(this.cfg.gh)this.ghMovement(p);
  for(const u of this.live(p).slice()){if(u.destroyed)continue;const a=ag.moveOrder?ag.moveOrder(this,u):{kind:'normal',dest:this.centroid(u)};if(a.kind!=='none')this.doMove(u,a.kind,a.dest);}
- this.expire('phase');this.phase='shooting';this.useAbilities('shooting');
+ this.windowEnd('movement');this.expire('phase');this.phase='shooting';this.useAbilities('shooting');
  for(const u of this.live(p).slice()){if(u.destroyed)continue;const ts=this.shootTargets(u);if(!ts.length)continue;const t=ag.shootTarget?ag.shootTarget(this,u,ts):ts[0];if(t)this.doShoot(u,t);}
- this.expire('phase');this.phase='charge';this.useAbilities('charge','pre');
+ this.windowEnd('shooting');this.expire('phase');this.phase='charge';this.useAbilities('charge','pre');
  for(const u of this.live(p).slice()){if(u.destroyed)continue;if(this.inCombat(u)||this.chargeLocked(u)||this.fx(u,'noCharge',{}).has||this.fx(u,'noAbilities',{}).has)continue;const ts=this.live(1-p);let t=ag.chargeTarget?ag.chargeTarget(this,u,ts):null;if(t)this.doCharge(u,t);else if(u.models.length&&this.raceLoot&&this.raceLoot.p===p&&this.raceLoot.k===tk(this)&&this.relics.includes(this.raceLoot.r)&&(!ag.decide||ag.decide(this,'Race for the Loot: cargar a la reliquia',{owner:p,unit:u})))this.doCharge(u,this.relicAsTarget(this.raceLoot.r,p));}
- this.useAbilities('charge','post');this.expire('phase');this.phase='combat';this.useAbilities('combat');if(this.cfg.gh)this.ghCombatStart(p);this.fightPhase();
+ this.useAbilities('charge','post');this.windowEnd('charge');this.expire('phase');this.phase='combat';this.useAbilities('combat');if(this.cfg.gh)this.ghCombatStart(p);this.windowEnd('combat');this.fightPhase();
  this.expire('phase');this.phase='end';this.useAbilities('end');this.emit('endTurn',{player:p});if(this.cfg.gh)this.ghEndTurn(p);this.scoreTurn();if(this.twistAfter)this.twistAfter(p);this.objectives=this.objectives.filter(o=>!o.temp); // habilidades de 'End of Your/Any Turn' antes de puntuar (orden fijo; TODO: dejar elegir al jugador activo)
  for(const u of this.units){u.fx=u.fx.filter(f=>!(f.until==='turn'));}
 };
