@@ -125,10 +125,11 @@ class Game{
      let critHit=!this._noCrit&&(hr===6||(att.fx.some(f=>f.k==='crit5'&&(!f.cond||f.cond(ctx,this)))&&hr>=5));
      let hit=(hr!==1)&&(hr+hmod>=hitNeed||critHit&&hr+hmod>=hitNeed);
      if(hit&&hr<=3&&this.fx(tgt,'failLow',ctx).has)hit=false;
+     let _ended=false;{const fm=this.fx(tgt,'hitFailMax',ctx).sum;if(mode==='ranged'&&fm>0&&hr<=fm&&!repH){hit=false;_ended=true;}} // «If the unmodified hit roll for a shooting attack that targets … is 1-4, the attack fails and the attack sequence ends» (sin re-roll ni habilidades de fallo)
      if(hit&&att.fx.some(f=>f.k==='hitOnly6'&&(!f.cond||f.cond(ctx,this)))&&hr!==6)hit=false;
      if(critHit&&hit&&this.emit)this.emit('crit',{att});
-     if(!hit&&!repH&&this.rerollHook('hit',att,hr,tgt,mode)){hr=this.roll(att.owner,'hit');critHit=!this._noCrit&&hr===6;hit=(hr!==1)&&(hr+hmod>=hitNeed);}if(this._hitLog)this._hitLog.push(hr);
-     if(!hit&&this.failHook&&this.failHook('hit',att,att,tgt)){hr=6;hit=true;critHit=true;}
+     if(!hit&&!repH&&!_ended&&this.rerollHook('hit',att,hr,tgt,mode)){hr=this.roll(att.owner,'hit');critHit=!this._noCrit&&hr===6;hit=(hr!==1)&&(hr+hmod>=hitNeed);}if(this._hitLog)this._hitLog.push(hr);
+     if(!hit&&!_ended&&this.failHook&&this.failHook('hit',att,att,tgt)){hr=6;hit=true;critHit=true;}
      if(critHit&&critMortal){const d=this.dmgVal(att,tgt,w,mode,ctx);pool+=d;continue;}
      if(!hit)continue;
      if(this.fx(att,'hitMortal',ctx).has){pool+=1;continue;}

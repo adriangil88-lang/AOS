@@ -5,7 +5,13 @@ const P=Game.prototype;
 const tk=(g)=>g.round*10+g.turn;
 // ---------- movimiento ----------
 P.maxMove=function(u){let m=u.mv;if(typeof m==='object')m=this.rng.d6()+m.add;m+=this.fx(u,'move',{}).sum;return u.mv===0?0:Math.max(1,m);}; // Core 27.0: una característica no baja de 1
-P.overlapAny=function(u,models){for(const m of models)for(const o of this.units){if(o===u||o.destroyed||o.reserve)continue;for(const b of o.models)if(G.overlap(m,b))return true;}return false;};
+P._chargeDice=function(u,target,n){ // fx chargeLow: «change the highest D6 to match the lowest D6»
+ if(!this.fx(u,'chargeLow',{target}).has)return this.roll(u.owner,'charge',n);
+ const had=this._rec;if(!had)this._rec=[];const k=this._rec.length;let r=this.roll(u.owner,'charge',n);const rc=this._rec[k];
+ if(rc&&rc.vals&&rc.vals.length>=2){const v=rc.vals.slice();const i=v.indexOf(Math.max(...v));v[i]=Math.min(...v);r=v.reduce((a,b)=>a+b,0);rc.vals=v;rc.v=r;}
+ if(!had)this._rec=null;return r;};
+P.overlapAny=function(u,models){if(this.markers)for(const m of models)for(const k of this.markers)if(G.overlap(m,k))return true; // marcadores (Blot Toad): no se puede acabar un movimiento sobre ellos
+ for(const m of models)for(const o of this.units){if(o===u||o.destroyed||o.reserve)continue;for(const b of o.models)if(G.overlap(m,b))return true;}return false;};
 P.inBoard=function(models){return models.every(m=>{const e=G.ext(m);return m.x-e[0]>=-1e-6&&m.y-e[1]>=-1e-6&&m.x+e[0]<=this.W+1e-6&&m.y+e[1]<=this.H+1e-6;});};
 // traslada rígidamente la unidad hacia dest hasta maxD; devuelve distancia realmente movida (0 si imposible)
 P.retreatDest=function(u,dest,max){const c=this.centroid(u),keep=u.models;const base=Math.atan2(dest.y-c.y,dest.x-c.x);const L=Math.hypot(dest.x-c.x,dest.y-c.y);
@@ -77,11 +83,11 @@ P.doCharge=function(u,target){
  {const bc={unit:u,kind:'charge'};this.emit('beforeMove',bc);if(bc.cancel)return false;}
  const _fc=this.centroid(u);
  const _hv=this.human(u.owner)||this.human(target.owner);let _b0=null;if(_hv){for(const a of u.models)for(const b of target.models){const g=G.gap(a,b);if(_b0===null||g<_b0)_b0=g;}}
- const xd=this.fx(u,'chargeDice',{target}).sum;const nd=Math.max(1,2+(xd>0?Math.min(1,xd):xd));let raw;if(_hv){this._rec=[];this.note('table2',{title:`${u.name} carga a ${target.name}`,rows:[['Dados de carga',nd+'D6'+(this.fx(u,'chargeKeep',{target}).has?' (se descarta el menor)':'')],['Distancia al objetivo',_b0.toFixed(1)+'"'],['Necesitas sacar al menos',Math.max(0,_b0-0.5).toFixed(1)]]},[u.owner,target.owner]);}if(this.fx(u,'chargeKeep',{target}).has){const d=[this.rng.d6(),this.rng.d6(),this.rng.d6()].sort((a,b)=>a-b);raw=d[1]+d[2];}else raw=this.roll(u.owner,'charge',nd);const repC=this._rep===true;let r=Math.max(1,raw+(repC?0:this.fx(u,'charge',{}).sum));if(xd>0)u._mustQuarry=target;if(_hv&&this._rec){const rec=this._rec;this._rec=null;this.note('dice',{rec,att:u.name,tgt:target.name,w:'Carga'},[u.owner,target.owner]);}this.emit('chargeRoll',{unit:u,raw,target});
+ const xd=this.fx(u,'chargeDice',{target}).sum;const nd=Math.max(1,2+(xd>0?Math.min(1,xd):xd));let raw;if(_hv){this._rec=[];this.note('table2',{title:`${u.name} carga a ${target.name}`,rows:[['Dados de carga',nd+'D6'+(this.fx(u,'chargeKeep',{target}).has?' (se descarta el menor)':'')],['Distancia al objetivo',_b0.toFixed(1)+'"'],['Necesitas sacar al menos',Math.max(0,_b0-0.5).toFixed(1)]]},[u.owner,target.owner]);}if(this.fx(u,'chargeKeep',{target}).has){const d=[this.rng.d6(),this.rng.d6(),this.rng.d6()].sort((a,b)=>a-b);raw=this.fx(u,'chargeLow',{target}).has?2*d[1]:d[1]+d[2];}else raw=this._chargeDice(u,target,nd);const repC=this._rep===true;let r=Math.max(1,raw+(repC?0:this.fx(u,'charge',{}).sum));if(xd>0)u._mustQuarry=target;if(_hv&&this._rec){const rec=this._rec;this._rec=null;this.note('dice',{rec,att:u.name,tgt:target.name,w:'Carga'},[u.owner,target.owner]);}this.emit('chargeRoll',{unit:u,raw,target});
  // par de modelos más cercano (unidad cargadora / objetivo)
  let best=null;for(const a of u.models)for(const b of target.models){const g=G.gap(a,b);if(!best||g<best.g)best={a,b,g};}
  const need=best.g-0.5; // Core 14.3: debe acabar a ≤½" de una unidad enemiga visible → basta con recorrer (distancia - ½")
- if(need>r+1e-9&&!repC&&this.fx(u,'rerollCharge',{}).has){raw=this.roll(u.owner,'charge',2);r=Math.max(1,raw+this.fx(u,'charge',{}).sum);u.fx=u.fx.filter(f=>!(f.k==='rerollCharge'&&f.once));this.emit('chargeRoll',{unit:u,raw,target,reroll:true});}
+ if(need>r+1e-9&&!repC&&this.fx(u,'rerollCharge',{}).has){raw=this._chargeDice(u,target,2);r=Math.max(1,raw+this.fx(u,'charge',{}).sum);u.fx=u.fx.filter(f=>!(f.k==='rerollCharge'&&f.once));this.emit('chargeRoll',{unit:u,raw,target,reroll:true});}
  if(need>r+1e-9){this.say(`  ${u.name} J${u.owner+1} falla la carga a ${target.name} (tirada ${r}, necesita ${need.toFixed(1)})`);return false;}
  const L=Math.hypot(best.b.x-best.a.x,best.b.y-best.a.y);const dx=(best.b.x-best.a.x)/L,dy=(best.b.y-best.a.y)/L;
  let moved=false;
@@ -206,6 +212,7 @@ P.runTurn=function(p){
  for(const u of this.live(p).slice()){if(u.destroyed)continue;const a=ag.moveOrder?ag.moveOrder(this,u):{kind:'normal',dest:this.centroid(u)};if(a.kind!=='none')this.doMove(u,a.kind,a.dest);}
  this.windowEnd('movement');this.expire('phase');this.phase='shooting';this.useAbilities('shooting');
  for(const u of this.live(p).slice()){if(u.destroyed)continue;const ts=this.shootTargets(u);if(!ts.length)continue;const t=ag.shootTarget?ag.shootTarget(this,u,ts):ts[0];if(t)this.doShoot(u,t);}
+ this.useAbilities('shooting','post'); // habilidades de la fase de disparo que dependen de los disparos ya resueltos (objetivo de TODOS sus disparos, daño asignado este turno…)
  this.windowEnd('shooting');this.expire('phase');this.phase='charge';this.useAbilities('charge','pre');
  for(const u of this.live(p).slice()){if(u.destroyed)continue;if(this.inCombat(u)||this.chargeLocked(u)||this.fx(u,'noCharge',{}).has||this.fx(u,'noAbilities',{}).has)continue;const ts=this.live(1-p);let t=ag.chargeTarget?ag.chargeTarget(this,u,ts):null;if(t)this.doCharge(u,t);else if(u.models.length&&this.raceLoot&&this.raceLoot.p===p&&this.raceLoot.k===tk(this)&&this.relics.includes(this.raceLoot.r)&&(!ag.decide||ag.decide(this,'Race for the Loot: cargar a la reliquia',{owner:p,unit:u})))this.doCharge(u,this.relicAsTarget(this.raceLoot.r,p));}
  this.useAbilities('charge','post');this.windowEnd('charge');this.expire('phase');this.phase='combat';this.useAbilities('combat');if(this.cfg.gh)this.ghCombatStart(p);this.windowEnd('combat');this.fightPhase();
