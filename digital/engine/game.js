@@ -30,6 +30,9 @@ class Game{
  live(p){return this.units.filter(u=>!u.destroyed&&!u.reserve&&(p===undefined||u.owner===p));}
  // ---------- modificadores ----------
  // effect: {k:'hit'|'wound'|'save'|'rend'|'atk'|'dmg'|'move'|'ctl'|'charge'|'ward'|'sfirst'|'slast'|..., v, until:'phase'|'turn'|'nextturn'|'battle', scope:'atk'|'tgt', cond:fn, id}
+ // Ordinal de unidad ESTABLE dentro de la partida (id global − id mínimo de la partida): los ids de unidad son un contador global que en la app no se reinicia entre partidas; las heurísticas que
+ // reparten posiciones por id (ai.js, sim_test.js) usaban u.id%5 y por eso el resultado dependía de cuántas partidas se habían jugado antes (oráculo 28).
+ ord(u){if(this._idBase===undefined){const ids=this.units.map(x=>x.id).filter(Number.isFinite);this._idBase=ids.length?Math.min(...ids)-1:0;}return u.id-this._idBase;}
  addFx(u,fx){if(!u)return fx;fx.src=this.active;fx.own=this._curOwner!==undefined?this._curOwner:(this._abOwner!==undefined?this._abOwner:this.active);fx.born={round:this.round,turn:this.turn,phase:this.phase};u.fx.push(fx);return fx;}
  expire(kind){for(const u of this.units)u.fx=u.fx.filter(f=>!(f.until===kind));}
  fx(u,k,ctx){let s=0,set=null,has=false,setRk=null;const _cw=ctx&&ctx.w&&ctx.att===u&&COMPK.has(k)&&this.hasAb(ctx.w,'Companion');for(const f of u.fx){if(f.k!==k)continue;if(f.cond&&!f.cond(ctx||{},this))continue;if(_cw&&!f.comp){const v=f.set!==undefined?f.set:(f.flag?1:(typeof f.v==='function'?f.v(ctx||{},this):f.v));if(f.set!==undefined||f.flag||!(v<0))continue;} // Companion: solo se aplican modificadores negativos

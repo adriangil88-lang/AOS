@@ -83,7 +83,7 @@ function makeAgent(brain,base,me){
   const nearE=en?G.unitGap(u,en):99;const hp=inC?'hold':(nearE<14?(nearE<18?'toEnemyRun':'toEnemy'):(u.weapons.some(w=>w.k==='ranged')&&Math.hypot(toObj.x-c.x,toObj.y-c.y)<8?'toObj':'toObjRun'));
   const gx=acts.map(a=>{const d=a.r.dest?Math.hypot(a.r.dest.x-c.x,a.r.dest.y-c.y):0;return pri(f.map((x,j)=>j===0?1:j===1?clamp(d/24):x),a.n===hp);});
   const i=sel('move'+(inC?'C':'F'),gx);const r=acts[i].r;
-  return r.dest&&r.kind!=='retreat'?{kind:r.kind,dest:{x:r.dest.x+(u.id%5-2)*0.8,y:r.dest.y+(u.id%3-1)*0.8}}:r;};
+  return r.dest&&r.kind!=='retreat'?{kind:r.kind,dest:{x:r.dest.x+(g.ord(u)%5-2)*0.8,y:r.dest.y+(g.ord(u)%3-1)*0.8}}:r;};
  A.moveDest=(g,u,d)=>{const c=cent(g,u);const objs=g.objectives.filter(o=>o.ctrl!==me);const o=(objs.length?objs:g.objectives)[sel('moveDestObj',(objs.length?objs:g.objectives).map(x=>itemF(g,me,x)))];return o||c;};
  A.retreatDest=(g,u)=>{const c=cent(g,u);const e=g.enemiesInCombat(u)[0];const ec=e?cent(g,e):c;return{x:Math.max(1,Math.min(29,c.x+(c.x-ec.x)*3)),y:Math.max(1,Math.min(21,c.y+(c.y-ec.y)*3))};};
  // despliegue / terreno: zona (columna x fila) elegida por aprendizaje, jitter por intento

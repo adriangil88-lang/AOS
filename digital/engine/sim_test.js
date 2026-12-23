@@ -8,7 +8,7 @@ const heur={
   let tgt=g.objectives.filter(o=>o.ctrl!==u.owner).sort((a,b)=>Math.hypot(a.x-c.x,a.y-c.y)-Math.hypot(b.x-c.x,b.y-c.y))[0];
   const near=enemies.sort((a,b)=>G.unitGap(u,a)-G.unitGap(u,b))[0];
   if(!tgt||(near&&G.unitGap(u,near)<14)) tgt=near?g.centroid(near):g.objectives[2];
-  else tgt={x:tgt.x+(u.id%5-2)*1.2,y:tgt.y+(u.id%3-1)*1.2};
+  else tgt={x:tgt.x+(g.ord(u)%5-2)*1.2,y:tgt.y+(g.ord(u)%3-1)*1.2};
   return{kind:(near&&G.unitGap(u,near)<18)||u.weapons.some(w=>w.k==='ranged')&&Math.hypot(tgt.x-c.x,tgt.y-c.y)<8?'normal':'run',dest:tgt};},
  shootTarget(g,u,ts){return ts.sort((a,b)=>a.models.length-b.models.length)[0];},
  chargeTarget(g,u,ts){const c=g.centroid(u);const n=ts.filter(e=>G.unitGap(u,e)<=12);return n.sort((a,b)=>G.unitGap(u,a)-G.unitGap(u,b))[0];},
