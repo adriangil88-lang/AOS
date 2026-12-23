@@ -200,7 +200,7 @@ P.windowEnd=function(ph){if(this.useCommands)this.useCommands({phase:ph,stage:'e
 P.runTurn=function(p){
  this.active=p;this.turn=p===this.firstPlayer?1:2;const ag=this.agents[p];
  for(const u of this.units)u.fx=u.fx.filter(f=>!(f.until==='nextturn'&&f.src===p));
- this.say(`— Turno de J${p+1} (ronda ${this.round}) —`);this.emit('startTurn',{player:p});if(this.cfg.gh)for(const o of this.objectives)o._startCtrl=o.ctrl;if(this.cfg.gh){this.ghTacticsTurnStart(p);this.ghActivate(p);this.ghActivate(1-p);}
+ this.say(`— Turno de J${p+1} (ronda ${this.round}) —`);this.emit('startTurn',{player:p});this.phase='start';this.useAbilities('start');if(this.cfg.gh)for(const o of this.objectives)o._startCtrl=o.ctrl;if(this.cfg.gh){this.ghTacticsTurnStart(p);this.ghActivate(p);this.ghActivate(1-p);}
  this.phase='hero';if(this.hooks.phase)this.hooks.phase(this,'hero');this.useAbilities('hero');if(this.cfg.gh)this.ghHero(p);this.windowEnd('hero');
  this.phase='movement';this.useAbilities('movement');if(this.cfg.gh)this.ghMovement(p);
  for(const u of this.live(p).slice()){if(u.destroyed)continue;const a=ag.moveOrder?ag.moveOrder(this,u):{kind:'normal',dest:this.centroid(u)};if(a.kind!=='none')this.doMove(u,a.kind,a.dest);}

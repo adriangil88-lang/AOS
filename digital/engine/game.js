@@ -58,10 +58,10 @@ class Game{
   for(let j=0;j<B.models.length;j++){const b=B.models[j];if(cloak&&G.gap(a,b)>12)continue;if(this._terrBlocks(A,a,b,ignoreTerrain))continue;js.push(j);}
   for(const j of js)if(LOS.pairClear(A,a,ai,B,B.models[j],j,blk,false))return true;
   for(const j of js)if(LOS.pairClear(A,a,ai,B,B.models[j],j,blk,true))return true;return false;}
- rerollHook(kind,u,v){
+ rerollHook(kind,u,v,tgt,mode){
   // Glimmering (Cities of Sigmar): «Each phase, you can re-roll 1 hit roll, or 1 wound roll, or 1 save roll made for your general»
   if(u&&(kind==='hit'||kind==='wound'||kind==='save')&&this.fx(u,'rerollOne',{}).has){const k=this.round+'.'+this.turn+'.'+this.phase;if(u._r1!==k){const ag=this.agents[u.owner];if(!ag.decide||ag.decide(this,'Re-roll',{kind,u,v})){u._r1=k;return true;}}}
-  for(const f of (this.rerollFns||[])){if(f(kind,u,v))return true;}return false;}
+  for(const f of (this.rerollFns||[])){if(f(kind,u,v,tgt,mode))return true;}return false;}
  oaBlocked(att,tgt){if(!this.fx(tgt,'oneAttacker',{}).has)return false;const k=this.round*10+this.turn+'.'+this.phase;return !!(tgt._oa&&tgt._oa.k===k&&tgt._oa.u!==att);}
  inCombatRange(A,B){return G.withinC(A,B);}
  // Core 25.0 Guarded Hero: HERO que no sea MONSTER ni WAR MACHINE y esté en el combat range de una unidad amiga que no sea HERO.
@@ -97,6 +97,7 @@ class Game{
    const _curv=mode==='ranged'&&att.general&&this.curvedShots&&this.curvedShots[att.owner]&&this.leeward&&this.leeward[att.owner];const _ep=_curv?this.edgePt(att.owner,tgt):null;
    const gf=mode==='ranged'&&this.guardFar(tgt);
    let models=att.models.filter(m0=>{const m=_ep||m0;if(mode==='ranged'){const rng2=(parseInt(w.rng)||0)+this.fx(att,'range',{w}).sum+0;if(gf&&!tgt.models.some(t=>G.gap(m,t)<=12+1e-9))return false;return tgt.models.some(t=>G.gap(m,t)<=rng2);}return tgt.models.some(t=>G.gap(m,t)<3-1e-6);});
+   if(w.role)models=models.filter(m=>m.role===w.role);if(w.notRole)models=models.filter(m=>m.role!==w.notRole); // arma de un solo modelo con papel (p. ej. el Kyndledroth) / arma de los demás modelos
    if(!_ep&&att.id&&this.units.includes(att))models=models.filter(m0=>{return this._modelSeesC(att,m0,tgt,mode);}); // FAQ Core 16.0: solo atacan los modelos para los que el objetivo es visible
    if(opts.models)models=models.filter(m=>opts.models.includes(m));
    let takeOf=null;if(plan){takeOf=new Map(plan.entries.filter(e=>e.w===w&&e.take>0).map(e=>[e.m,e.take]));models=att.models.filter(m=>takeOf.has(m));}
@@ -126,7 +127,7 @@ class Game{
      if(hit&&hr<=3&&this.fx(tgt,'failLow',ctx).has)hit=false;
      if(hit&&att.fx.some(f=>f.k==='hitOnly6'&&(!f.cond||f.cond(ctx,this)))&&hr!==6)hit=false;
      if(critHit&&hit&&this.emit)this.emit('crit',{att});
-     if(!hit&&!repH&&this.rerollHook('hit',att)){hr=this.roll(att.owner,'hit');critHit=!this._noCrit&&hr===6;hit=(hr!==1)&&(hr+hmod>=hitNeed);}if(this._hitLog)this._hitLog.push(hr);
+     if(!hit&&!repH&&this.rerollHook('hit',att,hr,tgt,mode)){hr=this.roll(att.owner,'hit');critHit=!this._noCrit&&hr===6;hit=(hr!==1)&&(hr+hmod>=hitNeed);}if(this._hitLog)this._hitLog.push(hr);
      if(!hit&&this.failHook&&this.failHook('hit',att,att,tgt)){hr=6;hit=true;critHit=true;}
      if(critHit&&critMortal){const d=this.dmgVal(att,tgt,w,mode,ctx);pool+=d;continue;}
      if(!hit)continue;

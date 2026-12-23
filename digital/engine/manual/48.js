@@ -1,0 +1,45 @@
+'use strict';
+// 48 Khazalite Holds — Drakkblud's Clanguard (PDF oficial Warhammer Community). Cada bloque cita el texto exacto (auditoría).
+const G=require('../geom.js');
+module.exports=function install(g,owner){ if(!g._replay)(g._installs=g._installs||{})[owner]=install;
+ const A=g.abilities=g.abilities||[[],[]];g.unitAbilities=g.unitAbilities||{};g.rerollFns=g.rerollFns||[];
+ const pick=()=>g.regimentPick&&g.regimentPick[owner],enh=()=>g.enhPick&&g.enhPick[owner];
+ const gen=()=>g.live(owner).find(u=>u.general),tk=()=>g.round*10+g.turn;
+ const mine=()=>g.units.filter(u=>u.owner===owner);
+ const wh=(u,c,r)=>u.models.every(m=>c.models.some(mm=>G.gap(m,mm)<=r));
+ const vis=(a,b)=>g.visible(a,b);
+ const melee=cx=>!cx.w||cx.w.k==='melee';
+ const marks=u=>(u.tokens&&u.tokens.grudge)||0;
+ const touching=(u,o)=>u.models.some(m=>G.objGapM(o,m)<=0);
+ // Honour Those with Gazul — Once Per Turn, Your Hero Phase, Effect: "Give 1 grudge mark to a friendly unit."
+ A[owner].push({name:'Honour Those with Gazul',phase:'hero',who:'own',trait:true,oncePerTurn:true,can:()=>g.live(owner).length>0,run(ag){const l=g.live(owner);const u=ag.pickUnits?ag.pickUnits(g,owner,l,1,'Honour Those with Gazul')[0]:l[0];u.tokens.grudge=marks(u)+1;if(g.human(owner)||g.human(1-owner))g.note('auto',{owner,name:'Honour Those with Gazul',text:`${u.name} recibe 1 marca de rencor (${u.tokens.grudge})`});}});
+ // Guided By Inghilde — Once Per Battle, Any Hero Phase, Declare: "Pick a friendly Infantry unit to be the target." Effect: "Remove the target from the battlefield and set it up again on the battlefield more than 6" from all enemy units."
+ if(pick()==='Guided By Inghilde')A[owner].push({name:'Guided By Inghilde',phase:'hero',who:'any',oncePerBattle:true,can:()=>g.live(owner).some(u=>u.kw.includes('INFANTRY')),run(ag){const l=g.live(owner).filter(u=>u.kw.includes('INFANTRY'));const u=ag.pickUnits?ag.pickUnits(g,owner,l,1,'Guided By Inghilde')[0]:l[0];const foes=g.live(1-owner);
+  for(let i=0;i<1500;i++){const p=ag.deployPoint?ag.deployPoint(g,u,i):{x:1+g.rng.next()*(g.W-2),y:1+g.rng.next()*(g.H-2)};const ms=G.formation(u.models.length,u.shape||u.r,p.x,p.y);const tmp={models:ms};if(ms.every(m=>g.inBoard([m]))&&foes.every(e=>G.unitGap(tmp,e)>6)&&!g.overlapAny(u,ms)){u.models.forEach((m,k)=>{if(ms[k]){m.x=ms[k].x;m.y=ms[k].y;}});u.placedTurn=tk();return;}}}});
+ // Settle the Grudge — Once Per Battle, Deployment Phase, Declare: "Pick an enemy unit to be grudged." Effect: "For the rest of the battle, you can re-roll hit rolls of 1 for combat attacks made by friendly Infantry units that target the grudged unit."
+ if(pick()==='Settle the Grudge'){let gr=null;g.on('startRound',(gg,{round})=>{if(round!==1||gr)return;const fs=g.units.filter(u=>u.owner!==owner&&!u.destroyed);if(!fs.length)return;const ag=g.agents[owner];gr=ag.pickTarget?ag.pickTarget(g,gen()||g.live(owner)[0],fs,'Settle the Grudge'):fs[0];g.grudged=gr;});
+  g.rerollFns.push((kind,u,v,tgt,mode)=>kind==='hit'&&v===1&&mode==='melee'&&u.owner===owner&&u.kw.includes('INFANTRY')&&!!gr&&tgt===gr);}
+ // Well-Honed Tactics — Once Per Battle, Your Movement Phase, Declare: "Pick a visible friendly unit wholly within 12" of your general to be the target." Effect: "The target can use Retreat abilities and still use Charge abilities later in the turn. In addition, no mortal damage is inflicted on the target by Retreat abilities it uses this turn."
+ if(enh()==='Well-Honed Tactics')A[owner].push({name:'Well-Honed Tactics',phase:'movement',who:'own',oncePerBattle:true,can:()=>!!gen()&&wt().length>0,run(ag){const l=wt();const t=ag.pickUnits?ag.pickUnits(g,owner,l,1,'Well-Honed Tactics')[0]:l[0];g.addFx(t,{k:'retreatThenCharge',flag:true,until:'turn'});g.addFx(t,{k:'noRetreatMortal',flag:true,until:'turn'});}});
+ function wt(){const x=gen();return x?g.live(owner).filter(u=>vis(x,u)&&wh(u,x,12)):[];}
+ // Ragnisson's Cobalt Ale — Passive: "Add 2 to the Attacks characteristic of your general's melee weapon."
+ if(enh()==="Ragnisson's Cobalt Ale"&&gen())g.addFx(gen(),{k:'atk',v:2,until:'battle',cond:melee});
+ // Grudge-Led Retribution — Enemy Shooting Phase, Declare: "Pick a friendly unit that is not in combat and had any damage points allocated to it this phase to be the target." Effect: "The target can use the 'Normal Move' ability as if it were your movement phase."
+ if(enh()==='Grudge-Led Retribution'){g.on('damaged',(gg,{unit})=>{if(unit.owner===owner&&g.phase==='shooting')unit._glr=tk();});
+  A[owner].push({name:'Grudge-Led Retribution',phase:'shooting',who:'enemy',can:()=>g.live(owner).some(u=>u._glr===tk()&&!g.inCombat(u)),run(ag){const l=g.live(owner).filter(u=>u._glr===tk()&&!g.inCombat(u));const u=ag.pickUnits?ag.pickUnits(g,owner,l,1,'Grudge-Led Retribution')[0]:l[0];const a=ag.moveOrder?ag.moveOrder(g,u):{kind:'normal',dest:g.centroid(u)};g.doMove(u,'normal',a.dest);}});}
+ // Brazen Intimidation — Once Per Battle, Your Hero Phase, Declare: "Pick a visible enemy unit within 12" of your general to be the target." Effect: "Subtract D6 from the target's control score until the start of your next turn."
+ if(enh()==='Brazen Intimidation')A[owner].push({name:'Brazen Intimidation',phase:'hero',who:'own',oncePerBattle:true,can:()=>!!gen()&&bi().length>0,run(ag){const l=bi();const t=ag.pickTarget?ag.pickTarget(g,gen(),l,'Brazen Intimidation'):l[0];g.addFx(t,{k:'ctl',v:-g.rng.d6(),until:'nextturn'});}});
+ function bi(){const x=gen();return x?g.live(1-owner).filter(e=>vis(x,e)&&G.unitGap(x,e)<=12):[];}
+ // Browbeater — Your Hero Phase, Declare: "Pick a visible friendly Clanshields unit wholly within 12" of this unit to be the target." Effect: "Roll a dice. If this unit has any grudge marks, you can re-roll the roll. On a 3+, add 1 to the Rend characteristic of the target's melee weapons until the start of your next turn."
+ g.unitAbilities['Hjulda Drakkblud:Browbeater']={phase:'hero',run(ag,u){const l=g.live(owner).filter(t=>t.name==='Clanshields'&&vis(u,t)&&wh(t,u,12));if(!l.length)return;const t=ag.pickUnits?ag.pickUnits(g,owner,l,1,'Browbeater')[0]:l[0];let r=g.rng.d6();if(r<3&&marks(u)>0&&(!ag.decide||ag.decide(g,'Browbeater: re-roll',{r})))r=g.rng.d6();if(r>=3)g.addFx(t,{k:'rend',v:1,until:'nextturn',cond:melee});}};
+ // Tough As Stone — Passive: "Subtract 1 from the Rend characteristic of weapons used for combat attacks that target this unit while every model in this unit is contesting an objective you control. While this unit has any grudge marks, instead, subtract 1 from the Rend characteristic of weapons used for attacks that target this unit while this unit is wholly within enemy territory."
+ for(const u of mine().filter(x=>x.name==='Clanshields'))g.addFx(u,{k:'rend_against',v:-1,until:'battle',cond:cx=>{if(marks(u)>0)return !!g.cfg&&!!g.cfg.territory&&u.models.every(m=>g.inTerritory(m,1-owner));return (!cx.w||cx.mode==='melee'||cx.w.k==='melee')&&u.models.every(m=>g.objectives.some(o=>o.ctrl===owner&&G.objGapM(o,m)<=0));}});
+ // Gazul's Might — Passive: "Add 2 to this unit's control score if it charged in the same turn."
+ for(const u of mine().filter(x=>x.name==='Gholems of Gazul'))g.addFx(u,{k:'ctl',v:2,until:'battle',cond:()=>u.chargedTurn===tk()});
+ // Oathkeeper Apprentice Runestriker — Once Per Turn (Army), Your Shooting Phase, Declare: "Pick an enemy unit that was targeted by all of this unit's shooting attacks this turn to be the target." Effect: "Roll a dice. While this unit has any grudge marks, you can re-roll the roll. On a 3+, pick 1 of the following effects: • Rune of Sundering: Until the start of your next turn, subtract 1 from wound rolls for the target's combat attacks. You cannot pick this effect in your next turn. • Rune of Burning: For the rest of the turn, add 1 to hit rolls for combat attacks that target that enemy unit. You cannot pick this effect in your next turn. • Rune of Shock: The target has Strike-last for the rest of the turn. You cannot pick this effect in your next turn."
+ let own=0;const lock={};g.on('startTurn',(gg,{player})=>{if(player===owner)own++;});
+ g.on('shot',(gg,{unit,target})=>{if(unit.owner!==owner||unit.name!=='Oathkeeper Cannon')return;if(unit._shotT!==tk()){unit._shotT=tk();unit._shotSet=new Set();}unit._shotSet.add(target);});
+ g.unitAbilities['Oathkeeper Cannon:Oathkeeper Apprentice Runestriker']={phase:'shooting',oncePerTurnArmy:true,can:u=>u._shotT===tk()&&u._shotSet.size===1&&![...u._shotSet][0].destroyed,run(ag,u){const t=[...u._shotSet][0];let r=g.rng.d6();if(r<3&&marks(u)>0&&(!ag.decide||ag.decide(g,'Oathkeeper Apprentice Runestriker: re-roll',{r})))r=g.rng.d6();if(r<3)return;
+  const opts=['Rune of Sundering','Rune of Burning','Rune of Shock'].filter(n=>lock[n]!==own);if(!opts.length)return;const c=ag.choose?ag.choose(g,'Oathkeeper Apprentice Runestriker',opts,{t}):opts[0];lock[c]=own+1;
+  if(c==='Rune of Sundering')g.addFx(t,{k:'wound',v:-1,until:'nextturn',cond:melee});else if(c==='Rune of Burning')g.addFx(t,{k:'hit_against',v:1,until:'turn',cond:melee});else g.addFx(t,{k:'slast',flag:true,until:'turn'});}};
+};

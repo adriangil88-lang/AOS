@@ -82,6 +82,16 @@
      "text": "Effect: While this unit has 10 or more damage points, the Attacks characteristic of its Magmadroth's Maw, Claws and Horns is 4."
     }
    ]
+  },
+  "weapons": {
+   "Vulkyn Flameseekers": {
+    "Kyndledroth's Fangs": {
+     "role": "Kyndledroth"
+    },
+    "Vulkyn Weapons": {
+     "notRole": "Kyndledroth"
+    }
+   }
   }
  },
  "50": {

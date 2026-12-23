@@ -173,7 +173,8 @@
      "w": "3+",
      "r": "1",
      "d": "1",
-     "ab": "-"
+     "ab": "-",
+     "notRole": "Kyndledroth"
     },
     {
      "n": "Kyndledroth's Fangs",
@@ -183,7 +184,8 @@
      "w": "3+",
      "r": "-",
      "d": "2",
-     "ab": "Companion"
+     "ab": "Companion",
+     "role": "Kyndledroth"
     }
    ],
    "abil": [
