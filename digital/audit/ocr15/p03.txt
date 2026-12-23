@@ -1,0 +1,96 @@
+BATTLE TRAITS REGIMENT ABILITIES: Pick 1 of the following regiment abilities.
+
+Ao Passive oO Once Per Turn, Start of Your Turn 0 Passive
+
+THE BLOOD TITHE FAVOURED OF KHORNE BLOOD-WOKEN RUNES
+
+Effect: Each time a unit is destroyed during the battle, Effect: Roll a dice. On a 2+, you receive | blood tithe Effect: Friendly units have WARD (5+) if they have
+
+you receive | blood tithe point. point. used a FIGHT ability in the same phase.
+
+eg Once Per Turn, Any Hero Phase :
+
+HEADS MUST ROLL ENHANCEMENTS: Give your general | of the following enhancements.
+
+Declare: Spend 3 blood tithe points and pick up to 3 {} Your Hero Phase 0 Passive
+
+friendly units. _ RESANGUINATION THE CRIMSON PLATE
+
+Effect: Add | to the Rend characteristic of those units Declare: Pick a visible friendly unit wholly within 16". | | Effect: Your general has WARD (5+).
+
+melee weapons until the start of your next turn, of your general. then make a chanting roll of D6.
+Effect: On a 3+, Heal (D3) that unit.
+
+A Once Per Turn, Any Hero Phase
+
+MURDERLUST $< Any Combat Phase *& Your Hero Phase
+
+Declare: Spend | blood tithe points and pick up to D3 HEADHUNTER UNHOLY FLAMES
+
+friendly units. ; ; Declare: Pick an enemy HERO in combat with your Declare: Pick a visible friendly unit wholly within
+
+Effect: Each of those units can move D6" (roll for each), general. 16" of your general, then make a chanting roll of D6.
+Effect: Your general has STRIKE-FIRST this phase, but | | Effect: On a 4+, add | to the Rend characteristic of
+all attacks made by them this phase must target that that unit’s melee weapons until the start of your next
+enemy HERO. turn.
+
+* GENERAL
+SLAUGHTERPRIEST KEYWORDS [Oe er
+” ,
+
+5 4 MELEE WEAPONS Attacks Hit Wound Rend Damage Ability
+= ‘ / = -
+= 6 \4 P q, Hackblade and Wrath-hammer 4 3+ 3+ 1 2 h
+< Y 4 ~~ I+ = 4 BLOOD BOIL o BLOOD SACRIFICE »® Pe
+= f Declare: Pick a visible enemy Declare: Pick a friendly unit “ 4 an s 4
+
+9) Va aii bae s (oat unit within 16” of this unit to Aiba (oat within this unit’s combat range it es Mh
+
+, be the target, then make a to be the target. a ed
+» CONTROL ¢ Phase chanting roll of D6. Phase Effect: Roll a dice. On a 2+, : iy a
+Le Effect: On a 4+, inflict D3 inflict D3 mortal damage on 3 eK
+mortal damage on the target. the target and you gain | blood <= a
+tithe point. aa 3 =
+3x
+ea. MIGHTYSKULLCRUSHERS POmgy cue
+Ty ,
+ye $< MELEE WEAPONS Attacks Hit Wound Rend Damage Ability
+ss Ng a Bloodglaive 3 3+ 3+ 1 a 1 Charge (+1 Damage)
+< ~ - \4+ < ( Juggernaut’s Brazen Hooves 2 4+ 3+ 1 & : i D3 Companion
+= / a BRASS STAMPEDE . hs
+9) Sa uy = Declare: If this unit charged this phase, as OF
+> y, ‘Yo! ur pick an enemy unit within |" of it to be Flt e m7 “ANY
+, CONTROL / Charss the target, then roll a dice. =. > eS 7
+ee eed oe Effect: On a 2+, inflict | mortal } HON BY en
+Phase damage on the target. et. . - wd)
+° E FH A =
+xf *
+5x | 5x
+MOVE ‘¥ BLOOD WARRIORS KEYWORDS INFANTRY
+y ; , eae :
+
+5 SC MELEE WEAPONS Attacks Hit Wound Rend Damage Ability
+= Ng a Goreaxe and Gorefist 3 4+ 3+ 1 1 _.
+72 See , fia
+ms -f*< a 4 NO RESPITE ioe, _», earmde
+= fo ‘ oe Effect: Each time a model in this unit =T + ie A, py F
+
+| = Passive is slain, you can pick an enemy unit in ee 8H
+> Sta combat with this unit and roll a dice. ee eg = y
+» CONTROL §¢ On a 4+, inflict | mortal damage on ae
+rad that enemy unit. Ta
+cg ~ 10x
+i iC
+W me 4 BLOODREAVERS 4 MAWLO):I = INFANTRY, REINFORCEMENT
+ry : as
+
+5 4 MELEE WEAPONS Attacks Hit Wound Rend Damage Ability
+= ™ 4 ; ‘3
+= \A i Reaver Blades 2 4+ 3+ 1
+=z | \ 6+ 2
+- P é \. mm ts FRENZIED DEVOTION mr
+= f ‘ End of Effect: If this unit is within 8" of your J" i
+
+| J nd o general, you can return D3 slain % @ | Wyss di
+> Ad Nae Attwt ae models to this unit. > =
+. CONTROL ¢ Th

@@ -1,0 +1,86 @@
+BATTLE TRAITS REGIMENT ABILITIES: Pick 1 of the following regiment abilities.
+@ Once Per Battle Round, Start of Battle Round XK Once Per Battle, Your Charge Phase 71 Once Per Battle, Enemy Shooting Phase
+THE OFFICAR’S ORDER FOR SIGMAR, CHARGE! IRONWELD DISCIPLINE
+Declare: Pick a battle tactic card in your hand and place Declare: Use this ability before any CHARGE abilities Declare: Pick your Ironweld Great Cannon to use
+it face-down separately next to your other battle tactic are used this phase. this ability.
+cards. The information on it is still hidden from your Effect: Friendly CAVALRY units that charge this phase Effect: It can use the ‘Shoot’ ability as if it were your
+opponent but make it clear which card is separate. The have STRIKE-FIRST this turn. shooting phase.
+card stays separate until you use the command on it or
+score the battle tactic on it as described below. , -
+Effect: When you use the command on that card, it is ENHANCEMENTS: Give your general | of the following enhancements.
+not discarded but returns to your hand. . our opponent UT Once Per Battle, Start of Any Turn om Pasive
+can check the information on it before it returns to your i creas pero “
+“ha a tack . MS FLASK OF LETHISIAN DARKWATER HEIRLOOM BLADE
+hand. The card goes back to being a normal battle tactic z oo
+card, with the exception that you cannot use the Effect: Heal (D6) your general. Effect: Add | to the Rend characteristic of your
+command on it in the same phase it went back into your generals: Master-forged Lougewors.
+hand. If you did not use the command on the card you
+separated, you can still score the battle tactic on it at the
+end of your turn as normal if you met its conditions. If
+you do so, discard it as normal. If you neither used the Dat
+command nor scored the battle tactic on the card, it aiid als tsec _— : patch ,
+automatically returns to your hand at the end of your BRAZIER OF HOLY FLAME GLIMMERING
+Declare: Pick a friendly Freeguild Steelhelms unit Effect: Each phase, you can re-roll | hit roll, or
+turn. sg : .
+within your general’s combat range. 1 wound roll, or 1 save roll made for your general.
+Designer's Note: This ability essentially lets you use.a Effect: You can return up to D3 slain models to that
+command ‘ for free’, but vou have to choose the command at unit,
+the start of the battle round, so it requires some planning ahead!
+* GENERAL
+move FREEGUILD CAVALIER-MARSHAL POQQUO uenocum
+”
+—10 ™% RANGED WEAPONS Range Attacks Hit Wound Rend Damage Ability
+"k -
+= m Dragoon Pistol 10” 2 3+ 4+ 1 1 Shoot in Combat
+_) > e Sue
+i< 7 \st < 4 MELEE WEAPONS Attacks Hit Wound Rend Damage Ability
+= y ‘ Master-forged Longsword 5 3+ 4+ 1 2 a
+2 Warhorse’s Steel-shod Hooves 2 S+ 3+ - 1 Coni@aren
+| ou
+ee
+CONTROL o DECISIVE COMMANDER Pa
+Declare: Pick a friendly Freeguild - On Your Feet!: If the target unit is not in combat | fam <x
+Your Hero Beemer wholly within 12" of you can return D3 slain models to it. a: —, . iy Nas
+Ph this unit to be the target and roll a dice. - Yield No Quarter!: Add 3 to the target unit's a SS
+ase Ms PEELS ¢
+Effect: On a 2+, pick: control score until the start of your next turn. »
+| 5x | 5x
+~F move § FREEGUILD STEELHELMS KEYWORDS [Rene nee
+wall ” z vas
+; a. sea MELEE WEAPONS Attacks Hit Wound Rend Damage Abilify,
+| = ‘Ss % Freeguild Weapon 2 4+ 4+ - 1 - # ;
+uy 4+ = —_—— bh
+NY “RA Al ect: On a 3+, that objective 1s considered by you to £3
+. < ~ CONSECRATE THE LAND Effect: On a 3+, that ob lered t
+= . Your Declare: If this unit is contesting an _ be consecrated. Friendly units have WARD (6+) while = % _
+Fi ] Movement objective you control that is not they are contesting a consecrated objective. If your oe a)
+Ph contested by any enemy models, opponent gains control of a consecrated objective, it is = a
+CONTROL ase roll a dice. no longer consecrated. P ;
+| 5x
+move FREEGUILD CAVALIERS KEYWORDS GR neces
+pa ” ‘ me
+10 oe MELEE WEAPONS Attacks Hit Wound Rend Damage Ability
+| = Ng Cavalier Weapon 3 4+ 4+ 1 1, Charge (+1 Damage)
+wn 1 p
+= 3 3+ 2 Warhorse’s Steel-shod Hooves 2 St 3+ - 1& Companion
+= , bs DEVASTATING CHARGE Se ‘ nee
+| ; Declare: If this unit charged this phase, pick an enemy adi I OE
+la Viki Gib betsem unit in combat with it to be the target and roll a dice. te
+CONTROL , Ol ow Effect: On a 2+, inflict D3 mortal damage on the target. q
+ae x id ~} q - o
+. ! J a
+, 1x
+MOVE IRONWELD GREAT CANNON KEYWORDS IROZOnURCS
+: ”
+3 Pa) RANGED WEAPONS Range Attacks Hit Wound Rend Damage Ability
+| = a Great Cannon: Cannonball 24” 2 4+ jag 2 D3+2 -
+z= 8 4+ 2 Great Cannon: Grapeshot 12” 5 3+ 3+ 1 2 :
+| = ; i oe MELEE WEAPONS Attacks Hit Wound Rend Damage Ability
+! B 3 Crew’s Tools and Sidearms 2 4+ 4+ - 1 -
+— - Thaw Paend ce
+» CONTROL Ma ~, SHOOT AND SHELL > Ee rf ae 6
+ee Effect: Each time this unit uses a SHOOT ability, choose either the fin a a
+Passive Cannonball or Grapeshot weapon characteristics for all the attacks “s a 4, ‘
+it makes with its Great Cannon. The Cannonball can only be chosen = | a ex ‘}: i ks diate
+. : : +e: | kV) hid >
+if this unit has not used a MOVE ability that turn. a ee i =e &

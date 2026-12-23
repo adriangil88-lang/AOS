@@ -1,0 +1,86 @@
+BATTLE TRAITS REGIMENT ABILITIES: Pick 1 of the following regiment abilities.
+> Once Per Battle, Start of First Battle Round ® Passive wed Passive
+MASTERS OF DESTINY TRANSIENT FORMS ETERNAL CONFLAGRATION
+Effect: Roll 9 dice and put them to one side. These are your Effect: Roll a dice each time a fnendly Kairic Acolytes model Effect: Add | to the Rend characteristic of ranged
+destiny dice. During the battle, instead of rolling the dice for |! is Slain in the combat phase. On a 4+, you can return | slain weapons used by friendly Flamers of Tzeentch units.
+of the rolls from the list below, you can pick one of your model to a friendly Tzaangors unit within 9" of the slain model
+destiny dice and use it as the roll. Once a destiny dice has a ; Z
+been used, it is discarded. ENHANCEMENTS: Give your general | of the following enhancements.
+. © Your Hero Phase re Once Per Battle, Any Combat Phase
+If you want to replace a roll that uses more than one D6, you . 2 panysmsn REPT .
+must use the same number of destiny dice (e.g, you would SHIELD OF FAI E , , DAEMONHEART ——
+need to use 2 destiny dice in place of a 2D6 casting roll). rechanee: Fike easililes intel) ae wally within 18" of your Declare: Pick an enemy unit within 1" of your general.
+Rolls that are replaced count as unmodified rolls and cannot be general, then make a casting roll of 2D6 Effect: Inflict an amount of mortal damage on that
+re-rolled or modified unless noted. Effect: On a6 +, until the start of your next turn, that unit has unit equal to the number of the current battle round,
+WARD (6+). If that unit already has a ward save, add | to ward
+The following rolls can be replaced with destiny dice: rolls for that unit until the start of your next turn instead
+* Casting rolls ; 4 : ;
+«Ran calls Your Here Phase 4 Once Per Battle, Any Combat Phase
++ Charge rolls GLIMPSE THE FUTURE TIMESLIP PENDANT
+* Hit rolls Declare: If you have fewer than 6 destiny dice, make Declare: Pick an enemy unit within 9" of your general.
+* Wound rolls a casting roll of 2D6. Effect: That unit has STRIKE-LAST this phase.
+* Save rolls - you must still modify the roll by the Effect: On a 7+, you can roll a dice and add it to your
+Rend characteristic of the attacking weapon. dastiny dice : .
+* GENERAL
+is Nene
+| a | ON DISC OF TZEENTCH KEYWORDS HERO, WIZARD, CAVALRY, FLY
+‘\ ] 4 7 71 RANGED WEAPONS Range Attacks Hit Wound Rend Damage Ability
+te f . 5)
+= y Tzeentchian Runestaff 18’ 1 3+ 4+ - D3 -
+imal
+< 6 4+ —< 4 MELEE WEAPONS Attacks Hit Wound Rend Damage Ability
+a | Warpsteel Sword 3 3+ 4+ - Ds a? OS Cr
+2 Disc’s Teeth and Horns 2 4+ 3+ 1 D3 aa >.< ompanion
+———————————————————— £.. woe
+CONTROL BOLT OF CHANGE Sf _
+= > Declare: Pick a visible enemy unit within 18" of this unit to be the target, ae |
+Your Hero then make a casting roll of 2D6. = el 43 Py
+Effect: On a 6+, intlict D3 mortal damage on the target. If any models are , = is a < \ :
+Phase slain by this ability, you can pick a friendly Tzaangors unit wholly within “@& ond Se ~ WAS
+18" of this unit and return | slain model to that Tzaangors unit. Se 7 Xe I} y\
+| , 10x
+— MOVE KAIRIC ACOLYTES KEYWORDS INFANTRY, REINFORCEMENTS
+” : : = - =
+¢ mS) ; Y4 RANGED WEAPONS Range Attacks Hit Wound Rend Damage Ability
+= .. Sorcerous Bolts 18” 1 4+ 3+ - 1 -
+< l me < 4 MELEE WEAPONS Attacks Hit Wound Rend Damage As Ability
++ . Cursed Blade 2 4+ 4+ - 1 ay, -
+‘ | % GESTALT SORCERY A:
+. . Declare: Make a casting roll of 2D6 Se -
+ur Shooting - . “aa
+CONTROL Yo states ms Effect: On a 6+, add | to the Rend characteristic of this y i.
+- ase unit’s Sorcerous Bolts this phase 4 4
+WARD @r - ¥
+sig ‘a SCREAMERS OF TZEENTCH [EQ BEAST, FLY
+” qaeraan a as oe
+Sa) oa a 5 MELEE WEAPONS Attacks Hit Wound Rend Damage __ Ability
+= 3 Lamprey Bite 3 4+ oF 1 1 -
+= 3 5+ 2 4 SLASHING FINS
+— id Declare: Pick an enemy unit that any models in this unit er?
+= Your pe ena ae 7 ns gh
+/ ‘ passed across this phase to be the target, then roll a dice for Madea
+1 Movement each model in this unit that did so. tay
+CONTROL Phase Effect: For each 4+, inflict 1 mortal damage on the target. | ’
+5x | 5x
+i TZAANGORS KEYWORDS INFANTRY
+” oI a Sr y ; ope
+Ry lies | 4 MELEE WEAPONS Attacks Hit Wound Rend Damage Ability
+= 3 Savage Blade and Vicious Beak 2 4+ 3+ - | -
+a 5+ 2 % LONG-PLANNED STRIKE yi r
+= “id Passive Effect: While this unit is wholly within enemy a.
+f 1 ‘ fica territory, its melee weapons have Crit (2 Hits). 3 me.
+S
+CONTROL (4 : L
+WARD 3x
+MOVE ‘ca FLAMERS OF TZEENTCH KEYWORDS INFANTRY, FLY
+” .
+9 Pa) RANGED WEAPONS Range Attacks Hit Wound Rend Damage Ability
+ne 7. r ” - _
+: o | Wyrdflame 12 3 3+ 4+ D3
+< 2 + < | yd MELEE WEAPONS Attacks Hit Wound Rend Damage Ability
+bal on
+= Flaming Maws 3 3t 4+ - 1 : .
+1 « CAPRICIOUS WYRDFLAME eer
+= Effect: Add 1 to hit rolls for attacks made by
+CONTROL Passive : ec Caan om ro - seb acks ma e Dy 4
+this unit if the target unit has 5 or more models. bs '

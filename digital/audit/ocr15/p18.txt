@@ -1,0 +1,78 @@
+BATTLE TRAITS REGIMENT ABILITIES: Pick | of the following regiment abilities.
+TIDES OF DEATH 4 Passive @ Once Per Turn (Army), End of Any Turn
+In each battle round, all friendly units have the Tides WAY OF THE CRESTING WAVE ETHERSEA PREDATORS
+of Death passive ability that corresponds to the current Effect: Add | to the Rend characteristic of melee Effect: Pick a friendly CAVALRY unit that used a
+battle round number, as shown in the table below, weapons used by friendly Namarti Thralls units that FIGHT ability this turn. Heal (D3) that unit.
+charged in the same turn.
+WwW LOW TIDE
+1 Effect: Subtract 1 from hit rolls for shooting ENHANCEMENTS: Give your general | of the following enhancements.
+attacks that target this unit. =,
+E/FLOOD TIDE ae eel —_ I aasive
+Effect: This unitcan usea RUNabiiy and || [ARCH-RITUALIST = STEELSHELLARMOUR
+still use SHOOT and/or CHARGE abilities later ieee se A 1” rol s for your general’s ‘Ritual of the Effect: ae . mo ifiers a save rolls for your
+orkhe tae Creeping Mist’ ability. general (positive and negative).
+3 hé HIGH TIDE
+Effect: This unit has STRIKE-FIRST. U Once Per Battle, Any Combat Phase © Your Hero Phase
+EJ EBB TIDE © 7 MIND FLARE DELICIOUS MORSELS
+4 Effect: This unit can use a RETREAT ability Declare: Pick an enemy unit in combat with your Effect: Heal (1) each friendly CAVALRY unit within
+and sll use SHOOT and/or CHARGE abilities general. your general’s combat range.
+later in the turn. Effect: Until the end of the phase, attacks made by
+that unit only score hits on unmodified hit rolls of 6.
+* GENERAL
+' move ™ ISHARANN SOULSCRYER KEYWORDS Hes INDIES
+”
+\ 6 ; Pa) RANGED WEAPONS Range Attacks Hit Wound Rend Damage Y Ability
+ie \g ¥ Scryfish Shoal 10” 8 5+ 5+ : 1 geeeinjort in Combat,
+_ y 2
+<5 v. \St < 4 MELEE WEAPONS Attacks Hit Wound Rend Damaggs §
+= 3 Abyssal Touch 3 3+ 4+ - D3 e -
+2 y 0 RITUAL OF THE CREEPING MIST REPU
+CONTROL ¢ Declare: Pick a visible friendly unit wholly within 12" --* an
+———EEE Your Hero Biaraunsoeane target, then roll a dice. a ay ||
+Ph Effect: On a 3+, until the start of your next turn, ut s Waar
+ase ' catmaptianatbalh : =e
+subtract | from wound rolls for attacks that target that unit. Ans wA
+3x
+= AKHELIAN MORRSARR GUARD pay vm
+”
+; 1 4 & MELEE WEAPONS Attacks Hit Wound Rend Damage Ability
+" y
+= Ng * Voltspear 2 3+ 4+ 1 1 Charge (+1 Damage)
+| VA a = Fangmora’s Fangs and Lashing Tail 3 4+ 3+ 1 D3 Companion
+bal nm - yd
+(a, , ef BIOVOLTAIC BLAST ve
+l Once Per Declare: If this unit charged this phase, pick an enemy unit within |" ae AK é. _ !
+» yy Rattle of it to be the target, then roll a number of dice equal to the number of &» 4 na }
+CONTROL § eh Be models in this unit A. hell, des ie ie
+<mae) be eet Effect: For each 4-5, inflict | mortal damage on the target. For each 6+, are > 4
+Phase inflict D3 mortal damage on the target. Add | to each roll if there are more 427 " raga
+models in the target unit than this unit. —_
+Ix
+em 6 AKHELIAN ALLOPEX ——
+” :
+| 2 ia! RANGED WEAPONS Range Attacks Hit Wound Rend Damage Ability
+E \g w Razorshell Harpoon Launcher —18” 2 3+ 2+ 1 3 Anti- MONSTER (+1 Rend)
+= 7 . ~ S¥ : ; =
+< 8 / <a < 4 MELEE WEAPONS Attacks Hit Wound Rend Damage Ability
+= ° \ Barbed Hooks and Blades + 3+ 4+ 1 1 -
+2 Allopex’s Ferocious Bite 3 4+ 2+ 2 2 ggampanion ‘A
+oN CONTROL i 4 BLOODTHIRSTY PREDATORS | S Be ~
+ss ‘ Effect: Add | to the Attacks characteristic of this — ec a /
+Passive unit’s Allopex’s Ferocious Bite if it is within 6" of any c v4 \ ¥
+damaged enemy units or if it is within 6" of any enemy én ’. Yi é
+units that have had any models slain in the same turn. PY ‘ de i
+~Y es - Ey pat v ,
+os ‘ Ante }. ————# Se” 4g
+™ Sx | 5x —
+a MOVE NAMARTI THRALLS GQ A\LO):aDy | INFANTRY, REINFORCEMENTS
+” -
+. 6 od MELEE WEAPONS Attacks Hit Wound Rend Damage Ability
+= Nf . Lanmari 2 3+ 4+ 1 1 Anti-INFANTRYQ+1 Rend)
+< | 5+ 2 7 | 7
+S fa a 4 SWEEPING BLOWS Ye
+= / ‘ z Effect: Add | to the Damage y
+| Passive characteristic of this unit’s wy,
+y Lanmari for attacks that target » st 0
+CONTROL an enemy MONSTER. ce
+LEONRO LY) LON
+=. ES

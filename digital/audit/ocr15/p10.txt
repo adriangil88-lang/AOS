@@ -1,0 +1,77 @@
+BATTLE TRAITS REGIMENT ABILITIES: Pick 1 of the following regiment abilities.
+SC Passive A Passive @ Passive
+NOBLE DEEDS CRUSADING ARMY DEFENDERS OF THE REALM
+Effect: Each time a friendly HERO uses a FIGHT Effect: Add | to run rolls and charge rolls for friendly Effect: Add | to save rolls for friendly units that are
+ability, after its attacks have been resolved, give that units. contesting an objective you control.
+HERO a number of noble deeds points equal to the
+number of damage points allocated by that ability. Each
+HERO can have a maximum of 6 noble deeds points
+t any time. ; ‘
+an en ENHANCEMENTS: Give your general | of the following enhancements.
+XK Passive . 0 Passive © Once Per Battle, Your Hero Phase
+FEEDING FRENZY a ULGUAN CLOAK BLOOD-RIVER CHALICE
+Effect: Add 1 to the Attacks characteristic of melee Effect: Your general is not visible to enemy models Effect: Heal (2D3) your general.
+weapons used by friendly units while they are wholly that are more than 12” away from them.
+within 12" of any friendly HEROES that have 6 noble ;
+deeds points.
+Ao Your Hero Phase Your Hero Phase
+pat Betinieeinndobnate ROUSING ORATION CRIMSON VICTUALS
+SUMMON LOYAL SUBJECTS Effect: Roll a dice for each friendly unit wholly within Declare: Pick a visible enemy unit within 18" of your
+Declare: Pick “ friendly HERO with any noble deeds 12” of your general. Do not roll a dice for your general. | | general to be the target, then make a casting roll of 2D6.
+pomes Ln this ability. ; For each 5+, give | noble deeds point to your general, | | Effect: On a 6+, inflict D3 mortal damage on the target.
+Effect: Spend any. number of that HERO’s noble Then, if your Cryptguard unit is within 6" of the target,
+deeds points as follows: . you can return | slain model to your Cryptguard unit
+* Spend | point to return | model to a friendly for each damage point allocated by this ability.
+Cryptguard unit within 9", 7 : :
+* Spend 2 points to return | model to a friendly
+Morbheg Knights unit within 9",
+Wave =X GENERAL
+MOVE ae .
+6 & MELEE WEAPONS Attacks Hit Wound Rend Damage Ability
+= XZ wn Gory Talons and Fangs 5 3+ 3+ 1 2 Ax. -
+z< 6 5+ = 1
+< in < , SSS
+= Y + m o DERANGED TRANSFORMATION 5 rd =
+if +. Declare: Pick a visible friendly unit wholly within 18" of this unit to be the target, th po eee
+2 Your Hero Bien casting roll of 2D6. —_ —,
+>_ y Phase Effect: On a 6+, until the start of your next turn, add 2" to the target’s Move ny 4 ;
+\ CONTROL , characteristic and add | to wound rolls for its attacks. \
+a y\ % Ap
+S WARD 10x
+ay CRYPTGUARD KEYWORDS ISN
+‘ ”
+6 & MELEE WEAPONS Attacks Hit Wound Rend Damage { Ability
+S \4 P Cursed Weapon 3 4+ 4+ 1\ 1 a -
+eI 6+ 2 as
+< f ~~ _ 'y, ROYAL BODYGUARD ‘ CF —
+= 4 \ : Effect: Add 1 to ward rolls for \, he a y
+1 Passive friendly HEROES that are wholly “*? “VY ¢
+~S él within this unit’s combat range. —
+\ CONTROL MR ow
+WARD 3x
+See ~ MORBHEG KNIGHTS KEYWORDS [aU
+‘ ”
+I 2 & MELEE WEAPONS Attacks Hit Wound Rend Damage Ability
+= NXg zs Grisly Lance 2 3+ 4+ 1 1 Charge (+1 Damage)
+< 4 A <a < Nightshrieker’s Claws and Teeth 3 4+ 3+ 1 2. Me _gq¢lom anion
+y Bays) WF
+. . = PREDATOR’S POUNCE ds
+] : Effect: This unit can use CHARGE abilities even if ~~ | ieee \
+>_ y Passive it used a RETREAT ability in the same turn. In addition, ; a4 fi \
+, CONTROL { no mortal damage is inflicted on this unit when it uses pel ae Ne 4
+RETREAT abilities. Ea \ — yea
+p ~ = i on
+WARD Ix
+MOVE ‘ae VARGHULF COURTIER KEYWORDS
+”
+10 4 MELEE WEAPONS Attacks Hit Wound Rend Damage Ability
+obs . , re aws 7
+= NZ Y, Immense Claws fs 4+ 3+ 1 2
+= 8 2 \ t+ < Dagger-like Fangs 1 3+ 2+ 2.3 -
+a. 5 . 0 VICTORY FEAST ty GAG eh
++ Effect: If any models were slain by this unit | j 1 Qeibesd 5
+>_ CONTROL yy End of this turn, Heal (D6) this unit, and this unit can \s > a ' ;
+} Any Turn immediately use the ‘Retreat’ ability without .% mF a x
+any mortal damage being inflicted on it. Cm > 7
+dh ue sg
+ee Ce pli .

@@ -1,0 +1,81 @@
+BATTLE TRAITS REGIMENT ABILITIES: Pick 1 of the following regiment abilities.
++ Once Per Turn (Army), Your Hero Phase A Once Per Battle, Deployment Phase A Once Per Turn, Your Shooting Phase
+HARNESS DAEMONIC POWER GRINDING ADVANCE SUPPRESSIVE BOMBARDMENT
+Effect: You must use this ability at the start of each of Declare: Pick up to 2 friendly Infernal Declare: Pick an enemy INFANTRY unit that had any damage
+your hero phases. Remove all daemonic power points Cohort units to be the targets. points allocated to it this turn as a result of shooting attacks made
+from each friendly unit. Then, gain a number DPP Effect: Each target can immediately move by a friendly Tormentor Bombard to be the target.
+equal to the current battle round number. up to 3" but cannot use CHARGE abilities in Effect: Until the start of your next turn, subtract | from the
+Then, allocate your DPP to friendly units. Each unit the first battle round. number of dice rolled when making charge rolls for the target, to
+can have a maximum of 3 DPP. Then, all unallocated a minimum of |.
+DPP are lost. ; .
+ENHANCEMENTS: Give your general | of the following enhancements.
+Designer’s Note: Your units have abilities that become © Once Per Battle, Any Hero Phase 71 Once Per Battle, Your Shooting Phase
+more powerful depending on how many daemonic SCROLL OF PETRIFICATION CHALICE OF DARKNESS
+Powe POW they have. We recommend using coloured Effect: For the rest of the turn, your general has Declare: Pick a visible enemy unit within 12" of your
+dice to track the number of points each unit has. WARD (2+) but cannot use abilities or be picked to be general to be the target.
+; ; ; the target of friendly abilities. Effect: Inflict D3 mortal damage on the target.
+DPP stands for Daemonic Power Points.
+UO Passive % Once Per Battle, Any Combat Phase
+TALISMAN OF OBSIDIAN AMULET OF BURNING HATE
+Effect: Ignore the first damage point allocated to Effect: For the rest of the turn, your general's attacks
+your general in each phase. score critical hits on unmodified hit rolls of 5+.
+* GENERAL
+MOVE WAR DESPOT KEYWORDS [io
+]
+. 4 && MELEE WEAPONS Attacks Hit Wound Rend Damage, Ability
+| = f x Daemonflame Glaive 5 3+ 3+ 1 2 (| Crit (Mortal)
+bs = & BLACK-HEARTED CONQUEROR Coote fees
+= ‘ 2 Effect: Add 3 to the control scores of friendly units while is US
+9 Passive they are wholly within 6” of this unit. Add 3" to the range } Oe oy
+of this ability for each DPP this unit has. L Ey ne
+=" Wie
+CONTROL Shao
+| Bs ws
+1x
+MOVE DOMINATOR ENGINE —e —
+6” , WITH IMMOLATION CANNONS =
+| - ‘ 4 Ma) RANGED WEAPONS Range Attacks Hit Wound Rend Damage Ability
+= l 0 Ng >. S Immolation Cannons 8” 5 2+ 4+ 1 D3 Shoot in Combat
+= e3 \ m Se MELEE WEAPONS Attacks Hit Wound Rend Damages Ability
+: 7 ; Horns and Pummelling Strikes 3 4+ Jt 1 oe LD % -
+- J 6. “ome on? Fe
+res DAEMONIC STRENGTH Ae Sab a8 Bo
+CONTROL ¥ Effect: For each DPP this unit has: 3 Se: | atom 2
+RIA ASME © Add 1" to its Move characteristic. b | A. Uh) yo.
+* Add | to the Attacks characteristic of its weapons. aren y ‘eS
+DREN Sa
+1x
+| MOVE
+‘ TORMENTOR BOMBARD =o pagar ee
+| = ‘ A 1 RANGED WEAPONS Range Attacks Hit Wound Rend Damage Ability
+~ . x ; ’ Anti-CAVALRY (+1 Rend
+| = 8 2: 2 Torrent of Ruinous Energy 30” 4 3+ 3+ 1 D3 AMLINFANTRY (+1 Rene)
+. = ~~ m K MELEE WEAPONS Attacks Hit Wound Rend Damage Ability; ss
+. ) Artillerist Weapons 3 4+ 4+ - 1 - fe
+yy = CALCULATED TRAJECTORY RUINOUS BOMBARDMENT fs
+CONTROL fF f Effect: Add | to hit rolls for this ® Declare: If this unit used a SHOOT ability fi €.
+ss Passive unit's shooting attacks that target an Once Per this turn and all of its attacks targeted the ie Y : a
+rs enemy unit with 5 or more models T ' Ar same enemy unit, that enemy unit is the ° FZ <i
+that is more than 12" from this unit sc iS rmy), target. Then, you can pick a number of k ie py ¢ im eae
+Your enemy units within 6" of the target equal Mi = to > \Se
+Shooting to the number of DPP this unit hastobe = ae Hf i \¥ ; ‘a =
+Phase additional targets. er s ro
+Effect: Roll a dice for each target. On a 3+, fi ne Who <-> ie —
+subtract 3 from the target's control score for Free
+the rest of the tum a a
+7 Sx* | 5x
+V aoe rT Eee KEYWORDS [SESS No
+x WITH HASHUTITE SPEARS yess SainEES ee
+| \ 4 4 MELEE WEAPONS Attacks Hit Wound Rend Damage Ability
+= : v Hashutite Spear 2 3+ 4+ . 1 Anti-clarge (+1 Rend)
+_ |
+< I Sor = = STRIKE THE GONGS ry} DAEMONIC RESILIENCE 5
+a , : O P Effect: This unit’s Gong , Effect: Apply the effect below that corresponds e
+, | | a4 ea Carrier (if any) is a token. Passive with the number of DPP this unit has: ;
+/, f ‘ 4 Battle, You can remove its Gong * 1 DPP Effect: This unit has WARD (6+). Ye
+CONTROL ©) \ Any isfauim Carrier from the battlefield * 2 DPP Effect: This unit has WARD (5+). ime a
+; agp. es Phase and return D3 slain models * 3 DPP Effect: This unit has WARD (5+) and ; iF
+4 to this unit. you ignore the first damage point allocated to j “s ~
+- . a4: Piety % .
+ae NS “Only 1 model in this unit has this unit in each phase. i Se? ’
+the Gong Carrier token. ——

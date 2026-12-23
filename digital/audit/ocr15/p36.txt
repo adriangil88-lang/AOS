@@ -1,0 +1,78 @@
+BATTLE TRAITS REGIMENT ABILITIES: Pick 1 of the following regiment abilities.
+$e Once Per Battle, Deployment Phase Y4 Once Per Battle, Your Shooting Phase A Passive
+THE LURKING VERMINTIDE WARPSTONE-LACED BULLETS TOO QUICK TO HIT-HIT
+Declare: Pick a friendly unit that has not been Declare: Pick a ranged weapon a friendly unit is Effect: No mortal damage is inflicted on
+deployed to be the target. armed with. friendly units when they use RETREAT abilities.
+Effect: The target unit is set up in reserve in the Effect: That weapon has Crit (Mortal) this phase.
+tunnels below. Units in the tunnels below that have ' ;
+not used the ‘Gnawhole Ambush’ ability by the end of ENHANCE MENTS: Give your general l of the following enhancements.
+the third battle round are destroyed. $K Reaction: You declared ‘Call for Reinforcements’ ability J 74 Passive
+KEYWORDS LEAD THE SEETHING HORDE SKRYRE CONNECTIONS
+FA Your Movement Phase Eat a ee for Seeger — AG bed eens ee has an Attacks
+GNAWHOLE AMBUSH seiiin 14" CEILS acitand a ~n nwiee up wholly characteristic of 26 instead of D6,
+Declare: Pick a friendly unit that is in the tunnels : : : = :
+below to use this ability. % Passive CU} Passive
+Effect: Set up that unit wholly within 6” of a corner of WARPSTONE CHARM CLOAK OF STITCHED VICTORIES
+the battlefield and more than 9” from all enemy units. Effect: Substract 1 from save rolls for enemy units in Effect: Your general has WARD (5+).
+KEYWORDS CORE combat with your general.
+ay * GENERAL
+BONE ue CLAWLORD
+KEYWORDS I oe
+' Q” ON GNAW-BEAST = ORDS
+= 4 Yr RANGED WEAPONS Range Attacks Hit Wound Rend Damage Ability
+—_ 2) ath ee ” Crit (Auto-wound)
+> 7 4 ree Ratling Pistol 10 D6 3+ on 1 1 eerie Cramer
+e ~ m 30 4 MELEE WEAPONS Attacks Hit Wound Rend Dainage if Ability
+¢
+| . 9) Warpforged Halberd 5 3+ 4+ 1 2 Neca -
+> lé Gnaw-beast’s Chisel Fangs 4 4+ 3+ 1 D3 \® Companion
+CONTROL lle ae
+f SS CORNERED RAT eS a
+° Effect: While this unit is damaged, add 3 to the attacks y. Del NY
+Passive characteristic of its Warpforged Halberd. . a i a.
+F Mmove | =
+6” . GREY SEER KEYWORDS HERO, WIZARD, INFANTRY
+y . =
+= \ A 4 MELEE WEAPONS Attacks Hit Wound Rend Damage Ability
+,5 ie = Warpstone Staff 3 4+ 4+ 1 D3 -
+= 5 tg oF z “,
+= | ee WILL OF THE HORNED RAT y WITHER Y
+. a ® Declare: Pick a friendly unit wholly Declare: Pick a visible enemy unit ;
+>» y Your Hero within 13” of this unit to be the target, Your Hero wholly within 13” of this unit to be BY _
+CONTROL then roll a dice. the target, then male a casting roll of ry
+| Se ee Phase Effect: On a 3+, add the roll to the Phase 2D6. .¥
+target’s control score until the start of Effect: On a 6+, inflict D3 mortal
+your next turn. damage on the target.
+' MOVE -
+pm WARLOCK ENGINEER KEYWORDS [ELON SS a
+= . A a RANGED WEAPONS Range Attacks Hit Wound Rend Damage Ability
+= 5 Ng 54 S Warplock Musket 24” 2 3+ 3+ 2 D3 ~— Crit (Auto-wound)
+a” Vs \ m *K MELEE WEAPONS Attacks Hit Wound Rend Damage Ability
+| F 2 ; Warpforged Dagger 3 4+ 4+ - 2 - 4
+> yy 42 MORE-MORE WARP ENERGY!
+CONTROL ¢ *Reaction: You declared a SHOOT ability for this unit and it has not used a MOVE ability this turn.
+es ~ > A 2 Pale ns °
+resi hae Effect: Roll a dice. Ona 2+, set the Damage characteristic of its Warplock Musket to 3 this phase.
+On a 1, iniflict D3 mortal damage on this unit.
+Pe 10x | 10x
+VA CLANRATS KEYWORDS SERGE Ne
+. ae y 4 MELEE WEAPONS Attacks Hit Wound Rend Damage Ability
+a A Rusty Blade 2 4+ 5+ - 1 -
+= | \ot < .
+se | % - SEETHING SWARM PAs
+- 1 End of Any Turn Effect: You can return D3 ~ ~——
+> la slain models to this unit. ’
+CONTROL ¥ a
+EEE
+MOVE sr
+Fi AT OGORS KEYWORDS [E7000
+)y = =
+7 \ A Pa RANGED WEAPONS Range Attacks Hit Wound Rend Damage Ability
+3 4 Ng 54 es Warpfire Gun 10” 2D6 2+ 4+ 2 1 Shoot in Combat
+- ee ~~ m yond MELEE WEAPONS Attacks Hit Wound Rend Damage Ability, &
+| ¢ | Claws, Blades and Fangs 5 4+ 3+ 1 2 - Sen
+This unit has: : ; : IRV a a
+* 2 Rat Ogors armed with Claws, o UNLEASHED WARP-FURY *. J ee
+’ CONTROL Blades and Fangs. PU eGvrigwircos Effect: Inflict D3 mortal damage on this unit. Then, add 1 to | “a
++ I Rat Ogor armed with Warpfire Gun elem wom stim the Attacks characteristic of its melee weapons this phase. ST
+and Claws, Blades and Fangs. .

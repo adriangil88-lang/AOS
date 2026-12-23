@@ -1,0 +1,87 @@
+BATTLE TRAITS REGIMENT ABILITIES: Pick | of the following regiment abilities.
+<4} Once Per Battle Round, Start of Battle Round Fe Passive OU Passive
+FACETS OF WAR ARCANE PROWESS HEIGHTENED REFLEXES
+Effect: You must use this ability at the start of the battle round Effect: Add | to casting rolls for your general. Effect: Add | to save rolls for friendly units that use a
+Pick | FACET OF WAR ability. That FACET OF WAR ability can FIGHT ability immediately after another friendly unit
+be used this battle round but the other two cannot because of the ‘Lightning Reactions’ ability, until the
+0 Once Per Phase (Army), Reaction: Opponent declared an end of the phase.
+ATTACK ability
+SHINING COMPANY e Mins ,
+} oO J oO
+ine Aaa | rmamelee neuer anxwanaraed ENHANCEMENTS: Give your general | of the following enhancements.
+that has not made a pile-in move this turn. } Your Hero Phase © Your Hero Phase
+rae Suuirack 1 from hit rolls is es acs that at that OVERWHELMING HEAT PROTECTION OF HYSH
+tee <a Declare: Pick a visible enemy unit within 24" of your Declare: Pick a visible friendly unit wholly within 12"
+o Once Per Turn (Army), Your Hero Phase general, then make a casting roll of 2D6. of your general to be the target, then make a casting roll
+POWER OF HYSH Effect: On a 7+, halve the Move characteristic of that of 2D6.
+Declare: Pick a friendly unit. unit until the start of your next turn and roll a dice. If Effect: On a 7+, the target has WARD (5+) until the
+Effect: Roll a dice. On a 2+, until the start of your next tum, the roll equals or exceeds that unit’s Save characteristic, | | start of your next turn.
+attacks made by that unit score critical hits on unmodified hit inflict D3 mortal damage on it.
+rolls of 5+ Maa) FACET OF WAR
+4 Passive A Your Movement Phase A Your Hero Phase
+y 's ; N La S - q ‘Ss
+LIGHTNING REACTIONS _ jn hs 2 " ” SEED OF HY SH 323 isan saitg
+RR sare gr, SNE NR eat oe pe Sects is ; Effect: Remove your general from the battlefield and Declare: Pick a visible friendly unit wholly within
+Effect: When players are alternating picking units to use a iy. © i Be ’ ; ’ ie
+FIGHT ability, when it is your turn to pick a unit, you can pick set them up again anywhere on the battlefield more 18" of your general, then make a casting roll of 2D6.
+2 units instead of 1. Resolve the second FIGHT ability than 6" from all enemy units. Effect: On a 5+, double the Move characteristic of
+immediately after the first KEYWORDS CORE that unit until the start of your next turn.
+* GENERAL
+MOVE SCINARI CATHALLAR | KEYWORDS [eae ea
+ay : ———- a
+| 6 4 MELEE WEAPONS Attacks Hit Wound Rend Damage CO
+= \ A mates S fa .
+= 7 Despairing Touch 3 3+ 4+ Df. oe
+ol a) 6 > a So ad
+= a ; - sO ae
+= mm & DARKNESS OF THE SOUL
+f 7 Declare: Pick an enemy unit within 12" of this unit to be ne ee
+2 Your Hero Et target, then roll a dice. Se Ss -
+| / Effect: On a 3+, subtract D6 from the control score of the + %
+’ CONTROL Phase target unit this turn, %
+5x
+MOVE VANARI BLADELORDS KEYWORDS INFANTRY
+Lt ,
+6 & MELEE WEAPONS Attacks Hit Wound Rend Damage Ability
+| i : - Sunmetal Greatblade: Perfect Strike 1 —— See below — 7
+| =i. ae > Sunmetal Greatblade: Flurry of Blows 3 3+ 4+ 1 Lanne nN eta) peng)
+-— ‘ Wy
+rel 4 4 SWORDMASTERS a:
+| Nets Effect: Each time this unit uses a FIGHT ability, you must pick either the r: : <
+Passive Perfect Strike or Flurry of Blows weapon characteristics for all the attacks ue »
+CONTROL it makes with its Sunmetal Greatblade. In addition: Do not use the attack —! _ —— RC
+sequence for an attack made with Perfect Strike. Instead, roll a dice. . OWN <=
+On a 2+, inflict | mortal damage on the target unit. oF 2
+U GUARDIANS _< ——
+Passive Effect: While your general is wholly within this unit’s combat range, “I
+both this unit and your general have WARD (5+). »
+r™ 5x | 5x
+. A MOVE VANARI AURALAN SENTINELS KEYWORDS INFANTRY, REINFORCEMENTS
+”
+| 6 % RANGED WEAPONS Range Attacks Hit Wound Rend Damage Ability
+‘ ya :
+| s be x Auralan Bow 18” 2 ot 4+ 1 1 Crit (Auto-wound)
+_ a as 2 ; 28 os
+. < l vA ica < *& MELEE WEAPONS Attacks Hit Wound Rend Damage * Abisty
+= fA . Vanari Dagger 1 3+ 4+ - 1 2 -As
+/ ~~ 4 ‘ a
+I y J LOFTED SHOTS ae a
+CONTROL , Your Effect: Until the end of the phase, add 6” to the Range eo.
+a Shooting characteristic of this unit's Auralan Bows but Jia NG ..
+Phase subtract | from hit rolls for this unit’s shooting attacks. > | 2a
+. 7 os . ~
+- - \ mS +
+ES 10x
+4 MOVE VANARI AURALAN WARDENS GDM AULO)DSE | INFANTRY, REINFORCEMENTS
+. y
+6 ed MELEE WEAPONS Attacks Hit Wound Rend g@amage = Ability
+= ( uy, >. D: we * Crit (Mortal)
+| = Y Warden’s Pike 2 3+ 4+ 1 ae Auti-charge (+1 Rend)
+i< ] 4+ = 4 MOONFIRE FLASK uf |
+= . Once Per Declare: Pick an enemy unit in combat with “a /
+; | Battl this unit and that charged this turn to be the CO py
+. target,then roll a dice. 4G a ihe
+CONTROL BUNBGUUUEUEE Effect: On a 2+, inflict D3 mortal damage i] y x
+Phase on the target. ay a ~
+4 \\
+~~ -

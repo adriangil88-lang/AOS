@@ -1,0 +1,77 @@
+BATTLE TRAITS REGIMENT ABILITIES: Pick | of the following regiment abilities.
+> Once Per Phase (Army) .° Once Per Turn (Army), Reaction: You declared the Oo Passive
+RELENTLESS DISCIPLINE ee ee IMMACULATE GENERALSHIP
+Declare: Pick a friendly unit to be the target. PEERLESS COHESION Effect: Add | to discipline rolls you make.
+Effect: Make a discipline roll of D6. Add | to the roll Effect: You can use the ‘Relentless Discipline’ ability
+if the target is wholly within 12" of your general. for a second time this phase but you must pick a
+On a 4+, pick | of the effects below: different target to the one you picked the first time.
+* Your Movement Phase: Add 2" to the target’s Move . .
+Ghinmncteristlo for the restaf the pliase, ENHANCEMENTS: Give your general | of the following enhancements.
+* Your Charge Phase: Add | to charge rolls for the K Your Hero Phase © Your Hero Phase
+target for the rest of the phase. SHARD STORM MEND CONSTRUCTS
+* Any Combat Phase: Add | to wound rolls for combat Declare: Pick a visible enemy unit within 12" of your Declare: Pick a visible friendly unit wholly within
+attacks made by the target for the rest of the phase. general to be the target, then make a casting roll of 2D6. | | 12" of your general to be the target, then make a
+* Any c ombat Phase: The target has WARD (5+) for the Effect: On a 7+, roll a number of dice equal to the casting roll of 2D6,
+rest of the phase. number of models in the target unit. For each 5+, inflict | | Effect: On a 6+, Heal (D3) the target.
+1 mortal damage on the target.
+HER ALDS OF NAGASH
+Your unit of Morghast Archai is not set up during the
+deployment phase. Instead, from the second battle round O Passive @ Once Per Battle, End of Your Turn
+onwards, it can use the following ability: LODE OF SATURATION HELM OF TYRANNY
+4 Once Per Turn (Army), Your Movement Phase Effect: Subtract | from the Rend characteristic of Declar e Pick an enemy unit W ithin 12" of your general
+DREAD DESCENT melee weapons used for combat attacks that target this to be the target and roll a dice.
+; ; hi oo, citar on thi BanIeRels general. Effect: On a 3+, subtract 3 from the control score of
+Effect: Set up t us Unit anyw lere on the battletie the target for the rest of the turn.
+more than 6" from all enemy units.
+WARD * GENERAL
+7
+MOVE 6+ MORTISAN OSSIFECTOR KEYWORDS HERO, WIZARD, INFANTRY
+” =
+‘ 5 «K MELEE WEAPONS Attacks Hit Wound Rend Damage y” <\ Ability
+| = Ng x Ossified Talons 3 4+ 4+ . 2 Lote -
+25 4+ 2 Sav
+mr * yf \ ~ 4 REFINED CREATIONS *, Sei
+= f ‘ Declare: Pick a visible friendly unit wholly within 12" of Ves
+24 bi) iba slate this unit to be the target, then make a casting roll of 2D6. “io
+y Phase Effect: On a 5+, the target’s melee weapons have Ris SG,
+CONTROL ; Crit (2 Hits) until the start of your next turn. 3
+WARD 3x
+MOVE ‘ae IMMORTIS GUARD |KEYWORDS INFANTRY |
+”
+; 5 oe MELEE WEAPONS Attacks Hit Wound Rend Damage~ >; Ability
+= fo ; B sf =
+| E 4 Ng “ Dread Halberd 3 3+ 3+ 1 2 VK gs
+®
+a yf \ + 7 ry} SOULBOUND PROTECTORS a mats Z
+= A ‘ : Effect: Your general has WARD (5+) while they are within —_ . ~
+| Passive this unit’s combat range. } *
+>» CONTROL :
+. j A
+WARD “Ge
+MOVE faa NECROPOLIS STALKERS KEYWORDS
+”
+\ 6 4 && MELEE WEAPONS Attacks Hit Wound Rend Damage Ability
+| > NZ P Stalker Blades 4 3+ 3+ 2 1 -
+ml > ;
+i 4 4 at = 4 SWITCH ASPECTS wee
+| = y, ‘ A Effect: Pick 1 of the following effects to apply for the rest of the turn: PY va }
+l ny - Blade-parry Aspect: Subtract | from hit rolls for combat attacks that i, say @
+y Combat target this unit. ¥ ‘Fg a
+CONTROL , Ph - Destroyer Aspect: Ward rolls cannot be made for damage points *¢ sy .
+aes ase inflicted by this unit’s combat attacks. *
+alae:
+WARD Gps.
+Tee MORGHAST ARCHAI KEYWORDS [Oo
+‘ ” =
+' 10 4 MELEE WEAPONS Attacks Hit Wound Rend DamaXx.
+i= Ng 2 Spirit Weapons 3 3+ 2+ 2 3 4s, WOR. -
+26 3+ foes
+i< vs \ = Fes HERALDS OF NAGASH es
+| = . ‘ P: a Effect: Add | to discipline rolls for this unit while it is ( EG Pai . ys
+9) aSSsive not wholly within 12” of your general. Fy wage «
+a Ee |) |
+>» CONTROL 7 fr” Tw tS
+4 : Je = EN
+SP
+=24) Y
+bi \

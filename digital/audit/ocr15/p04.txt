@@ -1,0 +1,64 @@
+BATTLE TRAITS REGIMENT ABILITIES: Pick 1 of the following regiment abilities.
+> Start of Battle Round & Passive &« Once Per Battle, Any Combat Phase
+THE QUARRY THE SCENT OF BLOOD SAVAGERY UPON SAVAGERY
+Effect: If no enemy units are the quarry, pick an Effect: Add | to hit rolls for combat attacks that target Declare: Pick a friendly unit in combat with an enemy
+enemy HERO to be the quarry (you can pick an an enemy unit that had any damage points allocated to unit that has any melee weapons with a higher Attacks
+enemy HERO in reserve). it this phase. characteristic than any of the friendly unit’s melee
+weapons to be the target.
+id Once Per Turn, End of Any Turn Effect: For the rest of the turn, add | to the Attacks
+BLOOD-DRENCHED characteristic of the target’s melee weapons. If the
+Declare: Pick a friendly unit that slew any enemy target is a HERO, add D3 to the Attacks characteristic
+models using a FIGHT ability this turn to be the target. of its melee weapons instead.
+Effect: For the rest of the battle, the target’s melee ‘ :
+seupona have Cite Cvoreay. ENHANCEMENTS: Give your general | of the following enhancements.
+{} End of Any Turn 0 Passive
+SUSTAINED BY GORE EVASIVE HUNTER
+Effect: If any damage points were allocated to any Effect: Subtract | from hit rolls and wound rolls for
+enemy units by your general’s combat attacks this turn, | | shooting attacks that target your general.
+Heal (1) your general.
+A Once Per Battle, Any Charge Phase & End of Any Turn
+KILLING POUNCE FURIOUS BITES
+Effect: For the rest of the turn, when making charge Effect: If your general is in combat with the quarry,
+rolls for your general, you can roll an additional dice, inflict D3 mortal damage on the quarry.
+to a maximum of 3, but if you do, they must finish
+that charge in combat with the quarry.
+yi KARANAK
+MOVE o> KEYWORDS HERO, BEAST
+”
+8 ye MELEE WEAPONS Attacks Hit Wound Rend Damage Ability
+> P Savage Maws and Goreslick Claws 6 4+ 3+ 1 2 Anti-HERO (+1 Rend)
+= rm - STALK THE PREY {aa
+Effect: This unit can move D6". It cannot end that move q ee +e 4
+- 2 An y 15 (3 xt in combat unless it was in combat at the start of that Oe SLA, fs 7
+CONTROL Phase move and, if there is an enemy quarry on the battlefield, ae oa a + os
+: it must end that move closer to the quarry. i} ES A
+“ih i y » -- pe
+i v sN4 ee .
+. Sila
+o) WARD (pais
+Demag {LESH HOUNDS KEYWORDS CONC
+”
+8 yond MELEE WEAPONS Attacks Hit Wound Rend Damage Ability
+= Blood-dark Claws 4 4+ 3+ - 1 -
+—_l > be
+me 6+ =
+= a a UNFLAGGING HUNTERS | J
+1 non Effect: Add | to charge rolls . -. Hat at
+— Passive for this unit. Wyrm qual | ™
+CONTROL aT ig: alg
+— * : ; 4 x 4 : ~
+MOVE CLAWS OF KARANSIS KEYWORDS [NOOO Noe
+: oh
+6 rg MELEE WEAPONS Attacks Hit Wound Rend Damage Ability
+= - Weapons of the Hunt 3 4+ 3+ - 1 Crit (2 Hits)
+—
+= 1 5+ 2
+- "‘ PACK HUNTERS wr -
+1 %K Declare: Pick an enemy unit in combat with both this “S \ 1 N
+— RES Ge unit and a friendly Flesh Hounds unit to be the target. A) oy a
+CONTROL Effect: For the rest of the turn, this unit’s combat VY r oe | L
+‘ : attacks that target that enemy unit score critical hits on j\t een
+unmodified hit rolls of 5+. Pus
+hy
+rd Poh AN
+Uaty

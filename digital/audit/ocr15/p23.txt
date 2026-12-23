@@ -1,0 +1,81 @@
+BATTLE TRAITS REGIMENT ABILITIES: Pick 1 of the following regiment abilities.
+Passive oO Once Per Phase, Your Hero Phase BX Passive
+DISEASED LOCUS OF FECUNDITY || INFESTED WITH WONDERS
+Effect: Each time an attack made by a friendly model Declare: Pick a friendly unit. Effect: Each time a friendly model is slain, before it is
+scores a critical hit, you receive | disease point, to a Effect: Heal (D3) that unit. removed from play, you can pick an enemy unit within
+maximum of 7, 1” of it and roll a dice. On a 4+, inflict 1 mortal damage
+to that unit.
+4 End of Any Turn
+NURGLE’S EMBRACE
+Effect: Spend any number of your disease points. ENHANCEMENTS: Give your general | of the following enhancements.
+a - ei a a ae - anteeti ¢ iia ® End of Any Turn © Your Movement Phase
+at is in combat with any of your units and roll a dice. :
+Ons oe pas . pa SUMMONER OF PLAGUEBEARERS GARDENER OF NURGLE
+na 4+, inflict | mortal damage on that unit (you can : fs i : ; ex
+“4. . Bs . " Declare: Pick a friendly Plaguebearers unit wholly Declare: If your general is contesting an objective not
+pick the same enemy unit more than once). WAR ors aie . “A AES,
+whithin 14” of your general. contested by any enemy models, roll a dice.
+THE INFECTIOUS HOSTS Effect: Return | slain mode] to that unit. Effect: On a 3+, that objective 1s desecrated. Friendly
+: ae 3 ‘ we units contesting a desecrated objective gain WARD (4+).
+One of your Pusgoyle Blightlords and one of your Ify ee CHntvGld feik tang longer decemratedl
+Plaguebearers units are not set up during the deployment YELE SPRORERS Controls 1b tts BS LORE Cesectaee
+phase. Instead, from the third battle round onwards, they 2 ee ee 4“ Once Per Battle, Any Combat Phase
+can use the following ability: = . .
+FA YourM tPh PESTILENT BREATH GIFT OF FEBRILE FRENZY
+oer vd Sead stoke . Declare: Pick an enemy unit whithin 7” of your Effect: Until the end of the phase, add | to the Attacks
+DAEMONIC SUMMONING . general and roll a dice for each model in that unit. characteristic of melee weapons used by friendly units
+Effect: Set up this unit anywhere on the battlefield Effect: For each 5+, inflict | mortal damage on that while they are wholly within 7” of your general.
+more than 6” from all enemy units. unit.
+| KEYWORDS | CORE
+WARD * GENERAL
+' MOVE Sa KEYWORDS HERO, INFANTRY
+”
+. 4 v1 RANGED WEAPONS Range Attacks Hit Wound Rend Damage Ability
+. A . ; :
+i= Ng * Disgusting Sneezes sis D6 2+ 4+ - 1 Shoot in Combat
+_ on 5 ‘ P ous
+z 5 ,, St z 4 MELEE WEAPONS Attacks Hit Wound Rend Damage Ability
+E: y Distended Maw 3 4+ 3+ 1 2 - ”
+lia ros KEEP COUNTING, (PM WATCHING YOU _ - Tally of Blows: Add | to the Attacks = ee
+CONTROL fF Declare: Pick a friendly Plaguebearers unit characteristic of the target unit’s melee aw
+ns Your Hero wholly whithin 14” of this unit to be the target. | weapons. Sy
+Ph Effect: Pick one of the following. - Recorded Stamina: Add | to save rolls - Ege
+ase fs sa ; - 2 : Pe ‘
+The Effect lasts until the start of your next turn. _ for the target unit. ion cies
+Ww en Ix | Ix
+” ;
+i, 8 & MELEE WEAPONS Attacks Hit Wound Rend Damage % , Ability
+= N\@ 3 Blighted Scythe 3 3+ 3+ 2 1 3t4% \ -
+z= 8 ‘ Si z Rot Fly’s Mouthparts and Sting 6 4+ 2+ = 1 a -Coapanion
+hal a" = i a os 4
+= J ‘ ry WRACK AND RUIN ~ iad = <<
+2 xN Declare: If this unit charged this phase, pick an enemy unit Sa ~~ A ——
+i” mV he Gib testes within |” of it to be the target and roll a dice. as ——
+CONTROL §f Phase : Effect: On a 2+, inflict D3 mortal damage on the target. ‘om he .. 9 ;
+: I ila Sie G ou ; s
+: = all ae ake
+a wil ®
+"t PUTRID BLIGHTKINGS
+p “Move \Ga KEYWORDS INFANTRY
+”
+: 4 4 MELEE WEAPONS Attacks Hit Wound Rend Damage Ability
+‘= 3 NG “ Blighted Weapon 4 3+ 3+ 1 1 =:
+< — ; Fae |
+ei " \ m + RELENTLESS ATTACKERS Effect: For each roll that exceeds i, =
+= 4 ” Declare: Pick an enemy INFANTRY unit in the target’s Health characteristic, Be i Bsn:
+| a End of combat with this unit to be the target and roll inflict 1 mortal damage on it. Ae the as|
+a dice for each model in this unit that is within ee On
+> CONTROL i Any Turn the target unit’s combat range. a - al
+D6 a sy im =~ ‘
+5x | 5x
+WARD
+pecrmgeee PLAGUEBEARERS — ——
+” :
+4 & MELEE WEAPONS Attacks Hit Wound Rend Damage Ability
+= NZ Se Plaguesword 1 4+ 3+ - 1 Crit (Mortal)
+<
+Pe 2 yf \ 6 mn CLOUD OF FLIES ; >
+. = ya ‘ GU Effect: Substract | from hit rolls for ES <
+l Passive shooting attacks that target this unit. os oh
+CONTROL i e 7
+ee | a nw .

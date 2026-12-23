@@ -1,0 +1,71 @@
+BATTLE TRAITS REGIMENT ABILITIES: Pick | of the following regiment abilities.
+CU} Passive A Once Per Battle, Your Movement Phase 0} Once Per Battle, Any Combat Phase
+CALCULATED FEINT FEIGNED RETREAT REINFORCED CONSTRUCTS
+Effect: No mortal damage is inflicted on friendly Effect: For the rest of the turn, friendly units can use Declare: Pick a friendly unit to be the target.
+CAVALRY units by RETREAT abilities CHARGE abilities even if they used a RETREAT ability | | Effect: The target has WARD (5+) for the rest of the
+in the same turn. turn.
+A Once Per Turn (Army), Your Hero Phase ENHANCEMENTS: Give your general | of the following enhancements.
+KAVALOS LANCE O Passive & Passive
+Declare: Pick a friendly unit to be the target. MIGHTY ARCHAEOSSIAN MURDEROUS BLADE
+Effect: For the rest of the turn, the target can pass Effect: Your general has WARD (5+). Effect: Your general's Commander’s Blade has
+across enemy models as if it had FLY. Crit (2 Hits).
+A Your Movement Phase ed Any Combat Phase
+IMPERIOUS COMMANDER COLD SAVAGERY
+Declare: Pick a visible friendly unit wholly within 12" Declare: If your general has not charged this turn and
+of your general to be the target. is in combat, pick a visible friendly unit wholly within
+Effect: Roll a dice. On a 3+, add 2" to the target’s 12" of them to be the target.
+Move characteristic for the rest of the turn. Effect: Roll a dice. On a 3+, add | to the Rend
+characteristic of the target’s melee weapons, including
+Companion weapons, for the rest of the turn.
+WARD * GENERAL
+Oca LIEGE-KAVALOS KEYWORDS
+”
+10 & MELEE WEAPONS Attacks Hit Wound Rend Damage Ability
+= a Commander’s Blade 5 3+ 4+ 1 2 Charge (+1 Damage)
+37 3+ 2 Kavalos Steed’s Hooves, Teeth and Barbed Tails 4 5+ 3+ - 1 ex. Companion
+_— rm S
+= “ie 4 , 2
+SIGNAL THE ADVANCE ag org u
+P4 A : ‘oe no . e - " da \C. 4% a i ,
+Declare: Pick a visible friendly unit wholly within 12 7 Pa rs
+CONTROL bill t am sa ul iee of this unit to be the target. “\¢ lair, ~
+Effect: Roll a dice. On a 3+, add 1 to charge rolls for the £5 Aer
+Phase ; Te SNES
+target for the rest of the turn. Be 3 oe
+Sah
+o) WARD 8x
+eee) TERATIC COHORT KEYWORDS OR
+3
+7 ond MELEE WEAPONS Attacks Hit Wound Rend Damage Ability
+i ? Cohort Weapons 2 3+ 4+ 1 1 -
+ound
+= | 5+ 2 |
+= * s BONE-DEEP SAVAGERY a fo
+] Effect: This unit can move 3". If it can move into xt y £
+Any combat, it must. If it was in combat at the start 2 SA ito “i
+CONTROL A Woilaiteee of the move, it must end that move in combat. Te j m
+LBS -wyh SN,
+Phase eg as 1
+PRE CORE, MOVE __ i hse
+Ne ey ~
+oN a Oe
+yS3 y &
+a. a
+WARD “Seba
+MOVE fam KAVALOS DEATHRIDERS KEYWORDS
+”
+10 4 MELEE WEAPONS Attacks Hit Wound Rend Damage Ability
+om 2 Kavalos Blade 3 3+ 4+ 1 1 -
+z 3 4+ = Kavalos Steed’s Hooves, Teeth 2 S+ 3+ - 1 Companion
+bal aa
+=
+| a WHEEL ABOUT b r%
+Effect: If this unit charged this turn, roll a dice. On a 3+, e C
+CONTROL An ¥ COM iileetm this unit can move a distance up to its Move characteristic. Ae,5 ve
+, > ‘ It can move through the combat ranges of enemy units but ‘(on mS i
+Phase i m3 aes > Au
+cannot end that move in combat. ; \4,
+We ys) a) ey
+\ r¢ Md “wen J
+= ;
+2

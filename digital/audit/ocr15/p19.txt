@@ -1,0 +1,82 @@
+BATTLE TRAITS REGIMENT ABILITIES: Pick 1 of the following regiment abilities.
+0 Passive A Once Per Battle (Army), Your Movement Phase | $C Passive .
+GUNHAULER ESCORT RAPID RELOCATION PROPELLER DOWNDRAUGHT
+Effect: Subtract | from hit rolls for attacks that target Declare: Pick a friendly unit with FLY to be the target. Effect: Subtract | from charge rolls for enemy units
+friendly KHARADRON OVERLORDS INFANTRY Effect: Remove the target from the battlefield and set while they are within 9" of a friendly Grundstok
+units while they are wholly within 6" of a friendly it up again anywhere on the battlefield more than 6" Gunhauler,
+Grundstok Gunhauler. from all enemy units. The target cannot use CHARGE
+abilities this turn,
+ENHANCEMENTS: Give your general | of the following enhancements.
+%K Once Per Battle (Army), Any Combat Phase @ Passive
+EMERGENCY FUEL INJECTION PODS PROSPECTOR AND PIONEER
+Effect: Your general has STRIKE-FIRST for the rest of | | Effect: Add 2 to your general's control score.
+the turn.
+end Any Combat Phase 0) Passive
+CELESTIUM-BURST BOMBLETS EXTRACTION FAIL-SAFES
+Declare: Pick an enemy unit in combat with your Effect: Subtract | from the number of damage points
+general to be the target. inflicted on this unit when it uses a RETREAT ability
+Effect: Roll a dice. On a 3+, ward rolls cannot be made
+for the target for the rest of the turn.
+* GENERAL
+Te =ENDRINMASTER KEYWORDS (ROUEN
+Santee WITH DIRIGIBLE SUIT
+12 1 RANGED WEAPONS Range Attacks Hit Wound Rend Damage Ability
+= XZ .. Aethercannon 18” 1 3+ 3+ 2 3 -
+= 8 y, 3+ 2 Dirigible Suit Weapon Battery —-12” 6 3+ 3+ 1 1 _-
+= p \ 4 ped MELEE WEAPONS Attacks Hit Wound Rend Damage®@ ~* bility
+9 a Upgraded Aethermatic Saw 4 3+ 3+ 2 2 Geir x
+, ; 4.9%.
+> CONTROL / y ENDRINMASTER EXTRAORDINAIRE | 7 Pree WN
+EEE Your Hero Declare: Pick a friendly unit with the FLY keyword that is wholly within 12" A Oe :
+Ph of this unit to be the target. ots
+Me Effect: Roll a D3. On a 2+, Heal (X) the target where X is equal to the roll. 2 at
+5x =
+move GRUNDSTOK THUNDERERS POS wre
+oy
+4 % RANGED WEAPONS Range Attacks Hit Wound Rend Damage Ability
+a Ng .. Aethershot Rifle 18” 2 3+ 4+ 1 1 -
+aD . 3+ 2 Aetheric Fumigator /Decksweeper 10” 5 3+ 4+ - 1 Shoot in Combat
+os ; Ys \ a Grundstok Mortar / Aethercannon 18” 2 4+ 3+ 1 2 -
+| ] vied MELEE WEAPONS Attacks Hit Wound Rend Damage Ability
+> i Gun Butt 1 4+ 5+ - 1 e -
+f r ta fay
+CONTROL * 1 model is armed with an Aethershot Rifle. yd BEWILDERBLAST ROUNDS #4 ge L.
+————EEEE °1 model is armed with an Aetheric Fumigator. Once Per Declare: Pick an enemy unit that had any damage points 4 Bea J
++1 model is armed with a Decksweeper. allocated to it this phase by this unit’s shooting attacks to i, Ver
++ 1 model is armed with a Grundstok Mortar. Battle (Army), 07 Oe Fee
+*] model is armed with an Aethercannon. 7s Sy be the target. me Te
++ Every model is also armed with a Gun Butt, PUNE UUIUE Effect: Subtract D6 from the target’s control score for a “a
+Phase the rest of the turn. ;
+1x
+I | ' 1 MM in
+I 4 Fa) RANGED WEAPONS Range Attacks Hit Wound Rend Damage Ability
+= io = Sky Ordnance 15 3 4+ 3+ 2 3tc ew
+_ em — 7 a
+< 10 - \ 2+ < 4 MELEE WEAPONS Attacks Hit Wound Rend Damage Ability
+= / ' Boarding Weapons 4 4+ 4+ - iY oe
+9 a GUNHAULER OVERWATCH : — |
+ii . . : rr ¥ 2
+’ Declare: Pick an enemy unit that charged this turn and is m combat . S ia ——
+» CONTROL ¢ Any OOM with this unit to be the target. +) gan 3 ae) Y
+———————— ~ . . n r s ‘i oo / ‘
+Phase Effect: Roll a D3. On a 2+, inflict an amount of mortal damage on a ER ee © 7 f
+the target equal to the roll @ ; ae S
+on, | _ -
+A
+Pd 3x
+V Se CUENDRINRIGGERS KEYWORDS ERG oe
+” ,
+12 % RANGED WEAPONS Range Attacks Hit Wound Rend Damage Ability
+= N@ - Rapid Fire Rivet Gun 10” 3 3+ 4+ 1 1 Shoot in Combat
+a 2 (3+ 2 Aethermatic Volley Gun 15” 2D6 4+ 4+ - 1 Crit (2 Hits)
+= VA ‘\ e Skyrigger Heavy Weapon 1 4+ 3+ 1 D3 Anti- MONSTER (+1 Rend)
+; 1 a MELEE WEAPONS Attacks Hit Wound Rend Damage Ability
+—~— i Aethermatic Saw 3 4+ a 1 2 Anti-charge (+1 Rend)
+CONTROL / Gun Butt 1 4+ St z 1 aoOy
+* I model is armed with a ‘ ; : . CLV a NE
+Rapid Fire Rivet Gun and Aethermatic Saw. a CLOUDW nay ING SKY FARERS a) i=.
+* 1 model is armed with an Enemy Effect: Roll a dice. On a 3+, this cant
+Aethermatic Volley Gun and Gun Butt. Mav t unit can use the ‘Normal Move’ ability Sat ies {
+FSi edema coped ha as if it were your movement phase. ems,
+Skyrigger Heavy Weapon and Gun Butt. Phase ? bees fo) ‘
+ty

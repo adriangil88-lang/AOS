@@ -1,0 +1,81 @@
+BATTLE TRAITS REGIMENT ABILITIES: Pick | of the following regiment abilities.
+A Passive | <} Once Per Battle, Deployment Phase ( Passive
+FAST AS FRAZZLEGIT FLANKIN’ FORCE FRAZZLEBOOM
+| Effect: Friendly units can use CHARGE abilities even Declare: Pick up to 2 friendly units. Effect: Each time a friendly WAR MACHINE is
+vif they used a RETREAT ability in the same turn. Effect: Remove them from the battlefield and set them destroyed, before removing it from play, pick an enemy
+| In addition, no mortal damage is inflicted on friendly up again anywhere on the battlefield more than 6" from | | unit within 3" of that WAR MACHINE and roll a D3.
+‘units by RETREAT abilities. all enemy units. On a 2+, inflict an amount of mortal damage on that
+| unit equal to the roll.
+ENHANCEMENTS: Give your general | of the following enhancements.
+& Once Per Battle, Any Combat Phase © Once Per Battle, Any Combat Phase
+KUNNIN’ AS A SNARLFANG GLARE OF FRAZZLEGIT
+Effect: For the rest of the turn, add | to the Rend Declare: Pick an enemy unit in combat with your
+characteristic of melee weapons used by friendly units general to be the target.
+while they are wholly within 12" of the bearer. Effect: Subtract 1 from hit rolls for attacks made by
+the target for the rest of the turn.
+© Once Per Battle, Enemy Movement Phase & End of Any Turn
+SUNSTEALA SHARD DEVIOUS BACKSTABBA
+Effect: For the rest of the turn, friendly units cannot Declare: Pick an enemy HERO in combat with this unit
+be targeted by shooting attacks while they are wholly to be the target.
+within 6" of this unit, unless the attacking unit is in Effect: Roll a D3. On a 2+, inflict an amount of mortal
+combat with the target unit. damage on the target equal to the roll.
+* GENERAL
+MOVE | SNARLBOSS KEYWORDS HERO, CAVALRY
+” :
+. | 2 « MELEE WEAPONS Attacks Hit Wound Rend Damage Ability
+= Ng » Boss Loppa 5 4+ 4+ 1 2 a
+z= 5 S++ = Snarlfang’s Slavering Jaws 2 4+ 3+ - 2 @& Cempanion
+= f , 4 GREAT SNARLIN’ HOWL &. .
+2 Declare: Pick this unit and another friendly unit within en)
+> la aie this unit’s combat range to be the target >i x ee
+=A his unit’s combat range to e targets. Od is = > a
+, CONTROL Turn (Army), Effect: Roll a dice. On a 3+, add | to the Attacks he ‘ Pes
+Your Hero characteristic of the targets’ Companion melee weapons a , ‘\
+Phase for the rest of the turn. an =
+2x
+/ MOVE WOLFGIT RETINUE KEYWORDS CAVALRY
+”
+| Z Pa) RANGED WEAPONS Range Attacks Hit Wound Rend Damage Ability
+= Ng - Grot Bow 15” 2 4+ a - 1 -
+< P ~~ < 4 MELEE WEAPONS Attacks Hit Wound Rend Damage Ability
+o= Jf . Stabbin’ Stikka 2 4+ 5+ - i -
+1 y Snarlfang’s Slavering Jaws 2 4+ 3+ - 2 an ompanion
+» CONTROL 0 I GOT DIS, BOSS 4 “5 -
+———— Dacaive Effect: While a friendly Snarlboss is ‘pe . b
+assive within this unit’s combat range, both this \
+unit and that Snarlboss have WARD (5+). Dp a
+z= —_—_
+3x | 3x
+' MOVE SNARLPACK CAVALRY KEYWORDS
+”
+‘. l 2 & MELEE WEAPONS Attacks Hit Wound Rend Damage Ability
+2 Ng a Pointy Skewas 4 4+ 5+ -\ 1 Charge (+1 Damage)
+. : nae .
+a. 4+ 2 Giant Snarlfang’s Jaws 3 4+ 3+ - 2 {Companion
+bed A ~~ ex! Ng Sf ES
+". 7 | a FRAZZLEBURNED SCRAP : °)
+Riggs ‘ S SF
+1 Oo Effect: If this unit charged this turn. De - Boe pi
+nce Per . nae : = 7 NS37 4) ae
+‘il it has STRIKE-FIRST for the rest of fF Sat”
+CONTROL ¢ Turn (Army), - ane
+as Any Combat Tae
+Phase © & plies
+ey i na et
+- ~——_  ——
+Ix | Ix
+£ wines SUNSTEALA WHEELAS KEYWORDS WAR MACHINE
+ay :
+ee % RANGED WEAPONS Range Attacks Hit Wound Rend Damage Ability
+= Ng 2 Grot Bow is 2 4+ 5+ - 1 -
+= = : = ; an
+< 6 SN 4+ = 4 MELEE WEAPONS Attacks Hit Wound Rend Damage _ Ability
+| = A ‘ Wheela Slicers and Stabbin’ Stikka 4 4+ 4+ . \ > 1 -
+2 yr Snarlfang’s Slavering Jaws 4 4+ 3+ ‘ed oy 2 Companion
+>~ CONTROL ¢ Wl CAREENING DESTRUCTION QZ. ©
+0 ll Effect: This unit can move a distance up to its Move characteristic. It can pass through Ee “ee oh <a
+Your other models and the combat ranges of enemy units, but it cannot end that move in combat aS st Beta oy Be
+Then, pick up to | enemy INFANTRY unit that this unit passed across during that move to = Pa oek reg
+Movement be the target. Inflict D3 mortal damage on the target — fe, ee =
+Phase Designer’s Note: This unit can use this abilitv even if it is in combat = aed : * = = =
+Core, MOVE ——————

@@ -1,0 +1,80 @@
+BATTLE TRAITS REGIMENT ABILITIES: Pick 1 of the following regiment abilities.
+Oo Once Per Battle Round, Start of Your Turn A Once Per Battle, Start of the First Battle Round 74 Once Per Turn ( Army), Your Shooting Phase
+AWAKEN THE RUNES MAGMIC TUNNELS FYRESTEEL THROWING AXES
+Declare: Pick | of the ur-gold runes on the nght, then Effect: Pick up to 2 friendly units. Remove them Declare: Pick any number of friendly units that are
+make an activation roll of D6. Each urgold rune can from the battlefield and set them up again anywhere not in combat and are within 10" of any enemy units.
+only be activated once per battle. on the battlefield more than 6" from all enemy units. Effect: For each of those units, pick a visible enemy
+Effect: On a 1-5, the rune’s standard effect applies. unit within 10" of it and roll a dice. On a 4+, inflict
+On a 6, the rune’s enhanced effect applies as well. D3 mortal damage on that enemy unit.
+The effects last until the start of your next turn.
+— — ENHANCEMENTS: Give your general | of the following enhancements.
+peaRTpCHTY , wy] art of Any Tas Passive |
+Standard: Add | to hit rolls for combat attacks made by friendly TOO STUBBORN TO DIE SPIRIT OF GRIMNIR
+units. Effect: Heal (D3) your general. Effect: You can re-roll activation rolls you make for
+Enhanced: In addition, add | to the Attacks characteristic of your the ‘Ur-gold Runes’ ability (see Battle Traits).
+units’ melee weapons.
+RUNE OF SEARING HEAT
+Standard: Add | to the Rend characteristic of your units’ melee ® Your Hero Phase ® Passive
+weapons. 2 ; : = :
+Enhanced; In addition, add | to the Damage characteristic of your HORN OF GRIMNIR ; a POWERFUL PRESENCE
+units’ melee weapons Declare: Pick your general to use this ability if they Effect: Add 3 to your general’s control score.
+Ww] RUNE OF FIERY DETERMINATION are not in combat.
+Standard: Your units have WARD (5+) Effect: Roll a dice for each friendly unit on the
+Enhanced: In addition, add | to save rolls for friendly units. battlefield that has any slain models. On a 3+, you
+E] RUNE OF RELENTLESS ZEAL Kee : can return | slain model to that unit.
+Standard: Add 2" to the Move characteristic of your units.
+Enhanced: In addition, add 2 to charge rolls for your units.
+WARD * GENERAL
+MOVE o> BATTLESMITH KEYWORDS HERO, INFANTRY
+”
+4 Se MELEE WEAPONS Attacks Hit Wound Rend Damage - Ability
+> ~ Ancestral Battle-axe 5 3+ 3+ 1 2 I jt .
+_ aye
+= 5 5+ = TE
+al m ' . F;
+= Ny ICON OF GRIMNIR es
+. Effect: Add | to save rolls for friendly units ah ihe Hin
+~ 5 SES hile they are wholly within 12" of this unit, = fe
+CONTROL yes ga
+aXe 4 Fy | PLANT THE ICON Asti an
+= Effect: For the rest of the turn, “ m/e) ane
+Once Per = eS |
+Battl friendly units have WARD (5+) | Say
+¢ > f 4 3 ia" Weis &
+attle, Any while they are wholly within 12" mee 71
+Hero Phase Pygitemmns cell ed mmen a
+WARD ‘ie
+eer eee HEARTHGUARD BERZERKERS peggeprrr:
+”
+4 v4 MELEE WEAPONS Attacks Hit Wound Rend Damage Ability
+~ oa Flamestrike Poleaxe 2 3+ 3+ 1 2 Crit (Mortal)
+= >
+=< 2 6+ <
+= 0 DUTY UNTO DEATH
+1 : Effect: While your general is ’
+— Passive wholly within this unit’s combat 2 « 455
+range, both this unit and your b “Bay
+CONTROL Bs. et ie ) A ee
+pan - general have WARD (5+). i ae be
+“( ii) ) uN
+ox
+ail : ae .
+= 3
+WARD 5x | 5x | 5x | 5x
+MOVE 6+ VULKITE BERZERKERS KEYWORDS
+: at
+4 ye MELEE WEAPONS Attacks Hit Wound Rend Damage Ability
+= - Fyresteel Handaxes 2 4+ a 1 1 Anti-charge (+1 Rend)
+ond >
+m2 6+ =
+- ‘ a WHIRLWIND OF DESTRUCTION
+1 ; Effect: Add | to the Attacks characteristic
+— Passive of this unit’s melee weapons if it charged ~ [
+‘ in the same turn. :
+CONTROL . a ' i
+. - red e sph
+ey =e > ; ‘
+nS pty " ie wy, a
+zis ee, \
+BF
+<i — :

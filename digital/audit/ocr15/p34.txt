@@ -1,0 +1,63 @@
+BATTLE TRAITS REGIMENT ABILITIES: Pick 1 of the following regiment abilities.
+> Any Combat Phase SC Once Per Phase, End of Any Turn CT} Passive
+BEAST OF THE DARK JUNGLES PREDATORY FIGHTERS TEMPLE-CITY GUARDIANS
+Declare: Pick your general to use this ability if they Declare: Roll a dice for each enemy unit in combat Effect: Friendly units have WARD (6+) while they are
+are in combat. with any friendly unit. wholly within friendly territory.
+Effect: Pick one of the following: Effect: On a 3+, inflict | mortal damage on the unit
+- Gargantuan Jaws: Pick an enemy unit in combat being rolled for.
+with your general and roll a dice. If the roll exceeds
+that unit’s Health characteristic, | model in that unit is
+slain, - . ENHANCEMENTS: Give your general | of the following enhancements.
+- Roar: Pick an enemy parike in combat with your @ End of Any Turn MU Once Pex Bate Eeceay Movement Pisses
+general. Substract D6 from that unit’s control score aeRO NERA —
+this turn. SOTEK’S GAZE ANCIENT STRATEGIST
+Effect: Roll a dice. Add the roll to your general’s Declare: Pick a friendly unit wholly within 12” of
+control score this turn. your general. You cannot pick your general.
+Effect: That unit can use the “Normal Move’ ability as
+if it were your movement phase.
+* Passive 71 Passive
+BLADE OF REALITIES GIFT OF FEBRILE FRENZY
+Effect: Add 1 to the Rend characteristic of your Effect: The Attacks characteristic of your general's
+general’s Relic Celestite Weapon. Sunbolt Gauntlet is 6 instead of D6.
+* GENERAL
+sip dies ON CARNOSAUR KEYWORDS HERO, MONSTER
+”
+l () a) RANGED WEAPONS Range Attacks Hit Wound Rend Damage Ability
+= . Sunbolt Gauntlet | D6 3+ 3+ 1 1 Shoot in Combat
+< 14 4+ = 4 MELEE WEAPONS Attacks Hit Wound Rend Damage Ability
+= Relic Celestite Weapon 5 3+ 3+ 1 we 2 -
+5 @ Carnosaur’s Massive Jaws 3 4 & 2 San 3 Companion
+CONTROL ‘biel
++m
+ANCIENT WARLORD ' “i Se
+a Declare: Pick a friendly unit wholly within 12” of this ee od
+Your Hero inagenaic target. You cannot pick this unit. AS Vie -
+Phase eo Until the start of your next turn, add | to charge 1, a x ‘Ss
+rolls for the target. 4 ! :
+BATTLE DAMAGED oie ie
+3 Effect: While this unit has 10 or more damage points, ll y éY
+a the Attacks characteristic of its Carnosaur’s Massive ; ? # “ a
+Passive —aS <
+5x | 5x
+MOVE SAURUS WARRIORS KEYWORDS INFANTRY
+”
+5 4 MELEE WEAPONS Attacks Hit Wound Rend Damage Ability
+is m Celestite Club 2 3+ 3+ 1 | -
+-_ a
+< 2 4+ < bs
+a : ORDERED COHORTS _. ae, )
+1 i) Effect: Add 1 to save rolls for this unit while it is . 2 (C35
+Passive contesting an objective you control. A i
+CONTROL a
+3x
+MOVE KROXIGOR KEYWORDS INFANTRY
+”
+5 *« MELEE WEAPONS Attacks Hit Wound Rend Damage Ability
+= - Drakebite Maul 4 4+ 2+ 1 2 -
+ol =
+= 6 4+ 2
+= m + BRUTAL BLOWS
+Effect: This unit’s melee weapons have Crit (2 Hits) t F j oe
+2 Passive if the target unit has 5 or more models. “ey
+) 7) r. \ ;
+CONTROL ‘ oa

@@ -1,0 +1,84 @@
+BATTLE TRAITS REGIMENT ABILITIES: Pick 1 of the following regiment abilities.
+<} Deployment Phase * Your Hero Phase A Once Per Battle (Army), Enemy Hero Phase
+STORM BREWING LIFTED DEBRIS ROARING HEADWIND
+Declare: Pick a battlefield edge to be the target. Declare: Pick an enemy unit that is closer to the Declare: Pick an enemy unit to be the target.
+Effect: That battlefield edge is leeward. For the rest of the leeward battlefield edge than the large terrain feature Effect: For the rest of the turn, each time the target
+battle, each time a friendly RIDE THE HURRICANE ability within friendly territory to be the target. uses a MOVE ability, it must end that move closer to
+is used, after that ability has been resolved, change the Effect: Roll a number of dice equal to the current battle | | the leeward battlefield edge.
+leeward battlefield edge to the next edge clockwise. round number. For each 3+, inflict 1 mortal damage on
+A Once Per Turn (Army), Any Movement Phase the target.
+| PULLED BY THE WINDS iSO TO) 59 RIDE THE HURRICANE
+paeoas Pick a friendly unit that is not in combat to be the | | FN AANCEMENTS: Give your general | of the following enhancements.
+arget.
+| Effect: The target can move D6" but must end that move & Passive Oo Once Per Battle (Army), Any Hero Phase
+close to the leeward battlefield edge. It can pass through SCATTERED TO THE WINDS WIND WHISPERER
+| the combat ranges of enemy units but cannot end that move Effect: Subtract | from the control scores of enemy Declare: Pick a battlefield edge to be the target.
+im combat units within 6" of your general for each friendly RIDE Effect: Change the leeward battlefield edge to the
+L [SSRTSSS RIDE THE HURRICANE THE HURRICANE ability used this battle round. target battlefield edge.
+yea Once Per Turn (Army), Reaction: You declared an ATTACK ability
+GALE FORCE U Passive 71 Passive
+Used By: The unit using that ATTACK ability TEMPLE GUARDIANS CURVED SHOTS
+Effect: Add | to hit rolls for attacks made as part of that Effect: While any friendly INFANTRY units are within Effect: You can measure the range and visibility of
+ATTACK ability if the target of that ability is closer to the your general’s combat range, both your general and your general’s shooting attacks from any point on the
+leeward battlefield edge than the unit using this ability. those INFANTRY units have WARD (5+). leeward battlefield edge.
+EROS) RIDE THE HURRICANE |
+, * GENERAL
+MOVE HUR AKAN WINDMAGE SE A\LO) ay = HERO, WIZARD, INFANTRY, FLY
+4”) ;
+‘ l 2 ; 7 RANGED WEAPONS Range Attacks Hit Wound Rend Damage Ability
+5 a Windblast Vortex 12” 1 2+ 3+ 2 D3 -
+<s ys Jt = se MELEE WEAPONS Attacks Hit Wound Rend Damage Abiity op |
+‘ ws
+= : “ Aspiragillum 3 3+ 4+ 1 D3 : Sr! :
+, 2 7 n 3 oe Fe .
+A GUIDE THE GUSTS on Pn
+CONTROL Declare: Pick a visible friendly unit wholly * The target can use RETREAT abilities and still use ta 4
+Your Hero within 12" of this unit to be the target, then SHOOT and/or CHARGE abilities later in the turn. | * r) eo.
+Phase make a casting roll of 2D6. * No mortal damage 1s inflicted on the target by +. vl
+Effect: On a 6+, for the rest of the turn: RETREAT abilities. > es
+WARD lx
+MOVE —sae HURAKAN SPIRIT OF THE WIND Paitin MONSTER, FLY
+: ” -
+\ 1 8 Va! RANGED WEAPONS Range Attacks Hit Wound Rend Damag: \  /Ability
+‘ * Bow of the Wind’s Vengeance LS” 4 2+ 3+ 2 2 \\ .Y -
+= 8 4+ 2 G6 MELEE WEAPONS Attacks Hit Wound Rend Damage .@ @Ability
+— a ' ° Be q 1 oS
+= Swirling Shards 6 2+ 4+ - 1 } -
+: § iy | EYE OF THE STORM 4 Re
+. Effect: Subtract | from hit rolls for attacks that target friendly units =
+CONTROL Passive while they are wholly within 6" of this unit. ' a" > —
+0 HURRICANE WINDS a
+Any Declare: Pick an enemy unit that had any damage points allocated to ot
+. . ° : . ae ine ¢ ack - > taroe =>
+Shooting it this turn by this unit's shooting attacks to es La eeeet . 4
+Effect: Roll a dice. On a 3+, the target has STRIKE-LAST for the rest >
+Phase of the turn. “Sf
+5x
+MOVE HURAKAN WINDCHARGERS Banarne CAVALRY
+- ”
+‘ I + Y 4 RANGED WEAPONS Range Attacks Hit Wound Rend Damage Ability
+= nm | Windcharger Bow | Ys 3 3+ 4+ 1 1 -
+i, 4+ 2 . 7 | ie a:
+< ~ < & MELEE WEAPONS Attacks Hit Wound Rend Damazex Ability
+a Windcharger Blade 1 4+ 4+ - 1 }\e5 sqm -
+q . ‘ : Po 2
+1 Treerunner’s Claws 2 5+ 3+ | Ly. Companion
+CONTROL A LEAP INTO THE STORM a3 ey 7 “= “a
+- Effect: If this unit is not in combat, remove it from the ; 4 \ ‘ a
+End of battlefield and set it up again wholly within 3" of the GA + &
+Your Turn peta a edge and more than 6" from all ne A < :
+enemy units. KEYWORDS pd 2
+— SS ~
+ES, 10x
+MOVE VANARI AURALAN WARDENS = BQ foag _ isravtey, REINFoRCEMENTS
+, ” .
+. 6 ; ye MELEE WEAPONS Attacks Hit Wound Rend Damage Ability
+‘ A _
+< le oR F = ¥\ » Crit (Mortal)
+= y Warden Pike and Blade 2 3+ 4+ » 1g Aiiit shares C4 asia)
+- 1 4+ = 4 WALL OF BLADES a) /A
+aa ‘ — Effect: If this unit did not charge this turn and is in combat d ai 5
+; 1 Any Combat with an enemy unit that charged this turn, roll a dice. Add | 4 ah
+Phase to the roll if that enemy unit is CAVALRY. On a 3+, this unit " a .
+CONTROL _ has STRIKE-FIRST for the rest of the turn. fae '
+: ‘ —

@@ -1,0 +1,79 @@
+BATTLE TRAITS REGIMENT ABILITIES: Pick 1 of the following regiment abilities.
+A Once Per Phase, Enemy Movement Phase (} Once Per Battle, Reaction* ® Passive
+ALWAYS THREE CLAWSTEPS AHEAD WARPSTONE-LACED ARMOUR ENDLESS SWARM OF RATS
+Declare: Pick a friendly unit that is not in combat. *Reaction: Opponent declared an ATTACK ability and | | Effect: When a friendly Clanrats uit uses its ‘Seething
+Effect: That unit can use the “Normal Move’ ability as targeted your Stormfiends unit. Swarm’ ability, you can return D6 slain models to that
+if it Were your movement phase. Used By: Your Stormfiends unit. unit instead of D3.
+Effect: Your Stormfiends unit has WARD (4+) this
+phase.
+ENHANCEMENTS: Give your general | of the following enhancements.
+U} Passive A Your Hero Phase
+SKILLED MANUPULATOR SKITTERLEAP
+Effect: Your general has WARD (4+) while they are Declare: Make a casting roll of 2D6.
+within 1” of any friendly Clanrats unit. Effect: On a 6+, remove your general from the
+battlefield and set them up again on the battlefield more
+than 6” from all enemy units. They cannot use MOVE
+abilities in the following movement phase.
+© Once Per Battle, Any Combat Phase A Any Combat Phase
+CAGE WARP OF LIGHTNING SCURRY AWAY
+Declare: Pick a visible enemy unit within 6” of your Effect: Roll a dice. On a 3+. this unit can immediately
+general and roll a dice. use the ‘Retreat’ ability as if it were your movement
+Effect: On a 2+, the enemy unit has STRIKE-LAST this | | phase. If it does so, no mortal damage is inflicted on it.
+phase. On a 1, inflict | mortal damage on your general.
+* GENERAL
+MOVE ’
+6” . GREY SEER KEYWORDS HERO, WIZARD, INFANTRY
+= \ y 4 MELEE WEAPONS Attacks Hit Wound Rend Damage Ability
+ef
+ke 5 V4 6+ ¥ Warpstone Staff 3 4+ 4+ 1 D3 -
+qi. f/~ V <
+= / \ WILL OF THE HORNED RAT 4“ WITHER $
+‘ ? S) Declare: Pick a friendly unit wholly Declare: Pick a visible enemy unit a,
+> y Your Hero within 13” of this unit to be the target, Your Hero wholly within 13” of this unit to be e >
+. CONTROL / then roll a dice. the target, then male a casting roll of |). Se J
+Be Phase Effect: On a 3+, add the roll to the Phase 2D6. eG AN?
+target’s control score until the start of Effect: On a 6+, inflict D3 mortal =e 4 |
+your next turn. damage on the target. —a™ ‘
+3x
+; MOVE
+—_ STORMFIENDS KEYWORDS INFANTRY
+= . y JY RANGED WEAPONS Range Attacks Hit Wound Rend Damage Ability
+A : :
+ar 6 Ny 4+ S Ratling Cannons 15” 3D6 4+ 3+ 1 1 -
+> ° , Ge Windlaunchers is? 3 4+ 3+ 2 —*+VB :
+= / ‘ * MELEE WEAPONS Attacks Hit Wound Rend Damage Ability
+: 2 iti Shock Gauntlets 4 4+ 2+ 1 2. -
+CONTROL 4 Clubbing Blows 4 4+ 2+ - 2 & eS. -
+aa » a fig va i r
++ SHOCK GAUNTLETS Sl a
+2 Effect: Each time an attack made with this - ee Aah \
+Passive unit Shock Gauntlets scores a critical hit, WY: i xs
+that attack scores D6 hits instead of | (make (s a. ~»
+a wound roll for each hit). a elle Mma =
+aa - ee
+| 1x
+MOVE
+3” , WARP LIGHTNING CANNON Fearne WARMACHINE
+= ‘ y a) RANGED WEAPONS Range Attacks Hit Wound Rend Damage Ability
+= 8 SS A+ 5s Warp Lightning Blast 20” 2D6 4+ See below -
+es A \ m oe MELEE WEAPONS Attacks Hit Wound Rend Damage Ability
+F 9) Crew’s Teeth and Knives D6 4+ St Aggy - 1 -
+ie ry . 1 3
+> it ee WARP LIGHTNING BLAST coi ant! nee a |
+CONTROL f 71 Effect: Each attack made with this ~ ie eo
+Ol e s ’ c Dy fo t
+Passive Weapon in a single phase must target oe '.
+the same enemy unit. Each hit inflicts tg a < a
+| mortal damage on the target and the SB e TO) SN. > ms
+attack sequence ends. Sd a a mene
+mee 10x | 10x
+Par MOVE
+era CLANRATS KEYWORDS ESS Co
+= ‘ A 4 MELEE WEAPONS Attacks Hit Wound Rend Damage Ability
+5 el 54 Rusty Blade 2 4+ 5+ - 1 -
+a | * -, .
+= | Van 5+ =
+= 4 \ : = SEETHING SWARM
+| End of Any Tarn Effect: You can return D3
+_ slain models to this unit. Sy
+CONTROL

@@ -1,0 +1,87 @@
+BATTLE TRAITS REGIMENT ABILITIES: Pick | of the following regiment abilities.
+
+TEMPT ATIONS OF SLAANESH , 4 Once Per Battle, Any Combat Phase A Once Per Turn, Your Movement Phase
+You receive 6 temptation dice at the start of the battle UNPARALLELED SPEED LOCUS OF DIVERSION
+
+round. Each time your opponent makes a failed hit roll, a wae iaaeeer 1g ae este ge De \ - Pick 3 ‘dl a” se this ability
+led wwawnit'call acu failed severdll sau cancakier denis Declare: Pick a friendly unit to use this ability eclare: Pick a friendly unit to use this ability.
+
+E : as Effect: That unit has STRIKE-FIRST this phase. Effect: For the rest of the turn, that unit can use a
+temptation dice. If they accept your offer, that roll is RETREAT ability and still use SHOOT and/or CHARGE
+replaced with a 6. Rolls replaced in this way cannot be abilities ane Gn the teas ) . :
+re-rolled or modified. Each time your opponent accepts : fai
+your offer of a temptation dice, you gain D6 depravity ENHANCEMENTS: Give your general | of the following enhancements.
+points. Each time your opponent rejects your offer of a a a
+temptation dice, inflict D3 mortal damage on the unit for Any oma nase % Once Per Turn, Your Shooting Phase
+which the roll was made. You cannot offer your opponent a SCEPTRE OF DOMINATION TWISTED MIRROR
+temptation dice for the same enemy unit more than once Declare: Roll a dice for each enemy unit in combat Declare: Pick an enemy unit within 9" of your general
+per phase, At the end of the battle round, all remaining with your general. and roll a dice.
+temptation dice are lost. All friendly units gain passive Effect: On a 5+. the unit being rolled for has Effect: On a 4+, subtract | from save rolls for that
+abilities from the table below based on the number of STRIKE-LAST this phase. unit until the start of your next turn.
+depravity points you have, These abilities are cumulative.
+= a > Your Hero Phase @ Your Hero Phase
+DP ABI | | | CACOPHONIC CHOIR PENDANT OF SLAANESH
+
+ca TANTALISING TORMENT: This mnILean Declare: Make a casting roll of 2D6. Effect: Heal (D3) your general.
+
+12+ use a RUN ability and still use CHARGE abilities Effect: On a 6+, make a cacophony roll of D6. Inflict
+later - the ae — D3 mortal damage on each enemy unit (roll for each)
+18+ ra saD ISTIC SPITE: This unit’s melee weapons within 6” of your general that has a Control
+have Crit (Mortal). characteristic less than the cacophony roll.
+24+ J OBLIVIOUS INDULGENCE:
+This unit has WARD (5+).
+* GENERAL
+fees SHARDSPEAKER OF SLAANESH FXG SE HERO, WIZARD, INFANTRY |
+3
+4 6 ed MELEE WEAPONS Attacks Hit Wound#@eend Damage Ability
+i= .§ \Ze Haze Staff 3 3+ 4 Wy D3 -
+= - fil
+a5 5+ = : pe
+ia ~ 7 Wee o VISION OF DAMNATION | Be
+io yo », Your Hero Declare: Make a casting roll of 2D6. >.) og
+9) Effect: On a 6+, roll 6 dice. For each rack |
+la Phase 4+, you receive | depravity point. gai
+CONTROL fF He
+2 i = Vie
+Pr tt’,
+; 5x
+MOVE SLICKBLADE SEEKERS KEYWORDS [COC
+”
+1 2 4 MELEE WEAPONS Attacks Hit Wound Rend Damage Ability
+= ‘ oa Slickblade Glaive 3 3+ 4+ 1 1 Charge (+1 Damage)
+| = 4 \s+ co Exalted Steed’s Poisoned Tongue 3 ot ate 1 Companion
+_ Mm Rien ot
+| = A ‘ g : — 1 4 -B6 ay * «Vi =,
+| , 1 A UNRIVALLED VELOCITY SN i=
+yy Paxsive Effect: You can re-roll charge rolls \\ Bee s.
+CONTROL | Pe for this unit. By FAS
+— ¢ 4 i: % ‘ ae rae '
+Bs 3x
+V a SLAANGOR FIENDBLOODS [RRQOUI sasne.renroncansns
+”y
+: 6 nd MELEE WEAPONS Attacks Hit Wound Rend Damage Ability
+is ee * Razor-sharp Claws 4 4+ 3+ 1 2 -
+= 3 5+ 2 Razor-sharp Claw and Gilded Weapon 5 4+ 3+ 1 2 _
+/ a / < nm at ee a
+= / : This unit has: a ue) 2
+; ; ‘ aT a ih)
+| + 2 Slaangor Fiendbloods armed with a SLAUGHTER AT ANY C OsT oo a PRAY }
+i” Razorsharp Claws. Enemy Declare: This unit can use this ability if any damage e ah | 9
+CONTROL / * I Slaangor Fiendblood armed with Shooting points were allocated to it this turn. 7 < € ea)
+ee a Razor-sharp Claw and Gilded Weapon. Phas Effect: This unit can use the ‘Normal Move’ ability a
+1ase as if it were your movement phase. j »%
+(s 5x* | 5x
+ae OMOVE BLISSBARB ARCHERS KEYWORDS
+. ” ,
+6 Pa) RANGED WEAPONS Range Attacks Hit Wound Rend Damage Ability
+= Ng 4 Blissbarb Bow i” 2 3+ 4 | 1 :
+/ = = = = = =
+< I / \ ot < & MELEE WEAPONS Attacks Hit Wound Rend Damage Ability
+i= 5 Sybarite Blade 1 3+ 4+ - 1 - ! Ly
+) 1 i” *One unit has 5 Blissbarb Archers and 1 Blissbrew Homonculus. ; E RTA e
+The other unit has 5 Blissbarb Archers. * LIGHT-FOOTED KILLERS eu Ae
+' CONTROL f acute Effect: This unit can use SHOOT 4S ae )
+The Blissbarb Archers are each armed with a Blissbarb Bow and Pb abilities evenifitusedaRUN YW 23 :
+Sybarite Blade. ability in the same turn. a, offal’ .
+The Blissbrew Homonculus is armed with a Sybarite Blade. aU, Brissbrew
+e yD Homonculus

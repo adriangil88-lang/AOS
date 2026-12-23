@@ -1,0 +1,80 @@
+BATTLE TRAITS REGIMENT ABILITIES: Pick 1 of the following regiment abilities.
+ON THE MAWPATH % Once Per Phase, Any Charge Phase BD Passive
+Your Lronblaster, Mournfang Pack and | unit of Ogor PULVERISING GIRTH || BRED FOR TOUGHNESS
+Gluttons are not set up during the deployment phase. Declare: Pick any number of friendly units that charged this phase Effect: Add | to the Health characteristic of your
+Instead, from the third battle round onwards, they can Effect: For each of those units, pick an enemy unit in combat with Ironblaster and your Mournfang Pack unit.
+use the following ability: it and roll a dice. On 4+, inflict | mortal damage on that enemy unit .
+> Your Movement Phase ; F :
+SELL LOOPING: ARES VAL: ENHANCEMENTS: Give your general | of the following enhancements.
+Effect: Set up this unit anywhere on the battlefield, %K Passive 0 er er ee eee eee ae
+within 1" of a battlefield edge and more than 6" from LONGSTRIDER EES BETIEY OS SAKES IRR SRE TO
+all enemy units. Effect: Your general has a Move characteristic of 8" FLASK OF STONEHORN BLOOD
+KEYWORDS CORE instead of 6”. Effect: Your general has WARD (3+) this phase.
+U Any Combat Phase T Once Per Battle, Any Movement Phase
+BOOMING ROAR BLUBBERGRUB
+Effect: Roll a dice. On a 4+, subtract | from hit rolls Declare: Pick either your Ironblaster or your Mournfang
+for attacks made by enemy units this phase while they Pack unit if it 1s within your general’s combat range
+are within 9" of your general. Effect: Heal (D6) that untt.
+* GENERAL
+ea 8 TYRANT KEYWORDS oer
+6” 7 RANGED WEAPONS Range Attacks Hit Wound Rend Damage Ability
+or A Ogor Pistols 10” 2 4+ 3+ 1 D3 Shoot in Combat
+| 5 8 4+ S id MELEE WEAPONS Attacks Hit Wound Rend; Damage Ability
+< <
+= \ m Thundermace 3 4+ 2+ zJ 3 -
+/ 5 . Beastskewer Glaive 2 4+ 2+ 1 )% 2 »Anti-M§nster (+1 Rend)
+~ Sa @ BULLY OF THE FIRST DEGREE ; = » hae ke
+CONTROL Declare: Pick a friendly unit wholly within 12" of this y 0 An.
+: Your Hero unit to be the target. You cannot pick this unit. % Gs Kas
+Phase Effect: Add 3 to the control score of the target until the SP ies
+start of your next turn. Mere A 7
+1x
+more IRONBLASTER KEYWORDS WAR MACHINE
+”
+. 9 1 RANGED WEAPONS Range Attacks Hit Wound Rend Damage Ability
++ Ps
+s be a Ironblaster Cannon 18” 2 4+ 2+ 2 D3+3 -
+ral = ; ; ‘ae
+i< 9 / qo" < 4 MELEE WEAPONS Attacks Hit Wound Rend Damage Ability
+ae. ‘ Clubber 2 4+ 2+ - 2 -
+? | Rhinox’s Sharp Horns 2 4+ 2+ 1 aD Companion
+CONTROL i 4 RHINOX CHARGE Ry eS aa Eu<
+ns x Effect: The Damage characteristic of this unit’s ) LX a . ae ,
+Passive Rhinox’s Sharp Horns is 3 if it charged in the same turn. ih vem See Ny td q
+a Ua BD can V7
+4x
+MOVE LEADBELCHERS KEYWORDS ES
+”
+6 ; We RANGED WEAPONS Range Attacks Hit Wound Rend Damage Ability
+i= 5 Leadbelcher Gun 15” = DB 4+ 3+ 1 1 -
+= a
+i< 4 St < od MELEE WEAPONS Attacks Hit Wound Rend Damage arn Ability
+| ie of
+ay, . Bludgeoning Blow 2 4+ 2+ - 2 & yee oll
+2 or} FIRING FROM THE BELLY ri ‘eo ee
+CONTROL y p a Effect: Add | to hit rolls for this unit’s shooting be vw
+' j assive attacks if it has not used a MOVE ability this tum.
+; 3x | 3x
+BS OGOR GLUTTONS KEYWORDS [Cc
+” ;
+\ 6 y & MELEE WEAPONS Attacks Hit Wound Rend Damage Ability
+- x Ogor Weapons 4 4+ 2+ 1 2 -
+274 5+. RENEE re
+< ~ < | DRIVEN BY HUNGER aN ae
+EE 4 bs hare Cos 20 aN
+= y, . ASSIVE Effect: Add ! to charge Seat ex os
+‘ 3 | rolls for this unit. ie fay “<F
+CONTROL —_
+ad =
+2x
+move MOURNFANG PACK KEYWORDS [iC
+Q” : : 7
+\ 9 p vid MELEE WEAPONS Attacks Hit Wound Rend Damage Abkmity
+. s wn Culling Clubs and Hackers 3 4+ 2+ i 2 ia OS
+) z= 6 4+ 2 Mournfang’s Tusks 4 4+ 2+ 1 Ge, 2 * Companion
+fas! ok f he. ESN
+ee 4 LINEBREAKERS eS: 5
+2 P _ Effect: Subtract 1 from wound rolls for ao 5
+assive shooting attacks that target this unit. mee Ei
+CONTROL _ =
+\ A 5

@@ -1,0 +1,86 @@
+BATTLE TRAITS REGIMENT ABILITIES: Pick 1 of the following regiment abilities.
+& Once Per Battle, Any Combat Phase O Passive CT} Start of the First Battle Round
+KRULEBOYZ WAAAGH! NOISY RACKE COVER IN MUD
+Declare: Pick your general to use this ability, then pick Effect: Subtract | from wound rolls for attacks made Declare: Pick a friendly unit to use this ability.
+another friendly unit wholly within 12" of them to be by enemy units in the first battle round. Effect: In this battle, that unit is not visible to enemy
+the target. models that are more than 12” away from it.
+Effect: Your general and the target have STRIKE-FIRST ‘ ‘
+this phase. “ ENHANCEMENTS: Give your general | of the following enhancements.
+UT} Passive A Once Per Battle, Enemy Movement Phase
+EGOMANIAK MORK’S EYE PEBBLE
+Effect: If any other friendly units are within your general's | | Effect: In the next shooting phase, friendly units have
+combat range, before you allocate a damage point to your WARD (5+) while they are wholly within 12" of your
+general, roll a dice. On a 4+, you must allocate that damage | | general.
+point to one of those units instead.
+A Once Per Turn, Your Hero Phase 0 Once Per Battle, Any Combat Phase
+KUNNIN’ PLAN EYE-BITER ASH
+Declare: Pick a friendly unit wholly within 12" of your general. Declare: Pick an enemy unit in combat with your general and roll a dice.
+Effect: If that unit uses a RETREAT ability this tum, no mortal damage is} | Effect: On a 1-4, subtract | from hit rolls for attacks made by that unit for
+inflicted on it and it can still use SHOOT and/or CHARGE abilities later the rest of the phase. On a 5+, subtract | from hit rolls for attacks made by
+in the turn. that unit for the rest of the battle.
+* GENERAL
+aR ON GREAT GNASHTOOF KEYWORDS SEL
+1 Q” : x MELEE WEAPONS Attacks Hit Wound Rehd Damage Ability
+| = ‘ A Jagged Boss-stikka 4 3+ 3+ fly 2 Crit (Mortal)
+Es 4 Gnashtoof’s Bone-crushing Fangs 5 4+ 3+ ey Companion
+210 >< 3+ 2 er | >
+< < a di ies
+a) mm er 2) .y,\ Toe
+= ; ‘ & ALL PART OF DA PLAN S" 3 Kae Lu
+é Declare: Pick a friendly unit wholly within 9" of this be A Kee
+2 Your Hero unit to be the target. You cannot pick this unit. F i a *.¢ ay
+CONTROL Phase Effect: Add 3 to the target’s control score until the start aa wr ; fem acc on
+of your next turn. ~* 5
+Sh ie Dh.
+q 1x
+MOVE BEAST-SKEWER KILLBOW § Leyav@uus WAR MACHINE
+‘ 3
+‘ 5 Y RANGED WEAPONS Range Attacks Hit Wound Rend Damage Ability
+= é oi Beast-skewer Bolts 24” 2 4+ 2+ 2 D6 ~~ Crit (Auto-wound)
+= = ; : eR
+i< 5 ve 5+ < nd MELEE WEAPONS Attacks Hit Wound Rend Damage _Ability
+= , Jaggedy Blades 2 4+ 3+ ow - Cp Avi Mortal)
+2 — — aa.
+% SKEWERED CO Roe) tae itever :
+CONTROL - Effect: The Damage characteristic of this unit’s Beast-skewer >> 2, ae | ; RF ny,
+—— Passive Bolts is 6 instead of D6 if the target is a MONSTER. ee &,
+1x
+MOVE MURKNOB — '
+gr WITH BELCHA-BANNA KEYWORDS
+| a \f 4% MELEE WEAPONS Attacks Hit Wound Rend Damage Ability
+_ wn :
+val > Murknob Cleaver 4 4+ 3+ 1 2 Crit (Mortal
+= 6 4+ = Fe ( )
+= , “ab 4 BREATH OF THE MIRE-DRAKES 6 es a
+/ , Declare: Roll a dice for each enemy unit in combat with this unit. & yay ie
+5 Any Oiiiieia Effect: On a |, nothing happens. S, ea) eh
+f, Bees On a 2-5, inflict | mortal damage on that enemy unit. ~ <em> *
+NTROL ere ~ ‘ae . &
+OES P hase On a 6, inflict D3 mortal damage on that unit. oJ 4 4 J
+ah RS,
+5x | 5x
+a =» GUTRIPPAZ KEYWORDS [00
+: y
+\ ) y nk MELEE WEAPONS Attacks Hit Wound Rend Damage .~ Ability
+> w Wicked Hacka 2 4+ 3+ - 1 .” , Crit (Mortal)
+=z 2 §+ = &e LA
+< ‘NS = 4 SCARE TAKTIKZ > >
+= y, \ Effect: Roll a dice. On a 3+. subtract | from ) ¥ NS
+] Any @liyiiiyte bit rolls for attacks that target this unit ths Se ib.
+Ph phase. This ability has no effect on attacks p > a
+CONTROL ase made by HEROES. 4 jae
+, os v >
+3x
+MOVE MAN-SKEWER BOLTBOYZ PGW sm |
+” : : ; : PoE
+. 5 a) RANGED WEAPONS Range Attacks Hit Wound Rend Damage Ability
+| = » Man-skewer Crossbow 18” 2 4+ oe 1 Z Crit (Auto-wound)
+‘ iF 2)
+| z 2 wor = x MELEE WEAPONS Attacks Hit Wound Rend Damage Ability
+= | a Jaggedy Blade 1 4+ 3+ - ee 1 | Crit (Mortal)
+/ , ERTS: j
+/ Sis oh
+~< ] % PICK "EM OFF a a
+Effect: Add | to hit rolls for this unit’s shooting SS
+CONTROL daccte my a : 5 Oss aa
+' Passive attacks if has not used a MOVE ability this turn. (ay

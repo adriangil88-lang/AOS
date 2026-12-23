@@ -1,0 +1,65 @@
+BATTLE TRAITS REGIMENT ABILITIES: Pick | of the following regiment abilities.
+5 tS
+CT} Any Charge Phase 4 Start of the First Battle Round UT Passive
+WAVE OF TERROR DEATH STALKERS CHORUS OF TERROR
+Declare: Pick a friendly unit to use this ability if it Declare: Pick an enemy unit on the battlefield. Effect: Subtract | from hit rolls for combat attacks that
+charged this phase and the charge roll was 10+. Effect: Add | to the Rend characteristic of melee target a friendly unit that charged in the same turn.
+Then, pick an enemy unit within 1" of it to be the target. weapons used for attacks that target that unit.
+Effect: The target has STRIKE-LAST this turn. ; ;
+ENHANCEMENTS: Give your general | of the following enhancements.
+0 Passive © End of Any Turn U} Passive
+ETHEREAL SOULFIRE RING CLOAKED IN SHADOW
+Effect: Ignore negative modifiers to save rolls for Effect: If any models were slain by your general this Effect: No more than | enemy unit can target your
+friendly units (positive and negative). turn, Heal (D6) your general. general with attacks (shooting or combat) per phase.
+™ Once Per Battle, Your Hero Phase Se Passive
+BEACON OF NAGASHIZZAR SHADOW’S EDGE
+Effect: Return | slain model to each friendly unit on Effect: Your general’s Sword of Stolen Hours has
+the battlefield. Crit (Mortal).
+WARD * GENERAL
+weameraes KNIGHT OF SHROUDS RAO SY HERO, INFANTpY, FLY
+; Q” & MELEE WEAPONS Attacks Hit Wound Rend Damage # Ability
+3 Sword of Stolen Hours 5 4+ 3+ 1 q 2 Crit (Auto-wound)
+- an 7
+z= 5 4+ = 0 DISCORPORATE On
+= a” e Declare: Pick a friendly unit wholly within 9" of this ee”
+Your Hero unit to be the target. 4k
+— 2 Phase bia Until the start of your next turn, the target has Y Uy
+VA 5+).
+CONTROL ee ree
+3x .
+WARD ;
+NOVE 6+ SPIRIT HOSTS KEYWORDS INFANTRY, FLY
+Q” 4 MELEE WEAPONS Attacks Hit Wound Rend Damage Ability
+- Spectral Claws and Daggers 6 4+ 4+ - 1 Crit (Auto-wound)
+- 4) =< .
+aS 4+ 2 0 DRAWN TO WAR aatige aN \)
+= as Docusy Effect: Your general has AS Se ih ety
+assive Ward (4+) while they are \ ad pt
+— 1 within 1" of this unit. yf f *)
+CONTROL Vi , ee
+— { _. /
+(ees *
+aS
+5x | 5x
+WARD — .
+MOVE 6+ GRIMGHAST REAPERS KEYWORDS INFANTRY, FLY
+9” id MELEE WEAPONS Attacks Hit Wound Rend Damage Ability
+a Slasher Scythe 2 4+ 3+ 1 1 Crit (Auto-wound)
+z g f
+= | 4+ = 4 REAPED LIKE CORN
+= Ff p a Effect: Combat attacks made by this unit score :
+assive critical hits on unmodified hit rolls of 5+ if the target " :
+= I unit has 5 or more models. =
+CONTROL
+10x | 10x
+WARD ISTE
+$ erm CHAINRASPS KEYWORDS [Sane TERNS
+g” ye MELEE WEAPONS Attacks Hit Wound Rend Damage Ability
+- Malignant Weapon 2 4+ 5+ - 1 Crit (Auto-wound)
+= a”
+a 7 5+ = 42 CHILLING HORDE .
+> a Pacsiv Effect: Add | to wound rolls for combat A
+assive attacks made by this unit if it charged in y
+— l the same turn. fr
+CONTROL Pi , _
+a ¢

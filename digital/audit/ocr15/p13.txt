@@ -1,0 +1,77 @@
+BATTLE TRAITS REGIMENT ABILITIES: Pick | of the following regiment abilities.
+< Once Per Battle, Start of the First Battle Round ® Your Hero Phase A Once Per Battle (Army), Your Movement Phase
+UNDER THE LIGHT OF THE BAD MOON THE LUNATIC HORDES THE HAND OF GORK
+Declare: Pick a terntory (either friendly ternitory or enemy Declare: Pick a friendly Moonclan Stabbas unit to use | | Declare: Pick a friendly unit that is not in combat to use
+territory) to be under the Light of the Bad Moon. If both this ability. this ability.
+playesscamuse this ability; the playess roll off and the winner Effect: You can return up to D3 slain models to that Effect: Remove that unit from the battlefield and set it
+picks a territory to be under the Light of the Bad Moon ; saves wee than: O° eoniall enemy units
+The territory picked remains under the Light of the Bad Moon in va EE Re ere eee BORED Sey ee
+the first and second battle rounds. In the third and fourth battle KEYWORDS CORE
+rounds, the other territory is under the Light of the Bad Moon.
+Effect: While a fnendly unit is wholly within the territory that is ENHANCE MENTS: Give your general 1 of the following enhancements.
+nil the ra of the Bad Moon, the appropriate effect below A Endo f Any Turn ry] Passive
+- Frothing Zealots: \f the unit is a Moonclan Stabbas unit, FIGHT ANOTHER DAY THE CLAMMY COWL
+add 3 to its control score Declare: Pick your general to use this ability if they Effect: Subtract | from hit rolls for attacks that target
+- Lunar Squigs: If the unit is a Squig Hoppers unit, no mortal used a FIGHT ability this turn. your general.
+damage 1s inflicted on it when it uses RETREAT abilities: Effect: Your general can make a 2D6" move but cannot
+- Moonlit Hide: If the unit is a Rockgut Troggoths unit, add | ne
+See end that move in combat.
+to save rolls for it.
+One of your units of Squig Hoppers is not set up during U Passive OU Once Per Battle, Enemy Movement Phase
+the deployment phase. Instead, from the third battle round HALLUCINOGENIC FUNGUS BREW NIGHTSHADE MUSHROOM
+onwards, they can use the following ability: Effect: Your general has WARD (4+) in the first battle Declare: Pick a friendly unit within your general’s
+atl Nour Mavemtnl Phase round, WARD (5+) in the second battle round, and combat range.
+pray ; WARD (6+) in the third and fourth battle rounds. Effect: That unit cannot be targeted by shooting attacks
+SQUIGALANC HE ; ; in the next shooting phase.
+Effect: Set up this unit wholly within your territory,
+Wholly within 3" of a battlefield edge and more than 6"
+from all enemy units.
+Ye LOONBOSS
+Move |\ 6+ KEYWORDS [ECC cS
+”
+5 NC MELEE WEAPONS Attacks Hit Wound Rend Damage Ability
+= Ng 2 Moon-slicer 5 4+ 4+ 1 D3 -
+z 5 4+ = :
+as £3 ~ m oO I'M DABOSS - Beckon the Loonatic Hordes: \f the target Sars "ye
+= J ’ Declare: Pick a friendly Moonclan __ unit is not in combat, you can return D6 je 4
+y) ath saat Mee Stabbas unit wholly within 12" of slain models to it. wt
+>» lf Phase this unit to be the target. - Stab ’Em Good!;: Add | to hit rolls for Ve.
+CONTROL ¢ Effect: Pick 1: attacks made by the target unit until the start ae i
+<<< of your next turn. es,
+5x | 5x
+MOVE SQUIG HOPP ERS KEYWORDS CAVALRY, FLY
+”
+: D6+8 *« MELEE WEAPONS Attacks Hit Wound Rend Damage Ability
+= X@ - Slitta 2 4+ 5+ . 1 .
+. ¥ 3
+i 2 f, . 6+ 2 Squig’s Fang-filled Gob 3 4+ 3+ 1 f 1 Companion
+bal \ mm
+rf 4 BOING! BOING! BOING!
+1 An Declare: Pick an enemy unit that any models in this unit *
+>» yy y passed across this phase to be the target, then roll a dice aces
+, CONTROL i Movement for each model in this unit that did so. wea *
+Phase Effect: For each 4+, inflict | mortal damage on the target. Pa
+WARD Gas
+MOVE ae ROCKGUT TROGGOTHS WORDS SS
+”
+6 71 RANGED WEAPONS Range Attacks Hit Wound Rend Damage Ability
+= Ng x Throwin’ Boulders 10” 1 5+ 2+ 2 D3 -
+= > 5 m 7 : ous
+< 5 ys Qar < & MELEE WEAPONS Attacks Hit Wound Rend Damage ... ~ Ability
+= 4 Massive Stone Maul 2 4+ 2+ 2 3 Geli Vigo
+2 ll 0 REGENERATION > e pe -
+CONTROL / Effect: Heal (D3) this unit. y wa
+Coca Start of iy f
+Any Turn weal
+™ | 10x | 10x
+WwW MOVE | MOONCLAN STABBAS Ee ANLO) aby | INFANTRY, REINFORCEMENTS
+”
+5 4 MELEE WEAPONS Attacks Hit Wound Rend Damage Ability
+= Ng . Stabba 2 4+ St ; 1 .
+2 | 5+ 2 )
+< ae ‘Ne = | NETTERS Z
+= = 2 he A Declare: Pick an enemy INFANTRY unit in combat with
+: | ny this unit to be the target. A
+~ y Combat Effect: Roll a dice. On a 2+, subtract | from hit rolls for |
+NTROL , attacks made by the target unit this phase.
+ea fy Phase P

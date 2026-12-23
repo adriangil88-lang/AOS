@@ -1,0 +1,92 @@
+BATTLE TRAITS REGIMENT ABILITIES: Pick 1 of the following regiment abilities.
+4 Once Per Turn (Army), End of Any Turn © Your Hero Phase 71 Your Shooting Phase
+VENGEANCE OF AZYR SCALED AEGIS FOLLOWERS OF HUANCHI
+Declare: Pick each enemy unit in combat with a Declare: Pick a friendly SAURUS unit to be the target. Declare: Pick a friendly SKINK unit to be the target.
+friendly SAURUS unit to be the targets. Effect: Roll a dice. On a 3+, that umt has WARD (6+) Effect: Roll a dice. On a 3+, the target’s ranged
+Effect: Roll a dice for each target. On a 4+, inflict | until the start of your next turn. weapons have Crit (Auto-wound) for the rest of the
+mortal damage on the target. turn, including Companion weapons.
+HIDDEN HUNTERS ENHANCEMENTS: Give your general | of the following enhancements.
+Your 2 Hunters of Huanchi units and the Spawn of A Your Hero Phase *« Any Combat Phase
+CRS Ren BTR T1OE et Tip Siting Sie deployment passe. INSTINCTIVE COMMANDER SAVAGE MAULING
+Instead, from the third battle round onwards, they can Declare: Pick a visible friendly unit wholly within 12" of your Declare: Pick an enemy unit in combat with your
+use the following ability: general and not in combat to be the target general to be the target.
+A Your Movement Phase Beet: nol a ane ae at, ihe mes: Bet minedeatel eee Effect: Ward rolls cannot be made for the target for
+. : ; Normal Move’ ability as if it were your movement phase. 2 =
+CHAMELEON AMBUSH the rest of the turn.
+Effect: Set up this unit anyw here on the battlefield 4 Any Combat Phase 1% End of Any Turn
+more than 6" from all enemy units. a _— - . :
+VENOMITE SWARM BLESSED BY THE OLD ONES
+The models in Sunblood Pack wnit are Declare: Pick an enemy unit in combat with your general to be Declare: Your general must use this ability if it has
+I Sunblood and 2 Saurus Bodyguard. “Ys 4 the target been destroyed. Roll a dice.
+Each wiodal te armed with Celestite Weapons. Eg Effect: af your general's Venomites token is on the battlefield, Effect: On = 94+. you can set up a replacement unit
+Sunblood Pack «nits Venomites are a token. roll a D3. Ona 1, remove that token from the battlefield. Hite’ Seam bood cnodel anywhere-on the baleela
+Venomites On a 2+, inflict an amount of mortal damage on the target equal eee a vies ee pant ee
+Designer’s Note: Even though the Sunblood Pack is to the roll. more than 6” from all enemy units.
+a unit of three models, it is referred to as your ‘general’.
+* GENERAL
+MOVE SUNBLOOD PACK KEYWORDS ON
+ay ;
+. 5 yon MELEE WEAPONS Attacks Hit Wound Rend Damage Ability
+=r “i : . ee
+= Ng a, Celestite Weapons 3 3+ 3+ 1 2 ae Sey?
+< 3 tt < Oo SCALED PROTECTORS + SAVAGE BELLOW a
+= ' 2 Effect: While this unit includes a Declare: Pick a visible friendly unit ee! as
+4 1 ENSIMC EE Sunblood, ignore the first damage Your wholly bh et OE sine nan ua be the 3 a
+point that would be allocated to this bag geass las ce BE coc \
+: % . a Hero Effect: On a 3+, the target's weapons > Ny :
+CONTROL , unit each phase and add 1 to this Ph have Crit (2 Hits) for the rest of the turn, 4 Or
+eee unit's control score. ase including Companion weapons. * rte
+1x
+more SPAWN OF CHOTEC KEYWORDS BEAST, SKINK
+”
+\ 5 Wa RANGED WEAPONS Range Attacks Hit Wound Rend Damage Ability
+= Nf x Glob of Flame Acid 16” 1 4+ 2+ 2 D3+3 | Geeépanion
+. = 8 es a z & MELEE WEAPONS Attacks Hit Wound Rend Damage i V
+) a mm . :
+2° ‘ Fiery Maw 3 3+ 3+ 2 3 bnic n
+] SUN ACOLYTES \ a /, uy 4
+y @ Effect: This unit has a crew of 3 Sun Acolytes that are tokens. Add | to this ’ ae y/ A
+CONTROL Passive unit's control score for each Sun Acolyte it has. If this unit has no Sun Acolytes, ys rs S58 ‘adv, »
+——— ae it has a maximum control score of |, Each tme you make an unmodified save roll ye ie ° mn
+of | for this unit, remove | of its Sun Acolytes from the battlefield after the wt -_- 7 a » jr
+ATTACK ability has been resolved (the damage point ts still inflicted),  S -° “ny hee
+10 L aut wae ox Se owe -- 4 Ls
+x
+Pe SAURUS WARRIORS KEYWORDS [RENE
+”
+: 5 * MELEE WEAPONS Attacks Hit Wound Rend Damage Ability
+- Ng E. Celestite Club 2 3+ 3+ 1 1 -
+= > ‘
+< z 4+ < — Ke a)
+= rm Fy ORDERED COHORTS ° 7. “yg
+: / s. ° Effect: Add | to save rolls for this unit while it ' Poa
+] Passive F : aces Is
+y is contesting an objective you control. ea
+CONTROL ,
+: eRe ec. 4 “Se oare
+5x | 5x
+| MOVE HUNTERS OF HUANCHI KEYWORDS INFANTRY, SKINK
+‘ ” ’
+| 8 Ma RANGED WEAPONS Range Attacks Hit Wound Rend Damage Ability
+al yA : oo) - -
+&- Y, Dartpipe 10 2 3+ 3+ 1
+< l 6+ - od MELEE WEAPONS Attacks Hit Wound Rend Damage Ability.
+- a nt
+= ; ' Feeble Claws 1 4+ 5+ s 1 =a
+\ =. aie
+| | % STAR-VENOM a
+y Anv Sk ting Declare: Pick an cnemy unit that had any damage points allocated to it this turn by attacks made with this &' “
+CONTROL ; Any SROOUnS Fa Dartpipes to be the target e
+—— Phase Effect: Roll a dice. On a 2+, subtract | from wound rolls for the target's combat attacks for the rest of the turn. m9
+3x
+MOVE TERRAWINGS KEYWORDS BEAST, FLY
+”
+l Z send MELEE WEAPONS Attacks Hit Wound Rend Damage Ability
+Ss Ng = Snapping Beaks 3 4+ 4+ : 1 Companion
+= 2 5+ = : Gs cae
+< "a ‘NE rn « NERVE-SHREDDING SCREECHES Z
+= y, . eat is b Declare: Pick an enemy unit in combat with this unit to be the target.
+, | ny Lom at Effect: Roll a dice. On a 4+, subtract | from hit rolls for the target’s combat (AR
+le Phase attacks for the rest of the turn.
+CONTROL ¢
+SS e

@@ -214,3 +214,6 @@ Motor corregido: (1) Channel Wrath ahora suma +1 también a las tiradas de CANTO
 - All-out Attack: +1 impactar (incl. Companion) solo para esa habilidad; −1 salvación hasta fin de turno sin acumular. All-out Defence: +1 salvación hasta resolverse la habilidad.
 - Ventanas de comandos «Enemy…» al FINAL de la fase (Core 12.0: primero actúa el jugador activo); oráculo 14 `CP-orden` y cobertura de todos los comandos.
 - Regresión: oráculos 1–14 sin violaciones; sim_test base idéntico.
+
+## Oráculo 15 — fidelidad de perfiles (22-dic-2026)
+- A) motor vs data/*.json en los 43 ejércitos (modelos, Move, Health, Save, Control, Ward, keywords, armas, peanas, general): 213 unidades, 359 armas, 2088 comprobaciones, sin violaciones. B) contraste independiente con el PDF original por OCR (audit/ocr15): 192 armas confirmadas del todo, 96 parciales, 5 conflictos revisados a mano (OCR), sin errores de dato. Mutantes (Health, Ward, arma del PDF) detectados. Límites listados en el propio oráculo.

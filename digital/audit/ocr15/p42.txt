@@ -1,0 +1,69 @@
+BATTLE TRAITS REGIMENT ABILITIES: Pick 1 of the following regiment abilities.
+@ Once Per Turn (Army), Any Combat Phase ed Passive 5e Once Per Turn (Army), Your Hero Phase
+AURA OF ANTIQUITY OVERWHELMING HORDES DEATHMARCH
+Declare: Pick an enemy unit in combat with any Effect: Add | to wound rolls for combat attacks made Declare: Pick a friendly non-HERO unit that is not in
+friendly units to be the target. by friendly non-HERO units that target a unit that has combat to be the target.
+Effect: Roll a dice. On a 3+, subtract | from the Rend fewer models than the attacking unit. Effect: For the rest of the turn, add |" to the target’s
+characteristic of the target’s melee weapons until the Move characteristic and add 3 to its control score.
+start of your next turn.
+THE UNQUIET DEAD ENHANCEMENTS: Give your general | of the following enhancements.
+One of your Deathrattle Skeletons units is not set up % Passive 0 Passive
+during the deployment phase. Instead, from the third SHYISHAN BLADE STOLEN ANIMUS
+battle round onwards, it can use the following ability: Effect: The Rend characteristic of your general’s Effect: Each time your general scores a critical hit,
+A Once Per Battle (Army), Your Movement Phase Baleful Tomb Blade is 2. _ (2) = general after the ATTACK ability has
+THE RISING DEAD been resolved,
+Effect: Set up this unit anywhere on the battlefield
+wholly within 3" of a battlefield edge and more than A Your Charge Phase CT} Once Per Battle, Any Combat Phase
+6" from all enemy units. PROPELLED BY HATE SOUL-DRAIN PENDANT
+Declare: Pick another friendly unit wholly within 12" Declare: Pick an enemy unit in combat with your
+of your general to be the target. general to be the target.
+Effect: You can re-roll charge rolls for the target for Effect: Roll a dice. On a 2+, the target has
+the rest of the turn. STRIKE-LAST for the rest of the turn.
+WARD * GENERAL
+eg WIGHT KING KEYWORDS [ONT
+”
+. 4 a MELEE WEAPONS Attacks Hit Wound Rend Damage, | Ability
+= \g m Baleful Tomb Blade 5 4+ 3+ 1 2 a Crit (Mortal)
+z 5 3+ 2 2) NSE as
+7 S ys \ ae 4 KING OF SHAMBLING BONES * eons, A
+= J . Declare: Pick a friendly DEATHRATTLE unit wholly bot SF Ry
+34 biylt as ldet@e within 12” of this unit to be the target. vate , 4 >
+> a Phase Effect: Roll a dice. On a 2+, add | to hit rolls for combat hi: +s
+, CONTROL Ff attacks made by the target for the rest of the turn. — es
+J x ty bes
+in
+WARD 10x
+BES BARROW GUARD KEYWORDS oo
+a3
+| *« MELEE WEAPONS Attacks Hit Wound Rend Damage Ability
+= Ng - Wight Blade 2 4+ a oe 1 Crit (Mortal)
+<1 X42 et
+ual f= m 0 GUARDIANS OF THE KING xd
+= ve 1» : Effect: While your general is within ; K am
+l Passive this unit’s combat range, both this unit 4 r A
+> ii and your general have WARD (5+). ai vo
+, CONTROL fF Py iy ,
+WARD ‘i
+MOVE 6+ BARROW KNIGHTS KEYWORDS
+”
+l 0 rd MELEE WEAPONS Attacks Hit Wound Rend Damaje, | Ability
+i Ng ? Barrow Lance 2 4+ 3+ 1 13 x Rehr
+< 3 2 Vt z Skeletal Steed’s Hooves and Teeth 2 5+ 3+ - 12 Ea a
+f deer ‘
+= 4 h ae
+is CURSED TO RISE ONCE MORE “>
+> I y End of Effect: You can return | slain model | oiicaaae *\
+. t
+no
+WARD 10x | 10x
+} MOVE ‘cae DEATHRATTLE SKELETONS exer
+a3
+4 &« MELEE WEAPONS Attacks Hit Wound; Rend Damage Ability
+= Ng - Ancient Weapon 2 4+ 4+ Or; 1 -
+= | A St 2 ; ,
+hal Ta 14 m i SKELETON LEGION % F
+= ra _ E d f Effect: You can return D3 slain © Be
+| nd o models to this unit. | ieee
+7 i” Any Turn u = he ‘
+, CONTROL fF ~ mm 22°.
+A a \ al

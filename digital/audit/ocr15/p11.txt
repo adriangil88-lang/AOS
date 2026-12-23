@@ -1,0 +1,83 @@
+BATTLE TRAITS REGIMENT ABILITIES: Pick 1 of the following regiment abilities.
+$e Once Per Battle Round (Army), Start of Battle Round 0 Passive XC Passive
+DELUSIONS AND MADNESS DELUSION OF THE SENTINEL DELUSION OF THE HUNTER
+Declare: You must use this ability at the start of each Effect: While you believe this DELUSION, add | to Effect: While you believe this DELUSION, add | to
+battle round. If it is the first battle round, pick a ward rolls for friendly units while each model in the wound rolls for combat attacks made by friendly units
+DELUSION. Otherwise, make a delusion roll by rolling unit is contesting an objective. while no models in the unit are contesting an objective.
+a D6.
+Effect: On a 1-3, you must pick a different DELUSION | DeLesion FEU [  DeLusion
+to the one you picked last time. On a 4+, you must pick KEYWORDS DELUSIO KEYWORDS DELUSION
+the same DELUSION as last time. For the rest of the ENHANCEMENTS: Giv .
+‘a pHs eek : Give your general | of the following enhancements.
+battle round, you believe the DELUSION you picked. ~ <
+> =F ———— 4 Once Per Battle, Reaction: You declared the A End of Any Turn
+Once Fer Turn (Army), End of Any Turn ‘Delusions and Madness’ ability COMPANION OF THE HUNT
+DELUSION at THE GREAT BEARS. : ALMOST LUCID Effect: If your general is not in combat, they can
+Declare: If you believe this DELUSION, pick each Effect: You can tecsoll the delusion roll: move 3". They cannot move into combat during any
+friendly unit on the battlefield to be the targets. part of that move.
+Effect: Heal (1) each target. If the target is a SERFS
+unit, return D3 slain models to it instead. <} Once Per Battle, Any Combat Phase 7? Once Per Battle, Your Shooting Phase
+KEYWORDS DELUSION A WORTHY CHALLENGE CHOIRMASTER
+Declare: Pick an enemy unit that started the battle with 3 or Declare: Pick a visible enemy unit within 6" of your
+od Bont . fewer models and 1s in combat with your general to be te target general to be the target. .
+ngage ie HE a pees seatiggh sci Ae ects ses reine rma is eee Effect: For the rest of the turn, add | to the Damage
+Effect: While you believe this DELUSION, if the wir dherece “ oer, a =a, fen en vou ral characteristic of friendly units’ ranged weapons for
+unmodified charge roll for a friendly HERO or ; ge ee ee attacks that target that enemy unit.
+KNIGHTS unit is 8+, add | to hit rolls for that unit’s and the target are picked to use a FIGHT ability, all of their ~ °
+F x snk attacks must target each other.
+combat attacks for the rest of the turn. ene z ss cts :
+; * If they refuse. the target has STRIKE-LAST for the rest of
+KEYWORDS DELUSION the phase
+Weve = X&X GENERAL :
+MOVE + RRA REWARD ae : ; ‘
+ns 6 ABHO NT GO A EN ORAZ O) Sade | HERO, WIZARD, INFANTRY, FLY
+‘ I 2 yd MELEE WEAPONS Attacks Hit Wound Rend Damage Ability
+ae , fo >
+= Kos wn Gory Talons and Fangs 5 3+ 3+ 1 2 — J
+“ta 5+ = ee e/a
+Pr 4 ~ ~ | SOUND THE PURSUIT! A \CReay i
+= 4 . Declare: Pick a friendly unit wholly within 12” of this unit to be the target, then ? aM 4 Ae )
+9 bitte s (oat Me make a casting roll of 2D6.  ——es.
+Effect: On a 6+, until the start of your next turn, when making charge rolls for A OR:
+Phase a ene \ ae
+» CONTROL fF the target, add | to the number of dice rolled, to a maximum of 3, then remove i PS
+—————__——_— 1 dice of your choice and use the remaining dice as the charge roll. Te, Sie
+WARD 10x
+MOVE 6+ ROYAL BEASTFLAYERS KEYWORDS INFANTRY, SERFS
+3
+6 *« MELEE WEAPONS Attacks Hit Wound Rend Damage Ability
+~ \X@ - Beastflayer Weapons 3 4+ 4+ - i\ he,
+=< | 6+ = +} \, ee
+ei 4 ~ a A LIE OF THE LAND ae =
+= 4 . Your Effect: If this unit is not in combat and is wholly within 6" of a y & 3
+| battlefield edge, remove this unit from the battlefield and set it up of Le
+= oy i
+>» ‘tl Movement again wholly within 6" of a battlefield edge and more than 6" ye / Ss - e
+, CONTROL ¥¢ Phase from all enemy units. gy} oh Wad
+o) WARD 3x
+MOVE 6+ CRYPT HORRORS 74 DA's. 2 0) 24 Dow INFANTRY, KNIGHTS, REINFORCEMENTS
+3
+7 od MELEE WEAPONS Attacks Hit Wound Rend Damage — Ability
+= ‘ yo p — 2 Gr £
+= 4 Kos o Club and Septic Talons 4 4+ 3+ 1 2 PM a
+a f <a" = 40 HOLY BLADES OF BONE ge Se
+= 4 . Declare: Pick an enemy unit in combat with this unit ee —. UCU
+| Any Oey te and that charged this turn to be the target. ' wd <
+7 li Phase Effect: Roll a dice for each model in the target unit. . 4
+, CONTROL ¢ For each 5+, inflict 1 mortal damage on the target unit. | \
+ty. ita 23 P ioe
+nA
+WARD 3x
+MOVE 6+ CRYPT FLAYERS KEYWORDS INFANTRY, KNIGHTS, FLY
+ay
+I Z 4 RANGED WEAPONS Range Attacks Hit Wound Rend Damage Ability
+~ Ng yi Death Scream 10” 4 4+ 3+ 2 1 Shoot in Combat
+- = ; ; au
+< 4 4 \ st < 4 MELEE WEAPONS Attacks Hit Wound Rend Damage Ability
+= vA ‘ Piercing Talons 4 4+ 3+ 1 1 Coe ea |
+J 1 Sa (we x iW
+_ -— , UNHOLY CHORUS oe ¥
+. CONTROL / ; Declare: Pick a visible enemy unit within 10" of this unit to be the target. : /
+es Your Shooting Effect: For the rest of the turn, subtract an amount from the target’s
+Phase control score equal to the number of damage points allocated to the target 4 »‘
+this phase by this unit’s shooting attacks. 7 a
