@@ -1,6 +1,6 @@
 {"page":42,"faction":"Soulblight Gravelords","name":"Deathrattle Wight King (Deathrattle Vanguard)","source":"LuckyGoat Cheat Sheets 16-mar-2026 pg42",
 "traits":[
-{"n":"Aura of Antiquity","t":"Once Per Turn (Army), Any Combat Phase","text":"Declare: Pick an enemy unit in combat with any friendly units to be the target. Effect: Roll a dice. On a 3+, subtract 1 from the Rend characteristic of the target's melee weapons until the start of your next turn."},
+{"n":"Aura of Antiquity","t":"Once Per Turn (Army), Your Combat Phase","text":"Declare: Pick an enemy unit in combat with any friendly units to be the target. Effect: Roll a dice. On a 3+, subtract 1 from the Rend characteristic of the target's melee weapons until the start of your next turn."},
 {"n":"The Unquiet Dead","t":"Setup","text":"One of your Deathrattle Skeletons units is not set up during the deployment phase. Instead, from the third battle round onwards, it can use the following ability: THE RISING DEAD (Once Per Battle (Army), Your Movement Phase) - Effect: Set up this unit anywhere on the battlefield wholly within 3\" of a battlefield edge and more than 6\" from all enemy units."}],
 "regiment":[
 {"n":"Overwhelming Hordes","t":"Passive","text":"Effect: Add 1 to wound rolls for combat attacks made by friendly non-HERO units that target a unit that has fewer models than the attacking unit."},
@@ -13,13 +13,13 @@
 "units":[
 {"n":"Wight King","general":true,"models":1,"mv":4,"hp":5,"sv":"3+","ctl":2,"ward":"6+","kw":["HERO","INFANTRY"],
  "weapons":[{"n":"Baleful Tomb Blade","k":"melee","a":"5","h":"4+","w":"3+","r":"1","d":"2","ab":"Crit (Mortal)"}],
- "abil":[{"n":"King of Shambling Bones","t":"Your Hero Phase","text":"Declare: Pick a friendly DEATHRATTLE unit wholly within 12\" of this unit to be the target. Effect: Roll a dice. On a 2+, add 1 to hit rolls for combat attacks made by the target for the rest of the turn."}]},
+ "abil":[{"n":"King of Shambling Bones","t":"Your Hero Phase","text":"Declare: Pick a friendly unit wholly within 12\" of this unit to be the target. Effect: Roll a dice. On a 2+, add 1 to hit rolls for combat attacks made by the target for the rest of the turn."}]},
 {"n":"Barrow Guard","models":10,"mv":4,"hp":1,"sv":"4+","ctl":1,"ward":"6+","kw":["INFANTRY"],
  "weapons":[{"n":"Wight Blade","k":"melee","a":"2","h":"4+","w":"3+","r":"1","d":"1","ab":"Crit (Mortal)"}],
  "abil":[{"n":"Guardians of the King","t":"Passive","text":"Effect: While your general is within this unit's combat range, both this unit and your general have WARD (5+)."}]},
 {"n":"Barrow Knights","models":5,"mv":10,"hp":3,"sv":"4+","ctl":1,"ward":"6+","kw":["CAVALRY"],
  "weapons":[{"n":"Barrow Lance","k":"melee","a":"2","h":"4+","w":"3+","r":"1","d":"1","ab":"Crit (Mortal), Charge (+1 Damage)"},{"n":"Skeletal Steed's Hooves and Teeth","k":"melee","a":"2","h":"5+","w":"3+","r":"-","d":"1","ab":"Companion"}],
- "abil":[{"n":"Cursed to Rise Once More","t":"End of Any Turn","text":"Effect: You can return 1 slain model to this unit."}]},
+ "abil":[{"n":"Cursed to Rise Once More","t":"End of Your Turn","text":"Effect: You can return 1 slain model to this unit."}]},
 {"n":"Deathrattle Skeletons","models":10,"count_units":2,"mv":4,"hp":1,"sv":"5+","ctl":1,"ward":"6+","kw":["INFANTRY"],
  "weapons":[{"n":"Ancient Weapon","k":"melee","a":"2","h":"4+","w":"4+","r":"-","d":"1","ab":"-"}],
  "abil":[{"n":"Skeleton Legion","t":"End of Any Turn","text":"Effect: You can return D3 slain models to this unit."}]}

@@ -3,7 +3,7 @@
 {"n":"Wave of Terror","t":"Any Charge Phase","text":"Declare: Pick a friendly unit to use this ability if it charged this phase and the charge roll was 10+. Then, pick an enemy unit within 1\" of it to be the target. Effect: The target has STRIKE-LAST this turn."},
 {"n":"Ethereal","t":"Passive","text":"Effect: Ignore negative modifiers to save rolls for friendly units (positive and negative)."}],
 "regiment":[
-{"n":"Death Stalkers","t":"Start of the First Battle Round","text":"Declare: Pick an enemy unit on the battlefield. Effect: Add 1 to the Rend characteristic of melee weapons used for attacks that target that unit."},
+{"n":"Death Stalkers","t":"Once Per Turn (Army), Start of First Battle Round","text":"Declare: Pick an enemy unit on the battlefield. Effect: Add 1 to the Rend characteristic of melee weapons used for attacks that target that unit."},
 {"n":"Chorus of Terror","t":"Passive","text":"Effect: Subtract 1 from hit rolls for combat attacks that target a friendly unit that charged in the same turn."}],
 "enh":[
 {"n":"Soulfire Ring","t":"End of Any Turn","text":"Effect: If any models were slain by your general this turn, Heal (D6) your general."},

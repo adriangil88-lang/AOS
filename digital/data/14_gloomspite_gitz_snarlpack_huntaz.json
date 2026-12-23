@@ -17,7 +17,7 @@
  "abil":[{"n":"I Got Dis, Boss","t":"Passive","text":"Effect: While a friendly Snarlboss is within this unit's combat range, both this unit and that Snarlboss have WARD (5+)."}]},
 {"n":"Snarlpack Cavalry","models":3,"count_units":2,"mv":12,"hp":3,"sv":"4+","ctl":1,"kw":["CAVALRY"],
  "weapons":[{"n":"Pointy Skewas","k":"melee","a":"4","h":"4+","w":"5+","r":"-","d":"1","ab":"Charge (+1 Damage)"},{"n":"Giant Snarlfang's Jaws","k":"melee","a":"3","h":"4+","w":"3+","r":"-","d":"2","ab":"Companion"}],
- "abil":[{"n":"Frazzleburned Scrap","t":"Once Per Turn (Army), Any Combat Phase","text":"Effect: If this unit charged this turn, it has STRIKE-FIRST for the rest of the turn."}]},
+ "abil":[{"n":"Frazzleburned Scrap","t":"Passive","text":"Effect: This unit has STRIKE-FIRST if it charged in the same turn."}]},
 {"n":"Sunsteala Wheelas","models":1,"count_units":2,"mv":12,"hp":6,"sv":"4+","ctl":2,"kw":["WAR MACHINE","CORE","MOVE"],
  "weapons":[{"n":"Grot Bow","k":"ranged","rng":"15\"","a":"2","h":"4+","w":"5+","r":"-","d":"1","ab":"-"},{"n":"Wheela Slicers and Stabbin' Stikka","k":"melee","a":"4","h":"4+","w":"4+","r":"-","d":"1","ab":"-"},{"n":"Snarlfang's Slavering Jaws","k":"melee","a":"4","h":"4+","w":"3+","r":"-","d":"2","ab":"Companion"}],
  "abil":[{"n":"Careening Destruction","t":"Your Movement Phase","text":"Effect: This unit can move a distance up to its Move characteristic. It can pass through other models and the combat ranges of enemy units, but it cannot end that move in combat. Then, pick up to 1 enemy INFANTRY unit that this unit passed across during that move to be the target. Inflict D3 mortal damage on the target. Designer's Note: This unit can use this ability even if it is in combat."}],

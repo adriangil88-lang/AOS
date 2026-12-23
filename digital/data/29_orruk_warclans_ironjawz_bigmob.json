@@ -17,7 +17,7 @@
 {"n":"Ardboyz","models":5,"count_units":2,"mv":4,"hp":2,"sv":"3+","ctl":1,"kw":["INFANTRY"],
  "weapons":[{"n":"Choppa or Stikka","k":"melee","a":"2","h":"4+","w":"3+","r":"1","d":"1","ab":"Anti-charge (+1 Rend)"}],
  "abil":[{"n":"Shield Bash","t":"Any Combat Phase","text":"Declare: Pick an enemy unit within 1\" of this unit to be the target. Effect: Make a shield bash roll of D6 for each model in this unit that is within 3\" of the target. For each 6, inflict 1 mortal damage on the target."}]},
-{"n":"Brute Ragerz","models":3,"mv":4,"hp":3,"sv":"5+","ctl":1,"kw":["INFANTRY","BRUTE"],
+{"n":"Brute Ragerz","models":3,"mv":4,"hp":3,"sv":"5+","ctl":1,"kw":["INFANTRY","BRUTE","REINFORCEMENTS"],
  "weapons":[{"n":"Rager Weapons","k":"melee","a":"3","h":"4+","w":"2+","r":"1","d":"2","ab":"-"}],
  "abil":[{"n":"Unleashed Rage","t":"Passive","text":"Effect: This unit has STRIKE-FIRST if it charged in the same turn."}]},
 {"n":"Brutes","models":5,"mv":4,"hp":3,"sv":"3+","ctl":1,"kw":["INFANTRY","BRUTE"],

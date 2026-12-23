@@ -23,7 +23,7 @@
 {"n":"Beast of Nurgle","models":1,"mv":7,"hp":8,"sv":"5+","ctl":1,"ward":"5+","kw":["BEAST"],
  "weapons":[{"n":"Filthy Claws and Slobbering Maw","k":"melee","a":"5","h":"4+","w":"3+","r":"1","d":"D3","ab":"Companion"}],
  "abil":[{"n":"Attention Seekers","t":"Any Charge Phase","text":"Declare: If this unit charged this phase, pick an enemy unit in combat with it to be the target. Effect: Roll a D3. On a 2+, inflict an amount of mortal damage on the target equal to the roll."}]},
-{"n":"Rotmire Creed","models":10,"mv":5,"hp":1,"sv":"6+","ctl":1,"ward":"6+","kw":["INFANTRY"],
+{"n":"Rotmire Creed","models":10,"mv":5,"hp":1,"sv":"6+","ctl":1,"ward":"6+","kw":["INFANTRY","REINFORCEMENTS"],
  "weapons":[{"n":"Contagion Blowpipes","k":"ranged","rng":"12\"","a":"2","h":"4+","w":"3+","r":"-","d":"1","ab":"Crit (Auto-wound)"},{"n":"Bilewood Weapons","k":"melee","a":"2","h":"4+","w":"4+","r":"-","d":"1","ab":"-"}],
  "abil":[{"n":"Bilewood Stilts","t":"Passive","text":"Effect: No mortal damage is inflicted on this unit when it uses RETREAT abilities."}]}
 ]}

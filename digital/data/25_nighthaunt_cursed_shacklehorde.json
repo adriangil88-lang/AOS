@@ -4,7 +4,7 @@
 {"n":"Spectral Procession","t":"Setup / Once Per Turn (Army), Your Movement Phase","text":"1 of your Bladegheist Revenants units and 1 of your Dreadscythe Harridans units start the battle in reserve. From the second battle round onwards, you can use the following ability: CACKLING ARRIVAL - Declare: Pick 1 of your units in reserve. Effect: Set up that unit anywhere on the battlefield more than 6\" from all enemy units."}],
 "regiment":[
 {"n":"Discorporate","t":"Once Per Turn (Army), Any Hero Phase","text":"Declare: Pick a friendly unit to be the target. Effect: Roll a dice. On a 3+, add 1 to save rolls for the target for the rest of the turn."},
-{"n":"Mounting Dread","t":"End of Any Turn","text":"Declare: Pick a friendly unit to be the target. Effect: Roll a dice. On a 2+, subtract the current battle round number from the control scores of enemy units while they are in combat with the target."}],
+{"n":"Mounting Dread","t":"Once Per Turn (Army), End of Any Turn","text":"Declare: Pick a friendly unit to be the target. Effect: Roll a dice. On a 2+, for the rest of the turn, subtract the current battle round number from the control scores of enemy units while they are in combat with the target."}],
 "enh":[
 {"n":"Unholy Visage","t":"Your Hero Phase","text":"Declare: Pick a visible enemy unit within 6\" of your general to be the target. Effect: Roll a dice. On a 3+, the target must immediately use a RETREAT ability as if it were the enemy movement phase. Immediately after that ability has been resolved, if the target is in combat, inflict 2D3 mortal damage on it."},
 {"n":"Tales of Horror","t":"Once Per Battle, Any Combat Phase","text":"Declare: Pick an enemy INFANTRY or CAVALRY unit within 6\" of your general to be the target. Effect: For the rest of the battle, if the target is replaced using the 'Call for Reinforcements' ability, halve the number of models in the replacement unit, rounding up."},
@@ -19,7 +19,7 @@
  "abil":[{"n":"Another Link in the Chain","t":"Your Combat Phase","text":"Effect: Roll a dice. Add 1 to the roll if this unit is wholly within 12\" of any friendly Spirit Torments. On a 3+, for the rest of the turn, add 1 to hit rolls for combat attacks made by friendly units while they are wholly within 12\" of this unit."}]},
 {"n":"Bladegheist Revenants","models":5,"count_units":2,"reserve":true,"mv":8,"hp":2,"sv":"6+","ctl":1,"ward":"5+","kw":["INFANTRY","FLY"],
  "weapons":[{"n":"Tomb Greatblade","k":"melee","a":"2","h":"3+","w":"3+","r":"1","d":"1","ab":"Crit (Auto-wound)"}],
- "abil":[{"n":"Thrashing Desperation","t":"Passive","text":"Effect: While this unit contests an objective you control, enemy units cannot end a charge move within ½\" of this unit unless the unmodified charge roll was 7 or more."}]},
+ "abil":[{"n":"Thrashing Desperation","t":"Passive","text":"Effect: While this unit contests an objective you control, enemy units cannot end a charge move within ½\" of this unit unless the unmodified charge roll was 5 or more."}]},
 {"n":"Dreadscythe Harridans","models":5,"count_units":2,"reserve":true,"mv":8,"hp":2,"sv":"6+","ctl":1,"ward":"5+","kw":["INFANTRY","FLY"],
  "weapons":[{"n":"Scythed Limbs","k":"melee","a":"3","h":"4+","w":"4+","r":"1","d":"1","ab":"Crit (Auto-wound)"}],
  "abil":[{"n":"Harrowing Shrieks","t":"Passive","text":"Effect: Enemy units cannot be healed or have slain models returned to them while they are in combat with this unit."}]},

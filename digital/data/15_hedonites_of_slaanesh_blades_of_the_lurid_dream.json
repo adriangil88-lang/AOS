@@ -17,8 +17,7 @@
    "text": "Declare: Pick a friendly unit to use this ability. Effect: That unit has STRIKE-FIRST this phase."
   },
   {
-   "n": "Locus of Diversion",
-   "t": "Once Per Turn, Your Movement Phase",
+   "n":"Locus of Diversion","t":"Your Movement Phase",
    "text": "Declare: Pick a friendly unit to use this ability. Effect: For the rest of the turn, that unit can use a RETREAT ability and still use SHOOT and/or CHARGE abilities later in the turn."
   }
  ],

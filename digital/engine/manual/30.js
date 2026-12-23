@@ -12,8 +12,8 @@ module.exports=function install(g,owner){ if(!g._replay)(g._installs=g._installs
  function kw(){const x=gen();return x?g.live(owner).filter(u=>u!==x&&wh(u,x,12)):[];}
  // Noisy Racke — Passive: "Subtract 1 from wound rolls for attacks made by enemy units in the first battle round."
  if(pick()==='Noisy Racke'){const nr=(e)=>g.addFx(e,{k:'wound',v:-1,until:'battle',cond:()=>g.round===1});for(const e of foes())nr(e);g.on('reinforced',(gg,{unit})=>{if(unit.owner!==owner)nr(unit);});}
- // Cover in Mud — Start of the First Battle Round, Declare: "Pick a friendly unit to use this ability." Effect: "In this battle, that unit is not visible to enemy models that are more than 12" away from it."
- if(pick()==='Cover in Mud')g.on('startRound',()=>{if(g.round!==1)return;const l=g.live(owner);if(!l.length)return;const ag=g.agents[owner];const u=ag.pickUnits?ag.pickUnits(g,owner,l,1,'Cover in Mud')[0]:l[0];g.addFx(u,{k:'cloak',flag:true,until:'battle'});});
+ // Covered in Mud — Start of the First Battle Round, Declare: "Pick a friendly unit to use this ability." Effect: "In this battle, that unit is not visible to enemy models that are more than 12" away from it."
+ if(pick()==='Covered in Mud')g.on('startRound',()=>{if(g.round!==1)return;const l=g.live(owner);if(!l.length)return;const ag=g.agents[owner];const u=ag.pickUnits?ag.pickUnits(g,owner,l,1,'Covered in Mud')[0]:l[0];g.addFx(u,{k:'cloak',flag:true,until:'battle'});});
  // Egomaniak — Passive: "If any other friendly units are within your general's combat range, before you allocate a damage point to your general, roll a dice. On a 4+, you must allocate that damage point to one of those units instead."
  if(enh()==='Egomaniak'&&gen())g.addFx(gen(),{k:'egomaniak',flag:true,until:'battle'});
  // Mork's Eye Pebble — Once Per Battle, Enemy Movement Phase: "In the next shooting phase, friendly units have WARD (5+) while they are wholly within 12" of your general."

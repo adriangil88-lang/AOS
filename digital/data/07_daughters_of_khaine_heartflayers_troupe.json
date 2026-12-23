@@ -17,8 +17,7 @@
    "text": "Effect: All friendly units gain the Blood Rites passive ability they would have gained at the start of the next battle round (they keep this ability for the rest of the battle, but they do not gain it for a second time at the start of the next battle round)."
   },
   {
-   "n": "Blessing of Khaine",
-   "t": "Any Combat Phase",
+   "n":"Blessing of Khaine","t":"Once Per Turn (Army), Any Combat Phase",
    "text": "Declare: Pick a friendly unit wholly within 12\" of your general. You cannot pick your general. Effect: Add 1 to ward rolls for that unit this phase."
   }
  ],

@@ -22,13 +22,11 @@
  ],
  "regiment": [
   {
-   "n": "Scaled Aegis",
-   "t": "Your Hero Phase",
+   "n":"Scaled Aegis","t":"Once Per Turn (Army), Your Hero Phase",
    "text": "Declare: Pick a friendly SAURUS unit to be the target. Effect: Roll a dice. On a 3+, that unit has WARD (6+) until the start of your next turn."
   },
   {
-   "n": "Followers of Huanchi",
-   "t": "Your Shooting Phase",
+   "n":"Followers of Huanchi","t":"Once Per Turn (Army), Your Shooting Phase",
    "text": "Declare: Pick a friendly SKINK unit to be the target. Effect: Roll a dice. On a 3+, the target's ranged weapons have Crit (Auto-wound) for the rest of the turn, including Companion weapons."
   }
  ],
@@ -137,7 +135,8 @@
   },
   {
    "n": "Saurus Warriors",
-   "models": 10,
+   "models": 5,
+   "count_units": 2,
    "mv": 5,
    "hp": 2,
    "sv": "4+",

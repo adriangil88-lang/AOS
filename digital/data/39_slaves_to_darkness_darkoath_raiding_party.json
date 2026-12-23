@@ -1,7 +1,7 @@
 {"page":39,"faction":"Slaves to Darkness","name":"Darkoath Raiding Party","source":"LuckyGoat Cheat Sheets 16-mar-2026 pg39",
 "traits":[{"n":"Oaths of Darkness","t":"Once Per Turn (Army), Your Hero Phase","text":"Effect: You can reveal 1 battle tactic card in your hand. If you do so, that battle tactic card becomes your oath for the rest of the turn. While this battle tactic card is your oath, you can still use the command on it, or attempt to score the battle tactic on it, as normal. If you score the battle tactic on your oath this turn, your oath is fulfilled. Instead of discarding the card, it is placed to one side but you can still use the command on it. Once you do so, the card is discarded as normal. Fulfilled oaths placed to one side in this way do not count towards the 3 battle tactic cards you can have in your hand. If you use the command on your oath before it is scored, it is discarded as normal. At the end of the turn, if the oath is still in your hand and that oath has not been fulfilled, it ceases to be your oath."}],
 "regiment":[
-{"n":"Age of Arkhar","t":"Once Per Turn (Army), Any Combat Phase","text":"Declare: Pick a friendly unit in combat to be the target. Effect: For the rest of the turn, add 1 to the Rend characteristic of the target's melee weapons. Designer's Note: This does not affect Companion weapons."},
+{"n":"Rage of Arkhar","t":"Once Per Turn (Army), Any Combat Phase","text":"Declare: Pick a friendly unit in combat to be the target. Effect: For the rest of the turn, add 1 to the Attacks characteristic and the Rend characteristic of the target's melee weapons. Designer's Note: This does not affect Companion weapons."},
 {"n":"Fearless Invaders","t":"Once Per Turn (Army), Your Movement Phase","text":"Declare: Pick a friendly unit in combat to be the target. Effect: If the target uses a RETREAT ability this turn, no mortal damage is inflicted on it and it can still use CHARGE abilities later in the turn."}],
 "enh":[
 {"n":"Bloodthirsty Blade","t":"Passive","text":"Effect: The Rend characteristic of your general's Rune-etched Axe is 2."},
@@ -15,11 +15,11 @@
 {"n":"Darkoath Savagers","models":10,"mv":5,"hp":1,"sv":"5+","ctl":1,"kw":["INFANTRY"],
  "loadout":"1 model in this unit is a Godspeaker.",
  "weapons":[{"n":"Darkoath Weapons","k":"melee","a":"2","h":"4+","w":"3+","r":"-","d":"1","ab":"Crit (Mortal)"}],
- "abil":[{"n":"Visions of Glory","t":"Your Hero Phase","text":"Effect: If this unit includes a Godspeaker, roll 8 dice. For each 6, until the start of your next turn, you can re-roll 1 hit roll, 1 wound roll, 1 run roll or 1 save roll for this unit."}]},
+ "abil":[{"n":"Visions of Glory","t":"Your Hero Phase","text":"Effect: If this unit includes a Godspeaker, roll 8 dice. For each 4+, until the start of your next turn, you can re-roll 1 hit roll, 1 wound roll, 1 run roll or 1 save roll for this unit."}]},
 {"n":"Darkoath Fellriders","models":5,"reinforcement":true,"mv":12,"hp":3,"sv":"5+","ctl":1,"kw":["CAVALRY","REINFORCEMENTS"],
  "weapons":[{"n":"Fellrider Blades","k":"melee","a":"2","h":"4+","w":"3+","r":"-","d":"1","ab":"Charge (+1 Damage)"},{"n":"Warsteed's Hooves","k":"melee","a":"2","h":"5+","w":"3+","r":"-","d":"1","ab":"Companion"}],
  "abil":[{"n":"Swift Attackers","t":"Passive","text":"Effect: Subtract 1 from hit rolls for shooting attacks that target this unit."}]},
 {"n":"Darkoath Marauders","models":10,"reinforcement":true,"mv":5,"hp":1,"sv":"5+","ctl":1,"kw":["INFANTRY","REINFORCEMENTS"],
  "weapons":[{"n":"Raider Weapons","k":"melee","a":"2","h":"4+","w":"3+","r":"-","d":"1","ab":"-"}],
- "abil":[{"n":"Glorious Death","t":"Passive","text":"Effect: Each time a model in this unit is slain by a combat attack and that model was in combat with the attacking unit, roll a dice. On a 5+, inflict 1 mortal damage on the attacking unit after the FIGHT ability has been resolved."}]}
+ "abil":[{"n":"Glorious Death","t":"Passive","text":"Effect: Each time a model in this unit is slain by a combat attack and that model was in combat with the attacking model, roll a dice. On a 5+, inflict 1 mortal damage on the attacking unit after the FIGHT ability has been resolved."}]}
 ]}

@@ -2,7 +2,7 @@
 "traits":[{"n":"Kruleboyz Waaagh!","t":"Once Per Battle, Any Combat Phase","text":"Declare: Pick your general to use this ability, then pick another friendly unit wholly within 12\" of them to be the target. Effect: Your general and the target have STRIKE-FIRST this phase."}],
 "regiment":[
 {"n":"Noisy Racke","t":"Passive","text":"Effect: Subtract 1 from wound rolls for attacks made by enemy units in the first battle round."},
-{"n":"Cover in Mud","t":"Start of the First Battle Round","text":"Declare: Pick a friendly unit to use this ability. Effect: In this battle, that unit is not visible to enemy models that are more than 12\" away from it."}],
+{"n":"Covered in Mud","t":"Once Per Turn (Army), Start of First Battle Round","text":"Declare: Pick a friendly unit to use this ability. Effect: In this battle, that unit is not visible to enemy models that are more than 12\" away from it."}],
 "enh":[
 {"n":"Egomaniak","t":"Passive","text":"Effect: If any other friendly units are within your general's combat range, before you allocate a damage point to your general, roll a dice. On a 4+, you must allocate that damage point to one of those units instead."},
 {"n":"Mork's Eye Pebble","t":"Once Per Battle, Enemy Movement Phase","text":"Effect: In the next shooting phase, friendly units have WARD (5+) while they are wholly within 12\" of your general."},

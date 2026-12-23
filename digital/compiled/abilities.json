@@ -428,7 +428,7 @@
   "regiment": [
    {
     "n": "The Scent of Blood",
-    "src": "Effect: Add 1 to hit rolls for combat attacks that target an enemy unit that had any damage points allocated to it this phase.",
+    "src": "Effect: Add 1 to hit rolls and add 1 to wound rolls for combat attacks that target an enemy unit that had any damage points allocated to it this turn.",
     "timing": {
      "raw": "Passive",
      "kind": "passive"
@@ -437,16 +437,10 @@
     "declare": null,
     "ops": [
      {
-      "fx": {
-       "k": "hit_against",
-       "v": 1
-      },
-      "ctx": " combat attacks that target an enemy unit that had any damage points allocated to it this phase.",
-      "until": "phase",
-      "on": "self"
+      "todo": "Add 1 to hit rolls and add 1 to wound rolls for combat attacks that target an enemy unit that had any damage points allocated to it this turn."
      }
     ],
-    "status": "ok"
+    "status": "todo"
    },
    {
     "n": "Savagery Upon Savagery",
@@ -485,7 +479,7 @@
   "enh": [
    {
     "n": "Sustained by Gore",
-    "src": "Effect: If any enemy models were slain by your general's combat attacks this turn, Heal (D3) your general.",
+    "src": "Effect: Heal (D3) your general.",
     "timing": {
      "raw": "End of Any Turn",
      "who": "any",
@@ -496,10 +490,11 @@
     "declare": null,
     "ops": [
      {
-      "todo": "If any enemy models were slain by your general's combat attacks this turn, Heal (D3) your general."
+      "heal": "D3",
+      "to": "general"
      }
     ],
-    "status": "todo"
+    "status": "ok"
    },
    {
     "n": "Evasive Hunter",
@@ -1312,7 +1307,9 @@
     "n": "Blessing of Khaine",
     "src": "Declare: Pick a friendly unit wholly within 12\" of your general. You cannot pick your general. Effect: Add 1 to ward rolls for that unit this phase.",
     "timing": {
-     "raw": "Any Combat Phase",
+     "raw": "Once Per Turn (Army), Any Combat Phase",
+     "once": "turn",
+     "army": true,
      "phase": "combat",
      "who": "any",
      "kind": "active"
@@ -3841,23 +3838,21 @@
    "Snarlpack Cavalry": [
     {
      "n": "Frazzleburned Scrap",
-     "src": "Effect: If this unit charged this turn, it has STRIKE-FIRST for the rest of the turn.",
+     "src": "Effect: This unit has STRIKE-FIRST if it charged in the same turn.",
      "timing": {
-      "raw": "Once Per Turn (Army), Any Combat Phase",
-      "once": "turn",
-      "army": true,
-      "phase": "combat",
-      "who": "any",
-      "kind": "active"
+      "raw": "Passive",
+      "kind": "passive"
      },
      "kw": [],
      "declare": null,
      "ops": [
       {
-       "todo": "If this unit charged this turn, it has STRIKE-FIRST for the rest of the turn."
+       "flag": "strikefirst",
+       "to": "self",
+       "until": null
       }
      ],
-     "status": "todo"
+     "status": "ok"
     }
    ],
    "Sunsteala Wheelas": [
@@ -3982,9 +3977,7 @@
     "n": "Locus of Diversion",
     "src": "Declare: Pick a friendly unit to use this ability. Effect: For the rest of the turn, that unit can use a RETREAT ability and still use SHOOT and/or CHARGE abilities later in the turn.",
     "timing": {
-     "raw": "Once Per Turn, Your Movement Phase",
-     "once": "turn",
-     "army": false,
+     "raw": "Your Movement Phase",
      "phase": "movement",
      "who": "your",
      "kind": "active"
@@ -4219,7 +4212,7 @@
   "traits": [
    {
     "n": "Harness Daemonic Power",
-    "src": "Effect: You must use this ability at the start of each of your hero phases. Remove all daemonic power points from each friendly unit. Then, gain a number DPP equal to the current battle round number. Then, allocate your DPP to friendly units. Each unit can have a maximum of 3 DPP. Then, all unallocated DPP are lost. Designer's Note: Your units have abilities that become more powerful depending on how many daemonic power points they have. DPP stands for Daemonic Power Points.",
+    "src": "Effect: You must use this ability at the start of each of your hero phases. Remove all daemonic power points from each friendly unit. Then, gain a number of daemonic power points equal to the current battle round number plus 1. Then, allocate your DPP to friendly units. Each unit can have a maximum of 3 DPP. Then, all unallocated DPP are lost. Designer's Note: Your units have abilities that become more powerful depending on how many daemonic power points they have. DPP stands for Daemonic Power Points.",
     "timing": {
      "raw": "Once Per Turn (Army), Your Hero Phase",
      "once": "turn",
@@ -4238,7 +4231,7 @@
       "todo": "Remove all daemonic power points from each friendly unit."
      },
      {
-      "todo": "Then, gain a number DPP equal to the current battle round number."
+      "todo": "Then, gain a number of daemonic power points equal to the current battle round number plus 1."
      },
      {
       "todo": "Then, allocate your DPP to friendly units."
@@ -7366,9 +7359,11 @@
    },
    {
     "n": "Mounting Dread",
-    "src": "Declare: Pick a friendly unit to be the target. Effect: Roll a dice. On a 2+, subtract the current battle round number from the control scores of enemy units while they are in combat with the target.",
+    "src": "Declare: Pick a friendly unit to be the target. Effect: Roll a dice. On a 2+, for the rest of the turn, subtract the current battle round number from the control scores of enemy units while they are in combat with the target.",
     "timing": {
-     "raw": "End of Any Turn",
+     "raw": "Once Per Turn (Army), End of Any Turn",
+     "once": "turn",
+     "army": true,
      "who": "any",
      "phase": "end",
      "kind": "active"
@@ -7389,7 +7384,7 @@
       },
       "then": [
        {
-        "todo": "subtract the current battle round number from the control scores of enemy units while they are in combat with the target."
+        "todo": "for the rest of the turn, subtract the current battle round number from the control scores of enemy units while they are in combat with the target."
        }
       ]
      }
@@ -7608,7 +7603,7 @@
    "Bladegheist Revenants": [
     {
      "n": "Thrashing Desperation",
-     "src": "Effect: While this unit contests an objective you control, enemy units cannot end a charge move within ½\" of this unit unless the unmodified charge roll was 7 or more.",
+     "src": "Effect: While this unit contests an objective you control, enemy units cannot end a charge move within ½\" of this unit unless the unmodified charge roll was 5 or more.",
      "timing": {
       "raw": "Passive",
       "kind": "passive"
@@ -7617,7 +7612,7 @@
      "declare": null,
      "ops": [
       {
-       "todo": "While this unit contests an objective you control, enemy units cannot end a charge move within ½\" of this unit unless the unmodified charge roll was 7 or more."
+       "todo": "While this unit contests an objective you control, enemy units cannot end a charge move within ½\" of this unit unless the unmodified charge roll was 5 or more."
       }
      ],
      "status": "todo"
@@ -7715,9 +7710,10 @@
     "n": "Death Stalkers",
     "src": "Declare: Pick an enemy unit on the battlefield. Effect: Add 1 to the Rend characteristic of melee weapons used for attacks that target that unit.",
     "timing": {
-     "raw": "Start of the First Battle Round",
-     "phase": "roundstart",
-     "kind": "active"
+     "raw": "Once Per Turn (Army), Start of First Battle Round",
+     "once": "turn",
+     "army": true,
+     "kind": "passive"
     },
     "kw": [],
     "declare": {
@@ -8851,12 +8847,13 @@
     "status": "ok"
    },
    {
-    "n": "Cover in Mud",
+    "n": "Covered in Mud",
     "src": "Declare: Pick a friendly unit to use this ability. Effect: In this battle, that unit is not visible to enemy models that are more than 12\" away from it.",
     "timing": {
-     "raw": "Start of the First Battle Round",
-     "phase": "roundstart",
-     "kind": "active"
+     "raw": "Once Per Turn (Army), Start of First Battle Round",
+     "once": "turn",
+     "army": true,
+     "kind": "passive"
     },
     "kw": [],
     "declare": {
@@ -10543,7 +10540,9 @@
     "n": "Scaled Aegis",
     "src": "Declare: Pick a friendly SAURUS unit to be the target. Effect: Roll a dice. On a 3+, that unit has WARD (6+) until the start of your next turn.",
     "timing": {
-     "raw": "Your Hero Phase",
+     "raw": "Once Per Turn (Army), Your Hero Phase",
+     "once": "turn",
+     "army": true,
      "phase": "hero",
      "who": "your",
      "kind": "active"
@@ -10577,7 +10576,9 @@
     "n": "Followers of Huanchi",
     "src": "Declare: Pick a friendly SKINK unit to be the target. Effect: Roll a dice. On a 3+, the target's ranged weapons have Crit (Auto-wound) for the rest of the turn, including Companion weapons.",
     "timing": {
-     "raw": "Your Shooting Phase",
+     "raw": "Once Per Turn (Army), Your Shooting Phase",
+     "once": "turn",
+     "army": true,
      "phase": "shooting",
      "who": "your",
      "kind": "active"
@@ -11988,8 +11989,8 @@
   ],
   "regiment": [
    {
-    "n": "Age of Arkhar",
-    "src": "Declare: Pick a friendly unit in combat to be the target. Effect: For the rest of the turn, add 1 to the Rend characteristic of the target's melee weapons. Designer's Note: This does not affect Companion weapons.",
+    "n": "Rage of Arkhar",
+    "src": "Declare: Pick a friendly unit in combat to be the target. Effect: For the rest of the turn, add 1 to the Attacks characteristic and the Rend characteristic of the target's melee weapons. Designer's Note: This does not affect Companion weapons.",
     "timing": {
      "raw": "Once Per Turn (Army), Any Combat Phase",
      "once": "turn",
@@ -12007,18 +12008,13 @@
     },
     "ops": [
      {
-      "fx": {
-       "k": "rend",
-       "v": 1
-      },
-      "ctx": "the target's melee weapons.",
-      "until": "turn"
+      "todo": "For the rest of the turn, add 1 to the Attacks characteristic and the Rend characteristic of the target's melee weapons."
      },
      {
       "note": true
      }
     ],
-    "status": "ok"
+    "status": "partial"
    },
    {
     "n": "Fearless Invaders",
@@ -12157,7 +12153,7 @@
    "Darkoath Savagers": [
     {
      "n": "Visions of Glory",
-     "src": "Effect: If this unit includes a Godspeaker, roll 8 dice. For each 6, until the start of your next turn, you can re-roll 1 hit roll, 1 wound roll, 1 run roll or 1 save roll for this unit.",
+     "src": "Effect: If this unit includes a Godspeaker, roll 8 dice. For each 4+, until the start of your next turn, you can re-roll 1 hit roll, 1 wound roll, 1 run roll or 1 save roll for this unit.",
      "timing": {
       "raw": "Your Hero Phase",
       "phase": "hero",
@@ -12171,7 +12167,7 @@
        "todo": "If this unit includes a Godspeaker, roll 8 dice."
       },
       {
-       "todo": "For each 6, until the start of your next turn, you can re-roll 1 hit roll, 1 wound roll, 1 run roll or 1 save roll for this unit."
+       "todo": "For each 4+, until the start of your next turn, you can re-roll 1 hit roll, 1 wound roll, 1 run roll or 1 save roll for this unit."
       }
      ],
      "status": "todo"
@@ -12204,7 +12200,7 @@
    "Darkoath Marauders": [
     {
      "n": "Glorious Death",
-     "src": "Effect: Each time a model in this unit is slain by a combat attack and that model was in combat with the attacking unit, roll a dice. On a 5+, inflict 1 mortal damage on the attacking unit after the FIGHT ability has been resolved.",
+     "src": "Effect: Each time a model in this unit is slain by a combat attack and that model was in combat with the attacking model, roll a dice. On a 5+, inflict 1 mortal damage on the attacking unit after the FIGHT ability has been resolved.",
      "timing": {
       "raw": "Passive",
       "kind": "passive"
@@ -12213,7 +12209,7 @@
      "declare": null,
      "ops": [
       {
-       "todo": "Each time a model in this unit is slain by a combat attack and that model was in combat with the attacking unit, roll a dice."
+       "todo": "Each time a model in this unit is slain by a combat attack and that model was in combat with the attacking model, roll a dice."
       },
       {
        "ifroll": {
@@ -12788,11 +12784,11 @@
     "n": "Aura of Antiquity",
     "src": "Declare: Pick an enemy unit in combat with any friendly units to be the target. Effect: Roll a dice. On a 3+, subtract 1 from the Rend characteristic of the target's melee weapons until the start of your next turn.",
     "timing": {
-     "raw": "Once Per Turn (Army), Any Combat Phase",
+     "raw": "Once Per Turn (Army), Your Combat Phase",
      "once": "turn",
      "army": true,
      "phase": "combat",
-     "who": "any",
+     "who": "your",
      "kind": "active"
     },
     "kw": [],
@@ -12990,7 +12986,7 @@
    "Wight King": [
     {
      "n": "King of Shambling Bones",
-     "src": "Declare: Pick a friendly DEATHRATTLE unit wholly within 12\" of this unit to be the target. Effect: Roll a dice. On a 2+, add 1 to hit rolls for combat attacks made by the target for the rest of the turn.",
+     "src": "Declare: Pick a friendly unit wholly within 12\" of this unit to be the target. Effect: Roll a dice. On a 2+, add 1 to hit rolls for combat attacks made by the target for the rest of the turn.",
      "timing": {
       "raw": "Your Hero Phase",
       "phase": "hero",
@@ -12999,7 +12995,7 @@
      },
      "kw": [],
      "declare": {
-      "raw": "Pick a friendly DEATHRATTLE unit wholly within 12\" of this unit to be the target.",
+      "raw": "Pick a friendly unit wholly within 12\" of this unit to be the target.",
       "vis": false,
       "side": "friendly",
       "within": 12,
@@ -13051,8 +13047,8 @@
      "n": "Cursed to Rise Once More",
      "src": "Effect: You can return 1 slain model to this unit.",
      "timing": {
-      "raw": "End of Any Turn",
-      "who": "any",
+      "raw": "End of Your Turn",
+      "who": "your",
       "phase": "end",
       "kind": "active"
      },

@@ -91,7 +91,7 @@ P.doCharge=function(u,target){
   if(!this.inBoard(nm)||this.overlapAny(u,nm)||this.unstableHit(nm))continue;if(fm&&u.models.some(G.isOval)&&!(()=>{for(let i=0;i<nm.length;i++)for(let j=i+1;j<nm.length;j++)if(G.overlap(nm[i],nm[j]))return false;return G.coherent({models:nm,coh:u.coh});})())continue;
   let pcC=null;if(!u.kw.includes('FLY')&&!target.pseudo){pcC=this.movePaths(u,dx*d,dy*d,m=>fm?Math.atan2(dx,dy):undefined,r);if(!pcC)continue;} // la carga tampoco atraviesa modelos sin FLY (rodeo por el camino más corto ≤ tirada de carga)
   if(!u.kw.includes('FLY')&&this.moveCost(u,dx*d,dy*d)+(pcC&&pcC.detour?Math.max(0,pcC.maxLen-d):0)>r+1e-9)continue; // la distancia vertical también cuenta en la carga (Core 15.2)
-  const tmp={models:nm};if(!(target.pseudo?[target]:this.live(1-u.owner)).some(e=>G.unitGap(tmp,e)<=0.5+1e-6))continue;if(raw<7&&this.live(1-u.owner).some(e=>this.fx(e,'noChargeEndNear',{}).has&&G.unitGap(tmp,e)<=0.5+1e-6))continue;
+  const tmp={models:nm};if(!(target.pseudo?[target]:this.live(1-u.owner)).some(e=>G.unitGap(tmp,e)<=0.5+1e-6))continue;if(raw<5&&this.live(1-u.owner).some(e=>this.fx(e,'noChargeEndNear',{}).has&&G.unitGap(tmp,e)<=0.5+1e-6))continue;
   u.models=nm;u._mvT=this._tick;u._paths=pcC?pcC.paths:null;moved=true;break;}}
  if(moved){u.chargedTurn=tk(this);this.emit('charged',{unit:u,from:_fc,target});this.say(`  ${u.name} J${u.owner+1} CARGA a ${target.name} (tirada ${r})`);return true;}
  this.say(`  ${u.name} J${u.owner+1} falla la carga: sitio bloqueado`);return false;};

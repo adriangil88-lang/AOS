@@ -16,8 +16,8 @@ module.exports=function install(g,owner){ if(!g._replay)(g._installs=g._installs
  g.on('startRound',(gg,{round})=>grant(round));
  // Murderous Epiphany — Once Per Battle, Your Hero Phase: "All friendly units gain the Blood Rites passive ability they would have gained at the start of the next battle round (...they do not gain it for a second time at the start of the next battle round)."
  if(pick()==='Murderous Epiphany')A[owner].push({name:'Murderous Epiphany',phase:'hero',who:'own',oncePerBattle:true,can:()=>g.round<4,run(){grant(g.round+1);}});
- // Blessing of Khaine — Any Combat Phase, Declare: "Pick a friendly unit wholly within 12" of your general. You cannot pick your general." Effect: "Add 1 to ward rolls for that unit this phase."
- if(pick()==='Blessing of Khaine')A[owner].push({name:'Blessing of Khaine',phase:'combat',who:'any',can:()=>!!gen()&&c().length>0,
+ // Blessing of Khaine — Once Per Turn (Army), Any Combat Phase (errata nov-2026), Declare: "Pick a friendly unit wholly within 12" of your general. You cannot pick your general." Effect: "Add 1 to ward rolls for that unit this phase."
+ if(pick()==='Blessing of Khaine')A[owner].push({name:'Blessing of Khaine',phase:'combat',who:'any',oncePerTurnArmy:true,can:()=>!!gen()&&c().length>0,
   run(ag){const l=c();const t=ag.pickUnits?ag.pickUnits(g,owner,l,1,'Blessing of Khaine')[0]:l[0];g.addFx(t,{k:'wardRoll',v:1,until:'phase'});}});
  function c(){const x=gen();return x?g.live(owner).filter(u=>u!==x&&wh(u,x,12)):[];}
  // Bathed in Blood — Passive: "Each time a model is slain by your general, Heal (1) your general."
