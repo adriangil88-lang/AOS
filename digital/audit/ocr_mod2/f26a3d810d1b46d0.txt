@@ -1,0 +1,39 @@
+e SPEA
+
+GOSS
+
+vr RANGED WEAPONS Ra
+
+ae CONTROL Gossamid Bow 1:
+a, 4 MELEE WEAPONS
+—. Gossamid Archers are afforded Cruel Talons
+
+the power of flight by the
+zephyrspites that clasp their -
+torsos. A gruesome fate awaits A Reaction: You declared a SHOOT
+
+any struck by the shafts of these ability for this unit
+
+skirmishers, for the arrowheads ZEPHYRSPITES: These
+contain voracious grubs that | ae : é
+devour the tareet from within. symbiotic winged spites offer their
+hosts unparalleled manoeuvrability,
+allowing them to swiftly reposition
+after loosing a deadly volley.
+
+Effect: After that SHoor ability
+has been resolved, this unit can
+move up to D6". It cannot move
+into combat during any part of
+that move.
+
+@@@@
+EARHEAD WARSCROLL e
+
+IAMID ARCHERS
+
+Range Attacks Hit Wound Rend Damage Ability
+Pay 2 3+ 4+ 1 1 Shoot in Combat
+Attacks Hit Wound Rend Damage Ability
+1 ae 4+ : 1 =
+

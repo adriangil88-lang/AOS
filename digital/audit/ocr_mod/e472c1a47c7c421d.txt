@@ -1,0 +1,238 @@
+as MOVE . asic ae i
+4" ¢e SPEARHEAD WARSCROLL ¢
+
+PLAGUEBEARERS
+
+wa
+1 * « MELEE WEAPONS Attacks Hit Wound Rend Damage Ability
+CONTROL f Plaguesword 1 A+ 3+ - 1 Crit (Mortal)
+
+HEALTH
+
+U Passive
+
+CLOUD OF FLIES: Plaguebearer
+tallybands are surrounded at
+
+all times by blinding swarms
+
+of daemon-flies.
+
+Plaguebearers trudge to battle
+amidst the drone of flies’ wings
+and endless counting. These
+daemons tally the diseases
+unleashed upon the realms, all
+the while stabbing and hacking
+at their enemies with filthy
+plagueswords. Each one is born
+of the soul of a mortal killed
+by Nurgle’s Rot, a debilitating
+disease that decays both the
+spirit and body until the sufferer
+dies an agonisingly slow death.
+After feeding on their despair
+in life, the Plague God accepts
+their souls into his Garden
+in death, remaking them as
+pus-ridden daemons swathed in
+clouds of fat-bodied flies.
+
+Effect: Subtract 1 from hit rolls
+for shooting attacks that target
+this unit.
+
+= P ae pa
+
+=====SPARSE=====
+-
+
+“
+
+BBs MOVE \
+
+W
+
+¢e SPEARHEAD WARSCROLL ¢
+
+=
+
+4
+
+ml
+
+SNA
+
+PLAGUEBEARERS
+
+<
+
+2
+
++
+
+z
+
+=
+
+‘N
+
+ie
+
+x
+
+MELEE WEAPONS
+
+Attacks
+
+Hit
+
+1
+
+*«
+
+Wound Rend Damage
+
+Ability
+
+vA
+
+f
+
+Plaguesword
+
+1
+
+3+
+
+S
+
+1
+
+Crit (Mortal)
+
+a
+
+CONTROL
+
+7
+
+Plaguebearers trudge to battle
+
+U Passive
+
+amidst the drone of flies’ wings
+
+and endless counting. These
+
+CLOUD OF FLIES: Plaguebearer
+
+tallybands are surrounded at
+
+daemons tally the diseases
+
+unleashed upon the realms, all
+
+all times by blinding swarms
+
+the while stabbing and hacking
+
+of daemon-flies.
+
+at their enemies with filthy
+
+Effect: Subtract 1 from hit rolls
+
+plagueswords. Each one is born
+
+of the soul of a mortal killed
+
+for shooting attacks that target
+
+by Nurgle’s Rot, a debilitating
+
+this unit.
+
+La
+
+disease that decays both the
+
+fea4
+
+xa A
+
+—~
+
+é:
+
+og
+
+a
+
+spirit and body until the sufferer
+
+ie
+
+dies an agonisingly slow death.
+
+oe
+
+i
+
+After feeding on their despair
+
+eo wie
+
+<%
+
+in life, the Plague God accepts
+
+| ae
+
+\
+
+4°,
+
+—
+
+their souls into his Garden
+
+ao
+
+16}
+
+\o
+
+in death, remaking them as
+
+Aufl
+
+OA
+
+pus-ridden daemons swathed in
+
+Ya
+
+clouds of fat-bodied flies.
+
+)
+
+“9
+
+D
+
+e
+
+‘ing, |
+
+Caney
+
+4
+
+—
+
+a
+
+se
+
+ee

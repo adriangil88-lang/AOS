@@ -1,0 +1,79 @@
+e SPEA
+
+TORME
+
+a) RANGED WEAPONS Ra
+
+CONTROL
+Torrent of Ruinous Energy 31
+
+Rumbling with each blast,
+
+spitting trails of smoke into
+the sky, a Tormentor Bombard
+rains down a relentless rain Artillerist Weapons
+of slaughter. The mechanistic
+precision of these war machines
+stands in contrast to the anarchy
+they cause. Instead of tangible
+shells, they fire the raw essence
+of Chaos, which has been
+tortured, agitated and shovelled
+into rune-warded furnaces.
+Where these crackling cores of
+dark energy impact the earth,
+they explode with terrible force.
+Enemy formations are violently
+ripped apart, the survivors left
+staggering through wreckage
+as the ground beneath them
+shatters and twists.
+
+CALCULATED TRAJECTORY: The
+warhosts of the Chaos Duardin revel in
+overwhelming their foes with excessive,
+punishing firepower.
+
+Effect: Add 1 to hit rolls for this unit’s
+
+shooting attacks that target an enemy unit
+with 5 or more models that is more than 12
+from this unit.
+
+iA
+
+@@@@
+EARHEAD WARSCROLL e
+
+ENTOR BOMBARD
+
+\
+
+Range Attacks Hit Wound Rend Damage Ability ie
+Anti-CAVALRY
+SO Nee tee gece 3p bagh Woe DS Cl Ren
+Anti-INFANTRY
+(+1 Rend)
+Attacks Hit Wound Rend Damage Ability
+3 A+ 4+ 2 1 =
+
+@ Once Per Turn (Army), Your Shooting Phase
+
+RUINOUS BOMBARDMENT: Those who survive the initial
+unmaking wave of raw Chaos energy laid down by a Tormentor .
+Bombard are left addled and disoriented.
+
+Declare: If this unit used a SHooT ability this turn and all of its
+
+attacks targeted the same enemy unit, that enemy unit is the target.
+Then, you can pick a number of enemy units within 6" of the target
+equal to the number of daemonic power points this unit has to be
+additional targets.
+
+Effect: Roll a dice for each target. On a 3+, subtract 3 from the
+target’s control score for the rest of the turn.
+
+ve 5
+
+WAR MACHINE
+

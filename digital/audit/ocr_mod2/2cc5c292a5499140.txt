@@ -1,0 +1,38 @@
+2
+5" ms
+
+2 ,, 3+ z VA
+1 |
+
+CONTROL Celestial Greatsword
+
+Vanquishers bear swords that
+incorporate shards of celestium,
+a mineral that radiates the power 4
+of foresight. This, combined with |
+their expert bladecraft, makes
+them deadly fighters indeed. The
+more foes they face, the higher
+the toll they take.
+
+LIGHTNING STRIKES: Vanguishers utilis
+make a flurry of rapid strikes against a numero
+
+Effect: Add 1 to the Damage characteristic of 1
+Greatswords for attacks that target an enemy
+
+@@@@
+tARHEAD WARSCROLL &
+
+ANQUISHERS
+
+}
+Attacks Hit Wound Rend Damage Ability 7
+2 3+ 3+ 1 1 4
+
+ilise a stance that allows them to
+erous foe.
+
+of this unit’s Celestial
+ny unit that has 5 or more models.
+

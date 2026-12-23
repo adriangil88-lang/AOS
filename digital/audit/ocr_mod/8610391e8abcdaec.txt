@@ -1,0 +1,124 @@
+et
+
+‘OKHAZALITE HOLDS
+
+~DRAKKBLUD’S CLANGUARD
+
+This Spearhead army consists
+_ of the following units:
+
+~ GENERAL
+_ 4 Hjulda Drakkblud
+
+UNITS
+
+4 5 Clanshields
+
+4 5 Clanshields
+
++ 3 Gholems of Gazul
+
+4 1 Oathkeeper Cannon
+
+With grit and determination, Hjulda Drakkblud leads her Clanguard far and
+wide across the lands. Although privately she seeks her lost hold to mend
+
+the broken chain of her ancestry, she is sworn to the protection of the entire
+Khazalid Empire and will defend its sovereign territory tenaciously alongside
+her Kromdron warriors.
+
+Armed with the broadaxe Azangrom and bearing the Talisman of the Lost
+Karak, Hjulda is a formidable Thrynn who relishes the thick of battle. Her
+unstinting fortitude inspires the warriors in her charge who fight fiercely
+by her side. Each of these grudgeful duardin are eager to right the wrongs
+inflicted upon their old empire during the days of darkness. Two doughty
+bands of Clanshields are the mainstay of Hjulda’s guard and hold any ground
+with steely determination. Stolid Gholems of Gazul are the immoveable
+rock around which the force depends, their great hammers the undoing of
+many foes. Any who escape their wrath are soon sighted by the Oathkeeper
+Cannon, which smites monster and war machine alike with its rune-
+inscribed ammunition.
+
+‘Hold firm, duardin of Angaraz. As firm as the earth, as strong as
+the mountain. By axe and hammer, do not give them an inch!’
+
+- Hjulda Drakkblud, Thrynn of the Iron Karak
+
+=====SPARSE=====
+~
+
+@KHAZALITE HOLDS
+
+DRAKKBLUD’S CLANGUARD
+
+With grit and determination, Hjulda Drakkblud leads her Clanguard far and
+
+This Spearhead army consists
+
+wide across the lands. Although privately she seeks her lost hold to mend
+
+of the following units:
+
+the broken chain of her ancestry, she is sworn to the protection of the entire
+
+Khazalid Empire and will defend its sovereign territory tenaciously alongside
+
+GENERAL
+
+her Kromdron warriors.
+
+4 Hjulda Drakkblud
+
+Armed with the broadaxe Azangrom and bearing the Talisman of the Lost
+
+UNITS
+
+Karak, Hjulda is a formidable Thrynn who relishes the thick of battle. Her
+
+4 5 Clanshields
+
+unstinting fortitude inspires the warriors in her charge who fight fiercely
+
+4 5 Clanshields
+
+by her side. Each of these grudgeful duardin are eager to right the wrongs
+
+4 3 Gholems of Gazul
+
+inflicted upon their old empire during the days of darkness. Two doughty
+
+4 1 Oathkeeper Cannon
+
+bands of Clanshields are the mainstay of Hjulda’s guard and hold any ground
+
+with steely determination. Stolid Gholems of Gazul are the immoveable
+
+rock around which the force depends, their great hammers the undoing of
+
+gay
+
+many foes. Any who escape their wrath are soon sighted by the Oathkeeper
+
+Q
+
+G
+
+Cannon, which smites monster and war machine alike with its rune-
+
+\SWe
+
+inscribed ammunition.
+
+\\
+
+(
+
+‘Hold firm, duardin of Angaraz. As firm as the earth, as strong as
+
+the mountain. By axe and hammer, do not give them an inch!’
+
+sa
+
+- Hjulda Drakkblud, Thrynn of the Iron Karak
+
+ar

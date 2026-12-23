@@ -1,0 +1,49 @@
+SEBS neha: Give your general | of the follov
+
+End of Any Turn
+
+SUMMONER OF PLAGUEBEARERS:
+Channelling a link to the Realm of Chaos, the
+Spoilpox Scrivener brings forth more minions.
+
+Declare: Pick a friendly Plaguebearers unit wholly
+within 14" of your general.
+
+Effect: Return 1 slain model to that unit.
+
+- Yt Your Shooting Phase
+
+PESTILENT BREATH: This Spoilpox Scrivener
+has breath so foul that it can stun a full-grown rhinox.
+
+Declare: Pick an enemy unit within 7" of your
+general and roll a dice for each model in that unit.
+
+Effect: For each 5+, inflict 1 mortal damage on
+that unit.
+@@@@
+lowing enhancements.
+
+@ Your Movement Phase
+
+GARDENER OF NURGLE: This daemon seeks to
+expand the borders of Nurgle’s Garden.
+
+Declare: If your general is contesting an objective
+not contested by any enemy models, roll a dice.
+
+Effect: On a 3+, that objective is considered by you to
+be desecrated. Friendly units have WARD (4+) while
+they are contesting a desecrated objective. If your
+opponent gains control of a desecrated objective, it is
+no longer desecrated.
+
+: $< Once Per Battle, Any Combat Phase
+
+GIFT OF FEBRILE FRENZY: A reeking miasma
+rises around the daemon Herald that drives nearby
+followers into a wild delirium.
+
+Effect: Until the end of the phase, add 1 to the Attacks
+characteristic of melee weapons used by friendly units
+while they are wholly within 7" of your general.

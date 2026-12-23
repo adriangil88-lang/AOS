@@ -1,0 +1,59 @@
+wd MELEE WEAPONS
+
+CONTROL Butcher’s Tools
+
+The Gulping God speaks through
+
+the blood-smeared shamans iin
+> known as Butchers. Channelling RUST-MAW: Cinch down ona escea he
+the gastromantic magic of their been carefully sealed and cured in its own rusty
+deity, these swollen brutes can Butcher curses enemy weapons to rapidly corroc
+cause the very earth to come
+alive and munch upon their foes. Declare: Pick a visible enemy unit within 12" 0
+The name of the Butchers is well the target. Then, make a casting roll of 2D6.
+’ chosen, for their shamanistic
+sorceries require ‘ingredients’ to Effect: On a 6+, until the start of your next tur.
+properly function. The fresher from the Rend characteristic of the target’s me.
+these are, and the more pain
+caused by their ‘harvesting’,
+the better. As a result, these
+
+saenine qrotistge ee ee o BUTCHER’S CAULDRON: The remains feof é
+battle carrying heavy cauldrons
+
+Pectileehloodanddsekead-of bubbling away in a pot is a powerful focus for gi
+Bee seek They maces take Effect: If this unit’s Butcher’s Cauldron is full,
+
+ith grisly relish. : aay ‘
+Le ae a 1, this unit’s Butcher’s Cauldron becomes em
+you can add 2 to the casting roll.
+
++ Reaction: You dec!
+
+@@@@
+EARHEAD WARSCROLL e
+
+BUTCHER
+
+Attacks Hit Wound Rend Damage Ability
+4 4+ 2+ 2 3 ‘
+
+d head that has
+isty helmet, the
+rrode and snap.
+
+2" of this unit to be
+
+ye
+
+turn, subtract 1
+melee weapons.
+
+of enemies
+or gut-magic.
+
+ull, rolla D3. On
+empty. On a 2+,
+
+aw ASO ed ‘
+HERO, WIZARD, INFANTRY, WARD (6+)

@@ -1,0 +1,57 @@
+ciate
+
+HIDDEN HUNTERS ;
+The Hunters of Huanchi can blend in with their
+surroundings and vanish from sight.
+
+Your 2 Hunters of Huanchi units and the Spawn of
+Chotec are not set up during the deployment phase.
+Instead, from the third battle round onwards, they can
+use the following ability:
+
+CHAMELEON AMBUSH: The Hunters of
+Huanchi and the Spawn of Chotec emerge from hiding
+
+to unleash a hail of potent poisoned projectiles.
+
+Effect: Set up this unit anywhere on the battlefield
+more than 6" from all enemy units.
+
+, REGIMENT ABILITIES: Pick 1 of the following regi
+
+@ Once Per Turn (Army), Your Hero Phase
+
+SCALED AEGIS: The tenacity of the saurus
+Sunbloods is legendary, and that of the cohorts under
+their command equally so.
+
+Declare: Pick a friendly Saurus unit to be the target.
+
+Effect: Roll a dice. On a 3+, that unit has WARD (6+)
+until the start of your next turn.
+
+@@@@
+Once Per Turn (Army), End of Any Turn
+
+VENGEANCE OF AZYR: The celestite weapons
+carried by the warriors of a Sunblooded Prowlers host
+are supercharged with the power of Azyr.
+
+Declare: Pick each enemy unit in combat with a
+friendly Saurus unit to be the targets.
+
+Effect: Roll a dice for each target. On a 4+, inflict 1
+mortal damage on the target.
+
+egiment abilities.
+: 7 Once Per Turn (Army), Your Shooting Phase
+
+FOLLOWERS OF HUANCHI: Huanchi guides
+the shots of the skinks and their bestial companions.
+
+Declare: Pick a friendly Sk1NK unit to be the target.
+
+Effect: Roll a dice. On a 3+, the target’s ranged
+
+weapons have Crit (Auto-wound) for the rest of the
+turn, including Companion weapons.

@@ -1,0 +1,67 @@
+e SPEA
+
+FREEG
+
+WA RANGED WEAPONS
+
+Fusil-cannon
+
+% CONTROL »2 li
+&« MELEE WEAPONS
+
+Planting their pavises in the Bayonet
+ground, Freeguild Fusiliers form
+up into a defensive line that is
+effectively a fortress battlement
+brought to the field. From this
+defensive position, they unleash
+continuous volleys of fire from
+their sturdy fusil-cannons
+
+BLACKPOWDER SQUIRE: When ammun
+low, Blackpowder Squires bring fresh supplies t
+and relay orders.
+
+amidst drifting clouds of
+blackpowder smoke.
+
+Effect: While this unit has a Blackpowder Sqt
+this unit’s ranged weapons have Shoot in Con
+
+% Once Per Turn (Army), Your Shooting Pha
+CAN’T STOP!: The Blackpowder Squire dash
+another unit amidst the mayhem of battle.
+
+Declare: Pick another friendly Freeguild Fusi
+to be the target.
+
+Effect: Remove this unit’s Blackpowder Squir
+from the battlefield, then give it to the target.
+
+@@@@
+EARHEAD WARSCROLL e
+
+sUILD FUSILIERS
+
+Range Attacks Hit Wound Rend Damage Ability
+
+18" 2 4+ 4+ 1 1 =
+Attacks Hit Wound Rend Damage Ability
+1 A+ A+ : 1 ;
+
+lunition runs
+es to the line
+
+Squire token,
+‘ombat.
+
+ashes to
+‘usiliers unit
+
+uire token
+al
+
+Blackpowder Squire
+
+INFANTRY, CASTELITE, REINFORCEMENTS
+

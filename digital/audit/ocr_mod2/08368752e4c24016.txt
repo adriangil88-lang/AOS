@@ -1,0 +1,45 @@
+e SPEA
+
+CONTROL Paired Sciansa
+
+6"
+
+MOVE ee P
+N
+
+Witch Aelves are devotees & Passive
+
+of bloodshedaaaae | FRENZIED FERVOUR: Witch
+
+hewing heavy armour in
+Hee of nigh ste te | Aelves hurl themselves at the enemy
+
+agility. As they charge headlong | with no fear of death, cutting down |
+into the foe, they enter an | foes in a whirlwind of blades.
+
+ecstatic killing frenzy. For the |
+Witch Aelves, battle is a sacred | Effect: Add 1 to the Rend |
+
+ritual where they can truly characteristic of this unit’s melee
+express their devotion to their weapons if it charged in the | L
+y
+
+Murder God. Each carries a | same turn. |
+| CP a |
+
+sciansa, a holy tool tempered
+in blood - one twist of this
+notched blade causes extreme
+pain as it slices through foes’
+guts and severs their arteries in
+a crimson spray.
+
+@@@@
+‘\ARHEAD WARSCROLL °
+
+ITCH AELVES
+
+‘.
+Attacks Hit Wound Rend Damage Ability iM
+3 3+ 4+ - 1 Crit (Auto-wound)
+

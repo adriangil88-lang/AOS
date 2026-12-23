@@ -1,0 +1,61 @@
+— :
+BATTLE TRAITS
++¥ Passive
+DISPERSED FORMATIONS
+
+Effect: Friendly Terradon Riders and Ripperdactyl
+Riders units have a coherency range of 2".
+
+<* Once Per Battle (Army), Deployment Phase
+
+BLOT TOAD: When a Ripperdactyl flock
+
+takes flight, the Seraphon will seed creatures
+known as blot toads across the battlefield. These
+loathsome amphibians emit a pervasive stink
+that is unpalatable to all cold-blooded creatures -
+especially Ripperdactyls.
+
+Effect: Place a friendly Blot Toad marker anywhere
+wholly within friendly territory. Then, place a
+friendly Blot Toad marker anywhere within enemy
+territory more than 6" from all enemy units.
+
+Models (friendly and enemy) can move through
+Blot Toad markers but cannot end a move on them,
+and they cannot be moved other than by using the
+‘Harmless Hopping ability. Blot Toad markers
+cannot be placed on models or terrain.
+
+@@@@
+i eel,
+"r,”
+
+<* Once Per Tu
+HARMLESS HOPPING: Largely ignored (save
+for its smell), a blot toad goes for a little wander.
+
+rn (Army), Any Hero Phase
+
+Declare: Pick a friendly Blot Toad marker to be
+the target.
+
+Effect: Pick a point on the battlefield within D6" of
+the target. Remove the target from the battlefield and
+place it so that its base is touching that point.
+
+4+ Once Per Turn (Army), Any Hero Phase
+
+CIRCLING FLOCKS: The Terradons and
+Ripperdactyls descend on the battlefield in waves. If
+one is brought down, more are soon to follow.
+
+Declare: Pick a friendly Terradon Riders or
+
+Ripperdactyl Riders unit to be the target.
+
+Effect: Return D3 slain models to the target unit.
+Then, remove the target from the battlefield and set
+it up again wholly within 6" of a battlefield edge and
+more than 6" from all enemy units.
+

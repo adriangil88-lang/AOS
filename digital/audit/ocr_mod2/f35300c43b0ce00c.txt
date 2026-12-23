@@ -1,0 +1,91 @@
+el Till ee eee A
+
+MOVE ke: SS SS =? + im eel ——
+6" He e SPEA
+
+Se | GOTHIZ
+
+q 10 Xe
+
+= y
+
+\ CONTROL /
+
+vr RANGED WEAPONS Ra
+
+Death’s Head Maw 1
+« MELEE WEAPONS
+Gothizzar Harvesters are Soulcrusher Bludgeons
+
+perhaps the most horrific of
+all Ossiarch constructs. From
+their maws leap bolts of killing
+baleflame, and their nadirite
+weapons are capable of inflicting
+horrendous carnage. Yet a
+Gothizzar Harvester’s true value
+to the Ossiarchs is the great
+hollow on its back and the bones
+contained therein; as the thing
+marches across the battlefield,
+it snatches up the remains of
+the dead, flensing the worthy
+and storing them for delivery
+to a necropolis. In extremis,
+
+a Harvester can even perform
+field repairs on fellow Ossiarchs,
+making it a formidable anchor
+ina legion’s battleline.
+
+Ossified Hooves and Tail
+
+U Passive
+
+BONE HARVEST: As a Gothizzar Harveste
+works to amass a grisly stockpile of bones.
+
+Effect: Each time an enemy model in combat 1
+unit is slain, this unit gains 1 bone-tithe point
+never have more than 6 bone-tithe points.
+
+\ End of Any Turn
+
+REPAIR CONSTRUCT: The Harvester uses
+of its morbid crop to restore the forms of fellow
+
+Declare: Pick a friendly Mortek Guard unit w
+this unit to be the target. Then, roll a dice for e
+tithe point this unit has.
+
+Effect: For each 4+, you can return | slain mo
+target unit. Then, reset this unit’s bone-tithe p
+
+(Us SEE So ee ae ee —— = ee
+age 5
+
+@@@@
+,ARHEAD WARSCROLL e
+
+ZZAR HARVESTER
+
+Range Attacks Hit Wound Rend Damage Ability
+12 4 A+ 4+ 1 1 - ;
+Attacks Hit Wound Rend Damage Ability
+6 4+ 2+ 2 2 5
+
+4. 4+ 3+ 1 2 -
+
+ster fights, it
+
+at with this
+yint. It can
+
+ses a portion
+ow Ossiarchs.
+it within 6" of
+or each bone-
+
+model to the
+1e points to 0.
+

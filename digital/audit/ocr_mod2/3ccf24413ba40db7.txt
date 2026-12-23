@@ -1,0 +1,70 @@
+Pee eas ie ee ee ie
+: ete Kil?
+
+rh) REGIMENT ABILITIES: Pick 1 of the following re
+
+% Once Per Phase, End of Any Turn
+
+PREDATORY FIGHTERS: These warriors bite
+bloody chunks of flesh from their foes in battle.
+
+Declare: Roll a dice for each enemy unit in combat
+with any friendly units.
+
+Effect: On a 3+, inflict 1 mortal damage on the unit
+being rolled for.
+
+96 ENHANCEMENTS: Give your general 1 of the follow
+
+@ End of Any Turn
+
+SOTEK’S GAZE: The eyes of this gilded war-mask
+resonate with the pitiless hunger of the Serpent God.
+With it, the Oldblood brutally cows lesser foes.
+
+Effect: Roll a dice. Add the roll to your general’s
+control score this turn.
+
+BLADE OF REALITIES: Entrusted only to the
+most formidable Oldbloods, this pan-dimensional
+weapon exists to bring about the end of tyrants.
+
+Effect: Add 1 to the Rend characteristic of your
+general’s Relic Celestite Weapon.
+
+@@@@
+; regiment abilities.
+
+: @ Passive
+
+TEMPLE-CITY GUARDIANS: Patrolling the
+lands on the outskirts of their domain, these defenders
+will stop at nothing to see intruders driven back.
+
+Effect: Friendly units have WARD (6+) while they are
+wholly within friendly territory.
+
+lowing enhancements.
+
+: A Once Per Battle,
+
+ANCIENT STRATEGIST: This Oldblood has
+centuries of experience in commanding their cohorts.
+
+Enemy Movement Phase
+
+Declare: Pick a friendly unit wholly within 12" of
+your general. You cannot pick your general.
+
+Effect: That unit can use the “Normal Move’ ability as
+if it were your movement phase.
+
+: 7 Passive
+
+THE WRATH OF CHOTEC: An ancient relic
+removed from the deepest temple vaults, this gauntlet
+allows an Oldblood to channel the full might of the
+Seraphon’s solar god.
+
+Effect: The Attacks characteristic of your general’s
+Sunbolt Gauntlet is 6 instead of D6.

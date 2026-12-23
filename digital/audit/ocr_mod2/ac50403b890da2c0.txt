@@ -1,0 +1,62 @@
+ATTLE TRAITS
+
+fois:
+
+<* Once Per Turn (Army), Your Hero Phase
+
+HARNESS DAEMONIC POWER:
+The Helsmiths of Hashut believe themselves above the fell ir
+to embolden their spellcraft and ensorcelled weapons.
+
+Effect: You must use this ability at the start of each of yout
+each friendly unit. Then, gain a number of daemonic powe
+plus 1.
+
+Then, allocate your daemonic power points to friendly un
+power points. ‘Then, all unallocated daemonic power poin
+
+Designer’s Note: Your units have abilities that become mot
+points they have. We recommend using coloured dice to tra
+
+@xecimeNt ABILITIES: Pick 1 of the following
+
+A Once Per Battle, Deployment Phase i
+
+GRINDING ADVANCE: The scions of Hashut do
+not come swiftly - but they are thorough, relentless
+and in time, all shall be ground to rubble before them.
+
+Declare: Pick up to 2 friendly Infernal Cohort units
+to be the targets.
+
+Effect: Each target can immediately move up to
+3" but cannot use CHARGE abilities in the first
+battle round.
+@@@@
+ll influence of Chaos and readily harness daemonic power
+
+our hero phases. Remove all daemonic power points from
+ower points equal to the current battle round number
+
+units. Each unit can have a maximum of 3 daemonic
+oints are lost.
+
+nore powerful depending on how many daemonic power
+track the number of points each unit has.
+
+ng regiment abilities.
+
+: A Once Per Turn, Your Shooting Phase
+
+SUPPRESSIVE BOMBARDMENT: Shows of
+extreme force are a favoured tactic of the Zharrdron.
+
+Declare: Pick an enemy INFANTRY unit that had
+any damage points allocated to it this turn as a result
+of shooting attacks made by a friendly Tormentor
+Bombard to be the target.
+
+Effect: Until the start of your next turn, subtract 1
+from the number of dice rolled when making charge
+rolls for the target, toa minimum of 1.
+

@@ -1,0 +1,45 @@
+EMERGENCY FUEL INJECTION PODS: By
+flicking a rune-embossed switch concealed in their
+suit, this Endrinmaster can give their equipment a
+boost just when they need it.
+
+Effect: Your general has StRIKE-FIRST for the rest of
+the turn.
+
+% Any Combat Phase
+CELESTIUM-BURST BOMBLETS: Long-
+standing trade agreements with Azyrheim have
+allowed the production of these munitions, which
+have a disruptive effect on supernatural defences.
+
+Declare: Pick an enemy unit in combat with your
+general to be the target.
+
+Effect: Roll a dice. On a 3+, ward rolls cannot be
+made for the target for the rest of the turn.
+
+@@@@
+Wr sy —
+
+i Be
+
+sllowing enhancements.
+
+@ Passive
+
+PROSPECTOR AND PIONEER: Whether they
+are a cranky taskmaster or a charismatic maverick,
+this general is a force of nature when it comes to
+staking new claims for their sky-port.
+
+Effect: Add 2 to your general’s control score.
+
+U Passive
+
+EXTRACTION FAIL-SAFES: This
+Endrinmaster has fitted their Dirigible Suit with non-
+essential components that can be jettisoned to distract
+a pursuing foe.
+
+Effect: Subtract 1 from the number of damage points
+inflicted on this unit when it uses a RETREAT ability.

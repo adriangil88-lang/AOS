@@ -1,0 +1,278 @@
+\ CONTROL
+
+Gossamid Archers are afforded
+the power of flight by the
+zephyrspites that clasp their
+torsos. A gruesome fate awaits
+any struck by the shafts of these
+skirmishers, for the arrowheads
+contain voracious grubs that
+devour the target from within.
+
+e SPEARHEAD WARSCROLL «
+
+GOSSAMID ARCHERS
+
+Mal RANGED WEAPONS
+Gossamid Bow
+*« MELEE WEAPONS
+Cruel Talons
+
+Range Attacks Hit Wound Rend Damage Ability
+We 2 3+ 4+ 1 1 Shoot in Combat
+Attacks Hit Wound Rend Damage Ability
+1 3+ A+ - 1 5
+
+A Reaction: You declared a SHOOT
+ability for this unit
+
+ZEPHYRSPITES: ‘These
+symbiotic winged spites offer their
+hosts unparalleled manoeuvrability,
+allowing them to swiftly reposition
+after loosing a deadly volley.
+
+Effect: After that SHoor ability
+has been resolved, this unit can
+move up to D6". It cannot move
+into combat during any part of
+that move.
+
+Gap anesnm MOVE
+
+KEYWORDS
+
+INFANTRY, FLY
+
+SZ oS a =k ———— ———_e
+
+a= -
+
+=====SPARSE=====
+=
+
+=
+
+=
+
+—
+
+—
+
+—=
+
+=
+
+——
+
+———
+
+=
+
+=~
+
+= —
+
+=
+
+=
+
+=
+
+————
+
+MOVE
+
+-
+
+e SPEARHEAD WARSCROLL «
+
+te
+
+Ww
+
+ee!
+
+fc
+
+5+
+
+GOSSAMID ARCHERS
+
+nat
+
+Mal
+
+RANGED WEAPONS
+
+Range Attacks
+
+Hit
+
+Wound Rend Damage
+
+Ability
+
+=> CONTROL
+
+Gossamid Bow
+
+12"
+
+2
+
+3+
+
+A+
+
+1
+
+1
+
+Shoot in Combat
+
+K
+
+MELEE WEAPONS
+
+Attacks
+
+Hit
+
+Wound Rend Damage
+
+Ability
+
+y
+
+Gossamid Archers are afforded
+
+Cruel Talons
+
+1
+
+3+
+
+4+
+
+5
+
+the power of flight by the
+
+v
+
+zephyrspites that clasp their
+
+torsos. A gruesome fate awaits
+
+A Reaction: You declared a SHOOT
+
+a
+
+any struck by the shafts of these
+
+ability for this unit
+
+skirmishers, for the arrowheads
+
+contain voracious grubs that
+
+ZEPHYRSPITES: These
+
+symbiotic winged spites offer their
+
+devour the target from within.
+
+y
+
+hosts unparalleled manoeuvrability,
+
+) \
+
+allowing them to swiftly reposition
+
+after loosing a deadly volley.
+
+ae |
+
+4
+
+Soil
+
+>
+
+Effect: After that SHoor ability
+
+ai
+
+has been resolved, this unit can
+
+A\
+
+4)
+
+move up to D6". It cannot move
+
+N
+
+ee
+
+into combat during any part of
+
+w
+
+that move.
+
+Gap anesnm MOVE
+
+a
+
+\
+
+Vg
+
+Aut
+
+\W
+
+BR
+
+\) aaa
+
+~~
+
+KEYWORDS
+
+JNEANTEX, FLy
+
+—=
+
+=~
+
+cam
+
+—-
+
+=
+
+caw
+
+————
+
+ee
+
+—SSS—
+
+—
+
+2S
+
+Ss
+
+ee
+
+~
+
+.)
+
+Nt

@@ -1,0 +1,251 @@
+HEALTH
+
+CONTROL
+
+The heavy cavalry of the
+Bonereaper legions, the Kavalos
+Deathriders are expert riders
+mounted on macabre armoured
+steeds. They clatter into the
+foe in a wedge formation,
+breaking battlelines with every
+ferocious charge.
+
+*
+
+MELEE WEAPONS Attacks Hit Wound Rend Damage
+Kavalos Blade 3 3+ A+ 1 1
+Kavalos Steed’s Hooves and Teeth 2 5+ 3+ - 1
+
+KAVALOS DEATHRIDERS
+
+A Any Combat Phase
+
+WHEEL ABOUT: The Kavalos
+Deathriders plunge through the
+enemy ranks, disengaging before the
+
+enemy can strike back.
+
+Effect: If this unit charged this
+turn, roll a dice. On a 3+, this unit
+can move a distance up to its Move
+characteristic. It can move through
+the combat ranges of enemy
+
+units but cannot end that move
+
+in combat.
+
+KEYWORDS
+
+=====SPARSE=====
+--———-
+
+———~,
+
+S
+
+mn
+
+=
+
+va
+
+a
+
+(BBE
+
+ates
+
+=
+
+wien
+
+aaa,
+
+a~
+
+S
+
+Lae
+
+MOVE v 6+
+
+eS
+
+PEARHEAD WARSCROLL e
+
+10"
+
+|
+
+3
+
+KAVALOS DEATHRIDERS
+
+4+
+
+&
+
+s/
+
+1
+
+*
+
+MELEE WEAPONS
+
+Attacks
+
+Hit
+
+Wound Rend Damage
+
+Ability
+
+CONTROL
+
+Kavalos Blade
+
+3
+
+3+
+
+A+
+
+1
+
+1
+
+=
+
+Kavalos Steed’s Hooves and Teeth
+
+2
+
+5+
+
+3+
+
+1
+
+Companion
+
+The heavy cavalry of the
+
+Bonereaper legions, the Kavalos
+
+}
+
+Deathriders are expert riders
+
+“yj
+
+mounted on macabre armoured
+
+WHEEL ABOUT: The Kavalos
+
+steeds. They clatter into the
+
+Deathriders plunge through the
+
+~s,
+
+foe in a wedge formation,
+
+lz
+
+enemy ranks, disengaging before the
+
+ay
+
+breaking battlelines with every
+
+enemy can strike back.
+
+NF
+
+0
+
+ferocious charge.
+
+Effect: If this unit charged this
+
+a
+
+&
+
+Lor
+
+\
+
+turn, roll a dice. On a 3+, this unit
+
+can move a distance up to its Move
+
+cs
+
+7
+
+SLA
+
+characteristic. It can move through
+
+the combat ranges of enemy
+
+units but cannot end that move
+
+/ mg
+
+ad
+
+in combat.
+
+Mhis
+
+Dp
+
+Cr
+
+Sy
+
+)
+
+F
+
+KEYWORDS
+
+CAVALRY, WARD (64)
+
+a"
+
+aL
+
+fe —
+
+—
+
+"om
+
+aan
+
+a
+
+4
+
+Se
+
+7
+
+=
+
+A
+
+hee =
+
+wes
+
+)
+
+eo

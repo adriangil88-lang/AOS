@@ -1,0 +1,52 @@
+MOVE
+
+Q"
+o <4 & GNOBLAR
+
+e SPEA
+
+y. v1 RANGED WEAPONS Ra
+CONTROL Piles of Old Scrap 2.
+4 MELEE WEAPONS
+
+‘The height of Gnoblar ingenuity Scrappers’ Stabbers
+is the Scraplauncher, a catapult
+
+that hurls bucketfuls of razor-
+sharp metal high into the air
+
+to rain down upon the enemy. 4 Your Shooting Phase
+
+Despite its crude construction,
+it is a surprisingly lethal RAIN OF SCRAP: Salvaged
+ete ach isice weapons and shards of metal rain
+: down upon the enemy, forcing
+them to take cover or dodge out of
+
+the way.
+
+Rhinox’s Sharp Horns
+
+Declare: Pick an enemy unit that
+had any models slain this turn by
+this unit’s shooting attacks to be
+the target.
+
+Effect: Subtract 1 from hit rolls for
+j the target’s attacks for the rest of
+the turn.
+
+KEYWORDS
+@@@@
+EARHEAD WARSCROLL e
+
+RSCRAPLAUNCHER
+
+Range Attacks Hit Wound Rend Damage Ability
+24" 3D6 4+ 4+ - 1 Crit (Auto-wound)
+Attacks Hit Wound Rend Damage Ability
+Z a+ at ; 1 ;
+D3 Companion
+
+WAR MACHINE
+

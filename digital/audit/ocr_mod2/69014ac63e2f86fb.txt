@@ -1,0 +1,68 @@
+is
+Aas
+
+\ CONTROL /
+
+Armed with voltspears and
+galv-shields, the Morrsarr
+Guard function as heavy shock
+| cavalry, their fearsome weapons
+channelling the powerful
+electrical energy given off by
+the Fangmoras. This shockwave
+
+is loosed moments before
+the Morrsarr crash into the
+enemy, blasting the front ranks
+even as the Akhelians’ spears
+strike home.
+
+~ gel
+
+<<. ms
+
+e SPEA
+
+AKHELIAN
+
+Voltspear
+Fangmora’s Fangs and Lashing Tail
+
+% Once Per Battle, Any Charge Phase
+
+BIOVOLTAIC BLAST: The biovoltaic energy
+by Fangmora Eels is stored by Morrsarr Guard,
+be discharged as a bolt of energy when the time
+
+Declare: If this unit charged this phase, pick a
+unit within 1" of it to be the target.
+
+Effect: Roll a number of dice equal to the num
+models in this unit. Add 1 to each roll if there
+models in the target unit than this unit. For ea
+inflict 1 mortal damage on the target.
+
+Lxerworps as
+
+ae OE
+
+EAE Sat eran a i oe tas a Te
+@@@@
+EARHEAD WARSCROLL «
+
+N MORRSARR GUARD 3
+
+Attacks Hit Wound Rend Damage Ability
+2 3+ A+ 1 1 Charge (+1 Damage)
+3 A+ 3+ 1 D3 Companion _
+
+ergy produced
+ird, ready to
+‘me is right.
+
+-k an enemy
+umber of
+
+ere are more
+r each 3+,
+

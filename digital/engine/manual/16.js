@@ -8,10 +8,13 @@ module.exports=function install(g,owner){ if(!g._replay)(g._installs=g._installs
  const pick=()=>g.regimentPick&&g.regimentPick[owner],enh=()=>g.enhPick&&g.enhPick[owner];
  const gen=()=>g.live(owner).find(u=>u.general),tk=()=>g.round*10+g.turn;
  const mine=()=>g.units.filter(u=>u.owner===owner);
- const dpp=(u)=>u.tokens.dpp||0;
+ const raw=(u)=>u.tokens.dpp||0;
+ // Black-hearted Conqueror (tarjeta oficial, mod v7.1.0): «While this unit has any daemonic power points, friendly units with 0 DPP count as having 1 DPP while wholly within 6" of and visible to this unit. For each DPP this unit has, add 3" to the range.»
+ const boosted=(u)=>mine().some(d=>d.name==='War Despot'&&!d.destroyed&&!d.reserve&&d!==u&&raw(d)>0&&wh(u,d,6+3*raw(d))&&g.visible(d,u));
+ const dpp=(u)=>raw(u)||(boosted(u)?1:0);
  // Harness Daemonic Power — Once Per Turn (Army), Your Hero Phase: "You must use this ability at the start of each of your hero phases. Remove all daemonic power points from each friendly unit. Then, gain a number DPP equal to the current battle round number. Then, allocate your DPP to friendly units. Each unit can have a maximum of 3 DPP. Then, all unallocated DPP are lost."
  A[owner].push({name:'Harness Daemonic Power',phase:'hero',who:'own',trait:true,mandatory:true,first:true,can:()=>true,run(ag){for(const u of mine())u.tokens.dpp=0;let n=g.round;const l=g.live(owner);
-  while(n>0){const c=l.filter(u=>dpp(u)<3);if(!c.length)break;const u=ag.choose?ag.choose(g,'Allocate DPP',c.concat([null]),{left:n}):c[0];if(!u)break;u.tokens.dpp=dpp(u)+1;n--;}}});
+  while(n>0){const c=l.filter(u=>raw(u)<3);if(!c.length)break;const u=ag.choose?ag.choose(g,'Allocate DPP',c.concat([null]),{left:n}):c[0];if(!u)break;u.tokens.dpp=raw(u)+1;n--;}}});
  // Grinding Advance — Once Per Battle, Deployment Phase, Declare: "Pick up to 2 friendly Infernal Cohort units to be the targets." Effect: "Each target can immediately move up to 3" but cannot use CHARGE abilities in the first battle round."
  if(pick()==='Grinding Advance')g.on('startRound',(gg,{round})=>{if(round!==1)return;const ag=g.agents[owner];const l=g.live(owner).filter(u=>u.name.startsWith('Infernal Cohort'));const ps=ag.pickUnits?ag.pickUnits(g,owner,l,2,'Grinding Advance'):l.slice(0,2);for(const u of ps){const dest=ag.moveDest?ag.moveDest(g,u,3):g.centroid(u);g.translate(u,dest,3,'x');g.addFx(u,{k:'noCharge',flag:true,until:'turn'});u._noChargeR1=true;}});
  if(pick()==='Grinding Advance')for(const u of mine())g.addFx(u,{k:'noCharge',flag:true,until:'battle',cond:()=>g.round===1&&u._noChargeR1});
@@ -28,9 +31,8 @@ module.exports=function install(g,owner){ if(!g._replay)(g._installs=g._installs
  if(enh()==='Talisman of Obsidian'&&gen())g.addFx(gen(),{k:'ignoreFirst',flag:true,until:'battle'});
  // Amulet of Burning Hate — Once Per Battle, Any Combat Phase: "For the rest of the turn, your general's attacks score critical hits on unmodified hit rolls of 5+."
  if(enh()==='Amulet of Burning Hate')A[owner].push({name:'Amulet of Burning Hate',phase:'combat',who:'any',oncePerBattle:true,can:()=>!!gen(),run(){g.addFx(gen(),{k:'crit5',flag:true,until:'turn'});}});
- // Black-hearted Conqueror — Passive: "Add 3 to the control scores of friendly units while they are wholly within 6" of this unit. Add 3" to the range of this ability for each DPP this unit has."
+ // Black-hearted Conqueror — implementado dentro de dpp() (texto de la tarjeta oficial): las unidades amigas con 0 DPP cuentan como 1 DPP.
  const wh=(u,c,r)=>u.models.every(m=>c.models.some(mm=>G.gap(m,mm)<=r));
- for(const d of mine().filter(x=>x.name==='War Despot'))for(const u of mine())g.addFx(u,{k:'ctl',v:()=>!d.destroyed&&wh(u,d,6+3*dpp(d))?3:0,until:'battle'});
  // Daemonic Strength — Passive: "For each DPP this unit has: Add 1" to its Move characteristic. Add 1 to the Attacks characteristic of its weapons."
  for(const u of mine().filter(x=>x.name.startsWith('Dominator Engine'))){g.addFx(u,{k:'move',v:()=>dpp(u),until:'battle'});g.addFx(u,{k:'atk',v:()=>dpp(u),until:'battle'});}
  // Calculated Trajectory — Passive: "Add 1 to hit rolls for this unit's shooting attacks that target an enemy unit with 5 or more models that is more than 12" from this unit."

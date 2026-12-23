@@ -1,0 +1,167 @@
+; REGIMENT ABILITIES: Pick 1 of the following regiment abilities.
+
+NATURAL DISASTER: A mass of heavily
+armoured orruks hit an enemy line like a landslide
+if they gain enough momentum, leaving a trail of
+carnage and blazing ruin in their wake.
+
+Effect: If you make an unmodified charge roll of 8+
+for a friendly unit, add 1 to the Attacks characteristic
+of that unit’s melee weapons for the rest of the turn.
+
+AMBERBONE WHETSTONE: This prized
+sharpening stone, laced with veins of realmstone,
+
+is found deep in the crags of Ghur. It is loved by the
+Tronjawz for its ability to make a weapon ‘ded sharp’.
+
+Effect: The Rend characteristic of your general’s
+melee weapons is 2.
+
+U Passive
+
+ARMOUR OF GORK: This bashed-together
+armour is thick, heavy and possessed of its own fierce
+
+fighting spirit.
+
+Effect: Your general has WARD (6+).
+
+ENHANCEMENTS: Give your general 1 of the following enhancements.
+
+A Once Per Battle, Reaction: You declared the ‘Mighty
+Destroyers’ ability
+
+A PROPER RUCKUS: Delighted by the scrap
+before them, the orruks barge and jostle their way into
+the fray.
+
+Effect: All friendly units on the battlefield that
+were not set up this turn are the targets of that
+ability instead.
+
+TROPHY SKULLS: Festooned with the skulls
+of those who crossed them, be they ferocious beast
+or mighty warrior, there’s no doubt that this orruk
+means business.
+
+Effect: Your general’s Control characteristic is 5.
+
+MEGA BOSSY: This boss’s booming voice rings
+out across the battlefield, ‘encouraging’ their ladz to
+get krumpin’.
+
+Effect: If this unit charged this turn, for the rest of
+the turn, add 1 to charge rolls for friendly units while
+they are wholly within 12" of this unit.
+
+=====SPARSE=====
+REGIMENT ABILITIES: Pick 1 of the following regiment abilities.
+
+A Once Per Battle, Reaction: You declared the ‘Mighty
+
+Destroyers’ ability
+
+NATURAL DISASTER: A mass of heavily
+
+armoured orruks hit an enemy line like a landslide
+
+A PROPER RUCKUS: Delighted by the scrap
+
+if they gain enough momentum, leaving a trail of
+
+before them, the orruks barge and jostle their way into
+
+carnage and blazing ruin in their wake.
+
+the fray.
+
+Effect: If you make an unmodified charge roll of 8+
+
+Effect: All friendly units on the battlefield that
+
+\
+
+for a friendly unit, add 1 to the Attacks characteristic
+
+were not set up this turn are the targets of that
+
+of that unit’s melee weapons for the rest of the turn.
+
+ability instead.
+
+he
+
+ion
+
+aan
+
+aes
+
+ENHANCEMENTS: Give your general 1 of the following enhancements.
+
+bine
+
+AMBERBONE WHETSTONE: This prized
+
+TROPHY SKULLS: Festooned with the skulls
+
+ly
+
+sharpening stone, laced with veins of realmstone,
+
+of those who crossed them, be they ferocious beast
+
+is found deep in the crags of Ghur. It is loved by the
+
+or mighty warrior, there’s no doubt that this orruk
+
+i
+
+Tronjawz for its ability to make a weapon ‘ded sharp’.
+
+means business.
+
+ia
+
+Effect: The Rend characteristic of your general’s
+
+Effect: Your general’s Control characteristic is 5.
+
+melee weapons is 2.
+
+<
+
+U Passive
+
+ARMOUR OF GORK: This bashed-together
+
+MEGA BOSSY: This boss’s booming voice rings
+
+armour is thick, heavy and possessed of its own fierce
+
+out across the battlefield, ‘encouraging’ their ladz to
+
+nd
+
+,
+
+fighting spirit.
+
+get krumpin’.
+
+Effect: Your general has WARD (6+).
+
+Effect: If this unit charged this turn, for the rest of
+
+the turn, add 1 to charge rolls for friendly units while
+
+they are wholly within 12" of this unit.
+
+i
+
+Po.
+
+eo
+
+A a |

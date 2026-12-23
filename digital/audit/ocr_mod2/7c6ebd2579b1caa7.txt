@@ -1,0 +1,53 @@
+% Once Per Battle (Army), Any Combat Phase
+
+ROYAL IMPERATIVE: Desperate to honour
+their liege, the Tide Guard strike a decisive blow.
+
+You can only use this ability in the third
+battle round.
+
+Effect: Pick 1 of the following effects to apply for the
+rest of the battle round:
+
+Into Them!: Friendly units have STRIKE-FIRST.
+
+| Strike Sure: Friendly units’ melee weapons have
+| Crit (Mortal).
+
+THE SPEAR OF ASPHOREN: Those Idoneth
+| who wish to follow the example of legendary
+| commander Asphoren must strike at the foe like the
+| surging tide.
+
+| Declare: Pick a friendly unit that is not in combat to
+use this ability.
+
+Effect: Add 1 to charge rolls for that unit for the rest
+of the turn.
+
+@@@@
+Namarti Reaver
+
+a Ts
+
+ng regiment abilities
+
+aS
+
+Y
+
+ony
+
+: A Once Per Turn (Army), Your Movement Phase
+
+THE SHIELD OF ULCHISS: Mastery of the ebb
+and flow of battle is core to the teachings of Ulchiss,
+which state that a timely withdrawal can open up
+enemy vulnerabilities.
+
+Declare: Pick a friendly unit in combat to use
+this ability.
+
+Effect: For the rest of the turn, each time that
+unit uses a RETREAT ability, no mortal damage is
+inflicted on it.

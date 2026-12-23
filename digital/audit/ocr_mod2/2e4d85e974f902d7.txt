@@ -1,0 +1,49 @@
+e SPEA
+
+ROT
+
+We) RANGED WEAPONS Rat
+12
+
+PONTER Contagion Blowpipes
+
+& MELEE WEAPONS
+
+The Rotmire Creed are mortal Bilewood Weapons
+swamp-dwellers who fanatically
+
+spread their deity’s vile gifts.
+Brewers of disease-ridden @ Passive
+
+toxins, they wield blowpipes BILEWOOD STILTS: Rotmire Creed use the
+
+armed with poisoned darts tilts t d oi
+that can inflict crippling STILLS LO COVer ground more quickly.
+
+agony on their foes. Lurching
+into battle on bilewood stilts,
+they are surprisingly swift,
+retreating from the melee to
+find fresh vantage from which
+to launch another volley of
+tainted missiles.
+
+Effect: No mortal damage is inflicted on this u
+when it uses RETREAT abilities.
+
+@@@@
+ES eee
+a = 0
+
+EARHEAD WARSCROLL e
+
+TMIRE CREED
+
+Range Attacks Hit Wound Rend Damage Ability
+125 Z 4+ 3+ - 1 Crit (Auto-wound)
+Attacks Hit Wound Rend Damage Ability
+2 4+ A+ : 1 -
+
+their
+
+is unit

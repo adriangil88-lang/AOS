@@ -1,0 +1,66 @@
+fo
+
+MOVE
+
+6"
+8 X44 2
+a 7/5
+
+v4 RANGED WEAPONS Ra
+
+\, CONTROL Ogor Pistols 1
+ae
+The ferocious warleaders of the hhuindecmaee
+Gutbuster warglutts, Tyrants
+are living mountains of iron and Beastskewarelaive
+
+blubbery flesh. Each has risen to
+the heights of power by eating
+their rivals and bullying their
+_ tribe-mates into doing as they’re
+told, and their bottomless
+* appetite can only be satisfied by
+a lifestyle of constant plunder
+and war. Despite their girth,
+they move with surprising
+speed, hacking their prey
+into bloody chunks for easier
+consumption and relying upon
+a heavy gutplate - and several
+thick layers of fat - to keep them
+from harm.
+
+@ Your Hero Phase
+
+BULLY OF THE FIRST DEGREE: Tyrant:
+abrupt violence to help them maintain an iron
+their warglutt.
+
+Declare: Pick a friendly unit wholly within 12
+unit to be the target. You cannot pick this unit
+
+Effect: Add 3 to the control score of the target
+start of your next turn.
+
+@@@@
+iARHEAD WARSCROLL
+
+TYRANT
+
+Range Attacks Hit Wound Rend Damage Ability
+10" 2 A+ 3+ 1 D3 Shoot in Combat
+Attacks Hit Wound Rend Damage Ability
+3 4+ 2+ 2 3 :
+
+Anti-MONSTER
+(+1 Rend)
+
+2 4+ 2+ 1 w
+
+ints use
+‘on rule over
+
+12" of this
+init.
+
+get until the

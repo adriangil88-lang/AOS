@@ -1,0 +1,85 @@
+Mite ¥
+
+Si
+
+ick 1 of the following :
+
+J Once Per Battle (Army), Deployment Phase j
+
+EAGER FOR BATTLE: These warriors will
+not wait for the command to engage. The time for
+battle is now!
+
+Declare: Pick a friendly non-MONSTER unit to be
+the target.
+
+Effect: The target can use the ‘Normal Move’ ability
+as if it were your movement phase.
+
+3 Give y r general ogre follo
+
+U Once Per Battle, Any Combat Phase i
+
+HALO OF FLAMES: As the Runefather’s
+battle-rage reaches its apex, the power in his runes
+wreathes him in a blazing protective aura, but
+thereafter, the runes’ power is temporarily spent.
+
+Effect: Your general has WARD (4+) for the rest
+of the turn. Then, from the start of the next turn,
+subtract 1 from ward rolls for your general for the
+rest of the battle.
+
+* End of Any Turn
+
+FYRESPAWN: Those who linger near the
+Runefather’s Magmadroth for too long risk bursting
+into flame.
+
+Declare: Pick an enemy unit in combat with your
+general to be the target.
+
+Effect: Inflict 1 mortal damage on the target.
+
+@@@@
+% Once Per Turn (Army), End of Enemy Turn
+
+FLAMING RUNES: The air around these duardin
+spontaneously ignites when their ire is raised.
+
+Declare: Pick a friendly unit to use this ability, then
+pick an enemy unit in combat with it to be the target.
+
+Effect: Roll 6 dice. For each 4+, inflict 1 mortal
+damage on the target. The unit using this ability
+cannot use this ability for the rest of the battle.
+
+So) ne garter
+
+ollowing enhancements. ae if ris
+
+7 Once Per Battle, Your Shooting Phase
+
+STOKE THE FIRE: The Runefather spurs his
+Magmaadroth into a reckless battle-fury.
+
+Effect: For the rest of the phase:
+
+e The Attacks characteristic of your general’s
+Roaring Fyrestream is D3+4 instead of 4.
+
+¢ For each unmodified hit roll of 1 for your general’s
+shooting attacks, allocate D3 damage points to
+your general after the SHooT ability has been
+resolved (ward rolls cannot be made for those
+damage points).
+
+U Passive
+
+LODGEFATHER: The fierce protectiveness this
+Runefather feels for his people extends to nearby kin.
+
+Effect: Add 1 to ward rolls for friendly
+non-MONSTER units while they are wholly within 3"
+of your general.
+

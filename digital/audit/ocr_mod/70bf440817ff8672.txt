@@ -1,0 +1,129 @@
+-OFYRESLAYERS
+
+SAGA AXEBAND
+
+This Spearhead army consists
+of the following units:
+
+GENERAL
+ Battlesmith
+
+UNITS
+
+@ 5 Hearthguard Berzerkers
+@ 5 Vulkite Berzerkers
+
+@ 5 Vulkite Berzerkers
+
+#5 Vulkite Berzerkers
+
+@ 5 Vulkite Berzerkers
+
+All Fyreslayers long for their name to echo forever in the heroic legends of
+their lodge, remembered as a byword for martial skill and boldness. Saga
+Axebands are wandering groups of Berzerkers in search of such glory. They
+are guided on their journey by a Battlesmith who bears witness to their
+deeds and who will one day honour the worthiest in the Hall of Fyre, thus
+preserving their tale for all time.
+
+There is little subtlety to an Axeband’s war-making. These doughty duardin
+scorn danger and lack the patience to let battle come to them. Vulkite
+Berzerkers have a tendency to charge head-first at whatever threat presents
+itself, relying upon their natural hardiness and the god-given power stamped
+into their flesh to keep them alive while they carve their foes into smoking
+chunks of meat. As the fighting rages, the Axeband’s Battlesmith bellows
+tales of long-dead heroes that died in a manner befitting true offspring of
+Grimnir. In so doing, they incite their companions to ever more magnificent
+deeds, setting their runes ablaze with fervour. A band of Hearthguard
+Berzerkers forms an honour guard around the Battlesmith, their two-handed
+weapons lopping off the heads of any foe not cut down by their ward.
+
+‘Well then, Sons of Grimnir - do you want to live forever?’
+
+- Battlesmith Aurgi Cinder-eye of the Vostarg
+=====SPARSE=====
+- OFYRESLAYERS
+
+SAGA AXEBAND
+
+All Fyreslayers long for their name to echo forever in the heroic legends of
+
+This Spearhead army consists
+
+their lodge, remembered as a byword for martial skill and boldness. Saga
+
+of the following units:
+
+Axebands are wandering groups of Berzerkers in search of such glory. They
+
+are guided on their journey by a Battlesmith who bears witness to their
+
+GENERAL
+
+deeds and who will one day honour the worthiest in the Hall of Fyre, thus
+
+ Battlesmith
+
+preserving their tale for all time.
+
+UNITS
+
+There is little subtlety to an Axeband’s war-making. These doughty duardin
+
+@ 5 Hearthguard Berzerkers
+
+scorn danger and lack the patience to let battle come to them. Vulkite
+
+@ 5 Vulkite Berzerkers
+
+Berzerkers have a tendency to charge head-first at whatever threat presents
+
+@ 5 Vulkite Berzerkers
+
+itself, relying upon their natural hardiness and the god-given power stamped
+
+@ 5 Vulkite Berzerkers
+
+into their flesh to keep them alive while they carve their foes into smoking
+
+4 5 Vulkite Berzerkers
+
+chunks of meat. As the fighting rages, the Axeband’s Battlesmith bellows
+
+tales of long-dead heroes that died in a manner befitting true offspring of
+
+Grimnir. In so doing, they incite their companions to ever more magnificent
+
+LY
+
+deeds, setting their runes ablaze with fervour. A band of Hearthguard
+
+Vf, -y
+
+SS
+
+Berzerkers forms an honour guard around the Battlesmith, their two-handed
+
+8
+
+W
+
+weapons lopping off the heads of any foe not cut down by their ward.
+
+9
+
+——
+
+ae re
+
+fc
+
+€
+
+‘Well then, Sons of Grimnir - do you want to live forever?’
+
+a=
+
+- Battlesmith Aurgi Cinder-eye of the Vostarg
+
+eee tile

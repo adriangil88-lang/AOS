@@ -1,0 +1,63 @@
+e SPEA
+3+ LOR
+
+es
+2
+
+CONTROL / Staff of Abjuration
+
+Long have the Lord-Veritants Judgement Blade
+been known as the witchfinders
+
+of the realms, their bright fires
+allowing them to judge the
+spiritual state of mortals — and, U Passive
+in the heat of battle, send forth
+a blast of cleansing flame into SENSE UNHOLY SORCERY:
+the foe. Those who serve in the Gryph-crows are sensitive to spiritual
+Ruination chambers look not corruption and immediately alert
+only for corruption of the soul — their masters whenever unholy
+but also any kind of spiritual energies are nearby.
+void. Blindfolded to better focus
+the spirit-sight with which they Effect: This unit’s Gryph-crow is
+scry the souls of friend and a token. This unit has WARD (5+)
+
+foe, they are daunting figures while its Gryph-crow is on
+known for their lack of mercy. fhe battladeld.
+
+At their feet bound faithful
+Gryph-crows, creatures drawn
+to condemned beings.
+
+If you make an unmodified ward
+roll of 1 for this unit, remove its
+Gryph-crow from the battlefield.
+
+@@@@
+MOREA Rae ROU « |e
+RD-VERITANT A
+
+Attacks Hit Wound Rend Damage Ability .
+1 a+ 3 1 3 +
+Anti-WIZARD
+
+3 3+ 3+ 1 D3 (+1 Rend), Anti-
+PRIEST (+1 Rend)
+
+Your Hero Phase
+
+CLEANSING FIRES: Erupting
+forth from the Lord-Veritant’s
+brazier, a torrent of holy fire engulfs
+the enemy.
+
+Declare: Pick a visible enemy unit
+within 12" of this unit to be the
+target, then make a chanting roll
+of D6.
+
+Effect: On a 3+, roll a dice for each
+model in the target unit. For each
+
+5+, inflict 1 mortal damage on the
+target unit.

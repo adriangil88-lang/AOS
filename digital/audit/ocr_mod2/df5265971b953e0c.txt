@@ -1,0 +1,43 @@
+= a 5 : a al aor
+- -
+
+e SPEA
+a8 MO:
+i
+
+CONTROL Nadirite Spear
+
+‘\ 4"
+
+Mortek Guard are the backbone
+of the Ossiarch legions, crafted —S
+for resilience and obedience. x Papy.C OTD bees anes aaa,
+These are no mindless NADIRITE ASSAULT: The weapons of the
+revenants, in the manner of Ossiarch legions can siphon souls with a single
+areanimated skeleton; their ia am stealing the foe’s life force.
+soultrap gems contain the stolen
+essence of dutiful warriors Effect: Until the end of the phase, this unit's
+and servants, and they are melee weapons have Crit (2 Hits).
+capable of performing intricate
+manoeuvres with precision and | KEYWORDS OssIARCH COMMAND
+skill. The weapons of the Mortek
+Guard are forged from nadirite,
+a soul-sucking material that is
+said to be crafted in proximity
+to the abominable Shyish Nadir.
+With such tools of war, the
+Mortek diligently cut a path
+through anything their masters
+mark for destruction.
+
+@@@@
+yin, ee ae
+YRTEK GUARD
+
+Attacks Hit Wound Rend Damage Ability a
+
+Anti-charge
+(+1 Rend)
+
+2 3+ 4+ - 1
+

@@ -1,0 +1,301 @@
+e SPEARHEAD WARSCROLL e
+
+BUTCHER
+
+a MELEE WEAPONS Attacks Hit Wound Rend Damage Ability
+SONTRPR Butcher’s Tools 4 A+ 2+ 2 3 -
+
+HEALTH
+
+| The Gulping God speaks through U Your Hero Phase
+the blood-smeared shamans
+known as Butchers. Channelling RUST-MAW: Crunching down on a severed head that has
+
+the gastromantic magic of their been carefully sealed and cured in its own rusty helmet, the
+deity, these swollen brutes can Butcher curses enemy weapons to rapidly corrode and snap.
+cause the very earth to come
+alive and munch upon their foes. Declare: Pick a visible enemy unit within 12" of this unit to be
+The name of the Butchers is well the target. Then, make a casting roll of 2D6.
+chosen, for their shamanistic
+sorceries require ‘ingredients’ to Effect: On a 6+, until the start of your next turn, subtract 1
+properly function. The fresher from the Rend characteristic of the target’s melee weapons.
+these are, and the more pain
+caused by their ‘harvesting’,
+the better. Asa result, these 4+ Reaction: You declared the ‘Rust-maw’ ability
+
+davahing mronstgi erp gets BUTCHER’S CAULDRON: ‘he remains of enemies
+
+battl ing h Id
+s ate ed Bg ie ata bubbling away in a pot is a powerful focus for gut-magic.
+
+: ee wlan aoe Effect: If this unit’s Butcher’s Cauldron is full, roll a D3. On
+a : a 1, this unit’s Butcher’s Cauldron becomes empty. On a 2+,
+you can add 2 to the casting roll.
+
+KEYWORDS
+=====SPARSE=====
+5
+
+~
+
+a
+
+PO
+
+5
+
+e
+
+=
+
+=
+
+oS
+
+O-S
+
+os
+
+Ea
+
+©
+
+=
+
+5
+
+e
+
+5
+
+5
+
+MOVE
+
+6+
+
+e SPEARHEAD WARSCROLL e
+
+6"
+
+>
+
+8
+
+5+
+
+<
+
+BUTCHER
+
+rel
+
+3
+
+x
+
+MELEE WEAPONS
+
+Attacks
+
+Hit
+
+Wound Rend Damage
+
+Ability
+
+CONTROL
+
+Butcher’s Tools
+
+4
+
+A+
+
+2+
+
+2
+
+3
+
+The Gulping God speaks through
+
+U Your Hero Phase
+
+the blood-smeared shamans
+
+RUST-MAW: Crunching down on a severed head that has
+
+a
+
+known as Butchers. Channelling
+
+Ax
+
+the gastromantic magic of their
+
+been carefully sealed and cured in its own rusty helmet, the
+
+deity, these swollen brutes can
+
+Butcher curses enemy weapons to rapidly corrode and snap.
+
+cause the very earth to come
+
+alive and munch upon their foes.
+
+Declare: Pick a visible enemy unit within 12" of this unit to be
+
+The name of the Butchers is well
+
+the target. Then, make a casting roll of 2D6.
+
+chosen, for their shamanistic
+
+x |
+
+Fh /
+
+sorceries require ‘ingredients’ to
+
+Effect: On a 6+, until the start of your next turn, subtract 1
+
+E-
+
+if
+
+properly function. The fresher
+
+from the Rend characteristic of the target’s melee weapons.
+
+these are, and the more pain
+
+aoe NS
+
+:
+
+ly
+
+caused by their ‘harvesting’,
+
+“>
+
+the better. Asa result, these
+
+4+ Reaction: You declared the ‘Rust-maw’ ability
+
+Dy
+
+laughing monsters often go to
+
+\'¢
+
+bof’
+
+BUTCHER’S CAULDRON: The remains of enemies
+
+3
+
+battle carrying heavy cauldrons
+
+AL
+
+to collect blood and hacked-off
+
+bubbling away in a pot is a powerful focus for gut-magic.
+
+Mp
+
+limbs, a task they undertake
+
+—
+
+Effect: If this unit’s Butcher’s Cauldron is full, roll a D3. On
+
+Ng
+
+tl
+
+with grisly relish.
+
+a 1, this unit’s Butcher’s Cauldron becomes empty. On a 2+,
+
+SS
+
+Yh
+
+you can add 2 to the casting roll.
+
+=
+
+jis.
+
+=
+
+Fea. il
+
+KEYWORDS
+
+—--
+
+HERO, WIZARD, Pee WARD (6+)
+
+5
+
+o
+
+5
+
+5
+
+=
+
+=
+
+oo
+
+eo
+
+5
+
+oO
+
+Po
+
+5
+
+o-2
+
+=
+
+a
+
+5
+
+5
+
+«
+
+*
+
+eo
+
+<
+
+Po
+
+eo
+
+=
+
+oo
+
+5
+
+©
+
+&
+
+ee
+
+Sam

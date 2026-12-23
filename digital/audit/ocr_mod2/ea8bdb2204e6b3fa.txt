@@ -1,0 +1,67 @@
+4 i ®
+
+MOVE | —_—
+12"
+8 3+
+
+9) ar RANGED WEAPONS Ra
+CONTROL : Aethercannon 1
+
+-é: + ; ke _ = —
+e SPEA
+
+ENI
+wi
+
+Dirigible Suit Weapon Battery 1
+
+s< MELEE WEAPONS
+
+Upgraded Aethermatic Saw
+
+| Many Endrinmasters tak
+skies in master-crafted dirigible
+suits, their aetherturbines |
+allowing them to zoom through
+the air towards skyvessels in
+need of repair even as an in-
+
+& Your Hero. Pha
+
+built weapon array blasts their ENDRINMASTER POR GIN AT RE:
+enemies into pieces. This Endrinmaster’s rig bristles with tools and
+
+gizmos that allow them to perform battlefield
+repairs with great haste.
+
+Declare: Pick a friendly unit with the Fry
+keyword that is wholly within 12" of this unit 1
+be the target.
+
+Effect: Roll a D3. On a 2+, Heal (X) the target
+where X is equal to the roll.
+
+‘| ¢ » J a ee ne »: : S
+
+@@@@
+EARHEAD WARSCROLL e
+
+DRINMASTER
+
+WITH DIRIGIBLE SUIT.
+
+Range Attacks Hit Wound Rend Damage Ability
+18" 1 3+ 3+ 2 3 -
+12" 6 3+ 3+ 1 1 -
+
+Attacks Hit Wound Rend Damage Ability
+4 3+ 3+ 2 2 -
+
+1it to
+
+et
+
+HERO, INFANTRY, FLY
+
+ie pie
+

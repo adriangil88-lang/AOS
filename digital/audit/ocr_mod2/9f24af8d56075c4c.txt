@@ -1,0 +1,67 @@
+@ ENHANCEMENTS : Give your general 1 a the follo
+
+nee
+
+A Once Per Battle, Enemy Movement Phase 4
+PREDICTED STRIKE: Few seers are more
+
+accomplished when it comes to predicting an
+enemy’s movements.
+
+Declare: Pick a visible friendly unit wholly within
+12" of your general and that is not in combat to be
+the target.
+
+Effect: The target can move D6". It cannot move
+through the combat ranges of enemy units or end
+that move in combat.
+
+* Your Hero Phase i
+
+INFERNAL GATEWAY: The sorcerer opens
+a portal to the Realm of Chaos, pulling enemies to
+their doom.
+
+Declare: Pick a visible enemy unit within 18" of your
+general to be the target, then make a casting roll
+of 2D6.
+
+Effect: On a 54, roll either 3 dice or a number of dice
+equal to the number of battle tactic cards you have
+discarded this battle. For each 4+, inflict 1 mortal
+damage on the target.
+
+a ee Se Se ee ee a OS See ae
+@@@@
+yllowing enhancements. _
+: A Your Hero Phase
+
+FOLD REALITY: The sorcerer contorts the
+very fabric of the cosmos, allowing their minions to
+slip from hither to thither in an eye-blink.
+
+Declare: Pick a visible friendly unit wholly within
+12" of your general to be the target, then make a
+casting roll of 2D6.
+
+Effect: On a 6+, remove the target from the
+battlefield and set it up again wholly within 12" of
+your general and more than 6" from all enemy units.
+
+4 End of Any Turn
+
+MUTAGENIC SORCERY: As warriors fall
+around the Tzaangors, some mutate to become the
+creature that struck them down.
+
+Declare: Pick a visible enemy unit within 12" of your
+general to be the enemy target. Then, pick a friendly
+Tzaangors unit in combat with the enemy target to
+be the friendly target.
+
+Effect: Roll a D3. Ona 2+:
+
+¢ Inflict an amount of mortal damage on the enemy
+target equal to the roll.
+
+e You can return 1 slain model to the friendly target.

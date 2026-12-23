@@ -1,0 +1,44 @@
++ Once Per Battle Round, Start of Battle Round
+
+FACETS OF WAR: The arts of war practised by the
+Lumineth are subtle, precise and devastating.
+
+Effect: You must use this ability at the start of the
+battle round. Pick 1 Facet oF War ability. That
+FACET OF War ability can be used this battle round
+but the other cannot.
+
+U Passive
+
+SHINING COMPANY: Numinous light shines
+from this aelven formation, bedazzling the foe.
+
+Effect: Subtract 1 from hit rolls for attacks that target
+friendly units.
+
+KEYWORDS FACET OF WAR
+
+@@@@
+% Once Per Turn (Army), Your Hero Phase
+
+POWER OF HYSH: Vanari can use their innate
+arcane abilities to empower their sunmetal weapons.
+
+Declare: Pick a friendly unit.
+Effect: Roll a dice. On a 2+, until the start of your
+
+next turn, attacks made by that unit score critical hits
+on unmodified hit rolls of 5+.
+
+KEYWORDS FACET OF WAR
+
+& Passive
+
+LIGHTNING REACTIONS: Lumineth possess a
+natural alacrity beyond that of most rivals.
+
+Effect: When players are alternating picking units
+to use a Figur ability, when it is your turn to pick a
+unit, you can pick 2 units instead of 1. Resolve the
+second Figur ability immediately after the first.
+

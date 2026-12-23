@@ -1,0 +1,51 @@
+ae ee
+
+e SPEA
+vr RANGED WEAPONS Ra
+\ CONTROL a Man-skewer Crossbow 1
+*« MELEE WEAPONS
+Man-skewer sea ee wield Jaggedy Blade
+
+crossbows powerful enough to
+
+take down a charging warhorse
+
+with a single shot. Even minor
+wounds inflicted by these
+
+weapons soon turn gangrenous
+
+and foul thanks to the poisons
+that the orruks smear over
+
+every projectile.
+
+PICK ’EM OFF: Boltboyz prefer to remain st
+aimed shots.
+
+Effect: Add 1 to hit rolls for this unit’s shootin
+ability this turn.
+
+| KEYWORDS KEYWORDS |
+
+SS
+
+Sy ot
+
+wt ye a it
+@@@@
+t1ARHEAD WARSCROLL °
+
+KEWER BOLTBOYZ
+
+Range Attacks Hit Wound Rend Damage Ability
+18" 2 A+ 3+ 1 2 Crit (Auto-wound)
+Attacks Hit Wound Rend Damage Ability
+1 A+ 3+ - 1 Crit (Mortal)
+
+1 stationary to fire carefully
+
+yting attacks if has not used a MOVE
+
+INFANTRY
+

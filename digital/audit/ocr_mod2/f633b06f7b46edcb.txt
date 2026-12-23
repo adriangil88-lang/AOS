@@ -1,0 +1,61 @@
+4 ioe
+10" e SPEA
+
+10 3+ 2) | STORMS
+
+iva!
+2 Pa RANGED WEAPONS Ra
+CONTROL Great Stormbow 1
+&« MELEE WEAPONS
+Stormstrike Chariots are Stormstrike Axe
+
+potent linebreakers. When the
+clarion call to attack sounds,
+they thunder across even the
+most rugged terrain, with the
+archer in their carriage sending
+killing shafts from their great
+stormbow as they come. The
+chariot’s most devastating
+weapon, however, is its charge.
+As the charioteers build up
+speed, they draw the energies
+of Azyr to themselves until a
+crackling aurora surrounds
+them. Upon impact into the
+enemy lines, the Stormcasts
+unleash this energy in
+thunderous blasts even as they
+strike out with axe and blade.
+
+Gryph-chargers’ Beaks and Claws
+
+% Any Charge Phase
+
+AZYR UNLEASHED: The impact
+of a Stormstrike Chariot on the
+
+charge can obliterate even the most
+durable of shieldwalls.
+
+Declare: If this unit charged this
+phase, pick an enemy unit within 1"
+of it to be the target and roll a dice.
+
+Effect: On a 2+, inflict D3 mortal
+damage on the target.
+
+@@@@
+iARHEAD WARSCROLL e
+
+[STRIKE CHARIOT F
+
+Range Attacks Hit Wound Rend Damage Ability
+
+18" Be 3+ 3+ 1 1 5
+Attacks Hit Wound Rend Damage Ability
+3 ost eRe 1 1 :
+6 4+ 3+ 1 1 Companion
+
+WAR MACHINE
+

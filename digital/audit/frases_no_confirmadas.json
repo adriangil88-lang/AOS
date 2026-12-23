@@ -1,0 +1,499 @@
+[
+ {
+  "who": "Fangs of the Blood God (traits)",
+  "ability": "The Quarry",
+  "sentence": "Effect: If no enemy units are the quarry, pick an enemy HERO to be the quarry (you can pick an enemy HERO in reserve).",
+  "ratio": 0.917,
+  "card": "58dc2f3512154fa4"
+ },
+ {
+  "who": "Fangs of the Blood God (regiment)",
+  "ability": "Savagery Upon Savagery",
+  "sentence": "Declare: Pick a friendly unit in combat with an enemy unit that has any melee weapons with a higher Attacks characteristic than any of the friendly unit's melee weapons to be the target.",
+  "ratio": 0.559,
+  "card": "146998e4f10130c3"
+ },
+ {
+  "who": "Fangs of the Blood God (enh)",
+  "ability": "Sustained by Gore",
+  "sentence": "Effect: If any damage points were allocated to any enemy units by your general's combat attacks this turn, Heal (1) your general.",
+  "ratio": 0.609,
+  "card": "6fee8a0a32f8e01d"
+ },
+ {
+  "who": "Heartflayers Troupe (traits)",
+  "ability": "Blood Rites",
+  "sentence": "Round 1: QUICKENING BLOODLUST - Add 1 to run rolls for this unit.",
+  "ratio": 0.833,
+  "card": "3826277e7a56a581"
+ },
+ {
+  "who": "Heartflayers Troupe (traits)",
+  "ability": "Blood Rites",
+  "sentence": "Round 2: HEADLONG FURY - Add 1 to charge rolls for this unit.",
+  "ratio": 0.833,
+  "card": "3826277e7a56a581"
+ },
+ {
+  "who": "Heartflayers Troupe (traits)",
+  "ability": "Blood Rites",
+  "sentence": "Round 3: ZEALOT'S RAGE - Add 1 to hit rolls for combat attacks made by this unit.",
+  "ratio": 0.882,
+  "card": "3826277e7a56a581"
+ },
+ {
+  "who": "Heartflayers Troupe (traits)",
+  "ability": "Blood Rites",
+  "sentence": "Round 4: SLAUGHTERER'S STRENGTH - Add 1 to wound rolls for combat attacks made by this unit.",
+  "ratio": 0.882,
+  "card": "3826277e7a56a581"
+ },
+ {
+  "who": "Fluxblade Coven (enh)",
+  "ability": "Timeslip Pendant",
+  "sentence": "Effect: That unit has STRIKE-LAST this phase.",
+  "ratio": 0.875,
+  "card": "6118c0af5f259322"
+ },
+ {
+  "who": "Tzaangor Warflock (traits)",
+  "ability": "Fated Arrival",
+  "sentence": "Instead, from the second battle round onwards, it can use this ability.",
+  "ratio": 0.833,
+  "card": "0a71282115bf1036"
+ },
+ {
+  "who": "Carrion Retainers (traits)",
+  "ability": "Summon Loyal Subjects",
+  "sentence": "Effect: Spend any number of that HERO's noble deeds points as follows: • Spend 1 point to return 1 model to a friendly Cryptguard unit within 9\". • Spend 2 points to return 1 model to a friendly Morbheg Knights unit within 9\".",
+  "ratio": 0.667,
+  "card": "a0b2d4867c6b2ed0"
+ },
+ {
+  "who": "Charnel Watch / Royal Beastflayers",
+  "ability": "Lie of the Land",
+  "sentence": "Effect: If this unit is not in combat and is wholly within 6\" of a battlefield edge, remove this unit from the battlefield and set it up again wholly within 6\" of a battlefield edge and more than 6\" from all enemy units.",
+  "ratio": 0.791,
+  "card": "d63e51cbc3f99aa2"
+ },
+ {
+  "who": "Saga Axeband (enh)",
+  "ability": "Horn of Grimnir",
+  "sentence": "On a 3+, you can return 1 slain model to that unit.",
+  "ratio": 0.917,
+  "card": "f34a63f45cba9618"
+ },
+ {
+  "who": "Snarlpack Huntaz (regiment)",
+  "ability": "Flankin' Force",
+  "sentence": "Declare: Pick up to 2 friendly units.",
+  "ratio": 0.857,
+  "card": "cca013b2beb66c23"
+ },
+ {
+  "who": "Snarlpack Huntaz / Snarlboss",
+  "ability": "Great Snarlin' Howl",
+  "sentence": "On a 3+, add 1 to the Attacks characteristic of the targets' Companion melee weapons for the rest of the turn.",
+  "ratio": 0.857,
+  "card": "c20adfe1df9796e4"
+ },
+ {
+  "who": "Snarlpack Huntaz / Wolfgit Retinue",
+  "ability": "I Got Dis, Boss",
+  "sentence": "Effect: While a friendly Snarlboss is within this unit's combat range, both this unit and that Snarlboss have WARD (5+).",
+  "ratio": 0.905,
+  "card": "9e74dcbd86a60180"
+ },
+ {
+  "who": "Blades of the Lurid Dream (traits)",
+  "ability": "Temptations of Slaanesh",
+  "sentence": "These abilities are cumulative. • 12+ DP: TANTALISING TORMENT: This unit can use a RUN ability and still use CHARGE abilities later in the turn. • 18+ DP: SADISTIC SPITE: This unit's melee weapons have Crit (Mortal). • 24+ DP: OBLIVIOUS INDULGENCE: This unit has WARD (5+).",
+  "ratio": 0.889,
+  "card": "5aeb0cc9b5e6b2c9"
+ },
+ {
+  "who": "Blades of the Lurid Dream (regiment)",
+  "ability": "Unparalleled Speed",
+  "sentence": "Effect: That unit has STRIKE-FIRST this phase.",
+  "ratio": 0.875,
+  "card": "c98cc7b5c3f06f15"
+ },
+ {
+  "who": "Helforge Host (traits)",
+  "ability": "Harness Daemonic Power",
+  "sentence": "Then, gain a number DPP equal to the current battle round number.",
+  "ratio": 0.917,
+  "card": "ac50403b890da2c0"
+ },
+ {
+  "who": "Helforge Host (traits)",
+  "ability": "Harness Daemonic Power",
+  "sentence": "Then, allocate your DPP to friendly units.",
+  "ratio": 0.857,
+  "card": "ac50403b890da2c0"
+ },
+ {
+  "who": "Helforge Host (traits)",
+  "ability": "Harness Daemonic Power",
+  "sentence": "Each unit can have a maximum of 3 DPP.",
+  "ratio": 0.889,
+  "card": "ac50403b890da2c0"
+ },
+ {
+  "who": "Helforge Host (traits)",
+  "ability": "Harness Daemonic Power",
+  "sentence": "Then, all unallocated DPP are lost.",
+  "ratio": 0.833,
+  "card": "ac50403b890da2c0"
+ },
+ {
+  "who": "Helforge Host (traits)",
+  "ability": "Harness Daemonic Power",
+  "sentence": "DPP stands for Daemonic Power Points.",
+  "ratio": 0.5,
+  "card": "39127be973756916"
+ },
+ {
+  "who": "Helforge Host / War Despot",
+  "ability": "Black-hearted Conqueror",
+  "sentence": "Effect: Add 3 to the control scores of friendly units while they are wholly within 6\" of this unit.",
+  "ratio": 0.789,
+  "card": "3c925be08dd0fd4b"
+ },
+ {
+  "who": "Helforge Host / War Despot",
+  "ability": "Black-hearted Conqueror",
+  "sentence": "Add 3\" to the range of this ability for each DPP this unit has.",
+  "ratio": 0.786,
+  "card": "70977b3e02854073"
+ },
+ {
+  "who": "Helforge Host / Infernal Cohort with Hashutite Spears",
+  "ability": "Daemonic Resilience",
+  "sentence": "Effect: Apply the effect below that corresponds with the number of DPP this unit has: • 1 DPP",
+  "ratio": 0.824,
+  "card": "9b5786934248f1ca"
+ },
+ {
+  "who": "Helforge Host / Infernal Cohort with Hashutite Spears",
+  "ability": "Daemonic Resilience",
+  "sentence": "Effect: This unit has WARD (6+). • 2 DPP",
+  "ratio": 0.75,
+  "card": "9b5786934248f1ca"
+ },
+ {
+  "who": "Helforge Host / Infernal Cohort with Hashutite Spears",
+  "ability": "Daemonic Resilience",
+  "sentence": "Effect: This unit has WARD (5+). • 3 DPP",
+  "ratio": 0.75,
+  "card": "9b5786934248f1ca"
+ },
+ {
+  "who": "Akhelian Tide Guard (enh)",
+  "ability": "Dutiful Souls",
+  "sentence": "Effect: You can return 1 slain model to the target unit.",
+  "ratio": 0.909,
+  "card": "f35300c43b0ce00c"
+ },
+ {
+  "who": "Soulraid Hunt (traits)",
+  "ability": "Tides of Death",
+  "sentence": "Round 1 LOW TIDE: Subtract 1 from hit rolls for shooting attacks that target this unit.",
+  "ratio": 0.875,
+  "card": "c7e7de65c8e770b0"
+ },
+ {
+  "who": "Soulraid Hunt (traits)",
+  "ability": "Tides of Death",
+  "sentence": "Round 2 FLOOD TIDE: This unit can use a RUN ability and still use SHOOT and/or CHARGE abilities later in the turn.",
+  "ratio": 0.87,
+  "card": "c7e7de65c8e770b0"
+ },
+ {
+  "who": "Soulraid Hunt (traits)",
+  "ability": "Tides of Death",
+  "sentence": "Round 3 HIGH TIDE: This unit has STRIKE-FIRST.",
+  "ratio": 0.778,
+  "card": "c7e7de65c8e770b0"
+ },
+ {
+  "who": "Soulraid Hunt (traits)",
+  "ability": "Tides of Death",
+  "sentence": "Round 4 EBB TIDE: This unit can use a RETREAT ability and still use SHOOT and/or CHARGE abilities later in the turn.",
+  "ratio": 0.87,
+  "card": "c7e7de65c8e770b0"
+ },
+ {
+  "who": "Grundstok Trailblazers (regiment)",
+  "ability": "Rapid Relocation",
+  "sentence": "Declare: Pick a friendly unit with FLY to be the target.",
+  "ratio": 0.909,
+  "card": "ea8bdb2204e6b3fa"
+ },
+ {
+  "who": "Glittering Phalanx (traits)",
+  "ability": "Facets of War",
+  "sentence": "That FACET OF WAR ability can be used this battle round but the other two cannot.",
+  "ratio": 0.875,
+  "card": "ce2139f0a1ef0316"
+ },
+ {
+  "who": "Glittering Phalanx (traits)",
+  "ability": "Lightning Reactions",
+  "sentence": "Resolve the second FIGHT ability immediately after the first.",
+  "ratio": 0.889,
+  "card": "ce2139f0a1ef0316"
+ },
+ {
+  "who": "Glittering Phalanx / Vanari Bladelords",
+  "ability": "Swordmasters",
+  "sentence": "Instead, roll a dice.",
+  "ratio": 0.75,
+  "card": "e499b8f839a4b1e9"
+ },
+ {
+  "who": "Bleak Host (regiment)",
+  "ability": "Infested with Wonders",
+  "sentence": "On a 4+, inflict 1 mortal damage to that unit.",
+  "ratio": 0.9,
+  "card": "e499b8f839a4b1e9"
+ },
+ {
+  "who": "Bleak Host (enh)",
+  "ability": "Gardener of Nurgle",
+  "sentence": "Effect: On a 3+, that objective is desecrated.",
+  "ratio": 0.875,
+  "card": "eb5b8794520b2aad"
+ },
+ {
+  "who": "Bleak Host (enh)",
+  "ability": "Gardener of Nurgle",
+  "sentence": "Friendly units contesting a desecrated objective gain WARD (4+).",
+  "ratio": 0.889,
+  "card": "eb5b8794520b2aad"
+ },
+ {
+  "who": "Bleak Host (enh)",
+  "ability": "Gardener of Nurgle",
+  "sentence": "If your opponent controls it, it is no longer desecrated.",
+  "ratio": 0.8,
+  "card": "eb5b8794520b2aad"
+ },
+ {
+  "who": "Bleak Host / Spoilpox Scrivener",
+  "ability": "Keep Counting, I'm Watching You",
+  "sentence": "Effect: Pick one of the following.",
+  "ratio": 0.833,
+  "card": "859d53d8023ff32d"
+ },
+ {
+  "who": "Bleak Host / Putrid Blightkings",
+  "ability": "Relentless Attackers",
+  "sentence": "Declare: Pick an enemy INFANTRY unit in combat with this unit to be the target and roll a dice for each model in this unit that is within the target unit's combat range.",
+  "ratio": 0.882,
+  "card": "e907d204031898c4"
+ },
+ {
+  "who": "Bleak Host / Putrid Blightkings",
+  "ability": "Relentless Attackers",
+  "sentence": "Effect: For each roll that exceeds the target's Health characteristic, inflict 1 mortal damage on it.",
+  "ratio": 0.647,
+  "card": "e907d204031898c4"
+ },
+ {
+  "who": "Bubonic Cell (traits)",
+  "ability": "Cycle of Corruption",
+  "sentence": "If it is not the first battle round, the next CYCLE ability in the sequence (1→2→3→4→1) is used this battle round instead of any previous CYCLE abilities.",
+  "ratio": 0.806,
+  "card": "a89e2048cb4ba2c8"
+ },
+ {
+  "who": "Bubonic Cell / Nurglings",
+  "ability": "Endless Swarm",
+  "sentence": "Declare: Heal (D3) this unit.",
+  "ratio": 0.8,
+  "card": "7d90ee62d8c9e9f6"
+ },
+ {
+  "who": "Cursed Shacklehorde (regiment)",
+  "ability": "Discorporate",
+  "sentence": "On a 2+, add 1 to save rolls for that unit until the start of your next turn.",
+  "ratio": 0.889,
+  "card": "6118c0af5f259322"
+ },
+ {
+  "who": "Scrapglutt (traits)",
+  "ability": "Better Late Than Never",
+  "sentence": "Instead, in the third battle round, that unit can use the following ability: LET'S GET STUCK IN - Your Movement Phase.",
+  "ratio": 0.762,
+  "card": "4cf15c5f15f34a3a"
+ },
+ {
+  "who": "Scrapglutt (enh)",
+  "ability": "Savage Instincts",
+  "sentence": "The target can be picked to use a FIGHT ability immediately after the FIGHT ability used by your general has been resolved.",
+  "ratio": 0.909,
+  "card": "f9b40a2847e6b8ac"
+ },
+ {
+  "who": "Scrapglutt (enh)",
+  "ability": "Nasty Trap",
+  "sentence": "Then remove the Trap token.",
+  "ratio": 0.4,
+  "card": "847fba45039d964e"
+ },
+ {
+  "who": "Scrapglutt / Mantrappers",
+  "ability": "Staying Useful",
+  "sentence": "Effect: While any of this unit's Gnoblar or Frost Sabre tokens are on the battlefield, this unit has WARD (5+).",
+  "ratio": 0.905,
+  "card": "458a9c0dd1d47c99"
+ },
+ {
+  "who": "Tyrant's Bellow (traits)",
+  "ability": "On the Mawpath",
+  "sentence": "Instead, from the third battle round onwards, they can use the following ability: BELLOWING ARRIVAL - Your Movement Phase.",
+  "ratio": 0.889,
+  "card": "94b2f8f6b91370da"
+ },
+ {
+  "who": "Tyrant's Bellow (regiment)",
+  "ability": "Pulverising Girth",
+  "sentence": "On 4+, inflict 1 mortal damage on that enemy unit.",
+  "ratio": 0.9,
+  "card": "80a7aca2a6e55a9b"
+ },
+ {
+  "who": "Ironjawz Bigmob (traits)",
+  "ability": "'Ere We Go!",
+  "sentence": "Instead, from the third battle round onwards, they can use the following ability: 'ERE WE GO! - Your Movement Phase.",
+  "ratio": 0.842,
+  "card": "94b2f8f6b91370da"
+ },
+ {
+  "who": "Tithe-Reaper Cohort (Ossiarch Command) (traits)",
+  "ability": "Reserve Contingent",
+  "sentence": "Instead, from the third battle round onwards, it can use the following ability: CONTINGENT ARRIVAL (Your Movement Phase, CORE) -",
+  "ratio": 0.842,
+  "card": "490f1c490a940548"
+ },
+ {
+  "who": "Tithe-Reaper Cohort (Ossiarch Command) (traits)",
+  "ability": "Ossiarch Commands",
+  "sentence": "Each OSSIARCH COMMAND costs 1 Ossiarch command point to use.",
+  "ratio": 0.8,
+  "card": "090d669cc14abeaf"
+ },
+ {
+  "who": "Tithe-Reaper Cohort (Ossiarch Command) / Gothizzar Harvester",
+  "ability": "Repair Construct",
+  "sentence": "Then, roll a dice for each bonetithe point this unit has.",
+  "ratio": 0.909,
+  "card": "f35300c43b0ce00c"
+ },
+ {
+  "who": "Sunblooded Vanguard (traits)",
+  "ability": "Hidden Hunters",
+  "sentence": "Instead, from the third battle round onwards, they can use the following ability: CHAMELEON AMBUSH (Your Movement Phase) -",
+  "ratio": 0.889,
+  "card": "94b2f8f6b91370da"
+ },
+ {
+  "who": "Sunblooded Vanguard (traits)",
+  "ability": "Sunblood Pack composition",
+  "sentence": "Sunblood Pack unit's Venomites are a token.",
+  "ratio": 0.75,
+  "card": "404b4bdde21c2e37"
+ },
+ {
+  "who": "Sunblooded Vanguard (regiment)",
+  "ability": "Followers of Huanchi",
+  "sentence": "Declare: Pick a friendly SKINK unit to be the target.",
+  "ratio": 0.9,
+  "card": "e499b8f839a4b1e9"
+ },
+ {
+  "who": "Gnawfeast Clawpack (enh)",
+  "ability": "Lead the Seething Horde",
+  "sentence": "Effect: Instead of the 'Call for Reinforcements' set-up instructions, the replacement unit can be set up wholly within 13\" of this unit and not in combat.",
+  "ratio": 0.889,
+  "card": "4e8d3ab464cfb102"
+ },
+ {
+  "who": "Bloodwind Legion (traits)",
+  "ability": "Dreaded Arrival",
+  "sentence": "Instead, from the second battle round onwards, they can use the following ability: DREADED ARRIVAL (Your Movement Phase) -",
+  "ratio": 0.889,
+  "card": "0efbabf5ff837511"
+ },
+ {
+  "who": "Darkoath Raiding Party / Darkoath Marauders",
+  "ability": "Glorious Death",
+  "sentence": "Effect: While this unit is wholly within 12\" of your general, each time a model in this unit is slain by a combat attack and that model was in combat with the attacking unit, roll a dice.",
+  "ratio": 0.703,
+  "card": "3f4377671265377b"
+ },
+ {
+  "who": "Darkoath Raiding Party / Darkoath Marauders",
+  "ability": "Glorious Death",
+  "sentence": "On a 5+, inflict 1 mortal damage on the attacking unit after the FIGHT ability has been resolved.",
+  "ratio": 0.833,
+  "card": "3f4377671265377b"
+ },
+ {
+  "who": "Wallsmasher Horde (regiment)",
+  "ability": "Earth-shaking Charge",
+  "sentence": "Effect: On a 3+, that enemy unit has STRIKE-LAST this turn.",
+  "ratio": 0.917,
+  "card": "9c717bbb02c15677"
+ },
+ {
+  "who": "Wallsmasher Horde (enh)",
+  "ability": "Monstrously Tough",
+  "sentence": "Declare: Your general has a Health characteristic of 15 instead of 12.",
+  "ratio": 0.917,
+  "card": "9c717bbb02c15677"
+ },
+ {
+  "who": "Bloodcrave Hunt (traits)",
+  "ability": "Death's Descent",
+  "sentence": "Instead, from the third battle round onwards, it can use the following ability: SWOOP DOWN (Your Movement Phase, CORE) -",
+  "ratio": 0.842,
+  "card": "490f1c490a940548"
+ },
+ {
+  "who": "Deathrattle Wight King (Deathrattle Vanguard) (traits)",
+  "ability": "The Unquiet Dead",
+  "sentence": "Instead, from the third battle round onwards, it can use the following ability: THE RISING DEAD (Once Per Battle (Army), Your Movement Phase) -",
+  "ratio": 0.87,
+  "card": "6fe3ed2d99b2bda7"
+ },
+ {
+  "who": "Vigilant Brotherhood / Lord-Vigilant on Gryph-stalker",
+  "ability": "Deliver Judgement",
+  "sentence": "Effect: The target can use 2 FIGHT abilities this phase.",
+  "ratio": 0.9,
+  "card": "d1d0a405b92b929f"
+ },
+ {
+  "who": "Yndrasta's Wrath (Yndrasta Spearhead) / Knight-Vexillor",
+  "ability": "Banner of the Reforged",
+  "sentence": "In addition, add 3 to that unit's control score until the start of your next turn.",
+  "ratio": 0.824,
+  "card": "f375cd6075cca0f2"
+ },
+ {
+  "who": "Bitterbark Copse (enh)",
+  "ability": "Seed of Rebirth",
+  "sentence": "On a 3+, it is not destroyed, ignore remaining damage, and Heal (1).",
+  "ratio": 0.769,
+  "card": "da02e88f8c790b8f"
+ },
+ {
+  "who": "Bitterbark Copse (enh)",
+  "ability": "Seed of Rebirth",
+  "sentence": "This ability can only be used once per battle.",
+  "ratio": 0.556,
+  "card": "5718adec97a9fa1b"
+ }
+]

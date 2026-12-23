@@ -1,0 +1,54 @@
+i
+
+e SPEA
+
+IR!
+
+a) RANGED WEAPONS Ra
+Seah Ironblaster Cannon 1
+ee 4 MELEE WEAPONS
+The most destructive Clubber
+blackpowder weapon deployed Rhinox’s Sharp Horns
+
+by the Gutbuster warglutts,
+the Ironblaster is an immense
+cannon that hurls solid shot
+into the heart of the enemy’s
+ranks, blasting foes into
+scraps of charred meat. Said
+to be relics of the long-dead
+Sky-Titans, these weapons are
+seen as status symbols amongst
+the mawtribes, and their
+deafening roar has announced
+the commencement of countless
+gory feasts. Each is mounted
+ona crude carriage and pulled
+into battle by a rhinox, a bad-
+tempered beast of the frozen
+plains that has all the aggression
+of its ogor master anda
+battering charge to back it up.
+
+RHINOX CHARGE: A rhinox’s double-
+horned skull can inflict considerable damage
+when the beast charges into the foe.
+
+Effect: The Damage characteristic of this unit’
+Rhinox’s Sharp Horns is 3 if it charged in the
+same turn.
+
+KEYWORDS
+
+@@@@
+iARHEAD WARSCROLL e
+
+LONBLASTER
+
+Range Attacks Hit Wound Rend Damage Ability
+18" 2 4+ ot 2 D3+3 -
+Attacks Hit Wound Rend Damage Ability
+2 4+ 2+ - 2 .
+
+2 4+ 2a 1 D3 Companion
+

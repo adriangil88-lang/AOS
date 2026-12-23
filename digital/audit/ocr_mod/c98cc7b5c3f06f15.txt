@@ -1,0 +1,129 @@
+| REGIMENT ABILITIES: Pick 1 of the following regiment abilities. = or
+
+A Once Per Battle, Reaction: You declared a RETREAT ability * Once Per Battle, Any Combat Phase
+
+STRIKE WHERE NEEDED: Though often BLAZE OF GLORY: As these warriors are struck
+outnumbered by their foes, the Stormcast Eternals are down, Sigmar’s holy lightning wreaks devastation
+accustomed to fighting on many fronts and focusing around them before they are called back to the
+
+their efforts where they will have the greatest impact. heavens to be Reforged.
+
+Used By: The unit using that RETREAT ability. Declare: Pick a friendly unit that is in combat.
+Effect: No mortal damage is inflicted on that unit by Effect: Until the end of the phase, each time a model
+that RETREAT ability. In addition, that unit can still in that unit is slain, make a vengeance roll of D6.
+use CHARGE abilities this turn even though it used a On a 4+, inflict 1 mortal damage on an enemy unit
+RETREAT ability. in combat with that unit.
+
+E ENHANCEMENTS: Give your general 1 of the following enhancements.
+
+HALLOWED SCROLLS: Sacred parchments MORRDA’S TALON: Enemies of the God-King
+inscribed with Sigmarite blessings adorn this warrior. know this weapon by name and fear its keen blade.
+
+Effect: Your general has WARD (5+). Effect: Your general’s Hallowed Greataxe has
+Crit (Mortal).
+
+* Once Per Battle, Any Combat Phase @ Once Per Battle, End of Any Turn
+
+QUICKSILVER DRAUGHT: This potion lends NULL PENDANT: This dark amulet holds magic
+uncanny speed to the one who imbibes it. within that can sap the resolve of the enemy.
+
+Effect: Your general has STRIKE-FIRST this phase. Declare: Roll a dice for each enemy unit contesting
+the same objective as your general.
+
+Effect: On a 2+, subtract the roll from the control
+score of that enemy unit this turn.
+
+=====SPARSE=====
+| REGIMENT ABILITIES: Pick 1 of the following regiment abilities.
+
+* Once Per Battle, Any Combat Phase
+
+STRIKE WHERE NEEDED: Though often
+
+BLAZE OF GLORY: As these warriors are struck
+
+outnumbered by their foes, the Stormcast Eternals are
+
+down, Sigmar’s holy lightning wreaks devastation
+
+|
+
+accustomed to fighting on many fronts and focusing
+
+around them before they are called back to the
+
+their efforts where they will have the greatest impact.
+
+heavens to be Reforged.
+
+.) ‘
+
+Used By: The unit using that RETREAT ability.
+
+Declare: Pick a friendly unit that is in combat.
+
+Effect: No mortal damage is inflicted on that unit by
+
+Effect: Until the end of the phase, each time a model
+
+that RETREAT ability. In addition, that unit can still
+
+in that unit is slain, make a vengeance roll of D6.
+
+use CHARGE abilities this turn even though it used a
+
+On a 4+, inflict 1 mortal damage on an enemy unit
+
+in combat with that unit.
+
+hi
+
+RETREAT ability.
+
+7 A
+
+/*
+
+|
+
+—_
+
+E ENHANCEMENTS: Give your general 1 of the following enhancements.
+
+HALLOWED SCROLLS: Sacred parchments
+
+MORRDA’S TALON: Enemies of the God-King
+
+inscribed with Sigmarite blessings adorn this warrior.
+
+know this weapon by name and fear its keen blade.
+
+Effect: Your general has WARD (5+).
+
+Effect: Your general’s Hallowed Greataxe has
+
+Crit (Mortal).
+
+* Once Per Battle, Any Combat Phase
+
+@ Once Per Battle, End of Any Turn
+
+QUICKSILVER DRAUGHT: This potion lends
+
+NULL PENDANT: This dark amulet holds magic
+
+uncanny speed to the one who imbibes it.
+
+within that can sap the resolve of the enemy.
+
+Effect: Your general has STRIKE-FIRST this phase
+
+Declare: Roll a dice for each enemy unit contesting
+
+the same objective as your general.
+
+Effect: On a 2+, subtract the roll from the control
+
+score of that enemy unit this turn.
+
+a a

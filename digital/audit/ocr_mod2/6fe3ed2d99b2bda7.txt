@@ -1,0 +1,34 @@
+TTLE TRAITS
+THE UNQUIET DEAD
+
+Animated by necromancy, the undead rise from their
+graves, balefire eyes blazing with dark purpose
+
+One of your Deathrattle Skeletons units is not set up
+during the deployment phase. Instead, from the third
+battle round onwards, it can use the following ability:
+
+A Once Per Battle (Army), Your Movement Phase
+
+THE RISING DEAD: Clawing their way through
+the soil and rock, more undead warriors join the fight.
+
+Effect: Set up this unit anywhere on the battlefield
+wholly within 3" of a battlefield edge and more than
+6" from all enemy units.
+
+@@@@
+@ Once Per Turn (Army), Your Combat Phase
+
+AURA OF ANTIQUITY: Prolonged exposure to
+the necrotic energies that animate these Deathrattle
+warriors can cause the equipment of their foes to
+corrode and crumble with unnatural speed.
+
+Declare: Pick an enemy unit in combat with any
+friendly units to be the target.
+
+Effect: Roll a dice. On a 3+, subtract 1 from the Rend
+characteristic of the target’s melee weapons until the
+start of your next turn.
+

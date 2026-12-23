@@ -1,0 +1,71 @@
+ee
+
+7 Passive
+CRUSADING ARMY: The warriors of this court
+
+see themselves a crusading paladins venturing out
+into the realms with a holy cause.
+
+Effect: Add 1 to run rolls and charge rolls for
+friendly units.
+
+¥fENHANCEMENTS: Give your general 1 of the follov
+
+U Passive i
+
+ULGUAN CLOAK: This Archregent is shrouded by
+an aura of darkness - holiness, as they would see it -
+which makes them difficult to target.
+
+Effect: Your general is not visible to enemy models
+that are more than 12" away from them.
+
+#* Your Hero Phase
+
+ROUSING ORATION: The Archregent looses a
+soul-chilling howl, which is perceived as an inspiring
+call to gallantry by their deranged followers.
+
+Effect: Roll a dice for each friendly unit wholly
+within 12" of your general. Do not roll a dice for your
+general. For each 5+, give 1 noble deeds point to
+your general.
+@@@@
+—_— 2 ss. |.” — ee meshsadll — ee
+
+y regiment abilities.
+
+: U Passive
+
+DEFENDERS OF THE REALM: These deluded
+ghouls see themselves as noble defenders, selling their
+lives dearly to drive back the invader from beyond.
+
+Effect: Add 1 to save rolls for friendly units that are
+contesting an objective you control.
+
+lowing enhancements.
+
+U Once Per Battle, Your Hero Phase
+
+BLOOD-RIVER CHALICE: The Archregent
+guzzles from a bloodstained chalice, roaring as their
+deathless form swells with restored vitality.
+
+Effect: Heal (2D3) your general.
+
+: 4% Your Hero Phase
+
+CRIMSON VICTUALS: Hissing an incantation,
+the Archregent saps the life essence of nearby foes.
+
+Declare: Pick a visible enemy unit within 18" of your
+general to be the target, then make a casting roll
+of 2D6.
+
+Effect: On a 6+, inflict D3 mortal damage on the
+target. Then, if your Cryptguard unit is within 6"
+
+of the target, you can return 1 slain model to your
+Cryptguard unit for each damage point allocated by
+this ability.

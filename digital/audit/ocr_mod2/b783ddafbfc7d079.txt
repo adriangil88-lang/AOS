@@ -1,0 +1,42 @@
+—~
+= Hf py SIN
+
+= =e &
+
+e SPEA
+
+| i ta 4+ % ARC
+
+CONTROL Arch-Revenant’s Glaive
+
+Arch-Revenants soar high over cd Your Hero. as ;
+the battlefield, borne upon
+the wings ofa aes HEARTWO OD HUNTING
+zephyrspite. Swooping down HORN: Grown in the forests of
+to strike where the foe is most Kurnotheal, this horn emits a bold
+vulnerable, their majestic note that sends the thrill of the
+glaives weave a dance of death hunt rushing through the veins of
+before they take flight once their warriors.
+more, seeking out the next
+target to feel their wrath. Declare: Pick a visible friendly unit
+wholly within 12" of this unit to be
+the target.
+
+Effect: Until the start of your next
+turn, when determining which
+effects of the ‘Song of the Hunt’
+ability apply to the target, you
+count as having 1 additional chord.
+
+Lxerwons aaa
+
+—- a
+
+@@@@
+EARHEAD WARSCROLL e
+
+CH-REVENANT
+
+Attacks Hit Wound Rend Damage Ability
+5 3+ 4+ 1 2 P
+

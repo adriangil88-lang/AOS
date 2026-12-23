@@ -1,0 +1,58 @@
+e SPEA
+vr RANGED WEAPONS Ra
+CONTROL Sorcerous Bolts 1
+&« MELEE WEAPONS
+Kairic Acolytes are the chosen Cursed Blade
+
+human cultists of Tzeentch. They
+wear masks and weave illusions
+to conceal their identities, for
+they have infiltrated cities and
+war-camps across the Mortal
+Realms, awaiting the hour when
+Change God calls upon them
+to rise up in open insurrection.
+Harnessing their collective
+magical might, Acolytes unleash
+it in the form of searing bolts
+that burn through armour with
+ease. Enemies that do not fall
+before this arcane fusillade
+must face their curved blades,
+which they wield with a strength
+and skill granted them not
+by toil and experience but by
+forfeiting their soul to the
+Architect of Fate.
+
+7% Your Shooting Phase
+
+GESTALT SORCERY: Through combined we
+cult of Acolytes can swell their arcane power to
+
+of ferocity.
+Declare: Make a casting roll of 2D6.
+
+Effect: On a 6+, add 1 to the Rend characterist
+unit’s Sorcerous Bolts this phase.
+
+2
+OTe
+
+@@@@
+EARHEAD WARSCROLL e
+
+RIC ACOLYTES
+
+Range Attacks Hit Wound Rend Damage Ability
+
+18" 1 A+ 3+ - 1 :
+Attacks Hit Wound Rend Damage Ability
+2 4+ 4+ - 1 -
+
+1 worship, a
+‘to new levels
+
+ristic of this
+
+INFANTRY, REINFORCEMENTS

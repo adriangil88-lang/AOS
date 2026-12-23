@@ -1,0 +1,323 @@
+HEALTH
+
+a
+
+= 10 <
+P. CONTROL f
+
+Killabosses are cunning
+warlords well used to using
+their ‘thinkin’ muscles’ to
+guide their fellow orruks in
+ambushes and traps. With
+a string of victories under
+their belts, they have won
+something akin to trust from
+their minions, who stick to
+the plan even when things get
+nasty. They take great pride
+in procuring the vilest and
+most malicious monsters to
+serve as their war-mounts,
+and few are as deadly as the
+Great Gnashtoof. This wiry
+canine killer is as swift as
+it is foul-tempered, capable
+of navigating the slimy
+homelands of the Kruleboyz
+with ease. When it finds
+its prey, it leaps upon them
+with an ear-splitting howl
+that seems to come from two
+directions at once.
+
+¢e SPEARHEAD WARSCROLL ¢
+
+KILLABOSS
+
+ON GREAT GNASHTOOF
+
++4
+id
+
+« MELEE WEAPONS Attacks Hit Wound Rend Damage Ability
+Jagged Boss-stikka 4 3+ 3+ 1 2 Crit (Mortal)
+Gnashtoof’s Bone-crushing Fangs 5 A+ 3+ 1 2 Companion
+
+@ Your Hero Phase —
+
+ALL PART OE DA PLAN:
+Kruleboyz tend to be very impressed
+by a Killaboss’s kunnin’ feats - so
+long as the boss has a plan, they are
+willing to face down even the most
+unlikely odds.
+
+Declare: Pick a friendly unit
+wholly within 9" of this unit to
+be the target. You cannot pick
+this unit.
+
+Effect: Add 3 to the target’s
+control score until the start of your
+next turn.
+
+KEYWORDS
+=====SPARSE=====
+—
+
+ee ee el
+
+"5
+
+‘ai
+
+———— OS Oo
+
+ae
+
+as
+
+}
+
+\
+
+a
+
+>=
+
+eS
+
+<_< os
+
+oo
+
+— = -
+
+oH -4)
+
+f
+
+MOVE
+
+¢e SPEARHEAD WARSCROLL ¢
+
+\10")
+
+S
+
+KILLABOSS
+
+fe
+
+%
+
+ON GREAT GNASHTOOF
+
+vs
+
+sf
+
+St
+
+MELEE WEAPONS
+
+Attacks
+
+Hit
+
+2
+
+K
+
+Wound Rend Damage
+
+Ability
+
+:
+
+ra
+
+Jagged Boss-stikka
+
+4
+
+3+
+
+3+
+
+1
+
+2
+
+Crit (Mortal)
+
+CONTROL
+
+Gnashtoof’s Bone-crushing Fangs
+
+5
+
+1
+
+2
+
+Companion
+
+<r
+
+cal
+
+Killabosses are cunning
+
+| ri
+
+warlords well used to using
+
+@ Your Hero Phase
+
+their ‘thinkin’ muscles’ to
+
+~~
+
+_
+
+ALL PART OF DA PLAN:
+
+guide their fellow orruks in
+
+4
+
+ambushes and traps. With
+
+Kruleboyz tend to be very impressed
+
+a string of victories under
+
+by a Killaboss’s kunnin’ feats - so
+
+al
+
+their belts, they have won
+
+long as the boss has a plan, they are
+
+something akin to trust from
+
+willing to face down even the most
+
+their minions, who stick to
+
+the plan even when things get
+
+unlikely odds.
+
+~~.
+
+nasty. They take great pride
+
+“b
+
+Declare: Pick a friendly unit
+
+Ni
+
+in procuring the vilest and
+
+wholly within 9" of this unit to
+
+™
+
+most malicious monsters to
+
+i
+
+serve as their war-mounts,
+
+be the target. You cannot pick
+
+=
+
+VE
+
+this unit.
+
+and few are as deadly as the
+
+Great Gnashtoof. This wiry
+
+Ve
+
+ten
+
+canine killer is as swift as
+
+Effect: Add 3 to the target’s
+
+>
+
+a,
+
+aa
+
+a / j 1
+
+it is foul-tempered, capable
+
+control score until the start of your
+
+y\)
+
+next turn.
+
+of navigating the slimy
+
+homelands of the Kruleboyz
+
+with ease. When it finds
+
+-
+
+its prey, it leaps upon them
+
+==
+
+q
+
+with an ear-splitting howl
+
+that seems to come from two
+
+an
+
+re
+
+directions at once.
+
+o
+
+KEYWORDS
+
+HERO, CAVALRY
+
+——
+
+ee
+
+= =
+
+"2
+
+bak.
+
+ae
+
+1 al
+
+fet oe
+
+Fe
+
+aT,
+
+uf

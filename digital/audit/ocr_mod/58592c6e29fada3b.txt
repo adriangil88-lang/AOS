@@ -1,0 +1,125 @@
+~ ONIGHTHAUNT
+
+“i
+
+; x CURSED SHACKLEHORDE
+
+\ i When the Nighthaunt mass for war, they coalesce around places of death,
+a This Spearhead army consists preceded by the reek of the grave and the wailing of the condemned. Upon
+% of the following units: ' sensing the living, they descend in a frenzied and fast-moving horde. Blades
+em pass through their incorporeal forms and arrows fail to find purchase.
+GENERAL Horror swiftly follows as the gheists close in, eager to swell their spectral
+4 Spirit Torment ranks. Cursed Shacklehordes are despatched specifically for this purpose,
+impelled to capture souls to drag to the lightless gaols of the underworlds.
+UNITS
+¢ 2 Chainghasts Shacklehordes are summoned around their Spirit Torment, a baleful entity
+4 5 Bladegheist Revenants . _ who is attended by a pair of Chainghasts. Lingering on the periphery of
+4 5 Bladegheist Revenants battle, this unholy triumvirate empowers the horde before drifting in with
+4 5 Dreadscythe Harridans chains and ghastflails swinging. The brutal enforcers of the host are the
+4 5 Dreadscythe Harridans Bladegheists, who slay their victims in frenzied gyres. Any who withstand
+4 2 Dreadblade Harrows their crazed rampages are dealt with by the shredding limbs of the
+
+Dreadscythe Harridans. The shrieking cries of these fell maidens shatter the
+resolve of any survivors, before the swift-moving Dreadblade Harrows sweep
+in on their ethereal steeds to seal the fate of those who would resist the dead.
+
+‘Do you hear it? The call of the grave? Heed the rattle of chains,
+the scrape of cold iron, and know it presages your demise.’
+
+<==
+
+i - Rathek Lasp, the Grimshackle Ghast
+=====SPARSE=====
+~ ONIGHTHAUNT
+
+“i
+
+he
+
+8
+
+CURSED SHACKLEHORDE
+
+/
+
+:
+
+When the Nighthaunt mass for war, they coalesce around places of death,
+
+~ §
+
+‘
+
+This Spearhead army consists
+
+preceded by the reek of the grave and the wailing of the condemned. Upon
+
++
+
+of the following units:
+
+sensing the living, they descend in a frenzied and fast-moving horde. Blades
+
+pass through their incorporeal forms and arrows fail to find purchase.
+
+GENERAL
+
+Horror swiftly follows as the gheists close in, eager to swell their spectral
+
+4 Spirit Torment
+
+ranks. Cursed Shacklehordes are despatched specifically for this purpose,
+
+impelled to capture souls to drag to the lightless gaols of the underworlds.
+
+UNITS
+
+¢ 2 Chainghasts
+
+Shacklehordes are summoned around their Spirit Torment, a baleful entity
+
+4 5 Bladegheist Revenants
+
+who is attended by a pair of Chainghasts. Lingering on the periphery of
+
+4 5 Bladegheist Revenants
+
+battle, this unholy triumvirate empowers the horde before drifting in with
+
+4 5 Dreadscythe Harridans
+
+chains and ghastflails swinging. The brutal enforcers of the host are the
+
+4 5 Dreadscythe Harridans
+
+Bladegheists, who slay their victims in frenzied gyres. Any who withstand
+
+4 2 Dreadblade Harrows
+
+their crazed rampages are dealt with by the shredding limbs of the
+
+Dreadscythe Harridans. The shrieking cries of these fell maidens shatter the
+
+resolve of any survivors, before the swift-moving Dreadblade Harrows sweep
+
+in on their ethereal steeds to seal the fate of those who would resist the dead.
+
+ §
+
+~ ae aE
+
+s
+
+,
+
+nw
+
+‘Do you hear it? The call of the grave? Heed the rattle of chains,
+
+the scrape of cold iron, and know it presages your demise.’
+
+- Rathek Lasp, the Grimshackle Ghast
+
+—— ===
+
+#

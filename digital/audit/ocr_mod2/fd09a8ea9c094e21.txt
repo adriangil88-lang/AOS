@@ -1,0 +1,48 @@
+BATTLE TRAITS
+
+U Once Per Turn, Any Charge Phase
+
+SHADOWMASKED: The umbral arts of the
+Khainite Shadowstalkers and the gore-smoke of the
+Cauldron are utilised to mask the movements of the
+Shadow Coven.
+
+Declare: Pick a friendly INFANTRY unit that is in
+combat and did not charge this turn to be the target.
+
+Effect: Subtract 1 from hit rolls and wound rolls for
+combat attacks that target that friendly unit for the
+rest of the turn.
+
+REGIMENT ABILITIES: Pick 1 of the following
+
+is Si
+
+A Once Per Battle, Any Combat Phase i
+
+BLEED THEM PALE: These aelves delight in
+bleeding their enemies slowly, darting away before
+they are attacked in turn.
+
+Declare: Pick a friendly INFANTRY unit that is in
+combat and did not charge this turn to be the target.
+
+Effect: ‘The target can move 6" but cannot end that
+move in combat.
+
+@@@@
+Bloodwrack Medusa ;
+
+=
+
+ng regiment abilities.
+
+: & Passive
+
+MURDEROUS STRIKE: A Shadow Coven
+attacks without warning, seeking to cripple the enemy
+with the cruelty of their opening strike.
+
+Effect: Add 1 to the Rend characteristic of melee
+weapons used by friendly INFANTRY units that
+charged in the same turn. (

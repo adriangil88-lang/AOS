@@ -1,0 +1,50 @@
+e SPEA
+
+DOOMI]
+
+7A RANGED WEAPONS Ra
+CONTROL Doomfire Crossbow 1
+K MELEE WEAPONS
+Doomfire Warlocks are expert Cursed Scimitar
+light cavalry, adept at harrying
+flanks with crossbow fire or
+
+cutting down targets with their
+cursed scimitars. They can
+
+Dark Steed’s Vicious Bite
+
+%K Your Hero Pha: e ce ee
+harness the power of shadow, , oe i
+hurling bolts of black flame to DOOMFIRE: The Doomfi oe
+destroy their targets. Each is Warlocks hurl bolts of blazing black
+branded with a painful rune flame at their foes.
+upon their forehead, without
+which they would gradually Declare: Pick a visible enemy unit
+wither away, for the majority within 12" of this unit to be the
+of males in the temple-cities target, then make a casting roll
+are born weak of body and of 2D6.
+spirit. These sigils greatly
+amplify the Warlocks’ magical Effect: On a 64, inflict D3 mortal
+potential , allowing them to damage on the target. i
+cast searing bolts of magical
+doomfire at those nearby,
+but forever leash them to
+Morathi-Khaine’s service.
+
+@@@@
+EARHEAD WARSCROLL e
+
+[FIRE WARLOCKS
+
+Range Attacks Hit Wound Rend Damage Ability
+
+10" z 3+ A+ - 1 -
+Attacks Hit Wound Rend Damage Ability
+2 3+ 4+ 1 1 7
+2 5+ 3+ - 1 Companion
+
+4
+
+CAVALRY, WARD (6+)
+

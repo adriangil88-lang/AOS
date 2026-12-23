@@ -34,7 +34,7 @@ module.exports=function install(g,owner){ if(!g._replay)(g._installs=g._installs
  g.rerollFns.push((kind,u,v)=>{if(u.owner!==owner||!u.tokens||!(u.tokens.rr>0)||tk()>=u.tokens.rrExp)return false;const ag=g.agents[owner];if(ag.decide&&!ag.decide(g,'Re-roll',{kind,u,v}))return false;u.tokens.rr--;return true;});
  // Swift Attackers — Passive: "Subtract 1 from hit rolls for shooting attacks that target this unit."
  for(const u of mine().filter(x=>x.name==='Darkoath Fellriders'))g.addFx(u,{k:'hit_against',v:-1,until:'battle',cond:(cx)=>cx.mode==='ranged'});
- // Glorious Death — Passive: "While this unit is wholly within 12" of your general, each time a model in this unit is slain by a combat attack and that model was in combat with the attacking unit, roll a dice. On a 5+, inflict 1 mortal damage on the attacking unit after the FIGHT ability has been resolved."
- g.on('modelSlain',(gg,{unit,model,src})=>{if(unit.owner!==owner||unit.name!=='Darkoath Marauders'||!model||!src||g.phase!=='combat'||!gen()||!wh(unit,gen(),12))return;if(!src.models.some(m=>G.gap(m,model)<=3))return;src._gd=(src._gd||0)+1;});
+ // Glorious Death (tarjeta oficial v7.1.0, sin condición de 12" del general) — Passive: "Each time a model in this unit is slain by a combat attack and that model was in combat with the attacking unit, roll a dice. On a 5+, inflict 1 mortal damage on the attacking unit after the FIGHT ability has been resolved."
+ g.on('modelSlain',(gg,{unit,model,src})=>{if(unit.owner!==owner||unit.name!=='Darkoath Marauders'||!model||!src||g.phase!=='combat')return;if(!src.models.some(m=>G.gap(m,model)<=3))return;src._gd=(src._gd||0)+1;});
  g.on('afterFight',(gg,{unit})=>{const n=unit._gd||0;unit._gd=0;for(let i=0;i<n&&!unit.destroyed;i++)if(g.rng.d6()>=5)g.mortal(unit,1,null);});
 };

@@ -1,0 +1,142 @@
+HEALTH
+
+CONTROL
+
+Hunters of Huanchi armed
+with dartpipes stalk their prey
+
+with infinite patience. Able
+to blend perfectly into their
+environment, these peerless
+hunters silently creep up on
+their targets before unleashing
+a storm of blowdarts covered
+in the most potent venoms.
+
+e SPEARHEAD WARSCROLL « oh
+
+HUNTERS OF HUANCHI
+
+vr RANGED WEAPONS Range Attacks Hit Wound Rend Damage Ability i
+Dartpipe 10" 2 3+ 3+ - 1 -
+*« MELEE WEAPONS Attacks Hit Wound Rend Damage Ability
+Feeble Claws 1 4+ 5+ - 1 -
+
+71 Any Shooting Phase
+STAR-VENOM: The blowdarts used by the Hunters of Huanchi are coated in deadly toxins.
+
+Declare: Pick an enemy unit that had any damage points allocated to it this turn by attacks
+made with this unit’s Dartpipes to be the target.
+
+Effect: Roll a dice. On a 2+, subtract 1 from wound rolls for the target’s combat attacks for the
+rest of the turn.
+
+KEYWORDS INFANTRY, SKINK
+=====SPARSE=====
+MOVE
+
+e SPEARHEAD WARSCROLL e
+
+ty
+
+8"
+
+1
+
+an
+
+HUNTERS OF HUANCHI
+
+1
+
+Ma!
+
+RANGED WEAPONS
+
+Range Attacks
+
+Hit
+
+Wound Rend Damage
+
+Ability
+
+5
+
+=
+
+CONTROL
+
+Dartpipe
+
+10"
+
+2
+
+3+
+
+3+
+
+1
+
+MELEE WEAPONS
+
+Attacks
+
+Hit
+
+*K
+
+Wound Rend Damage
+
+Ability
+
+Hunters of Huanchi armed
+
+Feeble Claws
+
+1
+
+A+
+
+5+
+
+4
+
+1
+
+with dartpipes stalk their prey
+
+with infinite patience. Able
+
+71 Any Shooting Phase
+
+to blend perfectly into their
+
+environment, these peerless
+
+STAR-VENOM: The blowdarts used by the Hunters of Huanchi are coated in deadly toxins.
+
+pmear “})
+
+hunters silently creep up on
+
+pay;
+
+Declare: Pick an enemy unit that had any damage points allocated to it this turn by attacks
+
+their targets before unleashing
+
+made with this unit’s Dartpipes to be the target.
+
+astorm of blowdarts covered
+
+in the most potent venoms.
+
+Effect: Roll a dice. On a 2+, subtract 1 from wound rolls for the target’s combat attacks for the
+
+rest of the turn.
+
+KEYWORDS
+
+INFANTRY, SKINK

@@ -1,0 +1,39 @@
+BATTLE TRAITS
+
+FROM OUT THE CAVERNS
+Gorgers are hideous, cursed troglodytes who are
+invariably drawn to the rampages of the Mawseekers.
+
+Your Gorger Mawpack is not set up during the
+deployment phase. Instead, from the second battle
+round onwards, they can use the following ability:
+
+A Once Per Battle, Start of Battle Round
+
+FRENZIED HUNTERS: Desperate to sate their
+hunger, the Gorgers emerge from the darkness.
+
+Effect: Set up this unit within 1" of a battlefield edge
+and more than 6" from all enemy units.
+
+@@@@
+<* Passive
+
+WOT? NO MEAT!?: The thought of an empty
+cooking pot is nigh heretical to a Butcher. Fortunately,
+battle provides them ample opportunities to fill it.
+
+Effect: Your general’s Butcher’s Cauldron starts the
+battle empty.
+
+<+ End of Any Turn
+
+CHUCK’EM IN THE POT: To a Butcher and
+their followers, any meat is good meat.
+
+Declare: You must use this ability if an enemy unit
+was destroyed this turn.
+
+Effect: Your general’s Butcher’s Cauldron
+becomes full.
+

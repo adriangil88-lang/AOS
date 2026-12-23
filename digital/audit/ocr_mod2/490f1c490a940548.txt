@@ -1,0 +1,30 @@
+BATTLE TRAITS
+
+DEATH'S DESCENT ;
+Vargheists swoop on their victims from on high, suddenly
+overwhelming them in a flurry of claws and fangs.
+
+Your Vargheists unit is not set up during the
+deployment phase. Instead, from the third battle round
+onwards, it can use the following ability:
+
+A Your Movement Phase
+
+SWOOP DOWN: The sky darkens as the
+Vargheists descend.
+
+Effect: Set up this unit anywhere on the battlefield
+more than 6" from all enemy units.
+
+@@@@
+U Passive
+
+THE HUNGER: Those who bear the Soulblight
+Curse constantly crave blood and are empowered by
+feasting upon their foes.
+
+Effect: Each time a friendly VAMPIRE unit uses
+a Figur ability, after all of its attacks have been
+resolved, Heal (X) that VAMPIRE unit where X is the
+number of damage points allocated by those attacks.
+

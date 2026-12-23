@@ -1,0 +1,120 @@
+MAGMIC FYRD
+Sd
+
+This Spearhead army consists
+of the following units:
+
+GENERAL
+4 Auric Runefather
+on Magmadroth
+
+UNITS
+
+¢4 Auric Runesmiter
+
+4 9 Vulkyn Flameseekers
+4 5 Auric Hearthguard
+
+@KHAZALITE HOLDS
+
+Burning with vengeance for the destruction of their former holds and lands,
+the Magmic Fyrds of the Grimmdron seek out foes wherever they can find
+them. The Runefathers of these warbands are stoic warleaders, surrounding
+themselves with veteran warriors and zealots ever eager to slake their
+fyresteel axes with the blood of their enemies. Their scars are many, their
+desire for retribution unquenched.
+
+Riding a monstrous Magmadroth, a Runefather is a formidable warrior who
+leads by furious example to bring victory for his clan. Sworn to defend their
+lord to their dying breath are the Auric Hearthguard, whose magmapikes
+unleash searing volleys from afar before they close in to put their guns’
+fyresteel blades to work. It is the task of the Runesmiter to embolden their
+fellow Grimmdron and awaken their ur-gold runes with recitations of
+grudgement. As their brethren lay into the enemy, Vulkyn Flameseekers are
+able to steal upon objectives before laying down a cloud of stinging ash from
+the maw of their Kyndledroth.
+
+‘Grimnir’s blood, show these wretches the fury of the Grimmdron!
+Spare them no mercy. For every one of ours, send ten of theirs
+back in pieces!’
+
+- Frengin Ashspake, Runesmiter of the Vulgrad Lodge
+
+=====SPARSE=====
+~
+
+xy
+
+OKHAZALITE HOLDS
+
+= >
+
+MAGMIC FYRD
+
+&
+
+Burning with vengeance for the destruction of their former holds and lands,
+
+This Spearhead army consists
+
+the Magmic Fyrds of the Grimmdron seek out foes wherever they can find
+
+of the following units:
+
+them. The Runefathers of these warbands are stoic warleaders, surrounding
+
+themselves with veteran warriors and zealots ever eager to slake their
+
+GENERAL
+
+fyresteel axes with the blood of their enemies. Their scars are many, their
+
+4 Auric Runefather
+
+desire for retribution unquenched.
+
+on Magmadroth
+
+Riding a monstrous Magmadroth, a Runefather is a formidable warrior who
+
+UNITS
+
+leads by furious example to bring victory for his clan. Sworn to defend their
+
+¢4 Auric Runesmiter
+
+lord to their dying breath are the Auric Hearthguard, whose magmapikes
+
+4 9 Vulkyn Flameseekers
+
+unleash searing volleys from afar before they close in to put their guns’
+
+4 5 Auric Hearthguard
+
+fyresteel blades to work. It is the task of the Runesmiter to embolden their
+
+fellow Grimmdron and awaken their ur-gold runes with recitations of
+
+grudgement. As their brethren lay into the enemy, Vulkyn Flameseekers are
+
+able to steal upon objectives before laying down a cloud of stinging ash from
+
+the maw of their Kyndledroth.
+
+vrs
+
+|
+
+‘Grimnir’s blood, show these wretches the fury of the Grimmdron!
+
+fa
+
+Spare them no mercy. For every one of ours, send ten of theirs
+
+back in pieces!’
+
+- Frengin Ashspake, Runesmiter of the Vulgrad Lodge
+
+Po
+
+avers

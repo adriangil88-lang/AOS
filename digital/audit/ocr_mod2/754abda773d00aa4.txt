@@ -1,0 +1,45 @@
+| BATTLE TRAITS
+U Passive
+
+CALCULATED FEINT: To the Ossiarch
+legions, battle is but a plan to be enacted, each part
+meticulously choreographed down to the last detail.
+
+Effect: No mortal damage is inflicted on friendly
+CAVALRY units by RETREAT abilities.
+
+A Once Per Turn (Army), Your Hero Phase
+
+KAVALOS LANCE: These warriors form the tip
+of the spear, crashing through enemy formations with
+terrifying ease.
+
+Declare: Pick a friendly unit to be the target.
+
+Effect: For the rest of the turn, the target can pass
+across enemy models as if it had FLy.
+
+REGIMENT ABILITIES: Pick 1 of the following :
+
+A Once Per Battle, Your Movement Phase i
+
+FEIGNED RETREAT: At an unseen and unheard
+signal, the Kavalos Vanguard pivots effortlessly from
+one engagement to another.
+
+Effect: For the rest of the turn, friendly units can
+use CHARGE abilities even if they used a RETREAT
+ability in the same turn.
+
+@@@@
+ng regiment abilities.
+: @ Once Per Battle, Any Combat Phase
+
+REINFORCED CONSTRUCTS: These
+mastercrafted Bonereapers were created by some of
+the finest bone-sculptors of the Ossiarch Empire.
+
+Declare: Pick a friendly unit to be the target.
+
+Effect: The target has WARD (5+) for the rest of
+the turn.

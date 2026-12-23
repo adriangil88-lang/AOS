@@ -1,0 +1,43 @@
+wd MELEE WEAPONS
+
+SONERYE Clubs, Claws and Jaws
+The Gorger Mawpacks are A Passive as i oe : ee
+strange gatherings of ogors | ES a ae eee
+afflicted with the Empty Belly BESTIAL HUNGER: Gorgers are
+curse. Wild-eyed and starving, so crazed that they will often charge
+they launch themselves at their without orders.
+prey, using huge clubs or their 5 ete
+bare hands to pulverise those Effect: In your charge phase, if this
+unfortunate enough to be their unit is not in combat and there
+next unsatisfying meal. are any enemy units within 12" of
+Though they often appear to it, this unit must use the ‘Charge’
+be little more than animals, ability, and if the charge roll would
+
+Gorgers have been observed to
+practise a strange and primitive
+culture, a form of worship more
+
+innate and savage than even
+other ogors indulge. Part of
+this is slavish devotion to the
+
+Butchers, who use the Gorgers
+
+like loyal hounds to run down
+
+their enemies.
+
+allow it to end the move within
+¥," of a visible enemy unit, it must
+do so.
+
+@@@@
+EARHEAD WARSCROLL e
+
+GER MAW PACK
+
+Attacks Hit Wound Rend Damage Ability
+5 4+ 2+ 1 2 -
+
+INFANTRY, WARD (6+)
+

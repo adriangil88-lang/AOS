@@ -1,0 +1,48 @@
+.) BATTLE TRAITS
+
+oes en
+
+3% Once Per Battle Round (Army), Start of Battle Round
+
+TARGET OF VENGEANCE: The Spitewing
+Flight engages one foe at a time, swooping down to
+annihilate them before selecting a new target.
+
+Declare: If there is no enemy quarry on the
+battlefield, pick an enemy unit on the battlefield to be
+the target.
+
+Effect: The target is the quarry for the rest of
+the battle.
+
+AIRBORNE COHESION: These warriors fly in
+tight formation, their dragonspites perfectly attuned
+to the movements of their kin.
+
+Effect: Friendly units have a coherency range of 2”.
+
+@@@@
+| y
+
+SONG OF THE HUNT: The warriors of a
+Spitewing Flight are energised by the increasingly
+harmonious notes of the spirit-song as they fight,
+building momentum with every defeated foe.
+
+Effect: You gain 1 chord each time an enemy quarry
+is destroyed. The following cumulative effects apply
+depending on the number of chords you have:
+
+Simple: Add 1 to run rolls and
+charge rolls for friendly units
+while they are within 9" of the
+enemy quarry.
+
+Tuneful: Add 1 to hit rolls for
+friendly units’ attacks while they
+are within 9" of the enemy quarry.
+
+Melodic: Add 1 to wound rolls for
+3+ chords friendly units’ attacks while they
+are within 9" of the enemy quarry.
+

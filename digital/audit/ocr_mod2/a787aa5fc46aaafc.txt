@@ -1,0 +1,44 @@
+Patra, tae a ee
+
+e SPEA
+
+HEARTHG
+
+; | ».4 MELEE WEA PONS
+CONTROL _ Flamestrike Poleaxe
+
+U Passive
+
+DUTY UNTO DEATH:
+Hearthguard Berzerkers are sworn
+to protect their lodge and its masters
+until their dying breath.
+
+Hearthguard Berzerkers are
+_ the chosen champions of the
+lodge, assigned the sacred task
+of protecting its dynastic rulers
+and most prestigious figures
+with a near-supernatural
+determination. Masterful
+warriors skilled in the use of the
+more exotic armaments within
+their lodge’s armoury, they
+wreak devastation among the
+enemy’s ranks, their flamestrike
+poleaxes cleaving, bludgeoning
+~ and burning foes all at once.
+
+Effect: While your general is
+wholly within this unit’s combat
+range, both this unit and your
+general have WARD (5+).
+
+—_— i) ee ¥ rs é
+@@@@
+ets Ea i
+SUARD BERZERKERS
+
+Attacks Hit Wound Rend Damage Ability
+2 3+ 3+ 1 2 Crit (Mortal)
+

@@ -1,0 +1,119 @@
+OSSIARCH BONEREAPERS
+
+KAVALOS VANGUARD
+
+This Spearhead army consists
+of the following units:
+
+GENERAL
++ Liege-Kavalos
+
+UNITS
+
+4 5 Kavalos Deathriders
+4 5 Kavalos Deathriders
+4% 8 Teratic Cohort
+
+Deathriders are the fast-moving shock troops of the Ossiarch Empire.
+
+When several groups of these heavily armoured cavaliers muster under a
+Liege-Kavalos, they form a Kavalos Vanguard, one of the Bonereapers’ most
+potent fighting formations. Accompanied by disparate Teratic Cohorts acting
+as scouts, they roam the lands seeking to secure places of power.
+
+The proud Kavalos Deathriders are clad in macabre panoply, their barded
+steeds hitting like hammers on the charge. With nadirite lances levelled, they
+strike hard and aggressively run down anything that stands in their path. At
+the head of this ruthless wedge is the Liege-Kavalos, a powerful general of
+the Ossiarch armies and a consummate battlefield tactician. Driven by their
+commander’s will, the Deathriders are all but unstoppable. Banners held
+high, they represent the morbid glory of the Ossiarch Empire.
+
+Lesser in every way, the Teratic Cohort are shunned and misshapen
+creatures. Cyclopean, avian, bestial: they take many aspects. A former liege
+remade into a debased Kavalos Centari leads them as they are deployed like
+hunting dogs to draw enemies into the open for the Deathriders to run down.
+Each is a Bonereaper who has failed in their duties and been rendered into an
+abomination, a punishment for which there is no redemption. Nonetheless,
+this varied amalgam of constructs has its uses, and the Teratic Cohort hopes
+their actions will garner some favour from the elites.
+=====SPARSE=====
+OSSIARCH BONEREAPERS
+
+KAVALOS VANGUARD
+
+@
+
+@
+
+Deathriders are the fast-moving shock troops of the Ossiarch Empire.
+
+This Spearhead army consists
+
+When several groups of these heavily armoured cavaliers muster under a
+
+of the following units:
+
+Liege-Kavalos, they form a Kavalos Vanguard, one of the Bonereapers’ most
+
+potent fighting formations. Accompanied by disparate Teratic Cohorts acting
+
+GENERAL
+
+as scouts, they roam the lands seeking to secure places of power.
+
++ Liege-Kavalos
+
+The proud Kavalos Deathriders are clad in macabre panoply, their barded
+
+UNITS
+
+steeds hitting like hammers on the charge. With nadirite lances levelled, they
+
+4 5 Kavalos Deathriders
+
+strike hard and aggressively run down anything that stands in their path. At
+
+4 5 Kavalos Deathriders
+
+the head of this ruthless wedge is the Liege-Kavalos, a powerful general of
+
+4 8 Teratic Cohort
+
+the Ossiarch armies and a consummate battlefield tactician. Driven by their
+
+commander’s will, the Deathriders are all but unstoppable. Banners held
+
+high, they represent the morbid glory of the Ossiarch Empire.
+
+Lesser in every way, the Teratic Cohort are shunned and misshapen
+
+creatures. Cyclopean, avian, bestial: they take many aspects. A former liege
+
+remade into a debased Kavalos Centari leads them as they are deployed like
+
+ae
+
+LU,
+
+eS
+
+fs
+
+CEN
+
+hunting dogs to draw enemies into the open for the Deathriders to run down.
+
+on N
+
+/
+
+Each is a Bonereaper who has failed in their duties and been rendered into an
+
+abomination, a punishment for which there is no redemption. Nonetheless,
+
+this varied amalgam of constructs has its uses, and the Teratic Cohort hopes
+
+their actions will garner some favour from the elites.
+
+@.

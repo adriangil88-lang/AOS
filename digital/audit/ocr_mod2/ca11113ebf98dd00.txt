@@ -1,0 +1,52 @@
+*, 8 "
+1 4+ 2
+1
+
+CONTROL
+
+In life, the beings known as
+Grimghast Reapers considered
+themselves subtle plotters and
+
+assassins, who changed the
+
+fortune of entire kingdoms
+with the stroke of a blade.
+Now they kill indiscriminately
+at the behest of the Great
+Necromancer, unable to
+witness the awful carnage they
+are wreaking with each great
+sweep of their scythes due to
+the blindfolds that rob them of
+their witchsight.
+
+° SPEA
+GRIMC
+
+Slasher Scythe
+
+XK Passive Fs 2 Nene ie
+REAPED LIKE CORN: The scythes wielded
+ghostly warriors can be swung in great sweepin
+
+cutting down whole ranks of enemy warriors.
+
+Effect: Combat attacks made by this unit score
+critical hits on unmodified hit rolls of 5+ if th
+unit has 5 or more models.
+@@@@
+iARHEAD WARSCROLL
+
+GHAST REAPERS |
+
+Attacks Hit Wound Rend Damage Ability
+ps A+ 3+ 1 1 Crit (Auto-wound)
+
+ded by these
+ping arcs,
+S.
+
+core
+‘the target
+

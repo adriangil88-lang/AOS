@@ -1,0 +1,282 @@
+HEALTH
+
+CONTROL
+
+‘.
+
+A It is the duty of the Revenant
+7) Seekers to extract the lamentiri
+iv of Sylvaneth who fall in battle
+> and return them to the soulpod
+groves. The wickedly sharp
+sickles they wield for this
+purpose are equally useful for
+severing the mortal threads of
+those who would endanger the
+remains of their slain kin.
+
+—
+— = : a — ——S — _— —
+
+e SPEARHEAD WARSCROLL «
+
+REVENANT SEEKERS
+
+oe MELEE WEAPONS Attacks Hit Wound Rend Damage Ability
+Seeker’s Sickle 3 3+ A+ 1 1 Crit (Mortal)
+Dragonspite’s Mandibles 3 A+ 3+ 1 2 Companion
+
+@U Any Combat Phase
+
+DEAFENING DRONE: Revenant
+Seekers circle over the melee, cutting
+throats and piercing skulls with
+swipes of their sickles. The buzzing
+roar of their dragonspites’ wings
+soon disorientate enemies who
+engage them in protracted combat.
+
+Declare: If this unit did not charge
+this turn, pick an enemy unit in
+combat with it to be the target.
+
+Effect: Roll a dice. If the roll exceeds
+the target’s Control characteristic,
+subtract 1 from the Attacks
+characteristic of the target’s melee
+weapons for the rest of the turn.
+
+KEYWORDS
+
+CAVALRY, FLY
+
+SS ey
+
+=====SPARSE=====
+=
+
+—
+
+=
+
+=
+
+~~
+
+=
+
+—
+
+MOVE
+
+¥.
+
+.
+
+\
+
+Y ( 1
+
+e SPEARHEAD WARSCROLL «
+
+ee
+
+|
+
+“>
+
+iy
+
+|
+
+SA
+
+REVENANT SEEKERS
+
+~
+
+~~
+
+K
+
+MELEE WEAPONS
+
+Attacks
+
+Hit
+
+Wound Rend Damage
+
+Ability
+
+CONTROL
+
+Seeker’s Sickle
+
+3
+
+3+
+
+A+
+
+1
+
+1
+
+Crit (Mortal)
+
+>
+
+3
+
+4+
+
+3+
+
+1
+
+2
+
+Dragonspite’s Mandibles
+
+Companion
+
+y
+
+It is the duty of the Revenant
+
+Seekers to extract the lamentiri
+
+.
+
+of Sylvaneth who fall in battle
+
+@U Any Combat Phase
+
+and return them to the soulpod
+
+DEAFENING DRONE: RE Sra
+
+—
+
+groves. The wickedly sharp
+
+Seekers circle over the melee, cutting
+
+if
+
+sickles they wield for this
+
+Sy ae
+
+throats and piercing skulls with
+
+—
+
+LEY
+
+purpose are equally useful for
+
+swipes of their sickles. The buzzing
+
+—
+
+severing the mortal threads of
+
+(4 {
+
+ve
+
+i.
+
+those who would endanger the
+
+roar of their dragonspites’ wings
+
+ig
+
+remains of their slain kin.
+
+soon disorientate enemies who
+
+6)
+
+engage them in protracted combat.
+
+Dy
+
+3
+
+at |
+
+y ,
+
+y
+
+Declare: If this unit did not charge
+
+this turn, pick an enemy unit in
+
+af
+
+2
+
+2
+
+a {i
+
+combat with it to be the target.
+
+==
+
+ee}
+
+Effect: Roll a dice. If the roll exceeds
+
+Le
+
+4 pie
+
+ss
+
+the target’s Control characteristic,
+
+4
+
+subtract 1 from the Attacks
+
+Y
+
+°)
+
+characteristic of the target’s melee
+
+weapons for the rest of the turn.
+
+a
+
+y
+
+LT
+
+KEYWORDS
+
+EOVALRY, FLY
+
+——
+
+—
+
+—
+
+—
+
+——
+
+S
+
+S
+
+=
+
+Vi

@@ -1,0 +1,54 @@
+ANCEMENTS: Give your general | of the follov
+
+@ Your Hero Phase
+
+SHIELD OF EATE: There is little better protection
+than to be guided by destiny itself.
+
+Declare: Pick a visible friendly unit wholly within
+18" of your general, then make a casting roll of 2D6.
+
+Effect: On a 6+, until the start of your next turn, that
+unit has WARD (6+). If that unit already has a ward
+save, add 1 to ward rolls for that unit until the start of
+your next turn instead.
+
+#* Your Hero Phase
+
+GLIMPSE THE FUTURE: By focusing on the
+skeins of potential fates, the sorcerer can glean hints of
+future events in time to manipulate them.
+
+Declare: If you have fewer than 6 destiny dice, make
+a casting roll of 2D6.
+
+Effect: On a 7+, you can roll a dice and add it to your
+destiny dice.
+
+@@@@
+lowing enhancements. |
+
+$< Once Per Battle, Any Combat Phase
+
+DAEMONHEART: Through a dark ritual, the
+heart of a daemon dwells within your general’s chest,
+where its dread power can be unleashed to greatly
+augment the strength of its host.
+
+Declare: Pick an enemy unit within 1" of
+your general.
+
+Effect: Inflict an amount of mortal damage on that
+unit equal to the number of the current battle round.
+
+@ Once Per Battle, Any Combat Phase
+
+TIMESLIP PENDANT: Time is a mutable concept
+to the bearer of this amulet.
+
+Declare: Pick an enemy unit within 9" of
+
+your general.
+
+Effect: That unit has Srr1KE-LAST this phase.
+

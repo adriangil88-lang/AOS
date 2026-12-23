@@ -1,0 +1,41 @@
+(BBATILE TRAITS
+% Once Per Battle, Any Combat Phase
+
+KRULEBOYZ WAAAGHI!: In typically Morky fashion,
+wait until they have the enemy surrounded before calling a
+when they do, the enemy’s fate is usually sealed.
+
+Declare: Pick your general to use this ability, then pick anc
+unit wholly within 12" of them to be the target.
+
+Effect: Your general and the target have STRIKE-FIRST thi
+
+@ Passive
+NOISY RACKET: On the eve of battle, the
+
+Kruleboyz make sure the enemy receives no respite
+as their war drums and rattle-skulls ring out into
+the night.
+
+Effect: Subtract 1 from wound rolls for attacks made
+by enemy units in the first battle round.
+@@@@
+on, Kruleboyz
+g a Waaagh! - and
+
+another friendly
+
+this phase.
+
+y regiment abilities.
+
+@ Once Per Turn (Army), Start of First Battle Round
+
+COVERED IN MUD: After some ‘hard finkin’, a
+group of orruks decides to slather themselves in muck
+so they can sneak up on the unwitting enemy.
+
+Declare: Pick a friendly unit to use this ability.
+
+Effect: In this battle, that unit is not visible to enemy
+models that are more than 12" away from it.

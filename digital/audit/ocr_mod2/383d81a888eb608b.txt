@@ -1,0 +1,53 @@
+MOVE
+‘% 8 YY
+3 4+ =
+
+m
+
+I
+
+CONTROL
+
+Spirit Hosts are formed from
+a mass of lesser gheists, bound
+together by a need to consume
+the energies of death. Drawn to
+the battlefield’s feast of morbid
+energies, they possess neither
+individuality nor recognisable
+form, but this does not make
+them any less deadly as they
+sweep across the battlefield,
+their grasping claws and rusting
+blades passing through physical
+armour to wound their prey’s
+very essence.
+
+MELEE WEAPONS
+
+Spectral Claws and Daggers
+
+U Passive
+
+DRAWN TO WAR: When the champions of
+the Nighthaunt muster their processions for bat
+Spirit Hosts flock to join their cause, serving as
+fodder for the enemy.
+
+Effect: Your general has WARD (4+) while ther
+within 1" of this unit.
+
+KEYWORDS _ |
+@@@@
+Moen. “Mg
+PIRIT HOSTS :
+
+Attacks Hit Wound Rend Damage Ability ‘
+6 4+ 4+ - 1 Crit (Auto-wound) {
+
+s of
+battle,
+‘as useful
+
+they are
+

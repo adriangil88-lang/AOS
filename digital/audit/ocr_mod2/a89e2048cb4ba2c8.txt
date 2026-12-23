@@ -1,0 +1,72 @@
+~
+
+P @ parte TRAITS
+CYCLE OF CORRUPTION
+
+If it is the first battle round, roll a
+dice to determine which CYCLE
+ability can be used this battle round.
+If you roll a5 or 6, roll again.
+
+a
+
+If it is not the first battle round, the
+next Cycte ability in the sequence
+is used this battle round instead of
+any previous CYCLE abilities.
+
+x NUMBERLESS
+
+_ PESTS “%
+
+4 NAUSEOUS 2 PLAGUE
+REVULSION OF MISERY
+
+x
+
+3 BURGEONING
+FILTH
+
+U Passive
+
+NUMBERLESS
+Nurglites are obsct
+
+Effect: Subtract 1 |
+rolls for attacks th
+friendly units.
+
+KEYWORDS [@@
+
+A Passive
+
+NAUSEOUS RE
+These revolting wa
+hideous to gaze up
+
+Effect: Subtract 1 |
+rolls for enemy un
+
+KEYWORDS
+@@@@
+SS PESTS: The PLAGUE OF MISERY: A pall
+
+yscured by flies. of despair covers the battlefield.
+t 1 from hit Effect: While enemy units are
+that target within 6" of any friendly units,
+
+they cannot use abilities that heal
+or return slain models to a unit.
+
+Gp aioe CYCLE
+
+@ Passive
+REVULSION: BURGEONING FILTH:
+warriors are too Nurgle’s followers grow bolder as
+upon for too long. their infestations multiply.
+t 1 from charge Effect: Subtract 3 from the
+units. control scores of enemy units
+
+while they are in combat with
+any friendly units.
+

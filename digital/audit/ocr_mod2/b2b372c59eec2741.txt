@@ -1,0 +1,54 @@
+U Passive
+
+EGOMANIAK: This self-important boss is willing
+to use anyone to protect his own hide.
+
+Effect: If any other friendly units are within your
+general’s combat range, before you allocate a damage
+point to your general, roll a dice. On a 4+, you
+
+must allocate that damage point to one of those
+units instead.
+
+A Once Per Turn, Your Hero Phase
+
+KUNNIN’ PLAN: This devious Killaboss likes to
+feign retreat to draw their prey into a deadly trap.
+
+Declare: Pick a friendly unit wholly within 12" of
+your general.
+
+Effect: If that unit uses a RETREAT ability this turn,
+no mortal damage is inflicted on it and it can still use
+SHOOT and/or CHARGE abilities later in the turn.
+@@@@
+= "
+pees
+
+lowing enhancements.
+
+A Once Per Battle, Enemy Movement Phase
+
+MORK’S EYE PEBBLE: When rubbed, this dark-
+grey rock produces a swirling bank of thick fog that
+protects the bearer and their allies from harm.
+
+Effect: In the next shooting phase, friendly units
+have WARD (5+) while they are wholly within 12" of
+your general.
+
+: @ Once Per Battle, Any Combat Phase
+EYE-BITER ASH: Stored in a heat-proof pouch,
+this strange ash never stops smouldering. The bearer
+
+can cast it at a foe, creating a cloud of blistering ash
+that blinds the targets and causes them terrible pain.
+
+Declare: Pick an enemy unit in combat with your
+general and roll a dice.
+
+Effect: On a 1-4, subtract 1 from hit rolls for attacks
+made by that unit for the rest of the phase. On a 5+,
+
+subtract 1 from hit rolls for attacks made by that unit
+for the rest of the battle.

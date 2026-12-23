@@ -1,0 +1,46 @@
+UNDER THE LIGHT OF THE BAD MOON
+
+Grots are always vicious little monsters, but when their
+god’s light falls upon them, they become an order of :
+magnitude more dangerous.
+
+Declare: Pick a territory (either friendly territory or |
+enemy territory) to be under the Light of the Bad
+
+Moon. If both players can use this ability, the players
+
+roll off and the winner picks a territory to be under the
+Light of the Bad Moon.
+
+The territory picked remains under the Light of the
+Bad Moon in the first and second battle rounds. In the
+third and fourth battle rounds, the other territory is
+under the Light of the Bad Moon.
+
+One of your units of Squig Hoppers is not set up during
+the deployment phase. Instead, from the third battle
+round onwards, they can use the following ability:
+
+A Your Movement Phase
+SQUIGALANCHE: A curious, arrhythmic pounding an,
+cackles of wicked glee in the distance signal the approach of
+mob of manic Squig Hoppers!
+
+Effect: Set up this unit wholly within your territory, wholly
+within 3" of a battlefield edge and more than 6" from all
+enemy units.
+@@@@
+Effect: While a friendly unit is wholly within the
+territory that is under the Light of the Bad Moon, the
+appropriate effect below applies to it:
+
+Frothing Zealots: If the unit is a Moonclan Stabbas
+unit, add 3 to its control score.
+
+Lunar Squigs: If the unit is a Squig Hoppers unit,
+no mortal damage is inflicted on it when it uses
+RETREAT abilities.
+
+Moonlit Hide: If the unit is a Rockgut Troggoths unit,
+add 1 to save rolls for it.
+

@@ -1,0 +1,36 @@
+i BATTLE TRAITS
+
+HOLY ORDERS
+In the years before the Age of Sigmar began, the Stormcast Et
+High Azyr, readying themselves to retake the Mortal Realms.
+
+During the battle, you can use the following abilities:
+
+@ Once Per Turn, Your Hero Phase i
+
+SHIELD OF AZYR: Roaring oaths to Sigmar,
+these warriors are surrounded by an aura of
+divine protection.
+
+Declare: Pick a friendly unit.
+
+Effect: Until the start of your next turn, that unit has
+WARD (5+).
+
+te ,
+a, Pom a ie 4 - ae! a," 1 o
+@@@@
+‘ Eternals honed their martial skills and tactical prowess in
+ms. They have fought ever since.
+
+A Once Per Battle, Your Charge Phase
+
+STORM CHARGE: These warriors are driven
+forward by their faith, ever eager to bring Sigmar’s
+holy retribution to his enemies.
+
+Declare: Pick a friendly unit that is not in combat.
+
+Effect: That unit can use CHARGE abilities this turn
+even if it used a RUN ability in the same turn.
+

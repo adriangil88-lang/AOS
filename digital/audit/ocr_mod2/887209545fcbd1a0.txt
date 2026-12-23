@@ -1,0 +1,45 @@
+4"
+
+a
+
+| ‘wee
+
+CONTROL
+
+a MELEE WEAPONS
+
+Brute Weapons
+
+Charging into battle with
+joyous bellows, Brutes seek out
+the largest enemies to batter
+into submission. Wearing the
+thickest armour and wielding
+huge weapons, they enjoy
+nothing more than dishing out a
+good and proper bashing.
+
+YOU MESSIN’?: Most beings with half an ou
+common sense swiftly wither under the furious
+orruk Brute who has marked their territory.
+
+Effect: Enemy units with a Health characteris:
+or 2 cannot contest objectives while they are it
+with this unit.
+
+@@@@
+EARHEAD WARSCROLL e
+
+BRUTES
+
+Attacks Hit Wound Rend Damage Ability
+3 4+ SF 1 2 :
+
+ounce of
+us gaze of an
+
+ristic of 1
+‘e in combat
+
+INFANTRY, BRUTE
+

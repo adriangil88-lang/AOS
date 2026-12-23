@@ -1,0 +1,41 @@
+BARI
+
+CONTROL
+
+Barrow Lance
+‘The finest warriors of a Skeletal Steed’s Hooves and Teeth
+Deathrattle kingdom are
+granted the rank of Barrow
+Knight and a prestigious place End of Your Turn
+
+at the side of their undead CURSED TO RISE ONCE MORE:
+ia ae skeletal Necrotic flames wreathe the shattered
+wemeiie ce remains of an undead knight, compelling
+
+in the name of their liege, and a:
+rare are the warriors who can them to CIO UE the battle.
+
+withstand their charge. Even
+if knocked from the saddle or
+shattered by cannonfire, these
+elite riders shall eventually rise
+again, for the oaths they have
+sworn will last until the end of
+time itself.
+
+Effect: You can return 1 slain model to
+this unit.
+@@@@
+= ~e > 5
+
+ROW KNIGHTS
+
+Attacks Hit Wound Rend Damage Ability
+
+Crit (Mortal), 3 is
+Charge (+1 Damage) |
+
+2 4+ 3+ 1 1
+
+Z one 3+ - 1 Companion
+

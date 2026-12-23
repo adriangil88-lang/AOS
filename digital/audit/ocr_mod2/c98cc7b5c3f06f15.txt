@@ -1,0 +1,69 @@
+| REGIMENT ABILITIES: Pick 1 of the following re:
+
+A Once Per Battle, Reaction: You declared a RETREAT ability
+STRIKE WHERE NEEDED: Though often
+outnumbered by their foes, the Stormcast Eternals are
+accustomed to fighting on many fronts and focusing
+their efforts where they will have the greatest impact.
+
+Used By: The unit using that RETREAT ability.
+
+Effect: No mortal damage is inflicted on that unit by
+that RETREAT ability. In addition, that unit can still
+use CHARGE abilities this turn even though it used a
+RETREAT ability.
+
+| ENHANCEMENTS: Give your general 1 of the follov
+
+U Passive
+
+HALLOWED SCROLLS: Sacred parchments
+inscribed with Sigmarite blessings adorn this warrior.
+
+Effect: Your general has WARD (5+).
+
+& Once Per Battle, Any Combat Phase
+
+QUICKSILVER DRAUGHT: This potion lends
+uncanny speed to the one who imbibes it.
+
+Effect: Your general has STRIKE-FIRST this phase.
+
+@@@@
+x regiment abilities. et
+
+: * Once Per Battle, Any Combat Phase
+
+BLAZE OF GLORY: As these warriors are struck
+down, Sigmar’s holy lightning wreaks devastation
+around them before they are called back to the
+heavens to be Reforged.
+
+Declare: Pick a friendly unit that is in combat.
+
+Effect: Until the end of the phase, each time a model
+in that unit is slain, make a vengeance roll of D6.
+On a 4+, inflict 1 mortal damage on an enemy unit
+in combat with that unit.
+
+lowing enhancements. + |
+
+: * Passive
+
+MORRDA’S TALON: Enemies of the God-King
+know this weapon by name and fear its keen blade.
+
+Effect: Your general’s Hallowed Greataxe has
+Crit (Mortal).
+
+: @ Once Per Battle, End of Any Turn
+
+NULL PENDANT: This dark amulet holds magic
+within that can sap the resolve of the enemy.
+
+Declare: Roll a dice for each enemy unit contesting
+the same objective as your general.
+
+Effect: On a 2+, subtract the roll from the control
+score of that enemy unit this turn.
+

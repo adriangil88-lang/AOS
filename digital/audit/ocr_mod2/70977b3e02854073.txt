@@ -1,0 +1,52 @@
+<< MELEE WEAPONS
+
+CONTROL Daemonflame Glaive
+
+The lords of a ziggurat’s royal
+clans are also its commanders
+in times of war. Swollen by dark
+power and clad in imposing
+armour, they see their thrall
+hosts as extensions of their
+own conquering ambition.
+Underlings are driven on
+relentlessly, expected to
+triumph or perish, while a
+Despot’s rivals fall beneath their
+blades - weapons acquired at a
+terrible price and empowered
+by the most dangerous
+daemonic essences.
+
+BLACK-HEARTED CONQUEROR: Those
+sworn to serve beneath a Despot must offer ther
+conquest and tribute or suffer the consequences
+
+Effect: While this unit has any daemonic pow
+points, friendly units with 0 daemonic power
+points count as having 1 daemonic power poi
+while they are wholly within 6" of and visible t
+this unit. For each daemonic power point this
+unit has, add 3" to the range of this ability.
+
+@@@@
+EARHEAD WARSCROLL » “%
+VAR DESPOT
+
+Attacks Hit Wound Rend Damage Ability
+5 3+ 3+ 1 2 Crit (Mortal)
+
+ose
+them
+Cee
+
+ower
+ver
+point
+le to
+this
+
+~~ 5
+
+HERO, INFANTRY
+

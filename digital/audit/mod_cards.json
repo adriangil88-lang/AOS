@@ -1,0 +1,7336 @@
+{
+"0f3d0de28e5bcec3": {
+"id": "0f3d0de28e5bcec3",
+"move": [
+"5\"",
+"5\"",
+"5\"",
+"5\"",
+"5\"",
+"5\""
+],
+"health": [
+"l",
+"l",
+"l",
+"l",
+"l",
+"l"
+],
+"save": [
+"4+",
+"4+",
+"4+",
+"4+",
+"4+",
+"4+"
+],
+"control": [
+"1",
+"1",
+"I",
+"I",
+"I",
+"I"
+],
+"title": "FREEGUILD FUSILIERS WV",
+"table": "Fusil-cannon 18\" 2, A+ 4+ 1 1 -\nRavonet 1 Ae At ee 1 a",
+"kw": "DLUCKPOWAET SGUITE\n| KEYWORDS | INFANTRY, CASTELITE, REINFORCEMENTS"
+},
+"19b48cef8424dba2": {
+"id": "19b48cef8424dba2",
+"move": [
+"12\"",
+"12\"",
+"12\"",
+"12\"",
+"12\"",
+"12\""
+],
+"health": [
+"2",
+"2",
+"2",
+"2",
+"2",
+"2"
+],
+"save": [
+"5+",
+"5+",
+"5+",
+"5+",
+"5+",
+"5+"
+],
+"control": [
+"l",
+"l",
+"l",
+"l",
+"I",
+"I"
+],
+"title": "TERRAWINGS Vv",
+"table": "id MELEE WEAPONS Attacks Hit Wound Rend Damage Ability\nSnapping Beaks 3 4+ 4+ - 1 Companion\n% Any Combat Phase Af d\nRTITONACTWT CSQIIN MrIRIFas amMIHMrY OTT aC. Ti... .}...:7] ...: .. 2 Lf 2 OUT wt... O. .L a",
+"kw": "* a ea ae ae me te eal sak ae co Se I ee a a cr. i i ad 7\n. co 2 ee aes Sit ae ; own oe :\n. * ee dae _ Fn ee se Bore Fae ae Cae\ni A ig Oe a a ae pa — oe *\n‘ 4 . x io - “oy i 2 i To Bie ow ae ee - 2 o . i - ~~ 7 2 eee\n' ; (ene Dagger: ae ee ONS ee ee a eee\n’ * a. : i =, eee ae eS eS ee bates hs «a '\ns 2 5 ae ee oes ee ee ee ee ae"
+},
+"22ea3956f09aa50d": {
+"id": "22ea3956f09aa50d",
+"move": [
+"9\"",
+"9\"",
+"9\"",
+"9\"",
+"9\"",
+"9\""
+],
+"health": [
+"9",
+"9",
+"9",
+"9",
+"9",
+"9"
+],
+"save": [
+"4+",
+"4+",
+"4+",
+"4+",
+"4+",
+"4+"
+],
+"control": [
+"2",
+"2",
+"2",
+"2",
+"2",
+"2"
+],
+"title": "GNOBLAR SCRAPLAUNCHER",
+"table": "Piles of Old Scrap 24\" 3D6 A+ A+ - 1 Crit (Auto-wound)\nCcrannere CStabherc Of i= VE [ris oy 1 a",
+"kw": "Mec. PO Gg Oe Wt a—< >\nKEYWORDS WAR MACHINE"
+},
+"2a53d872bb0d7e32": {
+"id": "2a53d872bb0d7e32",
+"move": [
+"6\"",
+"6\"",
+"6\"",
+"6\"",
+"6\"",
+"6\""
+],
+"health": [
+"5",
+"5",
+"5",
+"5",
+"5",
+"5"
+],
+"save": [
+"4+",
+"4+",
+"4+",
+"4+",
+"4+",
+"4+"
+],
+"control": [
+"2",
+"2",
+"2",
+"2",
+"2",
+"2"
+],
+"title": "ROCKGUT TROGGOTHS",
+"table": "Throwin’ Boulders 10\" 1 5+ 2+ pe D3 -\nMacctve Stane Manl ) At 6 yin i) 2 =",
+"kw": "m 4\n| KEYWoRDS | INFANTRY, WARD (5+) a"
+},
+"2d43e37f3fc266ab": {
+"id": "2d43e37f3fc266ab",
+"move": [
+"14\"",
+"14\"",
+"14\"",
+"14\"",
+"14\"",
+"14\""
+],
+"health": [
+"4",
+"4",
+"4",
+"4",
+"4",
+"4"
+],
+"save": [
+"4+",
+"4+",
+"4+",
+"4+",
+"4+",
+"4+"
+],
+"control": [
+"l",
+"l",
+"I",
+"I",
+"1",
+"1"
+],
+"title": "TZAANGOR ENLIGHTENED",
+"table": "&« MELEE WEAPONS Attacks Hit Wound Rend Damage Ability\nTzeentchian Spear and\nVicious Beak 2 a a : ¢ i\nDice’c Teeth and Harnc ao) At a 1 T)2 Camnaninan",
+"kw": "KEYWORDS CAVALRY, FLY F"
+},
+"32ba2afe6f051037": {
+"id": "32ba2afe6f051037",
+"move": [
+"5\"",
+"5\"",
+"5\"",
+"5\"",
+"5\"",
+"5\""
+],
+"health": [
+"2",
+"2",
+"2",
+"2",
+"2",
+"2"
+],
+"save": [
+"4+",
+"4+",
+"4+",
+"4+",
+"4+",
+"4+"
+],
+"control": [
+"1",
+"1",
+"l",
+"l",
+"l",
+"l"
+],
+"title": "SAURUS WARRIORS",
+"table": "4 MELEE WEAPONS Attacks Hit Wound Rend Damage Ability\nCelestite Club 2 3+ 3+ 1 l sa |\nINGA",
+"kw": "KEYWORDS INFANTRY a"
+},
+"3454e35eb1bc3bda": {
+"id": "3454e35eb1bc3bda",
+"move": [
+"6\"",
+"6\"",
+"6\"",
+"6\"",
+"6\"",
+"6\""
+],
+"health": [
+"I",
+"I",
+"1",
+"1",
+"l",
+"l"
+],
+"save": [
+"5+",
+"5+",
+"5+",
+"5+",
+"5+",
+"5+"
+],
+"control": [
+"l",
+"l",
+"l",
+"l",
+"I",
+"I"
+],
+"title": "KHAINITE SHADOWSTALKERS",
+"table": "Cursed Bolts and Missiles 10\" ?) 3+ A+ 1 1 .\nBlades of Murder 2 3+ 4+ 1 1 -",
+"kw": "+ ie a i 7 \" “ . cs { < : a ae : , 3 -\ny — ‘ ee ee —— o_o . ° >, ~ ‘ ¥ ‘ o vil t ———*\n25. a Me ge SY, oo Py ag ‘ & } . 2S ae se J c * woo SS\n\nee Re ae yee PP AL ow re pe aie we leh sa ee\n3 mee. EEN ‘ ‘7 8 bo Rey fs ee, inf a. * mee ‘ ite, ; a a all i\nee te aS .\\ i. o i as “tek. Ww + A 7 4 oe, eh oe yr ot ae ar\na ee ee PS At neti Ue eae te Saye Bia a rts! a oe a te a ay oa\nPde ty Rul) ee “a tio; Mae we yee gee SRP Se: - ok 2 Pe — >, Vee ate ‘. nan 7 alse. os te Sie ea\n\n7 ‘ i ee oll dg fice! oe Pee uy cere” og i 2 <"
+},
+"3659dcf36dfec950": {
+"id": "3659dcf36dfec950",
+"move": [
+"RV",
+"RV",
+"RV",
+"RV",
+"RV",
+"RV"
+],
+"health": [
+"i",
+"i",
+"i",
+"i",
+"i",
+"i"
+],
+"save": [
+"A+",
+"A+",
+"A+",
+"A+",
+"A+",
+"A+"
+],
+"control": [
+"o)",
+"o)",
+"o)",
+"o)",
+"o)",
+"o)"
+],
+"title": "BEAST-SKEWER KILLBOW",
+"table": "Beast-skewer Bolts 24\" 2 A+ 2+ D D6 ~~ Crit (Auto-wound)\nlagcacpdw Rladec 9 At Q4 _ a | Crit (Martal)",
+"kw": "2k ih ic ee\nKEYWORDS WAR MACHINE\n—— re ee es eee ee Eee ee a Ee ee eee, ee ee ee eee eee ee eee bo gee fw eee Bee! eg em j"
+},
+"38680576c773409e": {
+"id": "38680576c773409e",
+"move": [
+"6\"",
+"6\"",
+"6\"",
+"6\"",
+"6\"",
+"6\""
+],
+"health": [
+"J",
+"J",
+"J",
+"J",
+"J",
+"J"
+],
+"save": [
+"OT",
+"OT",
+"OT",
+"OT",
+"OT",
+"OT"
+],
+"control": [
+"ae",
+"ae",
+"_",
+"_",
+"—_",
+"—_"
+],
+"title": "; GORGER MAWPACK |",
+"table": "¢\nsend MELEE WEAPONS Attacks Hit Wound Rend Damage Ability\nClubs, Claws and Jaws 5 4+ 2+ 1 2 =\n: x _@ q\nLA Passive i Lar {",
+"kw": "eer BE\na 9 @¢ 3-3 tS 8 Eg Ke Um . a ee Re OS ye ee Sw ' A¢. 8. 9. 6 B89. t- S O- Sg «2 Om ds 4) > AG\n4 . gee\na 2"
+},
+"39127be973756916": {
+"id": "39127be973756916",
+"move": [
+"4\"",
+"4\"",
+"4\"",
+"4\"",
+"A\"",
+"A\""
+],
+"health": [
+"8",
+"8",
+"8",
+"8",
+";",
+";"
+],
+"save": [
+"3+",
+"3+",
+"3+",
+"3+",
+"3+",
+"3+"
+],
+"control": [
+"2",
+"2",
+"2",
+"2",
+"2",
+"2"
+],
+"title": "TORMENTOR BOMBARD",
+"table": "(+1 Kend)\nOK MELEE WEAPONS Attacks Hit Wound Rend Damage Ability\nArtillerist Weapons 3 A+ A+ - 1 -\nOnce Per Turn (Army), Your Shooting Phase",
+"kw": "| KEYworRDS | WAR MACHINE r"
+},
+"3b3beb3823f6dadf": {
+"id": "3b3beb3823f6dadf",
+"move": [
+"10\"",
+"10\"",
+"10\"",
+"10\"",
+"10\"",
+"10\""
+],
+"health": [
+"3",
+"3",
+"3",
+"3",
+"3",
+"3"
+],
+"save": [
+"4+",
+"4+",
+"4+",
+"4+",
+"4+",
+"4+"
+],
+"control": [
+"I",
+"I",
+"1",
+"1",
+"I",
+"I"
+],
+"title": "BARROW KNIGHTS",
+"table": "mn MELEE WEAPONS Attacks Hit Wound Rend Damage Ability\nCrit (Mortal),\nBarrow Lance 2 A+ 3+ 1 1 Charge (41 Damage)\nCkeealetal Cteedre Hannvec and Teeth 9) [=r Qc = 1 Camnaninn",
+"kw": "KEYWORDS CAVALRY, WARD (6+)\nI aa ae a rn a al ae eg ca ne Se Ce eS ae ewe eee"
+},
+"3ff6150dbc483031": {
+"id": "3ff6150dbc483031",
+"move": [
+"5\"",
+"5\"",
+"5\"",
+"5\"",
+"5\"",
+"5\""
+],
+"health": [
+"§",
+"§",
+"8",
+"8",
+"8",
+"8"
+],
+"save": [
+"5+",
+"5+",
+"5+",
+"5+",
+"5+",
+"5+"
+],
+"control": [
+"I",
+"I",
+"I",
+"I",
+"1",
+"1"
+],
+"title": "SPAWN OF CHOTEC",
+"table": "[RANGED WEAPONS __ Range Attacks Hit Wound Rend Damage Ability |\nGlob of Flame Acid 16\" 1 A+ 2+ 2 D3+3 Companion\nBierv Maw 63 Qu Que io) 92 Camnanian",
+"kw": "RE I nS OARS al SRS SS ASS SG SE o_O SIS WO OLS ie po 2 ee ee en me BM\n| KEYwoRDS | BEAST, SKINK xf\nae"
+},
+"49b1cdd8060f0133": {
+"id": "49b1cdd8060f0133",
+"move": [
+"12\"",
+"12\"",
+"12\"",
+"12\"",
+"12\"",
+"12\""
+],
+"health": [
+"2",
+"2",
+"2",
+"2",
+"2",
+"2"
+],
+"save": [
+"3+",
+"3+",
+"3+",
+"3+",
+"3+",
+"3+"
+],
+"control": [
+"l",
+"l",
+"l",
+"l",
+"l",
+"l"
+],
+"title": "PROSECUTORS Vv",
+"table": "i) RANGED WEAPONS Range Attacks Hit Wound Rend Damage Ability\nStormcall Javelin 10\" 1 3+ 3+ 1 D3 -\n\n<i MELEE WEAPONS Attacks Hit Wound Rend Damage Ability\nCe aa, 1d eee 2} Qa, Day 1 1 fe",
+"kw": "| KEYWO RDS | INFANTRY, FLY, REINFORCEMENTS ,\n— re *"
+},
+"4bb54c560adc28b8": {
+"id": "4bb54c560adc28b8",
+"move": [
+"8\"",
+"8\"",
+"8\"",
+"8\"",
+"8\"",
+"8\""
+],
+"health": [
+"2",
+"2",
+"2",
+"2",
+"2",
+"2"
+],
+"save": [
+"6+",
+"6+",
+"6+",
+"6+",
+"6+",
+"6+"
+],
+"control": [
+"l",
+"l",
+"I",
+"I",
+"I",
+"I"
+],
+"title": "DREADSCYTHE HARRIDANS",
+"table": "4 MELEE WEAPONS Attacks Hit Wound Rend Damage Ability\nScythed Limbs 3 4+ A+ 1 1 Crit (Auto-wound)\ni fears",
+"kw": "i S . Aer tee Oe” a\n_ Tage. Ne ae ea = >; > t.. RT UE. eek BA a ~ vod ° fy ‘es i : Ly ae a ,\n\nee aL A eet TEE ary Se SO See ae, on Male Oe,\n\naga A ED ne oS Laer age} - an 7 Pe F ‘ A ee ue\nPa i ms Fs ‘2 a Po er ie % ; tO aa be EY ie «tn , 7 . i ae | a Fk\n\ni. ‘ 7 a i ol oe 4 — ee. a a ‘ah i .™~ et , “ > oe a le * e 1 ¢# [ te # 7 ee ‘eh ae 4 hen) ?\nwe . is a a hs men = lt al WE. . bd ee. a? . ‘ Bee A age um ay i ey Pee wh uP\n\n' “se hay i . ore er * . oy ’ _ gt ag” 7. } » aw | ee - - 7 ;\n\n: <. aa — ae 4 ed . av qe ra) ed, ft oe 7 i i pe. ut o ?-e RE Oa’ 4 ae\nBish - ie MM Mea, 7 abe: Bry a ae\nesas yf mT OY hey. ty ee eames Sa oo Pen “any\n. at a rr a 7\""
+},
+"4ea3ee0e9a1bef14": {
+"id": "4ea3ee0e9a1bef14",
+"move": [
+"6\"",
+"6\"",
+"6\"",
+"6\"",
+"6\"",
+"6\""
+],
+"health": [
+"3",
+"3",
+"3",
+"3",
+"3",
+"3"
+],
+"save": [
+"5+",
+"5+",
+"5+",
+"5+",
+"5+",
+"5+"
+],
+"control": [
+"I",
+"I",
+"I",
+"I",
+"I",
+"I"
+],
+"title": "SLAANGOR FIENDBLOODS Vv",
+"table": "&« MELEE WEAPONS Attacks Hit Wound Rend Damage Ability\nRazor-sharp Claws 4 4+ 3+ 1 2 -\nRazor-sharp Claw and Gilded Weapon 5 A+ 3+ 1 D, -",
+"kw": "| KEyworDs | INFANTRY, REINFORCEMENTS :"
+},
+"54750d5d01a50f88": {
+"id": "54750d5d01a50f88",
+"move": [
+"5\"",
+"5\"",
+"5\"",
+"5\"",
+"5\"",
+"5\""
+],
+"health": [
+";",
+";",
+"8",
+"8",
+";",
+";"
+],
+"save": [
+"3+",
+"3+",
+"3+",
+"3+",
+"3+",
+"3+"
+],
+"control": [
+"2",
+"2",
+"2",
+"2",
+"2",
+"2"
+],
+"title": "2 ae",
+"table": "Long-Fusil 24\" 3 3+ 3+ 1 2 -\nWarhulk?’:« Mace A Alte 9) wi 5) 6) xi",
+"kw": "Casrecriea SWS STOMA. PTR AN bea a\nKEYWORDS HERO, INFANTRY, CASTELITE"
+},
+"5c2f47343a871d74": {
+"id": "5c2f47343a871d74",
+"move": [
+"5\"",
+"5\"",
+"5\"",
+"5\"",
+"5\"",
+"5\""
+],
+"health": [
+"6",
+"6",
+"6",
+"6",
+"6",
+"6"
+],
+"save": [
+"4+",
+"4+",
+"4+",
+"4+",
+"4+",
+"4+"
+],
+"control": [
+"2",
+"2",
+"2",
+"2",
+"2",
+"2"
+],
+"title": "KROXIGOR",
+"table": "4 MELEE WEAPONS Attacks Hit Wound Rend Damage Ability\nDrakebite Maul 4 4+ 2+ 1 2 -\n.?",
+"kw": "| KEYWORDS | INFANTRY\n= ee 4\n7 aN sia ae. —— ,"
+},
+"61198a637ca7bf87": {
+"id": "61198a637ca7bf87",
+"move": [
+"6\"",
+"6\"",
+"6\"",
+"6\"",
+"6\"",
+"6\""
+],
+"health": [
+"5",
+"5",
+"5",
+"5",
+"5",
+"5"
+],
+"save": [
+"6+",
+"6+",
+"6+",
+"6+",
+"6+",
+"6+"
+],
+"control": [
+"2",
+"2",
+"2",
+"2",
+"2",
+"2"
+],
+"title": "SCINARI CATHALLAR",
+"table": "Sc MELEE WEAPONS Attacks Hit Wound Rend Damage Ability\nDespairing Touch 3 3+ 4+ - D3 -\nYour Hero Phase",
+"kw": "| KEYWORDS | HERO, WIZARD, INFANTRY |\nae Sa ™ be Tat TS,\"= a a aaa aaa ee eee oa Nee ee - = et —— a NS See ee eee ee a, ee ss."
+},
+"69014ac63e2f86fb": {
+"id": "69014ac63e2f86fb",
+"move": [
+"14\"",
+"14\"",
+"14\"",
+"14\"",
+"14\"",
+"14\""
+],
+"health": [
+"4",
+"4",
+"4",
+"4",
+"4",
+"4"
+],
+"save": [
+"4+",
+"4+",
+"4+",
+"4+",
+"4+",
+"4+"
+],
+"control": [
+"I",
+"I",
+"I",
+"I",
+"1",
+"1"
+],
+"title": "AKHELIAN MORRSARR GUARD",
+"table": "yd MELEE WEAPONS Attacks Hit Wound Rend Damage Ability\nVoltspear 2 3+ 4+ 1 1 Charge (+1 Damage)\nFangmora’s Fangs and Lashing Tail 3 4+ 3+ 1 D3 Companion",
+"kw": "| KEYWORDS CAVALRY, FLY\n° nin garnets we . a RES er Se. = a eae ale ie d\new Sh ee ee ae ae SS ee ee ra EW Ss ee Le =a eG"
+},
+"6fee3fb82f970fa4": {
+"id": "6fee3fb82f970fa4",
+"move": [
+"8\"",
+"8\"",
+"8\"",
+"8\"",
+"8\"",
+"8\""
+],
+"health": [
+"7",
+"7",
+"7",
+"7",
+"7",
+"7"
+],
+"save": [
+"5+",
+"5+",
+"5+",
+"5+",
+"5+",
+"5+"
+],
+"control": [
+"2",
+"2",
+"2",
+"2",
+"2",
+"2"
+],
+"title": "KARANAK",
+"table": "&« MELEE WEAPONS Attacks Hit Wound Rend Damage Ability\nSavage Maws and Goreslick Claws 6 4+ 3+ 1 2 ve Reale",
+"kw": "| KEYworDS | HERO, BEAST, WARD (6+)"
+},
+"72f67fcd24393dd2": {
+"id": "72f67fcd24393dd2",
+"move": [
+"10\"",
+"10\"",
+"10\"",
+"10\"",
+"10\"",
+"10\""
+],
+"health": [
+"6",
+"6",
+"6",
+"6",
+"6",
+"6"
+],
+"save": [
+"3+",
+"3+",
+"3+",
+"3+",
+"3+",
+"3+"
+],
+"control": [
+"2",
+"2",
+"2",
+"2",
+"2",
+"2"
+],
+"title": "MORGHAST ARCHAT",
+"table": "SK MELEE WEAPONS Attacks Hit Wound Rend Damage Ability\nSpirit Weapons 3 3+ 2+ 2 3 -",
+"kw": "UN! / le e< 2 2a @ ieee\nKEYWORDS INFANTRY, FLY, WARD (6+) a\n= wae a es << < — a a, —_— ae ene eS Se eee ss ® se = S Sah 3 / ae va"
+},
+"75cdf981c729714f": {
+"id": "75cdf981c729714f",
+"move": [
+"8\"",
+"8\"",
+"8\"",
+"8\"",
+"8\"",
+"8\""
+],
+"health": [
+"2",
+"2",
+"2",
+"2",
+"2",
+"2"
+],
+"save": [
+"5+",
+"5+",
+"5+",
+"5+",
+"5+",
+"5+"
+],
+"control": [
+"I",
+"I",
+"I",
+"I",
+"I",
+"I"
+],
+"title": "BLOOD STALKERS",
+"table": "Heartseeker Bow 18\" 3 3+ A+ 1 1 Crit (Auto-wound)\nGcianlar o) 2 1. A+ 2 1 a",
+"kw": "| KEYWORDS INFANTRY, WARD (6+)"
+},
+"7b42e4c6d1be44e3": {
+"id": "7b42e4c6d1be44e3",
+"move": [
+"10\"",
+"10\"",
+"10\"",
+"10\"",
+"10\"",
+"10\""
+],
+"health": [
+"10",
+"10",
+"10",
+"10",
+"10",
+"10"
+],
+"save": [
+"3+",
+"3+",
+"3+",
+"3+",
+"3+",
+"3+"
+],
+"control": [
+"2",
+"2",
+"2",
+"2",
+"2",
+"2"
+],
+"title": "ly ayes?",
+"table": "4 MELEE WEAPONS Attacks Hit Wound Rend Damage Ability\nJagged Boss-stikka 4 3+ 3+ 1 2 Crit (Mortal)\n| Gnashtoof’s Bone-crushing Fangs 5 A+ 3+ 1 2 Companion\n| *_ 2Ea Fh wy iu iy",
+"kw": "| 7 \\\nF od ‘\n| | KEYWORDS | HERO, CAVALRY |"
+},
+"7d90ee62d8c9e9f6": {
+"id": "7d90ee62d8c9e9f6",
+"move": [
+"AN,",
+"AN,",
+"A‘",
+"A‘",
+"A‘",
+"A‘"
+],
+"health": [
+"A",
+"A",
+"A",
+"A",
+"A",
+"A"
+],
+"save": [
+"AL",
+"AL",
+"AL",
+"AL",
+"AL",
+"AL"
+],
+"control": [
+"T",
+"T",
+"T",
+"T",
+"T",
+"T"
+],
+"title": "NURGLINGS",
+"table": "| x MELEE WEAPONS Attacks Hit Wound Rend Damage Ability\n\n| Tiny Razor-Sharp Teeth G 5+ 5+ - 1 Crit (Auto-wound)\n|\n\n© UEndofAnvlimen 72",
+"kw": "i\n| BEAST, WARD (5+) ="
+},
+"82e03fd01bbf2e1e": {
+"id": "82e03fd01bbf2e1e",
+"move": [
+"12\"",
+"12\"",
+"12\"",
+"12\"",
+"12\"",
+"12\""
+],
+"health": [
+"2",
+"2",
+"2",
+"2",
+"2",
+"2"
+],
+"save": [
+"3+",
+"3+",
+"3+",
+"3+",
+"3+",
+"3+"
+],
+"control": [
+"I",
+"I",
+"I",
+"I",
+"1",
+"1"
+],
+"title": "ENDRINRIGGERS W",
+"table": "vi RANGED WEAPONS Range Attacks Hit Wound Rend Damage Ability\nRapid Fire Rivet Gun 10\" 3 3+ A+ 1 1 Shoot in Combat\nAethermatic Volley Gun ee 2D6 4+ 4+ - 1 Crit (2 Hits)\nA 344s RAD",
+"kw": "| KEYWORDS INFANTRY, FLY, REINFORCEMENTS i"
+},
+"859d53d8023ff32d": {
+"id": "859d53d8023ff32d",
+"move": [
+"6\"",
+"6\"",
+"6\"",
+"6\"",
+"6\"",
+"6\""
+],
+"health": [
+"2",
+"2",
+"2",
+"2",
+"2",
+"2"
+],
+"save": [
+"5+",
+"5+",
+"5+",
+"5+",
+"5+",
+"5+"
+],
+"control": [
+"I",
+"I",
+"I",
+"I",
+"I",
+"I"
+],
+"title": "TREE-REVENANTS Vv",
+"table": "& MELEE WEAPONS Attacks Hit Wound Rend Damage Ability\nEnchanted Blade 2 3+ A+ 1 1 -\nBf Anv Combat Phase = a a",
+"kw": "| KEYWORDS | INFANTRY, REINFORCEMENTS )\nea. = — ro = = eR r = a a, SS. —E ee. Oe ee ee a"
+},
+"8d97dddec659538c": {
+"id": "8d97dddec659538c",
+"move": [
+"5\"",
+"5\"",
+"5\"",
+"5\"",
+"5\"",
+"5\""
+],
+"health": [
+"6",
+"6",
+"6",
+"6",
+"6",
+"6"
+],
+"save": [
+"3+",
+"3+",
+"3+",
+"3+",
+"3+",
+"3+"
+],
+"control": [
+"2",
+"2",
+"2",
+"2",
+"2",
+"2"
+],
+"title": "LORD-VERITANT",
+"table": "oa MELEE WEAPONS Attacks Hit Wound Rend Damage Ability\nStaff of Abjuration 1 3+ 3+ 1 3 -\nAnti-WIZARD\nNntadiaartmant Dinnk 2 © Mire Qo. 1 Ty2 (iT Diand)\\), Ast",
+"kw": "| KEYWORDS | KEYWORDS HERO, PRIEST, INFANTRY\nTn _______._i__________________.__,;"
+},
+"8fdb77c0b6190110": {
+"id": "8fdb77c0b6190110",
+"move": [
+"5\"",
+"5\"",
+"5\"",
+"5\"",
+"5\"",
+"5\""
+],
+"health": [
+"5",
+"5",
+"5",
+"5",
+"5",
+"5"
+],
+"save": [
+"4+",
+"4+",
+"4+",
+"4+",
+"4+",
+"4+"
+],
+"control": [
+"2",
+"2",
+"2",
+"2",
+"2",
+"2"
+],
+"title": "LOONBOSS",
+"table": "« MELEE WEAPONS Attacks Hit Wound Rend Damage Ability\nMoon-slicer 5 A+ A+ 1 D3 2\n+ Your Hero Phase",
+"kw": "| KEYworDs | HERO, INFANTRY, WARD (6+) 3"
+},
+"96db3365011a2c04": {
+"id": "96db3365011a2c04",
+"move": [
+"5\"",
+"5\"",
+"5\"",
+"5\"",
+"5\"",
+"5\""
+],
+"health": [
+"2",
+"2",
+"2",
+"2",
+"2",
+"2"
+],
+"save": [
+"3+",
+"3+",
+"3+",
+"3+",
+"3+",
+"3+"
+],
+"control": [
+"l",
+"l",
+"l",
+"l",
+"l",
+"l"
+],
+"title": "LIBERATORS Vv",
+"table": "4 MELEE WEAPONS Attacks Hit Wound Rend Damage Ability\nWarhammer 2 3+ 3+ 1 1 Crit (Mortal)\nGrandhammer 2 3+ 3+ 1 2 Crit (Mortal)",
+"kw": "} KEYWoRDS | INFANTRY, REINFORCEMENTS ’\n. - ri\ni A"
+},
+"9c20d067251df335": {
+"id": "9c20d067251df335",
+"move": [
+"8\"",
+"8\"",
+"8\"",
+"8\"",
+"8\"",
+"8\""
+],
+"health": [
+"2",
+"2",
+"2",
+"2",
+"2",
+"2"
+],
+"save": [
+"6+",
+"6+",
+"6+",
+"6+",
+"6+",
+"6+"
+],
+"control": [
+"l",
+"l",
+"l",
+"l",
+"I",
+"I"
+],
+"title": "FLESH HOUNDS Vv",
+"table": "*« MELEE WEAPONS Attacks Hit Wound Rend Damage Ability\nBlood-dark Claws 4 4+ 3+ - 1 -",
+"kw": "| KEYWORDS | BEAST, WARD (6+), REINFORCEMENTS"
+},
+"9e4845fee024335e": {
+"id": "9e4845fee024335e",
+"move": [
+"12\"",
+"12\"",
+"12\"",
+"12\"",
+"12\"",
+"12\""
+],
+"health": [
+"2",
+"2",
+"2",
+"2",
+"2",
+"2"
+],
+"save": [
+"4+",
+"4+",
+"4+",
+"4+",
+"4+",
+"4+"
+],
+"control": [
+"I",
+"I",
+"I",
+"I",
+"I",
+"I"
+],
+"title": "SKYWARDENS Vv",
+"table": "71 RANGED WEAPONS Range Attacks Hit Wound Rend Damage Ability\nVulcaniser Pistol 10\" 3 3+ 3+ 1 1 Shoot in Combat\nAethermatic Volley Gun 15\" 2D6 A+ A+ - 1 -",
+"kw": "—— Seed = 1\n| KEYWORDS INFANTRY, FLY, REINFORCEMENTS"
+},
+"a5cc8bc3e09b5150": {
+"id": "a5cc8bc3e09b5150",
+"move": [
+"4\"",
+"4\"",
+"4\"",
+"4\"",
+"4\"",
+"4\""
+],
+"health": [
+"l",
+"l",
+"l",
+"l",
+"l",
+"l"
+],
+"save": [
+"4+",
+"4+",
+"4+",
+"4+",
+"4+",
+"4+"
+],
+"control": [
+"I",
+"I",
+"I",
+"I",
+"1",
+"1"
+],
+"title": "BARROW GUARD",
+"table": "4 MELEE WEAPONS Attacks Hit Wound Rend Damage Ability\nWight Blade Ds 4+ 3+ 1 1 Crit (Mortal)",
+"kw": "| KEYWORDS | INFANTRY, WARD (6+)\naaoee Soe Paes = ——— - —— es a ~ 2 aiid - a\neen a Oe Os nn ren CR ee eco ee oi"
+},
+"b783ddafbfc7d079": {
+"id": "b783ddafbfc7d079",
+"move": [
+"12\"",
+"12\"",
+"12\"",
+"12\"",
+"12\"",
+"12\""
+],
+"health": [
+"6",
+"6",
+"6",
+"6",
+"6",
+"6"
+],
+"save": [
+"4+",
+"4+",
+"4+",
+"4+",
+"4+",
+"4+"
+],
+"control": [
+"2",
+"2",
+"2",
+"2",
+"2",
+"2"
+],
+"title": "ARCH-REVENANT",
+"table": "oc MELEE WEAPONS Attacks Hit Wound Rend Damage Ability\nArch-Revenant’s Glaive 5 3+ A+ 1 Pp -\n\\",
+"kw": "BONY et GE oe PG x\nKEYWORDS HERO, INFANTRY, FLY ia\ns —— ae << : : es : i = >> ao ~ — — Sn . 3 _ wr <i"
+},
+"bd6f2b8c83300bf4": {
+"id": "bd6f2b8c83300bf4",
+"move": [
+"5\"",
+"5\"",
+"5\"",
+"5\"",
+"5\"",
+"5\""
+],
+"health": [
+"2",
+"2",
+"2",
+"2",
+"2",
+"2"
+],
+"save": [
+"5+",
+"5+",
+"5+",
+"5+",
+"5+",
+"5+"
+],
+"control": [
+"I",
+"I",
+"I",
+"I",
+"I",
+"I"
+],
+"title": "MAN-SKEWER BOLTBOYZ",
+"table": "Man-skewer Crossbow 18\" 2 A+ 3+ 1 2 Crit (Auto-wound)\nTlacaocedv Riladoa a | At Q4 _ a | Crit (Martal)",
+"kw": ">, . - i . £ F yy. 2 oe g\ni _ ' P ‘ Pit.\n\n. ae air . 2 ie oo  / 4 . L? > ra? si\n<a f eb Sg i a hese Bo > fat ai?\n\ni - =). i. z ee ee | ee ee) 4."
+},
+"bf12fccbac6ff5b2": {
+"id": "bf12fccbac6ff5b2",
+"move": [
+"6\"",
+"6\"",
+"6\"",
+"6\"",
+"6\"",
+"6\""
+],
+"health": [
+"7",
+"7",
+"7",
+"7",
+"a",
+"a"
+],
+"save": [
+"IT",
+"IT",
+"IT",
+"IT",
+"IT",
+"IT"
+],
+"control": [
+"—_",
+"—_",
+"—_",
+"—_",
+"=",
+"="
+],
+"title": "GUTSEERS |",
+"table": "<< MELEE WEAPONS Attacks Hit Wound Rend Damage Ability ,\nGutseers’ Tools 3 4+ a 2 3 - }\nnost <+ Once Per Turn (Army), ‘\nve | a Pe & eee» ) eee — ‘",
+"kw": "4 a e968 5 ee 8 BE ga 6 RO ER RM Ow ey ee eK Ss ee SK gS eg em ge ee ON OSA i hes i,\nA. s en,\n. i o~"
+},
+"c25b9ff081dbb4dc": {
+"id": "c25b9ff081dbb4dc",
+"move": [
+"6\"",
+"6\"",
+"6\"",
+"6\"",
+"6\"",
+"6\""
+],
+"health": [
+"1",
+"1",
+"1",
+"1",
+"1",
+"1"
+],
+"save": [
+"5+",
+"5+",
+"5+",
+"5+",
+"5+",
+"5+"
+],
+"control": [
+"I",
+"I",
+"I",
+"I",
+"I",
+"I"
+],
+"title": "VANARI AURALAN SENTINELS W",
+"table": "Auralan Bow 18\" 2 3+ 4+ 1 1 Crit (Auto-wound)\nVanari Dacacer a | Qs At oh 1 my",
+"kw": ";\n\noa ‘\n\n| KEYWORDS | INFANTRY, REINFORCEMENTS ‘\nras Ee egy is teal ga aaa gaa el i i el eee a a a  mapee — — | a Se ee ee — eESE—~ din KS hen J ais te Ls ."
+},
+"cadd094cd69ae777": {
+"id": "cadd094cd69ae777",
+"move": [
+"7\"",
+"7\"",
+"7\"",
+"7\"",
+"7\"",
+"7\""
+],
+"health": [
+"l",
+"l",
+"l",
+"l",
+"l",
+"l"
+],
+"save": [
+"5+",
+"5+",
+"5+",
+"5+",
+"5+",
+"5+"
+],
+"control": [
+"I",
+"I",
+"I",
+"I",
+"1",
+"1"
+],
+"title": "TERATIC COHORT Vv",
+"table": "ye MELEE WEAPONS Attacks Hit Wound Rend Damage Ability\nCohort Weapons 2 3+ A+ 1 1 -\nfs",
+"kw": "KEYWORDS BEAST, WARD (6+), REINFORCEMENTS .\nSUA == 73 == is\nEOL) eee vr ree) Ap cree Spe GSR TIS) POE a"
+},
+"d74e828e853aacc4": {
+"id": "d74e828e853aacc4",
+"move": [
+"4\"",
+"4\"",
+"4\"",
+"4\"",
+"4\"",
+"4\""
+],
+"health": [
+"J",
+"J",
+"J",
+"J",
+"JD",
+"JD"
+],
+"save": [
+"I+",
+"I+",
+"I+",
+"I+",
+"I+",
+"I+"
+],
+"control": [
+"had",
+"had",
+"ha",
+"ha",
+"had",
+"had"
+],
+"title": "AURIC RUNESMITER",
+"table": "' v4 MELEE WEAPONS Attacks Hit Wound Rend Damage Ability }\nLatch-axe 4 3+ 3+ 1 2 :\nrs @ Your Hero Phase",
+"kw": "| KEYWORDS | HERO, PRIEST, INFANTRY, WARD (6+)\n- me ‘ t ' ‘ ' Reon ta Ce ee ‘ Ce) did bl pl et oe bd oe ‘ ’ ' a hdea bic ib i FP i) ' tare eet bet Be | ‘ > a Pen} ’ Pa Ped Pe) tot @ + @ ‘ evans . t telat SOE ASS"
+},
+"dd050d4735525f7e": {
+"id": "dd050d4735525f7e",
+"move": [
+"4\"",
+"4\"",
+"4A\"",
+"4A\"",
+"4\"",
+"4\""
+],
+"health": [
+"8",
+"8",
+"$",
+"$",
+"8",
+"8"
+],
+"save": [
+"3+",
+"3+",
+"3+",
+"3+",
+"3+",
+"3+"
+],
+"control": [
+"2",
+"2",
+"2",
+"2",
+"2",
+"2"
+],
+"title": "MEGABOSS",
+"table": "pie MELEE WEAPONS Attacks Hit Wound Rend Damage Ability\nBoss-choppa 8 A+ 2+ 1 2 -",
+"kw": "i:\n| KEYWORDS HERO, INFANTRY\nx x x x 5 4 =z zx zx x x x zx << a x A 5 x a x x xs x sz ss x,-. x x zk ps a zx a & x x x x x > x a * x - a x a x x x e mm | > ae | ="
+},
+"e0378160ef60dbe9": {
+"id": "e0378160ef60dbe9",
+"move": [
+"A\"",
+"A\"",
+"4\"",
+"4\"",
+"4\"",
+"4\""
+],
+"health": [
+"J)",
+"J)",
+"J",
+"J",
+"J",
+"J"
+],
+"save": [
+"IT",
+"IT",
+"IT",
+"IT",
+"IT",
+"IT"
+],
+"control": [
+"—_",
+"—_",
+"—",
+"—",
+"—",
+"—"
+],
+"title": "HJULDA DRAKKBLUD",
+"table": "me &« MELEE WEAPONS Attacks Hit Wound Rend Damage Ability\nAzangrom 6 3+ 3+ 2 2 Crit (Mortal)\nof * Your Hero Phase  Brasal = Ka\nthe RROWRE ATER. W11/]J, Bes |",
+"kw": "merely\nSS) CEL DD OD ELD OE ED Ga x Cn a a SE CI a A Me"
+},
+"ea8bdb2204e6b3fa": {
+"id": "ea8bdb2204e6b3fa",
+"move": [
+"12\"",
+"12\"",
+"12\"",
+"12\"",
+"12\"",
+"12\""
+],
+"health": [
+";",
+";",
+"8",
+"8",
+"8",
+"8"
+],
+"save": [
+"3+",
+"3+",
+"3+",
+"3+",
+"3+",
+"3+"
+],
+"control": [
+"2",
+"2",
+"2",
+"2",
+"2",
+"2"
+],
+"title": "en aay,",
+"table": "7A RANGED WEAPONS Range Attacks Hit Wound Rend Damage Ability\nAethercannon 18\" 1 3+ 3+ Zz 3 -\nDirigible Suit Weapon Battery A 6 3+ 3+ 1 1 -",
+"kw": "| KEYWo! : Ds | HERO, INFANTRY, FLY F\n\\ . ee a areas ee = » ——_=${)\\_———— (‘er ~~ a -_ ai «Ck le \"Oo"
+},
+"f3327db513516190": {
+"id": "f3327db513516190",
+"move": [
+"5\"",
+"5\"",
+"5\"",
+"5\"",
+"5\"",
+"5\""
+],
+"health": [
+"2",
+"2",
+"2",
+"2",
+"2",
+"2"
+],
+"save": [
+"4+",
+"4+",
+"4+",
+"4+",
+"4+",
+"4+"
+],
+"control": [
+"I",
+"I",
+"1",
+"1",
+"1",
+"1"
+],
+"title": "SAURUS WARRIORS",
+"table": "Se MELEE WEAPONS Attacks Hit Wound Rend Damage Ability\nCelestite Club 2 3+ 3+ 1 1 -",
+"kw": "Oe a oe eM Oe eck ky GR RM OR SE eee 8 i ee ere Ste ee ee fee r Se Re es i ees\nce es Be ed ere ie a ec. her ie | Pes es ee Eee ee ge ea a ee for tO ee ee Bt oe ges ee a\neee Roo ean pr Seaie wane ee SPS foe A an ed ke Rea ie mes Ue ey sei Gee hake ‘se gely atte ae a ‘J acon nee pietgnet a : ee he re\nPAT egos 6 NEM OSS Re Sa gee i De Ae ee eee 2 SE a EY ON eg Oe a MR kat Ne mds re ee\nA coy ee eg Shee Miers Ta OP steel fede cer poate bs 2? MOAN ger RTs TRE ER i aaa ioe a he nay One a i Tae\npope ake ie Ig at ok =~ Meer Meena) tee Cr eee dS hy oe me a ee ee or) Meee Soa yh a ie\nst Ss 3 ay te ise : pe ks ec een ae Dee, Ae ae whet, tg se see TAT hk EY ¥eoR = st ef vail\nee! Oa a eet Sy ee den et ok eS oe ee ce eee ee ee) Pe Clee yee eck ee a es PP ee\nsf ee ot ned Rete, ee Oe ee ee wa) ep ee en. a a ee ee eee te eas eee ae es ra ae :\n(ke ee er CA ee ad uate | See iF ly Pon ee ee cee an we cee eg Ae Ty gous ee eer Ge Vo fe .\nsh a Peeercemoss: Sree TS Ren pi on oe ye A ae aes OR ee %} Pyaar ee 4\nOW Pee or Mie RS Bee gan aie ea aaa cetera ok A GAs: ot a lt ee oT IVA oe he ee, re\nOW ee ot Se ir a ee ee Gr ee ee Sc) ee Cr eC Se ree | ak eves of eee cea es a"
+},
+"f3922759ebe17463": {
+"id": "f3922759ebe17463",
+"move": [
+"12\"",
+"12\"",
+"12\"",
+"12\"",
+"12\"",
+"12\""
+],
+"health": [
+"4",
+"4",
+"4",
+"4",
+"4",
+"4"
+],
+"save": [
+"5+",
+"5+",
+"5+",
+"5+",
+"5+",
+"5+"
+],
+"control": [
+"I",
+"I",
+"I",
+"I",
+"I",
+"I"
+],
+"title": "SLICKBLADE SEEKERS Vv",
+"table": "OK MELEE WEAPONS Attacks Hit Wound Rend Damage Ability\nSlickblade Glaive 3 3+ A+ 1 1 Charge (+1 Damage)\nExalted Steed’s Poisoned Tongue 3 3+ A+ - 1 Companion\n, A",
+"kw": "wel <=? dil |\nLA — ate... sae |\nKEYWORDS CAVALRY, REINFORCEMENTS :"
+},
+"f633b06f7b46edcb": {
+"id": "f633b06f7b46edcb",
+"move": [
+"10\"",
+"10\"",
+"10\"",
+"10\"",
+"10\"",
+"10\""
+],
+"health": [
+"10",
+"10",
+"10",
+"10",
+"10",
+"10"
+],
+"save": [
+"3+",
+"3+",
+"3+",
+"3+",
+"3+",
+"3+"
+],
+"control": [
+"2",
+"2",
+"2",
+"2",
+"2",
+"2"
+],
+"title": "STORMSTRIKE CHARIOT",
+"table": "Great Stormbow 18\" 2 3+ 3+ 1 1 -\n(QTR A lon A ea 2 Q5 Q5 1 1 4",
+"kw": "Se a ts a ae = —— i 2\n| KEYWORDS WAR MACHINE |\ni me tf] a AOOOOLLmmitf_,__ccmcm—y—y¥#_,;"
+},
+"f79b5ec8592101ec": {
+"id": "f79b5ec8592101ec",
+"move": [
+"5\"",
+"5\"",
+"5\"",
+"5\"",
+"5\"",
+"5\""
+],
+"health": [
+"5",
+"5",
+"5",
+"5",
+"5",
+"5"
+],
+"save": [
+"5+",
+"5+",
+"5+",
+"5+",
+"5+",
+"5+"
+],
+"control": [
+"2",
+"2",
+"2",
+"2",
+"2",
+"2"
+],
+"title": "ALCHEMITE WARFORGER",
+"table": "4 MELEE WEAPONS Attacks Hit Wound Rend Damage Ability\nTongstaff 3 4+ 4+ 1 D3 -",
+"kw": "| KEYWORDS | HERO, WIZARD, INFANTRY"
+},
+"f9e55889ff116feb": {
+"id": "f9e55889ff116feb",
+"move": [
+"6\"",
+"6\"",
+"6\"",
+"6\"",
+"6\"",
+"6\""
+],
+"health": [
+"I",
+"I",
+"I",
+"I",
+"I",
+"I"
+],
+"save": [
+"5+",
+"5+",
+"5+",
+"5+",
+"5+",
+"5+"
+],
+"control": [
+"I",
+"I",
+"I",
+"I",
+"I",
+"I"
+],
+"title": "CLANRATS Vv",
+"table": "nd MELEE WEAPONS Attacks Hit Wound Rend Damage Ability |\nRusty Blade 2 A+ 5+ - 1 -\nS% End of Anv Turn",
+"kw": "{\nKEYWORDS INFANTRY, REINFORCEMENTS"
+},
+"08a386728f8cabdc": {
+"id": "08a386728f8cabdc",
+"move": [
+"12\"",
+"12\"",
+"12\"",
+"12\"",
+"12\"",
+"12\""
+],
+"health": [
+"4",
+"4",
+"4",
+"4",
+"4",
+"4"
+],
+"save": [
+"4+",
+"4+",
+"4+",
+"4+",
+"4+",
+"4+"
+],
+"control": [
+"l",
+"l",
+"l",
+"l",
+"l",
+"l"
+],
+"title": "MORBHEG KNIGHTS",
+"table": "4 MELEE WEAPONS Attacks Hit Wound Rend Damage Ability\nGrisly Lance 2 3+ 4+ 1 1 Charge (+1 Damage)\nNightshrieker’s Claws and Teeth 3 A+ 3+ 1 2 Companion",
+"kw": "| KEYWORDS | CAVALRY, FLY, WARD (6+)"
+},
+"175b3e0056a67072": {
+"id": "175b3e0056a67072",
+"move": [
+"5\"",
+"5\"",
+"5\"",
+"5\"",
+"5\"",
+"5\""
+],
+"health": [
+"5",
+"5",
+"5",
+"5",
+"5",
+"5"
+],
+"save": [
+"4+",
+"4+",
+"4+",
+"4+",
+"4+",
+"4+"
+],
+"control": [
+"2",
+"2",
+"2",
+"2",
+"2",
+"2"
+],
+"title": "KURNOTH HUNTERS",
+"table": "Kurnoth Greatbow 18\" pe 3+ 3+ 1 2 -\nVictnuec Clawe 2 Qa pie § 1 ii",
+"kw": "oe = : F ; hyd _ ae ae eS gf xsl = a gio ety att =\nKEYWORDS INFANTRY af\n= —_ fen a “ “= \" = - a + a _ —. f Mey a —— 7 r r -1 = — a “ea -_) = ~~ oP TT. al a 7."
+},
+"19d0b99465ed39fc": {
+"id": "19d0b99465ed39fc",
+"move": [
+"18\"",
+"18\"",
+"18\"",
+"18\"",
+"18\"",
+"18\""
+],
+"health": [
+"$",
+"$",
+"8",
+"8",
+"8",
+"8"
+],
+"save": [
+"4+",
+"4+",
+"4+",
+"4+",
+"4+",
+"4+"
+],
+"control": [
+"5",
+"5",
+"5",
+"5",
+"5",
+"5"
+],
+"title": "HURAKAN SPIRIT OF THE WIND",
+"table": "vr RANGED WEAPONS Range Attacks Hit Wound Rend Damage Ability\nBow of the Wind’s Vengeance 155 4 2+ 3+ 2 2 -\n\n&« MELEE WEAPONS Attacks Hit Wound Rend Damage Ability\n(Qe OE) een a a (& fo a AL e 1 a",
+"kw": "| KEYWORDS | KEYWORDS MONSTER, FLy, WARD (5+)\na [i LA at Uk e Oo iM o 6 Lay ( e Li c fe Li La) c ay tC 1"
+},
+"280ddf2f06af3716": {
+"id": "280ddf2f06af3716",
+"move": [
+"4\"",
+"4\"",
+"4\"",
+"4\"",
+"4\"",
+"4\""
+],
+"health": [
+"6",
+"6",
+"6",
+"6",
+"6",
+"6"
+],
+"save": [
+"3+",
+"3+",
+"3+",
+"3+",
+"3+",
+"3+"
+],
+"control": [
+"2",
+"2",
+"2",
+"2",
+"2",
+"2"
+],
+"title": "ARKANAUT ADMIRAL",
+"table": "Masterwork Volley Pistol 10\" 3 3+ 3+ 1 2 Shoot in Combat\nCkalfhammor 2 Qa 4 1 2 i",
+"kw": "| KEYWORDS | HERO, INFANTRY"
+},
+"2ad8a9f7d20f0473": {
+"id": "2ad8a9f7d20f0473",
+"move": [
+"5\"",
+"5\"",
+"5\"",
+"5\"",
+"5\"",
+"5\""
+],
+"health": [
+"2",
+"2",
+"2",
+"2",
+"2",
+"2"
+],
+"save": [
+"3+",
+"3+",
+"3+",
+"3+",
+"3+",
+"3+"
+],
+"control": [
+"I",
+"I",
+"I",
+"I",
+"I",
+"I"
+],
+"title": "CHAOS WARRIORS",
+"table": "4 MELEE WEAPONS Attacks Hit Wound Rend Damage Ability\nRune-etched Halberd 2 3+ 3+ 1 1 E",
+"kw": "| KEYWoRDS | INFANTRY"
+},
+"2e2b9127da4a5a46": {
+"id": "2e2b9127da4a5a46",
+"move": [
+"5\"",
+"5\"",
+"5\"",
+"5\"",
+"5\"",
+"5\""
+],
+"health": [
+"5",
+"5",
+"5",
+"5",
+"5",
+"5"
+],
+"save": [
+"4+",
+"4+",
+"4+",
+"4+",
+"4+",
+"4+"
+],
+"control": [
+"2",
+"2",
+"2",
+"2",
+"2",
+"2"
+],
+"title": "MORTISAN SOULREAPER",
+"table": "&« MELEE WEAPONS Attacks Hit Wound Rend Damage Ability\nSoulreaper Scythe 3 A+ 3+ 23 2 -",
+"kw": "| KEYWORDS HERO, WIZARD, INFANTRY, WARD (6+)"
+},
+"2fe28b3fcc9a30d7": {
+"id": "2fe28b3fcc9a30d7",
+"move": [
+"4\"",
+"4\"",
+"4\"",
+"4\"",
+"4\"",
+"4\""
+],
+"health": [
+"3",
+"3",
+"3",
+"3",
+"3",
+"3"
+],
+"save": [
+"S+",
+"S+",
+"5+",
+"5+",
+"5+",
+"5+"
+],
+"control": [
+"I",
+"I",
+"l",
+"l",
+"I",
+"I"
+],
+"title": "BRUTE RAGERZ Vv",
+"table": "yi MELEE WEAPONS Attacks Hit Wound Rend Damage Ability\nRager Weapons 3 At+ 2+ 1 2 -",
+"kw": "| KEYworDs | INFANTRY, BRUTE, REINFORCEMENTS"
+},
+"32e898511e38163d": {
+"id": "32e898511e38163d",
+"move": [
+"12\"",
+"12\"",
+"12\"",
+"12\"",
+"12\"",
+"12\""
+],
+"health": [
+"5",
+"5",
+"5",
+"5",
+"5",
+"5"
+],
+"save": [
+"4+",
+"4+",
+"4+",
+"4+",
+"4+",
+"4+"
+],
+"control": [
+"2",
+"2",
+"2",
+"2",
+"2",
+"2"
+],
+"title": "SPITERIDER LANCERS",
+"table": "¢ MELEE WEAPONS Attacks Hit Wound Rend Damage Ability\nSpiterider Lance 3 3+ 4+ 1 1 Charge (+1 Damage)\nDragonspite’s Mandibles 3 A+ 3+ 1 Pe Companion",
+"kw": "KEYWORDS CAVALRY, FLY a\n— Ss — , ! Se — SSS .¢ ts . ae a ta Es mG"
+},
+"351048a96271f773": {
+"id": "351048a96271f773",
+"move": [
+"10\"",
+"10\"",
+"10\"",
+"10\"",
+"10\"",
+"10\""
+],
+"health": [
+"4",
+"4",
+"4",
+"4",
+"4",
+"4"
+],
+"save": [
+"3+",
+"3+",
+"3+",
+"3+",
+"3+",
+"3+"
+],
+"control": [
+"I",
+"I",
+"I",
+"I",
+"I",
+"I"
+],
+"title": "CHAOS KNIGHTS",
+"table": "4 MELEE WEAPONS Attacks Hit Wound Rend Damage Ability\nCursed Lance 3 3+ 3+ 1 1 Charge (+1 Damage)\nChaos Steed’s Trampling Hooves 2 5+ 3+ - 1 Companion",
+"kw": "| KEYWoRDS | CAVALRY }"
+},
+"367a2dcfda2792b3": {
+"id": "367a2dcfda2792b3",
+"move": [
+"4\"",
+"4\"",
+"4\"",
+"4\"",
+"4\"",
+"4\""
+],
+"health": [
+"2",
+"2",
+"2",
+"2",
+"2",
+"2"
+],
+"save": [
+"6+",
+"6+",
+"6+",
+"6+",
+"6+",
+"6+"
+],
+"control": [
+"I",
+"I",
+"I",
+"I",
+"I",
+"I"
+],
+"title": "VULKITE BERZERKERS",
+"table": "» 4 MELEE WEAPONS Attacks Hit Wound Rend Damage Ability\nFyresteel Handaxes 2 A+ 3+ 1 1 ripe",
+"kw": "| KEYWORDS INFANTRY, WARD (6+)"
+},
+"3be97f726f8c9b28": {
+"id": "3be97f726f8c9b28",
+"move": [
+"12\"",
+"12\"",
+"12\"",
+"12\"",
+"12\"",
+"12\""
+],
+"health": [
+"7",
+"7",
+"7",
+"7",
+"7",
+"7"
+],
+"save": [
+"5+",
+"5+",
+"5+",
+"5+",
+"5+",
+"5+"
+],
+"control": [
+"2",
+"2",
+"2",
+"2",
+"2",
+"2"
+],
+"title": "ABHORRANT GOREWARDEN",
+"table": "| 4 MELEE WEAPONS Attacks Hit Wound Rend Damage Ability\n| Gory Talons and Fangs 5 3+ 3+ 1 j -\n\n|\n\n| Le",
+"kw": "! bal ‘al IS ind be\n| KEYWORDS HERO, WIZARD, INFANTRY, FLY, WARD (6+)"
+},
+"3d1a86a45532e20e": {
+"id": "3d1a86a45532e20e",
+"move": [
+"5\"",
+"5\"",
+"5\"",
+"5\"",
+"5\"",
+"5\""
+],
+"health": [
+"l",
+"l",
+"l",
+"l",
+"l",
+"l"
+],
+"save": [
+"5+",
+"5+",
+"3+",
+"3+",
+"5+",
+"5+"
+],
+"control": [
+"I",
+"I",
+"I",
+"I",
+"1",
+"1"
+],
+"title": "WILDERCORPS HUNTERS",
+"table": "Hunting Crossbow 15\" 2 A+ A+ 1 1 -\nHuntino Weannnc 9) A A+t et 1 =",
+"kw": "VV ELUETCOPDS YVUTUCEL |\n| KEYWORDS INFANTRY\nx = 4 a = = Bad ~*~ ™~ = ree | ee ee eS ee ee ee ee ee ee x - -4 a ae = om moO oe"
+},
+"404b4bdde21c2e37": {
+"id": "404b4bdde21c2e37",
+"move": [
+"5\"",
+"5\"",
+"5\"",
+"5\"",
+"5\"",
+"5\""
+],
+"health": [
+"3",
+"3",
+"3",
+"3",
+"3",
+"3"
+],
+"save": [
+"4+",
+"4+",
+"4+",
+"4+",
+"4+",
+"4+"
+],
+"control": [
+"I",
+"I",
+"I",
+"I",
+"1",
+"1"
+],
+"title": "SUNBLOOD PACK",
+"table": "4 MELEE WEAPONS Attacks Hit Wound Rend Damage Ability |\nCelestite Weapons 3 3+ 3+ 1 2 -\nThe models in this unit are 1 Sunblood and 2 Saurus Bodyguard. Each model is armed with Celestite Weapons.",
+"kw": "; Sa\nigo y ie 3 ae ‘ VE. E se _—_— ‘ i\n| KEYWORDS | HERO, INFANTRY, SAURUS ui"
+},
+"451a2d0b7a3e99dd": {
+"id": "451a2d0b7a3e99dd",
+"move": [
+"7\"",
+"7\"",
+"7\"",
+"7\"",
+"7\"",
+"7\""
+],
+"health": [
+"1",
+"1",
+"l",
+"l",
+"l",
+"l"
+],
+"save": [
+"5+",
+"5+",
+"5+",
+"5+",
+"5+",
+"5+"
+],
+"control": [
+"I",
+"I",
+"1",
+"1",
+"1",
+"1"
+],
+"title": "NAMARTI REAVERS Vv",
+"table": "vr RANGED WEAPONS Range Attacks Hit Wound Rend Damage Ability\nWhisperbow 12\" 2 3+ A+ 1 1 -\n\nSK MELEE WEAPONS Attacks Hit Wound Rend Damage Ability\n1 Og a emer san DY) [ex ZT 1 fo are AL .% 1 a",
+"kw": "| KEYWORDS INFANTRY, REINFORCEMENTS re\nYS Sr SE ee ee SESS ee ee a ee ee ae"
+},
+"45ce9ac79e25b967": {
+"id": "45ce9ac79e25b967",
+"move": [
+"4\"",
+"4\"",
+"A\"",
+"A\"",
+"4\"",
+"4\""
+],
+"health": [
+"2",
+"2",
+"2",
+"2",
+"2",
+"2"
+],
+"save": [
+"3+",
+"3+",
+"3+",
+"3+",
+"3+",
+"3+"
+],
+"control": [
+"I",
+"I",
+"I",
+"I",
+"1",
+"1"
+],
+"title": "ARDBOYZ",
+"table": "od MELEE WEAPONS Attacks Hit Wound Rend Damage Ability\nChoppa or Stikka 2 A+ 3+ 1 1 pee",
+"kw": "et '\n\n| KEYWORDS INFANTRY\ni\n\nBe a ee I Re Ry Re eR EE Be Ree De Rl BE BR Re ne Me BR MN Re Mi Bi eR eS ee Be BM MB Rie Bene Rie, :"
+},
+"54a2fff05502aa79": {
+"id": "54a2fff05502aa79",
+"move": [
+"10\"",
+"10\"",
+"10\"",
+"10\"",
+"10\"",
+"10\""
+],
+"health": [
+"14",
+"14",
+"14",
+"14",
+"14",
+"14"
+],
+"save": [
+"4+",
+"4+",
+"4+",
+"4+",
+"4+",
+"4+"
+],
+"control": [
+"5",
+"5",
+"5",
+"5",
+"5",
+"5"
+],
+"title": "“ogee eae ee",
+"table": "Sunbolt Gauntlet 12 D6 3+ 3+ 1 1 Shoot in Combat\nRali-<nlactito VA Awe ind ois ey 1 9 =",
+"kw": "HERO, MONSTER r\n: Ga E 1"
+},
+"5a50de8c8b586bac": {
+"id": "5a50de8c8b586bac",
+"move": [
+"Qg\"",
+"Qg\"",
+"Qg\"",
+"Qg\"",
+"Qg\"",
+"Qg\""
+],
+"health": [
+"O",
+"O",
+"O",
+"O",
+"O",
+"O"
+],
+"save": [
+"A+",
+"A+",
+"A+",
+"A+",
+"A+",
+"A+"
+],
+"control": [
+"2?",
+"2?",
+"2?",
+"2?",
+"2?",
+"2?"
+],
+"title": "IRONBLASTER",
+"table": "Ironblaster Cannon 18\" 2 A+ 2+ p D3+3 -\nClahhor 9 At 9) ns i 9 i",
+"kw": "Tal eee NES ee. <f)\nKEYWORDS War MACHINE |"
+},
+"5c375fdd49944367": {
+"id": "5c375fdd49944367",
+"move": [
+"6\"",
+"6\"",
+"6\"",
+"6\"",
+"6\"",
+"6\""
+],
+"health": [
+"l",
+"l",
+"l",
+"l",
+"l",
+"l"
+],
+"save": [
+"5+",
+"5+",
+"5+",
+"5+",
+"5+",
+"5+"
+],
+"control": [
+"I",
+"I",
+"I",
+"I",
+"1",
+"1"
+],
+"title": "CLAWS OF KARANAK Vv",
+"table": "*« MELEE WEAPONS Attacks Hit Wound Rend Damage Ability\nWeapons of the Hunt 3 A+ 3+ - 1 Crit (2 Hits)\nkf Any Combat Phase",
+"kw": "| KEYworDs | INFANTRY, REINFORCEMENTS"
+},
+"5daf1abb96517c60": {
+"id": "5daf1abb96517c60",
+"move": [
+"6\"",
+"6\"",
+"6\"",
+"6\"",
+"6\"",
+"6\""
+],
+"health": [
+"2",
+"2",
+"2",
+"2",
+"2",
+"2"
+],
+"save": [
+"4+",
+"4+",
+"4+",
+"4+",
+"4+",
+"4+"
+],
+"control": [
+"I",
+"I",
+"I",
+"I",
+"I",
+"I"
+],
+"title": "VANARI BLADELORDS",
+"table": "4 MELEE WEAPONS Attacks Hit Wound Rend Damage Ability\nSunmetal Greatblade: Perfect Strike 1 +———— See below —————— .\nCrit (Mortal),\nCunmotal Creathlade:- Elnrrwy af Rlawe S Qa AG 1 1 Anata ace",
+"kw": "bh\n|\nSe\nINFANTRY\nad. Se  t—™ p= a=. NS a  —— a ee a ee ae eee ae wee — ws —\" SO) eS ae ee ea a ae er ane"
+},
+"643d79f4e400c058": {
+"id": "643d79f4e400c058",
+"move": [
+"6\"",
+"6\"",
+"6\"",
+"6\"",
+"6\"",
+"6\""
+],
+"health": [
+"5",
+"5",
+"5",
+"5",
+"5",
+"5"
+],
+"save": [
+"5+",
+"5+",
+"5+",
+"5+",
+"5+",
+"5+"
+],
+"control": [
+"2",
+"2",
+"2",
+"2",
+"2",
+"2"
+],
+"title": "BRANCHW YCH",
+"table": "« MELEE WEAPONS Attacks Hit Wound Rend Damage Ability\nGreenwood Scythe and Bittergrub 3 3+ A+ 1 D3 -\nYour Hero Phase",
+"kw": "| KEYWorDS | HERO, WIZARD, INFANTRY ; :\nLe alr = = 2 am aay r,s 5 — = oo . a .. Sor ag a 5 — ——"
+},
+"673d165de18f4f29": {
+"id": "673d165de18f4f29",
+"move": [
+"14”",
+"14”",
+"14”",
+"14”",
+"14”",
+"14”"
+],
+"health": [
+"3S",
+"3S",
+"S",
+"S",
+"S",
+"S"
+],
+"save": [
+"It",
+"It",
+"I+",
+"I+",
+"ot",
+"ot"
+],
+"control": [
+"_",
+"_",
+"_",
+"_",
+"—_",
+"—_"
+],
+"title": "RIPPERDACTYL RIDERS Vv",
+"table": ">\n4 MELEE WEAPONS Attacks Hit Wound Rend Damage __ Ability Lae\n; Charge\nMoonstone Warspear 2 4+ 4+ - 1 (41 Damage)\nty Anti-CAVALRY P .\n. DE Parr) DN pee Pelt Bla phy) in 2 ae 2, 1 1 (val ay SIN )",
+"kw": "(eed NV TAV SARIN By) 2 Edy EXREEINED URW EIVEEINAGD\n. P wat ee = - ‘ — 7\nFEET Haat ss pt SOR em gure xf flo Ce a ee ee ee ee en ee eee ee ee ee"
+},
+"719a9acd0d14a17b": {
+"id": "719a9acd0d14a17b",
+"move": [
+"6\"",
+"6\"",
+"6\"",
+"6\"",
+"6\"",
+"6\""
+],
+"health": [
+"6",
+"6",
+"6",
+"6",
+"6",
+"6"
+],
+"save": [
+"4+",
+"4+",
+"4+",
+"4+",
+"4+",
+"4+"
+],
+"control": [
+"2",
+"2",
+"2",
+"2",
+"2",
+"2"
+],
+"title": "STORMFIENDS",
+"table": "rr RANGED WEAPONS Range Attacks Hit Wound Rend Damage Ability\nRatling Cannons 15\" 3D6 A+ 3+ 1 1 -\nWindlaunchers 15\" 3 4+ 3+ 2 D3 -",
+"kw": "Le) eS | oN eves\n2A! eae. — Scien ee Er erent Mr\nKEYWORDS INFANTRY\nSI ee: —_ = ww = = a > CT = a v9 — — if is"
+},
+"7c4d7453de784427": {
+"id": "7c4d7453de784427",
+"move": [
+"4\"",
+"4\"",
+"4\"",
+"4\"",
+"A\"",
+"A\""
+],
+"health": [
+"2",
+"2",
+"2",
+"2",
+"2",
+"2"
+],
+"save": [
+"3+",
+"3+",
+"3+",
+"3+",
+"3+",
+"3+"
+],
+"control": [
+"I",
+"I",
+"1",
+"1",
+"I",
+"I"
+],
+"title": "GRUNDSTOK THUNDERERS VW",
+"table": "Pa RANGED WEAPONS Range Attacks Hit Wound Rend Damage Ability\nAethershot Rifle 18\" 2 3+ 4+ 1 1 -\nActheric Danica aaa 10” 5 3+ 4+ - 1 Shoot in Combat\nDecksweepner",
+"kw": "| KEYWORDS | INFANTRY, REINFORCEMENTS if\n5 ye . a = (ee fe ee fn ier dey no - [i =\" E es"
+},
+"7de4482b0bcfa45b": {
+"id": "7de4482b0bcfa45b",
+"move": [
+"$s\"",
+"$s\"",
+"s\"\"",
+"s\"\"",
+"$\"\"",
+"$\"\""
+],
+"health": [
+"da",
+"da",
+"La",
+"La",
+"La",
+"La"
+],
+"save": [
+"JIT",
+"JIT",
+"JIT",
+"JIT",
+"JIT",
+"JIT"
+],
+"control": [
+"NT R",
+"NTR",
+"NT R",
+"NTR",
+"NT R",
+"NTR"
+],
+"title": "",
+"table": "Hurlin’ Rocks 12 3 A+ 2+ 1 D3 -\nie Massive Club and Rocks 4 A+ 2+ 1 2 a",
+"kw": ""
+},
+"80be3ecdcb6e478e": {
+"id": "80be3ecdcb6e478e",
+"move": [
+"10\"",
+"10\"",
+"10\"",
+"10\"",
+"10\"",
+"10\""
+],
+"health": [
+"3",
+"3",
+"3",
+"3",
+"3",
+"3"
+],
+"save": [
+"4+",
+"4+",
+"4+",
+"4+",
+"4+",
+"4+"
+],
+"control": [
+"l",
+"l",
+"l",
+"l",
+"l",
+"l"
+],
+"title": "KAVALOS DEATHRIDERS",
+"table": "&« MELEE WEAPONS Attacks Hit Wound Rend Damage Ability\nNadirite Spear 3 3+ 4+ 1 1 Charge (+1 Damage)\nKavalos Steed’s Hooves and Teeth Z 5+ 3+ - 1 Companion",
+"kw": "| KEYWORDS CAVALRY, WARD (6+)"
+},
+"8bce8dc4c222cd2a": {
+"id": "8bce8dc4c222cd2a",
+"move": [
+"4\"",
+"4\"",
+"4\"",
+"4\"",
+"4\"",
+"4\""
+],
+"health": [
+"l",
+"l",
+"l",
+"l",
+"l",
+"l"
+],
+"save": [
+"5+",
+"5+",
+"5+",
+"5+",
+"5+",
+"5+"
+],
+"control": [
+"l",
+"l",
+"l",
+"l",
+"l",
+"l"
+],
+"title": "DEATHRATTLE SKELETONS",
+"table": "S< MELEE WEAPONS Attacks Hit Wound Rend Damage Ability\nAncient Weapon 2 4+ 4+ - 1 -",
+"kw": "| KEYWORDS | INFANTRY, WARD (6+)\nLT"
+},
+"8e5e7ec0be33050a": {
+"id": "8e5e7ec0be33050a",
+"move": [
+"5\"",
+"5\"",
+"5\"",
+"5\"",
+"5\"",
+"5\""
+],
+"health": [
+"0",
+"0",
+"O",
+"O",
+"8",
+"8"
+],
+"save": [
+"4-F",
+"4-F",
+"4+",
+"4+",
+"4+",
+"4+"
+],
+"control": [
+"a",
+"a",
+"a",
+"a",
+"a",
+"a"
+],
+"title": "SKINK STARSEER",
+"table": "5 MELEE WEAPONS Attacks Hit Wound Rend Damage Ability\nAstromancer’s Staff 3 4+ 4+ 1 D3 =\na\na\n_  % your Hero Phase \\. Aas. 7",
+"kw": "(eed SSEINM) FREAD L, SANE CAINE INES, PEE\nine fSccadh at lw aittiy a 3 Fi a a a r — = hath ithe a = a"
+},
+"a1696839f389ba4c": {
+"id": "a1696839f389ba4c",
+"move": [
+"12\"",
+"12\"",
+"12\"",
+"12\"",
+"12\"",
+"12\""
+],
+"health": [
+"3",
+"3",
+"3",
+"3",
+"3",
+"3"
+],
+"save": [
+"5+",
+"5+",
+"5+",
+"5+",
+"5+",
+"5+"
+],
+"control": [
+"I",
+"I",
+"I",
+"I",
+"1",
+"1"
+],
+"title": "DARKOATH FELLRIDERS Vv",
+"table": "« MELEE WEAPONS Attacks Hit Wound Rend Damage Ability\nFellrider Blades 2 A+ 3+ - 1 Charge (+1 Damage)\nWarsteed’s Hooves 2 5+ SIE - 1 Companion",
+"kw": "KEYWORDS CAVALRY, REINFORCEMENTS"
+},
+"a6793a7f3c0c38c0": {
+"id": "a6793a7f3c0c38c0",
+"move": [
+"6\"",
+"6\"",
+"6\"",
+"6\"",
+"6\"",
+"6\""
+],
+"health": [
+"8",
+"8",
+"8",
+"8",
+"8",
+"8"
+],
+"save": [
+"4+",
+"4+",
+"4+",
+"4+",
+"4+",
+"4+"
+],
+"control": [
+"5",
+"5",
+"5",
+"5",
+"5",
+"5"
+],
+"title": "TYRANT",
+"table": "Ogor Pistols 10\" 2 A+ 3+ 1 D3 Shoot in Combat\nThhiundermace 2 Awe 6) 4 2 a",
+"kw": "KEYWORDS HERO, INFANTRY"
+},
+"ab909d6f6c4e4717": {
+"id": "ab909d6f6c4e4717",
+"move": [
+"9\"",
+"9\"",
+"9\"",
+"9\"",
+"9\"",
+"9\""
+],
+"health": [
+"7",
+"7",
+"7",
+"7",
+"7",
+"7"
+],
+"save": [
+"4+",
+"4+",
+"4+",
+"4+",
+"4+",
+"4+"
+],
+"control": [
+"2",
+"2",
+"2",
+"2",
+"2",
+"2"
+],
+"title": "YON GNAW-BEAST",
+"table": "vr RANGED WEAPONS Range Attacks Hit Wound Rend Damage Ability\n, : . Crit (Auto-wound),\nRatling Pistol 10 D6 3+ 3+ 1 1 Shoot in Combat",
+"kw": "<a. AT’ a\nKEYWORDS HERO, CAVALRY, WARD (6+)"
+},
+"b7200f85d6e91673": {
+"id": "b7200f85d6e91673",
+"move": [
+"4\"",
+"4\"",
+"4\"",
+"4\"",
+"4”",
+"4”"
+],
+"health": [
+"Z",
+"Z",
+"Z",
+"Z",
+"Z",
+"Z"
+],
+"save": [
+"O+",
+"O+",
+"I+",
+"I+",
+"I+",
+"I+"
+],
+"control": [
+"i",
+"i",
+"i",
+"i",
+"i",
+"i"
+],
+"title": "VULKYN FLAMESEEKERS",
+"table": "ad MELEE WEAPONS Attacks Hit Wound Rend Damage Ability : ae\nVulkyn Weapons 3 3+ 3+ 1 1 - as\n\n4). Kyndledroth’s Fangs) 0) a 3+ 3+ ee Companicna ae\n\n] model in thicynitic ga Kyndlodrath The Kyndlodroath ic armed with Kyndlodroth’: Fonoc incetoad at Valkywn Weahoane Petts",
+"kw": "fe APY VWUR DD INFANTRY, VWARD (OT)"
+},
+"bbe14d2ab7781c1c": {
+"id": "bbe14d2ab7781c1c",
+"move": [
+"5\"",
+"5\"",
+"5\"",
+"5\"",
+"5\"",
+"5\""
+],
+"health": [
+"5",
+"5",
+"5",
+"5",
+"5",
+"5"
+],
+"save": [
+"5+",
+"5+",
+"5+",
+"5+",
+"5+",
+"5+"
+],
+"control": [
+"2",
+"2",
+"2",
+"2",
+"2",
+"2"
+],
+"title": "DARKOATH WARQUEEN",
+"table": "&« MELEE WEAPONS Attacks Hit Wound Rend Damage Ability\nRune-etched Axe 5 A+ 3+ 1 2 Crit (Mortal)",
+"kw": "| KEYworRDS | HERO, INFANTRY, WARD (5+)"
+},
+"bdcb495179ad9b66": {
+"id": "bdcb495179ad9b66",
+"move": [
+"5\"",
+"5\"",
+"5\"",
+"5\"",
+"5\"",
+"5\""
+],
+"health": [
+"I",
+"I",
+"I",
+"I",
+"I",
+"I"
+],
+"save": [
+"5+",
+"5+",
+"5+",
+"5+",
+"5+",
+"5+"
+],
+"control": [
+"I",
+"I",
+"I",
+"I",
+"1",
+"1"
+],
+"title": "DARKOATH SAVAGERS",
+"table": "OG MELEE WEAPONS Attacks Hit Wound Rend Damage Ability\nDarkoath Weapons 2 4+ 3+ - 1 Crit (Mortal)\n1 model in this unit is a Godspeaker.",
+"kw": "UOUSPCUKET\n| KEYWORDS | INFANTRY"
+},
+"c6632535d367c779": {
+"id": "c6632535d367c779",
+"move": [
+"14\"",
+"14\"",
+"14\"",
+"14\"",
+"14\"",
+"14\""
+],
+"health": [
+"3",
+"3",
+"3",
+"3",
+"3",
+"3"
+],
+"save": [
+"5+",
+"5+",
+"5+",
+"5+",
+"5+",
+"5+"
+],
+"control": [
+"I",
+"I",
+"I",
+"I",
+"I",
+"I"
+],
+"title": "DOOMFIRE WARLOCKS",
+"table": "Doomfire Crossbow 10\" 2 3+ 4+ - 1 -\nCrureceed Scimitar 4 Sale At 1 1 =",
+"kw": "| KEYWORDS | CAVALRY, WARD (6+)\nek Eig Peet a Qe REALE SS ee a CREEL Oe” Vee ORE oS oe a Aan eer ean kg RE pe eagle et a Se tO Cy Oe a Uae a” Sere tee sy ese. AS QA a le ey RS eg el"
+},
+"c9230ef2547d9a77": {
+"id": "c9230ef2547d9a77",
+"move": [
+"14\"",
+"14\"",
+"14\"",
+"14\"",
+"14\"",
+"14\""
+],
+"health": [
+"6",
+"6",
+"6",
+"6",
+"6",
+"6"
+],
+"save": [
+"5+",
+"5+",
+"5+",
+"5+",
+"5+",
+"5+"
+],
+"control": [
+"2",
+"2",
+"2",
+"2",
+"2",
+"2"
+],
+"title": "TZAANGOR SHAMAN",
+"table": "*« MELEE WEAPONS Attacks Hit Wound Rend Damage Ability\nStaff of Change and Ritual Dagger 3 4+ 3+ 1 D3 -\nDisc’s Teeth and Horns 2 A+ 3+ 1 D3 Companion",
+"kw": "ie” wt\nKEYWORDS HERO, WIZARD, CAVALRY, FLY ae"
+},
+"cc844092d9d9afe5": {
+"id": "cc844092d9d9afe5",
+"move": [
+"6\"",
+"6\"",
+"6\"",
+"6\"",
+"6\"",
+"6\""
+],
+"health": [
+"4",
+"4",
+"4",
+"4",
+"4",
+"4"
+],
+"save": [
+"5+",
+"5+",
+"5+",
+"5+",
+"5+",
+"5+"
+],
+"control": [
+"I",
+"I",
+"I",
+"I",
+"I",
+"I"
+],
+"title": "RAT OGORS",
+"table": "ar RANGED WEAPONS Range Attacks Hit Wound Rend Damage Ability\nWarpfire Gun 10\" 2D6 2+ A+ Z 1 Shoot in Combat\n& MELEE WEAPONS Attacks Hit Wound Rend Damage Ability",
+"kw": "ul Va, ' a t dats: | ie i hi\ni _ = “ie ‘a 7 i = — ‘ie\nke # a = 4. r | t rr oe i\nnil - : * Mere es 4 or hole n, \" =\n~. —) ‘eee’ ae ha = ee et, al a OE  ~  e"
+},
+"d59f93e7d8a507e3": {
+"id": "d59f93e7d8a507e3",
+"move": [
+"6\"",
+"6\"",
+"6\"",
+"6\"",
+"6\"",
+"6\""
+],
+"health": [
+"5",
+"5",
+"5",
+"5",
+"5",
+"5"
+],
+"save": [
+"3+",
+"3+",
+"3+",
+"3+",
+"3+",
+"3+"
+],
+"control": [
+"2",
+"2",
+"2",
+"2",
+"2",
+"2"
+],
+"title": "VAMPIRE LORD",
+"table": "&« MELEE WEAPONS Attacks Hit Wound Rend Damage Ability\nDynastic War-relic 5 3+ 3+ 1 2 -",
+"kw": "| KEYWoRDS | HERO, WIZARD, INFANTRY, VAMPIRE, WARD (6+)"
+},
+"d8ef56572171429b": {
+"id": "d8ef56572171429b",
+"move": [
+"5\"",
+"5\"",
+"5\"",
+"5\"",
+"5\"",
+"5\""
+],
+"health": [
+"14",
+"14",
+"14",
+"14",
+"14",
+"14"
+],
+"save": [
+"3+",
+"3+",
+"3+",
+"3+",
+"3+",
+"3+"
+],
+"control": [
+"5",
+"5",
+"5",
+"5",
+"5",
+"5"
+],
+"title": "TREELORD",
+"table": "Strangleroots 10\" 3 3+ 2+ 1 2 Shoot in Combat\nQureening Rlawe {rx At © ane a | 4 ha",
+"kw": "” ak a SS ta :\nKEYWORDS MONSTER P\n=~. -<T: = r = = 7 = r = =, ee, eS Se ee ee Fr -:"
+},
+"ef4ac0d1aa655597": {
+"id": "ef4ac0d1aa655597",
+"move": [
+"6\"",
+"6\"",
+"6\"",
+"6\"",
+"6\"",
+"6\""
+],
+"health": [
+"J)",
+"J)",
+"J",
+"J",
+"J",
+"J"
+],
+"save": [
+"IT",
+"IT",
+"IT",
+"IT",
+"IT",
+"IT"
+],
+"control": [
+"—_",
+"—_",
+"—",
+"—",
+"—",
+"—"
+],
+"title": "GHOLEMS OF GAZUL i",
+"table": "\\_ Gazulite Great Hanimer jy) 9) 73 4 | 8\nwae\nns BP @Passive a eae",
+"kw": ""
+},
+"f1755445bc3a40ab": {
+"id": "f1755445bc3a40ab",
+"move": [
+"10\"",
+"10\"",
+"10\"",
+"10\"",
+"10\"",
+"10\""
+],
+"health": [
+"14",
+"14",
+"14",
+"14",
+"14",
+"14"
+],
+"save": [
+"4+",
+"4+",
+"4+",
+"4+",
+"4+",
+"4+"
+],
+"control": [
+"J",
+"J",
+"J",
+"J",
+"e",
+"e"
+],
+"title": "AURIC RUNEFATHER",
+"table": "Roaring Fyrestream 10\" 4 3+ 3+ 1 D3 Companion\n|\nLatchkey Grandaxe 4 3+ 3+ 24 3 -",
+"kw": "fe pee LWURD TLERO, WLONSTER, VWARD (OT)\net atk ty ST) imi aa Ea a a ae ot bt Te dat, 2 7 ' Ee Fp hin a bia db iP a FAP iP iP ai Pa i ie a pers ae el ok ee ee e; eye tt tee 1 ew & CVA"
+},
+"f3a9f1a7584cfa15": {
+"id": "f3a9f1a7584cfa15",
+"move": [
+"6\"",
+"6\"",
+"6\"",
+"6\"",
+"6\"",
+"6\""
+],
+"health": [
+"5",
+"5",
+"5",
+"5",
+"5",
+"5"
+],
+"save": [
+"6+",
+"6+",
+"6+",
+"6+",
+"6+",
+"6+"
+],
+"control": [
+"2",
+"2",
+"2",
+"2",
+"2",
+"2"
+],
+"title": "GREY SEER",
+"table": "« MELEE WEAPONS Attacks Hit Wound Rend Damage Ability |\nWarpstone Staff 3 4+ 4+ 1 D3 -\nYour Hero Phase",
+"kw": "KEYWORDS HERO, WIZARD, INFANTRY"
+},
+"f55dabde84967e71": {
+"id": "f55dabde84967e71",
+"move": [
+"14\"",
+"14\"",
+"14\"",
+"14\"",
+"14\"",
+"14\""
+],
+"health": [
+"4",
+"4",
+"4",
+"4",
+"4",
+"4"
+],
+"save": [
+"4+",
+"4+",
+"4+",
+"4+",
+"4+",
+"4+"
+],
+"control": [
+"I",
+"I",
+"l",
+"l",
+"l",
+"l"
+],
+"title": "AKHELIAN ISHLAEN GUARD",
+"table": "*« MELEE WEAPONS Attacks Hit Wound Rend Damage Ability\nHelsabre 3 3+ 4+ 1 1 -\nFangmora’s Fangs and Lashing Tail 3 4+ on 1 D3 Companion",
+"kw": "| KEYWORDS CAVALRY, FLY .\n= Se ieee 2a EES x —— ain"
+},
+"fb079a000de09837": {
+"id": "fb079a000de09837",
+"move": [
+"12\"",
+"12\"",
+"12\"",
+"12\"",
+"12\"",
+"12\""
+],
+"health": [
+"8",
+"8",
+"8",
+"8",
+"8",
+"8"
+],
+"save": [
+"3+",
+"3+",
+"3+",
+"3+",
+"3+",
+"3+"
+],
+"control": [
+"2",
+"2",
+"2",
+"2",
+"2",
+"2"
+],
+"title": "",
+"table": "Thengavar ibe 1 3+ 2+ 2 4 Shoot in Combat\nRlado af tha Dich Dasepikc fre 2, Owns 4 2 rl",
+"kw": "| KEYWORDS | HERO, INFANTRY, FLy, WARD (6+) P\ny"
+},
+"ffcd35df8b839178": {
+"id": "ffcd35df8b839178",
+"move": [
+"5\"",
+"5\"",
+"5\"",
+"5\"",
+"5\"",
+"5\""
+],
+"health": [
+"I",
+"I",
+"I",
+"I",
+"I",
+"I"
+],
+"save": [
+"4+",
+"4+",
+"4+",
+"4+",
+"4+",
+"4+"
+],
+"control": [
+"I",
+"I",
+"I",
+"I",
+"I",
+"I"
+],
+"title": "FREEGUILD STEELHELMS Vv",
+"table": "4 MELEE WEAPONS Attacks Hit Wound Rend Damage Ability\nFreeguild Weapon 2, A+ A+ - 1 -\n(} Your Movement Phase",
+"kw": "| KEYWORDS INFANTRY, REINFORCEMENTS\n— om «¢ Be » 4 = . © > of >. @ ™: > « b ¢ , « . F > « =. -_ > « > @ » «¢ » 4 - 4 » @ > _ > > a. a « > ¢ > ae « > ¢ > «  @ . © rm 7 . J"
+},
+"012fba59c7f4dc41": {
+"id": "012fba59c7f4dc41",
+"move": [
+"6\"",
+"6\"",
+"6\"",
+"6\"",
+"6\"",
+"6\""
+],
+"health": [
+"l",
+"l",
+"l",
+"l",
+"l",
+"l"
+],
+"save": [
+"6+",
+"6+",
+"6+",
+"6+",
+"6+",
+"6+"
+],
+"control": [
+"l",
+"l",
+"l",
+"l",
+"l",
+"l"
+],
+"title": "CRYPTGUARD Vv",
+"table": "*« MELEE WEAPONS Attacks Hit Wound Rend Damage Ability\nCursed Weapon 3 4+ 4+ 1 1 -",
+"kw": "| KEYWORDS | INFANTRY, REINFORCEMENTS, WARD (5+)"
+},
+"0721a8daeba04504": {
+"id": "0721a8daeba04504",
+"move": [
+"5\"",
+"5\"",
+"5\"",
+"5\"",
+"5\"",
+"5\""
+],
+"health": [
+"1",
+"1",
+"1",
+"1",
+"1",
+"1"
+],
+"save": [
+"5+",
+"5+",
+"5+",
+"5+",
+"5+",
+"5+"
+],
+"control": [
+"I",
+"I",
+"I",
+"I",
+"I",
+"I"
+],
+"title": "KAIRIC ACOLYTES WV",
+"table": "Sorcerous Bolts 18\" 1 A+ 3+ - 1 :\nCurced Rlade co) A+ A+t a 1 A",
+"kw": "| KEYWORDS | INFANTRY, REINFORCEMENTS |"
+},
+"14e20a2deba48c49": {
+"id": "14e20a2deba48c49",
+"move": [
+"6\"",
+"6\"",
+"6\"",
+"6\"",
+"6\"",
+"6\""
+],
+"health": [
+"12",
+"12",
+"12",
+"12",
+"12",
+"12"
+],
+"save": [
+"4+",
+"4+",
+"4+",
+"4+",
+"4+",
+"4+"
+],
+"control": [
+"5",
+"5",
+"5",
+"5",
+"5",
+"5"
+],
+"title": "SLAUGHTER QUEEN",
+"table": "& MELEE WEAPONS Attacks Hit Wound Rend Damage Ability\nShrine Guardians’ Blades 9 3+ A+ 1 eee -\nr\\ AWN psd 4 f",
+"kw": "4 ~~ 4 NL, ee a\na ‘i ae ee an\n| KEYWORDS | HERO, PRIEST, WAR MACHINE, WARD (6+)\nante . poe et te te et et ee ee eee ee tie eet is — a a ae a ee ee ee ee 2 _ ss 2 _ ee ae, CE enero eeee = — = —2= — = — z= — = — = = = — = — 3"
+},
+"1a13cad1e71d094d": {
+"id": "1a13cad1e71d094d",
+"move": [
+"6\"",
+"6\"",
+"6\"",
+"6\"",
+"6\"",
+"6\""
+],
+"health": [
+"5",
+"5",
+"5",
+"5",
+"5",
+"5"
+],
+"save": [
+"5+",
+"5+",
+"5+",
+"5+",
+"5+",
+"5+"
+],
+"control": [
+"2",
+"2",
+"2",
+"2",
+"2",
+"2"
+],
+"title": "HAG QUEEN",
+"table": "Sc MELEE WEAPONS Attacks Hit Wound Rend Damage Ability\nBlade of Khaine 5 3+ 4+ 1 2 -",
+"kw": "| KEYWORDS | HERO, PRIEST, INFANTRY, WARD (6+)"
+},
+"2c492fff620db70f": {
+"id": "2c492fff620db70f",
+"move": [
+"7\"",
+"7\"",
+"7\"",
+"7\"",
+"7\"",
+"7\""
+],
+"health": [
+"8",
+"8",
+"$",
+"$",
+"8",
+"8"
+],
+"save": [
+"5+",
+"5+",
+"5+",
+"5+",
+"5+",
+"5+"
+],
+"control": [
+"I",
+"I",
+"I",
+"I",
+"1",
+"1"
+],
+"title": "BEAST OF NURGLE",
+"table": "| 4 MELEE WEAPONS Attacks Hit Wound Rend Damage Ability\n\n| Filthy Claws and Slobbering Maw 5 A+ 3+ 1 D3 Companion\n|\n\n|",
+"kw": "if iA Oh RES . ASS SES is as \\\\ a Wee ee A\n| | KEYWORDS BEAST, WARD (5+) xf"
+},
+"2e4d85e974f902d7": {
+"id": "2e4d85e974f902d7",
+"move": [
+"5\"",
+"5\"",
+"5\"",
+"5\"",
+"5\"",
+"5\""
+],
+"health": [
+"I",
+"I",
+"I",
+"I",
+"I",
+"I"
+],
+"save": [
+"O+",
+"O+",
+"O+",
+"O+",
+"O+",
+"O+"
+],
+"control": [
+"i",
+"i",
+"i",
+"i",
+"i",
+"i"
+],
+"title": "| ROTMIRE CREED be |",
+"table": "Contagion Blowpipes 12 2 4+ 3+ - 1 Crit (Auto-wound) © ;\nBilewood Weapons 2 A+ A+ - 1 - ' /",
+"kw": "q ARTS J BANE SAIN BEN DY VV LAR IN EF AM? ED) BR BEINN ES VERA EVE RIN EO “a\nJ\n——— —_ . = - - - a . —————————— | — a — os ° = —— ‘ 7 he, oe jie =~\n—eeEEEEEE——————————————— — Ee ————————————————\na teat\n;\nJ “a -"
+},
+"300669f048bbab75": {
+"id": "300669f048bbab75",
+"move": [
+"6\"",
+"6\"",
+"6\"",
+"6\"",
+"6\"",
+"6\""
+],
+"health": [
+"5",
+"5",
+"5",
+"5",
+"5",
+"5"
+],
+"save": [
+"5+",
+"5+",
+"5+",
+"5+",
+"5+",
+"5+"
+],
+"control": [
+"2",
+"2",
+"2",
+"2",
+"2",
+"2"
+],
+"title": "ISHARANN SOULSCRYER",
+"table": "Fe RANGED WEAPONS Range Attacks Hit Wound Rend Damage Ability\nScryfish Shoal 10\" 8 5+ 5+ - 1 ee in vem Dats\nompanion\nyd MELEE WEAPONS Attacks Hit Wound Rend Damage Abilit",
+"kw": "| KEYWoRDS | HERO, INFANTRY\nEG ase ES Re, SEBS 8 88 ea LT TA ET TRG TG GE GE a a"
+},
+"3583b0f172684203": {
+"id": "3583b0f172684203",
+"move": [
+"6\"",
+"6\"",
+"6\"",
+"6\"",
+"6\"",
+"6\""
+],
+"health": [
+"2",
+"2",
+"2",
+"2",
+"2",
+"2"
+],
+"save": [
+"5+",
+"5+",
+"5+",
+"5+",
+"5+",
+"5+"
+],
+"control": [
+"I",
+"I",
+"I",
+"I",
+"I",
+"I"
+],
+"title": "TZAANGORS Vv",
+"table": "& MELEE WEAPONS Attacks Hit Wound Rend Damage Ability\nSavage Blade and Vicious Beak 2 A+ 3+ - 1 -\n\n/ ip ? ft iL >, )\n\ny i A aw Z 4\n\ni OF Dacsive we eee aaa = F & CTlud A € Sf",
+"kw": "ft a es - oA\n: A eo ee ee\n\nSe ee ae eee\n\n3 ise ae ae i: a A ee\n\na ee ae o a oe i oe Fie.\n| | ; Sl fe : i en ae ee oe ae pas\n\n-3 a F a ke 8s po aN og . a4 : te -\na 4 z Me ore ~~ o@ ee ee ts ee eo a a 7). ee “get Se Pr SES eas\n3 A ge Ne) fee Ne = a a. cel? sere a ee\nne ood See aa ee — a + Sa ee” = opal ae 2 Se eee — 2 é y G5 Sa f ~\n. a wy OP Son ies ee st ; Sig ce Ce . ae ae. oc Soe — aS : ee an a | :\nPet Pee oe on aes < ae ae Lee ae , Ex a: yo nes ee ee a og ‘ 2 ee a ¢\nPiste a: * ae ce p eee. Vie os <a Nagra! ace. — oe oo : :\nwe eae ao 2a 2 raed es, Od, i... A 7 es . ;\nges ae = ee ae ra — :"
+},
+"41054539be2493d8": {
+"id": "41054539be2493d8",
+"move": [
+"12\"",
+"12\"",
+"12\"",
+"12\"",
+"12\"",
+"12\""
+],
+"health": [
+"7",
+"7",
+"7",
+"7",
+"7",
+"7"
+],
+"save": [
+"3+",
+"3+",
+"3+",
+"3+",
+"3+",
+"3+"
+],
+"control": [
+"2",
+"2",
+"2",
+"2",
+"2",
+"2"
+],
+"title": "AKHELIAN KING",
+"table": "yea MELEE WEAPONS Attacks Hit Wound Rend Damage Ability\nAkhelian Royal Weapons 5 3+ 4+ 1 2 -\nDeepmare’s Fangs, Talons and f\nnshiag dale 4 A+ oF 1 2 Companion",
+"kw": "\\ i _ aaa Wert’\nKEYWORDS HERO, CAVALRY, FLY"
+},
+"4541a67b8b27b8fc": {
+"id": "4541a67b8b27b8fc",
+"move": [
+"12\"",
+"12\"",
+"12\"",
+"12\"",
+"12\"",
+"12\""
+],
+"health": [
+"3",
+"3",
+"3",
+"3",
+"3",
+"3"
+],
+"save": [
+"4+",
+"4+",
+"4+",
+"4+",
+"4+",
+"4+"
+],
+"control": [
+"l",
+"l",
+"I",
+"I",
+"I",
+"I"
+],
+"title": "SNARLPACK CAVALRY",
+"table": "4 MELEE WEAPONS Attacks Hit Wound Rend Damage Ability\nPointy Skewas 4 4+ 5+ - 1 Charge (+1 Damage)\nGiant Snarlfang’s Jaws 3 4+ 3+ - 2 Companion",
+"kw": "Pm das as SS Oa en ce Zz Hh\n| KEYWORDS _ CAVALRY |"
+},
+"4659c9750852e649": {
+"id": "4659c9750852e649",
+"move": [
+"6\"",
+"6\"",
+"6\"",
+"6\"",
+"6\"",
+"6\""
+],
+"health": [
+"2",
+"2",
+"2",
+"2",
+"2",
+"2"
+],
+"save": [
+"5+",
+"5+",
+"5+",
+"5+",
+"5+",
+"5+"
+],
+"control": [
+"I",
+"I",
+"1",
+"1",
+"1",
+"1"
+],
+"title": "TZAANGORS",
+"table": "*« MELEE WEAPONS Attacks Hit Wound Rend Damage Ability\nSavage Blades and Vicious Beak 3 4+ 3+ 1 1 -",
+"kw": "KEYWORDS INFANTRY é"
+},
+"4ac0f585c1d37eb8": {
+"id": "4ac0f585c1d37eb8",
+"move": [
+"5\"",
+"5\"",
+"5\"",
+"5\"",
+"5\"",
+"5\""
+],
+"health": [
+"6",
+"6",
+"6",
+"6",
+"6",
+"6"
+],
+"save": [
+"5+",
+"5+",
+"5+",
+"5+",
+"5+",
+"5+"
+],
+"control": [
+"2",
+"2",
+"2",
+"2",
+"2",
+"2"
+],
+"title": "SLAUGHTERPRIEST",
+"table": "». 4 MELEE WEAPONS Attacks Hit Wound Rend Damage Ability\nHackblade and Wrath-hammer 4 3+ 3+ 1 2 -\nBf Your Hero Phase",
+"kw": "|\n| KEYWORDS | HERO, PRIEST, INFANTRY"
+},
+"4e2d11d9860201dd": {
+"id": "4e2d11d9860201dd",
+"move": [
+"14\"",
+"14\"",
+"14\"",
+"14\"",
+"14\"",
+"14\""
+],
+"health": [
+"S",
+"S",
+"I",
+"I",
+"SD",
+"SD"
+],
+"save": [
+"It",
+"It",
+"OT",
+"OT",
+"Ot",
+"Ot"
+],
+"control": [
+"_",
+"_",
+"_",
+"_",
+"_",
+"_"
+],
+"title": "TERRADON RIDERS Vv",
+"table": "Javelins or Sunleech Bolas 10\" 3 A+ 5+ - 1 Crit (Auto-wound)\n7 Terradon’s Beak 3 A+ 3+ 1 1 Companion",
+"kw": "ee SS EES SSS SS\n» at —— =. vo - \"2 t _\n\naris fl Nriuek ema tinuen Ce. Leva terenea ©] (es Maas Eh cre Beere IMD ET ene ein ses eS Cece Zared cnet pathic Ramses he\n\nSi nae f : ans} eat Ba Coe | Eaai : i MPA, oredr : ~ ‘ Ws aelete ab mas"
+},
+"558a57b1a684adf9": {
+"id": "558a57b1a684adf9",
+"move": [
+"6\"",
+"6\"",
+"6\"",
+"6\"",
+"6\"",
+"6\""
+],
+"health": [
+"A",
+"A",
+"4",
+"4",
+"4",
+"4"
+],
+"save": [
+"4+",
+"4+",
+"4+",
+"4+",
+"4+",
+"4+"
+],
+"control": [
+"l",
+"l",
+"l",
+"l",
+"I",
+"I"
+],
+"title": "NECROPOLIS STALKERS",
+"table": "aX MELEE WEAPONS Attacks Hit Wound Rend Damage Ability\n: Stalker Blades 4 3+ 3+ 2 1 -",
+"kw": "| KEYWORDS | INFANTRY, WARD (6+) a\nfs"
+},
+"61b8a63407d23531": {
+"id": "61b8a63407d23531",
+"move": [
+"10\"",
+"10\"",
+"10\"",
+"10\"",
+"10\"",
+"10\""
+],
+"health": [
+"3",
+"3",
+"3",
+"3",
+"3",
+"3"
+],
+"save": [
+"3+",
+"3+",
+"3+",
+"3+",
+"3+",
+"3+"
+],
+"control": [
+"l",
+"l",
+"l",
+"l",
+"l",
+"l"
+],
+"title": "BLOOD KNIGHTS",
+"table": "4 MELEE WEAPONS Attacks Hit Wound Rend Damage Ability\nTemplar Lance or Templar Blade 3 3+ 3+ 1 1 Charge (+1 Damage)\nNightmare’s Hooves and Teeth 3 5+ 3+ - 1 Companion\nE| §",
+"kw": "a é E = we nee \\ DP 3\nKEYWORDS CAVALRY, VAMPIRE, WARD (6+)"
+},
+"65e3bc484c7fe323": {
+"id": "65e3bc484c7fe323",
+"move": [
+"Q\"",
+"Q\"",
+"Q\"",
+"Q\"",
+"8\"",
+"8\""
+],
+"health": [
+"3",
+"3",
+"3",
+"3",
+"3",
+"3"
+],
+"save": [
+"6+",
+"6+",
+"6+",
+"6+",
+"6+",
+"6+"
+],
+"control": [
+"2",
+"2",
+"2",
+"2",
+"2",
+"2"
+],
+"title": "CHAINGHASTS",
+"table": "Ghastflails 20 2 4+ 3+ 2 1 Crit (Auto-wound)\nGhactflaile o) A+ Qn 5) 1 Crit (Antoa-wonnd)",
+"kw": "| KEYWo! RDS | INFANTRY, FLy, WARD (5+)"
+},
+"674d0b9c7bc6f991": {
+"id": "674d0b9c7bc6f991",
+"move": [
+"12\"",
+"12\"",
+"12\"",
+"12\"",
+"12\"",
+"12\""
+],
+"health": [
+"15",
+"15",
+"15",
+"15",
+"15",
+"15"
+],
+"save": [
+"3+",
+"3+",
+"3+",
+"3+",
+"3+",
+"3+"
+],
+"control": [
+"5",
+"5",
+"5",
+"5",
+"5",
+"5"
+],
+"title": "ARKANAUT FRIGATE",
+"table": "71 RANGED WEAPONS Range Attacks Hit Wound Rend Damage Ability\n@ Heavy Skyhook 24\" 2 4+ 3+ 2 D6 -\nAethershot Carbines 12) 4 3+ 3+ 1 2, Shoot in Combat",
+"kw": "ti “s AS ie ss ee Ri. | ake baal eats i\nKEYWORDS WAR MACHINE, FLY"
+},
+"6a75084075701ec6": {
+"id": "6a75084075701ec6",
+"move": [
+"3\"",
+"3\"",
+"3\"",
+"3\"",
+"3\"",
+"3\""
+],
+"health": [
+"8",
+"8",
+"8",
+"8",
+"8",
+"8"
+],
+"save": [
+"4+",
+"4+",
+"4+",
+"4+",
+"4+",
+"4+"
+],
+"control": [
+"2",
+"2",
+"2",
+"2",
+"2",
+"2"
+],
+"title": "WARP LIGHTNING CANNON",
+"table": "vr RANGED WEAPONS Range Attacks Hit Wound Rend Damage Ability i\nWarp Lightning Blast 20\" 2D6 A+ See below -",
+"kw": "GUL LE \\WERES E SS. F2W CEE :\nKEYWORDS WAR MACHINE :"
+},
+"70977b3e02854073": {
+"id": "70977b3e02854073",
+"move": [
+"4\"",
+"4\"",
+"4\"",
+"4\"",
+"4\"",
+"4\""
+],
+"health": [
+"6",
+"6",
+"6",
+"6",
+"6",
+"6"
+],
+"save": [
+"3+",
+"3+",
+"3+",
+"3+",
+"3+",
+"3+"
+],
+"control": [
+"2",
+"2",
+"2",
+"2",
+"2",
+"2"
+],
+"title": "WAR DESPOT",
+"table": "< MELEE WEAPONS Attacks Hit Wound Rend Damage Ability\nDaemonflame Glaive 5 3+ 3+ 1 2 Crit (Mortal)",
+"kw": "| KEYworRDS | HERO, INFANTRY of"
+},
+"744c24959741b12f": {
+"id": "744c24959741b12f",
+"move": [
+"4\"",
+"4\"",
+"A\"",
+"A\"",
+"4\"",
+"4\""
+],
+"health": [
+"6",
+"6",
+"6",
+"6",
+"6",
+"6"
+],
+"save": [
+"5+",
+"5+",
+"5+",
+"5+",
+"5+",
+"5+"
+],
+"control": [
+"2",
+"2",
+"2",
+"2",
+"2",
+"2"
+],
+"title": "ROTBRINGER SORCERER",
+"table": "| 4 MELEE WEAPONS Attacks Hit Wound Rend Damage Ability\n| Rotwood Staff 3 4+ 3+ 1 D3 -\n\n|\n\n|",
+"kw": "i\n| | KEYWORDS HERO, WIZARD, INFANTRY, WARD (6+) ="
+},
+"7ead93707a7de384": {
+"id": "7ead93707a7de384",
+"move": [
+"5\"",
+"5\"",
+"5\"",
+"5\"",
+"5\"",
+"5\""
+],
+"health": [
+"I",
+"I",
+"I",
+"I",
+"I",
+"I"
+],
+"save": [
+"5+",
+"5+",
+"5+",
+"5+",
+"5+",
+"5+"
+],
+"control": [
+"I",
+"I",
+"I",
+"I",
+"I",
+"I"
+],
+"title": "MOONCLAN STABBAS",
+"table": "ye MELEE WEAPONS Attacks Hit Wound Rend Damage Ability\nStabba 2 A+ 5+ - 1 -\n'} Any Combat Phase",
+"kw": "| KEYworps | INFANTRY ;"
+},
+"8272dc699d0fe2ba": {
+"id": "8272dc699d0fe2ba",
+"move": [
+"4\"",
+"4\"",
+"4\"",
+"4\"",
+"4\"",
+"4\""
+],
+"health": [
+"5",
+"5",
+"5",
+"5",
+"5",
+"5"
+],
+"save": [
+"3+",
+"3+",
+"3+",
+"3+",
+"3+",
+"3+"
+],
+"control": [
+"2",
+"2",
+"2",
+"2",
+"2",
+"2"
+],
+"title": "WIGHT KING",
+"table": "eK MELEE WEAPONS Attacks Hit Wound Rend Damage Ability\nBaleful Tomb Blade 5 4+ 3+ 1 2 Crit (Mortal)",
+"kw": "OO Oo)Qo\n| KEYWORDS | HERO, INFANTRY, WARD (6+)\na a a ee rete iar pal pT a og wa Eg en Sg CS Se ewer eee"
+},
+"887209545fcbd1a0": {
+"id": "887209545fcbd1a0",
+"move": [
+"4\"",
+"4\"",
+"4\"",
+"4\"",
+"4\"",
+"4\""
+],
+"health": [
+"3",
+"3",
+"3",
+"3",
+"3",
+"3"
+],
+"save": [
+"3+",
+"3+",
+"3+",
+"3+",
+"3+",
+"3+"
+],
+"control": [
+"I",
+"I",
+"l",
+"l",
+"l",
+"l"
+],
+"title": "BRUTES",
+"table": "om MELEE WEAPONS Attacks Hit Wound Rend Damage Ability\nBrute Weapons 3 4+ D+ 1 2 -",
+"kw": "i)\n| KEYWO : BS) | INFANTRY, BRUTE\nmee /\n- Hi\neT BM Bee Kok kK x Bk Ek ok ky kkk KE, LSS DD AS A 3 RR SD SRR a, 2, 1 ER Ed > age Sel Oats Teep Cs es Sal ti Rae Se Sage | Bee Wea Rin Mie ee -"
+},
+"8c261e6464d6deab": {
+"id": "8c261e6464d6deab",
+"move": [
+"5\"",
+"5\"",
+"5\"",
+"5\"",
+"5\"",
+"5\""
+],
+"health": [
+"6",
+"6",
+"6",
+"6",
+"6",
+"6"
+],
+"save": [
+"4+",
+"4+",
+"4+",
+"4+",
+"4+",
+"4+"
+],
+"control": [
+"5",
+"5",
+"5",
+"5",
+"5",
+"5"
+],
+"title": "os oppose?",
+"table": "&« MELEE WEAPONS Attacks Hit Wound Rend Damage Ability\nMurknob Cleaver 4 A+ 3+ 1 2 Crit (Mortal)\n, Sc .\n4 i ie A { 1 Poa\nBf Any Combat Phase x y ‘E ¥ R chia oy, ;",
+"kw": ">, . - i . £ F yy. 2 oe g\ni _ ' P ‘ Pit.\n\n. ae air . 2 ie oo  / 4 . L? > ra? si\n<a f eb Sg i a hese Bo > fat ai?\n\ni - =). i. z ee ee | ee ee) 4."
+},
+"9b5786934248f1ca": {
+"id": "9b5786934248f1ca",
+"move": [
+"4\"",
+"4\"",
+"4\"",
+"4\"",
+"A\"",
+"A\""
+],
+"health": [
+"I",
+"I",
+"I",
+"I",
+"I",
+"I"
+],
+"save": [
+"3+",
+"3+",
+"3+",
+"3+",
+"3+",
+"3+"
+],
+"control": [
+"I",
+"I",
+"I",
+"I",
+"1",
+"1"
+],
+"title": "oa area ae v",
+"table": "& MELEE WEAPONS Attacks Hit Wound Rend Damage Ability\n; Anti-charge\nHashutite Spear 2 3+ A+ - 1 (+1 Rend)\na gr",
+"kw": "| KEYWORDS | INFANTRY, REINFORCEMENTS ,"
+},
+"a4cfc0869bff8d59": {
+"id": "a4cfc0869bff8d59",
+"move": [
+"6\"",
+"6\"",
+"6\"",
+"6\"",
+"6\"",
+"6\""
+],
+"health": [
+"10",
+"10",
+"10",
+"10",
+"10",
+"10"
+],
+"save": [
+"2+",
+"2+",
+"2+",
+"2+",
+"2+",
+"2+"
+],
+"control": [
+"2",
+"2",
+"2",
+"2",
+"2",
+"2"
+],
+"title": "Rolston cence Vv",
+"table": "Immolation Cannons 8\" 5 2+ A+ 1 D3 Shoot in Combat\nHarnc and PDummellino Strikec 2 At ete 1 T)2 r",
+"kw": "KEYWORDS WAR MACHINE, REINFORCEMENTS Y “\n» CaaS eee Se | Sos AEP eg Ne"
+},
+"abf087210515f9a3": {
+"id": "abf087210515f9a3",
+"move": [
+"5\"",
+"5\"",
+"5\"",
+"5\"",
+"5\"",
+"5\""
+],
+"health": [
+"2",
+"2",
+"2",
+"2",
+"2",
+"2"
+],
+"save": [
+"3+",
+"3+",
+"3+",
+"3+",
+"3+",
+"3+"
+],
+"control": [
+"I",
+"I",
+"I",
+"I",
+"I",
+"I"
+],
+"title": "BLOOD WARRIORS",
+"table": "» 4 MELEE WEAPONS Attacks Hit Wound Rend Damage Ability\nGoreaxe and Gorefist 3 4+ 3+ 1 1 2",
+"kw": "| KEYWo RDS INFANTRY"
+},
+"b43204ebfd6bcaeb": {
+"id": "b43204ebfd6bcaeb",
+"move": [
+"4\"",
+"4\"",
+"4\"",
+"4\"",
+"4\"",
+"4\""
+],
+"health": [
+"3",
+"3",
+"3",
+"3",
+"3",
+"3"
+],
+"save": [
+"2+",
+"2+",
+"2+",
+"2+",
+"2+",
+"2+"
+],
+"control": [
+"l",
+"l",
+"l",
+"l",
+"l",
+"l"
+],
+"title": "ANNIHILATORS",
+"table": "4 MELEE WEAPONS Attacks Hit Wound Rend Damage Ability\nMeteoric Hammer 3 3+ 3+ 1 2 -\nFA Any Charge Phase =\" .  %",
+"kw": ", a ~ Le ikl — —_\nuiis £ gy ot SA Re FS, ee\neee as ee OP eS"
+},
+"b72477dc03e8e6eb": {
+"id": "b72477dc03e8e6eb",
+"move": [
+"8\"",
+"8\"",
+"8\"",
+"8\"",
+"8\"",
+"8\""
+],
+"health": [
+"6",
+"6",
+"6",
+"6",
+"6",
+"6"
+],
+"save": [
+"5+",
+"5+",
+"5+",
+"5+",
+"5+",
+"5+"
+],
+"control": [
+"2",
+"2",
+"2",
+"2",
+"2",
+"2"
+],
+"title": "MELUSAI IRONSCALE",
+"table": "Keldrisaith 12\" 2 3+ 3+ 1 D3 -\nKeldricaith Lb Qeie At 1 9) ee",
+"kw": "| KEYworDS | HERO, INFANTRY, WARD (6+) 2 |\noe OO Sela OF AERO Ry Se ear PE Zak Cate! WR RSs Ae Ney Se ee re, Se ee ns eS Re ee Ce Cae Mm” Wrage” SNM kama ay Rn PS) Pate Re OR ay a"
+},
+"bbf2d7065c89d144": {
+"id": "bbf2d7065c89d144",
+"move": [
+"6\"",
+"6\"",
+"6\"",
+"6\"",
+"6\"",
+"6\""
+],
+"health": [
+"4",
+"4",
+"4",
+"4",
+"4",
+"4"
+],
+"save": [
+"5+",
+"5+",
+"5+",
+"5+",
+"5+",
+"5+"
+],
+"control": [
+"2",
+"2",
+"2",
+"2",
+"2",
+"2"
+],
+"title": "OGOR GLUTTONS",
+"table": "&« MELEE WEAPONS Attacks Hit Wound Rend Damage Ability\nOgor Weapons 4 4+ Dice 1 2 -\ngo ae hf",
+"kw": "2 eee i — a\n' P 7 J ‘ee: . wh. - *\n—) Be ee\n\" ti i : “ a J a = Ta ._"
+},
+"be9a7526c348f18a": {
+"id": "be9a7526c348f18a",
+"move": [
+"10\"",
+"10\"",
+"10\"",
+"10\"",
+"10\"",
+"10\""
+],
+"health": [
+"8",
+"8",
+"8",
+"8",
+"8",
+"8"
+],
+"save": [
+"5+",
+"5+",
+"5+",
+"5+",
+"5+",
+"5+"
+],
+"control": [
+"2",
+"2",
+"2",
+"2",
+"2",
+"2"
+],
+"title": "VARGHULF COURTIER",
+"table": "& MELEE WEAPONS Attacks Hit Wound Rend Damage Ability\nImmense Claws 7 4+ 3+ 1 2 -\nDagger-like Fangs 1 3+ oan 2 3 -",
+"kw": "| KEYWORDS | HERO, INFANTRY, WARD (6+)"
+},
+"c1edfb34f354c85f": {
+"id": "c1edfb34f354c85f",
+"move": [
+"10\"",
+"10\"",
+"10\"",
+"10\"",
+"10\"",
+"10\""
+],
+"health": [
+"7",
+"7",
+"7",
+"7",
+"7",
+"7"
+],
+"save": [
+"4+",
+"4+",
+"4+",
+"4+",
+"4+",
+"4+"
+],
+"control": [
+"2",
+"2",
+"2",
+"2",
+"2",
+"2"
+],
+"title": "CHAOS CHARIOT",
+"table": "Chaos War-flail 6 3+ 3+ - 1 -\nDriver’s Lashing Whip 2 4+ 4+ - 1 -\nWarharcee? Tramnling Danvec A fen Qe ivf 1 Camnanian",
+"kw": "at ax ta Seraog 8 Jo ell ee eee\nKEYWORDS WAR MACHINE"
+},
+"c2b34daba9e30f22": {
+"id": "c2b34daba9e30f22",
+"move": [
+"9\"",
+"9\"",
+"9\"",
+"9\"",
+"9\"",
+"9\""
+],
+"health": [
+"6",
+"6",
+"6",
+"6",
+"6",
+"6"
+],
+"save": [
+"4+",
+"4+",
+"4+",
+"4+",
+"4+",
+"4+"
+],
+"control": [
+"2",
+"2",
+"2",
+"2",
+"2",
+"2"
+],
+"title": "MOURNFANG PACK",
+"table": "&« MELEE WEAPONS Attacks Hit Wound Rend Damage Ability\nCulling Clubs and Hackers 3 A+ 2+ 1 2 - =\nMournfang’s Tusks 4 4+ ar 1 2 Companion ~",
+"kw": "— ee Sr  —— CU\neS —) Be"
+},
+"c76b62426b95d562": {
+"id": "c76b62426b95d562",
+"move": [
+"Q\"",
+"Q\"",
+"Qg\"",
+"Qg\"",
+"9\"",
+"9\""
+],
+"health": [
+"2",
+"2",
+"2",
+"2",
+"2",
+"2"
+],
+"save": [
+"6+",
+"6+",
+"6+",
+"6+",
+"6+",
+"6+"
+],
+"control": [
+"I",
+"I",
+"l",
+"l",
+"l",
+"l"
+],
+"title": "BLADEGHEIST REVENANTS",
+"table": "& MELEE WEAPONS Attacks Hit Wound Rend Damage Ability\nTomb Greatblade 2 3+ 3+ 1 1 Crit (Auto-wound)",
+"kw": "- an Pe a 1 ee or 2 © a.\n. Or ee. ee ey a coey Cas et fe\n7 wr ah a ¢° was Pe as , i le ey .. rr *\n: . aes AO RR BIS a : ‘, ek\noo ONT Mot Bs We Oe eS a ces\n. | . o° wr ak Ese ree o i ee = BS eo oe\n7 a? a = ie S ‘ig ‘ie"
+},
+"ced26c97799f4e10": {
+"id": "ced26c97799f4e10",
+"move": [
+"6\"",
+"6\"",
+"6\"",
+"6\"",
+"6\"",
+"6\""
+],
+"health": [
+"7",
+"7",
+"7",
+"7",
+"a",
+"a"
+],
+"save": [
+"IT",
+"IT",
+"IT",
+"IT",
+"IT",
+"IT"
+],
+"control": [
+"—_",
+"—_",
+"—_",
+"—_",
+"=",
+"="
+],
+"title": ": CLEAVERS",
+"table": "<< MELEE WEAPONS Attacks Hit Wound Rend Damage Ability |\nCleaver’s Tools 4 4+ 2+ 2 3 2\nyor Bees:",
+"kw": "< &_ 9 @ 8s ee 8 eg Om ee 8 RR OE RM Oe eye SK ws ea ef 6 Re em ee ee Om tA) AG?\n— Xe oe"
+},
+"df5265971b953e0c": {
+"id": "df5265971b953e0c",
+"move": [
+"4\"",
+"4\"",
+"4\"",
+"4\"",
+"4\"",
+"4\""
+],
+"health": [
+"l",
+"l",
+"l",
+"l",
+"l",
+"l"
+],
+"save": [
+"4+",
+"4+",
+"4+",
+"4+",
+"4+",
+"4+"
+],
+"control": [
+"l",
+"l",
+"l",
+"l",
+"l",
+"l"
+],
+"title": "MORTEK GUARD",
+"table": "4 MELEE WEAPONS Attacks Hit Wound Rend Damage Ability\nNadirite Spear 2 3+ A+ 4 1 ead\ni ee Ea ee ee ee ee ee",
+"kw": "| KEYWORDS INFANTRY, WARD (6+)"
+},
+"e148a3c43d0ab085": {
+"id": "e148a3c43d0ab085",
+"move": [
+"3\"",
+"3\"",
+"3\"",
+"3\"",
+"3\"",
+"3\""
+],
+"health": [
+"8",
+"8",
+"8",
+"8",
+"8",
+"8"
+],
+"save": [
+"4+",
+"4+",
+"4+",
+"4+",
+"4+",
+"4+"
+],
+"control": [
+"2",
+"2",
+"2",
+"2",
+"2",
+"2"
+],
+"title": "IRONWELD GREATCANNON W",
+"table": "OH RANGED WEAPONS Range Attacks Hit Wound Rend Damage Ability\nGreat Cannon: Cannonball 24\" 2 4+ 2+ 2 D3+2 -\nGreat Cannon: Grapeshot 12\" 5 3+ 3+ 1 2, -",
+"kw": "Piet é fs) LI ¥ i es iy Seti] y ve 4 Cera ae ey\nKEYWORDS WAR MACHINE, REINFORCEMENTS"
+},
+"e5b057cdfc8db076": {
+"id": "e5b057cdfc8db076",
+"move": [
+"14\"",
+"14\"",
+"14\"",
+"14\"",
+"14\"",
+"14\""
+],
+"health": [
+"4",
+"4",
+"4",
+"4",
+"4",
+"4"
+],
+"save": [
+"4+",
+"4+",
+"4+",
+"4+",
+"4+",
+"4+"
+],
+"control": [
+"I",
+"I",
+"l",
+"l",
+"l",
+"l"
+],
+"title": "TZAANGOR SKYFIRES",
+"table": "vr RANGED WEAPONS Range Attacks Hit Wound Rend Damage Ability\nArrow of Fate 18\" 2 4+ 3+ 1 2 :\n\nSK MELEE WEAPONS Attacks Hit Wound Rend Damage Ability\nPR AaeieCetn cA an AWS 1 VA as Q5, 64 1 RS",
+"kw": "A 4 Feed bee E-\nKEYWORDS CAVALRY, FLY af"
+},
+"ec12ae9b06ee3f5c": {
+"id": "ec12ae9b06ee3f5c",
+"move": [
+"8\"",
+"8\"",
+"8\"",
+"8\"",
+"8\"",
+"8\""
+],
+"health": [
+"5",
+"5",
+"5",
+"5",
+"5",
+"5"
+],
+"save": [
+"4+",
+"4+",
+"4+",
+"4+",
+"4+",
+"4+"
+],
+"control": [
+"2",
+"2",
+"2",
+"2",
+"2",
+"2"
+],
+"title": "KNIGHT OF SHROUDS",
+"table": "4 MELEE WEAPONS Attacks Hit Wound Rend Damage Ability\nSword of Stolen Hours 5 A+ 3+ 1 2 Crit (Auto-wound)",
+"kw": "cevworos : oP ano a eee\nKEYWORDS HERO, INFANTRY, FLY, WARD (6+)"
+},
+"f35300c43b0ce00c": {
+"id": "f35300c43b0ce00c",
+"move": [
+"6\"",
+"6\"",
+"6\"",
+"6\"",
+"6\"",
+"6\""
+],
+"health": [
+"10",
+"10",
+"10",
+"10",
+"10",
+"10"
+],
+"save": [
+"4+",
+"4+",
+"4+",
+"4+",
+"4+",
+"4+"
+],
+"control": [
+"5",
+"5",
+"5",
+"5",
+"5",
+"5"
+],
+"title": "GOTHIZZAR HARVESTER",
+"table": "Me) RANGED WEAPONS Range Attacks Hit Wound Rend Damage Ability\nDeath’s Head Maw 12\" 4 4+ 4+ 1 1 -\n\n& MELEE WEAPONS Attacks Hit Wound Rend Damage Ability\nC Anal ewsch ne DLS (A AL A. te | ce | 3",
+"kw": "SS ia | ie + \"he, YT _ \\ i\n| KEYWORDS MONSTER, WARD (6+)"
+},
+"f5e48fd1682aca34": {
+"id": "f5e48fd1682aca34",
+"move": [
+"5\"",
+"5\"",
+"5\"",
+"5\"",
+"5\"",
+"5\""
+],
+"health": [
+"2",
+"2",
+"2",
+"2",
+"2",
+"2"
+],
+"save": [
+"5+",
+"5+",
+"5+",
+"5+",
+"5+",
+"5+"
+],
+"control": [
+"I",
+"I",
+"I",
+"I",
+"I",
+"I"
+],
+"title": "GUTRIPPAZ",
+"table": "4 MELEE WEAPONS Attacks Hit Wound Rend Damage Ability\nWicked Hacka 2 A+ 3+ - 1 Crit (Mortal)\n3 Anv Combat Phase i th",
+"kw": ">, . - i . £ F yy. 2 oe g\ni _ ' P ‘ Pit.\n\n. ae air . 2 ie oo  / 4 . L? > ra? si\n<a f eb Sg i a hese Bo > fat ai?\n\ni - =). i. z ee ee | ee ee) 4."
+},
+"fb87d124e76ab55e": {
+"id": "fb87d124e76ab55e",
+"move": [
+"4\"",
+"4\"",
+"4\"",
+"4\"",
+"4\"",
+"4\""
+],
+"health": [
+"I",
+"I",
+"I",
+"I",
+"I",
+"I"
+],
+"save": [
+"4+",
+"4+",
+"4+",
+"4+",
+"4+",
+"4+"
+],
+"control": [
+"I",
+"I",
+"I",
+"I",
+"I",
+"I"
+],
+"title": "ARKANAUT COMPANY Vv",
+"table": "Privateer Pistol 10\" 2 A+ A+ - 1 Shoot in Combat\nAethermatic Volley Gun 15\" 2D6 A+ A+ - 1 -\nTioht Skwhaoolk 1s\" 1 A+ Qa co) T)2 iF",
+"kw": "| KEYWORDS | INFANTRY, REINFORCEMENTS |"
+},
+"02e814ff2ca83513": {
+"id": "02e814ff2ca83513",
+"move": [
+"4\"",
+"4\"",
+"4\"",
+"4\"",
+"4\"",
+"4\""
+],
+"health": [
+"Z",
+"Z",
+"Z",
+"Z",
+"Zz",
+"Zz"
+],
+"save": [
+"O+",
+"O+",
+"O+",
+"O+",
+"O+",
+"O+"
+],
+"control": [
+"i",
+"i",
+"i",
+"i",
+"i",
+"i"
+],
+"title": "AURIC HEARTHGUARD g",
+"table": "ifr anal\n\ni\nMagmapike 12\" 2 4+ 3+ 1 1 - “f\n\nesi",
+"kw": "“4\n| KEYWORDS | INFANTRY, WARD (6+) as:\n\\ - y NG »- \" if. —s ogi"
+},
+"09bdb5f752bdb173": {
+"id": "09bdb5f752bdb173",
+"move": [
+"6\"",
+"6\"",
+"6\"",
+"6\"",
+"6\"",
+"6\""
+],
+"health": [
+"6",
+"6",
+"6",
+"6",
+"6",
+"6"
+],
+"save": [
+"5+",
+"5+",
+"5+",
+"5+",
+"5+",
+"5+"
+],
+"control": [
+"2",
+"2",
+"2",
+"2",
+"2",
+"2"
+],
+"title": "ABHORRANT ARCHREGENT",
+"table": "& MELEE WEAPONS Attacks Hit Wound Rend Damage Ability\nGory Talons and Fangs 5 3+ 3+ 1 2 -",
+"kw": "| KEYWORDS | HERO, INFANTRY, WARD (6+)"
+},
+"13c399481cd5b400": {
+"id": "13c399481cd5b400",
+"move": [
+"8\"",
+"8\"",
+"8\"",
+"8\"",
+"8\"",
+"8\""
+],
+"health": [
+"l",
+"l",
+"l",
+"l",
+"l",
+"l"
+],
+"save": [
+"5+",
+"5+",
+"5+",
+"5+",
+"5+",
+"5+"
+],
+"control": [
+"l",
+"l",
+"l",
+"l",
+"l",
+"l"
+],
+"title": "CHAINRASPS Vv",
+"table": "4 MELEE WEAPONS Attacks Hit Wound Rend Damage Ability\nMalignant Weapon 2, A+ 5+ - 1 Crit (Auto-wound)",
+"kw": "| KEYWO RDS | INFANTRY, FLY, REINFORCEMENTS, WARD (6+)"
+},
+"15c8c559921633f5": {
+"id": "15c8c559921633f5",
+"move": [
+"10\"",
+"10\"",
+"10\"",
+"10\"",
+"10\"",
+"10\""
+],
+"health": [
+"3",
+"3",
+"3",
+"3",
+"3",
+"3"
+],
+"save": [
+"3+",
+"3+",
+"3+",
+"3+",
+"3+",
+"3+"
+],
+"control": [
+"I",
+"I",
+"I",
+"I",
+"I",
+"I"
+],
+"title": "FREEGUILD CAVALIERS",
+"table": "&« MELEE WEAPONS Attacks Hit Wound Rend Damage Ability\nCavalier Weapon 3 A+ A+ 1 1 Charge (+1 Damage)\nWarhorse’s Steel-shod Hooves 2 5+ 3+ - 1 Companion",
+"kw": "KEYWORDS CAVALRY, REINFORCEMENTS\nLS fT ERE Bes Ree ga Nae tr ee rte ata gio OE ye SP Une poy = CMe i Oe oi eS! eee ere a nn ee EES no RS Re Sie Oo yer Mune vr ee PSS R pees RE ce »"
+},
+"181adc5dfb517b98": {
+"id": "181adc5dfb517b98",
+"move": [
+"14\"",
+"14\"",
+"14\"",
+"14\"",
+"14\"",
+"14\""
+],
+"health": [
+"6",
+"6",
+"6",
+"6",
+"6",
+"6"
+],
+"save": [
+"4+",
+"4+",
+"4+",
+"4+",
+"4+",
+"4+"
+],
+"control": [
+"2",
+"2",
+"2",
+"2",
+"2",
+"2"
+],
+"title": "or ee",
+"table": "Tzeentchian Runestaff 18\" 1 3+ A+ - D3 -\nWarnctoel Cward 2 Qaie At 0 T)2 =",
+"kw": "cs ~<a? Me a |\nww CL A\n| KEYWORDS HERO, WIZARD, CAVALRY, FLY )"
+},
+"22e8ca60e20c5b58": {
+"id": "22e8ca60e20c5b58",
+"move": [
+"4A\"",
+"4A\"",
+"4\"",
+"4\"",
+"4\"",
+"4\""
+],
+"health": [
+"i",
+"i",
+"i",
+"i",
+"i",
+"i"
+],
+"save": [
+"IT",
+"IT",
+"IT",
+"IT",
+"IT",
+"IT"
+],
+"control": [
+"_ D",
+"—_",
+"_ Dp",
+"—_",
+"_ D",
+"—_"
+],
+"title": "CLANSHIELDS Vv",
+"table": "— BK MELEE WEAPONS Attacks Hit Wound Rend Damage Ability .\nKromdron Weapon 2 3+ A+ x 1 aah Renae .",
+"kw": "Pa A am a a ad ta ee ee ee —\nSOOGO nee OOOO a ORCS SSD Ln. COOCSEO ME OOS KEG SOSOGO ME COOSCOO Tm COOCIOO lm SOO MEE COOK SSCS ln. COOOCEO ln CSCO ME COSCOSO GEL XSOD I. CSOOSSO Tn COOK a,\nt ."
+},
+"29fad0e2d228935c": {
+"id": "29fad0e2d228935c",
+"move": [
+"8\"",
+"8\"",
+"8\"",
+"8\"",
+"8\"",
+"8\""
+],
+"health": [
+"l",
+"l",
+"l",
+"l",
+"l",
+"l"
+],
+"save": [
+"6+",
+"6+",
+"6+",
+"6+",
+"6+",
+"6+"
+],
+"control": [
+"I",
+"I",
+"I",
+"I",
+"I",
+"I"
+],
+"title": "HUNTERS OF HUANCHI",
+"table": "Dartpipe 10\" 2 3+ 3+ - 1 -\nEeehle Clawec 1 At [ten ss 1 -",
+"kw": "Pe a Ry i NE RS UT CSE oh Re ae ee Pe a re or oem ef le SRG OE i Ee eg ge ee ee aye. ‘> ae ae ee\n\nvl ape a tt ee ae i a ie ee Aa he Pah Nee: Lig: ca eee = ae ee a Ft IY rT Niet oer. hn\nNeate tet og Fat wa ee a So aoe ft a | ae ak os ee ge re ONS e Soul mo ere 2 - 6 lel dee ae\n\npee ye rt a ge ee we Bent ean CE cee ee ee ee aes ot eet |? ae oe (a0 ao | en\n\naa i te peter eae i ae Ca Se oe ae eins Sk we ‘ ?»: ee iy Met Gu ee Soy ves —— ve 7 8 a - Pad ei, :\n\nA Oe Ar a er socom rl IN gs: eon os . ee ee ape ee ee Rie ne Bee ACs TO ae oo Pen a eg ee ee\n\n. ot a Eo Fi ceo 2 eo Sen bo PE he a . fete. § ated tty Si oe oe ae) > i ae cos ‘es eo ie < ih pe pe ee ‘ os See Gy ane : :\n\nfees iee pe gan Sil ; art TT MAA en a9 Goat et Anes ook 38 SE geet og ee ek 3 eet iene Tae a\n\n: oy SS a ay ae Bane Gove a ee iene Ea heen st eee oi a ea ee ee eee ee\n\nSenet Sele gst Lae iA SN, a Re Ss RE A Ga be <2 Oa OT oat Sg gon re ee ee\n\n-— ee a eee ar, Mey eg ey ee oo a SN ae"
+},
+"2cc5c292a5499140": {
+"id": "2cc5c292a5499140",
+"move": [
+"5\"",
+"5\"",
+"5\"",
+"5\"",
+"5\"",
+"5\""
+],
+"health": [
+"2",
+"2",
+"2",
+"2",
+"2",
+"2"
+],
+"save": [
+"3+",
+"3+",
+"3+",
+"3+",
+"3+",
+"3+"
+],
+"control": [
+"l",
+"l",
+"l",
+"l",
+"l",
+"l"
+],
+"title": "VANQUISHERS",
+"table": "« MELEE WEAPONS Attacks Hit Wound Rend Damage Ability\nCelestial Greatsword p 3+ 3+ 1 1 -\nRG eee ee eee _ \"",
+"kw": "ees tO Pe"
+},
+"2e8b95f7190e1ed8": {
+"id": "2e8b95f7190e1ed8",
+"move": [
+"Q\"",
+"Q\"",
+"Q\"",
+"Q\"",
+"Q\"",
+"Q\""
+],
+"health": [
+"6",
+"6",
+"6",
+"6",
+"6",
+"6"
+],
+"save": [
+"5+",
+"5+",
+"5+",
+"5+",
+"5+",
+"5+"
+],
+"control": [
+"2",
+"2",
+"2",
+"2",
+"2",
+"2"
+],
+"title": "BLOODWRACK MEDUSA",
+"table": "4 MELEE WEAPONS Attacks Hit Wound Rend Damage Ability\nBloodwrack Spear 5 3+ A+ 1 2 -\n7% Your Shooting Phase",
+"kw": "aes, 'G Sel eRed Tay PRET BRT ee\nTt ioe Aa Re an or. a hd ay | CY\nome ee eat ee ee ey ove uc fh, ar oS Vea, = One é .\n_ oe ¥ * ae on) a ase rh ae a AC od , t dia > eae “ae eH, vot “0 =i y Me Pain i: =\nAE eRe | | € a se | yf; uy iO : ny Set, ha e cp =i : ae at ree a MP ee <7, y Sq 5a! [\" ~) os '\neer Sol i - F 7 ia . ws a F A 7 Sees oe ve “a byte er Sed :\n\nyy . ? Bests 2 sf ee OT oad tele a ote? ee * Wa ey Sey a? eR ee Poe ees\n\na oe t 4h Kis . afi fits ein 1 Me A Nee ee” Sete a 7 Bea be pa ote ‘ Te isl ws Ye et,\nay — va: é € “nm Race ee 2) oe, ee Wn eo. 4 i } os “> ’ mk s AAI Ge fe ‘\nIns 7 eo ‘ - a; : f wy ? : a 4 Le at - NEE hth aie. oe a Je - - ee el\n% ae ae Ses ee Se a a ee Por a, ~\nar 7 * , * - 7"
+},
+"3377beab573526dc": {
+"id": "3377beab573526dc",
+"move": [
+"6\"",
+"6\"",
+"6\"",
+"6\"",
+"6\"",
+"6\""
+],
+"health": [
+"l",
+"l",
+"l",
+"l",
+"l",
+"l"
+],
+"save": [
+"6+",
+"6+",
+"6+",
+"6+",
+"6+",
+"6+"
+],
+"control": [
+"I",
+"I",
+"I",
+"I",
+"1",
+"1"
+],
+"title": "ROYAL BEASTFLAYERS",
+"table": "| &« MELEE WEAPONS Attacks Hit Wound Rend Damage Ability\n| Beastflayer Weapons 3 A+ 4+ - 1 -\n|\n\nA Your Movement Phase",
+"kw": "a\n| | KEYWORDS INFANTRY, SERFS, WARD (6+) we"
+},
+"35c9084e87dca328": {
+"id": "35c9084e87dca328",
+"move": [
+"6\"",
+"6\"",
+"6\"",
+"6\"",
+"6\"",
+"6\""
+],
+"health": [
+"5",
+"5",
+"5",
+"5",
+"5",
+"5"
+],
+"save": [
+"5+",
+"5+",
+"5+",
+"5+",
+"5+",
+"5+"
+],
+"control": [
+"2",
+"2",
+"2",
+"2",
+"2",
+"2"
+],
+"title": "WARLOCK ENGINEER",
+"table": "Warplock Musket 24\" 2 3+ 3+ 2 D3 ~—sCrrit (Auto-wound)\nWarnfaroed DNacoer 2 At At ‘a co) “",
+"kw": "a Va, Sh : ee wie\nr a < a ‘ ih a . on —_ i,\n“ ‘k Fi 7 : bet } soe m Fae P\nal : : * Nerrce es F ‘i or he a : =\na eee? Pe «te ee pe en a ee"
+},
+"38ea003df927cd9f": {
+"id": "38ea003df927cd9f",
+"move": [
+"6\"",
+"6\"",
+"6\"",
+"6\"",
+"6\"",
+"6\""
+],
+"health": [
+"I",
+"I",
+"I",
+"I",
+"I",
+"I"
+],
+"save": [
+"5+",
+"5+",
+"5+",
+"5+",
+"5+",
+"5+"
+],
+"control": [
+"I",
+"I",
+"I",
+"I",
+"I",
+"I"
+],
+"title": "CLANRATS Vv",
+"table": "4 MELEE WEAPONS Attacks Hit Wound Rend Damage Ability\nRusty Blade 2, 4+ 5+ - 1 -\n® End of Anv Turn _ Ee met ay",
+"kw": "a Va, Sh : ee wie\nr a < a ‘ ih a . on —_ i,\n“ ‘k Fi 7 : bet } soe m Fae P\nal : : * Nerrce es F ‘i or he a : =\na eee? Pe «te ee pe en a ee"
+},
+"3ade24659dd4a07b": {
+"id": "3ade24659dd4a07b",
+"move": [
+"14\"",
+"14\"",
+"14\"",
+"14\"",
+"14\"",
+"14\""
+],
+"health": [
+"4",
+"4",
+"4",
+"4",
+"4",
+"4"
+],
+"save": [
+"4+",
+"4+",
+"4+",
+"4+",
+"4+",
+"4+"
+],
+"control": [
+"I",
+"I",
+"I",
+"I",
+"I",
+"I"
+],
+"title": "AKHELIAN MORRSARR GUARD",
+"table": "&« MELEE WEAPONS Attacks Hit Wound Rend Damage Ability\nVoltspear 2 3+ A+ 1 1 Charge (+1 Damage)\nFangmora’s Fangs and Lashing Tail 3 4+ 3+ 1 D3 Companion",
+"kw": "| KEYWORDS | CAVALRY, FLY )\nA IES ON SRC NR Nee ROLL el ee. OPO. SER RRM"
+},
+"3f4377671265377b": {
+"id": "3f4377671265377b",
+"move": [
+"5\"",
+"5\"",
+"5\"",
+"5\"",
+"5\"",
+"5\""
+],
+"health": [
+"I",
+"I",
+"I",
+"I",
+"I",
+"I"
+],
+"save": [
+"5+",
+"5+",
+"5+",
+"5+",
+"5+",
+"5+"
+],
+"control": [
+"l",
+"l",
+"I",
+"I",
+"1",
+"1"
+],
+"title": "DARKOATH MARAUDERS W",
+"table": "id MELEE WEAPONS Attacks Hit Wound Rend Damage Ability\nRaider Weapons 2 A+ 3+ - 1 -",
+"kw": "| KEYWORDS | INFANTRY, REINFORCEMENTS\n= - 5 4 = = mh = = = - = =x = - =x = - -— = 4 m= = = = -— x « = = = = a = = -_ << -~ ey"
+},
+"4187ff2ba4b8d486": {
+"id": "4187ff2ba4b8d486",
+"move": [
+"12\"",
+"12\"",
+"12\"",
+"12\"",
+"12\"",
+"12\""
+],
+"health": [
+"4",
+"4",
+"4",
+"4",
+"4",
+"4"
+],
+"save": [
+"5+",
+"5+",
+"5+",
+"5+",
+"5+",
+"5+"
+],
+"control": [
+"l",
+"l",
+"l",
+"l",
+"l",
+"l"
+],
+"title": "VARGHEISTS",
+"table": "4 MELEE WEAPONS Attacks Hit Wound Rend Damage Ability\nMurderous Fangs and Talons 3 A+ 3+ 1 2 Crit (2 Hits)\nOe A ee eee\nBD Dis oC err rs sf jy > ¥",
+"kw": "KEYWORDS INFANTRY, VAMPIRE, FLY, WARD (6+)"
+},
+"458a9c0dd1d47c99": {
+"id": "458a9c0dd1d47c99",
+"move": [
+"6\"",
+"6\"",
+"6\"",
+"6\"",
+"6\"",
+"6\""
+],
+"health": [
+"7",
+"7",
+"7",
+"7",
+"7",
+"7"
+],
+"save": [
+"5+",
+"5+",
+"5+",
+"5+",
+"5+",
+"5+"
+],
+"control": [
+".",
+".",
+"5",
+"5",
+"5",
+"5"
+],
+"title": "MANTRAPPERS",
+"table": "Mantrapper Crossbow 12) 2 A+ 2+ 1 D3 -\nEract Cahre’c Fanoc 2 At Qa 1 1 Camnoanioan",
+"kw": "| KEYWORDS | HERO, INFANTRY"
+},
+"54237ef72b70e348": {
+"id": "54237ef72b70e348",
+"move": [
+"6\"",
+"6\"",
+"6\"",
+"6\"",
+"6\"",
+"6\""
+],
+"health": [
+"oO",
+"oO",
+"Oo",
+"Oo",
+"o",
+"o"
+],
+"save": [
+"IT",
+"IT",
+"IT",
+"IT",
+"IT",
+"IT"
+],
+"control": [
+"—",
+"—",
+"—",
+"—",
+"=",
+"="
+],
+"title": "; BUTCHER",
+"table": "wd MELEE WEAPONS Attacks Hit Wound Rend Damage Ability\nButcher’s Tools 4 4+ 2+ 2 3 -\n\noh ok\nough $F W Your Hero Phase —",
+"kw": "eer BA |\n» a. oo. @ 38-3. t- S-_ 6- Bg « - = . — t— Rh o- £ ge kt. Re SS Ow NL eye ee Sw 'A¢. 8. 9. 6B gf. t- S O- BS gg £. 2 Om ds h) > AG\nmm - 5s a\nCee Zo"
+},
+"59e7af31a2920459": {
+"id": "59e7af31a2920459",
+"move": [
+"8\"",
+"8\"",
+"8\"",
+"8\"",
+"8\"",
+"8\""
+],
+"health": [
+"12",
+"12",
+"12",
+"12",
+"12",
+"12"
+],
+"save": [
+"5+",
+"5+",
+"5+",
+"5+",
+"5+",
+"5+"
+],
+"control": [
+"10",
+"10",
+"10",
+"10",
+"10",
+"10"
+],
+"title": "MANCRUSHER GARGANT VW",
+"table": "Throwin’ Rocks ip 1 5+ 2+ 2 D3 -\nMacctve Clah A At 6) 1s 1 4 I,",
+"kw": "|\n| KEYWo Q Ds | MONSTER, REINFORCEMENTS"
+},
+"5caf3e71faf514fc": {
+"id": "5caf3e71faf514fc",
+"move": [
+"6\"",
+"6\"",
+"6\"",
+"6\"",
+"6\"",
+"6\""
+],
+"health": [
+"l",
+"l",
+"l",
+"l",
+"l",
+"l"
+],
+"save": [
+"6+",
+"6+",
+"6+",
+"6+",
+"6+",
+"6+"
+],
+"control": [
+"l",
+"l",
+"I",
+"I",
+"I",
+"I"
+],
+"title": "SISTERS OF SLAUGHTER 4",
+"table": "4 MELEE WEAPONS Attacks Hit Wound Rend Damage Ability\nOnce Per Turn (Army), Enemy Combat Phase hes.",
+"kw": "oe ee * oo Ge ewe he Pi * . a\nvies ah Ue RO Me Bee eee ee! Se re ie ee in Oi oe he xs\nvga <4 Sa) ie ee OO same fe Se ee aa ae eo ee ae ee a Oe ee ee oa ke\nWeis he hee ee gaan SN ag ord Sou Aaa aa aes DNs iia et\nSue Se Woop je OR Et no ee RAE Rg oe a el, ae ew fina BG Meee yf Ie a\nBy rd: Sk ae ta wee ae pA gs ee eee a Lae a oF seit os Wats ky Paes\nrate RANT NG aa tet te aga te Month ie ee aa Bara oe ye 10 tO ee Beant ar Le. eek\nA ia ae Rs heey Yo rij thar OY a) 9 Ras aa Racancg St: Bh et Sp eae\nOL a as hg fay: = Miele) ie hp jes Say ae sank Palate hah ees RT eee he ng oe MANE beknd tae WRIA i ee\neke s oe | Lae hee ORT Raga trees 2! 2 Re ei \"potter E MES Ree I"
+},
+"61c6b8c1a5e27889": {
+"id": "61c6b8c1a5e27889",
+"move": [
+"6\"",
+"6\"",
+"6\"",
+"6\"",
+"6\"",
+"6\""
+],
+"health": [
+"4",
+"4",
+"4",
+"4",
+"4",
+"4"
+],
+"save": [
+"5+",
+"5+",
+"5+",
+"5+",
+"3+",
+"3+"
+],
+"control": [
+"2",
+"2",
+"2",
+"2",
+"2",
+"2"
+],
+"title": "IRONGUTS",
+"table": "Sc MELEE WEAPONS Attacks Hit Wound Rend Damage Ability\nIrongut Weapon 3 4+ 2+ 2 3 =\n_——",
+"kw": "= aaa ‘ . ee a? = ware 4 aS ‘Cmca Divan 4\nKEYWORDS INFANTRY :"
+},
+"6aee39cb49e980dc": {
+"id": "6aee39cb49e980dc",
+"move": [
+"5\"",
+"5\"",
+"5\"",
+"5\"",
+"5\"",
+"5\""
+],
+"health": [
+"6",
+"6",
+"6",
+"6",
+"6",
+"6"
+],
+"save": [
+"3+",
+"3+",
+"3+",
+"3+",
+"3+",
+"3+"
+],
+"control": [
+"2",
+"2",
+"2",
+"2",
+"2",
+"2"
+],
+"title": "CHAOS LORD",
+"table": "4 MELEE WEAPONS Attacks Hit Wound Rend Damage Ability\nReaperblade 5 3+ 3+ 1 2 Crit (Mortal)\na",
+"kw": "| KEYworDs | HERO, INFANTRY |"
+},
+"7ca5b8dba0b486b7": {
+"id": "7ca5b8dba0b486b7",
+"move": [
+"6\"",
+"6\"",
+"6\"",
+"6\"",
+"6\"",
+"6\""
+],
+"health": [
+"4",
+"4",
+"4",
+"4",
+"4",
+"4"
+],
+"save": [
+"5+",
+"5+",
+"5+",
+"5+",
+"5+",
+"5+"
+],
+"control": [
+"2",
+"2",
+"2",
+"2",
+"2",
+"2"
+],
+"title": "LEADBELCHERS",
+"table": "Leadbelcher Gun 15\" D3 A+ 3+ 1 1 -\nRhladaeaningo Rilaw o) At 6) nw a ) a",
+"kw": "2 eee i — a\n' P 7 J ‘ee: . wh. - *\n—) Be ee\n\" ti i : “ a J a = Ta ._"
+},
+"801be5ed1954f292": {
+"id": "801be5ed1954f292",
+"move": [
+"8\"",
+"8\"",
+"S§\"",
+"S§\"",
+"§\"",
+"§\""
+],
+"health": [
+"1",
+"1",
+"1",
+"1",
+"1",
+"1"
+],
+"save": [
+"O+",
+"O+",
+"O+",
+"O+",
+"O+",
+"O+"
+],
+"control": [
+"_",
+"_",
+"_",
+"_",
+"_",
+"_"
+],
+"title": "SKINKS Vv |",
+"table": "Lie RANGED WEAPONS Range Attacks Hit Wound Rend Damage Ability ;\nJavelin or Boltspitter 12\" Z 4+ A+ - 1 Shoot in Combat }\n\na MELEE WEAPONS Attacks Hit Wound Rend Damage Ability b\nMannctanne Dacocer ar Clih 4) At [ere \" 1 r f",
+"kw": "sayeth hyp yn 5 F + ( . <t Se ee @ A: a\nTETRIS Fy my ey) Ua fem le pat EI cae i ie Pee ee Fam or t} Vee er) ~\n, Nay EEA 7 Ai) Siresie Als thei mip iste tied oi ee a) ; \" ¢\néc 2 TES ey SEWER, POOH TA 23 if garrett LPR eel apa ST te GS rt | a u ~ a\n’ : ace pastas oahinr— beanie “am cette es]\nb> . — - os ae a\n; ne r ad wes =.\n: “ it ee Oe\n\\ j 5 fag > Metra -\noY ri Se hel ee"
+},
+"8977df1a4c74a71b": {
+"id": "8977df1a4c74a71b",
+"move": [
+"9\"",
+"9\"",
+"9\"",
+"9\"",
+"9\"",
+"9\""
+],
+"health": [
+"2",
+"2",
+"2",
+"2",
+"2",
+"2"
+],
+"save": [
+"5+",
+"5+",
+"5+",
+"5+",
+"5+",
+"5+"
+],
+"control": [
+"I",
+"I",
+"I",
+"I",
+"I",
+"I"
+],
+"title": "FLAMERS OF TZEENTCH",
+"table": "'4___ RANGED WEAPONS __ Range Attacks Hit Wound Rend Damage Ability |\nWyrdflame 12% 3 3+ 4+ - D3 -\nElamino Mawe 2 Qe At a 1 o",
+"kw": "at a es ee es ee” .. * oe BI ig Reet Sera\n: c ro Ps A — 4 * ia Yas . oo, Coe Se 7 i - 4\n\noa A Bet nae aol wR ed hye ae ed ea 8 2 a Pk et shia So aa ae nahi: § &\n\neo | o-Ps gh “ihe a si 1 ae yar eu : ae ea ta ; a Le ae a i eo an ee -\noS oe ot a er fi Pea ae 4 oe io Vee aga ke ay aa Po 4) \"ei 4 oe *\nov Gee, ee vi; ea <) Mp ic NF a oma eA | ae\nie N ae . ee ee eee. i; i, age, gh Te ek LS ee\npee Ee fae re ees “i er ae So kk. ee i eee ee eg\noes ee nNged hs NS ee oe 7 “te mat 4 a see Cr le S$ Re ce ioe a ge —_ — Ee ae as I ;\nts ee AW ees & _o... 2. ee Ae a so Sp er eae - “a he,\noe ee a ge: : -"
+},
+"8c6c01b87a44a729": {
+"id": "8c6c01b87a44a729",
+"move": [
+"5\"",
+"5\"",
+"5\"",
+"5\"",
+"5\"",
+"5\""
+],
+"health": [
+"5",
+"5",
+"5",
+"5",
+"5",
+"5"
+],
+"save": [
+"4+",
+"4+",
+"4+",
+"4+",
+"4+",
+"4+"
+],
+"control": [
+"2",
+"2",
+"2",
+"2",
+"2",
+"2"
+],
+"title": "MORTISAN OSSIFECTOR",
+"table": "<< MELEE WEAPONS Attacks Hit Wound Rend Damage Ability :\nOssified Talons 3 4+ 4+ - 2 -\nS Your Hero Phase y & gy,",
+"kw": "| KEYWORDS | HERO, WIZARD, INFANTRY, WARD (6+) .\nI a we"
+},
+"8f3fdd095851b7e5": {
+"id": "8f3fdd095851b7e5",
+"move": [
+"8\"",
+"8\"",
+"8\"",
+"8\"",
+"8\"",
+"8\""
+],
+"health": [
+"8",
+"8",
+"8",
+"8",
+"8",
+"8"
+],
+"save": [
+"4+",
+"4+",
+"4+",
+"4+",
+"4+",
+"4+"
+],
+"control": [
+"2",
+"2",
+"2",
+"2",
+"2",
+"2"
+],
+"title": "PUSGOYLE BLIGHTLORD",
+"table": "Sc MELEE WEAPONS Attacks Hit Wound Rend Damage Ability\nBlighted Scythe 3 3+ 3+ 2 1 -\nRot Fly’s Mouthparts and Sting 6 A+ 2+ - 1 Companion",
+"kw": "KEYWORDS CAVALRY, FLY, WARD (5+) ou"
+},
+"96b442d75eace329": {
+"id": "96b442d75eace329",
+"move": [
+"12\"",
+"12\"",
+"12\"",
+"12\"",
+"12\"",
+"12\""
+],
+"health": [
+"5",
+"5",
+"5",
+"5",
+"5",
+"5"
+],
+"save": [
+"5+",
+"5+",
+"5+",
+"5+",
+"5+",
+"5+"
+],
+"control": [
+"2",
+"2",
+"2",
+"2",
+"2",
+"2"
+],
+"title": "HURAKAN WINDMAGE",
+"table": "vA RANGED WEAPONS Range Attacks Hit Wound Rend Damage Ability\nWindblast Vortex 126 1 2+ 3+ 2 D3 5\n\n« MELEE WEAPONS Attacks Hit Wound Rend Damage Ability\nIN Ae oe ed | ae 2 blir AL 1 T)y2 z",
+"kw": "| KEYWORDS | HERO, WIZARD, INFANTRY, FLY f\ni fi ‘i ‘i iy fn A i fi fi f n il e f fr 6 if \" i i ft ("
+},
+"a576631c57122c52": {
+"id": "a576631c57122c52",
+"move": [
+"6\"",
+"6\"",
+"6\"",
+"6\"",
+"6\"",
+"6\""
+],
+"health": [
+"5",
+"5",
+"5",
+"5",
+"5",
+"5"
+],
+"save": [
+"6+",
+"6+",
+"6+",
+"6+",
+"6+",
+"6+"
+],
+"control": [
+"2",
+"2",
+"2",
+"2",
+"2",
+"2"
+],
+"title": "GREY SEER",
+"table": "& MELEE WEAPONS Attacks Hit Wound Rend Damage Ability\nWarpstone Staff 3 4+ A+ 1 D3 -\nYour Hero Phase ma, 2",
+"kw": "il he _ 7” he *\nKEYWORDS HERO, WIZARD, INFANTRY"
+},
+"a8514d12ebcc0207": {
+"id": "a8514d12ebcc0207",
+"move": [
+"7\"",
+"7\"",
+"7\"",
+"7\"",
+"7\"",
+"7\""
+],
+"health": [
+"4",
+"4",
+"4",
+"4",
+"4",
+"4"
+],
+"save": [
+"5+",
+"5+",
+"5+",
+"5+",
+"5+",
+"5+"
+],
+"control": [
+"I",
+"I",
+"I",
+"I",
+"1",
+"1"
+],
+"title": "CRYPT HORRORS Vv",
+"table": "| &« MELEE WEAPONS Attacks Hit Wound Rend Damage Ability\n| Club and Septic Talons 4 A+ 3+ 1 js -\n|",
+"kw": "| | KEYWORDS INFANTRY, KNIGHTS, REINFORCEMENTS, WARD (6+) a"
+},
+"ac1d993eb224a8a2": {
+"id": "ac1d993eb224a8a2",
+"move": [
+"Q\"",
+"Q\"",
+"Q\"",
+"Q\"",
+"8\"",
+"8\""
+],
+"health": [
+"5",
+"5",
+"5",
+"5",
+"5",
+"5"
+],
+"save": [
+"5+",
+"5+",
+"5+",
+"5+",
+"5+",
+"5+"
+],
+"control": [
+"2",
+"2",
+"2",
+"2",
+"2",
+"2"
+],
+"title": "SPIRIT TORMENT",
+"table": "4 MELEE WEAPONS Attacks Hit Wound Rend Damage Ability\nShacklegheist Chains 5 4+ 3+ 1 2 Crit (Auto-wound)\ner",
+"kw": "| Keyworps | HERO, INFANTRY, FLY, WARD (5+)"
+},
+"ad078aa2539b5953": {
+"id": "ad078aa2539b5953",
+"move": [
+"6\"",
+"6\"",
+"6\"",
+"6\"",
+"6\"",
+"6\""
+],
+"health": [
+"1",
+"1",
+"l",
+"l",
+"l",
+"l"
+],
+"save": [
+"4+",
+"4+",
+"4+",
+"4+",
+"4+",
+"4+"
+],
+"control": [
+"I",
+"I",
+"1",
+"1",
+"l",
+"l"
+],
+"title": "VANARI AURALAN WARDENS Vv",
+"table": "4 MELEE WEAPONS Attacks Hit Wound Rend Damage Ability\nWarden Pike and Blade 2 3+ 4+ ‘ 1 pe, het",
+"kw": "| KEYWORDS | INFANTRY, REINFORCEMENTS\ni fi fa 0 ei f fy ‘iy i f o fh limes i Mh f SS el ee — a"
+},
+"aff498695463999c": {
+"id": "aff498695463999c",
+"move": [
+"4\"",
+"4\"",
+"4\"",
+"4\"",
+"4\"",
+"4\""
+],
+"health": [
+"5",
+"5",
+"5",
+"5",
+"5",
+"5"
+],
+"save": [
+"5+",
+"5+",
+"5+",
+"5+",
+"5+",
+"5+"
+],
+"control": [
+"5",
+"5",
+"5",
+"5",
+"5",
+"5"
+],
+"title": "BATTLESMITH",
+"table": "» 4 MELEE WEAPONS Attacks Hit Wound Rend Damage Ability\nAncestral Battle-axe 5 3+ 3+ 1 D 7\nOnce Per Battle. Anv Hero Phase b",
+"kw": "| KEYWoRDs | HERO, INFANTRY, WARD (6+)"
+},
+"b252e6a958f75241": {
+"id": "b252e6a958f75241",
+"move": [
+"6\"",
+"6\"",
+"6\"",
+"6\"",
+"6\"",
+"6\""
+],
+"health": [
+"I",
+"I",
+"I",
+"I",
+"I",
+"I"
+],
+"save": [
+"5+",
+"5+",
+"5+",
+"5+",
+"5+",
+"5+"
+],
+"control": [
+"I",
+"I",
+"I",
+"I",
+"I",
+"I"
+],
+"title": "NAMARTI THRALLS Vv",
+"table": "4 MELEE WEAPONS Attacks Hit Wound Rend Damage Ability\n: Anti-INFANTRY\nLanmari zy 3+ 4+ 1 1 (+1 Rend)",
+"kw": "| KEYWo RDS _| INFANTRY, REINFORCEMENTS )\nRD eI SR RT Sn ON ne MONE LEI SL REY ak"
+},
+"b46de69380ef3136": {
+"id": "b46de69380ef3136",
+"move": [
+"4\"",
+"4\"",
+"4\"",
+"4\"",
+"4\"",
+"4\""
+],
+"health": [
+"l",
+"l",
+"l",
+"l",
+"l",
+"l"
+],
+"save": [
+"5+",
+"5+",
+"5+",
+"5+",
+"5+",
+"5+"
+],
+"control": [
+"I",
+"I",
+"1",
+"1",
+"I",
+"I"
+],
+"title": "DEATHRATTLE SKELETONS",
+"table": "4 MELEE WEAPONS Attacks Hit Wound Rend Damage Ability\nAncient Weapon 2 4+ 4+ - 1 :\nEnd of Any Turn",
+"kw": "| KEYWORDS | INFANTRY, WARD (6+) |\nCer een a Ps cee eee rere Os on nr rere CR Cree ote SS"
+},
+"b72652f6e3d8a78e": {
+"id": "b72652f6e3d8a78e",
+"move": [
+"5\"",
+"5\"",
+"5\"",
+"5\"",
+"5\"",
+"5\""
+],
+"health": [
+"1",
+"1",
+"1",
+"1",
+"1",
+"1"
+],
+"save": [
+"6+",
+"6+",
+"6+",
+"6+",
+"6+",
+"6+"
+],
+"control": [
+"I",
+"I",
+"I",
+"I",
+"I",
+"I"
+],
+"title": "BLOODREAVERS",
+"table": "».4 MELEE WEAPONS Attacks Hit Wound Rend Damage Ability\nReaver Blades De 4+ 3+ = 1\n™ End of Any Turn",
+"kw": "| KEYWORDS | INFANTRY"
+},
+"bc477b1d5f39b30b": {
+"id": "bc477b1d5f39b30b",
+"move": [
+"6\"",
+"6\"",
+"6\"",
+"6\"",
+"6\"",
+"6\""
+],
+"health": [
+"I",
+"I",
+"I",
+"I",
+"I",
+"I"
+],
+"save": [
+"6+",
+"6+",
+"6+",
+"6+",
+"6+",
+"6+"
+],
+"control": [
+"I",
+"I",
+"I",
+"I",
+"I",
+"I"
+],
+"title": "BLISSBARB ARCHERS Vv",
+"table": "Blissbarb Bow 18\" 2 3+ A+ 1 1 -\nQuharite Rlade 1 OX T. At a 1 <",
+"kw": "j\n| KEYWORDS | INFANTRY, REINFORCEMENTS"
+},
+"c20adfe1df9796e4": {
+"id": "c20adfe1df9796e4",
+"move": [
+"12\"",
+"12\"",
+"12\"",
+"12\"",
+"12\"",
+"12\""
+],
+"health": [
+"5",
+"5",
+"5",
+"5",
+"5",
+"5"
+],
+"save": [
+"5+",
+"5+",
+"S+",
+"S+",
+"5+",
+"5+"
+],
+"control": [
+"2",
+"2",
+"2",
+"2",
+"2",
+"2"
+],
+"title": "SNARLBOSS",
+"table": "4 MELEE WEAPONS Attacks Hit Wound Rend Damage Ability\nBoss Loppa 5 4+ 4+ 1 2 -\nSnarlfang’s Slavering Jaws 9) 4+ 3+ - 2 Companion",
+"kw": "| KEYWORDS | HERO, CAVALRY"
+},
+"ca11113ebf98dd00": {
+"id": "ca11113ebf98dd00",
+"move": [
+"8\"",
+"8\"",
+"8\"",
+"8\"",
+"8\"",
+"8\""
+],
+"health": [
+"l",
+"l",
+"l",
+"l",
+"l",
+"l"
+],
+"save": [
+"4+",
+"4+",
+"4+",
+"4+",
+"4+",
+"4+"
+],
+"control": [
+"l",
+"l",
+"l",
+"l",
+"l",
+"l"
+],
+"title": "GRIMGHAST REAPERS",
+"table": "4 MELEE WEAPONS Attacks Hit Wound Rend Damage Ability\nSlasher Scythe 2 A+ 3+ 1 1 Crit (Auto-wound)",
+"kw": "| KEYWO RDS | INFANTRY, FLy, WARD (6+)"
+},
+"cef416e8a94cd818": {
+"id": "cef416e8a94cd818",
+"move": [
+"6\"",
+"6\"",
+"6\"",
+"6\"",
+"6\"",
+"6\""
+],
+"health": [
+"I",
+"I",
+"I",
+"I",
+"I",
+"I"
+],
+"save": [
+"4+",
+"4+",
+"4+",
+"4+",
+"4+",
+"4+"
+],
+"control": [
+"I",
+"I",
+"I",
+"I",
+"I",
+"I"
+],
+"title": "VANARI AURALAN WARDENS W",
+"table": "x MELEE WEAPONS Attacks Hit Wound Rend Damage Ability\nCrit (Mortal),\nWarden’s Pike 2 3+ A+ - 1 Anti-charge\n\n(+1 Rend)",
+"kw": "| KEYWORDS | INFANTRY, REINFORCEMENTS |\nmae’ Bee ~ ——, ee Ce lg SS a a aa ee ae ee — —\" —\" ee ee ee egg ge eee ee"
+},
+"d1d0a405b92b929f": {
+"id": "d1d0a405b92b929f",
+"move": [
+"12\"",
+"12\"",
+"12\"",
+"12\"",
+"12\"",
+"12\""
+],
+"health": [
+"8",
+"8",
+"8",
+"8",
+"8",
+"8"
+],
+"save": [
+"3+",
+"3+",
+"3+",
+"3+",
+"3+",
+"3+"
+],
+"control": [
+"2",
+"2",
+"2",
+"2",
+"2",
+"2"
+],
+"title": "ee ee ee Sh",
+"table": "a MELEE WEAPONS Attacks Hit Wound Rend Damage Ability\nHallowed Greataxe 5 3+ 3+ 2 2 -\nGryph-stalker’s Beak and Talons 3 4+ 3+ 1 2 Companion",
+"kw": ",. 4 Rl tae\n| KEYWORDS | HERO, CAVALRY 3\n=, par"
+},
+"d63e51cbc3f99aa2": {
+"id": "d63e51cbc3f99aa2",
+"move": [
+"14\"",
+"14\"",
+"14\"",
+"14\"",
+"14\"",
+"14\""
+],
+"health": [
+"3",
+"3",
+"3",
+"3",
+"3",
+"3"
+],
+"save": [
+"4+",
+"4+",
+"4+",
+"4+",
+"4+",
+"4+"
+],
+"control": [
+"I",
+"I",
+"l",
+"l",
+"I",
+"I"
+],
+"title": "HURAKAN WINDCHARGERS",
+"table": "vr RANGED WEAPONS Range Attacks Hit Wound Rend Damage Ability\nWindcharger Bow ps 3 3+ A+ 1 1 -\n\n%K MELEE WEAPONS Attacks Hit Wound Rend Damage Ability\nNWAlSwn A pha rene Piawks 1 AL AL ol 1 s",
+"kw": "| KEYworps | CAVALRY\no ri ri f ri fn f fh fi f fh ri fr ri e f i e ri f Fi fi ("
+},
+"df61180209980451": {
+"id": "df61180209980451",
+"move": [
+"5\"",
+"5\"",
+"5\"",
+"5\"",
+"5\"",
+"5\""
+],
+"health": [
+"6",
+"6",
+"6",
+"6",
+"6",
+"6"
+],
+"save": [
+"3+",
+"3+",
+"3+",
+"3+",
+"3+",
+"3+"
+],
+"control": [
+"5",
+"5",
+"5",
+"5",
+"5",
+"5"
+],
+"title": "KNIGHT-VEXILLOR",
+"table": "4 MELEE WEAPONS Attacks Hit Wound Rend Damage Ability\nSigmarite Warblade 4 3+ 3+ 1 2 -\na0. I 4\n%S Your Hero Phase = Nee le ‘a",
+"kw": "ee? oo a th a ae\nTEE as a OP got"
+},
+"ea81643b0a0a0523": {
+"id": "ea81643b0a0a0523",
+"move": [
+"JO+S",
+"JO+S",
+"JO+S",
+"JO+S",
+"JO+S",
+"JO+S"
+],
+"health": [
+"2",
+"2",
+"2",
+"2",
+"2",
+"2"
+],
+"save": [
+"6+",
+"6+",
+"6+",
+"6+",
+"6+",
+"6+"
+],
+"control": [
+"I",
+"I",
+"I",
+"I",
+"I",
+"I"
+],
+"title": "SQUIG HOPPERS",
+"table": "« MELEE WEAPONS Attacks Hit Wound Rend Damage Ability\nSlitta 2 A+ 5+ - 1 -\nSquig’s Fang-filled Gob 3 A+ 3+ 1 1 Companion",
+"kw": "| KEYWORDS | CAVALRY, FLY F |"
+},
+"ed30cee5cef9d044": {
+"id": "ed30cee5cef9d044",
+"move": [
+"12\"",
+"12\"",
+"12\"",
+"12\"",
+"12\"",
+"12\""
+],
+"health": [
+"8",
+"8",
+"8",
+"8",
+"8",
+"8"
+],
+"save": [
+"4+",
+"4+",
+"4+",
+"4+",
+"4+",
+"4+"
+],
+"control": [
+"2",
+"2",
+"2",
+"2",
+"2",
+"2"
+],
+"title": "AKHELIAN ALLOPEX Vv",
+"table": "71 RANGED WEAPONS Range Attacks Hit Wound Rend Damage Ability\nRazorshell Harpoon Launcher 18\" 2 3+ 2+ 1 3 Ant MONS\n(+1 Rend)\n4 MELEE WEAPONS Attacks Hit Wound Rend Damage Abilit",
+"kw": "ee —C Sy — >, ee - ee ae\n\n: <a at -— ~ aa a\n| KEYworDS | CAVALRY, FLY, REINFORCEMENTS ;\nAE AAR em con en OR NUR ON AEE LE een NSN CIS Nook AMM ee TEMES one"
+},
+"f0b76dd83bb95781": {
+"id": "f0b76dd83bb95781",
+"move": [
+"5\"",
+"5\"",
+"5\"",
+"5\"",
+"5\"",
+"5\""
+],
+"health": [
+"1",
+"1",
+"1",
+"1",
+"1",
+"1"
+],
+"save": [
+"6+",
+"6+",
+"6+",
+"6+",
+"6+",
+"6+"
+],
+"control": [
+"l",
+"l",
+"I",
+"I",
+"1",
+"1"
+],
+"title": "GNOBLARS VW",
+"table": "Sharp Stuff 8\" 1 A+ 5+ - 1 -\nMatlev Accartment af Weannnc 1 l= [=e a 1 Hf",
+"kw": "| KEYWORDS | INFANTRY, REINFORCEMENTS"
+},
+"f375cd6075cca0f2": {
+"id": "f375cd6075cca0f2",
+"move": [
+"10\"",
+"10\"",
+"10\"",
+"10\"",
+"10\"",
+"10\""
+],
+"health": [
+"7",
+"7",
+"7",
+"7",
+"7",
+"7"
+],
+"save": [
+"3+",
+"3+",
+"3+",
+"3+",
+"3+",
+"3+"
+],
+"control": [
+"2",
+"2",
+"2",
+"2",
+"2",
+"2"
+],
+"title": "FREEGUILD CAVALIER-MARSHAL",
+"table": "Dragoon Pistol 10\" 2 3+ A+ 1 1 Shoot in Combat\nMacter_faraed T anocward fe Qare At 1 ) x",
+"kw": ", ee — Enh\n_ am gem gem 6D gem 2 2 OE 2 gm 2 ge a ie oh) 2 ee eo oe or oo oe oe ee oe eee ee eee ge A zs"
+},
+"f4755ded35ca7d2d": {
+"id": "f4755ded35ca7d2d",
+"move": [
+"8\"",
+"8\"",
+"8\"",
+"8\"",
+"8\"",
+"8\""
+],
+"health": [
+"5",
+"5",
+"5",
+"5",
+"5",
+"5"
+],
+"save": [
+"2+",
+"2+",
+"2+",
+"2+",
+"2+",
+"2+"
+],
+"control": [
+"2",
+"2",
+"2",
+"2",
+"2",
+"2"
+],
+"title": "MIGHTY SKULLCRUSHERS",
+"table": "».4 MELEE WEAPONS Attacks Hit Wound Rend Damage Ability\nBloodglaive 3 3+ 3+ 1 1 Charge (+1 Damage)\nJuggernaut’s Brazen Hooves 2 4+ Ry: 1 D3 Companion\nae iy",
+"kw": "—\" ° [LA bi y £ a n S Ri \" +\nKEYWORDS CAVALRY"
+},
+"f603433eb534b1d3": {
+"id": "f603433eb534b1d3",
+"move": [
+"6\"",
+"6\"",
+"6\"",
+"6\"",
+"6\"",
+"6\""
+],
+"health": [
+"5",
+"5",
+"5",
+"5",
+"5",
+"5"
+],
+"save": [
+"5+",
+"5+",
+"5+",
+"5+",
+"5+",
+"5+"
+],
+"control": [
+"2",
+"2",
+"2",
+"2",
+"2",
+"2"
+],
+"title": "SHARDSPEAKER OF SLAANESH",
+"table": "ed MELEE WEAPONS Attacks Hit Wound Rend Damage Ability\nHaze Staff 3 3+ A+ 1 D3 -\nFN\nf+ Your Hero Phase fis *¥",
+"kw": "eso, WizarvyIneantey ;\nHERO, WIZARD, INFANTRY :"
+},
+"08368752e4c24016": {
+"id": "08368752e4c24016",
+"move": [
+"6\"",
+"6\"",
+"6\"",
+"6\"",
+"6\"",
+"6\""
+],
+"health": [
+"I",
+"I",
+"I",
+"I",
+"I",
+"I"
+],
+"save": [
+"6+",
+"6+",
+"6+",
+"6+",
+"6+",
+"6+"
+],
+"control": [
+"I",
+"I",
+"I",
+"I",
+"I",
+"I"
+],
+"title": "WITCH AELVES Vv",
+"table": "&« MELEE WEAPONS Attacks Hit Wound Rend Damage Ability\nPaired Sciansa 3 3+ A+ - 1 Crit (Auto-wound)",
+"kw": "}\n| KEYWORDS INFANTRY, REINFORCEMENTS, WARD (6+) |"
+},
+"383d81a888eb608b": {
+"id": "383d81a888eb608b",
+"move": [
+"8\"",
+"8\"",
+"8\"",
+"8\"",
+"8\"",
+"8\""
+],
+"health": [
+"3",
+"3",
+"3",
+"3",
+"3",
+"3"
+],
+"save": [
+"4+",
+"4+",
+"4+",
+"4+",
+"4+",
+"4+"
+],
+"control": [
+"l",
+"l",
+"l",
+"l",
+"l",
+"l"
+],
+"title": "SPIRIT HOSTS",
+"table": "4 MELEE WEAPONS Attacks Hit Wound Rend Damage Ability\nSpectral Claws and Daggers 6 A+ 4+ - 1 Crit (Auto-wound)",
+"kw": "2 dy g = Li F., - . ne + il i es aT:\n| KEYworDs | INFANTRY, FLy, WARD (6+)"
+},
+"5a31901afb13e058": {
+"id": "5a31901afb13e058",
+"move": [
+"12\"",
+"12\"",
+"12\"",
+"12\"",
+"12\"",
+"12\""
+],
+"health": [
+"5",
+"5",
+"5",
+"5",
+"5",
+"5"
+],
+"save": [
+"4+",
+"4+",
+"4+",
+"4+",
+"4+",
+"4+"
+],
+"control": [
+"2",
+"2",
+"2",
+"2",
+"2",
+"2"
+],
+"title": "REVENANT SEEKERS",
+"table": "&« MELEE WEAPONS Attacks Hit Wound Rend Damage Ability\nSeeker’s Sickle 3 3+ A+ 1 1 Crit (Mortal)\nDragonspite’s Mandibles g 4+ 3+ 1 p Companion",
+"kw": "KEYWORDS CAVALRY, FLY\n= a : = : ¥ “a _—— o—— we es { : so - ——— a = ” ~~ — sad"
+},
+"8ef7aaea7cc2a574": {
+"id": "8ef7aaea7cc2a574",
+"move": [
+"5\"",
+"5\"",
+"5\"",
+"5\"",
+"5\"",
+"5\""
+],
+"health": [
+"4",
+"4",
+"4",
+"4",
+"4",
+"4"
+],
+"save": [
+"3+",
+"3+",
+"3+",
+"3+",
+"3+",
+"3+"
+],
+"control": [
+"I",
+"I",
+"I",
+"I",
+"1",
+"1"
+],
+"title": "IMMORTIS GUARD",
+"table": "4 MELEE WEAPONS Attacks Hit Wound Rend Damage Ability\n| Dread Halberd 3 3+ 3+ 1 2 -\nAr.",
+"kw": "| KEYWORDS | INFANTRY, WARD (6+) e\n- 4 — ee ae Pe 4 es >> ax Oa oe ee Lie ti mre -— ff ee eee ee hte ee gm aN Oo mane, a ss ey F Cee ee ae ter eae a Z “on x a a ae coulis ca a ie a . = ai ~~ mt wh"
+},
+"9e74dcbd86a60180": {
+"id": "9e74dcbd86a60180",
+"move": [
+"12\"",
+"12\"",
+"12\"",
+"12\"",
+"12\"",
+"12\""
+],
+"health": [
+"2",
+"2",
+"2",
+"2",
+"2",
+"2"
+],
+"save": [
+"5+",
+"5+",
+"5+",
+"5+",
+"5+",
+"5+"
+],
+"control": [
+"I",
+"I",
+"I",
+"I",
+"1",
+"1"
+],
+"title": "WOLFGIT RETINUE",
+"table": "Grot Bow 15\" 2 At+ 5+ - 1 -\nCtahhin? Ctikka ) At [eh 3 1 a",
+"kw": "ae iil o/s = NbS.2 Se i\n| KEYWORDS | CAVALRY"
+},
+"a787aa5fc46aaafc": {
+"id": "a787aa5fc46aaafc",
+"move": [
+"4\"",
+"4\"",
+"4\"",
+"4\"",
+"4\"",
+"4\""
+],
+"health": [
+"2",
+"2",
+"2",
+"2",
+"2",
+"2"
+],
+"save": [
+"6+",
+"6+",
+"6+",
+"6+",
+"6+",
+"6+"
+],
+"control": [
+"I",
+"I",
+"I",
+"I",
+"I",
+"I"
+],
+"title": "HEARTHGUARD BERZERKERS",
+"table": "».4 MELEE WEAPONS Attacks Hit Wound Rend Damage Ability\nFlamestrike Poleaxe Dy 3+ 3+ 1 2 Crit (Mortal)",
+"kw": "| KEYWO! R DS INFANTRY, WARD (6+)"
+},
+"e472c1a47c7c421d": {
+"id": "e472c1a47c7c421d",
+"move": [
+"4\"",
+"4\"",
+"4\"",
+"4\"",
+"4\"",
+"4\""
+],
+"health": [
+"2",
+"2",
+"2",
+"2",
+"2",
+"2"
+],
+"save": [
+"6+",
+"6+",
+"6+",
+"6+",
+"6+",
+"6+"
+],
+"control": [
+"I",
+"I",
+"I",
+"I",
+"I",
+"I"
+],
+"title": "PLAGUEBEARERS",
+"table": "ek MELEE WEAPONS Attacks Hit Wound Rend Damage Ability\nPlaguesword 1 A+ 3+ - 1 Crit (Mortal)\nj",
+"kw": "| KEYWORDS | INFANTRY, WARD (5+) 4"
+},
+"e907d204031898c4": {
+"id": "e907d204031898c4",
+"move": [
+"4\"",
+"4\"",
+"4\"",
+"4\"",
+"4\"",
+"4\""
+],
+"health": [
+"3",
+"3",
+"3",
+"3",
+"3",
+"3"
+],
+"save": [
+"3+",
+"3+",
+"3+",
+"3+",
+"3+",
+"3+"
+],
+"control": [
+"I",
+"I",
+"I",
+"I",
+"I",
+"I"
+],
+"title": "PUTRID BLIGHTKINGS",
+"table": "4 MELEE WEAPONS Attacks Hit Wound Rend Damage Ability\nBlighted Weapon 4 3+ 3+ 1 1 -\nBf End of Anv Turn",
+"kw": "| KEYWORDS | INFANTRY, WARD (5+) .\nee -—"
+},
+"e931bf56843283e8": {
+"id": "e931bf56843283e8",
+"move": [
+"A\"",
+"A\"",
+"4\"",
+"4\"",
+"4\"",
+"4\""
+],
+"health": [
+"0",
+"0",
+"0",
+"0",
+"0",
+"0"
+],
+"save": [
+"IT",
+"IT",
+"IT",
+"IT",
+"ITF",
+"ITF"
+],
+"control": [
+"ATTD",
+"ATTD",
+"ATTODO",
+"ATTODO",
+"ATT D",
+"ATT D"
+],
+"title": "OATHKEEPER CANNON | !",
+"table": "* Lar\n\nGi je\nOathkeeper Shot 24\" 3 A+ 2+ 2 D3+2 - Ve\n\n(Fale\n\ni s(OathkeeperCrewTools a a",
+"kw": "SOS COTES LOSS COSTES EE at hy:\nAAS BORE EE HOTCHKISS OIEA CE Se —— ~ - - = VP\nSSS mean BEDE OEE IEE. ss be ee\n4 * e \\ aie > \\ ~.\n\\ “ X ¢ } x =\n\\ Nee j / ar\n\\ \\ )"
+},
+"e9a65e6e24cb51be": {
+"id": "e9a65e6e24cb51be",
+"move": [
+"4\"",
+"4\"",
+"4\"",
+"4\"",
+"4\"",
+"4\""
+],
+"health": [
+"5",
+"5",
+"5",
+"5",
+"5",
+"5"
+],
+"save": [
+"5+",
+"5+",
+"5+",
+"5+",
+"5+",
+"5+"
+],
+"control": [
+"2",
+"2",
+"2",
+"2",
+"2",
+"2"
+],
+"title": "SPOILPOX SCRIVENER",
+"table": "Disgusting Sneezes ie D6 2+ 4+ - 1 Shoot in Combat\nTDicteonded Maw 2 At Qa 1 ) rm",
+"kw": "q\n| KEYWORDS | HERO, INFANTRY, WARD (5+) |\n——— SS ee Oe B - ‘"
+},
+"f07353ec9d8776de": {
+"id": "f07353ec9d8776de",
+"move": [
+"14\"",
+"14\"",
+"14\"",
+"14\"",
+"14\"",
+"14\""
+],
+"health": [
+"10",
+"10",
+"10",
+"10",
+"10",
+"10"
+],
+"save": [
+"2+",
+"2+",
+"2+",
+"2+",
+"2+",
+"2+"
+],
+"control": [
+"2",
+"2",
+"2",
+"2",
+"2",
+"2"
+],
+"title": "GRUNDSTOK GUNHAULER",
+"table": "Sky Ordnance 15\" 3 A+ 3+ 2 3 -\nRaardino Weannnc A At At Z 1 z",
+"kw": "> » AN i. ee e\nKEYWORDS WAR MACHINE, FLY f"
+},
+"f118c0369e08a0ad": {
+"id": "f118c0369e08a0ad",
+"move": [
+"14\"",
+"14\"",
+"14\"",
+"14\"",
+"14\"",
+"14\""
+],
+"health": [
+"3",
+"3",
+"3",
+"3",
+"3",
+"3"
+],
+"save": [
+"5+",
+"5+",
+"5+",
+"5+",
+"5+",
+"5+"
+],
+"control": [
+"I",
+"I",
+"I",
+"I",
+"I",
+"I"
+],
+"title": "SCREAMERS OF TZEENTCH",
+"table": "SC MELEE WEAPONS Attacks Hit Wound Rend Damage Ability\na Lamprey. Bite gigs 22 iis ct a ey Stel ee\nBf Your Movement Phase ee ee”",
+"kw": "aie es it ete oe . . aie” & kg - se . ae $e Wb\ni a oe on = | — ee oe ee ky a: 4, >» wo . ny\n. s oe ee FP my aa Ae eee 4 he lh hd .\n— 6S ee fee ace 4 i e® A ee ass ee <2 Piet ey ! ‘ ae 8 :\ney oman Rae que a oe c age ser Ses yt i ae te oe Pe el 4 toy oe ae\nee re ee nae: Schr eee ao Of 2) es. on ad = A Bi, td, 3 > foe me\nee ere a ae , Ome os ee ys Soe Ye ee Ma, Be ws oe oe 2: : '\n_ q cg ate eee oo oe: ee 1. Se Syo e\nBe ee eS 4 Sa a Saat\n- = er he oe oe tee a  . :"
+},
+"f26a3d810d1b46d0": {
+"id": "f26a3d810d1b46d0",
+"move": [
+"| eo he",
+"| eo he",
+"wmfN\"",
+"wmfN\"",
+": ke",
+": ke"
+],
+"health": [
+"%",
+"%",
+"9",
+"9",
+"%",
+"%"
+],
+"save": [
+"A+",
+"A+",
+"A+",
+"A+",
+"A+",
+"A+"
+],
+"control": [
+"T",
+"T",
+"T",
+"T",
+"T",
+"T"
+],
+"title": "GOSSAMID ARCHERS",
+"table": "Gossamid Bow 12) 2 3+ A+ 1 1 Shoot in Combat\nCrnel Talanc 1 Qa An a: 1 S",
+"kw": "KEYWORDS INFANTRY, FLY og\n: = a ~ - : — —_— oS t — Se = —w =< af"
+}
+}

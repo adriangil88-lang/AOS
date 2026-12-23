@@ -1,0 +1,103 @@
+BATTLE TRAITS
+
+34¥ Deployment Phase
+
+A Once Per Turn (A
+
+STORM BREWING: The Muy Movemcht Bia
+aelves of the Hurakan temple PULLED BY TI
+have long trained to work with The Hurakan alloy
+the winds to gain an advantage to be pulled by the
+
+in battle. tactical locations.
+
+Declare: Pick a fri
+is not in combat tc
+
+Declare: Pick a battlefield edge
+to be the target.
+
+Effect: That battlefield edge
+
+is leeward. For the rest of the
+battle, each time a friendly RIDE
+THE HuRRICANE ability is
+used, after that ability has been
+resolved, change the leeward
+battlefield edge to the next
+
+edge clockwise.
+
+Effect: The target «
+but must end that
+
+to the leeward bat
+It can pass throug!
+ranges of enemy u
+end that move in c
+
+KEYWORDS [Ru
+
+LIFTED DEBRIS: The lesser spirits of the wind
+aid the battle by lifting chunks of debris and hurling
+them towards the enemy.
+
+Declare: Pick an enemy unit that is closer to the
+leeward battlefield edge than the large terrain feature
+
+within friendly territory to be the target.
+
+Effect: Roll a number of dice equal to the current
+battle round number. For each 3+, inflict 1 mortal
+damage on the target.
+
+@@@@
+% Once Per Turn (Army), Reaction:
+You declared an ATTACK ability
+
+GALE FORCE: Aligning their
+attacks with the direction of
+
+the wind allows the Hurakan to
+strike with deadlier force.
+
+THE WINDS:
+llow themselves
+the winds to more
+oS.
+
+friendly unit that
+it to be the target.
+
+Used By: The unit using that
+ATTACK ability.
+
+Effect: Add 1 to hit rolls for
+attacks made as part of that
+
+ret can move D6"
+1at move closer
+
+battlefield edge. ATTACK ability if the target
+
+ugh the combat of that ability is closer to the
+
+y units but cannot leeward battlefield edge than the
+in combat. unit using this ability.
+
+ng regiment abilities. i)
+
+: A Once Per Battle (Army), Enemy Hero Phase
+
+ROARING HEADWIND: The Hurakan call on
+the greater spirits of the wind to deliver one great gust
+to push back the enemy.
+
+RIDE THE HURRICANE
+
+Declare: Pick an enemy unit to be the target.
+
+Effect: For the rest of the turn, each time the target
+
+uses a MOVE ability, it must end that move closer to
+the leeward battlefield edge.

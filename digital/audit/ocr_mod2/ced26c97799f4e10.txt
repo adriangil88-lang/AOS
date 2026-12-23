@@ -1,0 +1,58 @@
+CONTROL
+
+The most numerous of the
+Mawseekers, Cleavers are ogor
+zealots who have entirely given
+themselves to the Gulping God
+
+and his demand for mindless,
+cosmic consumption. They
+serve the Butchers by collecting
+bloody ‘ingredients’ for the
+
+' meat-masters’ pots, empowering
+
+their primitive magics while
+seeking enemy mages and
+invokers to feast on.
+
+The Cleavers believe that by
+consuming this arcane meat,
+they will receive a divine
+blessing. Some sort of ‘blessing’
+does indeed seem to touch them,
+though it serves to make them
+more hideously ferocious.
+
+<< MELEE WEAPONS
+
+Cleaver’s Tools
+
+A TASTE FOR THE ARCANE:
+‘The flesh of shamans and other
+cunning folk is a prized delicacy to
+the Cleavers, and so they will lay
+into mystically attuned enemies
+
+| with terrifying vigour.
+
+Effect: This unit’s melee weapons
+| have Crit (2 Hits) while it is in
+combat with an enemy WIZARD
+or PRIEST.
+
+@@@@
+EARHEAD WARSCROLL «
+
+CLEAVERS
+
+Attacks Hit Wound Rend Damage Ability
+4 4+ 2+ 2 3 2
+
+PRNo-
+| Waseee
+
+32a —~_
+
+INFANTRY, WARD (6+)
+

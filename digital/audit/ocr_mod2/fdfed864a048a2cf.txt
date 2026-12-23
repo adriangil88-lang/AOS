@@ -1,0 +1,26 @@
+<+ Any Combat Phase
+
+BEAST OF THE DARK JUNGLES: The perilous
+jungles of the Seraphon are the hunting grounds of the
+mighty Carnosaur, a reptilian titan that strikes fear
+and awe into the hearts of its enemies.
+
+Declare: Pick your general to use this ability if they
+are in combat.
+
+Effect: Pick 1 of the following:
+
+Gargantuan Jaws: Pick an enemy unit in combat
+with your general and roll a dice. If the roll exceeds
+that unit’s Health characteristic, 1 model in that unit
+is slain.
+
+Roar: Pick an enemy unit in combat with your
+general. Subtract D6 from that unit’s control score
+this turn.
+@@@@
+Kroxigor
+
+— i
+4 — Fae er :
+ee io, CE wo ole hg me

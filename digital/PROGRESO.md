@@ -217,3 +217,9 @@ Motor corregido: (1) Channel Wrath ahora suma +1 también a las tiradas de CANTO
 
 ## Oráculo 15 — fidelidad de perfiles (22-dic-2026)
 - A) motor vs data/*.json en los 43 ejércitos (modelos, Move, Health, Save, Control, Ward, keywords, armas, peanas, general): 213 unidades, 359 armas, 2088 comprobaciones, sin violaciones. B) contraste independiente con el PDF original por OCR (audit/ocr15): 192 armas confirmadas del todo, 96 parciales, 5 conflictos revisados a mano (OCR), sin errores de dato. Mutantes (Health, Ward, arma del PDF) detectados. Límites listados en el propio oráculo.
+
+## Oráculo 15 — contraste con tarjetas oficiales del mod (v7.1.0) · 23-dic-2026
+- Partes C/D/E: estadísticas, palabras clave, texto de habilidades y tablas de armas contra 354 tarjetas oficiales (OCR zonal, `audit/tools/mod_cards.py`, `audit/ocr_mod*/`). Estadísticas confirmadas 649/664, 0 conflictos; armas sin errores reales.
+- 6 diferencias reales de texto (tarjeta más nueva que el PDF de marzo) corregidas en datos y motor: The Quarry (cualquier unidad enemiga, también en reserva), Savagery Upon Savagery (sin condición de Ataques), Sustained by Gore (muerte de modelos → Heal D3), Black-hearted Conqueror (0 DPP cuenta como 1 DPP a ≤6"+3"/DPP y visible), Discorporate de Cursed Shacklehorde (Once Per Turn (Army), 3+, resto del turno), Glorious Death (sin condición de 12" del general). Parte F del oráculo vigila que no se reviertan.
+- Pendiente: 71 frases no confirmadas por OCR ilegible (`audit/frases_no_confirmadas.json`) y 134 cabeceras de temporización a revisar (`audit/diferencias_temporizacion.json`, casi todas ruido de OCR).
+- Regresión: oráculos 1–15 sin violaciones; sim_test base idéntico. sw `aos-v144`.

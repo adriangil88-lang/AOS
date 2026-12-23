@@ -21,5 +21,5 @@
  "abil":[{"n":"Swift Attackers","t":"Passive","text":"Effect: Subtract 1 from hit rolls for shooting attacks that target this unit."}]},
 {"n":"Darkoath Marauders","models":10,"reinforcement":true,"mv":5,"hp":1,"sv":"5+","ctl":1,"kw":["INFANTRY","REINFORCEMENTS"],
  "weapons":[{"n":"Raider Weapons","k":"melee","a":"2","h":"4+","w":"3+","r":"-","d":"1","ab":"-"}],
- "abil":[{"n":"Glorious Death","t":"Passive","text":"Effect: While this unit is wholly within 12\" of your general, each time a model in this unit is slain by a combat attack and that model was in combat with the attacking unit, roll a dice. On a 5+, inflict 1 mortal damage on the attacking unit after the FIGHT ability has been resolved."}]}
+ "abil":[{"n":"Glorious Death","t":"Passive","text":"Effect: Each time a model in this unit is slain by a combat attack and that model was in combat with the attacking unit, roll a dice. On a 5+, inflict 1 mortal damage on the attacking unit after the FIGHT ability has been resolved."}]}
 ]}

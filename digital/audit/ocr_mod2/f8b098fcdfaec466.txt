@@ -1,0 +1,68 @@
+ARCANE PROWESS: The Cathallar of this
+Glittering Phalanx keeps a hidden reserve of
+aetherquartz to bolster their sorcery in battle.
+
+Effect: Add 1 to casting rolls for your general.
+
+ENHANCEMENTS: Give your general | of the follow
+
+4* Your Hero Phase
+
+OVERWHELMING HEAT: The Cathallar
+summons oppressive heat to sap their foes’ strength.
+
+Declare: Pick a visible enemy unit within 24" of your
+general, then make a casting roll of 2D6.
+
+Effect: On a 7+, halve the Move characteristic of
+that unit until the start of your next turn and roll
+a dice. If the roll equals or exceeds that unit’s Save
+characteristic, inflict D3 mortal damage on it.
+
+A Your Movement Phase
+
+WAYSTONE: This sliver of dark rock illuminates
+hidden paths around the bearer in stark relief.
+
+Effect: Remove your general from the battlefield and
+
+set them up again anywhere on the battlefield more
+than 6" from all enemy units.
+
+@@@@
+y regiment abilities.
+] U Passive
+
+HEIGHTENED REFLEXES: The keen senses of
+these warriors are second to none.
+
+Effect: Add 1 to save rolls for friendly units that use a
+Fignt ability immediately after another friendly unit
+because of the ‘Lightning Reactions’ ability, until the
+end of the phase.
+
+lowing enhancements.
+
+q @ Your Hero Phase
+
+PROTECTION OF HYSH: The caster opens their
+arms wide, creating a field of glowing energy that
+protects all of the caster’s allies that are nearby.
+
+Declare: Pick a visible friendly unit wholly within
+12" of your general to be the target, then make a
+casting roll of 2D6.
+
+Effect: On a 7+, the target has WARD (5+) until the
+start of your next turn.
+
+A Your Hero Phase
+
+SPEED OF HYSH: The Cathallar magically
+empowers their allies to move with light’s swiftness.
+
+Declare: Pick a visible friendly unit wholly within
+18" of your general, then make a casting roll of 2D6.
+
+Effect: On a 5+, double the Move characteristic of
+that unit until the start of your next turn.

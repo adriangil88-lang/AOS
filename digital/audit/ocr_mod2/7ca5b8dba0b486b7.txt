@@ -1,0 +1,42 @@
+MOVE -
+6" e SPEA
+
+4 5+ § LEA
+
+2 Mal RANGED WEAPONS Ra
+CONTROL Leadbelcher Gun 1
+The blackpowder- obsessed Blud geoning Blow
+
+» gunners known as Leadbelchers
+lumber into battle, blasting
+away with their massive guns
+and utilising them as makeshift
+bludgeons should the foe be
+foolish enough to engage them in
+hand-to-hand combat.
+
+FIRING FROM THE BELLY: An ogor’s stu
+recoil of even cannon-sized weapons.
+
+Effect: Add 1 to hit rolls for this unit’s shootin
+Move ability this turn.
+
+| KEYWORDS |
+@@@@
+iARHEAD WARSCROLL
+
+ADBELCHERS
+
+Hit Wound Rend Damage Ability
+
+15" D3 4+ 3+ 1 1 -
+Attacks Hit Wound Rend Damage Ability
+
+2 A+ 2+ z 2 5
+
+sturdy frame easily absorbs the
+
+ting attacks if it has not used a
+
+INFANTRY
+

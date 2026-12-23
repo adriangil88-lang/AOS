@@ -1,0 +1,81 @@
+‘REGIMENT ABILITIES: Pick 1 of the following
+
+A Once Per Battle, Any Hero Phase
+
+GUIDED BY INGHILDE: As these warriors step
+onto the battlefield from a hidden path, it seems their
+prayers to Inghilde have been answered.
+
+Declare: Pick a friendly INFANTRY unit to be
+the target.
+
+Effect: Remove the target from the battlefield and set
+it up again on the battlefield more than 6" from all
+enemy units.
+
+HANCEMENTS: Give nie general 1 of the follo
+
+@ Once Per Battle, Your Hero Phase 3
+
+BRAZEN INTIMIDATION: Hjulda’s intense
+glare and bellowed oaths leave her enemies in no
+doubt as to the hatred she has for them.
+
+Declare: Pick a visible enemy unit within 12" of your
+general to be the target.
+
+Effect: Subtract D6 from the target’s control score
+until the start of your next turn.
+
+* Passive
+RAGNISSON’S COBALT ALE: Hjulda managed
+to source a cask of this sought-after ale before the
+battle. Drinking the whole lot has left her invigorated
+and ready to lop heads.
+
+Effect: Add 2 to the Attacks characteristic of your
+general’s melee weapon.
+
+@@@@
+SETTLE THE GRUDGE: There is one among the
+enemy who has committed grievous wrongs against
+the clan. It is time for retribution!
+
+Declare: Pick an enemy unit to be grudged.
+
+Effect: For the rest of the battle, you can re-roll
+hit rolls of 1 for combat attacks made by friendly ;
+INFANTRY units that target the grudged unit. B s
+
+iC : L wr
+es je is Bs 5 ae
+
+:
+WELL-HONED TACTICS: Hjulda is no fool -
+
+she knows that an orderly retreat at a critical moment
+can tip the scales of battle.
+
+Declare: Pick a visible friendly unit wholly within
+12" of your general to be the target.
+
+Effect: The target can use RETREAT abilities and still
+use CHARGE abilities later in the turn. In addition,
+no mortal damage is inflicted on the target by
+RETREAT abilities it uses this turn.
+
+E A Enemy Shooting Phase
+GRUDGE-LED RETRIBUTION: Shoot at us,
+
+would you? Well, there’s an axe here with your name
+on it!
+
+Declare: Pick a friendly unit that is not in combat
+and had any damage points allocated to it this phase
+to be the target.
+
+Effect: The target can use the ‘Normal Move’ ability
+as if it were your movement phase.
+
+t
+

@@ -1,0 +1,74 @@
+MOVE
+
+6"
+
+4
+D+ 3
+
+a 5 ZA RANGED WEAPONS Ra
+CONTROL Mantrapper Crossbow L
+$c MELEE WEAPONS
+Mantrappers are led by an Frost Sabre’s Fangs
+Icebrow Hunter, a particularly Culli Knif,
+foul-tempered and cruel ogor TS eee
+
+with a keen nose for fresh meat.
+They favour catching their prey U Passive
+
+with a crossbow-launched snare STAYING USEFUL: The
+
+that shatters bones with its iron ;
+jaws. Despite their constant Hunter’s companions are handy
+
+jabbering and bickering, the spotters and trackers
+ogor’s accompanying Gnoblar
+companions are tolerated
+
+Effect: While any of this unit’s
+
+only because they are useful Gnoblar or Frost Sabre tokens
+for carrying weapons, setting are on the battlefield, this unit has
+trap triggers and carrying out WARD (5+).
+
+whatever tasks the Icebrow
+
+Hunter considers beneath him. Each time you make a successful
+
+ward roll for this unit, remove
+1 of this unit’s tokens from
+the battlefield.
+
+If this unit’s Frost Sabre token has
+been removed, it can no longer
+attack with its Frost Sabre’s Fangs.
+
+@@@@
+EARHEAD WARSCROLL e
+
+ANTRAPPERS
+
+Range Attacks Hit Wound Rend Damage Ability
+M24 ye 4+ a 1 D3 .
+Attacks Hit Wound Rend Damage Ability
+3 4+ 3+ 1 1 Companion
+4 4+ 2 1 2 ~
+
+Your Hero Phase
+
+NO SLACKING!: The Icebrow
+Hunter that leads the Mantrappers
+gets his followers in line with a
+menacing snort.
+
+Declare: Pick a friendly
+INFANTRY unit wholly within 12"
+of this unit.
+
+Effect: Roll a dice On a 34, add the
+result to the target’s control score
+until the start of your next turn.
+
++
+
+HERO, INFANTRY
+

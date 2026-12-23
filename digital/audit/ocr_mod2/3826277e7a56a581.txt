@@ -1,0 +1,58 @@
+‘BATTLE TRAITS
+
+BLOOD RITES ‘ROUND ABIL.
+
+Before battle, the Daughters take
+
+part in holy rites of blood-letting. Ql
+
+With each sacrifice, the faithful 1 beat hc
+
+are imbued with a fraction of their
+
+goddess’s furious power. Effect:
+HI
+
+At the start of each battle round, all > Hate, t
+
+friendly units gain the Blood Rites
+
+passive ability that corresponds to Effect:
+
+the current battle round number, as
+
+shown in the table on the right (units ESZE
+
+keep all Blood Rites abilities gained 2
+
+in previous battle rounds). Effect:
+SL
+imbuee
+
+4
+
+Effect:
+this ur
+
+@@@@
+QUICKENING BLOODLUST: The Khainites’ hearts
+t harder and their strides lengthen in anticipation of battle.
+
+oct: Add 1 to run rolls for this unit.
+
+HEADLONG FURY: Reciting the catechism of Crimson
+fe, the Khainites rush ahead in their eagerness to slaughter.
+
+>ct: Add 1 to charge rolls for this unit.
+
+ZEALOT’S RAGE: The faithful draw the god’s
+rderous spirit to the battlefield.
+
+oct: Add 1 to hit rolls for combat attacks made by this unit.
+
+SLAUGHTERER’S STRENGTH: Khaine’s flock are
+yued with shocking strength.
+
+ect: Add 1 to wound rolls for combat attacks made by
+; unit.
+

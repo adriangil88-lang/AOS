@@ -1,0 +1,119 @@
+‘ BATTLETRAITS
+
+ile i
+
+BETTER LATE THAN NEVER
+
+a
+Pgs
+>
+rs)
+an)
+esl
+>
+o)
+
+The Ironguts are a bit slower to battle, enjoying the LET’S GET STUCKIN: The Ironguts start to
+opportunity to work up an appetite on the way there. arrive, and woe betide whoever gets in their way. :
+A unit of Ironguts with 4 models is not set up during Effect: Set up this unit wholly within friendly
+
+the deployment phase. Instead, in the third battle round, territory, wholly within 6" of the battlefield edge, and
+that unit can use the following ability: not in combat.
+
+REGIMENT ABILITIES: Pick 1 of the following regiment abilities.
+
+U Any Hero Phase
+
+IT’S AHARD LIFE: It doesn’t take much to FRENZIED ARTILLERY: The gnoblars of this
+become lunch when the leader of this Scrapglutt is Scrapglutt’s Scraplauncher are known for getting a bit
+around. The best the gnoblars can hope for is that carried away.
+
+someone else is gobbled up first.
+
+Effect: If the unmodified charge roll for a friendly
+
+Declare: Pick a friendly Gnoblars unit within your Gnoblar Scraplauncher is 6+, add 3 the Attacks
+
+general’s combat range to be the target. characteristic of the target’s Companion weapons for
+
+the rest of the turn.
+
+Effect: Roll a D3. Ona 2+:
+
+¢ Heal (X) your general where X is an amount equal
+to the roll.
+
+¢ 1 model in that Gnoblars unit is slain.
+
+=====SPARSE=====
+gL
+
+Ay
+
+BATTLE TRAITS
+
+ihe is
+
+BETTERLATE THAN NEVER
+
+!
+
+The Ironguts are a bit slower to battle, enjoying the
+
+LET’S GET STUCKIN: The Ironguts start to
+
+opportunity to work up an appetite on the way there.
+
+arrive, and woe betide whoever gets in their way.
+
+A unit of Ironguts with 4 models is not set up during
+
+Effect: Set up this unit wholly within friendly
+
+the deployment phase. Instead, in the third battle round,
+
+territory, wholly within 6" of the battlefield edge, and
+
+that unit can use the following ability:
+
+not in combat.
+
+REGIMENT ABILITIES: Pick 1 of the following regiment abilities.
+
+U Any Hero Phase
+
+IT’S AHARD LIFE: It doesn’t take much to
+
+FRENZIED ARTILLERY: The gnoblars of this
+
+become lunch when the leader of this Scrapglutt is
+
+Scrapglutt’s Scraplauncher are known for getting a bit
+
+around. The best the gnoblars can hope for is that
+
+carried away.
+
+{
+
+someone else is gobbled up first.
+
+Effect: If the unmodified charge roll for a friendly
+
+Declare: Pick a friendly Gnoblars unit within your
+
+Gnoblar Scraplauncher is 6+, add 3 the Attacks
+
+general’s combat range to be the target.
+
+characteristic of the target’s Companion weapons for
+
+the rest of the turn.
+
+Effect: Roll a D3. Ona 2+:
+
+¢ Heal (X) your general where X is an amount equal
+
+to the roll.
+
+e 1 model in that Gnoblars unit is slain.

@@ -1,0 +1,28 @@
+“ie TLE TRAITS
+
+* Start of Battle Round
+
+THE QUARRY: Karanak’s hunt is eternal, for there
+is no end to those who offend Khorne’s creed.
+
+Effect: If no enemy units are the quarry, pick an
+
+enemy unit to be the quarry (you can pick an enemy
+unit in reserve).
+
+$ Once Per Turn, End of Any Turn
+
+BLOOD-DRENCHED: As blood gushes down
+blades, armour and teeth, the fervent warriors of the
+Blood God are driven into a divine frenzy.
+
+Declare: Pick a friendly unit that slew any enemy
+
+models using a Figur ability this turn to be
+the target.
+
+Effect: For the rest of the battle, the target’s melee
+weapons have Crit (Mortal).
+
+@@@@
+Claws of Karanak Packlord

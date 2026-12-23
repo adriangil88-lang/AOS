@@ -1,0 +1,39 @@
+MOVE
+
+4"
+D+ < |
+1 Se
+
+CONTROL Rager Weapons
+
+* Passive
+
+UNLEASHED RAGE: Brute
+Ragerz waste no time in venting their
+pent-up rage when they get within
+
+Taking up huge, two-handed
+weapons and eschewing the
+armour typically worn by
+Brutes, Brute Ragerz hurl
+themselves at the biggest and
+meanest foes. Having previously
+suffered a humiliating defeat
+in battle, they are determined
+to prove just how ard they
+really are.
+
+striking distance of the foe.
+
+Effect: This unit has STRIKE-FIRST
+if it charged in the same turn.
+
+@@@@
+EARHEAD WARSCROLL «
+
+LUTE RAGERZ
+
+Attacks Hit Wound Rend Damage Ability
+3 A+ 2+ 1 2 -
+
+INFANTRY, BRUTE, REINFORCEMENTS

@@ -1,0 +1,62 @@
+y REGIMENT ABILITIES: Pick 1 of the following re
+
+71 Once Per Battle, Your Shooting Phase
+
+WARPSTONE-LACED BULLETS: Saturated
+with the energies of ruin, these munitions pack a
+deadly punch.
+
+Declare: Pick a ranged weapon a friendly unit is
+armed with.
+
+Effect: That weapon has Crit (Mortal) this phase.
+
+¥ ENHANCEMENTS: Give your general 1 of the follov
+
+% Reaction: You declared the ‘Call for Reinforcements’ ability
+LEAD THE SEETHING HORDE: With screeched
+
+war cries, this Clawlord directs their vermin
+underlings to swarm the enemy.
+
+Effect: Instead of using the set-up instructions in
+the ‘Call for Reinforcements’ ability, the replacement
+unit can be set up wholly within 13" of this unit and
+not in combat.
+
+WARPSTONE CHARM: This foul talisman
+radiates mutating energy.
+
+Effect: Subtract 1 from save rolls for enemy units
+in combat with your general.
+@@@@
+= se =, +
+
+y regiment abilities.
+
+: A Passive
+
+TOO QUICK TO HIT-HIT: These skittish ratmen
+dart and run in all directions, avoiding retribution as
+they flee from combat.
+
+Effect: No mortal damage is inflicted on friendly
+units when they use RETREAT abilities.
+
+lowing enhancements.
+
+V4 Passive
+SKRYRE CONNECTIONS: This Clawlord has
+
+tasked the Skryre engineers under their command to
+overcharge their ratling pistol.
+
+Effect: Your general’s Ratling Pistol has an Attacks
+characteristic of 2D6 instead of D6.
+
+CLOAK OE STITCHED VICTORIES: This
+cloak is made from the stitched pelts of traitors and
+inflicts a rabid paranoia upon the bearer, making
+them hard to hit and even harder to stab in the back.
+
+Effect: Your general has WARD (5+).

@@ -1,0 +1,54 @@
+~ BATTLE TRAITS
+
+BETTERLATE THAN NEVER
+The Ironguts are a bit slower to battle, enjoying the
+opportunity to work up an appetite on the way there.
+
+A unit of Ironguts with 4 models is not set up during
+the deployment phase. Instead, in the third battle round,
+that unit can use the following ability:
+
+! REGIMENT ABILITIES: Pick 1 of the following regi
+
+U Any Hero Phase i
+
+IT’S AHARD LIFE: It doesn’t take much to
+become lunch when the leader of this Scrapglutt is
+around. The best the gnoblars can hope for is that
+someone else is gobbled up first.
+
+Declare: Pick a friendly Gnoblars unit within your
+
+general’s combat range to be the target.
+
+Effect: Roll a D3. On a 2+:
+
+¢ Heal (X) your general where X is an amount equal
+to the roll.
+
+e 1 model in that Gnoblars unit is slain.
+
+@@@@
+A Your Movement Phase
+LET’S GET STUCKIN: The Ironguts start to
+
+arrive, and woe betide whoever gets in their way.
+
+Effect: Set up this unit wholly within friendly
+territory, wholly within 6" of the battlefield edge, and
+not in combat.
+
+‘egiment abilities.
+
+: & Passive
+
+FRENZIED ARTILLERY: The gnoblars of this
+Scrapglutt’s Scraplauncher are known for getting a bit
+carried away.
+
+Effect: If the unmodified charge roll for a friendly
+Gnoblar Scraplauncher is 6+, add 3 the Attacks
+characteristic of the target’s Companion weapons for
+
+the rest of the turn.
+

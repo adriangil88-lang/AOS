@@ -1,0 +1,118 @@
+a
+
+~ @©FLESH-EATER COURTS
+
+CHARNEL WATCH
+
+©. Spearhead army consists
+
+of the following units:
+
+GENERAL
+» 4 Abhorrant Gorewarden
+
+UNITS
+
+4 10 Royal Beastflayers
+¢ 3 Crypt Horrors
+
++ 3 Crypt Flayers
+
+The sovereign domains of the Flesh-eater Courts are accursed places, where
+death comes quickly even in the outermost reaches. Cannibal packs lope
+through dark forests with eyes gleaming; the scent of meat is enough to have
+their vampiric masters create all manner of deluded casus belli. The Charnel
+Watches that serve the abhorrants as border ‘guardians’ are, therefore, a
+menace to all neighbouring lands; these rabid packs of especially unstable
+ghouls seize any maddened impulse as an excuse to hunt fresh prey.
+
+An Abhorrant Gorewarden inevitably commands a Charnel Watch
+detachment, for theirs is the duty of overseeing the marches of their lord’s
+domain. They are joined by Crypt Horror ‘knights’ who take up residence in
+their keeps, plying their monstrous martial skills against trespassers. Winged
+Crypt Flayers patrol the skies alongside their vampire liege, while Beastflayer
+warbands harry the prey more directly — their familiarity with each hill and
+furrow of their hunting grounds ensures that there is no easy escape.
+
+‘Grant these knaves neither pity nor respite. There is only one
+penalty for those who defile our lord’s domains, and that is death.
+Now, who among you shall be first to bring me a worthy trophy?’
+
+- Marquis Thorofir
+
+=====SPARSE=====
+if
+
+a
+
+rb
+
+!
+
+”
+
+~,
+
+- ©FLESH-EATER COURTS
+
+CHARNEL WATCH
+
+The sovereign domains of the Flesh-eater Courts are accursed places, where
+
+©. Spearhead army consists
+
+death comes quickly even in the outermost reaches. Cannibal packs lope
+
+of the following units:
+
+through dark forests with eyes gleaming; the scent of meat is enough to have
+
+their vampiric masters create all manner of deluded casus belli. The Charnel
+
+GENERAL
+
+Watches that serve the abhorrants as border ‘guardians’ are, therefore, a
+
+4 Abhorrant Gorewarden
+
+menace to all neighbouring lands; these rabid packs of especially unstable
+
+ghouls seize any maddened impulse as an excuse to hunt fresh prey.
+
+UNITS
+
+4 10 Royal Beastflayers
+
+An Abhorrant Gorewarden inevitably commands a Charnel Watch
+
+¢ 3 Crypt Horrors
+
+detachment, for theirs is the duty of overseeing the marches of their lord’s
+
++ 3 Crypt Flayers
+
+domain. They are joined by Crypt Horror ‘knights’ who take up residence in
+
+their keeps, plying their monstrous martial skills against trespassers. Winged
+
+Crypt Flayers patrol the skies alongside their vampire liege, while Beastflayer
+
+warbands harry the prey more directly — their familiarity with each hill and
+
+furrow of their hunting grounds ensures that there is no easy escape.
+
+—=—
+
+2
+
+‘Grant these knaves neither pity nor respite. There is only one
+
+penalty for those who defile our lord’s domains, and that is death.
+
+Now, who among you shall be first to bring me a worthy trophy?’
+
+vi
+
+- Marquis Thorofir
+
+re

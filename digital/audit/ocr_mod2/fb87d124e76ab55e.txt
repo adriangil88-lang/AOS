@@ -1,0 +1,55 @@
+e SPEA
+
+ARKAT
+
+Ma) RANGED WEAPONS Ra
+CONTROL Privateer Pistol 1
+Aethermatic Volley Gun 1.
+The backbone of the Kharadron Light Skyhook 1
+Companies. These grizzled
+p §
+privateers crew the sky-ports’ Arkanaut Cutter
+vessels and are armed with Gun Butt
+a variety of aether-powered 5
+firearms and deck tools with | Skypike
+which to repel boarders ortake |
+the fight to the enemy. Eager to One unit has 4 Arkanauts armed
+earn an officer’s commission, with a Privateer Pistol and Arkanaut
+CNM Cutter, and 1 Arkanaut armed with GL¢
+each other with acts of reckless a Skypike. war
+bravado, risking everythingto 4 Con
+secure glory - and thus earna The other unit has 3 Arkanauts armed reco:
+better share of the profits. with a Privateer Pistol and Arkanaut
+Cutter, 1 Arkanaut armed with an Effe
+Aethermatic Volley Gun and Gun mad
+Butt, and 1 Arkanaut armed witha cont
+
+Light Skyhook and Gun Butt. a
+
+| KEYWORDS |
+
+@@@@
+EARHEAD WARSCROLL e
+
+.NAUT COMPANY
+
+Range Attacks Hit Wound Rend Damage Ability *
+
+10" az 4+ 4+ - 1 Shoot in Combat }
+15" 2D6 4+ 4+ - 1 - }
+15" 1 A+ 3+ 2 D3 L I
+Attacks Hit Wound Rend Damage Ability
+2 4+ 4+ - 1 - |
+1 4+ S+ - 1 - :
+
+2 3+ 3+ 1 2 Crit (Mortal)
+
+sLORY-SEEKERS: All of the
+varriors that make up an Arkanaut
+vompany are eager to win
+ecognition for daring deeds.
+
+‘ffect: Add 1 to hit rolls for attacks
+nade by this unit that target a unit
+ontesting an objective.
+

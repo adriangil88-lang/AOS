@@ -1,0 +1,36 @@
+DUTIFUL SOULS: The Tide Guard will fight to
+protect their King even when gravely wounded.
+
+Declare: Pick a friendly unit wholly within 12" of
+your general to be the target.
+
+Effect: You can return | slain model to the target
+unit. If the target is an INFANTRY unit, you can
+return D3 slain models to it instead.
+
+& Passive
+
+VOLTAIC CHARGE: This general’s weapons
+crackle with electric power, ready to be discharged.
+
+Effect: Your general’s Akhelian Royal Weapons have
+Charge (+1 Damage).
+
+@@@@
+ollowing enhancements.
+
+: U Passive
+
+SHIMMERING AMULET: This void-pearl
+amulet conceals its wearer behind a shimmering cloak
+of refracted magic.
+
+Effect: Your general has WARD (5+).
+
+: U End of Any Turn
+
+SOUL STEALER: This warrior is said to siphon
+the spirits of fallen foes to sustain them in battle.
+
+Effect: If your general is in combat, Heal (D3)
+your general.

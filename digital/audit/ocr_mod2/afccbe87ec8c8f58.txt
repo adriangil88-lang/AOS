@@ -1,0 +1,49 @@
+(o
+
+| BATTLE TRAITS
+
+(Sy
+
+U Passive
+
+GUNHAULER ESCORT: The threatening
+presence of a Grundstok Gunhauler overhead makes
+it difficult for enemies to focus their attacks on the
+Trailblazers’ ground forces.
+
+Effect: Subtract 1 from hit rolls for attacks that target
+friendly KHARADRON OVERLORDS INFANTRY
+
+units while they are wholly within 6" of a friendly
+Grundstok Gunhauler.
+
+( REGIMENT ABILITIES: Pick 1 of the following 1
+
+A Once Per Battle (Army), Your Movement Phase i
+
+RAPID RELOCATION: The Gunhauler’s pilot
+assumes a high trajectory before looping around and
+rejoining the battle from a different direction.
+
+Declare: Pick a friendly unit with Fiy to be
+the target.
+
+Effect: Remove the target from the battlefield and set
+it up again anywhere on the battlefield more than 6"
+from all enemy units. The target cannot use CHARGE
+abilities this turn.
+
+@@@@
+- i a pe
+
+Grundstok Thunderers
+ng regiment abilities.
+
+PROPELLER DOWNDRAUGHT: The bane
+air currents kicked up by the Gunhauler as it flies
+low mean that nearby foes seeking to engage the
+Kharadron find themselves charging into a headwind.
+
+Effect: Subtract 1 from charge rolls for enemy
+units while they are within 9" ofa friendly
+Grundstok Gunhauler.

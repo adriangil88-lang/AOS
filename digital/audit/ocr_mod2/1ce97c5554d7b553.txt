@@ -1,0 +1,52 @@
+.NHANCEMENTS: Give vous general 1 of the follo
+
+* Once Per Battle, Your Combat Phase i
+
+SHADOW AVATAR: The shadow of the Avatar of
+Khaine peels away and attacks the foe, every strike
+cleaving through both body and soul.
+
+Effect: Add 1 to the Rend characteristic of your
+general’s melee weapons for the rest of the turn.
+
+A Your Shooting Phase
+
+BOILING BLOOD: A torrent of scalding blood is
+vomited forth by the Avatar of Khaine, reducing even
+polished sigmarite to molten slag.
+
+Declare: Pick a visible enemy unit within 12" of your
+general to be the target.
+
+Effect: Roll a dice. If the roll equals or exceeds the
+target’s Save characteristic, halve the target’s Move
+
+characteristic until the start of your next turn.
+@@@@
+ollowing enhancements. ¢
+
+: @ Your Hero Phase
+
+FRENZIED EXHORTATIONS: The Slaughter 4
+Queen atop the Cauldron of Blood howls a bloody 4
+liturgy that empowers nearby cultists.
+
+Declare: Pick a visible friendly unit wholly within
+12" of your general to be the target.
+
+Effect: Roll a dice. On a 3+, add 1 to ward rolls for
+the target for the rest of the turn.
+
+: %« Any Charge Phase
+
+BLADED IMPACT: The bladed carriage of a
+Cauldron of Blood can plough its way through enemy
+ranks with ease.
+
+Declare: If your general charged this phase, pick an
+enemy unit within 1" of them to be the target.
+
+Effect: Roll a D3. On a 2+, inflict an amount of
+mortal damage on the target equal to the roll.
+
+Se eV A RO ee Ce OO ee) Een

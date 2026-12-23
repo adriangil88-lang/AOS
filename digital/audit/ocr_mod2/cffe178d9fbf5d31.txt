@@ -1,0 +1,44 @@
+Youre TRAITS
+
+A Once Per Phase, Enemy Movement Phase
+
+ALWAYS THREE CLAWSTEPS AHEAD: The
+best-laid plans of the Skaven never go awry (or so |
+they claim).
+
+Declare: Pick a friendly unit that is not in combat.
+
+Effect: That unit can use the ‘Normal Move’ ability as
+if it were your movement phase.
+
+U Once Per Battle, Reaction: Opponent declared an
+Attack ability and targeted your Stormfiends unit
+
+WARPSTONE-LACED ARMOUR: Lurid
+green lightning begins to crackle across the armour of
+
+the Stormfiends, momentarily deflecting any blows
+levelled at them.
+
+Used By: Your Stormfiends unit.
+
+Effect: Your Stormfiends unit has WARD (5+) for the
+rest of the turn.
+
+@@@@
+Stormfiend with Shock Gauntlets
+
+egiment abilities.
+
+1 Passive
+
+ENDLESS SWARM OF RATS: From the many
+gnawholes that encircle the battlefield, more and
+more verminkin swarm forth without cease.
+
+Effect: When a friendly Clanrats unit uses its
+
+‘Seething Swarm’ ability, you can return D6 slain
+models to that unit instead of D3.
+
+A ee Svan eS! a ae

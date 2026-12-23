@@ -1,0 +1,27 @@
+U Any Charge Phase
+
+WAVE OEF TERROR: Many
+foes freeze in fear when faced by a
+swarming Nighthaunt charge.
+
+Declare: Pick a friendly unit to
+use this ability ifit charged this
+phase and the charge roll was
+10+. Then, pick an enemy unit
+within 1" of it to be the target.
+
+Effect: The target has STRIKE-
+LAST this turn.
+
+U Passive
+ETHEREAL: Nighthaunt spirits
+
+can only be harmed by blows
+delivered with great conviction.
+
+Effect: Ignore all modifiers
+to save rolls for friendly units
+(positive and negative).
+
+@@@@
+Chainrasps

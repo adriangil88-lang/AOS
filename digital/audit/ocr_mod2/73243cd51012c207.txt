@@ -1,0 +1,63 @@
+ae
+
+BATTLE TRAITS
+4 Once Per Battle, Start of the First Battle Round
+
+MASTERS OEF DESTINY: To serve the Changer of
+the Ways is to instinctively understand the ebb and
+flow of future events and manipulate them at will.
+
+Effect: Roll 9 dice and put them to one side. These are
+your destiny dice. During the battle, instead of rolling
+the dice for 1 of the rolls from the list opposite, you
+can pick one of your destiny dice and use it as the roll.
+Once a destiny dice has been used, it is discarded.
+
+If you want to replace a roll that uses more than one
+D6, you must use the same number of destiny dice
+(e.g. you would need to use 2 destiny dice in place of
+a 2D6 casting roll). Rolls that are replaced count as
+unmodified rolls and cannot be re-rolled or modified
+unless noted.
+
+Y EGIMENT ABILITIES: Pick 1 of the follemeate re
+
+TRANSIENT FORMS: Some Kairic Acolytes
+actively seek transformation into Tzaangors,
+
+whom they revere as beings closer in nature to their
+mercurial deity.
+
+Effect: Roll a dice each time a friendly Kairic
+Acolytes model is slain in the combat phase. On a 4+,
+you can return | slain model to a friendly Tzaangors
+unit within 9" of the slain model.
+
+@@@@
+ER I eee ee. ee
+
+The following rolls can be replaced with destiny dice:
+
+¢ Casting rolls
+
+¢ Run rolls
+
+¢ Charge rolls
+
+¢ Hit rolls
+
+¢ Wound rolls
+
+e Save rolls — you must still modify the roll by the
+Rend characteristic of the attacking weapon.
+
+y regiment abilities.
+
+& Passive
+
+ETERNAL CONFLAGRATION: Some cults of
+Tzeentch seek to set the very cosmos aflame with the
+ever-burning fires of change.
+
+Effect: Add 1 to the Rend characteristic of ranged
+weapons used by friendly Flamers of Tzeentch units.

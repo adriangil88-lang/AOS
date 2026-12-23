@@ -1,0 +1,71 @@
+a
+
+4 Once Per Battle, Your Hero Phase
+
+MURDEROUS EPIPHANY: The Khainites are
+struck by a terrible vision of the Bloody-Handed God
+that drives their zeal to ever greater heights.
+
+Effect: All friendly units gain the Blood Rites passive
+ability they would have gained at the start of the next
+battle round (they keep this ability for the rest of the
+battle, but they do not gain it for a second time at the
+start of the next battle round).
+
+"ENHANCEMENTS: Give your general 1 of the follov
+
+U Passive
+
+BATHED IN BLOOD: Your general draws vigour
+from the gore that splatters over her in battle.
+
+Effect: Each time a model is slain by your general,
+Heal (1) your general.
+
+@ Once Per Battle, Any Combat Phase
+FLASK OF SHADEMIST: Filled with an obscuring
+
+mist harvested from the Ulguan coast, when this flask
+is shattered, the battlefield is plunged into darkness.
+
+Effect: Until the end of the phase, subtract 1 from hit
+rolls for attacks that target friendly units while they
+are wholly within 12" of your general.
+@@@@
+ee ee oe, OSes eee 5
+
+y regiment abilities.
+
+@ Once Per Turn (Army), Any Combat Phase
+
+BLESSING OF KHAINE: Sacred rites have been
+performed on this Melusai Ironscale by the priestesses
+of the temple, and it is said that she can bestow the
+blessing of Khaine upon her sisters in battle.
+
+Declare: Pick a friendly unit wholly within 12" of
+your general. You cannot pick your general.
+
+Effect: Add 1 to ward rolls for that unit this phase.
+
+lowing enhancements.
+
+FUELLED BY REVENGE: This general inspires a
+wrathful lust for vengeance in her Scathborn kin.
+
+Effect: Add 1 to the Rend characteristic of melee
+weapons used by friendly Blood Stalkers units while
+they are wholly within 12" of your general.
+
+® Your Hero Phase
+
+ZEALOUS ORATOR: Your general is a wild
+demagogue who inspires her followers to fight on in
+the face of impossible odds.
+
+Declare: Pick a friendly unit wholly within 9" of your
+general that is not in combat. Roll a dice for each
+slain model from that unit.
+
+Effect: For each 5+, you can return 1 slain model to
+that unit.

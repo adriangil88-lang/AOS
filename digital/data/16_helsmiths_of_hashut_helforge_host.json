@@ -11,7 +11,7 @@
 "units":[
 {"n":"War Despot","general":true,"models":1,"mv":4,"hp":6,"sv":"3+","ctl":2,"kw":["HERO","INFANTRY"],
  "weapons":[{"n":"Daemonflame Glaive","k":"melee","a":"5","h":"3+","w":"3+","r":"1","d":"2","ab":"Crit (Mortal)"}],
- "abil":[{"n":"Black-hearted Conqueror","t":"Passive","text":"Effect: Add 3 to the control scores of friendly units while they are wholly within 6\" of this unit. Add 3\" to the range of this ability for each DPP this unit has."}]},
+ "abil":[{"n":"Black-hearted Conqueror","t":"Passive","text":"Effect: While this unit has any daemonic power points, friendly units with 0 DPP count as having 1 DPP while wholly within 6\" of and visible to this unit. For each DPP this unit has, add 3\" to the range."}]},
 {"n":"Dominator Engine with Immolation Cannons","models":1,"mv":6,"hp":10,"sv":"2+","ctl":2,"kw":["WAR MACHINE"],
  "weapons":[{"n":"Immolation Cannons","k":"ranged","rng":"8\"","a":"5","h":"2+","w":"4+","r":"1","d":"D3","ab":"Shoot in Combat"},{"n":"Horns and Pummelling Strikes","k":"melee","a":"3","h":"4+","w":"3+","r":"1","d":"D3","ab":"-"}],
  "abil":[{"n":"Daemonic Strength","t":"Passive","text":"Effect: For each DPP this unit has: • Add 1\" to its Move characteristic. • Add 1 to the Attacks characteristic of its weapons."}]},

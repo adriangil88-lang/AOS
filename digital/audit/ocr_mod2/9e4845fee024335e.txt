@@ -1,0 +1,70 @@
+e SPEA
+
+SK
+
+Ma RANGED WEAPONS Ra
+CONTROL ) Vulcaniser Pistol 1
+Aethermatic Volley Gun 1.
+Skywardens are elite formations & MELEE WEAPONS
+of Arkanaut warriors whose Skypik
+duty is to safeguard their sky- ¥ DEKE
+fleet’s vessels against attack. Gun Butt
+Granted the power of flight
+by portable aether-endrins, This unit has 2 Skywardens armed with a Vulca
+
+they soar alongside their metal and Skypike, and 1 Skywarden armed with an /
+
+wards, scanning the clouds and Volley Gun and Gun Butt.
+the ground below for potential
+
+threats. Should battle be joined,
+Skywardens will swoop from
+on high to skewer enemies upon
+long-hafted skypikes or hover
+at short range to incinerate
+them with vulcaniser pistols.
+Whenever the enemy gather
+close, they withdraw to fight
+anew, leaving behind floating
+mines that detonate to cover
+their escape.
+
+% End of Any Turn
+
+TIMED CHARGES: Skywardens are practis
+striking hard and then retreating quickly amid:
+explosions to cause massive damage.
+
+Declare: Pick an enemy unit in combat with tl
+be the target, then roll a dice.
+
+Effect: On a 2+, inflict 1 mortal damage on th
+and this unit can immediately use the ‘Retreat
+without any mortal damage being inflicted on
+
+KEYWORDS
+
+@@@@
+EARHEAD WARSCROLL e
+
+KYWARDENS
+
+Range Attacks Hit Wound Rend Damage Ability *
+10" 3 3+ 3+ 1 1 Shoot in Combat
+15" 2D6 4+ 4+ - 1 "i .
+
+Attacks Hit Wound Rend Damage Ability
+2 3+ 3+ 1 2 Crit (Mortal)
+1 4+ pt 2 1 a
+
+Icaniser Pistol
+in Aethermatic
+
+tised at
+1idst timed
+
+h this unit to
+
+the target,
+‘eat’ ability
+on it.

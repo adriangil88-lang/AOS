@@ -1,0 +1,206 @@
+ee ABILITIES: Pick 1 of the following regiment abilities.
+
+% Once Per Turn (Army), Your Movement Phase 4
+
+% Once Per Turn (Army), Any Combat Phase
+
+RAGE OF ARKHAR: Unholy anger is stoked in
+the hearts of these warriors, filling them with hate-
+fuelled stamina.
+
+Declare: Pick a friendly unit in combat to be the target.
+Effect: For the rest of the turn, add 1 to the
+Attacks and Rend characteristics of the target’s
+
+melee weapons.
+
+Designer’s Note: This does not affect
+Companion weapons.
+
+‘ENHANCEMENTS: Give your general 1 of the following enhancements.
+
+BLOODTHIRSTY BLADE: The runes engraved
+upon this weapon hungrily absorb the lifeblood of
+those it bites into.
+
+Effect: The Rend characteristic of your general’s
+Rune-etched Axe is 2.
+
+* Your Charge Phase
+CHAMPION OF RAIDS: This Darkoath
+Warqueen is renowned for her lightning raids. With
+speed, momentum and swift violence, her forces
+surprise and overwhelm those who stand in her way.
+
+Declare: Pick another friendly unit wholly within 12"
+of your general to be the target.
+
+Effect: The target can re-roll charge rolls for the rest
+of the turn.
+
+FEARLESS INVADERS: These warriors are
+skilled raiders, riding into enemy settlements to
+plunder and pillage before retreating from more
+organised resistance.
+
+Declare: Pick a friendly unit in combat to be
+the target.
+
+Effect: If the target uses a RETREAT ability this turn,
+no mortal damage is inflicted on it and it can still use
+CHARGE abilities later in the turn.
+
+BU Passive
+
+GODSHADOW TALISMAN: This unassuming
+
+amulet subtly alters the bearer’s form so that even the
+most determined strikes have a chance to harmlessly
+pass through them.
+
+Effect: Your general has WARD (4+).
+
+3 Passive
+
+FELL RITUALIST: On the eve of battle, the tribe’s
+Godspeakers gather to enact a fell ritual to deliver
+prophecies of the battle to come.
+
+Effect: Each time you draw battle tactic cards, if your
+general is on the battlefield, you can choose to draw 1
+additional battle tactic card, then put 1 of your battle
+tactic cards in your hand back at the bottom of your
+battle tactic deck.
+
+Seth Ge
+
+Pm Bey rh
+
+=====SPARSE=====
+‘ REGIMENT ABILITIES: Pick 1 of the following regiment abilities.
+
+t
+
+A
+
+% Once Per Turn (Army), Any Combat Phase
+
+RAGE OF ARKHAR: Unholy anger is stoked in
+
+FEARLESS INVADERS: These warriors are
+
+the hearts of these warriors, filling them with hate-
+
+skilled raiders, riding into enemy settlements to
+
+fuelled stamina.
+
+plunder and pillage before retreating from more
+
+organised resistance.
+
+Declare: Pick a friendly unit in combat to be the target.
+
+Declare: Pick a friendly unit in combat to be
+
+Effect: For the rest of the turn, add 1 to the
+
+the target.
+
+Attacks and Rend characteristics of the target’s
+
+melee weapons.
+
+Effect: If the target uses a RETREAT ability this turn,
+
+no mortal damage is inflicted on it and it can still use
+
+CHARGE abilities later in the turn.
+
+Designer’s Note: This does not affect
+
+Companion weapons.
+
+Vhs
+
+i
+
+ENHANCEMENTS: Give year general 1 of the following enhancements.
+
+| q
+
+BU Passive
+
+BLOODTHIRSTY BLADE: The runes engraved
+
+GODSHADOW TALISMAN: This unassuming
+
+upon this weapon hungrily absorb the lifeblood of
+
+amulet subtly alters the bearer’s form so that even the
+
+Wh
+
+those it bites into.
+
+a)
+
+most determined strikes have a chance to harmlessly
+
+pass through them.
+
+ige
+
+Effect: The Rend characteristic of your general’s
+
+Rune-etched Axe is 2.
+
+Effect: Your general has WARD (4+).
+
+* Your Charge Phase
+
+3% Passive
+
+CHAMPION OF RAIDS: This Darkoath
+
+FELL RITUALIST: On the eve of battle, the tribe’s
+
+Warqueen is renowned for her lightning raids. With
+
+Godspeakers gather to enact a fell ritual to deliver
+
+speed, momentum and swift violence, her forces
+
+prophecies of the battle to come.
+
+ih 7
+
+surprise and overwhelm those who stand in her way.
+
+Effect: Each time you draw battle tactic cards, if your
+
+aR
+
+Declare: Pick another friendly unit wholly within 12"
+
+general is on the battlefield, you can choose to draw 1
+
+IS
+
+of your general to be the target.
+
+additional battle tactic card, then put 1 of your battle
+
+tactic cards in your hand back at the bottom of your
+
+Effect: The target can re-roll charge rolls for the rest
+
+battle tactic deck.
+
+eae
+
+of the turn.
+
+BY
+
+ey

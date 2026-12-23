@@ -1,0 +1,40 @@
+CONTROL
+
+Chainrasps are twisted and
+tormented entities, fashioned
+from the souls of criminals
+and transformed into the
+footsoldiers of Nagash’s spectral
+hosts. Sweeping forthina
+groaning, clattering mass, they
+overwhelm their living prey
+with sheer numbers, dragging
+them down to the underworlds
+to share their own grim fate.
+
+&« MELEE WEAPONS
+
+Malignant Weapon
+
+* Passive ate e = = aay
+
+CHILLING HORDE: When the enemy is fro
+fear, the Chainrasps effortlessly drag to the und
+any who face their assault.
+
+Effect: Add 1 to wound rolls for combat attack
+this unit if it charged in the same turn.
+@@@@
+— a See tee 0 | i _ a “s
+=a
+
+[ARHEAD WARSCROLL «
+sSHAINRASPS
+
+Attacks Hit Wound Rend Damage Ability ‘
+2 4+ 5+ - 1 Crit (Auto-wound)
+
+s frozen in
+inderworlds
+
+acks made by

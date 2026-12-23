@@ -1,0 +1,33 @@
+\ CONTROL
+Ogor Gluttons are hulking,
+muscle-bound brutes driven
+entirely by an unending desire
+for food. They thunder into
+battle like an avalanche of
+sweaty flesh, taking great
+bites out of their foes even as
+they attack with crude clubs
+and cleavers.
+
+e SPEA
+
+OGC
+
+Ogor Weapons
+
+A Passive
+
+DRIVEN BY HUNGER:
+Gutbusters cannot wait to meet and
+eat the enemy.
+
+Effect: Add 1 to charge rolls for
+this unit.
+@@@@
+iARHEAD WARSCROLL
+
+OR GLUTTONS
+
+Attacks Hit Wound Rend Damage Ability
+A 4+ 2+ 1 2 -
+

@@ -1,0 +1,323 @@
+HEALTH
+
+CONTROL
+
+The Gorger Mawpacks are
+strange gatherings of ogors
+afflicted with the Empty Belly
+curse. Wild-eyed and starving,
+they launch themselves at their
+prey, using huge clubs or their
+bare hands to pulverise those
+unfortunate enough to be their
+next unsatisfying meal.
+Though they often appear to
+be little more than animals,
+Gorgers have been observed to
+practise a strange and primitive
+culture, a form of worship more
+innate and savage than even
+other ogors indulge. Part of
+this is slavish devotion to the
+Butchers, who use the Gorgers
+like loyal hounds to run down
+their enemies.
+
+id MELEE WEAPONS
+Clubs, Claws and Jaws
+
+e SPEARHEAD WARSCROLL e
+
+GORGER MAW PACK
+
+Attacks
+5
+
+Hit
+A+
+
+Wound Rend Damage
+
+2+
+
+1
+
+2
+
+Ability
+
+BESTIAL HUNGER: Gorgers are
+so crazed that they will often charge
+without orders.
+
+Effect: In your charge phase, if this
+unit is not in combat and there
+
+are any enemy units within 12" of
+it, this unit must use the ‘Charge’
+ability, and if the charge roll would
+allow it to end the move within
+
+¥" of a visible enemy unit, it must
+do so.
+
+=====SPARSE=====
+*
+
+5
+
+PO
+
+5
+
+e
+
+o
+
+OH
+
+SES
+
+O-S
+
+os
+
+2 =
+
+am
+
+5
+
+«
+
+5
+
+MOVE
+
+6+
+
+e SPEARHEAD WARSCROLL e
+
+6"
+
+>
+
+5
+
+6+
+
+<
+
+GORGER MAW PACK
+
+rel
+
+2
+
+x
+
+MELEE WEAPONS
+
+Attacks
+
+Hit
+
+Wound Rend Damage
+
+Ability
+
+CONTROL
+
+“a
+
+Clubs, Claws and Jaws
+
+5)
+
+A+
+
+2+
+
+1
+
+2
+
+The Gorger Mawpacks are
+
+strange gatherings of ogors
+
+afflicted with the Empty Belly
+
+BESTIAL HUNGER: Gorgers are
+
+a4
+
+curse. Wild-eyed and starving,
+
+so crazed that they will often charge
+
+they launch themselves at their
+
+without orders.
+
+ee
+
+Sy
+
+iy
+
+prey, using huge clubs or their
+
+et
+
+‘4
+
+bare hands to pulverise those
+
+Effect: In your charge phase, if this
+
+GF
+
+iy
+
+D> We
+
+unfortunate enough to be their
+
+unit is not in combat and there
+
+iG
+
+9),
+
+next unsatisfying meal.
+
+are any enemy units within 12" of
+
+We
+
+aa
+
+$6
+
+Ss
+
+Though they often appear to
+
+it, this unit must use the ‘Charge’
+
+be little more than animals,
+
+=
+
+bl ay
+
+ability, and if the charge roll would
+
+Gorgers have been observed to
+
+allow it to end the move within
+
+a
+
+practise a strange and primitive
+
+I
+
+culture, a form of worship more
+
+¥" of a visible enemy unit, it must
+
+do so.
+
+¥
+
+innate and savage than even
+
+S
+
+other ogors indulge. Part of
+
+this is slavish devotion to the
+
+Je,
+
+Butchers, who use the Gorgers
+
+like loyal hounds to run down
+
+4/2
+
++N
+
+their enemies.
+
+AS
+
+*
+
+SR TI
+
+=
+
+5
+
+o
+
+5
+
+5
+
+ea
+
+=
+
+oo
+
+eo
+
+2
+
+5
+
+oO
+
+Po
+
+5
+
+o-2
+
+«
+
+=
+
+«
+
+5
+
+5
+
+«
+
+s
+
+5
+
+eo
+
+<
+
+io
+
+Po
+
+=
+
+Po
+
+=
+
+>:
+
+¥

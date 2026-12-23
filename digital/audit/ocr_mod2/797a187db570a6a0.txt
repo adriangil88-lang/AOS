@@ -1,0 +1,52 @@
+we NHANCEMENTS: Give your jaar of the followi
+
+1 Once Per Battle, Your Movement Phase i
+
+ADEPT TACTICIAN: Assembling reinforcements
+into ad-hoc regiments is the hallmark of a seasoned, if
+a somewhat desperate, general.
+
+Declare: Pick 2 friendly Freeguild Fusiliers units
+that have been destroyed and have not already
+been replaced.
+
+Effect: Set up a single replacement Freeguild
+Fusiliers unit with 10 models more than 6" from all
+enemy units.
+
+U Passive
+
+BRACE!: With a keen eye for incoming attacks,
+this Ogor Warhulk is adept at rebuffing any and all
+threats made towards the Fusil-Major riding atop its
+gun platform.
+
+Effect: Your general has WARD (5+).
+
+@@@@
+wing enhancements. ©
+: 4 Once Per Turn, Your Movement Phase
+
+SHIELD BASH: With a bellow, the Ogor Warhulk
+drives their shield forward, forcing the enemy back.
+
+Declare: Pick an enemy INFANTRY, WAR MACHINE
+or CAVALRY unit in combat with your general to be
+the target.
+
+Effect: Roll a dice. On a 3+, the target must
+immediately use the ‘Retreat’ ability as if it were the
+enemy movement phase.
+
+3% Once Per Turn, Enemy Combat Phase
+
+POINT-BLANK VOLLEY: A deadly round of
+shots are fired off at close range.
+
+Declare: Pick an enemy unit in combat with your
+general to be the target.
+
+Effect: Roll a D3. On a 24, inflict an amount of
+
+mortal damage on the target equal to the roll.
+

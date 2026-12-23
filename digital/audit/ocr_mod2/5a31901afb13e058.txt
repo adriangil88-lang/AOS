@@ -1,0 +1,42 @@
+None”
+
+“en : ° SPEA
+
+REVE:
+
+PONERDE Seeker’s Sickle
+Dragonspite’s Mandibles
+
+It is the duty of the Revenant
+
+Seekers to extract the lamentiri
+of Sylvaneth who fall in battle U Any Combat Phase
+
+» andreturn them to the soulpod DEAFENING DRONE: ee
+> groves. The wickedly sharp Seekers circle over the melee, cutting
+§ _ Sickles they wield for this throats and piercing skulls with
+PUGS ee swipes of their sickles. The buzzing
+severing the mortal threads of aa i.
+Rosewviio wouldiendaaentite roar of their dragonspites’ wings
+ainh inet their Gutiaean soon disorientate enemies who
+engage them in protracted combat.
+
+Declare: If this unit did not charge
+this turn, pick an enemy unit in
+combat with it to be the target.
+
+Effect: Roll a dice. If the roll exceeds
+the target’s Control characteristic,
+subtract 1 from the Attacks
+characteristic of the target’s melee
+weapons for the rest of the turn.
+
+@@@@
+EARHEAD WARSCROLL e
+
+INANT SEEKERS
+
+Attacks Hit Wound Rend Damage Ability
+3 3+ 4+ T 1 Crit (Mortal)
+3 A+ 3+ 1 2 Companion
+

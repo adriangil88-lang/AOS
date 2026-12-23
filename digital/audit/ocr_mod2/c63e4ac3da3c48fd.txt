@@ -1,0 +1,80 @@
+a ae i
+
+(jparree TRAITS
+
+U Once Per Turn, End of Any Turn
+
+LEY LINES: The Sylvaneth
+draw strength from natural sites
+of mystical power.
+
+A Once Per Turn, E
+STRIKE AND |]
+warriors use the s
+ambush the enem
+back into the shac
+
+Effect: Heal (1) each friendly
+unit that is within 3" of any
+terrain features.
+
+Declare: Pick a f1
+used a FiGntT abi
+within 3" of any t
+roll a dice.
+
+Effect: On a 2+, re
+from the battlefie
+again so that eack
+within 3" of any t
+more than 6" fron
+
+% Once Per Turn, End of Any Turn
+
+VENGEFUL SPIRITS OF THE LAND: The
+realm-spirits lingering around the ancient sites
+are roused to wrath and unleashed upon the
+Sylvaneth’s enemies.
+
+Declare: Pick an enemy unit that is contesting an
+objective and roll a dice.
+
+Effect: On a 4+, inflict D3 mortal damage on that
+enemy unit.
+
+@@@@
+, End of Any Turn
+
+D FADE: These
+
+he spirit paths to
+
+emy before retreating
+hadows.
+
+a friendly unit that
+ability this turn and is
+vy terrain features, then
+
++, remove that unit
+field and set it up
+
+ach model in the unit is
+ry terrain features and
+rom all enemy units.
+
+y regiment abilities.
+
+: A Once Per Turn, Your Movement Phase
+
+WALKERS OF THE HIDDEN PATHS: These
+mysterious warriors walk the realmroots.
+
+Declare: Pick a friendly unit that is within 3" of any
+terrain features and not in combat.
+
+Effect: Remove that unit from the battlefield and
+set it up again more than 6" from all enemy units.
+That unit cannot use MovE abilities for the rest of
+the phase.
+

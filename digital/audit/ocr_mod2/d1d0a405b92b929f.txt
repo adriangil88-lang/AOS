@@ -1,0 +1,88 @@
+MOVE
+
+° SPEA
+
+a A
+4, ot LOR
+8 A St = O1
+
+&« MELEE WEAPONS
+
+Hallowed Greataxe
+
+yi
+
+CONTROL
+
+— | Gryph-stalker’s Beak and Talons
+The Lord-Vigilants are the
+steadfast commanders of the
+Ruination chambers. They wield
+not only hallowed greataxes but
+also centuries of experience,
+leading the charge in the God-
+King’s name. Like the rest of
+their chamber, they struggle to
+maintain their memories and
+empathy, though the Gryph-
+stalker mounts ridden by the
+Lord-Vigilants are rumoured
+to slow the degradation of
+their souls. This allows them
+to strike a careful balance as
+merciless fighters and shrewd
+commanders. Their ability to
+read the tides of battle borders
+on the prophetic. They use
+this to great effect in order to
+deliver the judgement of the
+God-King, spurring their troops
+to redouble their efforts against
+key enemy strongpoints even as
+they ride hard into the foe.
+
+* Once Per Battle, Any Combat Phase
+
+DELIVER JUDGEMENT: This warrior orde
+Sigmar’s wrath to be delivered unto their enemi
+
+Declare: Pick a friendly non-HERo unit wholl
+within 12" of this unit to be the target.
+
+Effect: The target can use 2 FiGnT abilities thi
+phase. After the first is used, however, the targ
+has STRIKE-LAST for the rest of the phase.
+
+* Your Hero Phase
+
+PLAN THE ATTACK: With honed tactical s
+the Lord-Vigilant orders a vital position to be tak
+
+Declare: Pick an objective you do not control.
+
+Effect: For the rest of the turn, add 1 to hit rol.
+for combat attacks made by friendly units that
+target enemy units contesting that objective.
+
+d
+
+@@@@
+iARHEAD WARSCROLL
+
+RD-VIGILANT ‘
+
+ON GRYPH-STALKER .
+
+Attacks Hit Wound Rend Damage Ability
+5 Jt 33 2 2 :
+3 4+ 3+ 1 2 Companion
+
+yrders
+emies.
+
+1olly
+
+this
+arget
+
+HERO, CAVALRY

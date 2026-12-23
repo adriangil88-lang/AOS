@@ -1,0 +1,283 @@
+/ HEALTH
+
+CONTROL
+
+With aether-endrins strapped
+to their backs, Endrinriggers
+conduct repairs on their beloved
+airships miles above ground.
+In battle, their aether-powered
+tools become lethal weapons
+capable of punching through
+armour or messily sawing
+
+off limbs.
+
+vi RANGED WEAPONS
+
+e SPEARHEAD WARSCROLL e
+
+ENDRINRIGGERS
+
+Range Attacks Hit
+
+nna ~ os == '€ y ¥
+
+a
+Nt
+
+Ability
+
+Wound Rend Damage
+
+Rapid Fire Rivet Gun 10" 3 3+ A+ 1 1 Shoot in Combat
+Aethermatic Volley Gun 15" 2D6 A+ A+ - 1 Crit (2 Hits)
+. " Anti-MONSTER
+Skyrigger Heavy Weapon 15 1 A+ 3+ 1 D3 (+1 Rend)
+&« MELEE WEAPONS Attacks Hit Wound Rend Damage Ability
+: Anti-charge
+Aethermatic Saw 3 A+ 3+ 1 2 (Hl Reng
+Gun Butt 1 A+ 5+ - 1
+¢ I model is armed with a Rapid Fire Rivet © | Enemy Movement Pha v:
+
+Gun and Aethermatic Saw.
+
+¢ 1 model is armed with an Aethermatic
+Volley Gun and Gun Butt.
+
+¢ 1 model is armed with a Skyrigger Heavy
+Weapon (Grapnel Launcher, Skyhook or
+Drill Launcher) and Gun Butt.
+
+| KEyworDs | INFANTRY, FLY, REINFORCEMENTS .
+
+——— ® —
+
+CLOUDWEAVING SKYFARERS:
+It is not only the Kharadron’s vessels
+that prowl the skies: one-duardin
+endrinsphere harnesses grant their
+wearers the power of flight, making
+them manoeuvrable troops indeed.
+
+Effect: Roll a dice. On a 3+, this unit
+can use the ‘Normal Move’ ability as if
+it were your movement phase.
+
+"he =
+=====SPARSE=====
+0 Rr ne
+
+ose
+
+=
+
+3
+
+4
+
+inal
+
+a
+
+‘MOVE
+
+e SPEARHEAD WARSCROLL e
+
+12"
+
+2
+
+3+
+
+<
+
+>
+
+ENDRINRIGGERS
+
+1
+
+ae
+
+RANGED WEAPONS
+
+Range Attacks
+
+Hit
+
+Wound Rend Damage
+
+Ability
+
+10"
+
+3
+
+3+
+
+4+
+
+1
+
+1
+
+Shoot in Combat
+
+Rapid Fire Rivet Gun
+
+eae
+
+Aethermatic Volley Gun
+
+15"
+
+2D6
+
+4+
+
+A+
+
+=
+
+1
+
+Crit (2 Hits)
+
+With aether-endrins strapped
+
+1
+
+1
+
+Anti-MONSTER
+
+to their backs, Endrinriggers
+
+Skyrigger Heavy Weapon
+
+15"
+
+A+
+
+3+
+
+D3
+
+(+1 Rend)
+
+conduct repairs on their beloved
+
+*
+
+MELEE WEAPONS
+
+Attacks
+
+Hit
+
+Wound Rend Damage
+
+Ability
+
+airships miles above ground.
+
+In battle, their aether-powered
+
+Anti-charge
+
+tools become lethal weapons
+
+Aethermatic Saw
+
+3
+
+4+
+
+3+
+
+1
+
+2
+
+(+1 Rend)
+
+capable of punching through
+
+armour or messily sawing
+
+Gun Butt
+
+1
+
+A+
+
+5+
+
+off limbs.
+
+¢ 1 model is armed with a Rapid Fire Rivet
+
+A Enemy Movement Pha
+
+ey
+
+Gun and Aethermatic Saw.
+
+CLOUDWEAVING SKYFARERS:
+
+4
+
+e 1 model is armed with an Aethermatic
+
+It is not only the Kharadron’s vessels
+
+Volley Gun and Gun Butt.
+
+that prowl the skies: one-duardin
+
+¢ 1 model is armed with a Skyrigger Heavy
+
+endrinsphere harnesses grant their
+
+Weapon (Grapnel Launcher, Skyhook or
+
+\e.
+
+Drill Launcher) and Gun Butt.
+
+wearers the power of flight, making
+
+them manoeuvrable troops indeed.
+
+Al
+
+Ui
+
+Effect: Roll a dice. On a 3+, this unit
+
+o
+
+can use the ‘Normal Move’ ability as if
+
+Va
+
+it were your movement phase.
+
+SG /
+
+Sy
+
+go
+
+a
+
+a
+
+ca =
+
+— S =
+
+f
+
+at

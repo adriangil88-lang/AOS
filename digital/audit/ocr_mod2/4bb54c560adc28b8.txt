@@ -1,0 +1,46 @@
+e SPE/
+
+DREADSC
+
+Scythed Limbs
+
+CONTROL
+
+* Passive
+
+HARROWING SHRIEKS: The chilling crie:
+Dreadscythe Harridans drive all hope from the
+their foes.
+
+Dreadscythe Harridans were
+
+healers and alms-givers in
+life. Upon their deaths, the
+Great Necromancer wrought a
+horrific transformation upon
+them, turning their hands
+into wicked scythe-blades that
+would instead lacerate and
+maim the flesh that they may
+once have sought to carefully
+stitch and soothed.
+
+Effect: Enemy units cannot be healed or have :
+models returned to them while they are in con
+this unit.
+
+@@@@
+EARHEAD WARSCROLL e
+
+CYTHE HARRIDANS
+
+Attacks Hit Wound Rend Damage Ability
+3 4+ A+ 1 1 Crit (Auto-wound)
+
+ries of the
+the hearts of
+
+ve slain
+combat with
+
+INFANTRY, FLy, WARD (5+)

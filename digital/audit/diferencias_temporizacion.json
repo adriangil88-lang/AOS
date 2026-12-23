@@ -1,0 +1,1492 @@
+[
+ {
+  "who": "Bloodbound Gore Pilgrims / Slaughterpriest",
+  "n": "Blood Sacrifice",
+  "data_t": "Your Hero Phase",
+  "cards": [
+   [
+    "4ac0f585c1d37eb8",
+    "roll of D6. Effect: On a 4+, inflict D3 mortal damage on the target. %* Your Hero Phas "
+   ]
+  ]
+ },
+ {
+  "who": "Bloodbound Gore Pilgrims / Mighty Skullcrushers",
+  "n": "Brass Stampede",
+  "data_t": "Your Charge Phase",
+  "cards": [
+   [
+    "f4755ded35ca7d2d",
+    "ide into battle. 3 These are the chosen mortal | K Your C : knights of Khorne, forming a "
+   ]
+  ]
+ },
+ {
+  "who": "Bloodbound Gore Pilgrims / Blood Warriors",
+  "n": "No Respite",
+  "data_t": "Passive",
+  "cards": [
+   [
+    "abf087210515f9a3",
+    "xe and Gorefist 3 A+ 3+ 1 1 - Blood Warriors are those who have drawn the War God’s gaze "
+   ]
+  ]
+ },
+ {
+  "who": "Fangs of the Blood God (regiment)",
+  "n": "The Scent of Blood",
+  "data_t": "Passive",
+  "cards": [
+   [
+    "146998e4f10130c3",
+    "recent ABILITIES: Pick 1 of the following regiment abilities. "
+   ]
+  ]
+ },
+ {
+  "who": "Fangs of the Blood God / Karanak",
+  "n": "Stalk the Prey",
+  "data_t": "Any Hero Phase",
+  "cards": [
+   [
+    "6fee3fb82f970fa4",
+    "gry, Karanak is the physical manifestation of the Blood God’s wrathful vengeance. Once he "
+   ]
+  ]
+ },
+ {
+  "who": "Fangs of the Blood God / Claws of Karanak",
+  "n": "Pack Hunters",
+  "data_t": "Passive",
+  "cards": [
+   [
+    "5c375fdd49944367",
+    "- 1 Crit (2 Hits) The Claws of Karanak venerate % Any Combat Phase igi Byends of Khong: "
+   ]
+  ]
+ },
+ {
+  "who": "Castelite Company (regiment)",
+  "n": "For Sigmar, Charge!",
+  "data_t": "Passive",
+  "cards": [
+   [
+    "9ba908bf95f3f2b5",
+    ""
+   ]
+  ]
+ },
+ {
+  "who": "Castelite Company (regiment)",
+  "n": "Ironweld Discipline",
+  "data_t": "Once Per Turn, Enemy Shooting Phase",
+  "cards": [
+   [
+    "9ba908bf95f3f2b5",
+    "your general’s combat range. Effect: You can return up to D3 slain models to that unit. "
+   ]
+  ]
+ },
+ {
+  "who": "Castelite Company (enh)",
+  "n": "Heirloom Blade",
+  "data_t": "Passive",
+  "cards": [
+   [
+    "9ba908bf95f3f2b5",
+    " Roll a dice. On a 3+, it can use the ‘Shoot’ ability as if it were your shooting phase. "
+   ]
+  ]
+ },
+ {
+  "who": "Castelite Company / Freeguild Cavalier-Marshal",
+  "n": "Decisive Commander",
+  "data_t": "Your Hero Phase",
+  "cards": [
+   [
+    "f375cd6075cca0f2",
+    ". Nigh unstoppable on the charge, they gallop hard r= ; RSS into the enemy ahead of their "
+   ]
+  ]
+ },
+ {
+  "who": "Fusil-Platoon / Alchemite War Forger",
+  "n": "Blazing Weapons",
+  "data_t": "Your Hero Phase",
+  "cards": [
+   [
+    "f79b5ec8592101ec",
+    "EAD WARSCROLL e ALCHEMITE WARFORGER MELEE WEAPONS A+ 1 Wound Rend Damage D3 Ability "
+   ]
+  ]
+ },
+ {
+  "who": "Heartflayers Troupe / Melusai Ironscale",
+  "n": "All-out Slaughter",
+  "data_t": "Your Hero Phase",
+  "cards": [
+   [
+    "b72477dc03e8e6eb",
+    "the need for revenge, the Melusai Ironscales serve Morathi- Khaine as elite war leaders "
+   ]
+  ]
+ },
+ {
+  "who": "Heartflayers Troupe / Doomfire Warlocks",
+  "n": "Doomfire",
+  "data_t": "Your Hero Phase",
+  "cards": [
+   [
+    "c6632535d367c779",
+    "ed scimitars. They can harness the power of shadow, = ES hurling bolts of black flame to "
+   ]
+  ]
+ },
+ {
+  "who": "Fluxblade Coven (traits)",
+  "n": "Masters of Destiny",
+  "data_t": "Once Per Battle, Start of First Battle Round",
+  "cards": [
+   [
+    "73243cd51012c207",
+    "BATTLE TRAITS * Once Per Battle, Start of the First Battle Round "
+   ]
+  ]
+ },
+ {
+  "who": "Fluxblade Coven (regiment)",
+  "n": "Transient Forms",
+  "data_t": "Passive",
+  "cards": [
+   [
+    "73243cd51012c207",
+    "ts of Tzeentch seek to set the very cosmos aflame with the ever-burning fires of change. "
+   ]
+  ]
+ },
+ {
+  "who": "Fluxblade Coven / Magister on Disc of Tzeentch",
+  "n": "Bolt of Change",
+  "data_t": "Your Hero Phase",
+  "cards": [
+   [
+    "181adc5dfb517b98",
+    "i a i i ae 4s ae re. they who command the Arcanite 2 3 : cults, weaving webs of intrigue "
+   ]
+  ]
+ },
+ {
+  "who": "Tzaangor Warflock (traits)",
+  "n": "Fated Arrival",
+  "data_t": "Your Movement Phase",
+  "cards": [
+   [
+    "17ca6df79bd76e21",
+    " phase. Instead, from the second battle round onwards, it can use the following ability: "
+   ]
+  ]
+ },
+ {
+  "who": "Tzaangor Warflock (enh)",
+  "n": "Predicted Strike",
+  "data_t": "Once Per Battle, Enemy Movement Phase",
+  "cards": [
+   [
+    "9f24af8d56075c4c",
+    ""
+   ]
+  ]
+ },
+ {
+  "who": "Carrion Retainers (traits)",
+  "n": "Feeding Frenzy",
+  "data_t": "Passive",
+  "cards": [
+   [
+    "a0b2d4867c6b2ed0",
+    "ated by that ability. Each HERO can have a maximum of 6 noble deeds points at any time. "
+   ]
+  ]
+ },
+ {
+  "who": "Carrion Retainers (traits)",
+  "n": "Summon Loyal Subjects",
+  "data_t": "Your Movement Phase",
+  "cards": [
+   [
+    "a0b2d4867c6b2ed0",
+    " while they are wholly within 12\" of any friendly HErogs that have 6 noble deeds points. "
+   ]
+  ]
+ },
+ {
+  "who": "Carrion Retainers (regiment)",
+  "n": "Crusading Army",
+  "data_t": "Passive",
+  "cards": [
+   [
+    "3e2d4ce9686cfb21",
+    ""
+   ]
+  ]
+ },
+ {
+  "who": "Carrion Retainers (enh)",
+  "n": "Blood-river Chalice",
+  "data_t": "Once Per Battle, Your Hero Phase",
+  "cards": [
+   [
+    "3e2d4ce9686cfb21",
+    "ct: Add 1 to save rolls for friendly units that are contesting an objective you control. "
+   ]
+  ]
+ },
+ {
+  "who": "Carrion Retainers / Morbheg Knights",
+  "n": "Predator's Pounce",
+  "data_t": "Passive",
+  "cards": [
+   [
+    "08a386728f8cabdc",
+    "h the air, allowing the Morbheg Knights to crash into unsuspecting foes and wreak havoc. "
+   ]
+  ]
+ },
+ {
+  "who": "Saga Axeband (traits)",
+  "n": "Awaken the Runes",
+  "data_t": "Once Per Battle Round, Start of Your Turn",
+  "cards": [
+   [
+    "d74e828e853aacc4",
+    "3+ 1 2 - HEALTH CONTROL It is the role of the Runesmiters to awaken the runes embedded "
+   ],
+   [
+    "6099b12550c76dce",
+    "le) BATTLE TRAITS 34# Once Per Battle Round, "
+   ]
+  ]
+ },
+ {
+  "who": "Saga Axeband (enh)",
+  "n": "Spirit of Grimnir",
+  "data_t": "Passive",
+  "cards": [
+   [
+    "f34a63f45cba9618",
+    "he following enhancements. 4 U Start of Any Turn TOO STUBBORN TO DIE: Long in the beard, "
+   ]
+  ]
+ },
+ {
+  "who": "Saga Axeband / Vulkite Berzerkers",
+  "n": "Whirlwind of Destruction",
+  "data_t": "Passive",
+  "cards": [
+   [
+    "367a2dcfda2792b3",
+    "ERZERKERS Wound Rend Damage 3+ 1 1 ———— tit Do aa Ability <4 Anti-charge (+1 Rend) "
+   ]
+  ]
+ },
+ {
+  "who": "Bad Moon Madmob (enh)",
+  "n": "Fight Another Day",
+  "data_t": "End of Any Turn",
+  "cards": [
+   [
+    "5718adec97a9fa1b",
+    "BU Passive "
+   ]
+  ]
+ },
+ {
+  "who": "Bad Moon Madmob / Loonboss",
+  "n": "I'm da Boss",
+  "data_t": "Your Hero Phase",
+  "cards": [
+   [
+    "8fdb77c0b6190110",
+    "LTH A Loonboss never fights fair, _ %* Your Hero. raser Sy 2c ducking and weaving around "
+   ]
+  ]
+ },
+ {
+  "who": "Bad Moon Madmob / Moonclan Stabbas",
+  "n": "Netters",
+  "data_t": "Any Combat Phase",
+  "cards": [
+   [
+    "7ead93707a7de384",
+    "e Ability CONTROL Stabba 2 4+ 5+ - 1 2 Moonclan Stabbas form ragged wai 2 ges SL cee au "
+   ]
+  ]
+ },
+ {
+  "who": "Snarlpack Huntaz (traits)",
+  "n": "Fast as Frazzlegit",
+  "data_t": "Passive",
+  "cards": [
+   [
+    "ac529a5bb211ecd1",
+    "BATTLETRAITS "
+   ]
+  ]
+ },
+ {
+  "who": "Snarlpack Huntaz (regiment)",
+  "n": "Frazzleboom",
+  "data_t": "Passive",
+  "cards": [
+   [
+    "ac529a5bb211ecd1",
+    "eld and set them up again anywhere on the battlefield more than 6\" from all enemy units. "
+   ]
+  ]
+ },
+ {
+  "who": "Snarlpack Huntaz / Snarlboss",
+  "n": "Great Snarlin' Howl",
+  "data_t": "Once Per Turn (Army), Your Hero Phase",
+  "cards": [
+   [
+    "c20adfe1df9796e4",
+    " Res their right to lead by somehow Ess Once Peas a vet 3 convincing a Snarlfang Alpha to "
+   ]
+  ]
+ },
+ {
+  "who": "Blades of the Lurid Dream (regiment)",
+  "n": "Locus of Diversion",
+  "data_t": "Once Per Turn, Your Movement Phase",
+  "cards": [
+   [
+    "5aeb0cc9b5e6b2c9",
+    " (Mortal). ole @) OBLIVIOUS INDULGENCE: This unit has WARD (5+). A Your Movement Phase "
+   ]
+  ]
+ },
+ {
+  "who": "Blades of the Lurid Dream / Slickblade Seekers",
+  "n": "Unrivalled Velocity",
+  "data_t": "Passive",
+  "cards": [
+   [
+    "f3922759ebe17463",
+    " a a a Te Lae ae fi Seekers ride at the fore of the sted 13 Sybarite carnivals. They make "
+   ]
+  ]
+ },
+ {
+  "who": "Helforge Host / Infernal Cohort with Hashutite Spears",
+  "n": "Strike the Gongs",
+  "data_t": "Once Per Battle, Any Hero Phase",
+  "cards": [
+   [
+    "9b5786934248f1ca",
+    " 1 Wound Rend Damage Ability Anti-charge (+1 Rend) ~~ 1 Once Per - Battle A > hase _| "
+   ]
+  ]
+ },
+ {
+  "who": "Akhelian Tide Guard (regiment)",
+  "n": "The Spear of Asphoren",
+  "data_t": "Once Per Turn (Army), Any Charge Phase",
+  "cards": [
+   [
+    "7c6ebd2579b1caa7",
+    "STRIKE-FIRST. Strike Sure: Friendly units’ melee weapons have Crit (Mortal). A Once _| "
+   ]
+  ]
+ },
+ {
+  "who": "Akhelian Tide Guard (regiment)",
+  "n": "The Shield of Ulchiss",
+  "data_t": "Once Per Turn (Army), Your Movement Phase",
+  "cards": [
+   [
+    "7c6ebd2579b1caa7",
+    "y. Effect: Add 1 to charge rolls for that unit for the rest of the turn. dqdvVaHuUVads "
+   ]
+  ]
+ },
+ {
+  "who": "Akhelian Tide Guard (enh)",
+  "n": "Voltaic Charge",
+  "data_t": "Passive",
+  "cards": [
+   [
+    "39a4f6e85786498b",
+    "get is an INFANTRY unit, you can return D3 slain models to it instead. U End of Any Turn "
+   ]
+  ]
+ },
+ {
+  "who": "Akhelian Tide Guard / Akhelian King",
+  "n": "Raiders' Resolve",
+  "data_t": "Your Hero Phase",
+  "cards": [
+   [
+    "41054539be2493d8",
+    "ie Tes intelligent Deepmares, these : ie ie a Seeiee t : ae inspiring commanders fight at "
+   ]
+  ]
+ },
+ {
+  "who": "Akhelian Tide Guard / Akhelian King",
+  "n": "Wave Rider",
+  "data_t": "Any Charge Phase",
+  "cards": [
+   [
+    "41054539be2493d8",
+    "pmares, these : ie ie a Seeiee t : ae inspiring commanders fight at RAIDERS’ RESOLVE: The "
+   ]
+  ]
+ },
+ {
+  "who": "Akhelian Tide Guard / Namarti Reavers",
+  "n": "Strike on the Move",
+  "data_t": "Passive",
+  "cards": [
+   [
+    "451a2d0b7a3e99dd",
+    " 1 1 - &« MELEE WEAPONS Attacks Hit Wound Rend Damage Ability Keening Blade 1 3+ 4+ - 1 - "
+   ]
+  ]
+ },
+ {
+  "who": "Soulraid Hunt (enh)",
+  "n": "Arch-Ritualist",
+  "data_t": "Passive",
+  "cards": [
+   [
+    "0f79d135ee7b4af6",
+    "c of melee weapons used by friendly Namarti Thralls units that charged in the same turn. "
+   ]
+  ]
+ },
+ {
+  "who": "Soulraid Hunt / Isharann Soulscryer",
+  "n": "Ritual of the Creeping Mist",
+  "data_t": "Your Hero Phase",
+  "cards": [
+   [
+    "300669f048bbab75",
+    "panion MELEE WEAPONS Attacks Hit Wound Rend Damage Ability Abyssal Touch 3 3+ 4+ - D3 - \""
+   ]
+  ]
+ },
+ {
+  "who": "Grundstok Trailblazers (traits)",
+  "n": "Gunhauler Escort",
+  "data_t": "Passive",
+  "cards": [
+   [
+    "afccbe87ec8c8f58",
+    "¥ ee ———_ "
+   ]
+  ]
+ },
+ {
+  "who": "Grundstok Trailblazers (regiment)",
+  "n": "Propeller Downdraught",
+  "data_t": "Passive",
+  "cards": [
+   [
+    "afccbe87ec8c8f58",
+    ". REGIMENT ABILITIES: Pick 1 of the following regiment abilities. Grundstok Thunderers "
+   ]
+  ]
+ },
+ {
+  "who": "Grundstok Trailblazers / Endrinmaster with Dirigible Suit",
+  "n": "Endrinmaster Extraordinaire",
+  "data_t": "Your Hero Phase",
+  "cards": [
+   [
+    "ea8bdb2204e6b3fa",
+    "und Rend Damage Ability | \\ , Upgraded Aethermatic Saw 4 3+ 3+ 2 2 - U Your Hero ha aa "
+   ]
+  ]
+ },
+ {
+  "who": "Grundstok Trailblazers / Grundstok Thunderers",
+  "n": "Bewilderblast Rounds",
+  "data_t": "Once Per Battle (Army), Any Shooting Phase",
+  "cards": [
+   [
+    "7c4d7453de784427",
+    "rmy), Aethershot Rifle. Any Shooting Phase ¢ 1 model is armed with an Aetheric Fumigator. "
+   ]
+  ]
+ },
+ {
+  "who": "Grundstok Trailblazers / Endrinriggers",
+  "n": "Cloudweaving Skyfarers",
+  "data_t": "Enemy Movement Phase",
+  "cards": [
+   [
+    "82e03fd01bbf2e1e",
+    " or Drill Launcher) and Gun Butt. | KEyworDs | INFANTRY, FLY, REINFORCEMENTS . ——— ® — "
+   ]
+  ]
+ },
+ {
+  "who": "Skyhammer Task Force (traits)",
+  "n": "Ply the Skies",
+  "data_t": "Reaction: You declared a non-CHARGE MOVE ability for an Arkanaut Frigate",
+  "cards": [
+   [
+    "26b9eb7f24c3b49b",
+    " - en — eee: A Reaction: You declared a non-CHArce Move ability for an Arkanaut Frigate "
+   ]
+  ]
+ },
+ {
+  "who": "Skyhammer Task Force / Arkanaut Admiral",
+  "n": "Always Take What You Are Owed",
+  "data_t": "Your Hero Phase",
+  "cards": [
+   [
+    "280ddf2f06af3716",
+    "n Combat « MELEE WEAPONS Attacks Hit Wound Rend Damage Ability Skalfhammer 3 3+ 2+ 1 3 - "
+   ]
+  ]
+ },
+ {
+  "who": "Skyhammer Task Force / Arkanaut Company",
+  "n": "Glory-Seekers",
+  "data_t": "Passive",
+  "cards": [
+   [
+    "fb87d124e76ab55e",
+    "ermatic Volley Gun and Gun Butt, and 1 Arkanaut armed with a Light Skyhook and Gun Butt. "
+   ]
+  ]
+ },
+ {
+  "who": "Glittering Phalanx (regiment)",
+  "n": "Arcane Prowess",
+  "data_t": "Passive",
+  "cards": [
+   [
+    "f8b098fcdfaec466",
+    ""
+   ]
+  ]
+ },
+ {
+  "who": "Glittering Phalanx / Scinari Cathallar",
+  "n": "Darkness of the Soul",
+  "data_t": "Your Hero Phase",
+  "cards": [
+   [
+    "61198a637ca7bf87",
+    "AR MELEE WEAPONS Attacks Despairing Touch 3 Hit 3+ Wound Rend Damage A+ D3 Ability "
+   ]
+  ]
+ },
+ {
+  "who": "Glittering Phalanx / Vanari Auralan Wardens",
+  "n": "Moonfire Flask",
+  "data_t": "Once Per Battle, Any Combat Phase",
+  "cards": [
+   [
+    "cef416e8a94cd818",
+    "ody the Tyrionic traditions of their people; they do not flinch in % Once Per Battle. | "
+   ]
+  ]
+ },
+ {
+  "who": "Hurakan Vanguard (enh)",
+  "n": "Scattered to the Winds",
+  "data_t": "Passive",
+  "cards": [
+   [
+    "2ec8efba43991b46",
+    ""
+   ]
+  ]
+ },
+ {
+  "who": "Hurakan Vanguard (enh)",
+  "n": "Curved Shots",
+  "data_t": "Passive",
+  "cards": [
+   [
+    "2ec8efba43991b46",
+    "the target. Effect: Change the leeward battlefield edge to the target battlefield edge. "
+   ]
+  ]
+ },
+ {
+  "who": "Bleak Host (regiment)",
+  "n": "Locus of Fecundity",
+  "data_t": "Once Per Phase, Your Hero Phase",
+  "cards": [
+   [
+    "94b2f8f6b91370da",
+    "s unit anywhere on the battlefield more than 6\" from all enemy units. KEYWORDS ———————E "
+   ]
+  ]
+ },
+ {
+  "who": "Bleak Host (enh)",
+  "n": "Summoner of Plaguebearers",
+  "data_t": "End of Any Turn",
+  "cards": [
+   [
+    "eb5b8794520b2aad",
+    "——_— O_o U Your Movement Phase "
+   ]
+  ]
+ },
+ {
+  "who": "Bleak Host / Spoilpox Scrivener",
+  "n": "Keep Counting, I'm Watching You",
+  "data_t": "Your Hero Phase",
+  "cards": [
+   [
+    "e9a65e6e24cb51be",
+    "llying of the Plaguebearers. Under their shrewd tri-eyed gaze, ; 3 Your He oe ce ae Sars "
+   ]
+  ]
+ },
+ {
+  "who": "Bleak Host / Pusgoyle Blightlord",
+  "n": "Wrack and Ruin",
+  "data_t": "Any Charge Phase",
+  "cards": [
+   [
+    "8f3fdd095851b7e5",
+    "N Chacae Dh he ee oe Pusgoyle Blightlords thrum & ‘Any Char sk ahead of their kindred to "
+   ]
+  ]
+ },
+ {
+  "who": "Bubonic Cell / Beast of Nurgle",
+  "n": "Attention Seekers",
+  "data_t": "Any Charge Phase",
+  "cards": [
+   [
+    "2c492fff620db70f",
+    "e : ry Char; Siig ee od f enthusiastic, Beasts of Nurgle bound:fortitwith burbleeamfest "
+   ]
+  ]
+ },
+ {
+  "who": "Cursed Shacklehorde (enh)",
+  "n": "Tales of Horror",
+  "data_t": "Once Per Battle, Any Combat Phase",
+  "cards": [
+   [
+    "05476fd3dd17f85f",
+    "mortal damage on the victim equal to the roll. A Once Per Battle, Any Hero Phase ‘ a t "
+   ]
+  ]
+ },
+ {
+  "who": "Cursed Shacklehorde (enh)",
+  "n": "Spectral Howl",
+  "data_t": "Once Per Battle, Any Hero Phase",
+  "cards": [
+   [
+    "05476fd3dd17f85f",
+    "einforcements’ ability, halve the number of models in the replacement unit, rounding up. "
+   ]
+  ]
+ },
+ {
+  "who": "Cursed Shacklehorde / Spirit Torment",
+  "n": "Captured Soul Energy",
+  "data_t": "Your Hero Phase",
+  "cards": [
+   [
+    "ac1d993eb224a8a2",
+    "agash’s spectral gaolers. Lords of the $< Your Hero Phiase Great Oubliette, a continent- "
+   ]
+  ]
+ },
+ {
+  "who": "Slasher Host (regiment)",
+  "n": "Death Stalkers",
+  "data_t": "Start of the First Battle Round",
+  "cards": [
+   [
+    "667234762d3d0242",
+    " the following regiment abilities. *« Once Per Turn (Army), Start of First Battle Round "
+   ]
+  ]
+ },
+ {
+  "who": "Slasher Host (enh)",
+  "n": "Shadow's Edge",
+  "data_t": "Passive",
+  "cards": [
+   [
+    "667234762d3d0242",
+    "e than | enemy unit can target your general with attacks (shooting or combat) per phase. "
+   ]
+  ]
+ },
+ {
+  "who": "Scrapglutt (regiment)",
+  "n": "Frenzied Artillery",
+  "data_t": "Passive",
+  "cards": [
+   [
+    "4cf15c5f15f34a3a",
+    "following regiment abilities. U Any Hero Phase IT’S AHARD LIFE: It doesn’t take much to "
+   ]
+  ]
+ },
+ {
+  "who": "Scrapglutt (enh)",
+  "n": "Savage Instincts",
+  "data_t": "Reaction: You declared a FIGHT ability for your general",
+  "cards": [
+   [
+    "f9b40a2847e6b8ac",
+    "1 of the following enhancements. Reaction: You declared a Fieur ability for your general "
+   ]
+  ]
+ },
+ {
+  "who": "Tyrant's Bellow (enh)",
+  "n": "Longstrider",
+  "data_t": "Passive",
+  "cards": [
+   [
+    "80a7aca2a6e55a9b",
+    "n combat with it and roll a dice. On a 4+, inflict 1 mortal damage on that enemy unit. 3 "
+   ]
+  ]
+ },
+ {
+  "who": "Tyrant's Bellow (enh)",
+  "n": "Flask of Stonehorn Blood",
+  "data_t": "Once Per Battle, Reaction: Opponent declared an ATTACK ability and targeted your general",
+  "cards": [
+   [
+    "80a7aca2a6e55a9b",
+    "nce Per Battle, Reaction: Opponent declared an AtTTAck ability and targeted your general "
+   ]
+  ]
+ },
+ {
+  "who": "Ironjawz Bigmob (traits)",
+  "n": "Mighty Destroyers",
+  "data_t": "Once Per Turn (Army), Any Hero Phase",
+  "cards": [
+   [
+    "32eaf05a4a5a43e5",
+    " anywhere on the battlefield more than 6\" from all enemy units. KEYWORDS ty Hero Phase "
+   ]
+  ]
+ },
+ {
+  "who": "Ironjawz Bigmob (regiment)",
+  "n": "Natural Disaster",
+  "data_t": "Passive",
+  "cards": [
+   [
+    "5d061576be463d6b",
+    "; REGIMENT ABILITIES: Pick 1 of the following regiment abilities. "
+   ]
+  ]
+ },
+ {
+  "who": "Ironjawz Bigmob (enh)",
+  "n": "Amberbone Whetstone",
+  "data_t": "Passive",
+  "cards": [
+   [
+    "5d061576be463d6b",
+    "d 1 to the Attacks characteristic of that unit’s melee weapons for the rest of the turn. "
+   ]
+  ]
+ },
+ {
+  "who": "Ironjawz Bigmob (enh)",
+  "n": "Trophy Skulls",
+  "data_t": "Passive",
+  "cards": [
+   [
+    "5d061576be463d6b",
+    " the battlefield that were not set up this turn are the targets of that ability instead. "
+   ]
+  ]
+ },
+ {
+  "who": "Ironjawz Bigmob (enh)",
+  "n": "Mega Bossy",
+  "data_t": "Passive",
+  "cards": [
+   [
+    "5d061576be463d6b",
+    "ubt that this orruk means business. Effect: Your general’s Control characteristic is 5. "
+   ]
+  ]
+ },
+ {
+  "who": "Ironjawz Bigmob / Megaboss",
+  "n": "Get Stuck In, Ladz!",
+  "data_t": "Your Hero Phase",
+  "cards": [
+   [
+    "dd050d4735525f7e",
+    " iron and wielding massive weapons, Megabosses lead the charge of the Ironjawz warclans. "
+   ]
+  ]
+ },
+ {
+  "who": "Ironjawz Bigmob / Ardboyz",
+  "n": "Shield Bash",
+  "data_t": "Any Combat Phase",
+  "cards": [
+   [
+    "797a187db570a6a0",
+    " Give your general 1 ofthe following enhancements. 3 Once Per Turn, Your Movement Phase "
+   ],
+   [
+    "45ce9ac79e25b967",
+    "ROLL « ARDBOYZ Attacks Hit Wound Rend Damage Ability Anti-charge 2 A+ 3+ 1 1 (+1 Rend) "
+   ]
+  ]
+ },
+ {
+  "who": "Swampskulka Gang / Beast-skewer Killbow",
+  "n": "Skewered",
+  "data_t": "Passive",
+  "cards": [
+   [
+    "3659dcf36dfec950",
+    "ut the Kruleboyz known as Big Shots’ understand the benefit of irene, YOUN D Te mci ates "
+   ]
+  ]
+ },
+ {
+  "who": "Swampskulka Gang / Gutrippaz",
+  "n": "Scare Taktikz",
+  "data_t": "Any Combat Phase",
+  "cards": [
+   [
+    "f5e48fd1682aca34",
+    ", venom-laced weapons. Even their appearance is honed to intimidate and confuse the foe. "
+   ]
+  ]
+ },
+ {
+  "who": "Kavalos Vanguard (enh)",
+  "n": "Mighty Archaeossian",
+  "data_t": "Passive",
+  "cards": [
+   [
+    "c448a89e8b7a3c19",
+    "SES cal "
+   ]
+  ]
+ },
+ {
+  "who": "Kavalos Vanguard / Liege-Kavalos",
+  "n": "Signal the Advance",
+  "data_t": "Your Hero Phase",
+  "cards": [
+   [
+    "ee482408379dfc62",
+    "hey can drive their Bonereapers f Your Hero P| € LG ree to redouble their attack, hacking "
+   ]
+  ]
+ },
+ {
+  "who": "Mortisan Elite (traits)",
+  "n": "Heralds of Nagash",
+  "data_t": "Setup / Once Per Turn (Army), Your Movement Phase",
+  "cards": [
+   [
+    "72f67fcd24393dd2",
+    "E WEAPONS Attacks Spirit Weapons 3 Hit 3+ Wound Rend Damage 2+ 2 5 Ability + Passive "
+   ]
+  ]
+ },
+ {
+  "who": "Mortisan Elite (regiment)",
+  "n": "Peerless Cohesion",
+  "data_t": "Once Per Turn (Army), Reaction: You declared the 'Relentless Discipline' ability",
+  "cards": [
+   [
+    "0a71282115bf1036",
+    "u declared the + Passive Relentless Discipline. sae IMMACULATE GENERALSHIP: The Ossiarch "
+   ]
+  ]
+ },
+ {
+  "who": "Tithe-Reaper Cohort (Ossiarch Command) (enh)",
+  "n": "Unstoppable Commander",
+  "data_t": "Your Movement Phase",
+  "cards": [
+   [
+    "d0d392f876239ada",
+    "eral 1 of the following enhancements. E>: * Your Hero Phase EMPOWER NADIRITE WEAPONS: A "
+   ]
+  ]
+ },
+ {
+  "who": "Tithe-Reaper Cohort (Ossiarch Command) / Kavalos Deathriders",
+  "n": "Deathrider Wedge",
+  "data_t": "Your Charge Phase",
+  "cards": [
+   [
+    "80be3ecdcb6e478e",
+    "— = iii ae ae Empire. Infamy cloaks these LA Yc aE CE - - - warriors; any who have fought "
+   ]
+  ]
+ },
+ {
+  "who": "Tithe-Reaper Cohort (Ossiarch Command) / Gothizzar Harvester",
+  "n": "Repair Construct",
+  "data_t": "End of Any Turn",
+  "cards": [
+   [
+    "f35300c43b0ce00c",
+    "g the worthy and storing them for delivery a bodiof Aamaiea to a necropolis. In extremis, "
+   ]
+  ]
+ },
+ {
+  "who": "Starscale Warhost (regiment)",
+  "n": "Predatory Fighters",
+  "data_t": "Once Per Phase, End of Any Turn",
+  "cards": [
+   [
+    "3ccf24413ba40db7",
+    "n | ae —— - Str Ki gh REGIMENT ABILITIES: Pick 1 of the following regiment abilities. 4 "
+   ]
+  ]
+ },
+ {
+  "who": "Starscale Warhost (regiment)",
+  "n": "Temple-City Guardians",
+  "data_t": "Passive",
+  "cards": [
+   [
+    "3ccf24413ba40db7",
+    "ES: Pick 1 of the following regiment abilities. 4 PREDATORY FIGHTERS: These warriors bite "
+   ]
+  ]
+ },
+ {
+  "who": "Starscale Warhost (enh)",
+  "n": "Sotek's Gaze",
+  "data_t": "End of Any Turn",
+  "cards": [
+   [
+    "3ccf24413ba40db7",
+    " being rolled for. 9 ENHANCEMENTS: Give your general 1 of the following enhancements. & "
+   ]
+  ]
+ },
+ {
+  "who": "Starscale Warhost (enh)",
+  "n": "Ancient Strategist",
+  "data_t": "Once Per Battle, Enemy Movement Phase",
+  "cards": [
+   [
+    "3ccf24413ba40db7",
+    "general 1 of the following enhancements. & SOTEK’S GAZE: The eyes of this gilded war-mask "
+   ]
+  ]
+ },
+ {
+  "who": "Starscale Warhost (enh)",
+  "n": "Blade of Realities",
+  "data_t": "Passive",
+  "cards": [
+   [
+    "3ccf24413ba40db7",
+    ". Effect: That unit can use the ‘Normal Move’ ability as if it were your movement phase. "
+   ]
+  ]
+ },
+ {
+  "who": "Starscale Warhost (enh)",
+  "n": "Gift of Febrile Frenzy",
+  "data_t": "Passive",
+  "cards": [
+   [
+    "eb5b8794520b2aad",
+    "ting Phase % Once Per Battle, Any Combat Phase PESTILENT BREATH: This Spoilpox Scrivener "
+   ]
+  ]
+ },
+ {
+  "who": "Starscale Warhost / Saurus Oldblood on Carnosaur",
+  "n": "Ancient Warlord",
+  "data_t": "Your Hero Phase",
+  "cards": [
+   [
+    "54a2fff05502aa79",
+    "ble A Your Hero | i to orchestrate grand flanking —_ ™ ' aoe. attacks and sudden feints, "
+   ]
+  ]
+ },
+ {
+  "who": "Starscale Warhost / Kroxigor",
+  "n": "Brutal Blows",
+  "data_t": "Passive",
+  "cards": [
+   [
+    "5c2f47343a871d74",
+    "R *« MELEE WEAPONS Drakebite Maul Attacks 4 Hit A+ Wound Rend Damage 2+ 1 2 Ability "
+   ]
+  ]
+ },
+ {
+  "who": "Sunblooded Vanguard / Sunblood Pack",
+  "n": "Savage Bellow",
+  "data_t": "Your Hero Phase",
+  "cards": [
+   [
+    "404b4bdde21c2e37",
+    "ed to this unit each phase and add 1 to this unit’s control score. % Your Hero PI pee a "
+   ]
+  ]
+ },
+ {
+  "who": "Sunblooded Vanguard / Spawn of Chotec",
+  "n": "Sun Acolytes",
+  "data_t": "Passive",
+  "cards": [
+   [
+    "3ff6150dbc483031",
+    "soon find themselves horrifically digested alive by the caustic juices. HEALTH CONTROL "
+   ]
+  ]
+ },
+ {
+  "who": "Gnawfeast Clawpack (regiment)",
+  "n": "Too Quick to Hit-hit",
+  "data_t": "Passive",
+  "cards": [
+   [
+    "4e8d3ab464cfb102",
+    "at with your general. ¥ REGIMENT ABILITIES: Pick 1 of the following regiment abilities. "
+   ]
+  ]
+ },
+ {
+  "who": "Gnawfeast Clawpack (enh)",
+  "n": "Lead the Seething Horde",
+  "data_t": "Reaction: You declared 'Call for Reinforcements' ability",
+  "cards": [
+   [
+    "4e8d3ab464cfb102",
+    "rit (Mortal) this phase. % Reaction: You declared the ‘Call for Reinforcements’ ability "
+   ]
+  ]
+ },
+ {
+  "who": "Gnawfeast Clawpack / Grey Seer",
+  "n": "Wither",
+  "data_t": "Your Hero Phase",
+  "cards": [
+   [
+    "a576631c57122c52",
+    "EE at a Grey Seer will use all manner * Your Hero Pha CEE gs ae aS Ss \" aes eee glean Aci "
+   ],
+   [
+    "f3a9f1a7584cfa15",
+    "nner - & Your Hero Pha of relics to try and glean an az advantage, all while * if. their "
+   ]
+  ]
+ },
+ {
+  "who": "Gnawfeast Clawpack / Warlock Engineer",
+  "n": "More-more Warp Energy!",
+  "data_t": "Reaction: You declared a SHOOT ability for this unit and it has not used a MOVE ability this turn",
+  "cards": [
+   [
+    "35c9084e87dca328",
+    "y for this unit and it has not used a Move ability this turn in the creation of ingenious "
+   ]
+  ]
+ },
+ {
+  "who": "Warpspark Clawpack (regiment)",
+  "n": "Endless Swarm of Rats",
+  "data_t": "Passive",
+  "cards": [
+   [
+    "cffe178d9fbf5d31",
+    "Battle, Reaction: Opponent declared an ATTACK ability and targeted your Stormfiends unit "
+   ]
+  ]
+ },
+ {
+  "who": "Warpspark Clawpack / Grey Seer",
+  "n": "Wither",
+  "data_t": "Your Hero Phase",
+  "cards": [
+   [
+    "a576631c57122c52",
+    "EE at a Grey Seer will use all manner * Your Hero Pha CEE gs ae aS Ss \" aes eee glean Aci "
+   ],
+   [
+    "f3a9f1a7584cfa15",
+    "nner - & Your Hero Pha of relics to try and glean an az advantage, all while * if. their "
+   ]
+  ]
+ },
+ {
+  "who": "Warpspark Clawpack / Warp Lightning Cannon",
+  "n": "Warp Lightning Blast",
+  "data_t": "Passive",
+  "cards": [
+   [
+    "6a75084075701ec6",
+    "EE WEAPONS Attacks Hit Wound Rend Damage Ability Crew’s Teeth and Knives D6 4+ 5+ & 1 = "
+   ]
+  ]
+ },
+ {
+  "who": "Bloodwind Legion (traits)",
+  "n": "Dreaded Arrival",
+  "data_t": "Setup / Your Movement Phase",
+  "cards": [
+   [
+    "0efbabf5ff837511",
+    "nd battle round onwards, they can use the following ability: 1 2 A Your Movement Phase "
+   ]
+  ]
+ },
+ {
+  "who": "Bloodwind Legion (enh)",
+  "n": "Mark of Khorne",
+  "data_t": "Passive",
+  "cards": [
+   [
+    "f3b56ce8e9734889",
+    "iors unit. Effect: You can immediately roll on the Eye of the Gods table for that unit. "
+   ]
+  ]
+ },
+ {
+  "who": "Bloodwind Legion (enh)",
+  "n": "Mark of Nurgle",
+  "data_t": "Passive",
+  "cards": [
+   [
+    "f3b56ce8e9734889",
+    "he Rend characteristic of your general’s melee weapons if they charged in the same turn. "
+   ]
+  ]
+ },
+ {
+  "who": "Bloodwind Legion (enh)",
+  "n": "Mark of Slaanesh",
+  "data_t": "Passive",
+  "cards": [
+   [
+    "f3b56ce8e9734889",
+    "re than 6\" from all enemy units. It cannot use MovE abilities for the rest of the phase. "
+   ]
+  ]
+ },
+ {
+  "who": "Bloodwind Legion / Chaos Lord",
+  "n": "Favoured of the Pantheon",
+  "data_t": "Your Hero Phase",
+  "cards": [
+   [
+    "6aee39cb49e980dc",
+    "aperblade 5 3+ 3+ 1 2 Crit (Mortal) aT re ton ae a 4¥ Your Hero Pha eo seat ace SE ee "
+   ]
+  ]
+ },
+ {
+  "who": "Bloodwind Legion / Chaos Chariot",
+  "n": "Devastating Charge",
+  "data_t": "Your Charge Phase",
+  "cards": [
+   [
+    "15c8c559921633f5",
+    "harge (+1 Damage) Warhorse’s Steel-shod Hooves 2 5+ 3+ - 1 Companion % Any Charge Phase "
+   ]
+  ]
+ },
+ {
+  "who": "Bloodwind Legion / Chaos Knights",
+  "n": "Impaling Charge",
+  "data_t": "Passive",
+  "cards": [
+   [
+    "351048a96271f773",
+    "ance 3 3+ 3+ 1 1 Charge (+1 Damage) Chaos Steed’s Trampling Hooves 2D 5+ 3+ - 1 Companion "
+   ]
+  ]
+ },
+ {
+  "who": "Darkoath Raiding Party (regiment)",
+  "n": "Fearless Invaders",
+  "data_t": "Once Per Turn (Army), Your Movement Phase",
+  "cards": [
+   [
+    "99bdd3d25f35f173",
+    "to be the target. Effect: The target can re-roll charge rolls for the rest of the turn. "
+   ]
+  ]
+ },
+ {
+  "who": "Darkoath Raiding Party (enh)",
+  "n": "Bloodthirsty Blade",
+  "data_t": "Passive",
+  "cards": [
+   [
+    "99bdd3d25f35f173",
+    "ct Companion weapons. ‘ENHANCEMENTS: Give your general 1 of the following enhancements. "
+   ]
+  ]
+ },
+ {
+  "who": "Wallsmasher Horde (regiment)",
+  "n": "Foe-chompers",
+  "data_t": "Passive",
+  "cards": [
+   [
+    "9c717bbb02c15677",
+    "ING CHARGE: The ground shakes as the colossal gargants charge head-first into the fray. "
+   ]
+  ]
+ },
+ {
+  "who": "Wallsmasher Horde / Mancrusher Gargant",
+  "n": "Timber!",
+  "data_t": "Passive",
+  "cards": [
+   [
+    "59e7af31a2920459",
+    "ed to violence. Driven * Any Combat Phase by the promise of claiming STUFE ’EM IN ME BAG: "
+   ]
+  ]
+ },
+ {
+  "who": "Bloodcrave Hunt (traits)",
+  "n": "The Hunger",
+  "data_t": "Passive",
+  "cards": [
+   [
+    "490f1c490a940548",
+    "AITS DEATH’S DESCENT RS astive Vargheists swoop on their victims from on high, suddenly "
+   ]
+  ]
+ },
+ {
+  "who": "Bloodcrave Hunt (enh)",
+  "n": "Grave-sand Shard",
+  "data_t": "Once Per Battle, Reaction: You declared the 'Skeleton Legion' ability for a unit within 9\" of your general",
+  "cards": [
+   [
+    "9d6bacc4408dd92f",
+    "on’ ability for a unit within 9\" of your general A Once Per Battle, Your Movement Phase "
+   ]
+  ]
+ },
+ {
+  "who": "Bloodcrave Hunt (enh)",
+  "n": "Cloud of Bats",
+  "data_t": "Once Per Battle, Your Movement Phase",
+  "cards": [
+   [
+    "9d6bacc4408dd92f",
+    ": Ignore negative modifiers to save rolls for shooting attacks that target your general. "
+   ]
+  ]
+ },
+ {
+  "who": "Bloodcrave Hunt / Vampire Lord",
+  "n": "Vile Transference",
+  "data_t": "Your Hero Phase",
+  "cards": [
+   [
+    "d59f93e7d8a507e3",
+    "I e = Vampire Lords are elder undead whose dark powers have ikivintensified oveniattats "
+   ]
+  ]
+ },
+ {
+  "who": "Bloodcrave Hunt / Vargheists",
+  "n": "The Scent of Gore",
+  "data_t": "Passive",
+  "cards": [
+   [
+    "4187ff2ba4b8d486",
+    "rous Fangs and Talons 3 A+ 3+ 1 2 Crit (2 Bits) The leather-winged horrors pres as Varela "
+   ]
+  ]
+ },
+ {
+  "who": "Deathrattle Wight King (Deathrattle Vanguard) (traits)",
+  "n": "Aura of Antiquity",
+  "data_t": "Once Per Turn (Army), Any Combat Phase",
+  "cards": [
+   [
+    "6fe3ed2d99b2bda7",
+    "ge and more than 6\" from all enemy units. SG U Once Per Turn (Army), Your Combat Phase "
+   ]
+  ]
+ },
+ {
+  "who": "Deathrattle Wight King (Deathrattle Vanguard) (regiment)",
+  "n": "Overwhelming Hordes",
+  "data_t": "Passive",
+  "cards": [
+   [
+    "b06831cc55dc5688",
+    "S: Pick 1 of the following regiment abilities. 3% Once Per Turn (Army), Your Hero Phase "
+   ]
+  ]
+ },
+ {
+  "who": "Deathrattle Wight King (Deathrattle Vanguard) (enh)",
+  "n": "Soul-drain Pendant",
+  "data_t": "Once Per Battle, Any Combat Phase",
+  "cards": [
+   [
+    "b06831cc55dc5688",
+    "aughter the enemies of Nagash drives their deathless soldiers forward with sudden haste. "
+   ]
+  ]
+ },
+ {
+  "who": "Deathrattle Wight King (Deathrattle Vanguard) / Wight King",
+  "n": "King of Shambling Bones",
+  "data_t": "Your Hero Phase",
+  "cards": [
+   [
+    "8272dc699d0fe2ba",
+    "ful Tomb Blade 5 4+ 3+ 1 2 Crit (Mortal) Wight Kings are deathless pears miling overpay "
+   ]
+  ]
+ },
+ {
+  "who": "Deathrattle Wight King (Deathrattle Vanguard) / Barrow Knights",
+  "n": "Cursed to Rise Once More",
+  "data_t": "End of Any Turn",
+  "cards": [
+   [
+    "3b3beb3823f6dadf",
+    "of time itself. 10\" Gs 1 CONTROL Barrow Lance 2 A+ 3+ 1 1 HEALTH 1 End of Your Turn "
+   ]
+  ]
+ },
+ {
+  "who": "Vigilant Brotherhood (regiment)",
+  "n": "Strike Where Needed",
+  "data_t": "Once Per Battle, You declared a RETREAT ability",
+  "cards": [
+   [
+    "c98cc7b5c3f06f15",
+    "Per Battle, Reaction: You declared a RETREAT ability * Once Per Battle, Any Combat Phase "
+   ]
+  ]
+ },
+ {
+  "who": "Vigilant Brotherhood (enh)",
+  "n": "Hallowed Scrolls",
+  "data_t": "Passive",
+  "cards": [
+   [
+    "c98cc7b5c3f06f15",
+    "mbat with that unit. E ENHANCEMENTS: Give your general 1 of the following enhancements. "
+   ]
+  ]
+ },
+ {
+  "who": "Vigilant Brotherhood (enh)",
+  "n": "Morrda's Talon",
+  "data_t": "Passive",
+  "cards": [
+   [
+    "c98cc7b5c3f06f15",
+    ": Give your general 1 of the following enhancements. HALLOWED SCROLLS: Sacred parchments "
+   ]
+  ]
+ },
+ {
+  "who": "Vigilant Brotherhood / Lord-Veritant",
+  "n": "Sense Unholy Sorcery",
+  "data_t": "Passive",
+  "cards": [
+   [
+    "8d97dddec659538c",
+    "Damage Ability 1 3+ 3+ 1 3 i Anti-WIZARD 3 3+ 3+ 1 D3 (+1 Rend), Anti- PRIEST (+1 Rend) "
+   ]
+  ]
+ },
+ {
+  "who": "Vigilant Brotherhood / Lord-Veritant",
+  "n": "Cleansing Fires",
+  "data_t": "Your Hero Phase",
+  "cards": [
+   [
+    "8d97dddec659538c",
+    "fied ward roll of 1 for this unit, remove its Gryph-crow from the battlefield. KEYWORDS "
+   ]
+  ]
+ },
+ {
+  "who": "Vigilant Brotherhood / Prosecutors",
+  "n": "Heralds of Righteousness",
+  "data_t": "Passive",
+  "cards": [
+   [
+    "49b1cdd8060f0133",
+    "e warriors fight in a dispersed formation. Effect: This unit has a coherency range of 2\". "
+   ]
+  ]
+ },
+ {
+  "who": "Vigilant Brotherhood / Liberators",
+  "n": "Stalwart Defenders",
+  "data_t": "Passive",
+  "cards": [
+   [
+    "96db3365011a2c04",
+    "acable shieldwalls to defend : key strongpoints or expertly wielding paired weapons, they "
+   ]
+  ]
+ },
+ {
+  "who": "Yndrasta's Wrath (Yndrasta Spearhead) (enh)",
+  "n": "Strike with the Tempest's Rage",
+  "data_t": "Your Movement Phase",
+  "cards": [
+   [
+    "38b3a2a424929dd6",
+    "ffect: Friendly units have WARD (6+) while they are contesting an objective you control. "
+   ]
+  ]
+ },
+ {
+  "who": "Yndrasta's Wrath (Yndrasta Spearhead) / Stormstrike Chariot",
+  "n": "Azyr Unleashed",
+  "data_t": "Any Charge Phase",
+  "cards": [
+   [
+    "f633b06f7b46edcb",
+    "st rugged terrain, with archer in their carriage sending | killing shafts from ae aie =6| "
+   ]
+  ]
+ },
+ {
+  "who": "Bitterbark Copse / Branchwych",
+  "n": "Verdurous Harmony",
+  "data_t": "Your Hero Phase (End of Any Turn)",
+  "cards": [
+   [
+    "643d79f4e400c058",
+    "D3 - HEALTH SS Warrior matriarchs and j 1 Your Hero Phase ir ia er ! Pies omueeyivanern "
+   ]
+  ]
+ }
+]

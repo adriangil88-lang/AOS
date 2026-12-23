@@ -1,0 +1,43 @@
+PE BATTLE TRAITS
+
+U Passive
+
+FORTIFY POSITION: Heavy pavises are
+slammed into the dirt, forming a wall of oak and iron
+as strong as a fortification.
+
+Effect: Subtract 1 from the Rend characteristic
+
+of weapons used for attacks that target friendly
+CASTELITE units if they did not use a Move ability :
+in the same turn.
+
+fi REGIMENT ABILITIES: Pick 1 of the following regi
+
+74 Once Per Turn (Army), Your Shooting Phase i
+WELL PROVISIONED: This brigade has a
+quartermaster well versed in the art of keeping their
+troops, healthy, hale and supplied with plenty of
+
+arrows and blackpowder.
+
+Declare: Pick a friendly non-HERo unit to be
+the target.
+
+Effect: Roll a dice. On a 3+, add 1 to wound rolls for
+that unit’s shooting attacks for the rest of the phase.
+
+@@@@
+‘egiment abilities.
+
+: 3 Once Per Battle, Deployment Phase
+
+RESPECTED LEADER: On occasion, a brigade
+
+will attract more Wildercorps Hunters than normal,
+
+as word reaches their ears of a commander worthy of
+their loyalty.
+
+Effect: Friendly Wildercorps Hunters units gain the
+REINFORCEMENTS keyword.

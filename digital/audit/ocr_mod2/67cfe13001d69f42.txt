@@ -1,0 +1,55 @@
+* ENHANCEMENTS: Give ut general 1 of the follow
+
+$ Any Combat Phase i
+
+SCEPTRE OF DOMINATION: The staff carried
+by this Shardspeaker contains magic that can seduce
+the minds of their foes.
+
+Declare: Roll a dice for each enemy unit in combat
+with your general.
+
+Effect: On a 5+, the unit being rolled for has
+STRIKE-LAST this phase.
+
+#* Your Hero Phase i
+
+CACOPHONIC CHOIR: The Shardspeaker
+summons a sanity-shattering symphony of sound.
+
+Declare: Make a casting roll of 2D6.
+
+Effect: On a 6+, make a cacophony roll of D6. Inflict
+D3 mortal damage on each enemy unit (roll for
+each) within 6" of your general that has a Control
+characteristic less than the cacophony roll.
+
+@@@@
+ee Se oe ee CFA hg — ee —--  —
+a t ne + ae = : hey ae ey
+
+lowing enhancements.
+
+] % Once Per Turn, Your Shooting Phase
+
+TWISTED MIRROR: A Twisted Mirror tests the
+spirit of any who gaze into it, immobilising those who
+fall victim to its illusions.
+
+Declare: Pick an enemy unit within 9" of your
+general and roll a dice.
+
+Effect: On a 4+, subtract 1 from save rolls for that
+unit until the start of your next turn.
+
+] @ Your Hero Phase
+
+PENDANT OF SLAANESH: This pendant
+burrows through the Shardspeaker’s rich fabrics
+
+and scarred chest before nestling next to their heart,
+invigorating them with sublime energy whenever they
+feel pain.
+
+Effect: Heal (D3) your general.
+

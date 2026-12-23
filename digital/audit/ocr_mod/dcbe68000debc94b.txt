@@ -1,0 +1,121 @@
+@ HELSMITHS OF HASHUT
+
+HELFORGE HOST
+
+This Spearhead army consists
+of the following units:
+
+GENERAL
+% War Despot
+
+UNITS
+¢ 1 Dominator Engine
+f , ¢ 1 Tormentor Bombard
+
+¢ 5 Infernal Cohort with
+Hashutite Spears
+
+¢ 5 Infernal Cohort with
+Hashutite Spears (with
+Gong Carrier)
+
+To the servants of Hashut, war and conquest are matters of calculation. The
+masters of the ziggurats know to ensure their stockpiles remain full and that
+nothing is done without the goal of ultimate personal gain. Helforge Hosts
+embody this martial philosophy: concise but deadly assemblages of force sent
+to claim a particular resource or punish a chosen enemy.
+
+Helforge Hosts are not led by sorcerers — there are few of these rarefied
+figures, and when they take to the field, it is for more sinister purposes.
+Highborn from the royal clans instead command on their behalf, seeking
+
+to accrue favour by achieving results no matter the cost. These warlords
+
+are accompanied by warriors of their own household, perhaps even their
+own bloodline, but the true mark of their authority are the daemon engines
+that growl and rumble at their side. Drawn from the forges of the patron
+Daemonsmith and animated by their dark magic, these hateful machines can
+decimate a force that outnumbers them many times over. Such is just as it
+should be, to properly enshrine the dominion of Hashut and his scions.
+
+‘Lord Borlok desires seventeen caches of emberstone. He
+desires the tomb-ash of this land’s old princes and queens.
+Most fervently, he desires the thuggish brutes squatting here be
+chastised. See it done.’
+
+- Vurgen, Second Son of Clan Gutar
+
+=====SPARSE=====
+—
+
+@ HELSMITHS OF HASHUT
+
+HELFORGE HOST
+
+0
+
+To the servants of Hashut, war and conquest are matters of calculation. The
+
+This Spearhead army consists
+
+masters of the ziggurats know to ensure their stockpiles remain full and that
+
+of the following units:
+
+nothing is done without the goal of ultimate personal gain. Helforge Hosts
+
+embody this martial philosophy: concise but deadly assemblages of force sent
+
+GENERAL
+
+to claim a particular resource or punish a chosen enemy.
+
+% War Despot
+
+Helforge Hosts are not led by sorcerers — there are few of these rarefied
+
+UNITS
+
+figures, and when they take to the field, it is for more sinister purposes.
+
+¢ 1 Dominator Engine
+
+Highborn from the royal clans instead command on their behalf, seeking
+
+fi
+
+4 1 Tormentor Bombard
+
+to accrue favour by achieving results no matter the cost. These warlords
+
+¢ 5 Infernal Cohort with
+
+are accompanied by warriors of their own household, perhaps even their
+
+Hashutite Spears
+
+own bloodline, but the true mark of their authority are the daemon engines
+
+¢ 5 Infernal Cohort with
+
+that growl and rumble at their side. Drawn from the forges of the patron
+
+Hashutite Spears (with
+
+Daemonsmith and animated by their dark magic, these hateful machines can
+
+Gong Carrier)
+
+decimate a force that outnumbers them many times over. Such is just as it
+
+should be, to properly enshrine the dominion of Hashut and his scions.
+
+‘Lord Borlok desires seventeen caches of emberstone. He
+
+desires the tomb-ash of this land’s old princes and queens.
+
+Most fervently, he desires the thuggish brutes squatting here be
+
+chastised. See it done.’
+
+- Vurgen, Second Son of Clan Gutar

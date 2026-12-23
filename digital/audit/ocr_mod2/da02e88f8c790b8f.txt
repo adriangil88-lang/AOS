@@ -1,0 +1,51 @@
+ENHANCEMENTS: Give your general 1 of the followi
+
+@ Your Hero Phase
+
+REGROWTH: Your general channels an
+invigorating bloom of magic.
+
+Declare: Pick a visible friendly unit wholly within
+18" of your general to be the target, then make a
+casting roll of 2D6.
+
+Effect: On a 5+, Heal (D6) the target.
+
+* Your Hero Phase
+
+TREESONG: Your general implores the spirits of
+the wyldwoods to guide the blades of their allies.
+
+Declare: Pick a visible friendly unit wholly within
+12" of your general to be the target, then make a
+casting roll of 2D6.
+
+Effect: On a 7+, add 1 to the Rend characteristic of
+the target unit’s melee weapons until the start of your
+next turn.
+
+Se ——
+@@@@
+ywing enhancements.
+
+: U Passive
+
+GNARLED WARRIOR: This Sylvaneth’s battle-
+scarred hide has turned aside countless blades.
+
+Effect: Ignore negative modifiers to save rolls for
+your general.
+
+@ Passive
+
+SEED OF REBIRTH: Should its bearer ever fall,
+the seed will grant them new life.
+
+Effect: If your general would be destroyed, before
+
+removing them from play, roll a dice. On a 3+, your
+general is not destroyed and any remaining damage
+points inflicted on them have no effect. Then,
+
+Heal (1) your general. This unit cannot use this
+ability again for the rest of the battle.

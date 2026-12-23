@@ -1,0 +1,170 @@
+| eae ae OO —
+oe AR
+
+(earner TRAITS
+U Once Per Turn, End of Any Turn
+
+LEY LINES: The Sylvaneth
+draw strength from natural sites
+of mystical power.
+
+A Once Per Turn, End of Any Turn
+STRIKE AND EADE: These
+warriors use the spirit paths to
+ambush the enemy before retreating
+back into the shadows.
+
+Effect: Heal (1) each friendly
+unit that is within 3" of any
+terrain features.
+
+Declare: Pick a friendly unit that
+used a Fient ability this turn and is
+
+within 3" of any terrain features, then
+roll a dice.
+
+Effect: On a 2+, remove that unit
+from the battlefield and set it up
+again so that each model in the unit is
+within 3" of any terrain features and
+more than 6" from all enemy units.
+
+% Once Per Turn, End of Any Turn A Once Per Turn, Your Movement Phase
+
+VENGEFUL SPIRITS OF THE LAND: The WALKERS OF THE HIDDEN PATHS: These
+realm-spirits lingering around the ancient sites mysterious warriors walk the realmroots.
+
+are roused to wrath and unleashed upon the
+Sylvaneth’s enemies. Declare: Pick a friendly unit that is within 3" of any
+terrain features and not in combat.
+
+Declare: Pick an enemy unit that is contesting an
+objective and roll a dice. Effect: Remove that unit from the battlefield and
+
+set it up again more than 6" from all enemy units.
+Effect: On a 4+, inflict D3 mortal damage on that That unit cannot use Move abilities for the rest of
+enemy unit. the phase.
+
+=====SPARSE=====
+-y,”
+
+=F
+
+=
+
+eh
+
+—_
+
+ale
+
+—_
+
+et
+
+eae
+
+(earner TRAITS
+
+y
+
+U Once Per Turn, End of Any Turn
+
+A Once Per Turn, End of Any Turn
+
+STRIKE AND FADE: These
+
+LEY LINES: The Sylvaneth
+
+draw strength from natural sites
+
+warriors use the spirit paths to
+
+™'
+
+of mystical power.
+
+ambush the enemy before retreating
+
+back into the shadows.
+
+Effect: Heal (1) each friendly
+
+unit that is within 3" of any
+
+Declare: Pick a friendly unit that
+
+terrain features.
+
+used a Fient ability this turn and is
+
+within 3" of any terrain features, then
+
+w! :
+
+roll a dice.
+
+_— ~
+
+Effect: On a 2+, remove that unit
+
+from the battlefield and set it up
+
+again so that each model in the unit is
+
+4
+
+within 3" of any terrain features and
+
+more than 6" from all enemy units.
+
+(jxecimenr ABILITIES: Pick 1 of the following regiment abilities.
+
+% Once Per Turn, End of Any Turn
+
+A Once Per Turn, Your Movement Phase
+
+VENGEFUL SPIRITS OF THE LAND: The
+
+WALKERS OF THE HIDDEN PATHS: These
+
+realm-spirits lingering around the ancient sites
+
+mysterious warriors walk the realmroots.
+
+are roused to wrath and unleashed upon the
+
+Sylvaneth’s enemies.
+
+Declare: Pick a friendly unit that is within 3" of any
+
+terrain features and not in combat.
+
+Declare: Pick an enemy unit that is contesting an
+
+objective and roll a dice.
+
+Effect: Remove that unit from the battlefield and
+
+set it up again more than 6" from all enemy units.
+
+That unit cannot use Move abilities for the rest of
+
+Effect: On a 4+, inflict D3 mortal damage on that
+
+enemy unit.
+
+the phase.
+
+i"
+
+io: 2
+
+ws: tt
+
+> et at ei —
+
+ade
+
+pink

@@ -3,7 +3,7 @@
 {"n":"Ethereal","t":"Passive","text":"Effect: Ignore negative modifiers to save rolls for friendly units."},
 {"n":"Spectral Procession","t":"Setup / Once Per Turn (Army), Your Movement Phase","text":"1 of your Bladegheist Revenants units and 1 of your Dreadscythe Harridans units start the battle in reserve. From the second battle round onwards, you can use the following ability: CACKLING ARRIVAL - Declare: Pick 1 of your units in reserve. Effect: Set up that unit anywhere on the battlefield more than 6\" from all enemy units."}],
 "regiment":[
-{"n":"Discorporate","t":"Any Hero Phase","text":"Declare: Pick a friendly unit to be the target. Effect: Roll a dice. On a 2+, add 1 to save rolls for that unit until the start of your next turn."},
+{"n":"Discorporate","t":"Once Per Turn (Army), Any Hero Phase","text":"Declare: Pick a friendly unit to be the target. Effect: Roll a dice. On a 3+, add 1 to save rolls for the target for the rest of the turn."},
 {"n":"Mounting Dread","t":"End of Any Turn","text":"Declare: Pick a friendly unit to be the target. Effect: Roll a dice. On a 2+, subtract the current battle round number from the control scores of enemy units while they are in combat with the target."}],
 "enh":[
 {"n":"Unholy Visage","t":"Your Hero Phase","text":"Declare: Pick a visible enemy unit within 6\" of your general to be the target. Effect: Roll a dice. On a 3+, the target must immediately use a RETREAT ability as if it were the enemy movement phase. Immediately after that ability has been resolved, if the target is in combat, inflict 2D3 mortal damage on it."},

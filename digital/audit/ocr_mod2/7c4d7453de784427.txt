@@ -1,0 +1,57 @@
+e SPEA
+
+34 GRUNDS*’
+
+RANGED WEAPONS Ra
+CONTROL Aethershot Rifle 1
+2 oe Aetheric Fumigator or l
+Grundstok Thunderers are Decksweeper
+heavily armoured marines
+employed by the airfleets to Grundstok Mortar or
+defend it from hostiles. Expert Aethercannon
+marksmen and battle-hardened
+veterans of many voyages, they
+’ -obliterate their foes in a storm of Gun Butt
+aethershot and mortar rounds.
+¢ 1 model is armed with an (
+Aethershot Rifle.
+¢ 1 model is armed with an
+Aetheric Fumigator. 1
+¢ 1 model is armed with a Decksweeper. ;
+¢ 1 model is armed with a l
+Grundstok Mortar. t
+¢ 1 model is armed with I
+an Aethercannon. 3
+¢ Every model is also armed with a
+Gun Butt.
+
+@@@@
+EARHEAD WARSCROLL e
+
+sTOK THUNDERERS
+
+Range Attacks Hit Wound Rend Damage Ability
+18" a 3+ 4+ 1 1 ;
+10" 5 3+ 4+ - 1 Shoot in Combat —
+18" A 4+ 3+ 1 iz -
+Attacks Hit Wound Rend Damage Ability
+1 4+ Sk = 1 4
+
+% Once Per Battle (Army),
+Any Shooting Phase
+
+BEWILDERBLAST ROUNDS:
+These specialist rounds emit a riot of
+light and sound, severely disrupting the
+targets’ cohesion.
+
+Declare: Pick an enemy unit that had
+any damage points allocated to it this
+phase by this unit’s shooting attacks to
+be the target.
+
+Effect: Subtract D6 from the target’s
+control score for the rest of the turn.
+
+INFANTRY, REINFORCEMENTS
+

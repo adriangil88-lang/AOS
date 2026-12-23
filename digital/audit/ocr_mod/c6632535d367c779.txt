@@ -1,0 +1,248 @@
+e SPEARHEAD WARSCROLL e
+
+FE:
+a
+3 DOOMFIRE WARLOCKS
+e
+x é
+| 7 RANGED WEAPONS Range Attacks Hit Wound Rend Damage Ability ‘
+CONTROL Doomfire Crossbow 10" 2 3+ 4+ - 1 -
+Ge MELEE WEAPONS Attacks Hit Wound Rend Damage Ability
+Doomfire Warlocks are expert Cursed Scimitar 2 3+ A+ 1 1 =
+
+light cavalry, adept at harrying
+
+flanks with croseCOnarnion Dark Steed’s Vicious Bite 2 5+ 3+ - 1 Companion
+
+cutting down targets with their
+cursed scimitars. They can
+
+harness the power of shadow, = ES
+hurling bolts of black flame to DOOMFIRE: The Doomfire
+destroy their targets. Each is Warlocks hurl bolts of blazing black
+branded with a painful rune flame at their foes.
+upon their forehead, without
+which they would gradually Declare: Pick a visible enemy unit
+wither away, for the majority within 12" of this unit to be the
+of males in the temple-cities target, then make a casting roll
+are born weak of body and of 2D6.
+spirit. These sigils greatly
+amplify the Warlocks’ magical Effect: On a 64, inflict D3 mortal
+potential , allowing them to damage on the target.
+cast searing bolts of magical
+doomfire at those nearby,
+but forever leash them to
+Morathi-Khaine’s service.
+
+=====SPARSE=====
+=
+
+eto
+
+Ss
+
+rH
+
+r+
+
+Pye
+
+MOVE
+
+e SPEARHEAD WARSCROLL e
+
+14"
+
+DOOMFIRE WARLOCKS
+
+we
+
+a
+
+RANGED WEAPONS
+
+Range Attacks
+
+Hit
+
+Wound Rend Damage
+
+Ability
+
+Doomfire Crossbow
+
+10"
+
+2
+
+3+
+
+A+
+
+2
+
+1
+
+ss
+
+CONTROL
+
+*
+
+MELEE WEAPONS
+
+Attacks
+
+Hit
+
+Wound Rend Damage
+
+Ability
+
+Doomfire Warlocks are expert
+
+Cursed Scimitar
+
+2
+
+3+
+
+A+
+
+1
+
+1
+
+=
+
+light cavalry, adept at harrying
+
+=
+
+flanks with crossbow fire or
+
+Dark Steed’s Vicious Bite
+
+2
+
+5+
+
+3+
+
+1
+
+Companion
+
+cutting down targets with their
+
+cursed scimitars. They can
+
+$< Your Hero P
+
+ae
+
+harness the power of shadow,
+
+DOOMFIRE: The Doomfire
+
+hurling bolts of black flame to
+
+destroy their targets. Each is
+
+Warlocks hurl bolts of blazing black
+
+ps
+
+branded with a painful rune
+
+flame at their foes.
+
+upon their forehead, without
+
+(0-75
+
+© —
+
+5G
+
+6”
+
+=
+
+which they would gradually
+
+Declare: Pick a visible enemy unit
+
+2
+
+wither away, for the majority
+
+within 12" of this unit to be the
+
+\e¥
+
+of males in the temple-cities
+
+target, then make a casting roll
+
+»,
+
+are born weak of body and
+
+of 2D6.
+
+XP)
+
+oF!
+
+a Co
+
+Va
+
+spirit. These sigils greatly
+
+amplify the Warlocks’ magical
+
+Effect: On a 6+, inflict D3 mortal
+
+potential , allowing them to
+
+cast searing bolts of magical
+
+damage on the target.
+
+doomfire at those nearby,
+
+but forever leash them to
+
+Morathi-Khaine’s service.
+
+pes
+
+See.
+
+Si
+
+>
+
+sas
+
+_
+
+=.
+
+=
+
+—~
+
+=
+
+—,
+
+=
+
+=
+
+=
+
+WS

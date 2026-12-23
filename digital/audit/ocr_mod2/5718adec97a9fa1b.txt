@@ -1,0 +1,45 @@
+FIGHT ANOTHER DAY: Your general has
+mastered the ignoble art of striking then running
+away before the enemy can hit back.
+
+Declare: Pick your general to use this ability if they
+used a Fient ability this turn.
+
+Effect: Your general can make a 2D6" move but
+cannot end that move in combat.
+
+U Passive
+HALLUCINOGENIC FUNGUS BREW: Stolen
+from the shamans of the Gobbapalooza, this potent
+brew makes the imbiber almost impervious to pain.
+However, as the battle progresses, the effects start to
+wear off.
+
+Effect: Your general has Warp (4+) in the first battle
+round, WARD (5+) in the second battle round, and
+Warp (6+) in the third and fourth battle rounds.
+
+@@@@
+lowing enhancements.
+
+@ Passive
+
+THE CLAMMY COWL: This enchanted hood
+wreathes its wearer in damp gloom, causing enemies
+to swing wildly at their blurred outline and weapons
+to slip in suddenly moistened palms.
+
+Effect: Subtract 1 from hit rolls for attacks that target
+your general.
+
+U Once Per Battle, Enemy Movement Phase
+
+NIGHTSHADE MUSHROOM: This black-
+capped fungus bursts into a cloud of pitch darkness
+when tossed into the air.
+
+Declare: Pick a friendly unit within your general's
+combat range.
+
+Effect: That unit cannot be targeted by shooting
+attacks in the next shooting phase.

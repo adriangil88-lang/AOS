@@ -1,0 +1,50 @@
+e SPEA
+
+54 z | BLO‘t
+
+8"
+
+l vr RANGED WEAPONS Ra
+CONTROL Heartseeker Bow 1
+Drawing their ornate Scianlar
+
+heartseeker bows, the slithering
+Melusai archers known as
+Blood Stalkers loose terrifyingly
+accurate volleys. Their bows are
+carved from wood taken from
+the sentient ashdusk tree, and
+their arrows are blessed by the
+Hag Queens of their coven. Each
+missile fired by these serpentine
+hunters is guided by these
+enchantments straight towards
+an enemy’s heart.
+
+74 Passive
+
+HEARTSEEKERS: The blood-
+blessed arrows loosed by these
+Melusai unerringly seek out the
+enemy s vital organs.
+
+Effect: Shooting attacks made
+
+by this unit score critical hits on
+unmodified hit rolls of 5+ if this
+unit did not use a Move ability in
+the same turn.
+
+@@@@
+iARHEAD WARSCROLL e
+
+JOD STALKERS
+
+Range Attacks Hit Wound Rend Damage Ability as
+18" 3 3+ 4+ 1 1 Crit (Auto-wound) .
+Attacks Hit Wound Rend Damage Ability i
+
+2 3+ 4+ - 1 -
+
+INFANTRY, WARD (6+)
+

@@ -1,0 +1,65 @@
+aa
+
+3
+
+A ENHANCEMENTS: Give your general 1 of the follo
+
+A Your Hero Phase i
+
+UNHOLY VISAGE: Even the mightiest feel
+a glimmer of fear in the face of this creature’s
+unutterably foul appearance.
+
+Declare: Pick a visible enemy unit within 6" of your
+general to be the target.
+
+Effect: Roll a dice. On a 3+, the target must
+immediately use a RETREAT ability as if it were the
+enemy movement phase. Immediately after that
+ability has been resolved, if the target is in combat,
+inflict 2D3 mortal damage on it.
+
+% Any Combat Phase i
+
+DEATHLY POSSESSOR: In a flash of balefire,
+the Nighthaunt vanishes. An instant later, a nearby
+foe’s eyes glow with spectral power and they lash out
+at their allies, cackling in a voice not their own.
+
+Declare: Pick an enemy HERO within 12" of your
+
+general to be the target, then pick another enemy unit
+within the target’s combat range to be the victim.
+
+Effect: Roll a D3. On a 2+, pick one:
+¢ Inflict mortal damage on the target equal to the roll.
+e Inflict mortal damage on the victim equal to the roll.
+
+ee ee Oe SS NE SS aaa
+@@@@
+ollowing enhancements.
+: <+ Once Per Battle, Any Combat Phase
+
+TALES OF HORROR: Desertions are all too
+common when battling this spectral terror.
+
+Declare: Pick an enemy INFANTRY or CAVALRY unit
+within 6" of your general to be the target.
+
+Effect: For the rest of the battle, if the target is
+replaced using the ‘Call for Reinforcements’ ability,
+halve the number of models in the replacement unit,
+rounding up.
+
+: A Once Per Battle, Any Hero Phase
+
+SPECTRAL HOWL: A soul-shattering howl
+pierces the din of battle, rooting the enemy in place.
+
+Declare: Pick an enemy unit within 12" of your
+general to be the target.
+
+Effect: For the rest of the turn, subtract 1 from the
+number of dice rolled when making charge rolls for
+the target, toa minimum Oris
+

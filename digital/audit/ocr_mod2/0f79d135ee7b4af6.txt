@@ -1,0 +1,64 @@
+REGIMENT ABILITIES: Pick 1 of the following regi
+
+WAY OF THE CRESTING WAVE: The Thralls
+of this raiding party have been trained in techniques
+that see them strike like a tsunami.
+
+Effect: Add 1 to the Rend characteristic of melee
+weapons used by friendly Namarti Thralls units that
+charged in the same turn.
+
+Pesceianrs Give your general | of the followi
+
+ARCH-RITUALIST: This general is a master at
+manipulating the ethersea to conceal the approach
+of their forces.
+
+Effect: Add 1 to rolls for your general's ‘Ritual of the
+Creeping Mist’ ability.
+
+U Once Per Battle, Any Combat Phase
+
+MIND FLARE: A brilliant pulse of bioluminescence
+suddenly illuminates the gloom of the ethersea,
+temporarily blinding those unprepared for it.
+
+Declare: Pick an enemy unit in combat with
+your general.
+
+Effect: Until the end of the phase, attacks made by
+that unit only score hits on unmodified hit rolls of 6.
+
+@@@@
+egiment abilities.
+
+: © Once Per Turn (Army), End of Any Turn
+
+ETHERSEA PREDATORS: The deep-sea beasts
+these warriors ride are driven into a feeding frenzy
+during battle.
+
+Effect: Pick a friendly CAVALRY unit that used a
+Figur ability this turn. Heal (D3) that unit.
+
+ywing enhancements.
+
+: U Passive
+
+STEELSHELL ARMOUR: This pearlescent
+armour offers uncanny protection, regardless of the
+strength behind the blows that strike it.
+
+Effect: Ignore all modifiers to save rolls for your
+general (positive and negative).
+
+: @ Your Hero Phase
+
+DELICIOUS MORSELS: This general carries
+with them rare crustaceans favoured by Allopexes and
+Fangmora Eels.
+
+Effect: Heal (1) each friendly CavaLry unit within
+
+your general’s combat range.
+

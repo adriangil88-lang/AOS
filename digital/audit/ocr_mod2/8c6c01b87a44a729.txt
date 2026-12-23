@@ -1,0 +1,52 @@
+CONTROL
+
+Mortisan Ossifectors are
+dedicated to fashioning
+the greatest warriors of the
+Bonereaper hosts. Even in the
+midst of battle, they can be
+found developing their craft,
+whether protecting their charges
+from harm or enhancing their
+lethal potential.
+
+zt Detar pene dlp i < te Ropes a
+
+|X Your Hero P
+
+.
+at Sw oe eee ‘1 “ ae agg <t “ ee ee, ee
+
+.
+i “ Gage . Bar Pee: =
+
+e SPEA
+
+MORTIS
+
+Ossified Talons
+
+REFINED CREATIONS:
+Ossifectors are always looking to
+improve upon their work, wielding
+necrotic sorcery to augment their
+creations in battle.
+
+Declare: Pick a visible friendly unit
+wholly within 12" of this unit to be
+
+the target, then make a casting roll
+
+of 2D6.
+
+Effect: On a 5+, the target’s melee
+weapons have Crit (2 Hits) until
+the start of your next turn.
+@@@@
+EARHEAD WARSCROLL e
+
+ISAN OSSIFECTOR
+
+Attacks Hit Wound Rend Damage Ability
+3 A+ 4+ = 2 -
+

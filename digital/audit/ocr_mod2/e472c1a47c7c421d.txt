@@ -1,0 +1,52 @@
+tS ee
+
+4" e SPEA
+
+2 S| PLA
+
+lonle
+
+1 \ 4 GK ___ MELEE WEAPONS
+
+CONTROL Plaguesword
+
+U Passive
+
+CLOUD OF ELIES: Plaguebearer
+tallybands are surrounded at
+all times by blinding swarms
+
+Plaguebearers trudge to battle
+amidst the drone of flies’ wings
+and endless counting. These
+daemons tally the diseases
+unleashed upon the realms, all
+the while stabbing and hacking
+at their enemies with filthy
+plagueswords. Each one is born
+of the soul of a mortal killed
+by Nurgle’s Rot, a debilitating
+disease that decays both the
+spirit and body until the sufferer
+dies an agonisingly slow death.
+After feeding on their despair
+in life, the Plague God accepts
+their souls into his Garden
+in death, remaking them as
+pus-ridden daemons swathed in
+clouds of fat-bodied flies.
+
+of daemon-flies.
+
+Effect: Subtract 1 from hit rolls
+for shooting attacks that target
+this unit.
+
+@@@@
+\ARHEAD WARSCROLL
+
+AGUEBEARERS
+
+Attacks Hit Wound Rend Damage Ability
+1 A+ 3+ - 1 Crit (Mortal)
+

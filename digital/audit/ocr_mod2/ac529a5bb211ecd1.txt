@@ -1,0 +1,49 @@
+BATTLE TRAITS
+
+A Passive
+
+FAST AS FRAZZLEGIT:
+The Gitmob packs are always on
+the move, a speeding melange
+of howling Snarlfangs and
+cackling grots.
+
+Effect: Friendly units can
+
+use CHARGE abilities even
+
+if they used a RETREAT
+ability in the same turn. In
+addition, no mortal damage is
+inflicted on friendly units by
+RETREAT abilities.
+
+"REGIMENT ABILITIES: Pick | of the following
+
+A Once Per Battle, Deployment Phase i
+
+FLANKIN’ FORCE: The Snarlboss has sent some
+of his warriors to sneakily outflank the enemy.
+
+Effect: Pick up to 2 friendly units. Remove them
+from the battlefield and set them up again anywhere
+
+on the battlefield more than 6" from all enemy units.
+
+@@@@
+Sunsteala Wheela
+
+ng regiment abilities. !
+
+FRAZZLEBOOM: When a Sunsteala Wheela is
+destroyed, the metal shards hammered into it become
+unstable, burning nearby enemies as the Hyshian
+
+energies trapped within them are released.
+
+Effect: Each time a friendly WAR MACHINE is
+destroyed, before removing it from play, pick an
+enemy unit within 3" of that WAR MACHINE and roll
+a D3. On a 2+, inflict an amount of mortal damage
+on that unit equal to the roll.
+

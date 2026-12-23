@@ -1,0 +1,52 @@
+ENHANCEMENTS: Give your general 1 of the follo
+
+% Once Per Battle, Any Combat Phase i
+
+KUNNIN’ AS A SNARLFANG: This general
+knows the perfect time for the ladz to stab their
+enemies in the middle of a fight.
+
+Effect: For the rest of the turn, add 1 to the Rend
+characteristic of melee weapons used by friendly
+units while they are wholly within 12" of the bearer.
+
+U Once Per Battle, Enemy Movement Phase i
+
+SUNSTEALA SHARD: This grot holds aloft
+a sliver of metal that absorbs ambient light,
+surrounding them in a patch of darkness that is
+perfect for the Gitmob to hide in.
+
+Effect: For the rest of the turn, friendly units cannot
+be targeted by shooting attacks while they are wholly
+within 6" of this unit, unless the attacking unit is in
+combat with the target unit.
+
+ae anaes © See Ey Vase PS
+@@@@
+ollowing enhancements.
+: @ Once Per Battle, Any Combat Phase
+
+GLARE OF FRAZZLEGIT: With a yell, the
+Snarlboss releases the Hyshian light captured within
+his jaggedy blade.
+
+Declare: Pick an enemy unit in combat with your
+general to be the target.
+
+Effect: Subtract 1 from hit rolls for attacks made by
+the target for the rest of the turn.
+
+of Any Turn
+
+DEVIOUS BACKSTABBA: This grot has a scary
+number of shivs secreted about their body, and they
+are always ready to stab anyone who they think is
+too bossy.
+
+Declare: Pick an enemy HERO in combat with this
+unit to be the target.
+
+Effect: Roll a D3. On a 2+, inflict an amount of
+mortal damage on the target equal to the roll.
+

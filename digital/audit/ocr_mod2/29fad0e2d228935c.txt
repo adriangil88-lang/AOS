@@ -1,0 +1,46 @@
+HUNTE
+
+v4 RANGED WEAPONS Ra
+
+CONTROL Dartpipe 1
+4K MELEE WEAPONS
+Hunters of Huanchi armed Feeble Claws
+
+with dartpipes stalk their prey
+
+71 Any Shooting Phase
+STAR-VENOM: The blowdarts used by the H
+
+with infinite patience. Able
+to blend perfectly into their
+environment, these peerless
+hunters silently. creep up on
+their targets before unleashing
+a storm of blowdarts covered
+in the most potent venoms.
+
+Declare: Pick an enemy unit that had any dan
+made with this unit’s Dartpipes to be the targ
+
+Effect: Roll a dice. On a 24, subtract 1 from we
+rest of the turn.
+
+@@@@
+EARHEAD WARSCROLL e
+
+ERS OF HUANCHI |
+Range Attacks Hit Wound Rend Damage Ability |i
+
+10" 2 3+ 3+ - 1 -
+Attacks Hit Wound Rend Damage Ability
+1 4+ S+ 7 1 i
+
+e Hunters of Huanchi are coated in deadly toxins.
+
+lamage points allocated to it this turn by attacks
+arget.
+
+. wound rolls for the target’s combat attacks for the
+
+INFANTRY, SKINK }
+

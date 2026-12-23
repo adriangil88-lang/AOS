@@ -1,0 +1,63 @@
+- SPE!
+ARKA
+
+Fal RANGED WEAPONS Ra
+Aethershot Carbines 1:
+
+& MELEE WEAPONS
+
+Crew’s Boarding Weapons
+
+The unmistakable profile of an
+Arkanaut Frigate set against
+the sky is a sight greatly
+feared by the Kharadron’s
+enemies, who know all too
+well the devastating firepower
+these airships possess and
+the fighting spirit of the sky-
+sailors they carry into battle.
+As much transport vessels as
+weapon platforms, Frigates
+launch blistering attack runs
+upon enemy formations with
+harpoon-like skyhooks and
+expertly deployed munitions
+from their bomb racks, before
+
+swooping in low to disgorge
+companies of hard-bitten
+Arkanauts into their midst.
+@@@@
+EARHEAD WARSCROLL e
+
+ANAUT FRIGATE |
+
+Range Attacks Hit Wound Rend Damage Ability 7
+
+24" 2 A+ 34 2 D6 . j
+12" 4 3+ 3+ 1 2 Shoot in Combat
+
+Attacks Hit Wound Rend Damage Ability
+8 A+ 4+ 5 1 =
+
+@ Passive
+
+BATTLE DAMAGED
+Effect: While this unit has 10 or more damage points,
+
+the Attacks characteristic of its Heavy Skyhook is 1.
+
+& Once Per Battle, Your Movement Phase
+
+BOMB RACKS: This skyvessel carries a variety of
+bombs that can be dropped onto the battlefield below to :
+obliterate ground targets. {
+
+Declare: Pick an enemy unit that this unit passed across
+this phase to be the target.
+
+Effect: Inflict D3+1 mortal damage on the target. }
+
+WAR MACHINE, FLY
+

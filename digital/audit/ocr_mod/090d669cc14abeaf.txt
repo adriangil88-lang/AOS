@@ -1,0 +1,123 @@
+fears TRAITS
+
+RESERVE CONTINGENT
+The Ossiarch commanders will bolster their forces
+wherever battle is met.
+
+One of your Mortek Guard units is not set up during the
+deployment phase. Instead, from the third battle round
+onwards, it can use the following ability:
+
+CONTINGENT ARRIVAL: Marching in perfect
+unison, a reinforcing unit of Mortek Guard arrives.
+
+Effect: Set up this unit anywhere on the battlefield
+wholly within 3" of a battlefield edge and more than
+6" from all enemy units.
+
+| Keyworps | CORE
+
+OSSIARCH COMMANDS
+The Bonereapers display a formidable mastery of war,
+and in battle they act with a relentless precision.
+
+Oss1arcH ComManns are abilities that can only be
+used by spending Ossiarch command points.
+
+At the start of the battle round, you receive 2 Ossiarch
+command points. Each Oss1aRcH COMMAND costs
+1 Ossiarch command point to use.
+
+The same unit cannot use more than one OssIARCH
+ComMAND in the same phase. At the end of the battle
+round, all remaining Ossiarch command points are lost.
+=====SPARSE=====
+id
+
+Deen
+
+—— eae - re
+
+— ———
+
+——
+
+fd
+
+ee
+
+i
+
+r
+
+fears TRAITS
+
+7
+
+s/s
+
+7 'F
+
+RESERVE CONTINGENT
+
+OSSIARCH COMMANDS
+
+The Ossiarch commanders will bolster their forces
+
+The Bonereapers display a formidable mastery of war,
+
+wherever battle is met.
+
+and in battle they act with a relentless precision.
+
+One of your Mortek Guard units is not set up during the
+
+Oss1arcH ComManns are abilities that can only be
+
+deployment phase. Instead, from the third battle round
+
+used by spending Ossiarch command points.
+
+onwards, it can use the following ability:
+
+At the start of the battle round, you receive 2 Ossiarch
+
+command points. Each Oss1aRcH COMMAND costs
+
+CONTINGENT ARRIVAL: Marching in perfect
+
+1 Ossiarch command point to use.
+
+unison, a reinforcing unit of Mortek Guard arrives.
+
+The same unit cannot use more than one OssIARCH
+
+Effect: Set up this unit anywhere on the battlefield
+
+ComMAND in the same phase. At the end of the battle
+
+wholly within 3" of a battlefield edge and more than
+
+round, all remaining Ossiarch command points are lost.
+
+6" from all enemy units.
+
+| Keyworps | CorE
+
+‘
+
+i
+
+‘3
+
+Ba
+
+a eee,
+
+ats ii rises,
+
+Fo ee ge Oo
+
+tts
+
+Ae

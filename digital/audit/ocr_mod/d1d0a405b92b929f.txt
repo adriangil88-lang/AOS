@@ -1,0 +1,325 @@
+HEALTH
+
+;
+
+CONTROL
+
+The Lord-Vigilants are the
+steadfast commanders of the
+Ruination chambers. They wield
+not only hallowed greataxes but
+also centuries of experience,
+leading the charge in the God-
+King’s name. Like the rest of
+their chamber, they struggle to
+maintain their memories and
+empathy, though the Gryph-
+stalker mounts ridden by the
+Lord-Vigilants are rumoured
+to slow the degradation of
+their souls. This allows them
+to strike a careful balance as
+merciless fighters and shrewd
+commanders. Their ability to
+read the tides of battle borders
+on the prophetic. They use
+this to great effect in order to
+deliver the judgement of the
+_ God-King, spurring their troops
+to redouble their efforts against
+key enemy strongpoints even as
+they ride hard into the foe.
+
+¢e SPEARHEAD WARSCROLL ¢ {
+
+LORD-VIGILANT
+
+ON GRYPH-STALKER
+
+< MELEE WEAPONS Attacks Hit Wound Rend Damage Ability
+Hallowed Greataxe 5 3+ 3+ 2 2 -
+Gryph-stalker’s Beak and Talons 3 4+ 3+ 1 2 Companion
+
+mm % Once Per Battle, Any Combat Phase
+
+DELIVER JUDGEMENT: This warrior orders
+Sigmar’s wrath to be delivered unto their enemies.
+
+Declare: Pick a friendly non-HERO unit wholly
+within 12" of this unit to be the target.
+
+Effect: The target can use 2 FienT abilities this
+phase. After the first is used, however, the target
+has STRIKE-LAST for the rest of the phase.
+
+* Your Hero Phase
+
+PLAN THE ATTACK: With honed tactical skill,
+the Lord-Vigilant orders a vital position to be taken.
+
+Declare: Pick an objective you do not control.
+
+Effect: For the rest of the turn, add 1 to hit rolls
+for combat attacks made by friendly units that
+target enemy units contesting that objective.
+
+KEYWORDS
+
+HERO, CAVALRY
+
+=====SPARSE=====
+Wt
+
+——_ ©
+
+—
+
+—
+
+——
+
+MOVE
+
+=
+
+=
+
+° SPEARHEAD WARSCROLL ¢
+
+; 12"
+
+rn
+
+>
+
+LORD-VIGILANT
+
+8
+
+3+
+
+les!
+
+<
+
+ON GRYPH-STALKER
+
+MELEE WEAPONS
+
+Attacks
+
+Hit
+
+—
+
+2
+
+*
+
+Wound Rend Damage
+
+Ability
+
+Hallowed Greataxe
+
+5
+
+3+
+
+3+
+
+2
+
+2
+
+=
+
+—
+
+SONTROE.
+
+—
+
+-
+
+Gryph-stalker’s Beak and Talons
+
+3
+
+A+
+
+3+
+
+1
+
+2;
+
+Companion
+
+The Lord-Vigilants are the
+
+steadfast commanders of the
+
+Ruination chambers. They wield
+
+|
+
+not only hallowed greataxes but
+
+DELIVER JUDGEMENT: This warrior orders
+
+‘7
+
+also centuries of experience,
+
+Sigmar’s wrath to be delivered unto their enemies.
+
+leading the charge in the God-
+
+ve
+
+i |;
+
+ily
+
+Declare: Pick a friendly non-HERO unit wholly
+
+King’s name. Like the rest of
+
+——a
+
+re
+
+their chamber, they struggle to
+
+within 12" of this unit to be the target.
+
+or
+
+Cw
+
+maintain their memories and
+
+él
+
+Effect: The target can use 2 FienT abilities this
+
+empathy, though the Gryph-
+
+stalker mounts ridden by the
+
+phase. After the first is used, however, the target
+
+FF
+
+—"
+
+Lord-Vigilants are rumoured
+
+has STRIKE-LAST for the rest of the phase.
+
+to slow the degradation of
+
+\i
+
+i
+
+their souls. This allows them
+
+zal 0)
+
+\ ea
+
+ay
+
+to strike a careful balance as
+
+merciless fighters and shrewd
+
+&
+
+>; =
+
+PLAN THE ATTACK: With honed tactical skill,
+
+Uhl
+
+— i
+
+commanders. Their ability to
+
+the Lord-Vigilant orders a vital position to be taken.
+
+F
+
+ds
+
+“a
+
+S24
+
+read the tides of battle borders
+
+Be
+
+wi
+
+\
+
+t
+
+on the prophetic. They use
+
+this to great effect in order to
+
+Declare: Pick an objective you do not control.
+
+deliver the judgement of the
+
+Effect: For the rest of the turn, add 1 to hit rolls
+
+God-King, spurring their troops
+
+to redouble their efforts against
+
+for combat attacks made by friendly units that
+
+L*?
+
+target enemy units contesting that objective.
+
+key enemy strongpoints even as
+
+they ride hard into the foe.
+
+Ay
+
+e)
+
+Le |
+
+KEYWORDS
+
+ti
+
+HERO, CAVALRY
+
+—
+
+A |
+
+a
+
+=
+
+=
+
+-
+
+=
+
+— ______—_ _
+
+——
+
+—_

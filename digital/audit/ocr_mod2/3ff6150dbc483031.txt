@@ -1,0 +1,52 @@
+ee
+
+e SPEA
+
+54 § SPAW
+
+1 rr RANGED WEAPONS Ra
+CONTROL Glob of Flame Acid rT
+
+<< MELEE WEAPONS
+
+Believed to be the children of the Fiery Maw
+eponymous sun god, Spawn of
+Chotec are‘predatory creatures -
+
+capable of belching forth deadly @ Passive
+
+liquid flame. Enemies who SUN ACOLYTES: The Sun
+survive this fiery burst soon find .
+Acolytes that accompany a Spawn of
+themselves horrifically digested 7 - :
+» alive by the canstic juices. Chotec carry out complex tasks upon
+the battlefield safe in the knowledge
+that the salamander serves as a
+deadly deterrent to all threats.
+
+MOVE
+
+5"
+
+Effect: This unit has a crew of 3 Sun
+Acolytes that are tokens. Add 1 to
+this unit’s control score for each Sun
+
+Acolyte it has. If this unit has no Sun
+Acolytes, it has a maximum control
+score of 1. Each time you make an
+unmodified save roll of 1 for this
+unit, remove 1 of its Sun Acolytes
+from the battlefield after the
+
+ATTACK ability has been resolved
+(the damage point is still inflicted).
+@@@@
+VN OF CHOTEC
+
+Range Attacks Hit Wound Rend Damage Ability
+16" 1 At 2+ 2 D3+3 Companion
+Attacks Hit Wound Rend Damage Ability
+
+3 3+ St Z 3 Companion
+

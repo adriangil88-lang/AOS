@@ -1,0 +1,157 @@
+Hark! For when the noble liege of the lands wishes to survey their domain or
+
+This Spearhead army consists embark upon a mighty quest, they will bring with them a royal entourage.
+
+of the following units: ' After all, it would never do for a true monarch to be seen without their loyal
+bodyguard, courtly knights mounted upon winged steeds and the saintly
+
+GENERAL paladins at their beck and call. Should they encounter villains or curs on
+
+# Abhorrant Archregent their procession, why, such evil-doers must be struck down - and a grand
+feast held to mark the victory...
+
+UNITS
+
+# 10 Cryptguard Reality, alas, never matches these visions. For these bands of deluded knights
+3 Morbheg Knights are monsters themselves, ghouls and feral vampires hungry for flesh and
+
+# Varghulf Courtier | _ blood. The lens of madness through which they perceive the world does not
+
+dilute their ravenous frenzy. Ghouls are little given to strategy or complex
+manoeuvres; they prefer to swarm in a rabid horde, trusting in ferocity to
+carry the day. However, the chivalric nature of the ghouls’ hallucinations
+renders them devoted to their lieges. Should an abhorrant vampire perform
+deeds of bloodthirsty ‘valour’, their entourage will strive all the more
+viciously to emulate them.
+
+‘Come to me, my subjects, for bandits profane our lands. Let us
+ride out to meet them and give them a taste of knightly steel!’
+
+- Archregent Redcraw
+
+=====SPARSE=====
+oS
+
+SPEARHEAD
+
+‘at
+
+w) FLESH-EATER COURTS
+
+ae 4
+
+ig
+
+—
+
+¥
+
+CARRION RETAINERS
+
+Hark! For when the noble liege of the lands wishes to survey their domain or
+
+if
+
+Pi
+
+This Spearhead army consists
+
+embark upon a mighty quest, they will bring with them a royal entourage.
+
+@
+
+of the following units:
+
+After all, it would never do for a true monarch to be seen without their loyal
+
+bodyguard, courtly knights mounted upon winged steeds and the saintly
+
+GENERAL
+
+paladins at their beck and call. Should they encounter villains or curs on
+
+# Abhorrant Archregent
+
+their procession, why, such evil-doers must be struck down - and a grand
+
+feast held to mark the victory...
+
+-
+
+UNITS
+
+# 10 Cryptguard
+
+Reality, alas, never matches these visions. For these bands of deluded knights
+
+# 3 Morbheg Knights
+
+are monsters themselves, ghouls and feral vampires hungry for flesh and
+
+# Varghulf Courtier
+
+blood. The lens of madness through which they perceive the world does not
+
+dilute their ravenous frenzy. Ghouls are little given to strategy or complex
+
+hi
+
+manoeuvres; they prefer to swarm in a rabid horde, trusting in ferocity to
+
+carry the day. However, the chivalric nature of the ghouls’ hallucinations
+
+renders them devoted to their lieges. Should an abhorrant vampire perform
+
+et,
+
+deeds of bloodthirsty ‘valour’, their entourage will strive all the more
+
+i
+
+viciously to emulate them.
+
+ae
+
+-
+
+2
+
+‘Come to me, my subjects, for bandits profane our lands. Let us
+
+———_
+
+Hi
+
+i
+
+ar
+
+ride out to meet them and give them a taste of knightly steel!’
+
+aH
+
+- Archregent Redcraw
+
+=
+
+Ye on: ar
+
+ae
+
+i,
+
+=
+
+fr,
+
+rae, fecal iis og
+
+ee 4
+
+[ io
+
+Ee
+
+Fas
+
++
