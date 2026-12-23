@@ -11,6 +11,7 @@ const path=require('path');process.chdir(path.join(__dirname,'..','engine'));
 const {run,files}=require('../engine/sim_test.js');const {Game}=require('../engine/game.js');const P=Game.prototype;
 const N=+process.argv[2]||24;
 const LIMITS=[
+ 'CHARGE-end: no se comprueba cuando el objetivo de la carga es una reliquia (Race for the Loot, pseudo-unidad) o una unidad con peana no circular/sin radio (ok() la excluye de la medición); en esos casos la distancia final al objetivo no se verifica aquí.',
  'Trayecto: el motor mueve cada unidad como TRASLACIÓN RÍGIDA en línea recta; el oráculo supone esa misma trayectoria (segmento inicio→fin de cada modelo, muestreado cada 0.05"). Si un jugador real moviera modelos por trayectos curvos no se comprueba (el motor no los ofrece).',
  'Trayecto con desvío: el motor calcula para cada modelo el camino MÁS CORTO que rodea modelos propios y enemigos (grafo de visibilidad, polígono circunscrito de 64 lados: error <0.1% por exceso, nunca permite un camino ilegal) y expone u._paths; el oráculo verifica ese camino (longitud ≤ máximo, ninguna distancia < suma de radios con ningún modelo redondo). No se verifica que el camino sea el óptimo (el motor puede ser algo más restrictivo que el jugador en <0.1%).',
  'En combate = ≤3" Y visibles entre sí (Core 7.0, FAQ: estricto <3"). En partidas reales la visibilidad es la del motor (g.visible); en los escenarios dirigidos se usa campo abierto sin terreno (visibilidad trivial). El bloqueo por malla 3D no se verifica aquí (ver oráculo 5).',
@@ -100,7 +101,7 @@ const wrapCharge=function(u,t){MOVED.add(u);const g=this;const rd=true;const bef
   if(!fly)for(const h of crossHits(g,u,pts,u.models[i],false))viol('CHARGE-path',`${u.name}→${h.o.name}: la carga atraviesa un modelo (${h.o.owner===u.owner?'propio':'enemigo'})`,CTX);}
  if(!ok(u))return r;
  for(const a of after)if(a.x-a.r<-1e-6||a.y-a.r<-1e-6||a.x+a.r>g.W+1e-6||a.y+a.r>g.H+1e-6)viol('CHARGE-path',`${u.name} acabó la carga fuera del tablero`,CTX);
- let mn=1e9;for(const e of live(g,1-u.owner)){if(ok(e))mn=Math.min(mn,ugapAt(after,e));}if(mn<1e8){hit('CHARGE-end');if(mn>0.5+1e-6)viol('CHARGE-end',`${u.name} cargó y acabó a ${mn.toFixed(2)}" del enemigo más cercano (>½")`,CTX);}
+ let mn=1e9;for(const e of live(g,1-u.owner)){if(ok(e))mn=Math.min(mn,ugapAt(after,e));}if(mn<1e8&&!(t&&(t.pseudo||!ok(t)))){hit('CHARGE-end');if(mn>0.5+1e-6)viol('CHARGE-end',`${u.name} cargó y acabó a ${mn.toFixed(2)}" del enemigo más cercano (>½")`,CTX);}
  return r;};
 const wrapFight=function(u){if(LOG)LOG.push({k:'fight',u,ph:phaseKey(this),tk:tkk(this),g:this});return O.doFight.call(this,u);};
 // colocación / teletransporte (Core 24.0, 15.1): cualquier unidad cuyas posiciones cambian durante useAbilities sin pasar por translate/carga/pile-in fue «colocada»: todos sus modelos, en el tablero, sin solapar, coherentes
