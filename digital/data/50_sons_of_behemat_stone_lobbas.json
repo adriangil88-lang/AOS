@@ -1,0 +1,115 @@
+{
+ "page": 50,
+ "faction": "Sons of Behemat",
+ "name": "Stone Lobbas",
+ "source": "Warhammer Community PDF oficial Spearhead (Spearhead: Sons of Behemat - Stone Lobbas)",
+ "traits": [
+  {
+   "n": "Boulder Basher",
+   "t": "Note",
+   "text": "Add the Hero keyword to your general's warscroll and remove the Reinforcements keyword."
+  },
+  {
+   "n": "Bowled Over",
+   "t": "Your Shooting Phase",
+   "text": "Declare: Pick an enemy unit that was allocated any damage points by a friendly unit's shooting attacks this turn to be the target. Effect: Roll a dice. On a 3+, until the start of your next turn, each time your opponent makes a charge roll for the target, they must change the highest D6 to match the lowest D6."
+  },
+  {
+   "n": "Close One Eye!",
+   "t": "Your Hero Phase",
+   "text": "Declare: Pick your general to use this ability, then pick another friendly unit wholly within 12\" of them to be the target. Effect: Add 1 to hit rolls for the target's shooting attacks for the rest of the turn."
+  }
+ ],
+ "regiment": [
+  {
+   "n": "Surly Sorts",
+   "t": "Once Per Battle, Any Combat Phase",
+   "text": "Declare: Pick a friendly unit in combat to be the target. Effect: Add 1 to the Attacks characteristic of the target's melee weapons for the rest of the turn."
+  },
+  {
+   "n": "Greedy and Grabby",
+   "t": "Passive",
+   "text": "Effect: Add 5 to the control scores of friendly units."
+  }
+ ],
+ "enh": [
+  {
+   "n": "'Ard 'Ead",
+   "t": "Once Per Battle, Any Combat Phase",
+   "text": "Effect: Add 1 to hit rolls for combat attacks made with your general's 'Eadbutt for the rest of the turn."
+  },
+  {
+   "n": "Hungry Gobbler",
+   "t": "End of Any Turn",
+   "text": "Effect: If any enemy models were slain by your general's combat attacks this turn, Heal (D3) your general."
+  },
+  {
+   "n": "Humongous Strides",
+   "t": "Passive",
+   "text": "Effect: Add 1 to charge rolls for your general."
+  },
+  {
+   "n": "Lucky Rock",
+   "t": "Once Per Battle, Your Shooting Phase",
+   "text": "Effect: Add 1 to the Attacks characteristic of your general's Hurlin' Rocks for the rest of the turn."
+  }
+ ],
+ "units": [
+  {
+   "n": "Rock-Hurler",
+   "models": 1,
+   "reinforcement": true,
+   "mv": 8,
+   "hp": 12,
+   "sv": "5+",
+   "ctl": 5,
+   "kw": [
+    "MONSTER",
+    "REINFORCEMENTS"
+   ],
+   "weapons": [
+    {
+     "n": "Hurlin' Rocks",
+     "k": "ranged",
+     "rng": "12\"",
+     "a": "3",
+     "h": "4+",
+     "w": "2+",
+     "r": "1",
+     "d": "D3",
+     "ab": "-"
+    },
+    {
+     "n": "Massive Club and Rocks",
+     "k": "melee",
+     "a": "4",
+     "h": "4+",
+     "w": "2+",
+     "r": "1",
+     "d": "2",
+     "ab": "-"
+    },
+    {
+     "n": "'Eadbutt",
+     "k": "melee",
+     "a": "1",
+     "h": "4+",
+     "w": "2+",
+     "r": "2",
+     "d": "3",
+     "ab": "-"
+    }
+   ],
+   "abil": [
+    {
+     "n": "Drop, Toss Or Roll",
+     "t": "Your Shooting Phase",
+     "text": "Effect: Pick 1 of the following effects to apply to this unit for the rest of the turn. You cannot pick the same effect to apply to any other friendly units this turn. • Drop: This unit's ranged weapons have Shoot in Combat. • Toss: Add 6\" to the Range characteristic of this unit's ranged weapons. • Roll: Add 1 to hit rolls for this unit's shooting attacks."
+    }
+   ],
+   "general": true,
+   "count_units": 3
+  }
+ ],
+ "errata": "ninguna"
+}

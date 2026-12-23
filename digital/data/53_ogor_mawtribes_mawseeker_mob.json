@@ -1,0 +1,198 @@
+{
+ "page": 53,
+ "faction": "Ogor Mawtribes",
+ "name": "Mawseeker Mob",
+ "source": "Warhammer Community PDF oficial Spearhead (Spearhead: Ogor Mawtribes - Warglutt Marauders)",
+ "traits": [
+  {
+   "n": "From Out the Caverns",
+   "t": "Setup",
+   "text": "Your Gorger Mawpack is not set up during the deployment phase. Instead, from the second battle round onwards, they can use the following ability: FRENZIED HUNTERS (Once Per Battle, Start of Battle Round) - Effect: Set up this unit within 1\" of a battlefield edge and more than 6\" from all enemy units."
+  },
+  {
+   "n": "Frenzied Hunters",
+   "t": "Once Per Battle, Start of Battle Round",
+   "text": "Effect: Setup this unit within 1\" of a battlefield edge and more than 6\" from all enemy units."
+  },
+  {
+   "n": "Chuck 'Em in the Pot",
+   "t": "End of Any Turn",
+   "text": "Declare: You must use this ability if an enemy unit was destroyed this turn. Effect: Your general's Butcher's Cauldron becomes full."
+  },
+  {
+   "n": "Wot? No Meat!?",
+   "t": "Passive",
+   "text": "Effect: Your general's Butcher's Cauldron starts the battle empty."
+  }
+ ],
+ "regiment": [
+  {
+   "n": "Dish Testers",
+   "t": "Any Combat Phase",
+   "text": "Declare: If your general's Butcher's Cauldron is full, pick a visible friendly unit wholly within 12\" of them to be the target. Effect: Add 1 to hit rolls for the target's combat attacks for the rest of the turn. Then, your general's Butcher's Cauldron becomes empty."
+  },
+  {
+   "n": "Eager Procurers",
+   "t": "Passive",
+   "text": "Effect: While your general's Butcher's Cauldron is empty, add 2\" to the Move characteristic of friendly units while they are wholly within 12\" of your general."
+  }
+ ],
+ "enh": [
+  {
+   "n": "Generous Portions",
+   "t": "End of Any Turn",
+   "text": "Effect: If your general's Butcher's Cauldron is full, Heal (1) each visible friendly unit wholly within 9\" of your general."
+  },
+  {
+   "n": "Disgusting Eater",
+   "t": "Once Per Battle, Reaction: Opponent declared a Charge ability for a visible enemy unit within 12\" of this unit",
+   "text": "Effect: Subtract D3 from the charge roll. If your general's Butcher's Cauldron is full, you can subtract 3 from the charge roll instead, but if you do so, their Butcher's Cauldron becomes empty after that Charge ability has been resolved."
+  },
+  {
+   "n": "Hunger Pangs",
+   "t": "Once Per Battle, Enemy Movement Phase",
+   "text": "Effect: Each friendly unit that is not in combat can move up to D3\". Friendly units that are not in combat and are wholly within 9\" of your general while their Butcher's Cauldron is empty can move up to D6\" instead. They cannot end those moves in combat."
+  },
+  {
+   "n": "Well-Stocked Larder",
+   "t": "Start of First Battle Round",
+   "text": "Effect: Your general's Butcher's Cauldron becomes full."
+  }
+ ],
+ "units": [
+  {
+   "n": "Butcher",
+   "models": 1,
+   "mv": 6,
+   "hp": 8,
+   "sv": "5+",
+   "ctl": 3,
+   "ward": "6+",
+   "kw": [
+    "HERO",
+    "WIZARD",
+    "INFANTRY"
+   ],
+   "weapons": [
+    {
+     "n": "Butcher's Tools",
+     "k": "melee",
+     "a": "4",
+     "h": "4+",
+     "w": "2+",
+     "r": "2",
+     "d": "3",
+     "ab": "-"
+    }
+   ],
+   "abil": [
+    {
+     "n": "Rust-Maw",
+     "t": "Your Hero Phase",
+     "text": "Declare: Pick a visible enemy unit within 12\" of this unit to be the target. Then, make a casting roll of 2D6. Effect: On a 6+, until the start of your next turn, subtract 1 from the Rend characteristic of the target's melee weapons."
+    },
+    {
+     "n": "Butcher's Cauldron",
+     "t": "Reaction: You declared the 'Rust-maw' ability",
+     "text": "Effect: If this unit's Butcher's Cauldron is full, roll a D3. On a 1, this unit's Butcher's Cauldron becomes empty. On a 2+, you can add 2 to the casting roll."
+    }
+   ],
+   "general": true
+  },
+  {
+   "n": "Cleavers",
+   "models": 3,
+   "mv": 6,
+   "hp": 4,
+   "sv": "5+",
+   "ctl": 2,
+   "ward": "6+",
+   "kw": [
+    "INFANTRY"
+   ],
+   "weapons": [
+    {
+     "n": "Cleaver's Tools",
+     "k": "melee",
+     "a": "4",
+     "h": "4+",
+     "w": "2+",
+     "r": "2",
+     "d": "3",
+     "ab": "-"
+    }
+   ],
+   "abil": [
+    {
+     "n": "A Taste For the Arcane",
+     "t": "Passive",
+     "text": "Effect: This unit's melee weapons have Crit (2 Hits) while it is in combat with an enemy Wizard or Priest."
+    }
+   ]
+  },
+  {
+   "n": "Gorger Mawpack",
+   "models": 5,
+   "mv": 6,
+   "hp": 5,
+   "sv": "6+",
+   "ctl": 2,
+   "ward": "6+",
+   "kw": [
+    "INFANTRY"
+   ],
+   "weapons": [
+    {
+     "n": "Clubs, Claws and Jaws",
+     "k": "melee",
+     "a": "5",
+     "h": "4+",
+     "w": "2+",
+     "r": "1",
+     "d": "2",
+     "ab": "-"
+    }
+   ],
+   "abil": [
+    {
+     "n": "Bestial Hunger",
+     "t": "Passive",
+     "text": "Effect: In your charge phase, if this unit is not in combat and there are any enemy units within 12\" of it, this unit must use the 'Charge' ability, and if the charge roll would allow it to end the move within ½\" of a visible enemy unit, it must do so."
+    }
+   ],
+   "reserve": true
+  },
+  {
+   "n": "Gutseers",
+   "models": 3,
+   "mv": 6,
+   "hp": 4,
+   "sv": "5+",
+   "ctl": 2,
+   "ward": "6+",
+   "kw": [
+    "INFANTRY"
+   ],
+   "weapons": [
+    {
+     "n": "Gutseers' Tools",
+     "k": "melee",
+     "a": "3",
+     "h": "4+",
+     "w": "2+",
+     "r": "2",
+     "d": "3",
+     "ab": "-"
+    }
+   ],
+   "abil": [
+    {
+     "n": "Conduits of Gut Magic",
+     "t": "Any Hero Phase",
+     "text": "Effect: The next time the 'Rust-maw' ability is used by your general, measure the range and visibility of that ability from this unit instead of your general."
+    }
+   ]
+  }
+ ],
+ "errata": "ninguna"
+}

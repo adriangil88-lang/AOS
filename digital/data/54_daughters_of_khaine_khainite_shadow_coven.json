@@ -1,0 +1,226 @@
+{
+ "page": 54,
+ "faction": "Daughters of Khaine",
+ "name": "Khainite Shadow Coven",
+ "source": "Warhammer Community PDF oficial Spearhead (Spearhead: Daughters of Khaine - Khainite Shadow Coven)",
+ "traits": [
+  {
+   "n": "Shadowmasked",
+   "t": "Once Per Turn, Any Charge Phase",
+   "text": "Declare: Pick a friendly Infantry unit that is in combat and did not charge this turn to be the target. Effect: Subtract 1 from hit rolls and wound rolls for combat attacks that target that friendly unit for the rest of the turn."
+  }
+ ],
+ "regiment": [
+  {
+   "n": "Bleed Them Pale",
+   "t": "Once Per Battle, Any Combat Phase",
+   "text": "Declare: Pick a friendly Infantry unit that is in combat and did not charge this turn to be the target. Effect: The target can move 6\" but cannot end that move in combat."
+  },
+  {
+   "n": "Murderous Strike",
+   "t": "Passive",
+   "text": "Effect: Add 1 to the Rend characteristic of melee weapons used by friendly Infantry units that charged in the same turn."
+  }
+ ],
+ "enh": [
+  {
+   "n": "Frenzied Exhortations",
+   "t": "Your Hero Phase",
+   "text": "Declare: Pick a visible friendly unit wholly within 12\" of your general to be the target. Effect: Roll a dice. On a 3+, add 1 to ward rolls for the target for the rest of the turn."
+  },
+  {
+   "n": "Boiling Blood",
+   "t": "Your Shooting Phase",
+   "text": "Declare: Pick a visible enemy unit within 12\" of your general to be the target. Effect: Roll a dice. If the roll equals or exceeds the target's Save characteristic, halve the target's Move characteristic until the start of your next turn."
+  },
+  {
+   "n": "Bladed Impact",
+   "t": "Any Charge Phase",
+   "text": "Declare: If your general charged this phase, pick an enemy unit within 1\" of them to be the target. Effect: Roll a D3. On a 2+, inflict an amount of mortal damage on the target equal to the roll."
+  },
+  {
+   "n": "Shadow Avatar",
+   "t": "Once Per Battle, Your Combat Phase",
+   "text": "Effect: Add 1 to the Rend characteristic of your general's melee weapons for the rest of the turn."
+  }
+ ],
+ "units": [
+  {
+   "n": "Slaughter Queen on Cauldron of Blood",
+   "general": true,
+   "models": 1,
+   "mv": 6,
+   "hp": 12,
+   "sv": "4+",
+   "ctl": 5,
+   "ward": "6+",
+   "kw": [
+    "HERO",
+    "PRIEST",
+    "WAR MACHINE"
+   ],
+   "weapons": [
+    {
+     "n": "Shrine Guardians' Blades",
+     "k": "melee",
+     "a": "9",
+     "h": "3+",
+     "w": "4+",
+     "r": "1",
+     "d": "2",
+     "ab": "-"
+    }
+   ],
+   "abil": [
+    {
+     "n": "Consecrated Revulsion",
+     "t": "Your Hero Phase",
+     "text": "Declare: Pick a visible friendly Infantry unit wholly within 12\" of this unit to be the target. Effect: Roll a dice. On a 3+, add 1 to save rolls for the target until the start of your next turn."
+    }
+   ]
+  },
+  {
+   "n": "Hag Queen",
+   "models": 1,
+   "mv": 6,
+   "hp": 5,
+   "sv": "5+",
+   "ctl": 2,
+   "ward": "6+",
+   "kw": [
+    "HERO",
+    "PRIEST",
+    "INFANTRY"
+   ],
+   "weapons": [
+    {
+     "n": "Blade of Khaine",
+     "k": "melee",
+     "a": "5",
+     "h": "3+",
+     "w": "4+",
+     "r": "1",
+     "d": "2",
+     "ab": "-"
+    }
+   ],
+   "abil": [
+    {
+     "n": "Bloody Incitement",
+     "t": "Any Combat Phase",
+     "text": "Declare: Pick a visible friendly unit wholly within 12\" of this unit to be the target. Effect: If this unit is in combat, the target's melee weapons have Crit (Auto-wound) for the rest of the turn. If this unit is not in combat, roll a dice. On a 3+, the target's melee weapons have Crit (Auto-wound) for the rest of the turn."
+    }
+   ]
+  },
+  {
+   "n": "Bloodwrack Medusa",
+   "models": 1,
+   "mv": 8,
+   "hp": 6,
+   "sv": "5+",
+   "ctl": 2,
+   "ward": "6+",
+   "kw": [
+    "HERO",
+    "WIZARD",
+    "INFANTRY"
+   ],
+   "weapons": [
+    {
+     "n": "Bloodwrack Spear",
+     "k": "melee",
+     "a": "5",
+     "h": "3+",
+     "w": "4+",
+     "r": "1",
+     "d": "2",
+     "ab": "-"
+    }
+   ],
+   "abil": [
+    {
+     "n": "Exsanguinating Glare",
+     "t": "Your Shooting Phase",
+     "text": "Declare: If this unit is in combat, pick an enemy unit in combat with it to be the target. Otherwise, pick a visible enemy unit within 12\" of it to be the target. Effect: Roll a dice. On a 3+, inflict 1 mortal damage on the target. Then, if any enemy models were slain by that mortal damage, inflict an additional 1 mortal damage on the target."
+    }
+   ]
+  },
+  {
+   "n": "Sisters of Slaughter",
+   "models": 5,
+   "count_units": 2,
+   "reinforcement": true,
+   "mv": 6,
+   "hp": 1,
+   "sv": "6+",
+   "ctl": 1,
+   "ward": "6+",
+   "kw": [
+    "INFANTRY",
+    "REINFORCEMENTS"
+   ],
+   "weapons": [
+    {
+     "n": "Kruiplash",
+     "k": "melee",
+     "a": "3",
+     "h": "3+",
+     "w": "4+",
+     "r": "-",
+     "d": "1",
+     "ab": "-"
+    }
+   ],
+   "abil": [
+    {
+     "n": "Dance of Death",
+     "t": "Once Per Turn (Army), Enemy Combat Phase",
+     "text": "Effect: If this unit is in combat, it can move 2D6\". It can move through the combat ranges of enemy units but must end that move in combat."
+    }
+   ]
+  },
+  {
+   "n": "Khainite Shadowstalkers",
+   "models": 9,
+   "mv": 6,
+   "hp": 1,
+   "sv": "5+",
+   "ctl": 1,
+   "ward": "6+",
+   "kw": [
+    "INFANTRY"
+   ],
+   "weapons": [
+    {
+     "n": "Cursed Bolts and Missiles",
+     "k": "ranged",
+     "rng": "10\"",
+     "a": "2",
+     "h": "3+",
+     "w": "4+",
+     "r": "1",
+     "d": "1",
+     "ab": "-"
+    },
+    {
+     "n": "Blades of Murder",
+     "k": "melee",
+     "a": "2",
+     "h": "3+",
+     "w": "4+",
+     "r": "1",
+     "d": "1",
+     "ab": "-"
+    }
+   ],
+   "abil": [
+    {
+     "n": "Shadow Leap",
+     "t": "Once Per Battle, Your Movement Phase",
+     "text": "Effect: Remove this unit from the battlefield and set it up again on the battlefield more than 6\" from all enemy units."
+    }
+   ]
+  }
+ ],
+ "errata": "ninguna"
+}

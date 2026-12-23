@@ -1,0 +1,187 @@
+{
+ "46": {
+  "timing": {
+   "Zephyrspites": "Reaction: You declared a Shoot ability for this unit"
+  },
+  "text": {
+   "Song of the Hunt": "Effect: You gain 1 chord each time an enemy quarry is destroyed. The following cumulative effects apply depending on the number of chords you have: • 1 chord (Simple): Add 1 to run rolls and charge rolls for friendly units while they are within 9\" of the enemy quarry. • 2 chords (Tuneful): Add 1 to hit rolls for friendly units' attacks while they are within 9\" of the enemy quarry. • 3+ chords (Melodic): Add 1 to wound rolls for friendly units' attacks while they are within 9\" of the enemy quarry."
+  }
+ },
+ "47": {
+  "timing": {
+   "Step to It!": "Once Per Turn, Reaction: You declared a Run ability for a non-Hero unit wholly within 12\" of your general"
+  },
+  "extra": {
+   "traits": [
+    {
+     "n": "Shadowy Spymaster",
+     "t": "Setup",
+     "text": "Your Whisperblade is not set up during the deployment phase. Instead, from the second battle round onwards, it can use the following ability: SUDDEN AMBUSH (Your Movement Phase) - Effect: Set up this unit within 6\" of an enemy unit and not in combat."
+    }
+   ]
+  },
+  "units": {
+   "Arch-Knight and Retinue": {
+    "models": 5,
+    "loadout": "This unit comprises 1 Arch-Knight, 1 Great Herald, 1 War Surgeon, 1 Soul Shepherd and 1 Mascot Gargoylian."
+   },
+   "Whisperblade": {
+    "reserve": true
+   }
+  }
+ },
+ "48": {
+  "text": {
+   "Oathkeeper Apprentice Runestriker": "Declare: Pick an enemy unit that was targeted by all of this unit's shooting attacks this turn to be the target. Effect: Roll a dice. While this unit has any grudge marks, you can re-roll the roll. On a 3+, pick 1 of the following effects: • Rune of Sundering: Until the start of your next turn, subtract 1 from wound rolls for the target's combat attacks. You cannot pick this effect in your next turn. • Rune of Burning: For the rest of the turn, add 1 to hit rolls for combat attacks that target that enemy unit. You cannot pick this effect in your next turn. • Rune of Shock: The target has Strike-last for the rest of the turn. You cannot pick this effect in your next turn."
+  },
+  "weapons": {
+   "Oathkeeper Cannon": {
+    "Oathkeeper Shot": {
+     "d": "D3+2",
+     "ab": "-"
+    }
+   }
+  }
+ },
+ "49": {
+  "timing": {
+   "Berserk Charge": "Once Per Battle (Army), Reaction: You declared a Charge ability for a friendly unit"
+  },
+  "text": {
+   "Stoke the Fire": "Effect: For the rest of the phase: • The Attacks characteristic of your general's Roaring Fyrestream is D3+4 instead of 4. • For each unmodified hit roll of 1 for your general's shooting attacks, allocate D3 damage points to your general after the Shoot ability has been resolved (ward rolls cannot be made for those damage points)."
+  },
+  "extra": {
+   "traits": [
+    {
+     "n": "Hearthguard Reserve",
+     "t": "Setup",
+     "text": "Your Auric Hearthguard unit is not set up during the deployment phase. Instead, from the third battle round onwards, it can use the following ability: FIERY REINFORCEMENTS (Start of Your Turn) - Effect: Set up this unit on the battlefield, within 1\" of a battlefield edge and more than 6\" from all enemy units."
+    }
+   ]
+  },
+  "units": {
+   "Auric Runefather": {
+    "n": "Auric Runefather on Magmadroth",
+    "general": true
+   },
+   "Vulkyn Flameseekers": {
+    "models": 9,
+    "loadout": "1 model in this unit is a Kyndledroth. The Kyndledroth is armed with Kyndledroth's Fangs instead of Vulkyn Weapons."
+   },
+   "Auric Hearthguard": {
+    "models": 5,
+    "reserve": true
+   }
+  },
+  "unit_abil": {
+   "Auric Runefather on Magmadroth": [
+    {
+     "n": "Battle Damaged",
+     "t": "Passive",
+     "damaged": true,
+     "text": "Effect: While this unit has 10 or more damage points, the Attacks characteristic of its Magmadroth's Maw, Claws and Horns is 4."
+    }
+   ]
+  }
+ },
+ "50": {
+  "text": {
+   "Drop, Toss Or Roll": "Effect: Pick 1 of the following effects to apply to this unit for the rest of the turn. You cannot pick the same effect to apply to any other friendly units this turn. • Drop: This unit's ranged weapons have Shoot in Combat. • Toss: Add 6\" to the Range characteristic of this unit's ranged weapons. • Roll: Add 1 to hit rolls for this unit's shooting attacks."
+  },
+  "extra": {
+   "traits": [
+    {
+     "n": "Boulder Basher",
+     "t": "Note",
+     "text": "Add the Hero keyword to your general's warscroll and remove the Reinforcements keyword."
+    }
+   ]
+  },
+  "units": {
+   "Rock-Hurler": {
+    "general": true,
+    "count_units": 3
+   }
+  }
+ },
+ "51": {
+  "timing": {
+   "Toad Bait": "Once Per Battle (Army), Reaction: You declared the 'Harmless Hopping' ability"
+  },
+  "extra": {
+   "traits": [
+    {
+     "n": "Dispersed Formations",
+     "t": "Passive",
+     "text": "Effect: Friendly Terradon Riders and Ripperdactyl Riders units have a coherency range of 2\"."
+    }
+   ]
+  }
+ },
+ "52": {
+  "extra": {
+   "traits": [
+    {
+     "n": "Nomadic Warriors",
+     "t": "Setup",
+     "text": "Your unit of Gluttons with 3 models and 1 of your Maulbeast Cavalry units are not set up during the deployment phase. Instead, from the third battle round onwards, they can use the following ability: MORE OGORS, MY LORD! (Your Movement Phase) - Effect: Set up this unit anywhere on the battlefield so that every model is within 1\" of a battlefield edge and more than 6\" from all enemy units."
+    }
+   ]
+  },
+  "units": {
+   "Gluttons": {
+    "models": 3,
+    "unit_sizes": [
+     2,
+     3
+    ]
+   }
+  }
+ },
+ "53": {
+  "timing": {
+   "Disgusting Eater": "Once Per Battle, Reaction: Opponent declared a Charge ability for a visible enemy unit within 12\" of this unit"
+  },
+  "text": {
+   "Conduits of Gut Magic": "Effect: The next time the 'Rust-maw' ability is used by your general, measure the range and visibility of that ability from this unit instead of your general."
+  },
+  "extra": {
+   "traits": [
+    {
+     "n": "From Out the Caverns",
+     "t": "Setup",
+     "text": "Your Gorger Mawpack is not set up during the deployment phase. Instead, from the second battle round onwards, they can use the following ability: FRENZIED HUNTERS (Once Per Battle, Start of Battle Round) - Effect: Set up this unit within 1\" of a battlefield edge and more than 6\" from all enemy units."
+    }
+   ]
+  },
+  "units": {
+   "Butcher": {
+    "general": true
+   },
+   "Cleavers": {
+    "models": 3
+   },
+   "Gutseers": {
+    "models": 3
+   },
+   "Gorger Mawpack": {
+    "models": 5,
+    "reserve": true
+   }
+  }
+ },
+ "54": {
+  "units": {
+   "Slaughter Queen": {
+    "n": "Slaughter Queen on Cauldron of Blood"
+   }
+  }
+ },
+ "55": {
+  "units": {
+   "Thricefold Discord": {
+    "models": 3
+   }
+  }
+ }
+}

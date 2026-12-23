@@ -1,0 +1,243 @@
+{
+ "page": 49,
+ "faction": "Khazalite Holds",
+ "name": "Magmic Fyrd",
+ "source": "Warhammer Community PDF oficial Spearhead (Spearhead: Khazalite Holds - Drakkblud's Clanguard)",
+ "traits": [
+  {
+   "n": "Hearthguard Reserve",
+   "t": "Setup",
+   "text": "Your Auric Hearthguard unit is not set up during the deployment phase. Instead, from the third battle round onwards, it can use the following ability: FIERY REINFORCEMENTS (Start of Your Turn) - Effect: Set up this unit on the battlefield, within 1\" of a battlefield edge and more than 6\" from all enemy units."
+  },
+  {
+   "n": "Fury For the Fallen",
+   "t": "Passive",
+   "text": "Effect: Add 1 to the Attacks characteristic of melee weapons used by your Vulkyn Flameseekers and Auric Hearthguard units while they have half or less than half of their starting models. \u0007Add 1 to the Attacks characteristic of your Auric Runesmiter's melee weapons while it has 3 or more damage points. \u0007Add 1 to the Attacks characteristic of your general's melee weapons while they have 8 or more damage points."
+  },
+  {
+   "n": "Fiery Reinforcements",
+   "t": "Start of Your Turn",
+   "text": "Effect: Setup this unit on the battlefield, within 1\" of a battlefield edge and more than 6\" from all enemy units."
+  },
+  {
+   "n": "Berserk Charge",
+   "t": "Once Per Battle (Army), Reaction: You declared a Charge ability for a friendly unit",
+   "text": "Effect: You can re-roll the charge roll. If you do, until the start of your next turn, the unit using that Charge ability has Strike-first if it charged in the same turn."
+  }
+ ],
+ "regiment": [
+  {
+   "n": "Eager For Battle",
+   "t": "Once Per Battle (Army), Deployment Phase",
+   "text": "Declare: Pick a friendly non-Monster unit to be the target. Effect: The target can use the 'Normal Move' ability as if it were your movement phase."
+  },
+  {
+   "n": "Flaming Runes",
+   "t": "Once Per Turn (Army), End of Enemy Turn",
+   "text": "Declare: Pick a friendly unit to use this ability, then pick an enemy unit in combat with it to be the target. Effect: Roll 6 dice. For each 4+, inflict 1 mortal damage on the target. The unit using this ability cannot use this ability for the rest of the battle."
+  }
+ ],
+ "enh": [
+  {
+   "n": "Stoke the Fire",
+   "t": "Once Per Battle, Your Shooting Phase",
+   "text": "Effect: For the rest of the phase: • The Attacks characteristic of your general's Roaring Fyrestream is D3+4 instead of 4. • For each unmodified hit roll of 1 for your general's shooting attacks, allocate D3 damage points to your general after the Shoot ability has been resolved (ward rolls cannot be made for those damage points)."
+  },
+  {
+   "n": "Lodgefather",
+   "t": "Passive",
+   "text": "Effect: Add 1 to ward rolls for friendly non-Monster units while they are wholly within 3\" of your general."
+  },
+  {
+   "n": "Halo of Flames",
+   "t": "Once Per Battle, Any Combat Phase",
+   "text": "Effect: Your general has Ward (4+) for the rest of the turn. Then, from the start of the next turn, subtract 1 from ward rolls for your general for the rest of the battle."
+  },
+  {
+   "n": "Fyrespawn",
+   "t": "End of Any Turn",
+   "text": "Declare: Pick an enemy unit in combat with your general to be the target. Effect: Inflict 1 mortal damage on the target."
+  }
+ ],
+ "units": [
+  {
+   "n": "Auric Runefather on Magmadroth",
+   "models": 1,
+   "mv": 10,
+   "hp": 14,
+   "sv": "4+",
+   "ctl": 5,
+   "ward": "6+",
+   "kw": [
+    "HERO",
+    "MONSTER"
+   ],
+   "weapons": [
+    {
+     "n": "Roaring Fyrestream",
+     "k": "ranged",
+     "rng": "10\"",
+     "a": "4",
+     "h": "3+",
+     "w": "3+",
+     "r": "1",
+     "d": "D3",
+     "ab": "Companion"
+    },
+    {
+     "n": "Latchkey Grandaxe",
+     "k": "melee",
+     "a": "4",
+     "h": "3+",
+     "w": "3+",
+     "r": "2",
+     "d": "3",
+     "ab": "-"
+    },
+    {
+     "n": "Magmadroth's Maw, Claws and Horns",
+     "k": "melee",
+     "a": "6",
+     "h": "4+",
+     "w": "2+",
+     "r": "2",
+     "d": "3",
+     "ab": "Companion"
+    }
+   ],
+   "abil": [
+    {
+     "n": "Volcanic Blood",
+     "t": "Passive",
+     "text": "Effect: Subtract 1 from the control scores of enemy units while they are in combat with this unit."
+    },
+    {
+     "n": "Battle Damaged",
+     "t": "Passive",
+     "damaged": true,
+     "text": "Effect: While this unit has 10 or more damage points, the Attacks characteristic of its Magmadroth's Maw, Claws and Horns is 4."
+    }
+   ],
+   "general": true
+  },
+  {
+   "n": "Auric Runesmiter",
+   "models": 1,
+   "mv": 4,
+   "hp": 5,
+   "sv": "5+",
+   "ctl": 2,
+   "ward": "6+",
+   "kw": [
+    "HERO",
+    "PRIEST",
+    "INFANTRY"
+   ],
+   "weapons": [
+    {
+     "n": "Latch-axe",
+     "k": "melee",
+     "a": "4",
+     "h": "3+",
+     "w": "3+",
+     "r": "1",
+     "d": "2",
+     "ab": "-"
+    }
+   ],
+   "abil": [
+    {
+     "n": "Awaken the Runes",
+     "t": "Your Hero Phase",
+     "text": "Declare: Pick a visible friendly unit wholly within 12\" of this unit to be the target, then make a chanting roll of D6. Effect: On a 3+, subtract 1 from wound rolls for combat attacks that target that friendly unit until the start of your next turn."
+    }
+   ]
+  },
+  {
+   "n": "Vulkyn Flameseekers",
+   "models": 9,
+   "mv": 4,
+   "hp": 2,
+   "sv": "5+",
+   "ctl": 1,
+   "ward": "6+",
+   "kw": [
+    "INFANTRY"
+   ],
+   "weapons": [
+    {
+     "n": "Vulkyn Weapons",
+     "k": "melee",
+     "a": "3",
+     "h": "3+",
+     "w": "3+",
+     "r": "1",
+     "d": "1",
+     "ab": "-"
+    },
+    {
+     "n": "Kyndledroth's Fangs",
+     "k": "melee",
+     "a": "1",
+     "h": "3+",
+     "w": "3+",
+     "r": "-",
+     "d": "2",
+     "ab": "Companion"
+    }
+   ],
+   "abil": [
+    {
+     "n": "Confounded Beast!",
+     "t": "Any Combat Phase",
+     "text": "Declare: If this unit has a Kyndledroth, pick an enemy unit in combat with this unit to be the target. Effect: Roll a dice. On a 3+, subtract 1 from hit rolls for the target's combat attacks for the rest of the turn."
+    }
+   ],
+   "loadout": "1 model in this unit is a Kyndledroth. The Kyndledroth is armed with Kyndledroth's Fangs instead of Vulkyn Weapons."
+  },
+  {
+   "n": "Auric Hearthguard",
+   "models": 5,
+   "mv": 4,
+   "hp": 2,
+   "sv": "6+",
+   "ctl": 1,
+   "ward": "6+",
+   "kw": [
+    "INFANTRY"
+   ],
+   "weapons": [
+    {
+     "n": "Magmapike",
+     "k": "ranged",
+     "rng": "12\"",
+     "a": "2",
+     "h": "4+",
+     "w": "3+",
+     "r": "1",
+     "d": "1",
+     "ab": "-"
+    },
+    {
+     "n": "Magmapike",
+     "k": "melee",
+     "a": "1",
+     "h": "3+",
+     "w": "3+",
+     "r": "1",
+     "d": "1",
+     "ab": "-"
+    }
+   ],
+   "abil": [
+    {
+     "n": "Molten Rockbolts",
+     "t": "Your Shooting Phase",
+     "text": "Declare: Pick an enemy unit that had any damage points allocated to it this turn by this unit's shooting attacks to be the target. Effect: Roll a dice. On a 3+, subtract 1\" from the target's Move characteristic until the start of your next turn."
+    }
+   ],
+   "reserve": true
+  }
+ ],
+ "errata": "ninguna"
+}

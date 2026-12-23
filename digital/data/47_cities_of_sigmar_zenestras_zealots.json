@@ -1,0 +1,238 @@
+{
+ "page": 47,
+ "faction": "Cities of Sigmar",
+ "name": "Zenestra's Zealots",
+ "source": "Warhammer Community PDF oficial Spearhead (Spearhead: Cities of Sigmar - Zenestra's Zealots)",
+ "traits": [
+  {
+   "n": "Shadowy Spymaster",
+   "t": "Setup",
+   "text": "Your Whisperblade is not set up during the deployment phase. Instead, from the second battle round onwards, it can use the following ability: SUDDEN AMBUSH (Your Movement Phase) - Effect: Set up this unit within 6\" of an enemy unit and not in combat."
+  },
+  {
+   "n": "Sudden Ambush",
+   "t": "Your Movement Phase",
+   "text": "Effect: Setup this unit within 6\" of an enemy unit and not in combat."
+  },
+  {
+   "n": "Lady of the Wheel",
+   "t": "Passive",
+   "text": "Effect: Each time a friendly model is slain by a combat attack, roll a number of dice equal to that model's Health characteristic. For each 5+, inflict 1 mortal damage on the attacking unit after the Fight ability has been resolved."
+  }
+ ],
+ "regiment": [
+  {
+   "n": "Fierce Zealots",
+   "t": "Passive",
+   "text": "Effect: Add 3 to the control scores of friendly Freeguild Steelhelms units."
+  },
+  {
+   "n": "Fervent Rush",
+   "t": "Once Per Turn (Army), Your Movement Phase",
+   "text": "Declare: Pick a friendly unit to use this ability. Effect: This unit can use Charge abilities this turn even if it used a Run ability in the same turn."
+  }
+ ],
+ "enh": [
+  {
+   "n": "Stand Fast, Comrades",
+   "t": "Once Per Battle, Your Hero Phase",
+   "text": "Declare: Pick a visible friendly non-Hero unit wholly within 12\" of your general to be the target. Effect: The target has Ward (4+) until the start of the next battle round."
+  },
+  {
+   "n": "Step to It!",
+   "t": "Once Per Turn, Reaction: You declared a Run ability for a non-Hero unit wholly within 12\" of your general",
+   "text": "Effect: Do not make a run roll as part of that Run ability. Instead, add 6\" to that non-Hero unit's Move characteristic to determine the distance each model in that unit can move as part of that Run ability."
+  },
+  {
+   "n": "Ardent Demand",
+   "t": "Any Combat Phase",
+   "text": "Declare: Pick a visible friendly non-Hero unit wholly within 12\" of your general to be the target. Effect: Add 1 to hit rolls for the target's combat attacks for the rest of the turn."
+  },
+  {
+   "n": "Devout Commander",
+   "t": "Passive",
+   "text": "Effect: Add 1 to the Attacks characteristic and the Rend characteristic of your general's Master-forged Weapon."
+  }
+ ],
+ "units": [
+  {
+   "n": "Freeguild Marshal",
+   "general": true,
+   "models": 1,
+   "mv": 5,
+   "hp": 5,
+   "sv": "3+",
+   "ctl": 2,
+   "kw": [
+    "HERO",
+    "INFANTRY"
+   ],
+   "weapons": [
+    {
+     "n": "Duelling Pistols",
+     "k": "ranged",
+     "rng": "10\"",
+     "a": "4",
+     "h": "3+",
+     "w": "4+",
+     "r": "1",
+     "d": "1",
+     "ab": "Shoot in Combat"
+    },
+    {
+     "n": "Master-forged Weapon",
+     "k": "melee",
+     "a": "5",
+     "h": "3+",
+     "w": "4+",
+     "r": "1",
+     "d": "2",
+     "ab": "-"
+    }
+   ],
+   "abil": [
+    {
+     "n": "Marshal's Orders",
+     "t": "Your Hero Phase",
+     "text": "Declare: Pick a visible friendly unit wholly within 12\" of this unit to be the target. Effect: Remove this unit's Relic Envoy token from the battlefield, then give it to the target."
+    },
+    {
+     "n": "Relic Envoy",
+     "t": "Passive",
+     "text": "Effect: While a friendly unit other than this unit has the Relic Envoy token, add 1 to wound rolls for that unit's combat attacks. If this unit is destroyed, remove the Relic Envoy token from the battlefield."
+    }
+   ]
+  },
+  {
+   "n": "Pontifex Zenestra",
+   "models": 1,
+   "mv": 5,
+   "hp": 9,
+   "sv": "5+",
+   "ctl": 2,
+   "ward": "4+",
+   "kw": [
+    "HERO",
+    "PRIEST",
+    "INFANTRY"
+   ],
+   "weapons": [
+    {
+     "n": "Sceptre of the Wheel",
+     "k": "melee",
+     "a": "3",
+     "h": "4+",
+     "w": "4+",
+     "r": "1",
+     "d": "D3",
+     "ab": "-"
+    }
+   ],
+   "abil": [
+    {
+     "n": "Vessel of Sigmar",
+     "t": "Your Hero Phase",
+     "text": "Declare: Pick up to 3 visible friendly or enemy units to be the targets. Effect: Roll a D3 for each target. On a 2+: • \u0007If it is a friendly target, it has Ward (5+) until the start of your next turn. • \u0007If it is an enemy target, inflict an amount of mortal damage on it equal to the roll."
+    }
+   ]
+  },
+  {
+   "n": "Whisperblade",
+   "models": 1,
+   "mv": 5,
+   "hp": 3,
+   "sv": "6+",
+   "ctl": 2,
+   "kw": [
+    "INFANTRY"
+   ],
+   "weapons": [
+    {
+     "n": "Enchanted Rapier",
+     "k": "melee",
+     "a": "4",
+     "h": "3+",
+     "w": "4+",
+     "r": "2",
+     "d": "2",
+     "ab": "-"
+    }
+   ],
+   "abil": [
+    {
+     "n": "Forewarned Is Forearmed",
+     "t": "Passive",
+     "text": "Effect: While it is your turn, this unit has Strike-first."
+    }
+   ],
+   "reserve": true
+  },
+  {
+   "n": "Arch-Knight and Retinue",
+   "models": 5,
+   "reinforcement": true,
+   "mv": 5,
+   "hp": 2,
+   "sv": "4+",
+   "ctl": 2,
+   "kw": [
+    "INFANTRY",
+    "REINFORCEMENTS"
+   ],
+   "weapons": [
+    {
+     "n": "Command Weapons",
+     "k": "melee",
+     "a": "3",
+     "h": "3+",
+     "w": "4+",
+     "r": "1",
+     "d": "1",
+     "ab": "-"
+    }
+   ],
+   "abil": [
+    {
+     "n": "Talented Champions",
+     "t": "Once Per Turn, Reaction: You used a command",
+     "text": "Effect: After that command has been resolved, return the card to your hand."
+    }
+   ],
+   "loadout": "This unit comprises 1 Arch-Knight, 1 Great Herald, 1 War Surgeon, 1 Soul Shepherd and 1 Mascot Gargoylian."
+  },
+  {
+   "n": "Freeguild Steelhelms",
+   "models": 5,
+   "count_units": 2,
+   "reinforcement": true,
+   "mv": 5,
+   "hp": 1,
+   "sv": "4+",
+   "ctl": 1,
+   "kw": [
+    "INFANTRY",
+    "REINFORCEMENTS"
+   ],
+   "weapons": [
+    {
+     "n": "Freeguild Weapons",
+     "k": "melee",
+     "a": "2",
+     "h": "4+",
+     "w": "4+",
+     "r": "-",
+     "d": "1",
+     "ab": "-"
+    }
+   ],
+   "abil": [
+    {
+     "n": "Fanatical Followers",
+     "t": "Any Combat Phase",
+     "text": "Effect: Return 1 slain model to this unit."
+    }
+   ]
+  }
+ ],
+ "errata": "ninguna"
+}

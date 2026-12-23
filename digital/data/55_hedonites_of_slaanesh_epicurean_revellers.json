@@ -1,0 +1,195 @@
+{
+ "page": 55,
+ "faction": "Hedonites of Slaanesh",
+ "name": "Epicurean Revellers",
+ "source": "Warhammer Community PDF oficial Spearhead (Spearhead: Hedonites of Slaanesh - Epicurean Revellers)",
+ "traits": [
+  {
+   "n": "Favour Most Fickle",
+   "t": "Passive",
+   "text": "Effect: The following effects apply based on the number of friendly units on the battlefield. These effects are not cumulative: • \u00075 or more units: Add 2 to the Control characteristic of friendly units. • \u00074 units: Add 1 to hit rolls and wound rolls for friendly units' combat attacks, including attacks made with Companion weapons. • \u00073 units: Add 1 to run rolls and charge rolls for friendly units. • \u00072 units: Friendly units have Ward (5+). • \u00071 unit: Add 2 to the Attacks characteristic of friendly units' melee weapons, including Companion weapons."
+  }
+ ],
+ "regiment": [
+  {
+   "n": "Daemonic Onslaught",
+   "t": "Once Per Battle, Deployment Phase",
+   "text": "Declare: Pick a friendly Seekers or Fiends unit wholly within 12\" of your general to be the target. Effect: The target can use the 'Normal Move' ability as if it were your movement phase."
+  },
+  {
+   "n": "Bringers of Degradation",
+   "t": "Passive",
+   "text": "Effect: When players are alternating picking units to use a Fight ability, when it is your turn to pick a unit, you can pick 2 friendly Daemonettes units instead of 1 unit. Resolve the second Fight ability immediately after the first."
+  }
+ ],
+ "enh": [
+  {
+   "n": "High Courtiers",
+   "t": "Passive",
+   "text": "Effect: While your general is wholly within the combat range of a friendly Daemonettes unit, both units have Ward (5+)."
+  },
+  {
+   "n": "Irresistible Soul-Musk",
+   "t": "Once Per Battle, Your Movement Phase",
+   "text": "Declare: Pick a visible friendly Seekers or Fiends unit wholly within 12\" of your general to be the target. Effect: Remove the target from the battlefield and set it up again on the battlefield more than 6\" from all enemy units."
+  },
+  {
+   "n": "Twisted Grace",
+   "t": "Passive",
+   "text": "Effect: When your general makes a pile-in move, if they charged in the same turn, add D6\" to the distance they can move."
+  },
+  {
+   "n": "Excess of Violence",
+   "t": "Once Per Battle, Any Combat Phase",
+   "text": "Declare: Pick a visible friendly unit wholly within 12\" of your general to be the target. Effect: The target's melee weapons, including Companion weapons, have Crit (2 Hits) until the start of your next turn."
+  }
+ ],
+ "units": [
+  {
+   "n": "Thricefold Discord",
+   "general": true,
+   "models": 3,
+   "mv": 6,
+   "hp": 3,
+   "sv": "5+",
+   "ctl": 2,
+   "ward": "5+",
+   "kw": [
+    "INFANTRY",
+    "HERO",
+    "WIZARD"
+   ],
+   "weapons": [
+    {
+     "n": "Thricefold Arsenal",
+     "k": "melee",
+     "a": "3",
+     "h": "3+",
+     "w": "3+",
+     "r": "1",
+     "d": "2",
+     "ab": "-"
+    }
+   ],
+   "abil": [
+    {
+     "n": "Dispensers of Favour",
+     "t": "Your Hero Phase",
+     "text": "Declare: Pick up to X different friendly units wholly within 12\" of this unit to be the targets, where X is the number of models in this unit. Then, make a casting roll of 2D6. Effect: On a 6+, apply the relevant effect to each target: • \u0007Daemonettes: The target's weapons have Anti-charge (+1 Rend) until the start of your next turn. • \u0007Seekers: Add 2\" to the target's Move characteristic until the start of your next turn. • \u0007Fiends: Add 1 to hit rolls for the target's combat attacks until the start of your next turn."
+    },
+    {
+     "n": "Thricefold Court",
+     "t": "Passive",
+     "text": "Effect: Each model in this unit is treated as an individual unit when determining the effect of the 'Favour Most Fickle' battle trait."
+    }
+   ]
+  },
+  {
+   "n": "Fiends",
+   "models": 3,
+   "mv": 10,
+   "hp": 4,
+   "sv": "5+",
+   "ctl": 1,
+   "ward": "6+",
+   "kw": [
+    "BEAST"
+   ],
+   "weapons": [
+    {
+     "n": "Deadly Pincers and Barbed Stinger",
+     "k": "melee",
+     "a": "4",
+     "h": "4+",
+     "w": "3+",
+     "r": "1",
+     "d": "D3",
+     "ab": "-"
+    }
+   ],
+   "abil": [
+    {
+     "n": "Soporific Musk",
+     "t": "Any Charge Phase",
+     "text": "Declare: If this unit is not in combat, pick a visible enemy unit within 9\" of it to be the target. If this unit is in combat, pick an enemy unit in combat with it to be the target. Effect: Roll a dice. On a 4+, the target has Strike-last for the rest of the turn."
+    }
+   ]
+  },
+  {
+   "n": "Daemonettes",
+   "models": 10,
+   "count_units": 2,
+   "reinforcement": true,
+   "mv": 6,
+   "hp": 1,
+   "sv": "6+",
+   "ctl": 1,
+   "ward": "6+",
+   "kw": [
+    "INFANTRY",
+    "REINFORCEMENTS"
+   ],
+   "weapons": [
+    {
+     "n": "Piercing Claws",
+     "k": "melee",
+     "a": "2",
+     "h": "3+",
+     "w": "4+",
+     "r": "1",
+     "d": "1",
+     "ab": "-"
+    }
+   ],
+   "abil": [
+    {
+     "n": "Lithe and Swift",
+     "t": "Passive",
+     "text": "Effect: Add 1 to the Attacks characteristic of this unit's Piercing Claws if it charged in the same turn."
+    }
+   ]
+  },
+  {
+   "n": "Seekers",
+   "models": 5,
+   "mv": 14,
+   "hp": 3,
+   "sv": "6+",
+   "ctl": 1,
+   "ward": "6+",
+   "kw": [
+    "CAVALRY"
+   ],
+   "weapons": [
+    {
+     "n": "Agonising Claws",
+     "k": "melee",
+     "a": "3",
+     "h": "3+",
+     "w": "4+",
+     "r": "1",
+     "d": "1",
+     "ab": "Anti-Cavalry (+1 Rend)"
+    },
+    {
+     "n": "Steed's Poisoned Tongue",
+     "k": "melee",
+     "a": "2",
+     "h": "3+",
+     "w": "4+",
+     "r": "-",
+     "d": "1",
+     "ab": "Companion"
+    }
+   ],
+   "abil": [
+    {
+     "n": "Quicksilver Speed",
+     "t": "Passive",
+     "text": "Effect: When making run rolls for this unit, if you roll a 1-3, you can use a value of 4 instead."
+    }
+   ]
+  }
+ ],
+ "errata": "ninguna"
+}

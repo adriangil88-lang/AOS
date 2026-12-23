@@ -5,7 +5,7 @@ import sys,os,re,json,glob,struct,math,time
 import numpy as np
 from PIL import Image
 
-ROOT='/home/claude/work/digital';MOD=os.environ.get('MOD','/tmp/mwt/modelos');OUT=ROOT+'/ui/models'
+ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)));MOD=os.environ.get('MOD','/home/claude/aos/modelos');OUT=ROOT+'/ui/models'
 os.makedirs(OUT,exist_ok=True)
 def norm(s):
     s=s.lower();s=re.sub(r'[^a-z0-9 ]','',s);w=s.split()
@@ -54,7 +54,7 @@ for ad0 in glob.glob(MOD+'/*/*'):
     if os.path.isdir(ad0):
         for f in sorted(os.listdir(ad0)):
             if os.path.isdir(ad0+'/'+f) and os.path.exists(ad0+'/'+f+'/modelo.json'):ALL.setdefault(norm(f.split('__')[0]),[]).append(ad0+'/'+f)
-idx={};HQ={}
+idx={};HQ=json.load(open(OUT+'/hq.json')) if os.path.exists(OUT+'/hq.json') else {}
 for nn in sys.argv[1:]:
     jf=glob.glob(ROOT+'/data/%s_*.json'%nn)[0];d=json.load(open(jf));aname=norm(d['name'])
     # carpeta del ejército: la que termine con el nombre del ejército

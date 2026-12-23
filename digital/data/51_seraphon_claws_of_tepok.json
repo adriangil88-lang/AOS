@@ -1,0 +1,230 @@
+{
+ "page": 51,
+ "faction": "Seraphon",
+ "name": "Claws of Tepok",
+ "source": "Warhammer Community PDF oficial Spearhead (Spearhead: Seraphon - Claws of Tepok)",
+ "traits": [
+  {
+   "n": "Dispersed Formations",
+   "t": "Passive",
+   "text": "Effect: Friendly Terradon Riders and Ripperdactyl Riders units have a coherency range of 2\"."
+  },
+  {
+   "n": "Harmless Hopping",
+   "t": "Once Per Turn (Army), Any Hero Phase",
+   "text": "Declare: Pick a friendly Blot Toad marker to be the target. Effect: Pick a point on the battlefield within D6\" of the target. Remove the target from the battlefield and place it so that its base is touching that point."
+  },
+  {
+   "n": "Circling Flocks",
+   "t": "Once Per Turn (Army), Any Hero Phase",
+   "text": "Declare: Pick a friendly Terradon Riders or Ripperdactyl Riders unit to be the target. Effect: Return D3 slain models to the target unit. Then, remove the target from the battlefield and set it up again wholly within 6\" of a battlefield edge and more than 6\" from all enemy units."
+  },
+  {
+   "n": "Blot Toad",
+   "t": "Once Per Battle (Army), Deployment Phase",
+   "text": "Effect: Place a friendly Blot Toad marker anywhere wholly within friendly territory. Then, place a friendly Blot Toad marker anywhere within enemy territory more than 6\" from all enemy units. Models (friendly and enemy) can move through Blot Toad markers but cannot end a move on them, and they cannot be moved other than by using the 'Harmless Hopping' ability. Blot Toad markers cannot be placed on models or terrain."
+  }
+ ],
+ "regiment": [
+  {
+   "n": "Toad Stink",
+   "t": "Passive",
+   "text": "Effect: Subtract 3 from the control scores of enemy units while they are within 1\" of a friendly Blot Toad marker."
+  },
+  {
+   "n": "Toad Bait",
+   "t": "Once Per Battle (Army), Reaction: You declared the 'Harmless Hopping' ability",
+   "text": "Effect: You can pick a point on the battlefield within 6\" of the target instead of D6\"."
+  }
+ ],
+ "enh": [
+  {
+   "n": "Shield of Tepok",
+   "t": "Passive",
+   "text": "Effect: If the unmodified hit roll for a shooting attack that targets a friendly unit wholly within 6\" of your general is 1-4, the attack fails and the attack sequence ends."
+  },
+  {
+   "n": "Swift Prognostication",
+   "t": "Once Per Battle, Deployment Phase",
+   "text": "Effect: Each friendly Infantry unit can use the 'Normal Move' ability as if it were your movement phase."
+  },
+  {
+   "n": "Wrath of Xapati",
+   "t": "Your Hero Phase",
+   "text": "Declare: Pick a visible friendly unit wholly within 12\" of your general to be the target, then make a chanting roll of 2D6. Effect: On a 4+, for the rest of the turn, add 1 to the Damage characteristic of the target's melee weapons while it is within 6\" of any damaged enemy units."
+  },
+  {
+   "n": "Fury of the Flock",
+   "t": "Any Combat Phase",
+   "text": "Declare: Pick a friendly Blot Toad marker within 3\" of your general to be the target. Effect: Remove the target from the battlefield. Set the Attacks characteristic of this unit's Astromancer's Staff to 2D6 for the rest of the turn."
+  }
+ ],
+ "units": [
+  {
+   "n": "Skink Starseer",
+   "general": true,
+   "models": 1,
+   "mv": 5,
+   "hp": 6,
+   "sv": "4+",
+   "ctl": 2,
+   "kw": [
+    "HERO",
+    "PRIEST",
+    "INFANTRY",
+    "FLY"
+   ],
+   "weapons": [
+    {
+     "n": "Astromancer's Staff",
+     "k": "melee",
+     "a": "3",
+     "h": "4+",
+     "w": "4+",
+     "r": "1",
+     "d": "D3",
+     "ab": "-"
+    }
+   ],
+   "abil": [
+    {
+     "n": "Marked For Doom",
+     "t": "Your Hero Phase",
+     "text": "Declare: Pick up to 3 visible enemy units within 12\" of this unit to be the targets, then make a chanting roll of D6. Effect: On a 3+, roll 3 dice for each target. Add 1 to each roll if the target is within 3\" of any friendly Blot Toad markers. For each 4+, inflict 1 mortal damage on the target."
+    }
+   ]
+  },
+  {
+   "n": "Terradon Riders",
+   "models": 3,
+   "reinforcement": true,
+   "mv": 14,
+   "hp": 3,
+   "sv": "5+",
+   "ctl": 1,
+   "kw": [
+    "CAVALRY",
+    "FLY",
+    "REINFORCEMENTS"
+   ],
+   "weapons": [
+    {
+     "n": "Javelins or Sunleech Bolas",
+     "k": "ranged",
+     "rng": "10\"",
+     "a": "3",
+     "h": "4+",
+     "w": "5+",
+     "r": "-",
+     "d": "1",
+     "ab": "Crit (Auto-wound)"
+    },
+    {
+     "n": "Terradon's Beak",
+     "k": "melee",
+     "a": "3",
+     "h": "4+",
+     "w": "3+",
+     "r": "1",
+     "d": "1",
+     "ab": "Companion"
+    }
+   ],
+   "abil": [
+    {
+     "n": "Swooping Assault",
+     "t": "End of Your Turn",
+     "text": "Effect: This unit can use the 'Retreat' ability as if it were your movement phase. No mortal damage is inflicted on this unit as part of that ability."
+    }
+   ]
+  },
+  {
+   "n": "Ripperdactyl Riders",
+   "models": 3,
+   "reinforcement": true,
+   "mv": 14,
+   "hp": 3,
+   "sv": "5+",
+   "ctl": 1,
+   "kw": [
+    "CAVALRY",
+    "FLY",
+    "REINFORCEMENTS"
+   ],
+   "weapons": [
+    {
+     "n": "Moonstone Warspear",
+     "k": "melee",
+     "a": "2",
+     "h": "4+",
+     "w": "4+",
+     "r": "-",
+     "d": "1",
+     "ab": "Charge (+1 Damage)"
+    },
+    {
+     "n": "Ripperdactyl's Jaws and Talons",
+     "k": "melee",
+     "a": "3",
+     "h": "4+",
+     "w": "3+",
+     "r": "1",
+     "d": "1",
+     "ab": "Anti-Cavalry (+1 Rend), Companion"
+    }
+   ],
+   "abil": [
+    {
+     "n": "Toad Rage",
+     "t": "Passive",
+     "text": "Effect: Add 1 to the Rend and Attacks characteristics of this unit's Ripperdactyl's Jaws while it is within 3\" of any friendly Blot Toad markers."
+    }
+   ]
+  },
+  {
+   "n": "Skinks",
+   "models": 6,
+   "count_units": 2,
+   "reinforcement": true,
+   "mv": 8,
+   "hp": 1,
+   "sv": "6+",
+   "ctl": 1,
+   "kw": [
+    "INFANTRY",
+    "REINFORCEMENTS"
+   ],
+   "weapons": [
+    {
+     "n": "Javelin or Boltspitter",
+     "k": "ranged",
+     "rng": "12\"",
+     "a": "2",
+     "h": "4+",
+     "w": "4+",
+     "r": "-",
+     "d": "1",
+     "ab": "Shoot in Combat"
+    },
+    {
+     "n": "Moonstone Dagger or Club",
+     "k": "melee",
+     "a": "2",
+     "h": "4+",
+     "w": "5+",
+     "r": "-",
+     "d": "1",
+     "ab": "-"
+    }
+   ],
+   "abil": [
+    {
+     "n": "Peppered with Hallucinogens",
+     "t": "Once Per Turn (Army), Any Combat Phase",
+     "text": "Declare: Pick a non-Monster enemy unit in combat with this unit to be the target. Effect: For the rest of the turn, subtract 1 from hit rolls for the target's attacks while it is in combat with this unit."
+    }
+   ]
+  }
+ ],
+ "errata": "ninguna"
+}

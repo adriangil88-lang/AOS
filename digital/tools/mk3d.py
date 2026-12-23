@@ -5,7 +5,7 @@ import sys,os,re,json,glob,struct,math,time
 import numpy as np,trimesh,fast_simplification
 from PIL import Image
 from scipy.spatial import cKDTree
-ROOT='/home/claude/work/digital';MOD=os.environ.get('MOD','/tmp/mwt/modelos');OUT=ROOT+'/ui/models'
+ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)));MOD=os.environ.get('MOD','/home/claude/aos/modelos');OUT=ROOT+'/ui/models'
 os.makedirs(OUT,exist_ok=True)
 def norm(s):
     s=s.lower();s=re.sub(r'[^a-z0-9 ]','',s);w=s.split()

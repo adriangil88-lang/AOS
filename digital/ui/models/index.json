@@ -252,5 +252,64 @@
 "Barrow Guard": "42_barrow_guard.bin",
 "Barrow Knights": "42_barrow_knights.bin",
 "Deathrattle Skeletons": "42_deathrattle_skeletons.bin"
+},
+"46": {
+"Arch-Revenant": "46_arch_revenant.bin",
+"Gossamid Archers": "46_gossamid_archers.bin",
+"Spiterider Lancers": "46_spiterider_lancers.bin",
+"Revenant Seekers": "46_revenant_seekers.bin"
+},
+"47": {
+"Freeguild Marshal": "47_freeguild_marshal.bin",
+"Pontifex Zenestra": "47_pontifex_zenestra.bin",
+"Whisperblade": "47_whisperblade.bin",
+"Arch-Knight and Retinue": "47_arch_knight_and_retinue.bin",
+"Freeguild Steelhelms": "47_freeguild_steelhelms.bin"
+},
+"48": {
+"Hjulda Drakkblud": "48_hjulda_drakkblud.bin",
+"Clanshields": "48_clanshields.bin",
+"Gholems of Gazul": "48_gholems_of_gazul.bin",
+"Oathkeeper Cannon": "48_oathkeeper_cannon.bin"
+},
+"49": {
+"Auric Runefather on Magmadroth": "49_auric_runefather_on_magmadroth.bin",
+"Auric Runesmiter": "49_auric_runesmiter.bin",
+"Vulkyn Flameseekers": "49_vulkyn_flameseekers.bin",
+"Auric Hearthguard": "49_auric_hearthguard.bin"
+},
+"50": {
+"Rock-Hurler": "50_rock_hurler.bin"
+},
+"51": {
+"Skink Starseer": "51_skink_starseer.bin",
+"Terradon Riders": "51_terradon_riders.bin",
+"Ripperdactyl Riders": "51_ripperdactyl_riders.bin",
+"Skinks": "51_skinks.bin"
+},
+"52": {
+"Tyrant": "52_tyrant.bin",
+"Gluttons": "52_gluttons.bin",
+"Ironguts": "52_ironguts.bin",
+"Maulbeast Cavalry": "52_maulbeast_cavalry.bin"
+},
+"53": {
+"Butcher": "53_butcher.bin",
+"Cleavers": "53_cleavers.bin",
+"Gorger Mawpack": "53_gorger_mawpack.bin",
+"Gutseers": "53_gutseers.bin"
+},
+"54": {
+"Slaughter Queen on Cauldron of Blood": "54_slaughter_queen_on_cauldron_of_blood.bin",
+"Hag Queen": "54_hag_queen.bin",
+"Bloodwrack Medusa": "54_bloodwrack_medusa.bin",
+"Sisters of Slaughter": "54_sisters_of_slaughter.bin",
+"Khainite Shadowstalkers": "54_khainite_shadowstalkers.bin"
+},
+"55": {
+"Thricefold Discord": "55_thricefold_discord.bin",
+"Fiends": "55_fiends.bin",
+"Daemonettes": "55_daemonettes.bin",
+"Seekers": "55_seekers.bin"
 }
 }
