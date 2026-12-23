@@ -5,6 +5,17 @@
 // Las decisiones opcionales pasan por ag.decide(g,nombre,ctx) (autoaprendizaje); sin agente que decida se usa la habilidad.
 const {Game}=require('./game.js');const P=Game.prototype;
 const tk=g=>g.round*10+g.turn;
+// g.unitAbilities: registro de habilidades de unidad POR PROPIETARIO. Antes era un diccionario por «Unidad:Habilidad»: si dos ejércitos compartían nombre de unidad y habilidad (mismo ejército
+// en espejo, o bandas hermanas como 17/18), la segunda instalación pisaba a la primera y la unidad del otro jugador ejecutaba el código con el `owner` equivocado (o una unidad rival sin manual
+// usaba la habilidad ajena). Ahora cada registro recuerda el asiento que lo instaló (g._curOwner) y el despachador sólo lo aplica a las unidades de ese asiento.
+function mkUA(g){const store=[];const find=k=>store.find(x=>x.key===k);
+ return new Proxy({},{
+  get(_,k){if(k==='__store')return store;const e=typeof k==='string'?find(k):null;return e&&e.ua;},
+  set(_,k,v){const o=g._curOwner;if(v&&typeof v==='object')v._own=o;const i=store.findIndex(x=>x.key===k&&x.own===o);if(i>=0)store[i]={key:k,ua:v,own:o};else store.push({key:k,ua:v,own:o});return true;},
+  ownKeys(){return [...new Set(store.map(x=>x.key))];},
+  getOwnPropertyDescriptor(_,k){const e=typeof k==='string'?find(k):null;return e?{value:e.ua,enumerable:true,configurable:true,writable:true}:undefined;},
+  has(_,k){return typeof k==='string'&&!!find(k);}});}
+Object.defineProperty(Game.prototype,'unitAbilities',{get(){return this._uaP||(this._uaP=mkUA(this));},set(v){/* los manuales hacen g.unitAbilities=g.unitAbilities||{}: se conserva el registro */},configurable:true});
 function withDefaults(ag){const x=Object.create(ag);if(!ag.pickUnits)x.pickUnits=(g,o,l,n)=>l.slice(0,Math.max(1,n));if(!ag.pickTarget)x.pickTarget=(g,u,l)=>l[0];return x;}
 P.abilityLog=function(){return this._ab=this._ab||{battle:{},turn:{},phase:{}};};
 // Core 24.0 / FAQ 24.0: una unidad colocada en el campo fuera de la fase de despliegue no puede usar habilidades Move en la fase de movimiento de ese mismo turno.
@@ -39,8 +50,8 @@ P.useAbilities=function(phase,tag){
    this.emit('abilityUsed',{owner:o,name:a.name,phase});this.say(`  ${'J'+(o+1)} usa ${a.name}`);
   }
   // habilidades de unidad
-  for(const key of Object.keys(this.unitAbilities||{})){
-   const ua=this.unitAbilities[key];if(ua.phase!==phase)continue;
+  for(const {key,ua,own} of this.unitAbilities.__store.slice()){
+   if(ua.phase!==phase)continue;if(own!==undefined&&own!==o)continue;
    const i=key.indexOf(':'),un=key.slice(0,i);
    if(ua.who==='enemy'){if(o===this.active)continue;}else if(ua.who!=='any'&&o!==this.active)continue; // «Enemy X Phase» = solo en el turno del rival; «Any» = ambos; «Your» = solo propio
    for(const u of this.live(o).filter(x=>x.name===un&&!this.fx(x,'noAbilities',{}).has)){
