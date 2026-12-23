@@ -1,7 +1,7 @@
 {"page":34,"faction":"Seraphon","name":"Starscale Warhost","source":"LuckyGoat Cheat Sheets 16-mar-2026 pg34",
 "traits":[{"n":"Beast of the Dark Jungles","t":"Any Combat Phase","text":"Declare: Pick your general to use this ability if they are in combat. Effect: Pick one of the following: • Gargantuan Jaws: Pick an enemy unit in combat with your general and roll a dice. If the roll exceeds that unit's Health characteristic, 1 model in that unit is slain. • Roar: Pick an enemy unit in combat with your general. Subtract D6 from that unit's control score this turn."}],
 "regiment":[
-{"n":"Predatory Fighters","t":"Once Per Phase, End of Any Turn","text":"Declare: Roll a dice for each enemy unit in combat with any friendly unit. Effect: On a 3+, inflict 1 mortal damage on the unit being rolled for."},
+{"n":"Predatory Fighters","t":"Once Per Phase, End of Any Turn","text":"Declare: Roll a dice for each enemy unit in combat with any friendly units. Effect: On a 3+, inflict 1 mortal damage on the unit being rolled for."},
 {"n":"Temple-City Guardians","t":"Passive","text":"Effect: Friendly units have WARD (6+) while they are wholly within friendly territory."}],
 "enh":[
 {"n":"Sotek's Gaze","t":"End of Any Turn","text":"Effect: Roll a dice. Add the roll to your general's control score this turn."},

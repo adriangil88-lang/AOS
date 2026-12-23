@@ -19,5 +19,5 @@
  "abil":[{"n":"Unflagging Hunters","t":"Passive","text":"Effect: Add 1 to charge rolls for this unit."}]},
 {"n":"Claws of Karanak","models":8,"reinforcement":true,"mv":6,"hp":1,"sv":"5+","ctl":1,"kw":["INFANTRY","REINFORCEMENTS"],
  "weapons":[{"n":"Weapons of the Hunt","k":"melee","a":"3","h":"4+","w":"3+","r":"-","d":"1","ab":"Crit (2 Hits)"}],
- "abil":[{"n":"Pack Hunters","t":"Passive","text":"Declare: Pick an enemy unit in combat with both this unit and a friendly Flesh Hounds unit to be the target. Effect: For the rest of the turn, this unit's combat attacks that target that enemy unit score critical hits on unmodified hit rolls of 5+."}]}
+ "abil":[{"n":"Pack Hunters","t":"Any Combat Phase","text":"Declare: Pick an enemy unit in combat with both this unit and a friendly Flesh Hounds unit to be the target. Effect: For the rest of the turn, this unit's combat attacks that target that enemy unit score critical hits on unmodified hit rolls of 5+."}]}
 ]}

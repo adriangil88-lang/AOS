@@ -26,7 +26,7 @@
   {
    "n": "Skilled Manipulator",
    "t": "Passive",
-   "text": "Effect: Your general has WARD (4+) while they are within 1\" of any friendly Clanrats unit."
+   "text": "Effect: Your general has WARD (4+) while they are within 1\" of any friendly Clanrats units."
   },
   {
    "n": "Skitterleap",
@@ -79,7 +79,7 @@
     {
      "n": "Wither",
      "t": "Your Hero Phase",
-     "text": "Declare: Pick a visible enemy unit wholly within 13\" of this unit to be the target, then make a casting roll of 2D6. Effect: On a 6+, inflict D3 mortal damage on the target."
+     "text": "Declare: Pick a visible enemy unit within 13\" of this unit to be the target, then make a casting roll of 2D6. Effect: On a 6+, inflict D3 mortal damage on the target."
     }
    ]
   },

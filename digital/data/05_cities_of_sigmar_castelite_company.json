@@ -36,7 +36,7 @@
   {
    "n": "Brazier of Holy Flame",
    "t": "End of Any Turn",
-   "text": "Declare: Pick a Freeguild Steelhelms unit within your general's combat range. Effect: You can return up to D3 slain models to that unit."
+   "text": "Declare: Pick a friendly Freeguild Steelhelms unit within your general's combat range. Effect: You can return up to D3 slain models to that unit."
   },
   {
    "n": "Glimmering",
@@ -94,7 +94,7 @@
     {
      "n": "Decisive Commander",
      "t": "Your Hero Phase",
-     "text": "Declare: Pick a friendly Freeguild Steelhelms unit wholly within 12\" of this unit to be the target and roll a dice. Effect: On a 2+, pick: • On Your Feet!: If the target unit is not in combat you can return D3 slain models to it. • Yield No Quarter!: Add 3 to the target unit's control score until the start of your next turn."
+     "text": "Declare: Pick a friendly Freeguild Steelhelms unit wholly within 12\" of this unit to be the target and roll a dice. Effect: On a 2+, pick 1: • On Your Feet!: If the target unit is not in combat, you can return D3 slain models to it. • Yield No Quarter!: Add 3 to the target unit's control score until the start of your next turn."
     }
    ]
   },

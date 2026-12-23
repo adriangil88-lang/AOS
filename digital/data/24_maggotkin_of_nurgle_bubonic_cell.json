@@ -15,7 +15,7 @@
 {"n":"Overripe Death's Heads","t":"Your Shooting Phase","text":"Declare: If your general is not in combat, pick a visible enemy unit within 7\" of them to be the target. Effect: Roll a dice. On a 4+, inflict 1 mortal damage on the target."}],
 "units":[
 {"n":"Rotbringer Sorcerer","general":true,"models":1,"mv":4,"hp":6,"sv":"5+","ctl":2,"ward":"6+","kw":["HERO","WIZARD","INFANTRY"],
- "weapons":[{"n":"Rotwood Staf","k":"melee","a":"3","h":"4+","w":"3+","r":"1","d":"D3","ab":"-"}],
+ "weapons":[{"n":"Rotwood Staff","k":"melee","a":"3","h":"4+","w":"3+","r":"1","d":"D3","ab":"-"}],
  "abil":[{"n":"Fleshy Abundance","t":"Your Hero Phase","text":"Declare: Pick a friendly unit wholly within 12\" of this unit to be the target, then make a casting roll of 2D6. Effect: On a 6+, subtract 1 from wound rolls for attacks that target that friendly unit until the start of your next turn."}]},
 {"n":"Nurglings","models":3,"count_units":2,"mv":4,"hp":4,"sv":"6+","ctl":1,"ward":"5+","kw":["BEAST"],
  "weapons":[{"n":"Tiny Razor-sharp Teeth","k":"melee","a":"5","h":"5+","w":"5+","r":"-","d":"1","ab":"Crit (Auto-wound)"}],

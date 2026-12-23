@@ -46,7 +46,7 @@
    },
    {
     "n": "Murderlust",
-    "src": "Declare: Spend 1 blood tithe points and pick up to D3 friendly units. Effect: Each of those units can move D6\" (roll for each).",
+    "src": "Declare: Spend 1 blood tithe point and pick up to D3 friendly units. Effect: Each of those units can move D6\" (roll for each).",
     "timing": {
      "raw": "Once Per Turn, Any Hero Phase",
      "once": "turn",
@@ -57,7 +57,7 @@
     },
     "kw": [],
     "declare": {
-     "raw": "Spend 1 blood tithe points and pick up to D3 friendly units."
+     "raw": "Spend 1 blood tithe point and pick up to D3 friendly units."
     },
     "ops": [
      {
@@ -611,8 +611,10 @@
      "n": "Pack Hunters",
      "src": "Declare: Pick an enemy unit in combat with both this unit and a friendly Flesh Hounds unit to be the target. Effect: For the rest of the turn, this unit's combat attacks that target that enemy unit score critical hits on unmodified hit rolls of 5+.",
      "timing": {
-      "raw": "Passive",
-      "kind": "passive"
+      "raw": "Any Combat Phase",
+      "phase": "combat",
+      "who": "any",
+      "kind": "active"
      },
      "kw": [],
      "declare": {
@@ -768,7 +770,7 @@
    },
    {
     "n": "Brazier of Holy Flame",
-    "src": "Declare: Pick a Freeguild Steelhelms unit within your general's combat range. Effect: You can return up to D3 slain models to that unit.",
+    "src": "Declare: Pick a friendly Freeguild Steelhelms unit within your general's combat range. Effect: You can return up to D3 slain models to that unit.",
     "timing": {
      "raw": "End of Any Turn",
      "who": "any",
@@ -777,7 +779,7 @@
     },
     "kw": [],
     "declare": {
-     "raw": "Pick a Freeguild Steelhelms unit within your general's combat range.",
+     "raw": "Pick a friendly Freeguild Steelhelms unit within your general's combat range.",
      "vis": false,
      "side": "friendly"
     },
@@ -810,7 +812,7 @@
    "Freeguild Cavalier-Marshal": [
     {
      "n": "Decisive Commander",
-     "src": "Declare: Pick a friendly Freeguild Steelhelms unit wholly within 12\" of this unit to be the target and roll a dice. Effect: On a 2+, pick: • On Your Feet!: If the target unit is not in combat you can return D3 slain models to it. • Yield No Quarter!: Add 3 to the target unit's control score until the start of your next turn.",
+     "src": "Declare: Pick a friendly Freeguild Steelhelms unit wholly within 12\" of this unit to be the target and roll a dice. Effect: On a 2+, pick 1: • On Your Feet!: If the target unit is not in combat, you can return D3 slain models to it. • Yield No Quarter!: Add 3 to the target unit's control score until the start of your next turn.",
      "timing": {
       "raw": "Your Hero Phase",
       "phase": "hero",
@@ -832,7 +834,7 @@
        },
        "then": [
         {
-         "todo": "pick: • On Your Feet!: If the target unit is not in combat you can return D3 slain models to it."
+         "todo": "pick 1: • On Your Feet!: If the target unit is not in combat, you can return D3 slain models to it."
         }
        ]
       },
@@ -6628,7 +6630,7 @@
    },
    {
     "n": "Infested with Wonders",
-    "src": "Effect: Each time a friendly model is slain, before it is removed from play, you can pick an enemy unit within 1\" of it and roll a dice. On a 4+, inflict 1 mortal damage to that unit.",
+    "src": "Effect: Each time a friendly model is slain, before it is removed from play, you can pick an enemy unit within 1\" of it and roll a dice. On a 4+, inflict 1 mortal damage on that unit.",
     "timing": {
      "raw": "Passive",
      "kind": "passive"
@@ -6645,12 +6647,13 @@
       },
       "then": [
        {
-        "todo": "inflict 1 mortal damage to that unit."
+        "mortal": "1",
+        "to": "target"
        }
       ]
      }
     ],
-    "status": "todo"
+    "status": "partial"
    }
   ],
   "enh": [
@@ -6681,7 +6684,7 @@
    },
    {
     "n": "Gardener of Nurgle",
-    "src": "Declare: If your general is contesting an objective not contested by any enemy models, roll a dice. Effect: On a 3+, that objective is desecrated. Friendly units contesting a desecrated objective gain WARD (4+). If your opponent controls it, it is no longer desecrated.",
+    "src": "Declare: If your general is contesting an objective not contested by any enemy models, roll a dice. Effect: On a 3+, that objective is considered by you to be desecrated. Friendly units have Ward (4+) while they are contesting a desecrated objective. If your opponent gains control of a desecrated objective, it is no longer desecrated.",
     "timing": {
      "raw": "Your Movement Phase",
      "phase": "movement",
@@ -6699,22 +6702,22 @@
       },
       "then": [
        {
-        "todo": "that objective is desecrated."
+        "todo": "that objective is considered by you to be desecrated."
        }
       ]
      },
      {
-      "todo": "Friendly units contesting a desecrated objective gain WARD (4+)."
+      "todo": "Friendly units have Ward (4+) while they are contesting a desecrated objective."
      },
      {
-      "todo": "If your opponent controls it, it is no longer desecrated."
+      "todo": "If your opponent gains control of a desecrated objective, it is no longer desecrated."
      }
     ],
     "status": "todo"
    },
    {
     "n": "Pestilent Breath",
-    "src": "Declare: Pick an enemy unit within 7\" of your general and a dice for each model in that unit. Effect: For each 5+, inflict 1 mortal damage on that unit.",
+    "src": "Declare: Pick an enemy unit within 7\" of your general and roll a dice for each model in that unit. Effect: For each 5+, inflict 1 mortal damage on that unit.",
     "timing": {
      "raw": "Your Shooting Phase",
      "phase": "shooting",
@@ -6723,7 +6726,7 @@
     },
     "kw": [],
     "declare": {
-     "raw": "Pick an enemy unit within 7\" of your general and a dice for each model in that unit.",
+     "raw": "Pick an enemy unit within 7\" of your general and roll a dice for each model in that unit.",
      "vis": false,
      "side": "enemy",
      "within": 7,
@@ -8264,7 +8267,7 @@
   "regiment": [
    {
     "n": "Pulverising Girth",
-    "src": "Declare: Pick any number of friendly units that charged this phase. Effect: For each of those units, pick an enemy unit in combat with it and roll a dice. On 4+, inflict 1 mortal damage on that enemy unit.",
+    "src": "Declare: Pick any number of friendly units that charged this phase. Effect: For each of those units, pick an enemy unit in combat with it and roll a dice. On a 4+, inflict 1 mortal damage on that enemy unit.",
     "timing": {
      "raw": "Once Per Phase, Any Charge Phase",
      "once": "phase",
@@ -8284,10 +8287,18 @@
       "todo": "For each of those units, pick an enemy unit in combat with it and roll a dice."
      },
      {
-      "todo": "On 4+, inflict 1 mortal damage on that enemy unit."
+      "ifroll": {
+       "ge": 4
+      },
+      "then": [
+       {
+        "mortal": "1",
+        "to": "target"
+       }
+      ]
      }
     ],
-    "status": "todo"
+    "status": "partial"
    },
    {
     "n": "Bred for Toughness",
@@ -8826,7 +8837,7 @@
   ],
   "regiment": [
    {
-    "n": "Noisy Racke",
+    "n": "Noisy Racket",
     "src": "Effect: Subtract 1 from wound rolls for attacks made by enemy units in the first battle round.",
     "timing": {
      "raw": "Passive",
@@ -10228,7 +10239,7 @@
   "regiment": [
    {
     "n": "Predatory Fighters",
-    "src": "Declare: Roll a dice for each enemy unit in combat with any friendly unit. Effect: On a 3+, inflict 1 mortal damage on the unit being rolled for.",
+    "src": "Declare: Roll a dice for each enemy unit in combat with any friendly units. Effect: On a 3+, inflict 1 mortal damage on the unit being rolled for.",
     "timing": {
      "raw": "Once Per Phase, End of Any Turn",
      "once": "phase",
@@ -10239,7 +10250,7 @@
     },
     "kw": [],
     "declare": {
-     "raw": "Roll a dice for each enemy unit in combat with any friendly unit.",
+     "raw": "Roll a dice for each enemy unit in combat with any friendly units.",
      "inCombat": true
     },
     "ops": [
@@ -11025,16 +11036,16 @@
   "enh": [
    {
     "n": "Lead the Seething Horde",
-    "src": "Effect: Instead of the 'Call for Reinforcements' set-up instructions, the replacement unit can be set up wholly within 13\" of this unit and not in combat.",
+    "src": "Effect: Instead of using the set-up instructions in the 'Call for Reinforcements' ability, the replacement unit can be set up wholly within 13\" of this unit and not in combat.",
     "timing": {
-     "raw": "Reaction: You declared 'Call for Reinforcements' ability",
+     "raw": "Reaction: You declared the 'Call for Reinforcements' ability",
      "kind": "reaction"
     },
     "kw": [],
     "declare": null,
     "ops": [
      {
-      "todo": "Instead of the 'Call for Reinforcements' set-up instructions, the replacement unit can be set up wholly within 13\" of this unit and not in combat."
+      "todo": "Instead of using the set-up instructions in the 'Call for Reinforcements' ability, the replacement unit can be set up wholly within 13\" of this unit and not in combat."
      }
     ],
     "status": "todo"
@@ -11153,7 +11164,7 @@
     },
     {
      "n": "Wither",
-     "src": "Declare: Pick a visible enemy unit wholly within 13\" of this unit to be the target, then make a casting roll of 2D6. Effect: On a 6+, inflict D3 mortal damage on the target.",
+     "src": "Declare: Pick a visible enemy unit within 13\" of this unit to be the target, then make a casting roll of 2D6. Effect: On a 6+, inflict D3 mortal damage on the target.",
      "timing": {
       "raw": "Your Hero Phase",
       "phase": "hero",
@@ -11162,11 +11173,11 @@
      },
      "kw": [],
      "declare": {
-      "raw": "Pick a visible enemy unit wholly within 13\" of this unit to be the target, then make a casting roll of 2D6.",
+      "raw": "Pick a visible enemy unit within 13\" of this unit to be the target, then make a casting roll of 2D6.",
       "vis": true,
       "side": "enemy",
       "within": 13,
-      "wholly": true
+      "wholly": false
      },
      "ops": [
       {
@@ -11341,7 +11352,7 @@
   "enh": [
    {
     "n": "Skilled Manipulator",
-    "src": "Effect: Your general has WARD (4+) while they are within 1\" of any friendly Clanrats unit.",
+    "src": "Effect: Your general has WARD (4+) while they are within 1\" of any friendly Clanrats units.",
     "timing": {
      "raw": "Passive",
      "kind": "passive"
@@ -11503,7 +11514,7 @@
     },
     {
      "n": "Wither",
-     "src": "Declare: Pick a visible enemy unit wholly within 13\" of this unit to be the target, then make a casting roll of 2D6. Effect: On a 6+, inflict D3 mortal damage on the target.",
+     "src": "Declare: Pick a visible enemy unit within 13\" of this unit to be the target, then make a casting roll of 2D6. Effect: On a 6+, inflict D3 mortal damage on the target.",
      "timing": {
       "raw": "Your Hero Phase",
       "phase": "hero",
@@ -11512,11 +11523,11 @@
      },
      "kw": [],
      "declare": {
-      "raw": "Pick a visible enemy unit wholly within 13\" of this unit to be the target, then make a casting roll of 2D6.",
+      "raw": "Pick a visible enemy unit within 13\" of this unit to be the target, then make a casting roll of 2D6.",
       "vis": true,
       "side": "enemy",
       "within": 13,
-      "wholly": true
+      "wholly": false
      },
      "ops": [
       {
@@ -11944,7 +11955,7 @@
   "traits": [
    {
     "n": "Oaths of Darkness",
-    "src": "Effect: You can reveal 1 battle tactic card in your hand. If you do so, that battle tactic card becomes your oath for the rest of the turn. While this battle tactic card is your oath, you can still use the command on it, or attempt to score the battle tactic on it, as normal. If you score the battle tactic on your oath this turn, your oath is fulfilled. Instead of discarding the card, it is placed to one side but you can still use the command on it. Once you do so, the card is discarded as normal. Fulfilled oaths placed to one side in this way do not count towards the 3 battle tactic cards you can have in your hand. If you use the command on your oath before it is scored, it is discarded as normal. At the end of the turn, if the oath is still in your hand and that oath has not been fulfilled, it ceases to be your oath.",
+    "src": "Effect: You can reveal 1 battle tactic card in your hand to your opponent. If you do so, that battle tactic card becomes your oath for the rest of the turn. While this battle tactic card is your oath, you can still use the command on it, or attempt to score the battle tactic on it, as normal. If you score the battle tactic on your oath this turn, your oath is fulfilled. Instead of discarding the card, it is placed to one side but you can still use the command on it. Once you do so, the card is discarded as normal. Fulfilled oaths placed to one side in this way do not count towards the 3 battle tactic cards you can have in your hand. If you use the command on your oath before it is scored, it is discarded as normal. At the end of the turn, if the oath is still in your hand and that oath has not been fulfilled, it ceases to be your oath.",
     "timing": {
      "raw": "Once Per Turn (Army), Your Hero Phase",
      "once": "turn",
@@ -11957,7 +11968,7 @@
     "declare": null,
     "ops": [
      {
-      "todo": "You can reveal 1 battle tactic card in your hand."
+      "todo": "You can reveal 1 battle tactic card in your hand to your opponent."
      },
      {
       "todo": "If you do so, that battle tactic card becomes your oath for the rest of the turn."
@@ -12857,7 +12868,7 @@
    },
    {
     "n": "Deathmarch",
-    "src": "Declare: Pick a friendly non-HERO unit that is not in combat. Effect: For the rest of the turn, add 1\" to the target's Move characteristic and add 3 to its control score.",
+    "src": "Declare: Pick a friendly non-HERO unit that is not in combat to be the target. Effect: For the rest of the turn, add 1\" to the target's Move characteristic and add 3 to its control score.",
     "timing": {
      "raw": "Once Per Turn (Army), Your Hero Phase",
      "once": "turn",
@@ -12868,7 +12879,7 @@
     },
     "kw": [],
     "declare": {
-     "raw": "Pick a friendly non-HERO unit that is not in combat.",
+     "raw": "Pick a friendly non-HERO unit that is not in combat to be the target.",
      "vis": false,
      "side": "friendly",
      "inCombat": false,

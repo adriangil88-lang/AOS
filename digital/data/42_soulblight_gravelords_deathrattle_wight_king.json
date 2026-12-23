@@ -4,7 +4,7 @@
 {"n":"The Unquiet Dead","t":"Setup","text":"One of your Deathrattle Skeletons units is not set up during the deployment phase. Instead, from the third battle round onwards, it can use the following ability: THE RISING DEAD (Once Per Battle (Army), Your Movement Phase) - Effect: Set up this unit anywhere on the battlefield wholly within 3\" of a battlefield edge and more than 6\" from all enemy units."}],
 "regiment":[
 {"n":"Overwhelming Hordes","t":"Passive","text":"Effect: Add 1 to wound rolls for combat attacks made by friendly non-HERO units that target a unit that has fewer models than the attacking unit."},
-{"n":"Deathmarch","t":"Once Per Turn (Army), Your Hero Phase","text":"Declare: Pick a friendly non-HERO unit that is not in combat. Effect: For the rest of the turn, add 1\" to the target's Move characteristic and add 3 to its control score."}],
+{"n":"Deathmarch","t":"Once Per Turn (Army), Your Hero Phase","text":"Declare: Pick a friendly non-HERO unit that is not in combat to be the target. Effect: For the rest of the turn, add 1\" to the target's Move characteristic and add 3 to its control score."}],
 "enh":[
 {"n":"Shyishan Blade","t":"Passive","text":"Effect: The Rend characteristic of your general's Baleful Tomb Blade is 2."},
 {"n":"Stolen Animus","t":"Passive","text":"Effect: Each time your general scores a critical hit, Heal (2) your general after the ATTACK ability has been resolved."},

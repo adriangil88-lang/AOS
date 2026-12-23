@@ -1,7 +1,7 @@
 {"page":30,"faction":"Orruk Warclans","name":"Swampskulka Gang","source":"LuckyGoat Cheat Sheets 16-mar-2026 pg30",
 "traits":[{"n":"Kruleboyz Waaagh!","t":"Once Per Battle, Any Combat Phase","text":"Declare: Pick your general to use this ability, then pick another friendly unit wholly within 12\" of them to be the target. Effect: Your general and the target have STRIKE-FIRST this phase."}],
 "regiment":[
-{"n":"Noisy Racke","t":"Passive","text":"Effect: Subtract 1 from wound rolls for attacks made by enemy units in the first battle round."},
+{"n":"Noisy Racket","t":"Passive","text":"Effect: Subtract 1 from wound rolls for attacks made by enemy units in the first battle round."},
 {"n":"Covered in Mud","t":"Once Per Turn (Army), Start of First Battle Round","text":"Declare: Pick a friendly unit to use this ability. Effect: In this battle, that unit is not visible to enemy models that are more than 12\" away from it."}],
 "enh":[
 {"n":"Egomaniak","t":"Passive","text":"Effect: If any other friendly units are within your general's combat range, before you allocate a damage point to your general, roll a dice. On a 4+, you must allocate that damage point to one of those units instead."},
@@ -22,6 +22,6 @@
  "weapons":[{"n":"Wicked Hacka","k":"melee","a":"2","h":"4+","w":"3+","r":"-","d":"1","ab":"Crit (Mortal)"}],
  "abil":[{"n":"Scare Taktikz","t":"Any Combat Phase","text":"Effect: Roll a dice. On a 3+, subtract 1 from hit rolls for attacks that target this unit this phase. This ability has no effect on attacks made by HEROES."}]},
 {"n":"Man-skewer Boltboyz","models":3,"mv":5,"hp":2,"sv":"5+","ctl":1,"kw":["INFANTRY"],
- "weapons":[{"n":"Man-skewer Crossbow","k":"ranged","rng":"18\"","a":"2","h":"4+","w":"3+","r":"1","d":"2","ab":"Crit (Auto-wound)"},{"n":"Jaggety Blade","k":"melee","a":"1","h":"4+","w":"3+","r":"-","d":"1","ab":"Crit (Mortal)"}],
+ "weapons":[{"n":"Man-skewer Crossbow","k":"ranged","rng":"18\"","a":"2","h":"4+","w":"3+","r":"1","d":"2","ab":"Crit (Auto-wound)"},{"n":"Jaggedy Blade","k":"melee","a":"1","h":"4+","w":"3+","r":"-","d":"1","ab":"Crit (Mortal)"}],
  "abil":[{"n":"Pick 'Em Off","t":"Passive","text":"Effect: Add 1 to hit rolls for this unit's shooting attacks if it has not used a MOVE ability this turn."}]}
 ]}

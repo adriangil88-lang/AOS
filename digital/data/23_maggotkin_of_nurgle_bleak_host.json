@@ -32,7 +32,7 @@
   {
    "n": "Infested with Wonders",
    "t": "Passive",
-   "text": "Effect: Each time a friendly model is slain, before it is removed from play, you can pick an enemy unit within 1\" of it and roll a dice. On a 4+, inflict 1 mortal damage to that unit."
+   "text": "Effect: Each time a friendly model is slain, before it is removed from play, you can pick an enemy unit within 1\" of it and roll a dice. On a 4+, inflict 1 mortal damage on that unit."
   }
  ],
  "enh": [
@@ -44,12 +44,12 @@
   {
    "n": "Gardener of Nurgle",
    "t": "Your Movement Phase",
-   "text": "Declare: If your general is contesting an objective not contested by any enemy models, roll a dice. Effect: On a 3+, that objective is desecrated. Friendly units contesting a desecrated objective gain WARD (4+). If your opponent controls it, it is no longer desecrated."
+   "text": "Declare: If your general is contesting an objective not contested by any enemy models, roll a dice. Effect: On a 3+, that objective is considered by you to be desecrated. Friendly units have Ward (4+) while they are contesting a desecrated objective. If your opponent gains control of a desecrated objective, it is no longer desecrated."
   },
   {
    "n": "Pestilent Breath",
    "t": "Your Shooting Phase",
-   "text": "Declare: Pick an enemy unit within 7\" of your general and a dice for each model in that unit. Effect: For each 5+, inflict 1 mortal damage on that unit."
+   "text": "Declare: Pick an enemy unit within 7\" of your general and roll a dice for each model in that unit. Effect: For each 5+, inflict 1 mortal damage on that unit."
   },
   {
    "n": "Gift of Febrile Frenzy",

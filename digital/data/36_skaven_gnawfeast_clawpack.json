@@ -6,7 +6,7 @@
 {"n":"Warpstone-laced Bullets","t":"Once Per Battle, Your Shooting Phase","text":"Declare: Pick a ranged weapon a friendly unit is armed with. Effect: That weapon has Crit (Mortal) this phase."},
 {"n":"Too Quick to Hit-hit","t":"Passive","text":"Effect: No mortal damage is inflicted on friendly units when they use RETREAT abilities."}],
 "enh":[
-{"n":"Lead the Seething Horde","t":"Reaction: You declared 'Call for Reinforcements' ability","text":"Effect: Instead of the 'Call for Reinforcements' set-up instructions, the replacement unit can be set up wholly within 13\" of this unit and not in combat."},
+{"n":"Lead the Seething Horde","t":"Reaction: You declared the 'Call for Reinforcements' ability","text":"Effect: Instead of using the set-up instructions in the 'Call for Reinforcements' ability, the replacement unit can be set up wholly within 13\" of this unit and not in combat."},
 {"n":"Skryre Connections","t":"Passive","text":"Effect: Your general's Ratling Pistol has an Attacks characteristic of 2D6 instead of D6."},
 {"n":"Warpstone Charm","t":"Passive","text":"Effect: Subtract 1 from save rolls for enemy units in combat with your general."},
 {"n":"Cloak of Stitched Victories","t":"Passive","text":"Effect: Your general has WARD (5+)."}],
@@ -18,7 +18,7 @@
  "weapons":[{"n":"Warpstone Staff","k":"melee","a":"3","h":"4+","w":"4+","r":"1","d":"D3","ab":"-"}],
  "abil":[
  {"n":"Will of the Horned Rat","t":"Your Hero Phase","text":"Declare: Pick a friendly unit wholly within 13\" of this unit to be the target, then roll a dice. Effect: On a 3+, add the roll to the target's control score until the start of your next turn."},
- {"n":"Wither","t":"Your Hero Phase","text":"Declare: Pick a visible enemy unit wholly within 13\" of this unit to be the target, then make a casting roll of 2D6. Effect: On a 6+, inflict D3 mortal damage on the target."}]},
+ {"n":"Wither","t":"Your Hero Phase","text":"Declare: Pick a visible enemy unit within 13\" of this unit to be the target, then make a casting roll of 2D6. Effect: On a 6+, inflict D3 mortal damage on the target."}]},
 {"n":"Warlock Engineer","models":1,"mv":6,"hp":5,"sv":"5+","ctl":2,"kw":["HERO","INFANTRY"],
  "weapons":[{"n":"Warplock Musket","k":"ranged","rng":"24\"","a":"2","h":"3+","w":"3+","r":"2","d":"D3","ab":"Crit (Auto-wound)"},{"n":"Warpforged Dagger","k":"melee","a":"3","h":"4+","w":"4+","r":"-","d":"2","ab":"-"}],
  "abil":[{"n":"More-more Warp Energy!","t":"Reaction: You declared a SHOOT ability for this unit and it has not used a MOVE ability this turn","text":"Effect: Roll a dice. On a 2+, set the Damage characteristic of its Warplock Musket to 3 this phase. On a 1, inflict D3 mortal damage on this unit."}]},

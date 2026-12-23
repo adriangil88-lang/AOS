@@ -10,8 +10,8 @@ module.exports=function install(g,owner){ if(!g._replay)(g._installs=g._installs
  // Kruleboyz Waaagh! — Once Per Battle, Any Combat Phase, Declare: "Pick your general to use this ability, then pick another friendly unit wholly within 12" of them to be the target." Effect: "Your general and the target have STRIKE-FIRST this phase."
  A[owner].push({name:'Kruleboyz Waaagh!',phase:'combat',who:'any',trait:true,oncePerBattle:true,can:()=>!!gen()&&kw().length>0,run(ag){const l=kw();const t=ag.pickUnits?ag.pickUnits(g,owner,l,1,'Kruleboyz Waaagh!')[0]:l[0];for(const u of [gen(),t])g.addFx(u,{k:'sfirst',flag:true,until:'phase'});}});
  function kw(){const x=gen();return x?g.live(owner).filter(u=>u!==x&&wh(u,x,12)):[];}
- // Noisy Racke — Passive: "Subtract 1 from wound rolls for attacks made by enemy units in the first battle round."
- if(pick()==='Noisy Racke'){const nr=(e)=>g.addFx(e,{k:'wound',v:-1,until:'battle',cond:()=>g.round===1});for(const e of foes())nr(e);g.on('reinforced',(gg,{unit})=>{if(unit.owner!==owner)nr(unit);});}
+ // Noisy Racket — Passive: "Subtract 1 from wound rolls for attacks made by enemy units in the first battle round."
+ if(pick()==='Noisy Racket'){const nr=(e)=>g.addFx(e,{k:'wound',v:-1,until:'battle',cond:()=>g.round===1});for(const e of foes())nr(e);g.on('reinforced',(gg,{unit})=>{if(unit.owner!==owner)nr(unit);});}
  // Covered in Mud — Start of the First Battle Round, Declare: "Pick a friendly unit to use this ability." Effect: "In this battle, that unit is not visible to enemy models that are more than 12" away from it."
  if(pick()==='Covered in Mud')g.on('startRound',()=>{if(g.round!==1)return;const l=g.live(owner);if(!l.length)return;const ag=g.agents[owner];const u=ag.pickUnits?ag.pickUnits(g,owner,l,1,'Covered in Mud')[0]:l[0];g.addFx(u,{k:'cloak',flag:true,until:'battle'});});
  // Egomaniak — Passive: "If any other friendly units are within your general's combat range, before you allocate a damage point to your general, roll a dice. On a 4+, you must allocate that damage point to one of those units instead."

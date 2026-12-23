@@ -1,7 +1,7 @@
 {"page":28,"faction":"Ogor Mawtribes","name":"Tyrant's Bellow","source":"LuckyGoat Cheat Sheets 16-mar-2026 pg28 (errata abril 2026 pendiente: Ogor Mawtribes)",
 "traits":[{"n":"On the Mawpath","t":"Setup / Your Movement Phase","kw":["CORE"],"text":"Your Ironblaster, Mournfang Pack and 1 unit of Ogor Gluttons are not set up during the deployment phase. Instead, from the third battle round onwards, they can use the following ability: BELLOWING ARRIVAL - Your Movement Phase. Effect: Set up this unit anywhere on the battlefield, within 1\" of a battlefield edge and more than 6\" from all enemy units."}],
 "regiment":[
-{"n":"Pulverising Girth","t":"Once Per Phase, Any Charge Phase","text":"Declare: Pick any number of friendly units that charged this phase. Effect: For each of those units, pick an enemy unit in combat with it and roll a dice. On 4+, inflict 1 mortal damage on that enemy unit."},
+{"n":"Pulverising Girth","t":"Once Per Phase, Any Charge Phase","text":"Declare: Pick any number of friendly units that charged this phase. Effect: For each of those units, pick an enemy unit in combat with it and roll a dice. On a 4+, inflict 1 mortal damage on that enemy unit."},
 {"n":"Bred for Toughness","t":"Passive","text":"Effect: Add 1 to the Health characteristic of your Ironblaster and your Mournfang Pack unit."}],
 "enh":[
 {"n":"Longstrider","t":"Passive","text":"Effect: Your general has a Move characteristic of 8\" instead of 6\"."},
