@@ -271,3 +271,6 @@ Resultado: sin errores de datos en 46–55 (también 49 y 53, que el oráculo 17
 1. Manual 07 (Blood Rites): `grant(round)` se llamaba en la ronda 5 de las partidas GH (5 rondas) y reventaba (`RITE[5]` no existe); el texto sólo define las rondas 1–4. Ahora la ronda 5 no concede nada. Antes toda partida GH con el ejército 07 se caía en la ronda 5.
 2. Manual 16 (Grinding Advance): ponía además un efecto «noCharge» de un turno redundante con el de batalla (ronda 1); retirado (el efecto de batalla ya cubre la primera ronda entera).
 8 autopruebas de mutación (en procesos hijo: motor y manuales) detectadas. Límites y dudas dentro del propio oráculo.
+
+## Oráculo 25 — temporización y límites en partidas reales, ejércitos 1–55
+`node audit/gh_oracle25.js [--selftest]`. Extiende el oráculo 23 a los 55 ejércitos: 220 partidas (cada regimiento y cada mejora al menos una vez), 3204 usos de habilidades comparados con el campo `t` del PDF (fase, quién, Once Per Battle/Turn/Phase, Army), incluidas las habilidades embebidas en el texto de una regla (p. ej. CACKLING ARRIVAL, LET'S GET STUCK IN). 371 habilidades temporizadas, 307 ejercidas. Sin violaciones; sin fallos reales de motor en 1–45. Autoprueba: 10 mutantes detectados. Límites (reservas «Setup», habilidades sin ejercer, mutante equivalente) dentro del propio oráculo.
