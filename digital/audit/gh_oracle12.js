@@ -7,6 +7,7 @@ const path=require('path'),fs=require('fs');process.chdir(path.join(__dirname,'.
 const {run,files}=require('../engine/sim_test.js');const {Game}=require('../engine/game.js');const P=Game.prototype;
 const comp=require('../compiled/abilities.json');
 const LIMITS=[
+ 'Puntos de mando (CP) y comandos universales: NO se modelan a propósito. Core p.28 (Advanced Rules): sin la sección Commands se ignora toda habilidad con símbolo de CP; Spearhead (p.58): «No necesitas las Advanced Rules». Los únicos comandos de Spearhead/GH son los de las cartas de battle tactic (sin coste en CP; commands.js). El repo no contiene texto del General\'s Handbook que añada CP; si el usuario lo aporta, se implementa.',
  'La fuente de la temporización es compiled/abilities.json (texto de las warscrolls extraído de los PDFs/mod): el oráculo comprueba que el motor coincide con ese texto, no relee los PDFs originales.',
  'Solo se comparan habilidades ACTIVAS con temporización explícita; las pasivas y los efectos de «Start/End of Battle Round» se registran por eventos (no por abilities[]) y no se comparan por bandera.',
  '«Once Per Battle Round» y «Once Per Turn» de habilidades por eventos (g.on) no se verifican por bandera: se prueban al ejecutarlas en el oráculo 11 (ONE-abil).',
