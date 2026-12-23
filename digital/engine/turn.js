@@ -1,5 +1,5 @@
 'use strict';const OD=require('./geom.js').objDist;
-const {Game,makeUnit}=require('./game.js');require('./events.js');require('./abilities.js');require('./dispatch.js');require('./cards.js');require('./commands.js');require('./twists.js');require('./relics.js');require('./prebattle.js');require('./gh.js');require('./reinforce.js');require('./split.js');require('./terrain.js');require('./paths.js');const G=require('./geom.js');
+const {Game,makeUnit}=require('./game.js');require('./events.js');require('./abilities.js');require('./dispatch.js');require('./cards.js');require('./commands.js');require('./cp.js');require('./twists.js');require('./relics.js');require('./prebattle.js');require('./gh.js');require('./reinforce.js');require('./split.js');require('./terrain.js');require('./paths.js');const G=require('./geom.js');
 const OBJ_R=2; // Spearhead 6.0/6.1: el objetivo es todo el círculo impreso (radio 2"); un modelo sobre él (total o parcialmente) lo disputa
 const P=Game.prototype;
 const tk=(g)=>g.round*10+g.turn;
@@ -64,7 +64,7 @@ P.doMove=function(u,kind,dest){
  if((kind==='normal'||kind==='run')&&inC)return false;if(kind==='retreat'&&!inC)return false;
  const bm={unit:u,kind};this.emit('beforeMove',bm);if(bm.cancel)return false;
  let max=this.maxMove(u);
- if(kind==='run'){let r0=this.roll(u.owner,'run');let repR=this._rep;if(!repR&&r0<4&&this.rerollHook('run',u,r0)){r0=this.roll(u.owner,'run');repR=this._rep;}const r=Math.max(1,r0+(repR?0:this.fx(u,'run',{}).sum));max+=r;u.ranTurn=tk(this);if(!this.fx(u,'runThenShoot',{}).has)u.noShootT=tk(this);if(!this.fx(u,'runThenCharge',{}).has){if(u.noChargeT!==tk(this))u.noChargeBy='run';u.noChargeT=tk(this);}}
+ if(kind==='run'){let r;if(u._atd){u._atd=false;r=6;}else{let r0=this.roll(u.owner,'run');let repR=this._rep;if(!repR&&r0<4&&this.rerollHook('run',u,r0)){r0=this.roll(u.owner,'run');repR=this._rep;}r=Math.max(1,r0+(repR?0:this.fx(u,'run',{}).sum));}max+=r;u.ranTurn=tk(this);if(!this.fx(u,'runThenShoot',{}).has)u.noShootT=tk(this);if(!this.fx(u,'runThenCharge',{}).has){if(u.noChargeT!==tk(this))u.noChargeBy='run';u.noChargeT=tk(this);}}
  if(kind==='retreat'){const nd=this.retreatDest(u,dest,max);if(!nd)return false;dest=nd;} // Retreat (Core 14.0): no puede terminar en combat range enemigo; si no hay destino legal, la habilidad no puede usarse (ni sufre mortales)
  if(kind==='retreat'){if(!this.fx(u,'noRetreatMortal',{}).has)this.mortal(u,Math.max(0,this.rng.d3()+this.fx(u,'retreatMortalMod',{}).sum),u);if(!this.fx(u,'retreatThenCharge',{}).has)u.noChargeT=tk(this);if(!this.fx(u,'retreatThenShoot',{}).has)u.noShootT=tk(this);}
  if(u.destroyed)return false;

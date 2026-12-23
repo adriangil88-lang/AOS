@@ -5,7 +5,7 @@ function opts(k){const a=A[+$('a'+k).value];fill('r'+k,a.regiments);fill('e'+k,a
 $('a1').onchange=()=>opts(1);$('a2').onchange=()=>opts(2);opts(1);opts(2);
 let ci=0;setInterval(()=>{const im=document.querySelectorAll('#cover img');if(!im.length)return;im[ci].classList.remove('on');ci=(ci+1)%im.length;im[ci].classList.add('on');},3500);
 let R=null,fi=0,playing=true,timer=null,L=null,cur=null,H=null;
-const gameOpts=()=>{const a=A[+$('a1').value],b=A[+$('a2').value];return{nnA:a.nn,nnB:b.nn,seed:+$('seed').value||1,levelA:$('l1').value,levelB:$('l2').value,pack:$('pack').value,gh:$('gh')?$('gh').value:''};};
+const gameOpts=()=>{const a=A[+$('a1').value],b=A[+$('a2').value];return{nnA:a.nn,nnB:b.nn,seed:+$('seed').value||1,levelA:$('l1').value,levelB:$('l2').value,pack:$('pack').value,gh:$('gh')?$('gh').value:'',cp:!!($('cpOpt')&&$('cpOpt').checked)};};
 function showGame(){View3D.coverVisible(false);$('menu').style.display='none';$('game').style.display='flex';ensure3();}
 $('start').onclick=()=>{const m=$('mode').value;const o=gameOpts();NN=[o.nnA,o.nnB];
  if(m==='spec'){R=AOS.play(o);showGame();$('sl').style.display='';$('pp').style.display='';$('sl').max=R.frames.length-1;fi=0;playing=true;$('pp').textContent='⏸';H=null;drawFrame(R.frames[0]);tick();return;}

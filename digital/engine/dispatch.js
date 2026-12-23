@@ -16,7 +16,7 @@ P.trackSetup=function(fn){
  for(const u of this.units){const now=pos(u);if(!now)continue;const was=snap.has(u)?snap.get(u):null;if(was===null||Math.hypot(now.x-was.x,now.y-was.y)>1e-4&&u._mvT!==t)u.placedTurn=this.round*10+this.turn;}
  return r;};
 P.useAbilities=function(phase,tag){
- const L=this.abilityLog(),order=[this.active,1-this.active];if(this.useCommands&&tag!=='post')this.useCommands({phase},{});
+ const L=this.abilityLog(),order=[this.active,1-this.active];if(this.useCommands&&tag!=='post')this.useCommands({phase},{});if(this.cpUse&&tag!=='post')this.cpUse({phase},{});
  const phKey=this.round+'.'+this.turn+'.'+phase; // el límite por defecto es una vez por fase (antes y después de las cargas es la misma fase)
  for(const o of order){
   const ag=withDefaults(this.agents[o]);if(!this.abilities||!this.abilities[o])continue;

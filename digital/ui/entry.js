@@ -17,7 +17,7 @@ function play(o){
   frames.push(snap(g,'Despliegue'));const uA=g.useAbilities;g.useAbilities=function(ph,tag){frames.push(snap(g,ph));return uA.apply(this,arguments);};
   g.on('endTurn',()=>frames.push(snap(g,'Fin de turno')));
   return orig.call(this);};
- try{const r=S.run(o.seed||1,fa,fb,false,{agents:[AI.makeAgent(brains[0],null,0),AI.makeAgent(brains[1],null,1)],deploy:true,pack:o.pack,onGame:g=>{o._g=g;if(o.gh){g.cfg.gh=+o.gh;g.cfg.W=60;g.cfg.H=44;}}});
+ try{const r=S.run(o.seed||1,fa,fb,false,{agents:[AI.makeAgent(brains[0],null,0),AI.makeAgent(brains[1],null,1)],deploy:true,pack:o.pack,onGame:g=>{o._g=g;if(o.gh){g.cfg.gh=+o.gh;g.cfg.W=60;g.cfg.H=44;}if(o.cp){g.cfg.cp=true;g.initCP();}}});
   const g=o._g;return{frames,log:g.log.slice(),vp:r.vp,winner:r.w,A:r.A,B:r.B};}
  finally{T.Game.prototype.runBattle=orig;}}
 const H=require('../engine/human.js');
@@ -32,7 +32,7 @@ function playHuman(o,answers){
   g._curOwner=0;require('../engine/manual/'+o.nnA+'.js')(g,0);g._curOwner=1;require('../engine/manual/'+o.nnB+'.js')(g,1);g._curOwner=undefined;
   g.on('endTurn',()=>frames.push(snap(g,'Fin de turno')));return orig.call(this);};
  const ais=[AI.makeAgent(brains[0],null,0),AI.makeAgent(brains[1],null,1)];const ag=[ais[0],ais[1]];ag[seat]=H.makeHuman(session,seat,ais[seat]);
- try{const r=S.run(o.seed||1,fa,fb,false,{agents:ag,deploy:true,pack:o.pack,onGame:g=>{G0=g;if(o.gh){g.cfg.gh=+o.gh;g.cfg.W=60;g.cfg.H=44;}g.humanSeats=[seat];}});
+ try{const r=S.run(o.seed||1,fa,fb,false,{agents:ag,deploy:true,pack:o.pack,onGame:g=>{G0=g;if(o.gh){g.cfg.gh=+o.gh;g.cfg.W=60;g.cfg.H=44;}if(o.cp){g.cfg.cp=true;g.initCP();}g.humanSeats=[seat];}});
   return{done:true,frames,log:G0.log.slice(),vp:r.vp,winner:r.w,A:r.A,B:r.B,slots:session.n};}
  catch(e){if(e instanceof H.NeedDecision)return{need:e.d,snap:snap(G0,'Decisión'),log:G0.log.slice(),frames,slots:session.n};throw e;}
  finally{T.Game.prototype.runBattle=orig;}}
