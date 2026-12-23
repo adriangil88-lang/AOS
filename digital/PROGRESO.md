@@ -264,3 +264,10 @@ Resultado: sin errores de datos en 46–55 (también 49 y 53, que el oráculo 17
 88 partidas (todas las combinaciones regimiento×mejora de los 10 ejércitos) y ~1.090 usos reales de habilidades comparados con el campo «t» del PDF: fase, quién (Your/Enemy/Any), Once Per Battle/Turn y (Army). Determinismo (misma semilla ⇒ mismo resultado y mismos usos) en 4 ejércitos.
 **Fallo real encontrado y corregido (motor, `dispatch.js`):** el despachador NO aplicaba «Once Per Turn» / «Once Per Turn (Army)» a las habilidades de UNIDAD (sólo a las de ejército), así que p. ej. Peppered with Hallucinogens (51) se usaba 2 veces en el mismo turno. Afecta también a Can't Stop (06), Great Snarlin' Howl (14), Ruinous Bombardment (16), Oathkeeper Apprentice Runestriker (48) y Dance of Death (54). Corregido en el despachador (por unidad / por ejército y turno).
 10 autopruebas de mutación detectadas (1 mutante equivalente declarado). Habilidades sin ejercer en partidas y límites dentro del propio oráculo.
+
+## Oráculo 24 — invariantes de estado y ciclo de vida de los efectos (55 ejércitos, ambos jugadores con manual) · 23-dic-2026
+59 partidas GH de 5 rondas, 5.300 fronteras de fase, ~105.000 efectos y ~586.000 comprobaciones: caducidad de efectos (phase/turn/nextturn/round, sin «until» inválido), modelos ≤ tamaño inicial, daño < heridas, destruida ⇒ sin modelos, coordenadas finitas y dentro del tablero, sin solapes, coherencia al empezar el movimiento, PV enteros y no decrecientes, ganador = PV, ≤5 rondas, determinismo.
+**Fallos reales encontrados y corregidos:**
+1. Manual 07 (Blood Rites): `grant(round)` se llamaba en la ronda 5 de las partidas GH (5 rondas) y reventaba (`RITE[5]` no existe); el texto sólo define las rondas 1–4. Ahora la ronda 5 no concede nada. Antes toda partida GH con el ejército 07 se caía en la ronda 5.
+2. Manual 16 (Grinding Advance): ponía además un efecto «noCharge» de un turno redundante con el de batalla (ronda 1); retirado (el efecto de batalla ya cubre la primera ronda entera).
+8 autopruebas de mutación (en procesos hijo: motor y manuales) detectadas. Límites y dudas dentro del propio oráculo.
