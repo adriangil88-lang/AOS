@@ -11,7 +11,7 @@
 "units":[
 {"n":"Snarlboss","general":true,"models":1,"mv":12,"hp":5,"sv":"5+","ctl":2,"kw":["HERO","CAVALRY"],
  "weapons":[{"n":"Boss Loppa","k":"melee","a":"5","h":"4+","w":"4+","r":"1","d":"2","ab":"-"},{"n":"Snarlfang's Slavering Jaws","k":"melee","a":"2","h":"4+","w":"3+","r":"-","d":"2","ab":"Companion"}],
- "abil":[{"n":"Great Snarlin' Howl","t":"Once Per Turn (Army), Your Hero Phase","text":"Declare: Pick this unit and another friendly unit within this unit's combat range to be the targets. Effect: Roll a dice. On a 3+, add 1 to the Attacks characteristic of the targets' Companion melee weapons for the rest of the turn."}]},
+ "abil":[{"n":"Great Snarlin' Howl","t":"Once Per Turn (Army), Your Hero Phase","text":"Declare: Pick this unit and another friendly unit within this unit's combat range to be the targets. Effect: Roll a dice. On a 3+, add 1 to the Rend characteristic and the Attacks characteristic of the targets' Companion melee weapons for the rest of the turn."}]},
 {"n":"Wolfgit Retinue","models":2,"mv":12,"hp":2,"sv":"5+","ctl":1,"kw":["CAVALRY"],
  "weapons":[{"n":"Grot Bow","k":"ranged","rng":"15\"","a":"2","h":"4+","w":"5+","r":"-","d":"1","ab":"-"},{"n":"Stabbin' Stikka","k":"melee","a":"2","h":"4+","w":"5+","r":"-","d":"1","ab":"-"},{"n":"Snarlfang's Slavering Jaws","k":"melee","a":"2","h":"4+","w":"3+","r":"-","d":"2","ab":"Companion"}],
  "abil":[{"n":"I Got Dis, Boss","t":"Passive","text":"Effect: While a friendly Snarlboss is within this unit's combat range, both this unit and that Snarlboss have WARD (5+)."}]},
