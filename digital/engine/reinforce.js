@@ -30,7 +30,7 @@ P.replayInstall=function(nu,old){
    const v=t[k];return typeof v==='function'?v.bind(k==='on'?t:prox):v;},
   set(t,k,v){if(active&&(k==='abilities'||k==='unitAbilities'))return true;t[k]=v;return true;}});
  const co=g._curOwner;g._curOwner=nu.owner;
- try{inst(prox,nu.owner);}catch(e){g.say('  (aviso) repetición de instalación del reemplazo: '+e.message);}
+ try{inst(prox,nu.owner);}catch(e){if(e&&e.d&&e.message==='need')throw e;g.say('  (aviso) repetición de instalación del reemplazo: '+e.message);}
  active=false;g._curOwner=co;
  nu.models=st.models;nu.reserve=st.reserve;nu.destroyed=st.destroyed;};
 P.initReinforce=function(){

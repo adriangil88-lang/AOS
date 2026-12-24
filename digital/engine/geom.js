@@ -39,10 +39,12 @@ function closestPts(a,b){let pa={x:a.x,y:a.y},pb={x:b.x,y:b.y};for(let it=0;it<8
 function ext(m){if(!isOval(m))return [m.r,m.r];const c=Math.cos(m.th||0),s=Math.sin(m.th||0);return [Math.hypot(m.bx*c,m.bz*s),Math.hypot(m.bx*s,m.bz*c)];}
 // copia de un modelo desplazado (conserva forma y orientación)
 const mv=(m,x,y,th)=>{const o={x,y,r:m.r};if(m.bx!==undefined){o.bx=m.bx;o.bz=m.bz;}if(th!==undefined||m.th!==undefined)o.th=th!==undefined?th:m.th;return o;};
-const unitGap=(A,B)=>{let m=1e9;for(const a of A.models)for(const b of B.models){const g=gap(a,b);if(g<m)m=g;}return m;};
-const within=(A,B,d)=>unitGap(A,B)<=d+1e-9;
+const unitGap=(A,B)=>{let m=1e9;for(const a of A.models)for(const b of B.models){if(!a.poly&&!b.poly&&dist(a,b)-a.r-b.r>=m)continue;/* cota inferior: gap ≥ d−ra−rb (r = radio circunscrito); no puede mejorar el mínimo */const g=gap(a,b);if(g<m)m=g;}return m;};
+// ¿hay algún par de modelos con hueco ≤ thr (o < thr si strict)? Equivale a unitGap≤thr / <thr pero sale en el primer par que lo cumple y descarta con la cota d−ra−rb (margen 1e-6)
+const unitWithin=(A,B,thr,strict)=>{for(const a of A.models)for(const b of B.models){if(!a.poly&&!b.poly&&dist(a,b)-a.r-b.r>thr+1e-6)continue;const g=gap(a,b);if(strict?g<thr:g<=thr)return true;}return strict?1e9<thr:1e9<=thr;};
+const within=(A,B,d)=>unitWithin(A,B,d+1e-9,false);
 // FAQ Core 7.0: un modelo en contacto que retrocede 3" ya no está en combate ⇒ el combat range es ESTRICTO (<3" de borde a borde)
-const withinC=(A,B)=>unitGap(A,B)<3-1e-6;
+const withinC=(A,B)=>unitWithin(A,B,3-1e-6,true);
 const modelWithinPoint=(m,p,d)=>ptGap(m,p.x,p.y)<=d+1e-9;
 // segmento círculo (para terreno rectangular): línea entre dos puntos cruza rectángulo
 function segHitsRect(a,b,R){

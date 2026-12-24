@@ -67,7 +67,7 @@ P.ghTacticsInit=function(){const g=this.gh;g.tac=[[],[]];g.tdone=[{},{}];g.tcoun
 P.ghTacticsTurnStart=function(p){const t=this.gh;if(!t.tac)return;t.killed=[0,0];t.heroLost=[0,0];t.dmgPh=new Map();t.dareOK=false;t.startCombat=new Set(this.live().filter(u=>this.inCombat(u)));};
 // final del turno de p: completar tácticas (hasta 1 por carta, 2 por turno); devuelve VP
 P.ghTacticsScore=function(p){const g=this.gh;if(!g.tac||this._seized===p)return 0;const C=checks(this,p);let vp=0;
- for(const c of g.tac[p]){const n=g.tdone[p][c];if(n>=3)continue;const id=c+ORDER[n];let ok=false;try{ok=!!C[id]();}catch(e){ok=false;if(!P._tacErr){P._tacErr=1;console.error("TACERR",id,e.message,e.stack.split("\n")[1]);}}
+ for(const c of g.tac[p]){const n=g.tdone[p][c];if(n>=3)continue;const id=c+ORDER[n];let ok=false;try{ok=!!C[id]();}catch(e){if(e&&e.d&&e.message==='need')throw e;ok=false;if(!P._tacErr){P._tacErr=1;console.error("TACERR",id,e.message,e.stack.split("\n").slice(1,9).join("|"));}}
   if(ok){g.tdone[p][c]=n+1;g.tcount[p]++;vp+=5;this.note('table2',{title:'Battle Tactic completada',rows:[['Jugador','J'+(p+1)],['Táctica',NAMES[id]],['VP','+5']]},[0,1]);this.say(`  Battle Tactic J${p+1}: ${NAMES[id]} (+5)`);}}
  return vp;};
 // «combat attack» (Core: ataque hecho con armas cuerpo a cuerpo): se marca mientras se aplica el daño de un ataque melee (6A Daring Rescue)

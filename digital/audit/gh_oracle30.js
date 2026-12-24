@@ -48,6 +48,7 @@ function respuesta(d,rnd,W,Hh,intento,snap){switch(d.type){
   for(let t=0;t<40;t++){const pol=snap.map.poly[base]||snap.map.poly[0];const q=pol[Math.floor(rnd()*pol.length)];const xs=q.map(v=>v[0]),ys=q.map(v=>v[1]);const x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);const m=Math.min(2.5,(x1-x0)/2,(y1-y0)/2);const x=x0+m+rnd()*(x1-x0-2*m),y=y0+m+rnd()*(y1-y0-2*m);
    if(ene.some(e=>Math.hypot(e[0]-x,e[1]-y)<11))continue;if(own.some(e=>Math.hypot(e[0]-x,e[1]-y)<3.5))continue;if(ter.some(f=>x>f.x0-3&&x<f.x1+3&&y>f.y0-3&&y<f.y1+3))continue;return{x,y};}}
   return{x:2+rnd()*(W-4),y:2+rnd()*(Hh-4)};}}}
+module.exports={cargar,respuesta,rngf};
 function juega(o,idxGame,maxPasos){AOS=AOS||cargar();const rnd=rngf(o.seed*31+idxGame);const W=o.gh?60:30,Hh=o.gh?44:22;const answers=[];let r=AOS.playHuman(o,answers);let pasos=0,logPrev=null,reint=0,ultimoTexto=null,invalidos=0,truncada=null;const vistos={};const auto=[];
  while(r.need&&pasos<maxPasos){const d=r.need;const k=d.type+(d.kind?':'+d.kind:'');vistos[k]=(vistos[k]||0)+1;
   valida(d,answers.length);
