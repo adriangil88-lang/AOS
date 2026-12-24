@@ -369,3 +369,6 @@ Límites dentro del oráculo: la normalización elige un valor seguro, no «la i
 
 ## Oráculo 44 — información oculta (la IA no hace trampas)
 `audit/gh_oracle44.js`: H1 estático (ai.js no nombra mano/mazo/apartadas ni el estado del generador), H2 metamórfico (cada decisión del agente IA se repite con la mano/mazo/apartadas del rival permutadas y con el estado de los dados cambiado: debe salir igual; solo la colocación aleatoria deployPoint depende del generador, por diseño), H3 el instrumento no altera la partida. 24 partidas, 22 421 decisiones, 13 278 con información oculta permutada: sin violaciones. Autoprueba: 4 estáticos + 2 mutantes de trampa detectados. Límites dentro del oráculo. Sin cambios de motor.
+
+## Oráculo 45 — desempate de Glorious Victory (GH 2026-27)
+`audit/gh_oracle45.js`: texto del Handbook (Wahapedia) y Warhammer Guild: empate de PV → victoria menor para quien completó más battle tactics; mismo número → empate. W1 ganador por partida, W3 Spearhead no desempata, W4 contador = registro, W5 ejecuta la expresión REAL de fin de partida (turn.js) con 800 estados. Autoprueba 8 casos con mutantes. Sin violaciones. La duda del oráculo 41 se mantiene declarada (fuente secundaria, no el PDF). Límites dentro del oráculo.

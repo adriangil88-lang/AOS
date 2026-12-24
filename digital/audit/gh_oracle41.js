@@ -17,7 +17,7 @@ const LIMITS=['En GH los puntos de objetivos por plan se comprueban solo por des
  'Solo se ve lo que ocurre en partidas IA contra IA con respuestas de la heurística: sucesos de puntuación que dependan de decisiones raras del jugador humano se cubren por el oráculo 30.',
  'Las cotas V8 son holguras para detectar sumas absurdas, no el máximo teórico de cada táctica; que cada táctica puntúe su valor oficial lo verifican los oráculos 5 y 10.',
  'Solo se prueban 53 parejas (a, b rotadas) con una semilla por modo; la ejecución es determinista y la misma semilla repite la partida.'];
-const DUDAS=['DUDA: desempate en GH por número de Battle Tactics completadas (el motor lo aplica si los PV empatan). Pregunta para una persona: ¿el Handbook 2026-27 desempata por tácticas o declara empate? No se ha podido verificar contra el texto oficial en este oráculo.'];
+const DUDAS=['DUDA: desempate en GH por número de Battle Tactics completadas (el motor lo aplica si los PV empatan). Pregunta para una persona: ¿el Handbook 2026-27 desempata por tácticas o declara empate? CONTRASTADA en el oráculo 45 con el texto del Handbook 2026-27 reproducido en Wahapedia y con Warhammer Guild (empate de PV → más tácticas = victoria menor; mismo número = empate) y con el código real del motor; sigue sin comprobarse contra el PDF físico, por eso se mantiene declarada.'];
 const V=[];const seen=new Set();const viol=(r,m)=>{const k=r+m.slice(0,70);if(seen.has(k))return;seen.add(k);if(V.length<400)V.push(`${r}: ${m}`);};
 let nGames=0,nEv=0,nChecks=0;
 const fnames=()=>{const st=(new Error().stack||'').split('\n').slice(2);const out=[];for(const l of st){const m=l.match(/at (?:new )?([\w$.<>\[\] ]+?) \(/);out.push(m?m[1].replace(/^.*\./,''):'?');}return out;};
