@@ -33,7 +33,7 @@ P.prebattle=function(info){ // info[p]={regs:[nombres],enhs:[nombres]}; cfg.pre=
  const cfg=this.cfg,ag=this.agents,F=cfg.pre||{};
  const ch=(p,name,list)=>{if(list.length<=1)return list[0];const a=ag[p];return a.choose?a.choose(this,name,list,{}):list[0];};
  // 1. roll-off
- let a,b,rec;do{a=this.rng.d6();b=this.rng.d6();rec=[{k:'rolloff',v:a},{k:'rolloff',v:b}];
+ let a,b,rec;do{a=this.rng.d6raw();b=this.rng.d6raw();rec=[{k:'rolloff',v:a},{k:'rolloff',v:b}];
   if(a===b)this.note('table2',{title:'Pre-batalla · roll-off (empate: se repite)',rows:[['J1',a],['J2',b]]},[0,1]);}while(a===b);
  const w=a>b?0:1;
  this.note('table2',{title:'Pre-batalla · roll-off: el ganador elige atacante o defensor',rows:[['J1',a],['J2',b],['Gana','Jugador '+(w+1)]]},[0,1]);

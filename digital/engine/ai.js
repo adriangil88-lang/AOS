@@ -60,7 +60,7 @@ function makeAgent(brain,base,me){
   const foes=g.live(1-me);const opts=cands.map(R=>{const od=g.objectives.reduce((m,o)=>Math.min(m,OD(o,R.x,R.y)),30);const ne=foes.reduce((m,e)=>e.models.reduce((b,x)=>Math.min(b,Math.hypot(x.x-R.x,x.y-R.y)),m),40);const own=g.cfg.territory(me)({x:R.x,y:R.y})?1:-1;
    return [1,clamp(od/12),clamp(ne/20),clamp(Math.hypot(R.x-G.BOARD.W/2,R.y-G.BOARD.H/2)*(30/G.BOARD.W)/18),own,clamp(R.x/G.BOARD.W),clamp(R.y/G.BOARD.H),0,0,0,0];});
   const c=cands[sel('relicpos:'+String(name).slice(0,16),opts)];return {x:c.x,y:c.y};};
- A.pickTarget=(g,u,list0,name)=>{const list=u?g.pickable(list0,u.owner):list0;const i=sel('pt:'+String(name||'').slice(0,24),list.map(e=>unitF(g,me,e).map((x,j)=>j===1?clamp((u?G.unitGap(u,e):0)/24):x)));return list[i];};
+ A.pickTarget=(g,u,list0,name)=>{const list=u?g.pickable(list0,u.owner):list0;const NF=list.some(e=>!e.models)?unitF(g,me,(g.live(me)[0]||g.live(1-me)[0])).length:0;const i=sel('pt:'+String(name||'').slice(0,24),list.map(e=>e.models?unitF(g,me,e).map((x,j)=>j===1?clamp((u?G.unitGap(u,e):0)/24):x):Array.from({length:NF},(_,j)=>j===1&&u&&e.x!==undefined?clamp(Math.hypot(g.centroid(u).x-e.x,g.centroid(u).y-e.y)/24):0))); /* marcadores sin modelos (Blot Toad): solo cuenta la distancia */ return list[i];};
  const pri=(f,on)=>{f[10]=on?1:0;return f;};
  A.shootTarget=(g,u,ts)=>{const best=ts.slice().sort((a,b)=>a.models.length-b.models.length)[0];const i=sel('shoot',ts.map(e=>pri(unitF(g,me,e).map((x,j)=>j===1?clamp(G.unitGap(u,e)/24):x),e===best)));return ts[i];};
  // Reparto de ataques (Core 16.0): la IA decide por autoaprendizaje si reparte, con qué segundo objetivo y qué fracción de ataques le da
@@ -88,7 +88,7 @@ function makeAgent(brain,base,me){
  A.retreatDest=(g,u)=>{const c=cent(g,u);const e=g.enemiesInCombat(u)[0];const ec=e?cent(g,e):c;return{x:Math.max(1,Math.min(29,c.x+(c.x-ec.x)*3)),y:Math.max(1,Math.min(21,c.y+(c.y-ec.y)*3))};};
  // despliegue / terreno: zona (columna x fila) elegida por aprendizaje, jitter por intento
  const ZONES=[[5,0.25],[15,0.25],[25,0.25],[5,0.7],[15,0.7],[25,0.7]];
- A.deployPoint=(g,u,i)=>{if(i>300)return g.zonePoint(me,1+g.rng.next()*(g.W-2),g.depthGrid(me).mx*g.rng.next(),30);if(i===0||u._dz===undefined){const opts=ZONES.map((z,k)=>{const f=unitF(g,me,u);f[1]=z[0]/30;f[2]=z[1];f[3]=u.weapons.some(w=>w.k==='ranged')?1:0;f[4]=u.kw.includes('HERO')?1:0;return f;});u._dz=sel('deploy',opts);}
+ A.deployPoint=(g,u,i)=>{if(!u.models)return{x:1+g.rng.next()*(g.W-2),y:1+g.rng.next()*(g.H-2)}; /* marcador sin modelos (p. ej. Blot Toad, ejército 51): punto al azar, como sin agente */ if(i>300)return g.zonePoint(me,1+g.rng.next()*(g.W-2),g.depthGrid(me).mx*g.rng.next(),30);if(i===0||u._dz===undefined){const opts=ZONES.map((z,k)=>{const f=unitF(g,me,u);f[1]=z[0]/30;f[2]=z[1];f[3]=u.weapons.some(w=>w.k==='ranged')?1:0;f[4]=u.kw.includes('HERO')?1:0;return f;});u._dz=sel('deploy',opts);}
   const z=ZONES[u._dz];const jitter=Math.min(1+i*0.05,8);return g.zonePoint(me,z[0]*g.W/30,g.depthGrid(me).mx*(1-z[1]),jitter*g.W/30);};
  A.terrainPoint=(g,p,kind,i)=>{if(i===0)A._tz=sel('terrain'+kind,ZONES.map(z=>[1,z[0]/30,z[1],0,0,0,0,0,0,0]));const z=ZONES[A._tz||0];const j=Math.min(1+i*0.01,10);return g.zonePoint(p,z[0]*g.W/30,Math.max(3.5,8-9*z[1])*g.W/30,j*g.W/30);};
  A.goFirst=(g)=>sel('goFirst',[Z(),(()=>{const f=ctxF(g,me,0);f[10]=1;return f;})()])===1;

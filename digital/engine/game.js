@@ -15,9 +15,12 @@ function makeUnit(def,owner,opts={}){
 const COMPK=new Set(['hit','wound','atk','rend','rendSet','crit2','critAW','critMortal','critD6','hitMortal','dmg','dmgSet','damage']);
 function parseMove(m){if(typeof m==='number')return m;const s=String(m);const e=s.match(/^D6\+(\d+)$/);return e?{rand:'D6',add:+e[1]}:parseInt(s)||0;}
 class Game{
- constructor(cfg){this.rng=new RNG(cfg.seed||1);this.log=[];this.cfg=cfg;this.W=cfg.W||30;this.H=cfg.H||22;G.BOARD.W=this.W;G.BOARD.H=this.H;this.round=0;this.turn=0;this.phase='';this.vp=[0,0];
+ constructor(cfg){this.rng=new RNG(cfg.seed||1);this._wrapDice();this.log=[];this.cfg=cfg;this.W=cfg.W||30;this.H=cfg.H||22;G.BOARD.W=this.W;G.BOARD.H=this.H;this.round=0;this.turn=0;this.phase='';this.vp=[0,0];
   this.units=[];this.agents=cfg.agents;this.objectives=cfg.map.objectives.map((o,i)=>({...o,id:i,ctrl:null}));this.terrain=cfg.terrain||[];
   this.active=0;this.underdog=null;this.over=false;this.hooks=cfg.hooks||{};this.firstPlayer=null;this.tacticsScored=[0,0];this.stats={attacks:0,dmg:[0,0],kills:[0,0]};}
+ // Dados visibles (norma del usuario): toda tirada fuera de _rec (combate/carga/conjuro/roll-off…) en una partida con jugador humano sale como aviso 'dice' ANTES de aplicar su efecto.
+ _wrapDice(){const r=this.rng,g=this;r.d6=function(){const v=RNG.prototype.d6.call(this);g._autoDie(v,6);return v;};r.d3=function(){const p=g._inAuto;g._inAuto=true;let raw;try{raw=this.d6();}finally{g._inAuto=p;}const v=Math.ceil(raw/2);g._autoDie(v,3);return v;};r.d6raw=function(){const p=g._inAuto;g._inAuto=true;try{return this.d6();}finally{g._inAuto=p;}};}
+ _autoDie(v,f){if(this._rec||this._inAuto||!this.humanSeats||!this.humanSeats.length)return;this._inAuto=true;try{const k=this._abName||'Tirada';this.note('dice',{rec:[{o:this._abOwner,k:k+(f===3?' (D3)':''),n:1,v,vals:null}],att:k,tgt:''},[0,1]);}finally{this._inAuto=false;}}
  say(m){if(this.cfg.verbose)console.log(m);this.log.push(m);}
  other(p){return 1-p;}
  cast(owner,unit){const b={v:0};if(this.emit)this.emit('castBonus',{owner,unit,bonus:b});const hv=this.human(owner)||(this.humanSeats&&this.humanSeats.length&&this.agents&&true);if(this.humanSeats&&this.humanSeats.length){this._rec=[];this.note('table2',{title:`Conjuro de ${unit?unit.name:'un HÉROE'}`,rows:[['Tirada','2D6'+(b.v?` (${b.v>0?'+':''}${b.v})`:'')],['Éxito','según el conjuro (se muestra el resultado total)']]});}const r=this.roll(owner,'cast',2);const r2=this._rep?r:r+b.v;if(this.humanSeats&&this.humanSeats.length&&this._rec){const rec=this._rec;this._rec=null;this.note('dice',{rec,att:unit?unit.name:'',tgt:'',w:'Conjuro'});}return r2;}
@@ -82,7 +85,7 @@ class Game{
  hasAb(w,name){return this.weaponAbils(w).some(a=>a.toLowerCase().startsWith(name.toLowerCase()));}
  // resuelve ataques de una unidad contra una unidad objetivo. mode:'melee'|'ranged'. Devuelve puntos de daño (pool) antes de wards.
  // «cannot be picked to be the target of friendly abilities» (Scroll of Petrification)
- pickable(list,owner){const l=list.filter(x=>!(x.owner===owner&&this.fx(x,'noAbilities',{}).has));return l.length?l:list;}
+ pickable(list,owner){const l=list.filter(x=>!(x.owner===owner&&x.fx&&this.fx(x,'noAbilities',{}).has));return l.length?l:list;}
  profileWeapons(att,mode,tgt){
   let ws=att.weapons.filter(w=>w.k===mode);
   if(mode==='ranged'&&this.units.includes(att)&&this.inCombat(att)&&!this.fx(att,'shootInCombat',{}).has)ws=ws.filter(w=>this.hasAb(w,'Shoot in Combat')); // Core 16.0/20.0: una unidad en combate solo dispara con las armas que tienen Shoot in Combat

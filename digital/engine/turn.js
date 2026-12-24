@@ -232,7 +232,7 @@ P.runBattle=function(){
   this.say(`===== RONDA ${this.round} =====`);this.underdogP=this.vp[0]===this.vp[1]?-1:(this.vp[0]<this.vp[1]?0:1);if(this.cfg.gh&&this._udLock!=null)this.underdogP=this._udLock; // GH 2026-27: tras una iniciativa tomada, el rival del que la tomó cuenta SIEMPRE como underdog hasta que él la tome
   // priority roll (ronda 1: el atacante decide)
   if(this.round===1){const at=this.cfg.attacker,ga=this.agents[at].goFirst;this.firstPlayer=this.cfg.attackerFirst===true||!ga?at:(ga.call(this.agents[at],this)?at:1-at);}
-  else{const prevFirst=this.firstPlayer;const a=this.rng.d6(),b=this.rng.d6();const w=a===b?prevFirst:(a>b?0:1); // Core 12.0: si empata, decide quien jugó primero la ronda anterior
+  else{const prevFirst=this.firstPlayer;const a=this.rng.d6raw(),b=this.rng.d6raw();const w=a===b?prevFirst:(a>b?0:1); // Core 12.0: si empata, decide quien jugó primero la ronda anterior
    this.note('table2',{title:'Tirada de prioridad (ronda '+this.round+')',rows:[['J1',a],['J2',b],[a===b?'Empate: decide quien jugó primero':'Gana','Jugador '+(w+1)]]},[0,1]);this.note('dice',{rec:[{k:'prioridad',v:a},{k:'prioridad',v:b}],att:'',tgt:'',w:'Prioridad'},[0,1]);this.firstPlayer=this.agents[w].goFirst?(this.agents[w].goFirst(this)?w:1-w):w;
    // Seizing the initiative: quien fue segundo en la ronda anterior y gana la tirada y elige ir primero no roba cartas, salvo que sea el underdog con diferencia de VP >= 5
    if(this.cfg.gh){this._seized=(w!==prevFirst&&this.firstPlayer===w&&!(this.vp[1-w]-this.vp[w]>=11))?w:null;if(this._seized!==null){this.underdogP=1-w;this._udLock=1-w;}}

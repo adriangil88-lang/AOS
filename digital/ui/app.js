@@ -77,7 +77,7 @@ function doNote(d,f,ov0){const n=d.data;
  if(d.kind==='dice'){drawFrame(f,ov0);const rec=n.rec;const by={};for(const r of rec){const a=by[r.k]=by[r.k]||[];for(const v of (r.vals||[r.v]))a.push(v);}
   const names={hit:'Impactos',wound:'Heridas',save:'Salvaciones',charge:'Carga',cast:'Conjuro',ward:'Protección (ward)'};
   const html=Object.keys(by).map(k=>`<p><b>${names[k]||k}</b><br>${by[k].map(v=>`<span class="die rolling" data-v="${v}">?</span>`).join('')}</p>`).join('');
-  showPop(`Tiradas: ${esc(n.att)} → ${esc(n.tgt)}`,html+`<button class="o go" id="ok" disabled>…</button>`);
+  showPop(`Tiradas: ${esc(n.att)}${n.tgt?' → '+esc(n.tgt):''}`,html+`<button class="o go" id="ok" disabled>…</button>`);
   const dice=[...bd.querySelectorAll('.die')];let t=0;const iv=setInterval(()=>{dice.forEach(x=>x.textContent=1+Math.floor(Math.random()*6));if(++t>7){clearInterval(iv);dice.forEach(x=>{x.textContent=x.dataset.v;x.classList.remove('rolling');});const b=$('ok');if(b){b.disabled=false;b.textContent='OK';b.onclick=()=>answer('ok');}}},110);return;}
  if(d.kind==='table2'){drawFrame(f,ov0);showPop(esc(n.title),`<table>${n.rows.map(r=>row(esc(r[0]),esc(r[1]))).join('')}</table><button class="o go" id="ok">Tirar dados 🎲</button>`);$('ok').onclick=()=>answer('ok');return;}
  if(d.kind==='auto'){drawFrame(f,ov0);showPop('Aviso',`<p>${esc(n.text||n.name)}</p><button class="o go" id="ok">OK</button>`);$('ok').onclick=()=>answer('ok');return;}

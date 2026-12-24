@@ -292,3 +292,9 @@ Resultado: sin errores de datos en 46–55 (también 49 y 53, que el oráculo 17
 - Resultado: 2 partidas completas (GH, asientos 1 y 2; 546 decisiones), 0 violaciones. Sin cambios en el motor.
 - Autoprueba (`--selftest`): 8 mutantes del validador + 2 del bundle (hueco sin contar, respuesta no determinista) detectados, bundle restaurado.
 - Límites dentro del oráculo (aviso auto antes del efecto no verificado, jugador aleatorio, UI real sin medir).
+
+## Oráculo 31 — dados visibles en partida humana
+- Instrumenta RNG.d6 y Game.note en 56 partidas con un asiento «humano»; atribuye cada tirada a su línea de código y exige un aviso de dados/tabla que la cubra (o `_rec` activo).
+- FALLO REAL 1 (norma «los dados deben verse rodar»): ~15 sitios de habilidades (esqueletos, Regeneración, Pulled by the Winds, Signal the Advance, No Slacking, Always Take What You Are Owed…), movimiento D6 y mortales de retirada tiraban dados sin aviso (15 % de las tiradas). Corregido de forma central: `Game._wrapDice/_autoDie` emite un aviso `dice` (con el nombre de la habilidad) antes de aplicar el efecto; roll-off y prioridad usan `d6raw` (ya tienen su aviso). La UI omite «→» si no hay objetivo.
+- FALLO REAL 2: la IA (`makeAgent`) caía al colocar los marcadores Blot Toad del ejército 51 (`deployPoint` y `pickTarget` suponían unidades con modelos) y `pickable` fallaba con marcadores sin `fx`. Corregido en `ai.js`, `game.js`; etiqueta de marcador en `human.js`.
+- Resultado final: 56 partidas, 15 756 tiradas en 134 sitios, 100 % cubiertas, 0 caídas. Autoprueba (sin avisos / tirada oculta inyectada / control) OK. Límites declarados dentro del oráculo. `ui/sw.js` → aos-v154.
