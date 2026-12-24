@@ -286,3 +286,9 @@ Resultado: sin errores de datos en 46–55 (también 49 y 53, que el oráculo 17
 
 ## Oráculo 29 — declaración estática de fase / quién / límite (55 manuales) · 23-dic-2026
 `node audit/gh_oracle29.js [--selftest]`. Lee, sin ejecutar nada, las 340 declaraciones de habilidades de los manuales (`name:…,phase:…,who:…,oncePer…` y `unitAbilities['U:A']={…}`) y las compara con el `t` del PDF de las 381 habilidades con fase/turno fijado (incluidas las embebidas y las 64 que la IA no ejerce en el oráculo 25): fase, quién y límite (Battle/Turn/Round, «Army» exacto en unidades). Sin discrepancias ni fallos de motor. Autoprueba dirigida: 457 mutaciones en el texto de los manuales (fase, quién, límite quitado, Army cambiado), 457 detectadas. 43 habilidades con tiempo de fin de turno/Setup quedan listadas como sin declaración localizable (pasivas/hooks) dentro del oráculo; límites y equivalencias aceptadas también.
+
+## Oráculo 30 — protocolo humano por reejecución (app real)
+- Carga el mismo bundle que la app (`ui/engine.js`) y juega partidas completas con un jugador aleatorio respondiendo cada petición (note, yn, list, units, tap, move, casualty) como hace `ui/app.js`: protocolo válido, determinismo de la reejecución, prefijo del registro monótono, reintentos de posición acotados, PV/ganador coherentes.
+- Resultado: 2 partidas completas (GH, asientos 1 y 2; 546 decisiones), 0 violaciones. Sin cambios en el motor.
+- Autoprueba (`--selftest`): 8 mutantes del validador + 2 del bundle (hueco sin contar, respuesta no determinista) detectados, bundle restaurado.
+- Límites dentro del oráculo (aviso auto antes del efecto no verificado, jugador aleatorio, UI real sin medir).
