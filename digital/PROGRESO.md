@@ -381,3 +381,4 @@ Set Ablaze (Once Per Turn (Army), End of Your Turn): hasta 3 unidades amigas sin
 
 ## Oráculo 46 ampliado (B7): condiciones de Battle Tactics en escenarios dirigidos
 Recoloca las unidades en esquinas, cuadrantes, centro, borde del territorio y objetivos y compara motor e independiente en 17 condiciones (2A–7C salvo 1A–1C y 6A), 1600 evaluaciones cada una con casos positivos reales (solo 7B sin positivos): 0 discrepancias. Sin cambios de motor.
+Oráculo 46 (B7 ampliado): 1A (daño en 3 fases), 1B/1C, 4B y 6A también recalculados con oyentes propios (1089 comprobaciones en partidas, 0 discrepancias). Límite declarado: 1C y 6A sin casos positivos observados (solo coincidencia en negativos).
