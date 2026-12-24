@@ -7,13 +7,14 @@
 //   B3 quien toma la iniciativa no completa tácticas ese turno
 //   B4 erratas/FAQ: Ambuscade solo cuenta objetivos y terreno NO FACTION y a >6" de todo el territorio propio por TODOS los modelos; Command from the Front no cuenta HÉROES en reserva
 //   B5 cada jugador tiene 2 cartas distintas, de las 6 del Handbook, reveladas
+//   B7 escenarios dirigidos: se recolocan las unidades (esquinas, cuadrantes, centro, borde del territorio, objetivos) y se compara motor e independiente en 2A,2B,2C,3A,3B,3C,4A,4B,4C,5A,5B,5C,6B,6C,7A,7B,7C (1600 evaluaciones cada una)
 //   B6 Scorched Earth (7ª carta, dic. 2026, PDF oficial): Set Ablaze legal (≤3 unidades, ≤1 desplegada, sin ataque este turno, objetivo disputado y no FACTION, solo con la carta, nada se apaga) y tácticas 7A-7C recalculadas
 //   node audit/gh_oracle46.js [partidas=40]   |   --selftest
 const path=require('path'),fs=require('fs');process.chdir(path.join(__dirname,'..','engine'));
 const S=require('../engine/sim_test.js');const {Game}=require('../engine/turn.js');const P=Game.prototype;const G=require('../engine/geom.js');const {files}=S;
 const T=require('../engine/gh_tactics.js');
 const DUDAS=['Scorched Earth (carta oficial de Warhammer Community, 10-dic-2026, texto leído del PDF oficial): IMPLEMENTADA en el motor. Decisiones de interpretación declaradas para una persona: (1) Set Ablaze y la finalización de tácticas ocurren ambas «al final de tu turno»: el motor ejecuta primero Set Ablaze y después puntúa las tácticas, para que Smoulder pueda completarse el mismo turno en que se prende el tercer objetivo; (2) un terreno está «dentro del territorio» según su centro (como ya hace el motor con el terreno en territorio enemigo), no por solapamiento parcial; (3) «disputar» un terreno = algún modelo a ≤3" (igual que el control de terreno, Core 32.3); (4) la carta es una opción extra de General\'s Handbook (Warhammer Community: «additional option»), así que el motor la ofrece como 7ª carta en la elección de 2; si un evento la prohíbe habría que quitarla en esa partida.'];
-const LIMITS=['Las condiciones de las tácticas 1A-1C (hideout), 2A, 2B, 3A, 3B, 5A, 5C y 6A (rescate) no se recalculan de forma independiente: exigen geometría de esquinas, cuadrantes, emparejamientos y el seguimiento de ataques; solo se comprueban las reglas generales B1, B3 y B5 sobre ellas y la cobertura se mide.','La geometría de objetivos (contacto de un modelo con un objetivo, G.objGapM) y los territorios (g.cfg.territory) se reutilizan del motor: están auditados por separado en los oráculos 2, 4, 8, 9 y 13, no aquí.','El texto de las tácticas es una transcripción por OCR de las cartas del mod (fuente 1) contrastada con descripciones de Wahapedia, Warhammer Community (erratas y FAQ) y reseñas; no se tuvo el PDF físico del Handbook.','7B (Ignite) nunca se completa de forma natural en las partidas (hay que controlar todos los Place of Power y haber usado Activate Place of Power ese turno); solo se comprueba que el cálculo independiente y el motor coinciden en los casos negativos observados. 7C se ejercita rellenando artificialmente lo prendido (contador y estado coherentes) en la mitad de las partidas con la carta.','Set Ablaze: B6 comprueba ≤3 unidades, ≤1 desplegada, sin habilidad de ataque, objetivo disputado y no FACTION, nada se apaga, y solo con la carta; la correspondencia de unidades con el mismo nombre se hace por nombre (ambigüedad improbable).','Para ejercitar Strike y Domination (casi nunca se alcanzan jugando) el oráculo adelanta artificialmente 0, 1 o 2 tácticas en cada carta al inicio de la partida (contador coherente): comprueba las condiciones y las reglas generales, no el ritmo natural de la partida.','Sin agentes de IA el motor elige siempre las dos primeras cartas (agente de prueba); la IA real con sus pesos elige variado (24 partidas medidas: 2+4 en 22 de 48 elecciones y las 6 cartas representadas), pero este oráculo FUERZA las 15 parejas con cfg.tacForce para cubrir todas las condiciones. La elección de carta por autoaprendizaje se audita en el oráculo 37.','La IA decide poco sobre las tácticas: las condiciones que no se cumplen en las partidas observadas solo se ejercitan por la cobertura medida (se informa al final).'];
+const LIMITS=['Las condiciones de las tácticas 1A-1C (hideout y daño por fases) y 6A (rescate, requiere el seguimiento de ataques de combate) no se recalculan de forma independiente; 2A, 2B, 3A, 3B, 5A, 5C y 6C sí, con fuerza bruta propia sobre la misma geometría base. Para 1A-1C y 6A solo se comprueban las reglas generales B1, B3 y B5 sobre ellas y la cobertura se mide.','La geometría de objetivos (contacto de un modelo con un objetivo, G.objGapM) y los territorios (g.cfg.territory) se reutilizan del motor: están auditados por separado en los oráculos 2, 4, 8, 9 y 13, no aquí.','El texto de las tácticas es una transcripción por OCR de las cartas del mod (fuente 1) contrastada con descripciones de Wahapedia, Warhammer Community (erratas y FAQ) y reseñas; no se tuvo el PDF físico del Handbook.','7B (Ignite) nunca se completa de forma natural en las partidas (hay que controlar todos los Place of Power y haber usado Activate Place of Power ese turno); solo se comprueba que el cálculo independiente y el motor coinciden en los casos negativos observados. 7C se ejercita rellenando artificialmente lo prendido (contador y estado coherentes) en la mitad de las partidas con la carta.','Set Ablaze: B6 comprueba ≤3 unidades, ≤1 desplegada, sin habilidad de ataque, objetivo disputado y no FACTION, nada se apaga, y solo con la carta; la correspondencia de unidades con el mismo nombre se hace por nombre (ambigüedad improbable).','Para ejercitar Strike y Domination (casi nunca se alcanzan jugando) el oráculo adelanta artificialmente 0, 1 o 2 tácticas en cada carta al inicio de la partida (contador coherente): comprueba las condiciones y las reglas generales, no el ritmo natural de la partida.','Sin agentes de IA el motor elige siempre las dos primeras cartas (agente de prueba); la IA real con sus pesos elige variado (24 partidas medidas: 2+4 en 22 de 48 elecciones y las 6 cartas representadas), pero este oráculo FUERZA las 15 parejas con cfg.tacForce para cubrir todas las condiciones. La elección de carta por autoaprendizaje se audita en el oráculo 37.','La IA decide poco sobre las tácticas: las condiciones que no se cumplen en las partidas observadas solo se ejercitan por la cobertura medida (se informa al final).'];
 const V=[];const viol=(r,m)=>{if(V.length<120&&!V.includes(r+': '+m))V.push(r+': '+m);};
 const CARD_N=['1','2','3','4','5','6','7'];
 function independiente(g,p){// devuelve {id:boolean} de las tácticas recalculadas sin checks()
@@ -32,14 +33,61 @@ function independiente(g,p){// devuelve {id:boolean} de las tácticas recalculad
  out['5B']=!fu||mine.filter(u=>!g.inCombat(u)&&gap(u,fu)<=12+1e-9).length>=3;
  const H=mine.filter(u=>u.kw.includes('HERO'));
  out['6B']=H.length>=2&&H.every(h=>foes.some(e=>gap(h,e)<=9+1e-9&&g.visible(h,e,true)))&&bt.heroLost[p]===0;
+ // ---- ampliación: 2A, 2B, 3A, 3B, 5A, 5C, 6C con código propio (fuerza bruta sobre subconjuntos; sin matchDistinct ni helpers del motor salvo geometría) ----
+ {const kk=g.round*10+g.turn,T=terr(p),dT=g.cfg.distTo(p),setupU=u=>u.placedTurn===kk;
+  const centreIn=m=>T({x:m.x,y:m.y});
+  const whollyOut=u=>u.models.every(m=>dT({x:m.x,y:m.y})>=m.r-1e-9&&!centreIn(m));
+  const within6=u=>u.models.every(m=>dT({x:m.x,y:m.y})+m.r<=6+1e-9);
+  // 2A
+  {let ok=false;const L=mine.filter(u=>whollyOut(u)&&within6(u));for(let i=0;i<L.length&&!ok;i++)for(let j=i+1;j<L.length;j++)if(G.unitGap(L[i],L[j])<=3+1e-9){ok=true;break;}out['2A']=ok;}
+  // 2B
+  out['2B']=O.some(x=>{if(!(x.ctrl===p&&terr(o)({x:x.x,y:x.y})))return false;const cs=mine.filter(u=>contests(u,x));for(const a of cs)if(a.movedTurn!==kk)for(const b of cs)if(b!==a&&b.chargedTurn===kk)return true;return false;});
+  // 3A
+  {const things=[...O.filter(x=>x.ctrl===p).map(x=>({o:x})),...g.terrain.filter(t=>!t.faction&&g.ghTerrainCtl(t)===p).map(t=>({t}))];
+   const fuera6=u=>!setupU(u)&&u.models.every(m=>dT({x:m.x,y:m.y})-m.r>6+1e-9);
+   const disp=(u,th)=>th.o?contests(u,th.o):u.models.some(m=>Math.hypot(Math.max(th.t.x0-m.x,0,m.x-th.t.x1),Math.max(th.t.y0-m.y,0,m.y-th.t.y1))-m.r<=3);
+   let ok=false;const q=mine.filter(fuera6);for(let i=0;i<things.length&&!ok;i++)for(let j=i+1;j<things.length&&!ok;j++)for(const u of q){if(!disp(u,things[i]))continue;for(const v of q)if(v!==u&&disp(v,things[j])){ok=true;break;}if(ok)break;}out['3A']=ok;}
+  // 3B
+  {const C4=[[0,0],[g.W,0],[0,g.H],[g.W,g.H]];const q=mine.filter(u=>!setupU(u)&&whollyOut(u));const cerca=(u,c)=>Math.min(...u.models.map(m=>Math.hypot(m.x-c[0],m.y-c[1])-m.r))<=9+1e-9;let ok=false;
+   for(let a=0;a<4&&!ok;a++)for(let b=a+1;b<4&&!ok;b++)for(const u of q){if(!cerca(u,C4[a]))continue;for(const v of q)if(v!==u&&cerca(v,C4[b])){ok=true;break;}if(ok)break;}out['3B']=ok;}
+  // 5A
+  {const cx=g.W/2,cy=g.H/2;const lejos=mine.filter(u=>Math.min(...u.models.map(m=>Math.hypot(m.x-cx,m.y-cy)-m.r))>9+1e-9);
+   const enQ=(u,qx,qy)=>u.models.every(m=>m.x-m.r>=qx*cx-1e-9&&m.x+m.r<=(qx+1)*cx+1e-9&&m.y-m.r>=qy*cy-1e-9&&m.y+m.r<=(qy+1)*cy+1e-9);
+   const Q=[[0,0],[1,0],[0,1],[1,1]].map(([a,b])=>lejos.filter(u=>enQ(u,a,b)));let ok=false;
+   for(const a of Q[0])for(const b of Q[1]){if(b===a)continue;for(const c of Q[2]){if(c===a||c===b)continue;for(const d of Q[3]){if(d===a||d===b||d===c)continue;if([a,b,c,d].filter(setupU).length<=1)ok=true;}}}out['5A']=ok;}
+  // 5C
+  {const wholly=(x)=>{const outline=G.objOutline(x);return outline.every(pt=>!T(pt))&&!T({x:x.x,y:x.y});};
+   if(fu)out['5C']=mine.filter(u=>g.inCombat(u)&&G.withinC(u,fu)).length>=3;else out['5C']=O.some(x=>wholly(x)&&mine.filter(u=>contests(u,x)).length>=3);
+   // 6C
+   out['6C']=O.some(x=>x.ctrl===p&&wholly(x)&&x._startCtrl!==p&&mine.some(u=>u.kw.includes('HERO')&&contests(u,x)));}
+ }
  const inO=x=>x.cx!==undefined?terr(p)({x:x.cx,y:x.cy}):terr(p)({x:x.x,y:x.y});const A=[...(bt.ablaze?bt.ablaze[p]:[])];
  out['7A']=A.length>=3&&A.filter(x=>!inO(x)).length>=2;
  out['7B']=g.terrain.filter(t=>t.pop).length>0&&g.terrain.filter(t=>t.pop).every(t=>g.ghTerrainCtl(t)===p)&&!!(bt.used&&bt.used[g.round*10+g.turn+':'+p]);
  out['7C']=[...O,...g.terrain.filter(t=>!t.faction)].filter(x=>!inO(x)).every(x=>bt.ablaze[p].has(x));
  return out;}
-const PARES=[];for(let a=1;a<=7;a++)for(let b=a+1;b<=7;b++)PARES.push([String(a),String(b)]);let NOFORCE=false;let FORZAR=true;// se fuerzan las 15 parejas de cartas: la IA elige siempre las dos primeras (límite 5)
+const PARES=[];for(let a=1;a<=7;a++)for(let b=a+1;b<=7;b++)PARES.push([String(a),String(b)]);let PERT=true,pmut=null;let NOFORCE=false;let FORZAR=true;// se fuerzan las 15 parejas de cartas: la IA elige siempre las dos primeras (límite 5)
+
+// ---- fase metamórfica: recoloca las unidades propias en escenarios dirigidos (esquinas, cuadrantes, centro, borde del territorio, objetivos) y compara el motor con el cálculo independiente en TODAS las condiciones recalculadas ----
+const posit={},evals={};let RS=12345;const rnd=()=>{RS=(RS*1103515245+12345)&0x7fffffff;return RS/0x7fffffff;};
+function perturba(g,p,mut){const mine=g.live(p);if(!mine.length)return;const k=g.round*10+g.turn;const T=g.cfg.territory(p),dT=g.cfg.distTo(p),O=1-p;
+ const saved=mine.map(u=>({u,models:u.models.map(m=>({m,x:m.x,y:m.y,poly:m.poly})),pt:u.placedTurn,mt:u.movedTurn,ct:u.chargedTurn}));const sObj=g.objectives.map(o=>[o,o.ctrl]);
+ try{for(let rep=0;rep<10;rep++){
+  const anchors=[];const W=g.W,H=g.H;
+  for(const c of [[4,4],[W-4,4],[4,H-4],[W-4,H-4]])anchors.push(c);
+  for(const q of [[W/4,H/4],[3*W/4,H/4],[W/4,3*H/4],[3*W/4,3*H/4]])anchors.push(q);
+  anchors.push([W/2,H/2],[W/2+2,H/2]);for(const o of g.objectives)anchors.push([o.x,o.y]);
+  for(let t=0;t<40;t++){const x=1+rnd()*(W-2),y=1+rnd()*(H-2);const d=dT({x,y});if(!T({x,y})&&d>0.5&&d<5)anchors.push([x,y]);if(!T({x,y})&&d>7.5)anchors.push([x,y]);if(anchors.length>60)break;}
+  let cur=null;for(const sv of saved){const u=sv.u;if(!cur||rnd()<0.55)cur=anchors[Math.floor(rnd()*anchors.length)];const jx=(rnd()-0.5)*3,jy=(rnd()-0.5)*3;const m0=sv.models[0];const dx=cur[0]+jx-m0.x,dy=cur[1]+jy-m0.y;
+   u.models.forEach((m,i)=>{const o=sv.models[i];m.x=o.x+dx;m.y=o.y+dy;if(o.poly)m.poly=o.poly.map(q=>({...q,x:q.x+dx,y:q.y+dy}));});
+   u.placedTurn=rnd()<0.2?k:sv.pt;u.movedTurn=rnd()<0.5?k:sv.mt;u.chargedTurn=rnd()<0.4?k:sv.ct;}
+  g.updateControl();for(const o of g.objectives)if(rnd()<0.3)o._startCtrl=null;
+  let C;try{C=T_.checks(g,p);}catch(e){viol('CRASH','checks en escenario: '+e.message);continue;}let exp;try{exp=independiente(g,p);}catch(e){viol('CRASH','independiente en escenario: '+e.message);continue;}
+  for(const id of Object.keys(exp)){if(!(id in C))continue;let a;try{a=!!C[id]();}catch(e){a=false;}if(mut)a=mut(id,a);evals[id]=(evals[id]||0)+1;if(exp[id])posit[id]=(posit[id]||0)+1;if(a!==exp[id])viol('B7',`escenario dirigido ${id}: motor ${a}, independiente ${exp[id]} (ronda ${g.round}, J${p+1})`);}}
+ }finally{for(const sv of saved){sv.u.models.forEach((m,i)=>{const o=sv.models[i];m.x=o.x;m.y=o.y;if(o.poly)m.poly=o.poly;else delete m.poly;});sv.u.placedTurn=sv.pt;sv.u.movedTurn=sv.mt;sv.u.chargedTurn=sv.ct;}for(const [o,c] of sObj)o.ctrl=c;g.updateControl();}}
+const T_=require('../engine/gh_tactics.js');
 const TODAS=['7A','7B','7C','1A','1B','1C','2A','2B','2C','3A','3B','3C','4A','4B','4C','5A','5B','5C','6A','6B','6C'];
-function partidas(N,mut){const stat7={usos:0};const cob={};const comp={};let turnos=0,seized=0,puntuadas=0,conocidas=0;const nums=files;let n=0;
+function partidas(N,mut,pm){pmut=pm||null;const stat7={usos:0};const cob={};const comp={};let turnos=0,seized=0,puntuadas=0,conocidas=0;const nums=files;let n=0;
  for(let i=0;n<N;i++){const a=nums[(i*3)%nums.length],b=nums[(i*7+11)%nums.length];
   const orig=P.ghTacticsScore;let gref=null;const own=[0,0];
   const oSA=P.ghSetAblaze,oNote=P.note,oAtk=P.attack;let capt=null;const atk=new Set();
@@ -73,7 +121,7 @@ function partidas(N,mut){const stat7={usos:0};const cob={};const comp={};let tur
    if(vp!==5*hechas)viol('B1',`J${p+1}: ${hechas} tácticas pero ${vp} PV (deben ser 5 cada una)`);
    for(const c of bt.tac[p])if((bt.tdone[p][c]||0)>3)viol('B1','más de 3 tácticas en la carta '+c);
    if(bt.tcount[p]!==bt.tac[p].reduce((s,c)=>s+(bt.tdone[p][c]||0),0))viol('B1',`tcount ${bt.tcount[p]} ≠ suma por carta`);
-   puntuadas+=hechas;return vp;};
+   puntuadas+=hechas;if(PERT&&bt.tac&&g._nAv%2===0&&(g.round+p)%2===0){const cp={tdone:JSON.stringify(bt.tdone),tc:bt.tcount.slice()};perturba(g,p,pmut);}return vp;};
   try{for(const gh of [true]){if(n>=N)break;const seed=9000+n;S.run(seed,a,b,false,{deploy:true,pre:{attacker:0,realm:'Aqshy',map:'horizontal',own:'B'},onGame:x=>{gref=x;x._nAv=n;x.cfg.gh=1+(seed%12);x.cfg.W=60;x.cfg.H=44;if(!NOFORCE)x.cfg.tacForce=PARES[n%PARES.length];}});n++;}}
   catch(e){viol('CRASH',a+' vs '+b+': '+e.message);n++;}finally{P.ghTacticsScore=orig;P.ghSetAblaze=oSA;P.note=oNote;P.attack=oAtk;}}
  return{cob,comp,turnos,seized,puntuadas,conocidas,usos:stat7.usos};}
@@ -98,6 +146,7 @@ function selftest(){const out=[];
   for(const [a,b,t] of [["for(let i=0;i<3;i++){const opts=[]","for(let i=0;i<4;i++){const opts=[]",'4 unidades'],["u._atkTurn!==k","true",'unidades que atacaron'],["c.u.placedTurn===k&&setups>=1","false",'más de 1 desplegada'],["const terr=this.terrain.filter(t=>!t.faction);const tl=","const terr=this.terrain.filter(t=>true);const tl=",'terreno FACTION']])out.push(['B6 detecta Set Ablaze con '+t,!b4(src.replace(a,b)).every(x=>x[1])]);
   out.push(['B4 detecta Ambuscade con solo un modelo fuera de 6"',!b4(src.replace("u.models.every(m=>g.cfg.distTo(p)({x:m.x,y:m.y})-m.r>6+1e-9)","u.models.some(m=>g.cfg.distTo(p)({x:m.x,y:m.y})-m.r>6+1e-9)")).every(x=>x[1])]);}
  {V.length=0;partidas(6,(id,got,e)=>!got);out.push(['B2 detecta tácticas invertidas (completa lo que no se cumple)',V.some(v=>v.startsWith('B2'))]);V.length=0;}
+ {V.length=0;partidas(4,null,(id,a)=>id==='3B'||id==='5A'||id==='2A'?!a:a);out.push(['B7 detecta un motor que invierte 2A/3B/5A en escenarios dirigidos',V.some(v=>v.startsWith('B7'))]);V.length=0;}
  {V.length=0;const o=P.ghTacticsScore;P.ghTacticsScore=function(p){const v=o.call(this,p);return v+1;};try{partidas(2);}finally{P.ghTacticsScore=o;}out.push(['B1 detecta PV de más por táctica',V.some(v=>v.startsWith('B1')||v.startsWith('B3')||v.startsWith('B2')||v.startsWith('B1'))]);V.length=0;}
  let ok=true;for(const [n,d] of out){console.log((d?'✔ ':'✘ ')+n);if(!d)ok=false;}console.log(ok?'Autoprueba OK':'Autoprueba FALLA');process.exit(ok?0:1);}
 if(process.argv.includes('--selftest'))selftest();
@@ -106,6 +155,6 @@ else{const N=+(process.argv.find(x=>/^\d+$/.test(x))||63);const t0=Date.now();
  viol&&0;const r=partidas(N);
  console.log(`Oráculo 46: ${N} partidas GH IA contra IA, ${r.turnos} puntuaciones de tácticas, ${r.puntuadas} tácticas completadas, ${r.seized} turnos con iniciativa tomada, ${r.conocidas} comprobaciones independientes de condiciones; ${((Date.now()-t0)/1000).toFixed(0)} s`);
  console.log('Cobertura (veces evaluada / completada): '+TODAS.map(id=>`${id} ${r.cob[id]||0}/${r.comp[id]||0}`).join(', '));
- const sin=TODAS.filter(id=>!r.comp[id]);if(sin.length)console.log('Nunca completadas en estas partidas (solo ejercitadas por cobertura): '+sin.join(', '));
+ console.log('Escenarios dirigidos (B7), evaluaciones / casos positivos: '+Object.keys(evals).sort().map(id=>`${id} ${evals[id]}/${posit[id]||0}`).join(', '));const sinPos=Object.keys(evals).filter(id=>!posit[id]);if(sinPos.length)console.log('Sin ningún caso positivo en los escenarios (solo negativos): '+sinPos.join(', '));const sin=TODAS.filter(id=>!r.comp[id]);if(sin.length)console.log('Nunca completadas en estas partidas (solo ejercitadas por cobertura): '+sin.join(', '));
  console.log('Dudas para una persona:');DUDAS.forEach((l,i)=>console.log(' '+(i+1)+'. '+l));console.log('Límites:');LIMITS.forEach((l,i)=>console.log(' '+(i+1)+'. '+l));
  if(V.length){console.log('VIOLACIONES ('+V.length+'):');V.forEach(v=>console.log('  '+v));process.exit(1);}else console.log('Sin violaciones.');}
