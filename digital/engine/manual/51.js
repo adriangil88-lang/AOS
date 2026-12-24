@@ -29,10 +29,13 @@ module.exports=function install(g,owner){ if(!g._replay)(g._installs=g._installs
  let tbUsed=false;
  A[owner].push({name:'Harmless Hopping',phase:'hero',who:'any',oncePerTurnArmy:true,can:()=>toads().length>0,run(ag){const l=toads();const k=ag.pickTarget?ag.pickTarget(g,gen()||g.live(owner)[0],l,'Harmless Hopping'):l[0];
   let d=g.rng.d6();if(pick()==='Toad Bait'&&!tbUsed&&(!ag.decide||ag.decide(g,'Toad Bait',{d}))){tbUsed=true;d=6;}
-  let best=null,bs=-1e9;for(let i=0;i<500;i++){const a=g.rng.next()*Math.PI*2,r=g.rng.next()*d;const x=k.x+Math.cos(a)*r,y=k.y+Math.sin(a)*r;
-   const old={x:k.x,y:k.y};k.x=-99;k.y=-99;const ok=freeSpot(k,x,y);k.x=old.x;k.y=old.y;if(!ok)continue;
+  const okPt=(x,y)=>{const old={x:k.x,y:k.y};k.x=-99;k.y=-99;const ok=freeSpot(k,x,y);k.x=old.x;k.y=old.y;return ok;};
+  let best=null;
+  if(ag.human&&ag.hopPoint){for(let t=0;t<8&&!best;t++){const a=ag.hopPoint(g,k,d,t);if(a&&Math.hypot(a.x-k.x,a.y-k.y)<=d+1e-9&&okPt(a.x,a.y))best={x:a.x,y:a.y,r:k.r};}} // el jugador elige el punto (Toad Bait / salto); si no da uno válido, cae al mejor candidato
+  if(!best){const cands=[];for(let i=0;i<500;i++){const a=g.rng.next()*Math.PI*2,r=g.rng.next()*d;const x=k.x+Math.cos(a)*r,y=k.y+Math.sin(a)*r;if(!okPt(x,y))continue;
    const pt={x,y,r:k.r};let s=0;for(const e of g.live(1-owner)){const gp=Math.min(...e.models.map(m=>G.ptGap(m,x,y)))-k.r;if(gp<=1)s+=3;else s-=gp*0.02;}for(const u of mine()){if(u.name==='Ripperdactyl Riders'&&Math.min(...u.models.map(m=>G.ptGap(m,x,y)))-k.r<=3)s+=1;}
-   if(ag.scorePoint)s+=ag.scorePoint(g,pt,'Harmless Hopping');if(s>bs){bs=s;best=pt;}}
+   cands.push({pt,s});}
+   cands.sort((a,b)=>b.s-a.s);const top=cands.slice(0,6);if(top.length)best=top[ag.pickPoint&&top.length>1?ag.pickPoint(g,top.map(c=>c.pt),'Harmless Hopping'):0].pt;}
   if(best){k.x=best.x;k.y=best.y;}}});
  // Toad Stink — Passive: "Subtract 3 from the control scores of enemy units while they are within 1" of a friendly Blot Toad marker."
  if(pick()==='Toad Stink'){const addS=()=>{for(const e of g.units.filter(x=>x.owner!==owner)){if(e._ts)continue;e._ts=true;g.addFx(e,{k:'ctl',v:-3,until:'battle',cond:()=>nearToad(e,1)});}};addS();g.on('startTurn',addS);}

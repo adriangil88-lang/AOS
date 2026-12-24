@@ -9,7 +9,7 @@ const NF=11; // índice 10 = 'recomendación heurística' (prior inicial; el apr
 const LEVELS={easy:{games:40,T:10,eps:0.45,src:'hard'},medium:{games:400,T:1.6,eps:0.12,src:'hard'},hard:{games:2000,T:0.15,eps:0,src:'hard'}};
 class Brain{
  constructor(w){this.w=w||{};this.base={};this.T=1;this.train=false;this.rec=[[],[]];this.rng=Math.random;}
- W(name,k){const key=name+'#'+k;if(!this.w[key]){const a=Z();a[10]=3;this.w[key]=a;}return this.w[key];}
+ W(name,k){const key=name+'#'+k;if(!this.w[key]){const a=Z();a[10]=3;if(name==='moveC'&&k>=2&&this.w['moveC#1'])for(let j=0;j<NF;j++)a[j]=this.w['moveC#1'][j]; /* destinos de retirada nuevos: parten de los pesos de «retirarse» */ this.w[key]=a;}return this.w[key];}
  // opts: array de vectores de features; devuelve índice
  select(p,name,opts,rng){
   const sc=opts.map((f,i)=>{const w=this.W(name,opts.length>8?0:i);let s=0;for(let j=0;j<NF;j++)s+=w[j]*(f[j]||0);return s;});
@@ -78,7 +78,9 @@ function makeAgent(brain,base,me){
   const en=foes.length?nearest(foes,e=>cent(g,e)):null;const enc=en?cent(g,en):{x:G.BOARD.W/2,y:G.BOARD.H/2};
   const f=unitF(g,me,u);
   let acts;
-  if(inC){const away={x:c.x+(c.x-enc.x)*3,y:c.y+(c.y-enc.y)*3};acts=[{n:'hold',r:{kind:'none'}},{n:'retreat',r:{kind:'retreat',dest:{x:Math.max(1,Math.min(29,away.x)),y:Math.max(1,Math.min(21,away.y))}}}];}
+  if(inC){const away={x:c.x+(c.x-enc.x)*3,y:c.y+(c.y-enc.y)*3};const cl=(p)=>({x:Math.max(1,Math.min(G.BOARD.W-1,p.x)),y:Math.max(1,Math.min(G.BOARD.H-1,p.y))});acts=[{n:'hold',r:{kind:'none'}},{n:'retreat',r:{kind:'retreat',dest:{x:Math.max(1,Math.min(29,away.x)),y:Math.max(1,Math.min(21,away.y))}}},
+   // destinos de retirada alternativos (aprendidos): hacia un objetivo propio y hacia su zona de despliegue
+   {n:'retreatObj',r:{kind:'retreat',dest:cl(mineObj)}},{n:'retreatHome',r:{kind:'retreat',dest:cl({x:c.x,y:me===0?1:G.BOARD.H-1})}}];}
   else acts=[{n:'toObj',r:{kind:'normal',dest:toObj}},{n:'toObjRun',r:{kind:'run',dest:toObj}},{n:'toEnemy',r:{kind:'normal',dest:enc}},{n:'toEnemyRun',r:{kind:'run',dest:enc}},{n:'defend',r:{kind:'normal',dest:mineObj}},{n:'hold',r:{kind:'none'}}];
   const nearE=en?G.unitGap(u,en):99;const hp=inC?'hold':(nearE<14?(nearE<18?'toEnemyRun':'toEnemy'):(u.weapons.some(w=>w.k==='ranged')&&Math.hypot(toObj.x-c.x,toObj.y-c.y)<8?'toObj':'toObjRun'));
   const gx=acts.map(a=>{const d=a.r.dest?Math.hypot(a.r.dest.x-c.x,a.r.dest.y-c.y):0;return pri(f.map((x,j)=>j===0?1:j===1?clamp(d/24):x),a.n===hp);});
@@ -91,6 +93,12 @@ function makeAgent(brain,base,me){
  A.deployPoint=(g,u,i)=>{if(!u.models)return{x:1+g.rng.next()*(g.W-2),y:1+g.rng.next()*(g.H-2)}; /* marcador sin modelos (p. ej. Blot Toad, ejército 51): punto al azar, como sin agente */ if(i>300)return g.zonePoint(me,1+g.rng.next()*(g.W-2),g.depthGrid(me).mx*g.rng.next(),30);if(i===0||u._dz===undefined){const opts=ZONES.map((z,k)=>{const f=unitF(g,me,u);f[1]=z[0]/30;f[2]=z[1];f[3]=u.weapons.some(w=>w.k==='ranged')?1:0;f[4]=u.kw.includes('HERO')?1:0;return f;});u._dz=sel('deploy',opts);}
   const z=ZONES[u._dz];const jitter=Math.min(1+i*0.05,8);return g.zonePoint(me,z[0]*g.W/30,g.depthGrid(me).mx*(1-z[1]),jitter*g.W/30);};
  A.terrainPoint=(g,p,kind,i)=>{if(i===0)A._tz=sel('terrain'+kind,ZONES.map(z=>[1,z[0]/30,z[1],0,0,0,0,0,0,0]));const z=ZONES[A._tz||0];const j=Math.min(1+i*0.01,10);return g.zonePoint(p,z[0]*g.W/30,Math.max(3.5,8-9*z[1])*g.W/30,j*g.W/30);};
+ // perfil de arma (Core 16.0: «elige uno de los perfiles del grupo»): decisión aprendida; prior = el primero (comportamiento anterior)
+ A.chooseProfile=(g,att,opts,tgt)=>{const f0=tgt&&tgt.models?unitF(g,me,tgt):Z();const fs_=opts.map((n,i)=>{const f=f0.slice();f[0]=1;f[10]=i===0?1:0;return f;});return opts[sel('profile',fs_)];};
+ // dados de Destino (u otras reservas): usar los n más altos o no usar ninguno; prior = usarlos solo si todos son ≥4 (comportamiento anterior)
+ A.useDestiny=(g,kind,n,D)=>{const s_=D.map((v,i)=>[v,i]).sort((a,b)=>b[0]-a[0]).slice(0,n);const vals=s_.map(x=>x[0]);const f=ctxF(g,me,0);f[0]=1;f[1]=vals.reduce((a,b)=>a+b,0)/Math.max(1,vals.length)/6;f[2]=Math.min(...vals)/6;f[3]=n/3;f[4]=D.length/9;f[10]=vals.every(v=>v>=4)?1:0;const no=Z();no[0]=1;no[10]=f[10]?0:1;return sel('destiny:'+String(kind).slice(0,12),[no,f])===1?s_.map(x=>x[1]):null;};
+ // punto elegido entre los mejores candidatos (colocación libre de marcadores); cands[0] = mejor según la heurística anterior
+ A.pickPoint=(g,cands,name)=>{const opts=cands.map((R,i)=>{const od=g.objectives.reduce((m,o)=>Math.min(m,OD(o,R.x,R.y)),30);const ne=g.live(1-me).reduce((m,e)=>e.models.reduce((b,x)=>Math.min(b,Math.hypot(x.x-R.x,x.y-R.y)),m),40);return [1,clamp(od/12),clamp(ne/20),clamp(R.x/G.BOARD.W),clamp(R.y/G.BOARD.H),0,0,0,0,0,i===0?1:0];});return sel('point:'+String(name).slice(0,16),opts);};
  A.goFirst=(g)=>sel('goFirst',[Z(),(()=>{const f=ctxF(g,me,0);f[10]=1;return f;})()])===1;
  A.discardCards=(g,p,hand)=>hand.filter(c=>sel('discard:'+c,[Z(),ctxF(g,me,0)])===1);
  return A;}

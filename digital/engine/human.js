@@ -26,9 +26,11 @@ function makeHuman(session,me,ai){ // ai: agente IA para hooks que el humano no 
   relicPoint(g,p,name,i,opt){const rule=opt&&opt.icon?'a más de 3" de otros elementos de escenario y de todas las unidades, sin tocar un objetivo':'completamente en el campo, a más de 3" de unidades enemigas y a más de 6" de otras reliquias'+(opt&&opt.terr!==undefined?', y completamente en tu territorio':'');const r=slot(()=>({type:'tap',text:(i?'Posición no válida. ':'')+'Coloca '+name+' ('+rule+')',zone:'free',kind:'relic'}));return r.a;},
   terrainPoint(g,p,kind,i){const r=slot(()=>({type:'tap',text:(i?'Posición no válida. ':'')+'Coloca el terreno '+(kind==='large'||kind===1?'grande':'pequeño'),zone:'terrain',kind}));return r.a;},
   pickCasualty(g,u,reason){const r=slot(()=>({type:'casualty',text:(reason==='coherencia'?'Coherencia: retira un modelo de ':'Elige la baja de ')+u.name,unit:uref(g,u),models:u.models.map((m,i)=>({i,x:m.x,y:m.y,r:m.r,bx:m.bx,bz:m.bz,th:m.th,role:m.role||null}))}));return r.a==='auto'?'auto':(Number.isInteger(r.a)?r.a:'auto');},
+  chooseProfile(g,att,opts,tgt){if(opts.length<2)return opts[0];const r=slot(()=>({type:'list',text:att.name+': elige el perfil de arma'+(tgt&&tgt.name?' contra '+tgt.name:''),items:opts.slice(),units:opts.map(()=>null),from:uref(g,att)}));return opts[Math.max(0,Math.min(opts.length-1,r.a))];},
+  useDestiny(g,kind,n,D){const r=slot(()=>({type:'units',text:'Dados de Destino: elige '+n+' para sustituir la tirada de '+kind+' (o ninguno)',n,items:D.map(String),units:D.map(()=>null),optional:true}));const a=Array.isArray(r.a)?r.a:[];return a.length===n?a.slice():null;},
+  hopPoint(g,k,d,i){const r=slot(()=>({type:'tap',text:(i?'Posición no válida. ':'')+'Toad Bait: elige el punto de destino del Blot Toad (a ≤'+d+'" de su posición)',unit:{id:k.id,name:'Blot Toad',o:k.owner,n:1,r:k.r,shape:null}}));return r.a;},
   goFirst(g){return !!slot(()=>({type:'yn',text:'¿Quieres ir primero?'})).a;},
   discardCards(g,p,hand){const r=slot(()=>({type:'units',text:'Descarta cartas (opcional)',n:hand.length,items:hand.map(String),units:hand.map(()=>null),optional:true}));return hand.filter((c,i)=>(r.a||[]).includes(i));},
  };
- for(const k of ['chooseProfile','useDestiny']) if(ai&&ai[k]) H[k]=(...a)=>ai[k](...a);
  return H;}
 module.exports={makeHuman,NeedDecision,lab};
