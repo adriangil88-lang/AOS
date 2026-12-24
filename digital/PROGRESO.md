@@ -347,3 +347,8 @@ Fallos reales corregidos:
 - `engine/relics.js` usaba `Buffer.from` sin protección: en el navegador (iPhone) fallaba con ReferenceError al calcular alturas de terreno en Spearhead. Ahora usa `atob` si no hay Buffer (mismos bytes).
 - Generador de respuestas del oráculo 30 producía taps NaN en Spearhead (polígonos de despliegue de otra forma): corregido (solo el oráculo).
 Límites (dentro del oráculo): V8 vs JavaScriptCore (Math transcendente), 3 parejas con prefijos de 60 pasos, R7/R9 léxicos, huella no cubre cambios de app.js, sin migración entre versiones.
+
+## Oráculo 40 — texto visible al jugador (`audit/gh_oracle40.js`)
+Revisa en partidas humanas (7 parejas, ~460 decisiones/avisos y el registro) todo texto que llega a pantalla: T1 residuos de código (undefined, NaN, [object…), T2 vacíos, T3 opciones indistinguibles, T4 ruido de coma flotante, T5 longitud, T6 estructura de tablas, T7 texto acorde al tipo de decisión, T8 registro. Autoprueba: 13 casos sintéticos + mutante de motor en vivo.
+Fallo real corregido: listas y selecciones con dos unidades de igual etiqueta (p. ej. «Arkanaut Company (5/5)» ×2) eran indistinguibles hasta pulsarlas. `engine/human.js` (`distinguish`) añade ahora « · en (x, y)» a las etiquetas repetidas de unidades distintas.
+Límites en el propio oráculo: no renderiza el HTML de app.js (cubre el 34), no juzga idioma ni traducción, detección léxica, 7 parejas y 70–150 pasos, T3 solo para unidades distintas.

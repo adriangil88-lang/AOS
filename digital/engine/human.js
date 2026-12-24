@@ -5,7 +5,10 @@ class NeedDecision extends Error{constructor(d){super('need');this.d=d;}}
 const lab=(g,it)=>{if(it===null||it===undefined)return'—';if(typeof it==='string'||typeof it==='number')return String(it);if(it.models&&it.name)return `${it.name} (${it.models.length}/${it.n0})`;if(it.x!==undefined&&it.ctrl!==undefined){const i=g.objectives.indexOf(it);return 'Objetivo '+(i+1);}if(it.toad)return 'Marcador Blot Toad ('+Math.round(it.x)+', '+Math.round(it.y)+')';if(it.name)return it.name;if(it.n)return it.n;try{return JSON.stringify(it).slice(0,60);}catch(e){return'?';}};
 const uref=(g,u)=>u&&u.models?{id:u.id,name:u.name,o:u.owner,c:g.centroid(u)}:null;
 function makeHuman(session,me,ai){ // ai: agente IA para hooks que el humano no controla (p.ej. chooseProfile)
- const slot=(mk)=>{const n=session.n++;if(n<session.answers.length)return{hit:true,a:session.answers[n]};throw new NeedDecision({slot:n,...mk()});};
+const distinguish=d=>{if(!d.items||!d.units||d.items.length!==d.units.length)return d;const cnt={};d.items.forEach((t,i)=>{if(d.units[i])(cnt[t]=cnt[t]||[]).push(i);});const items=d.items.slice();let ch=false;
+ for(const t in cnt){const ix=cnt[t];if(ix.length<2)continue;ix.forEach((i,k)=>{const u=d.units[i],c=u&&u.c;items[i]=t+' · '+(c?'en ('+Math.round(c.x)+', '+Math.round(c.y)+')':'nº '+(k+1));ch=true;});}
+ if(!ch)return d;const seen={};items.forEach((t,i)=>{if(d.units[i]){seen[t]=(seen[t]||0)+1;if(seen[t]>1)items[i]=t+' nº '+seen[t];}});return{...d,items};};
+ const slot=(mk)=>{const n=session.n++;if(n<session.answers.length)return{hit:true,a:session.answers[n]};throw new NeedDecision(distinguish({slot:n,...mk()}));};
  const H={human:true,
   notify(g,kind,data){const n=session.n++;if(n<session.answers.length)return;throw new NeedDecision({slot:n,type:'note',kind,data});},
   decide(g,name,ctx){return !!slot(()=>({type:'yn',text:String(name),unit:uref(g,ctx&&ctx.unit)})).a;},
