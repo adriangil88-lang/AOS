@@ -45,7 +45,7 @@ function showPop(title,html){hd.textContent='⠿ '+title;bd.innerHTML=html;pop.s
 addEventListener('resize',()=>{if(pop.style.display!=='none')fitPop();});
 function hidePop(){pop.style.display='none';}
 const SAVE='aos_save_v1';
-const save=()=>{try{localStorage.setItem(SAVE,JSON.stringify({o:H.o,answers:H.answers,fast:H.fast}));}catch(e){}};
+const save=()=>{try{localStorage.setItem(SAVE,JSON.stringify({o:H.o,answers:H.answers,fast:H.fast,ev:AOS.ver}));}catch(e){}};
 const answer=a=>{hidePop();H.answers.push(a);save();setTimeout(step,10);};
 const esc=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
 // ---------- bucle humano ----------
@@ -92,7 +92,8 @@ if('serviceWorker' in navigator){const had=!!navigator.serviceWorker.controller;
  $('updGo').onclick=()=>location.reload();$('updX').onclick=()=>$('updBar').style.display='none';}
 fetch('sw.js',{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/V\s*=\s*'([^']+)'/);if(m)$('ver').textContent=m[1];}).catch(()=>{});
 
-function refreshCont(){let sv=null;try{sv=JSON.parse(localStorage.getItem(SAVE));}catch(e){}$('cont').style.display=sv?'block':'none';if(sv)$('cont').textContent=`↩ Continuar partida guardada (${sv.answers.length} decisiones)`;}
+function refreshCont(){let sv=null;try{sv=JSON.parse(localStorage.getItem(SAVE));}catch(e){}const dif=!!sv&&sv.ev!==AOS.ver;$('cont').style.display=sv?'block':'none';$('contDel').style.display=dif?'block':'none';$('cont').dataset.ok='';if(sv)$('cont').textContent=dif?`⚠ Guardada con otra versión de la app (${sv.answers.length} decisiones): puede no coincidir. Toca para intentarlo`:`↩ Continuar partida guardada (${sv.answers.length} decisiones)`;}
+$('contDel').onclick=()=>{try{localStorage.removeItem(SAVE);}catch(e){}refreshCont();};
 $('cont').onclick=()=>{let sv=null;try{sv=JSON.parse(localStorage.getItem(SAVE));}catch(e){}if(!sv)return;H={o:sv.o,answers:sv.answers,fast:sv.fast};NN=[sv.o.nnA,sv.o.nnB];showGame();$('sl').style.display='none';$('pp').style.display='none';R=null;step();};
 refreshCont();
 

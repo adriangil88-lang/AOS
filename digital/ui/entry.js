@@ -36,4 +36,4 @@ function playHuman(o,answers){
   return{done:true,frames,log:G0.log.slice(),vp:r.vp,winner:r.w,A:r.A,B:r.B,slots:session.n};}
  catch(e){if(e instanceof H.NeedDecision)return{need:e.d,snap:snap(G0,'Decisión'),log:G0.log.slice(),frames,slots:session.n};throw e;}
  finally{T.Game.prototype.runBattle=orig;}}
-globalThis.AOS={armies,play,playHuman};
+globalThis.AOS={armies,play,playHuman,ver:typeof __ENGINE_VER__!=='undefined'?__ENGINE_VER__:'dev'};

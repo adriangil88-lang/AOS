@@ -45,7 +45,7 @@ function respuesta(d,rnd,W,Hh,intento,snap){switch(d.type){
  case 'move':{const kinds=['normal','run','none'].concat(d.inCombat?['retreat']:[]);const k=kinds[Math.floor(rnd()*kinds.length)];return k==='none'?{kind:'none'}:{kind:k,dest:{x:2+rnd()*(W-4),y:2+rnd()*(Hh-4)}};}
  case 'casualty':return rnd()<0.5?'auto':d.models[Math.floor(rnd()*d.models.length)].i;
  case 'tap':{const z=d.zone;if(z==='deploy'&&d.unit&&snap&&snap.map&&snap.map.poly){const base=(d.unit.o+(intento>=6&&intento%2?1:0))%2;const ene=(snap.units||[]).filter(u=>u.o!==d.unit.o&&u.m).flatMap(u=>u.m.map(m=>[m[0],m[1]]));const own=(snap.units||[]).filter(u=>u.m).flatMap(u=>u.m.map(m=>[m[0],m[1]]));const ter=snap.terrain||[];
-  for(let t=0;t<40;t++){const pol=snap.map.poly[base]||snap.map.poly[0];const q=pol[Math.floor(rnd()*pol.length)];const xs=q.map(v=>v[0]),ys=q.map(v=>v[1]);const x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);const m=Math.min(2.5,(x1-x0)/2,(y1-y0)/2);const x=x0+m+rnd()*(x1-x0-2*m),y=y0+m+rnd()*(y1-y0-2*m);
+  for(let t=0;t<40;t++){const pol0=snap.map.poly[base]||snap.map.poly[0];const pol=typeof pol0[0][0]==='number'?[pol0]:pol0;const q=pol[Math.floor(rnd()*pol.length)];const xs=q.map(v=>v[0]),ys=q.map(v=>v[1]);const x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);const m=Math.min(2.5,(x1-x0)/2,(y1-y0)/2);const x=x0+m+rnd()*(x1-x0-2*m),y=y0+m+rnd()*(y1-y0-2*m);
    if(ene.some(e=>Math.hypot(e[0]-x,e[1]-y)<11))continue;if(own.some(e=>Math.hypot(e[0]-x,e[1]-y)<3.5))continue;if(ter.some(f=>x>f.x0-3&&x<f.x1+3&&y>f.y0-3&&y<f.y1+3))continue;return{x,y};}}
   return{x:2+rnd()*(W-4),y:2+rnd()*(Hh-4)};}}}
 module.exports={cargar,respuesta,rngf};
