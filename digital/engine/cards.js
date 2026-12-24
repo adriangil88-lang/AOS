@@ -19,6 +19,21 @@ P.initCards=function(cfg){
  this.hand=[[],[]];this.deck=[[],[]];this.discard=[[],[]];this.aside=[[],[]];this.tt=null;
  const names=(cfg&&cfg.decks)||['Fire and Jade','Fire and Jade'];this.deckFiles=names.map(n=>FILES[n]);if(this.initCommands)this.initCommands();if(this.initCP)this.initCP();
  for(let p=0;p<2;p++){this.deck[p]=this.deckList(names[p]).slice();for(let i=this.deck[p].length-1;i>0;i--){const j=Math.floor(this.rng.next()*(i+1));[this.deck[p][i],this.deck[p][j]]=[this.deck[p][j],this.deck[p][i]];}}
+ // API de cartas que usan los manuales (Predict the Future, Cheat Destiny, The Officar's Order, Infernal Gateway): antes no existía y esas habilidades no funcionaban nunca
+ this._officar=[null,null];this._noCmd={};
+ const kp=()=>this.round+'.'+this.turn+'.'+this.phase;this._cmdKey=kp;
+ this.cards={
+  discarded:p=>this.discard[p].length,
+  // Cheat Destiny: en vez de descartar la carta usada, vuelve boca abajo al fondo del mazo
+  toBottom:(p,card)=>{const i=this.discard[p].lastIndexOf(card);if(i<0)return;this.discard[p].splice(i,1);this.deck[p].push(card);this.say(`  J${p+1}: la carta ${card} vuelve al fondo del mazo (Cheat Destiny)`);},
+  // Predict the Future: mira hasta n cartas de arriba del mazo y las devuelve, en el orden que quiera, arriba o abajo
+  predict:(p,n,ag)=>{const top=this.deck[p].splice(0,Math.min(n,this.deck[p].length));if(!top.length)return;const rest=top.slice();let arriba=0,abajo=0;
+   while(rest.length){let c=rest[0];if(rest.length>1&&ag.choose)c=ag.choose(this,'Predict the Future: ¿qué carta devuelves ahora? (la última que vuelva arriba quedará encima del mazo)',rest.slice(),{})||rest[0];rest.splice(rest.indexOf(c),1);
+    const d=ag.choose?ag.choose(this,'Predict the Future: «'+c+'» vuelve a…',['Arriba del mazo','Abajo del mazo'],{}):'Arriba del mazo';
+    if(d==='Abajo del mazo'){this.deck[p].push(c);abajo++;}else{this.deck[p].unshift(c);arriba++;}}
+   this.say(`  J${p+1} mira ${top.length} carta(s) del mazo (Predict the Future): ${arriba} arriba, ${abajo} abajo`);},
+  // The Officar's Order: al empezar la ronda aparta una carta de la mano; al usar su command no se descarta sino que vuelve a la mano (no puede usarse en esa misma fase)
+  officar:p=>{if(!this.hand[p].length)return;const ag=this.agents[p];const l=this.hand[p].slice();const c=ag.choose?ag.choose(this,"The Officar's Order: aparta una carta de tu mano",l,{})||l[0]:l[0];const i=this.hand[p].indexOf(c);if(i<0)return;this.hand[p].splice(i,1);this.aside[p].push(c);this._officar[p]=c;this.say(`  J${p+1} aparta la carta ${c} (The Officar's Order)`);}};
  this.on('startTurn',()=>{this.tt={ctrl0:this.objectives.map(o=>o.ctrl),destroyed:[[],[]],fought:[[],[]],slainGen:[false,false],slainT:[0,0],atk:new Map(),killedNear:[[],[]]};});
  this.on('destroyed',(g,{unit,src})=>{if(!this.tt)return;this.tt.destroyed[unit.owner].push(unit);if(unit.general)this.tt.slainGen[unit.owner]=true;if(src&&src.owner!==unit.owner&&this.relics)this.tt.killedNear[src.owner].push({src,rel:this.relics.some(r=>nearPt(src,r,3))});});
  this.on('fought',(g,{unit})=>{if(this.tt)this.tt.fought[unit.owner].push(unit);});

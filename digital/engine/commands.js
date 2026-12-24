@@ -79,10 +79,12 @@ P.useCommands=function(win,ctx){
    else if(w.phase===win.phase)ok=win.stage==='end'?((w.side==='enemy'||w.side==='any')&&p!==this.active):((w.side==='own'||w.side==='any')&&p===this.active);
    if(!ok)continue;
    if(!this.hand[p].includes(card)&&!(this.aside&&this.aside[p].includes(card)))continue;
+   if(this._noCmd&&this._noCmd[card]===this._cmdKey())continue; // The Officar's Order: no se puede usar el command de la carta en la misma fase en que volvió a la mano
    if(!c.can(this,p,ctx||{}))continue;
    const use=ag.decide?ag.decide(this,'Command '+cn,{card,ctx}):this.rng.next()<0.3;
    if(!use)continue;
-   if(this.hand[p].includes(card))this.hand[p].splice(this.hand[p].indexOf(card),1);else this.aside[p].splice(this.aside[p].indexOf(card),1);this.discard[p].push(card);
+   if(this._officar&&this._officar[p]===card&&this.aside[p].includes(card)){this.aside[p].splice(this.aside[p].indexOf(card),1);this.hand[p].push(card);this._noCmd[card]=this._cmdKey();this._officar[p]=null;}else{
+   if(this.hand[p].includes(card))this.hand[p].splice(this.hand[p].indexOf(card),1);else this.aside[p].splice(this.aside[p].indexOf(card),1);this.discard[p].push(card);}
    if(!this.human(p))this.note('auto',{owner:p,name:cn,text:`La IA (J${p+1}) usa el command ${cn} (carta ${card})`});
    this.say(`  J${p+1} usa el command ${cn} (carta ${card})`);this.emit('commandUsed',{player:p,command:cn,card});
    this.trackSetup(()=>{this._abOwner=p;try{return c.run(this,p,ag,ctx||{});}finally{this._abOwner=undefined;}});
