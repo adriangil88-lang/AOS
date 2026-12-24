@@ -72,7 +72,7 @@ function row(t,v){return `<tr><td>${t}</td><td><b>${v}</b></td></tr>`;}
 function doNote(d,f,ov0){const n=d.data;
  if(H.fast&&d.kind!=='auto'){return answer('ok');}
  if(d.kind==='table'){drawFrame(f,ov0);const sg=x=>x>0?'+'+x:x;
-  showPop(`${esc(n.att)} ataca a ${esc(n.tgt)}`,`<p>Arma: <b>${esc(n.w)}</b> · ${n.models} modelo(s) · Ataques ${esc(n.A)}</p><table>${row('Impactar',n.hit+'+'+(n.hitMod?` (${sg(n.hitMod)})`:''))}${row('Herir',n.wound+'+'+(n.woundMod?` (${sg(n.woundMod)})`:''))}${row('Salvación del objetivo',n.save+'+'+(n.rend?` (perforación −${n.rend})`:''))}${n.ward?row('Protección (ward)',n.ward+'+'):''}${row('Daño',esc(n.dmg))}</table><p>Un 1 natural siempre falla; un 6 en impactar es crítico.</p><button class="o go" id="ok">Tirar dados 🎲</button>`);
+  showPop(`${esc(n.att)} ataca a ${esc(n.tgt)}`,`<p>Arma: <b>${esc(n.w)}</b> · ${n.models} modelo(s) · Ataques ${esc(n.A)}</p><table>${row('Impactar',n.hit+'+'+(n.hitMod?` (${sg(n.hitMod)})`:'')+(n.hitCov?` · ${n.hitCov.n} modelo(s) con Cover: ${n.hit}+ (${sg(n.hitCov.mod)})`:''))}${row('Herir',n.wound+'+'+(n.woundMod?` (${sg(n.woundMod)})`:''))}${row('Salvación del objetivo',n.save+'+'+(n.rend?` (perforación −${n.rend})`:''))}${n.ward?row('Protección (ward)',n.ward+'+'):''}${row('Daño',esc(n.dmg))}</table><p>Un 1 natural siempre falla; un 6 en impactar es crítico.</p><button class="o go" id="ok">Tirar dados 🎲</button>`);
   $('ok').onclick=()=>answer('ok');return;}
  if(d.kind==='dice'){drawFrame(f,ov0);const rec=n.rec;const by={};for(const r of rec){const a=by[r.k]=by[r.k]||[];for(const v of (r.vals||[r.v]))a.push(v);}
   const names={hit:'Impactos',wound:'Heridas',save:'Salvaciones',charge:'Carga',cast:'Conjuro',ward:'Protección (ward)'};

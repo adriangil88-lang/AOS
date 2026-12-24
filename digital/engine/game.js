@@ -121,7 +121,7 @@ class Game{
     const _anti=new Set();for(const ab of this.weaponAbils(w)){const a=ab.match(/^Anti-([A-Za-z\- ]+)\s*\(\+1 Rend\)/i);if(a){const k=a[1].trim().toUpperCase();if(_anti.has(k))continue;_anti.add(k);if(tgt.kw.includes(k)||(k==='CHARGE'&&tgt.chargedTurn===this.round*10+this.turn)||(k==='HERO'&&tgt.kw.includes('HERO')))rend++;}}
     rend+=this.fx(att,'rend',ctx).sum+this.fx(tgt,'rend_against',ctx).sum;if(!comp)rend+=0;rend=Math.max(0,rend);
     let dmgChar=w.d;
-    const _hv=this.human(att.owner)||this.human(tgt.owner);if(_hv){this._rec=[];this.note('table',{att:att.name,tgt:tgt.name,w:w.n,models:models.length,A:w.a,hit:parseInt(w.h)||6,hitMod:this.fx(att,'hit',ctx).sum+this.fx(tgt,'hit_against',ctx).sum-(this.cover(att,tgt,mode)?1:0)-(mode==='ranged'&&this.isGuarded(tgt)?1:0),wound:parseInt(w.w)||6,woundMod:this.fx(att,'wound',ctx).sum+this.fx(tgt,'wound_against',ctx).sum,save:tgt.sv,rend,ward:this.wardOf(tgt),dmg:w.d,owner:att.owner,tgtOwner:tgt.owner},[att.owner,tgt.owner]);}
+    const _hv=this.human(att.owner)||this.human(tgt.owner);if(_hv){this._rec=[];this.note('table',{att:att.name,tgt:tgt.name,w:w.n,models:models.length,A:w.a,hit:parseInt(w.h)||6,hitMod:(()=>{const cl=x=>Math.max(-1,Math.min(1,x));const b=this.fx(att,'hit',ctx).sum+this.fx(tgt,'hit_against',ctx).sum-(mode==='ranged'&&this.isGuarded(tgt)?1:0);const cn=models.filter(m=>this.cover(att,tgt,mode,m)).length;return cl(b-(cn===models.length&&cn>0?1:0));})(),hitCov:(()=>{const cl=x=>Math.max(-1,Math.min(1,x));const b=this.fx(att,'hit',ctx).sum+this.fx(tgt,'hit_against',ctx).sum-(mode==='ranged'&&this.isGuarded(tgt)?1:0);const cn=models.filter(m=>this.cover(att,tgt,mode,m)).length;return cn>0&&cn<models.length?{n:cn,mod:cl(b-1)}:null;})(),wound:parseInt(w.w)||6,woundMod:Math.max(-1,Math.min(1,this.fx(att,'wound',ctx).sum+this.fx(tgt,'wound_against',ctx).sum)),save:tgt.sv,rend,ward:this.wardOf(tgt),dmg:w.d,owner:att.owner,tgtOwner:tgt.owner},[att.owner,tgt.owner]);}
     for(let i=0;i<A;i++){
      this.stats.attacks++;
      if(w.noSequence){if(this.rng.d6()>=w.noSequence.roll)pool+=w.noSequence.mortal;continue;}
@@ -144,7 +144,7 @@ class Game{
      let hits=(critHit&&crit2)?2:1;if(critHit&&this.fx(att,'critD6',ctx).has)hits=this.rng.d6();
      for(let h=0;h<hits;h++){
       // WOUND
-      let wn;const wneed=parseInt(w.w)||6;const wr=this.roll(att.owner,'wound');const repW=this._rep;let wmod=this.fx(att,'wound',ctx).sum+this.fx(tgt,'wound_against',ctx).sum;wmod=Math.max(-1,Math.min(1,wmod));if(repW)wmod=0;
+      let wn;const wneed=parseInt(w.w)||6;const autoW=critHit&&critAW;const wr=autoW?(this.rng.d6(),7):this.roll(att.owner,'wound');const repW=autoW?false:this._rep; /* Crit (Auto-wound): no se hace tirada de herir; el dado se consume (misma secuencia aleatoria) pero no se muestra ni cuenta como tirada */let wmod=this.fx(att,'wound',ctx).sum+this.fx(tgt,'wound_against',ctx).sum;wmod=Math.max(-1,Math.min(1,wmod));if(repW)wmod=0;
       wn=(critHit&&critAW)?true:(wr!==1&&wr+wmod>=wneed);if(wn&&wr<=3&&this.fx(tgt,'failLow',ctx).has)wn=false;
       if(!wn&&!repW&&this.rerollHook('wound',att)){const w2=this.roll(att.owner,'wound');wn=w2!==1&&w2+wmod>=wneed;}
       if(!wn&&this.failHook&&this.failHook('wound',att,att,tgt))wn=true;
