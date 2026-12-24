@@ -6,6 +6,6 @@ P.on=function(ev,fn,prio){fn._p=prio||0;if(this._curOwner!==undefined)fn._o=this
 P.emit=function(ev,data){let hs=(this._h&&this._h[ev])||[];
  // Core 12.0, paso 3: las habilidades de inicio de ronda las usa primero el jugador activo (el del primer turno) y después su rival.
  if(ev==='startRound'&&this.firstPlayer!==null&&this.firstPlayer!==undefined&&hs.some(f=>f._o!==undefined)){const r=f=>f._p*10+(f._o===undefined?0:(f._o===this.firstPlayer?0:1));hs=hs.map((f,i)=>[f,i]).sort((x,y)=>r(x[0])-r(y[0])||x[1]-y[1]).map(x=>x[0]);}
- for(const fn of hs)fn(this,data);};
+ this._inH=(this._inH||0)+1;try{for(const fn of hs)fn(this,data);}finally{this._inH--;}};
 const od=P.destroy;P.destroy=function(u,src){od.call(this,u,src);this.emit('destroyed',{unit:u,src});};
 module.exports={};

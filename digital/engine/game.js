@@ -19,6 +19,8 @@ class Game{
   this.units=[];this.agents=cfg.agents;this.objectives=cfg.map.objectives.map((o,i)=>({...o,id:i,ctrl:null}));this.terrain=cfg.terrain||[];
   this.active=0;this.underdog=null;this.over=false;this.hooks=cfg.hooks||{};this.firstPlayer=null;this.tacticsScored=[0,0];this.stats={attacks:0,dmg:[0,0],kills:[0,0]};}
  // Dados visibles (norma del usuario): toda tirada fuera de _rec (combate/carga/conjuro/roll-off…) en una partida con jugador humano sale como aviso 'dice' ANTES de aplicar su efecto.
+ // Efectos automáticos derivados de eventos (pasivas): se anuncian al jugador ANTES de ocurrir (aviso 'auto'), salvo dentro de habilidades ya anunciadas o ataques con tabla.
+ _ann(text){if(!this._inH||this._abName||this._rec||this._inAnn||!this.humanSeats||!this.humanSeats.length)return;this._inAnn=true;try{this.note('auto',{text:'Efecto automático: '+text},[0,1]);}finally{this._inAnn=false;}}
  _wrapDice(){const r=this.rng,g=this;r.d6=function(){const v=RNG.prototype.d6.call(this);g._autoDie(v,6);return v;};r.d3=function(){const p=g._inAuto;g._inAuto=true;let raw;try{raw=this.d6();}finally{g._inAuto=p;}const v=Math.ceil(raw/2);g._autoDie(v,3);return v;};r.d6raw=function(){const p=g._inAuto;g._inAuto=true;try{return this.d6();}finally{g._inAuto=p;}};}
  _autoDie(v,f){if(this._rec||this._inAuto||!this.humanSeats||!this.humanSeats.length)return;this._inAuto=true;try{const k=this._abName||'Tirada';this.note('dice',{rec:[{o:this._abOwner,k:k+(f===3?' (D3)':''),n:1,v,vals:null}],att:k,tgt:''},[0,1]);}finally{this._inAuto=false;}}
  say(m){if(this.cfg.verbose)console.log(m);this.log.push(m);}
@@ -36,7 +38,7 @@ class Game{
  // Ordinal de unidad ESTABLE dentro de la partida (id global − id mínimo de la partida): los ids de unidad son un contador global que en la app no se reinicia entre partidas; las heurísticas que
  // reparten posiciones por id (ai.js, sim_test.js) usaban u.id%5 y por eso el resultado dependía de cuántas partidas se habían jugado antes (oráculo 28).
  ord(u){if(this._idBase===undefined){const ids=this.units.map(x=>x.id).filter(Number.isFinite);this._idBase=ids.length?Math.min(...ids)-1:0;}return u.id-this._idBase;}
- addFx(u,fx){if(!u)return fx;fx.src=this.active;fx.own=this._curOwner!==undefined?this._curOwner:(this._abOwner!==undefined?this._abOwner:this.active);fx.born={round:this.round,turn:this.turn,phase:this.phase};u.fx.push(fx);return fx;}
+ addFx(u,fx){if(!u)return fx;this._ann(`${u.name} (J${u.owner+1}): ${fx.k}${fx.v!==undefined&&fx.v!==null?' '+fx.v:''}${fx.until?' hasta '+fx.until:''}`);fx.src=this.active;fx.own=this._curOwner!==undefined?this._curOwner:(this._abOwner!==undefined?this._abOwner:this.active);fx.born={round:this.round,turn:this.turn,phase:this.phase};u.fx.push(fx);return fx;}
  expire(kind){for(const u of this.units)u.fx=u.fx.filter(f=>!(f.until===kind));}
  fx(u,k,ctx){let s=0,set=null,has=false,setRk=null;const _cw=ctx&&ctx.w&&ctx.att===u&&COMPK.has(k)&&this.hasAb(ctx.w,'Companion');for(const f of u.fx){if(f.k!==k)continue;if(f.cond&&!f.cond(ctx||{},this))continue;if(_cw&&!f.comp){const v=f.set!==undefined?f.set:(f.flag?1:(typeof f.v==='function'?f.v(ctx||{},this):f.v));if(f.set!==undefined||f.flag||!(v<0))continue;} // Companion: solo se aplican modificadores negativos
   if(f.set!==undefined){ // Core 29.0/30.0: gana el efecto «aplicado más recientemente»; los pasivos (y efectos persistentes, 28.1) del jugador activo son más recientes que los del rival y estos que los neutrales
@@ -203,6 +205,6 @@ class Game{
   let extra=0;while(u.models.length>1&&u.models.length<=40&&!G.coherent(u)){const k=this.casualtyIndex(u,'coherencia');const m=u.models.splice(k,1)[0];extra++;if(this.emit)this.emit('modelSlain',{unit:u,model:m,src});}
   return extra;}
  destroy(u,src){u.destroyed=true;u.models=[];u.dmg=0;this.say(`  ✖ ${u.name} (J${u.owner+1}) destruida`);if(src)this.stats.kills[src.owner]++;if(this.hooks.onDestroy)this.hooks.onDestroy(this,u);}
- mortal(tgt,n,src){if(n>0&&this.humanSeats&&this.humanSeats.length&&(this.human(tgt.owner)||(src&&this.human(src.owner))))this.note('auto',{text:`${n} de daño mortal a ${tgt.name}${src?' por '+src.name:''}`});return this.applyDamage(tgt,n,src);}
+ mortal(tgt,n,src){if(n>0&&!(this.human(tgt.owner)||(src&&this.human(src.owner))))this._ann(`${n} de daño mortal a ${tgt.name}${src?' por '+src.name:''}`);if(n>0&&this.humanSeats&&this.humanSeats.length&&(this.human(tgt.owner)||(src&&this.human(src.owner))))this.note('auto',{text:`${n} de daño mortal a ${tgt.name}${src?' por '+src.name:''}`});return this.applyDamage(tgt,n,src);}
 }
 module.exports={Game,makeUnit,PHASES,parseMove,resetIds:()=>{UID=1;}};

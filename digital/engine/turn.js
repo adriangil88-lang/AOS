@@ -21,7 +21,7 @@ P.retreatDest=function(u,dest,max){const c=this.centroid(u),keep=u.models;const 
 P._translate0=function(u,dest,maxD,rule){if(u.models.some(G.isOval)){const r=this._translate(u,dest,maxD,rule,true);if(r>0)return r;return this._translate(u,dest,maxD,rule,false);}return this._translate(u,dest,maxD,rule,true);};
 // Core 15.0: cada modelo elige su propio trayecto (puede rodear modelos y terreno) mientras ninguna parte de su peana recorra más que el máximo. El desplazamiento rígido de la unidad es un caso particular;
 // si choca antes de alcanzar el destino, se prueban trayectos rectos alternativos (rodeos) con el mismo recorrido máximo y se elige el que acaba más cerca del destino pedido.
-P.translate=function(u,dest,maxD,rule){
+P.translate=function(u,dest,maxD,rule){this._ann(`${u.name} (J${u.owner+1}) se mueve hasta ${maxD}"`);
  const c0=this.centroid(u),L=Math.hypot(dest.x-c0.x,dest.y-c0.y);const want=Math.min(maxD,L);
  const orig=u.models.map(m=>({...m}));const r0=this._translate0(u,dest,maxD,rule);
  if(r0>=want-1||L<1e-6||this._noDetour)return r0;

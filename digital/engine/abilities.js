@@ -32,7 +32,7 @@ P.runOps=function(ops,ctx){
   if(op.note)continue;
   if(op.todo){ctx.unresolved=(ctx.unresolved||[]).concat([op.todo]);this.unresolved=(this.unresolved||0)+1;}
  }};
-P.returnModels=function(u,n){if(this.fx(u,'noHeal',{}).has)return;const have=u.models.length;const max=Math.max(0,u.n0-have);n=Math.min(n,max);
+P.returnModels=function(u,n){if(this.fx(u,'noHeal',{}).has)return;const have=u.models.length;const max=Math.max(0,u.n0-have);n=Math.min(n,max);if(n>0)this._ann(`${u.name} (J${u.owner+1}) recupera ${n} modelo(s)`);
  // Core 22.0: los modelos se colocan de uno en uno (15.1) a coherency range (½") de modelos de la unidad que NO hayan sido devueltos/añadidos en esta fase; con 7+ modelos (contando el nuevo),
  // a ≤½" de al menos 2 de ellos. Solo pueden quedar en combate con una unidad enemiga si su unidad ya estaba en combate con ella. Sin solapar modelos ni salirse del tablero (no hay otra restricción de distancia a enemigos).
  const G2=require('./geom.js');const pk=this.round+'.'+this.turn+'.'+this.phase;const CR=(u.coh||0.5)+1e-9;
@@ -50,5 +50,5 @@ P.returnModels=function(u,n){if(this.fx(u,'noHeal',{}).has)return;const have=u.m
     const near=orig.filter(o=>G2.gap(c,o)<=CR).length;if(near<(u.models.length+1>=7?2:1))continue;
     const cand=u.models.concat([c]);if(!G2.coherent({models:cand,coh:u.coh}))continue;u.models.push({...c,_addP:pk});placed=true;}}}
   if(!placed)break;}};
-P.heal=function(u,n){if(!u||this.fx(u,'noHeal',{}).has)return 0;const b=u.dmg;u.dmg=Math.max(0,u.dmg-n);return b-u.dmg;};
+P.heal=function(u,n){if(!u||this.fx(u,'noHeal',{}).has)return 0;if(u.dmg>0&&n>0)this._ann(`${u.name} (J${u.owner+1}) se cura ${n}`);const b=u.dmg;u.dmg=Math.max(0,u.dmg-n);return b-u.dmg;};
 module.exports={};
