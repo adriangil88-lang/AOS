@@ -22,7 +22,10 @@ function auditar(idx,nuevo,ex){const v=[];ex=ex||(n=>fs.existsSync(path.join(__d
  for(const [pdf,n] of FUENTES){const c=idx.filter(x=>x.pdf===pdf).length;if(c!==n)v.push(`${pdf}: ${c} frases en el índice, se esperaban ${n}`);}
  return v;}
 function main(){const idx=JSON.parse(fs.readFileSync(IDX,'utf8'));const v=auditar(idx,reextraer());const c={};for(const x of idx){const k=x.pdf.slice(0,16)+' · '+x.estado;c[k]=(c[k]||0)+1;}
- console.log('Oráculo 72: '+idx.length+' frases indexadas de 3 PDFs.');for(const k in c)console.log('  '+k+': '+c[k]);console.log('Límites:');LIMITS.forEach((l,i)=>console.log(' '+(i+1)+'. '+l));
+ console.log('Oráculo 72: '+idx.length+' frases indexadas de 3 PDFs.');for(const k in c)console.log('  '+k+': '+c[k]);
+ {const cit=new Map();for(const x of idx)if(x.estado==='cubierta')for(const o of x.orac)cit.set(o,(cit.get(o)||0)+1);const amplio=o=>cit.get(o)>6;let propias=0,soloAmplias=0,c=0;for(const x of idx)if(x.estado==='cubierta'){c++;if(x.orac.some(o=>!amplio(o)))propias++;else soloAmplias++;}
+  console.log(`Medida de anclaje: de ${c} frases «cubiertas», ${propias} tienen al menos un oráculo específico (citado por ≤6 frases) y ${soloAmplias} dependen SOLO de oráculos amplios (citados por >6 frases). Ninguna frase tiene aún una aserción propia registrada (ancla prueba#etiqueta): límite declarado.`);}
+console.log('Límites:');LIMITS.forEach((l,i)=>console.log(' '+(i+1)+'. '+l));
  if(v.length){console.log('VIOLACIONES ('+v.length+'):');v.slice(0,20).forEach(x=>console.log('  '+x));process.exit(1);}console.log('Sin violaciones.');}
 function selftest(){const idx=JSON.parse(fs.readFileSync(IDX,'utf8'));const nuevo=idx.map(x=>({...x}));let ok=true;
  const base=auditar(idx,nuevo);if(base.length){console.log('✘ base no limpia: '+base[0]);ok=false;}
