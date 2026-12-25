@@ -501,3 +501,7 @@ Revisadas frase a frase `ghEruptionEnd/ghEruption`, `ghActivate`, `ghFightThroug
 - Fallos reales corregidos: Seed of Rebirth con noHeal (unidad destruida), crit5 en re-tirada de impactar, tamaño n0 de unidades de reemplazo / Endless Legions, efectos persistentes al volver, despliegue (empaquetado sistemático: relajado ~7%).
 - Límites (dentro del oráculo): erratas de ejércitos fuera de Spearhead, Doubles 2v2 no implementado, estados N/E/O declarados.
 - Regresión: 68 oráculos + 40 + 30 + 66 + 69 limpios; sim base idéntica; app aos-v175.
+
+## Oráculo 71 — invariantes de partida completa (independiente, solo lee estado)
+- 24 partidas completas auditadas turno a turno: tablero, solapes, coherencia (redondas), daño<vida, destruidas sin modelos, tamaño, PV monótonos y ≤60, ronda ≤5, conservación de modelos, vencedor=PV. Autoprueba con 7 mutantes de estado. Sin violaciones; límites dentro del oráculo.
+- Oráculo 69: nueva evidencia R1 (ocupación 0.29–0.36 en los despliegues relajados; el límite no se debe a falta de superficie).
