@@ -43,7 +43,7 @@ const mkGame=plan=>{let g=null;const P=Game.prototype,o=P.runBattle;P.runBattle=
   att.fx=[];tgt.fx=[];att.models.forEach((m,i)=>{m.x=30+(i%3)*0.1;m.y=22;});tgt.models.forEach(m=>{m.x=30;m.y=22+att.models[0].r+tgt.models[0].r+0.3;});
   att.weapons=[{n:'T',k:'melee',a:'1',h:'4+',w:'4+',r:'0',d:'1',ab:'Crit (Mortal)'}];att.hp=tgt.hp=1e5;tgt.sv=7;tgt.ward=0;
   for(const nd of [1,2,3]){const N=2500*MUL;let dT=0,dU=0,dF=0,rageBad=0,fb=0;
-   for(let i=0;i<N;i++){att.dmg=0;tgt.dmg=0;g.gh.rage=[3,0];g.gh.fury=[0,0];g.gh.fury[1]=0;g.agents[0].choose=(gm,name,list)=>/dados/.test(name)?String(Math.min(nd,list.length-1)):list[0];g.ghEruption(att,tgt,[tgt]);dT+=tgt.dmg;dU+=att.dmg;dF+=g.gh.fury[1];if(g.gh.rage[0]!==3-nd)rageBad++;}
+   for(let i=0;i<N;i++){att.dmg=0;tgt.dmg=0;g.gh.rage=[3,0];g.gh.fury=[0,0];g.gh.fury[1]=0;g.agents[0].choose=(gm,name,list)=>/Eruption/.test(name)&&/dados/.test(name)?String(Math.min(nd,list.length-1)):list[0];g.ghEruption(att,tgt,[tgt]);dT+=tgt.dmg;dU+=att.dmg;dF+=g.gh.fury[1];if(g.gh.rage[0]!==3-nd)rageBad++;}
    hit('ERUPT');if(rageBad)viol('ERUPT-RAGE',`${nd} dados: el gasto de rabia no es ${nd} en ${rageBad} casos`);
    // sin críticos: la Crit (Mortal) no debe aplicar; daño al objetivo = hits normales (4+ → 1/2) * wound 4+ (1/2) * sin save (sv 7) * d1 + mortales por 6: nd/6*2 (un enemigo en combate) 
    const expT=nd*(pr(4)*pr(4))+nd*(1/6)*2;const expU=nd*(1/6)*2;const expF=nd*(1/6);
@@ -51,9 +51,9 @@ const mkGame=plan=>{let g=null;const P=Game.prototype,o=P.runBattle;P.runBattle=
    chk('daño-obj',dT/N,expT,Math.sqrt(nd*1.6+0.2));chk('daño-propio',dU/N,expU,Math.sqrt(nd*0.5+0.1));chk('furia-rival',dF/N,expF,Math.sqrt(nd*0.14+0.01));}}
  // ---------- B2. Fight Through the Pain ----------
  {g.agents[1]={choose:(gm,name,list)=>/rabia/.test(name)?list[list.length-1]:list[0]};tgt.owner=1;const N=3000*MUL;
-  for(const [rg,fy,pool] of [[5,5,6],[3,7,6],[4,2,9],[2,5,1]]){let heal=0,fb=0,rb=0;const nsp=Math.min(rg,fy,pool);
+  for(const [rg,fy,pool] of [[5,5,6],[3,7,6],[4,2,9],[2,5,1]]){let heal=0,fb=0,rb=0;const nsp=rg;/* tarjeta: «any number of rage dice»; se gasta toda la rabia; la furia baja a un mínimo de 0 */const bin=(n,k)=>{let c=1;for(let i=0;i<k;i++)c=c*(n-i)/(i+1);return c*Math.pow(4/6,k)*Math.pow(2/6,n-k);};let em=0,e2=0;for(let k=0;k<=nsp;k++){const hh=Math.min(k,pool);em+=bin(nsp,k)*hh;e2+=bin(nsp,k)*hh*hh;}
    for(let i=0;i<N;i++){g.gh.rage=[0,rg];g.gh.fury=[0,fy];const h=g.ghFightThroughPain(tgt,pool);heal+=h;if(g.gh.fury[1]!==Math.max(0,fy-nsp))fb++;if(g.gh.rage[1]!==rg-nsp)rb++;}
-   hit('FTTP');const mean=heal/N,exp=nsp*(4/6),sd=Math.sqrt(nsp*(4/6)*(2/6)/N);if(Math.abs(mean-exp)>4.5*sd+1e-9)viol('FTTP',`rage${rg} fury${fy} pool${pool}: cura media ${mean.toFixed(3)} vs ${exp.toFixed(3)}`);
+   hit('FTTP');const mean=heal/N,exp=em,sd=Math.sqrt(Math.max(1e-12,e2-em*em)/N);if(Math.abs(mean-exp)>4.5*sd+1e-9)viol('FTTP',`rage${rg} fury${fy} pool${pool}: cura media ${mean.toFixed(3)} vs ${exp.toFixed(3)}`);
    if(fb)viol('FTTP-FURIA',`rage${rg} fury${fy}: la furia no baja ${nsp} (${fb} casos)`);if(rb)viol('FTTP-RAGE',`rage${rg} fury${fy}: los dados de rabia no bajan ${nsp} (${rb} casos)`);}
   tgt.owner=1;}
 }
