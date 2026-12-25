@@ -134,7 +134,7 @@ P.shootTargets=function(u){
  return this.live(1-u.owner).filter(e=>{
   let rw=u.weapons.filter(w=>w.k==='ranged');if(inC&&!this.fx(u,'shootInCombat',{}).has)rw=rw.filter(w=>this.hasAb(w,'Shoot in Combat')); // Core 16.0/20.0: en combate solo disparan las armas con Shoot in Combat
   if(!rw.length)return false;if(this.fx(e,'noShootTarget',{att:u}).has||this.oaBlocked(u,e)||this.barricadeBlocks(u,e))return false;
-  const maxr=Math.max(...rw.map(w=>(parseInt(w.rng)||0)+this.fx(u,'range',{w}).sum));
+  const maxr=Math.max(...rw.map(w=>this.wRange(u,w)));
   if(u.general&&this.curvedShots&&this.curvedShots[u.owner]&&this.leeward&&this.leeward[u.owner]&&!inC){const v={models:[this.edgePt(u.owner,e)],kw:[],fx:[]};if(this.visible(v,e)&&G.unitGap(v,e)<=maxr)return true;}
   if(!this.visible(u,e))return false;
   if(inC&&!this.enemiesInCombat(u).includes(e))return false;

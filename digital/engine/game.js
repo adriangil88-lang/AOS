@@ -47,10 +47,16 @@ class Game{
  // Core 6.0 (3D): el modelo b es visible para a si existe una línea recta desde CUALQUIER punto de a a CUALQUIER punto de b que no corte ningún objeto salvo otros modelos de la unidad de a.
  // Terreno: solo bloquean los obscuring (regla Spearhead) salvo ignoreTerrain; los MODELOS (de cualquier unidad, propia o enemiga) bloquean según su malla real (engine/los.js).
  _modelSeesC(A,m,B,mode){const sig=this._sig(A,B);if(this._msSig!==sig){this._msSig=sig;this._msC=new Map();}const i=A.models.indexOf(m);const k=A.id+':'+i+':'+B.id+':'+mode;let v=this._msC.get(k);if(v===undefined){v=i<0?true:this.modelSees(A,i,B,mode==='melee');this._msC.set(k,v);}return v;}
- _terrBlocks(A,a,b,ignoreTerrain,B){if(ignoreTerrain||(B&&B.kw.includes('FLY')))return false;const w=G.closestPts(a,b);for(const T of this.terrain){if(T.obscuring&&G.segHitsRect(w[0],w[1],T))return true;}return false;} // FAQ abril 2026 (Terrain): la línea va del punto más cercano de la peana del atacante al punto más cercano de la peana del objetivo
+ // GH 2026-27 (pág. 51, tarjeta de terreno): «Obscuring: While every model in a non-Monster unit that does not have the Fly keyword is within 1" of this terrain feature: that unit is only visible to enemy units that are within its combat range; the Range characteristic of that unit's ranged weapons is halved (rounding down to the nearest inch).» Sustituye en GH a la línea de visión de Spearhead/Core.
+ ghObscured(u){if(!this.cfg.gh||!u||!u.models||!u.models.length||u.kw.includes('MONSTER')||u.kw.includes('FLY'))return false;return (this.terrain||[]).some(T=>T.obscuring&&u.models.every(m=>G.rectGapM(m,T)<=1+1e-9));}
+ // Core 27.0: primero se dividen/multiplican las características y luego se suma/resta; «halved» redondea hacia abajo
+ wRange(u,w){let b=parseInt(w.rng)||0;if(this.ghObscured(u))b=Math.floor(b/2);return b+this.fx(u,'range',{w}).sum;}
+ ghHidden(A,B,ignoreTerrain){return !!this.cfg.gh&&!ignoreTerrain&&A.owner!==B.owner&&this.ghObscured(B)&&!this.inCombatRange(A,B);}
+ _terrBlocks(A,a,b,ignoreTerrain,B){if(this.cfg.gh)return false;if(ignoreTerrain||(B&&B.kw.includes('FLY')))return false;const w=G.closestPts(a,b);for(const T of this.terrain){if(T.obscuring&&G.segHitsRect(w[0],w[1],T))return true;}return false;} // FAQ abril 2026 (Terrain): la línea va del punto más cercano de la peana del atacante al punto más cercano de la peana del objetivo
  _sig(A,B){let h=0;for(const u of this.units){if(u.destroyed||u.reserve)continue;h=(h*31+u.id)|0;for(const m of u.models)h=(h*31+((m.x*100)|0)*7+((m.y*100)|0)+((((m.th||0)*100)|0)*13))|0;}
   for(const u of [A,B])if(!this.units.includes(u))for(const m of u.models)h=(h*31+((m.x*100)|0)*7+((m.y*100)|0))|0;return h;}
  visible(A,B,ignoreTerrain){
+  if(this.ghHidden(A,B,ignoreTerrain))return false;
   const cloak=B.fx&&B.fx.some(f=>f.k==='cloak');
   const key=(A.id&&B.id)?A.id+':'+B.id+':'+(ignoreTerrain?1:0)+(A.kw.includes('FLY')?'f':'')+(B.kw.includes('FLY')?'t':''):null;let sig=null;
   if(key){sig=this._sig(A,B);if(this._losSig!==sig){this._losSig=sig;this._losC=new Map();}const c=this._losC.get(key);if(c!==undefined&&!cloak)return c;}
@@ -62,7 +68,7 @@ class Game{
   for(const [i,j] of pairs)if(LOS.pairClear(A,A.models[i],i,B,B.models[j],j,blk,true))return true;
   return false;}
  // ¿ve el modelo a (índice ai) de la unidad A a alguno de los modelos de B? (FAQ Core 16.0: solo atacan los modelos para los que el objetivo es visible)
- modelSees(A,ai,B,ignoreTerrain){const a=A.models[ai];const blk=LOS.allBlockers(this,A,B);const cloak=B.fx&&B.fx.some(f=>f.k==='cloak');const js=[];
+ modelSees(A,ai,B,ignoreTerrain){if(this.ghHidden(A,B,ignoreTerrain))return false;const a=A.models[ai];const blk=LOS.allBlockers(this,A,B);const cloak=B.fx&&B.fx.some(f=>f.k==='cloak');const js=[];
   for(let j=0;j<B.models.length;j++){const b=B.models[j];if(cloak&&G.gap(a,b)>12)continue;if(this._terrBlocks(A,a,b,ignoreTerrain,B))continue;js.push(j);}
   for(const j of js)if(LOS.pairClear(A,a,ai,B,B.models[j],j,blk,false))return true;
   for(const j of js)if(LOS.pairClear(A,a,ai,B,B.models[j],j,blk,true))return true;return false;}
@@ -104,7 +110,7 @@ class Game{
    // modelos que atacan: los que alcanzan (simplificación: todos los modelos con el objetivo en alcance/visible)
    const _curv=mode==='ranged'&&att.general&&this.curvedShots&&this.curvedShots[att.owner]&&this.leeward&&this.leeward[att.owner];const _ep=_curv?this.edgePt(att.owner,tgt):null;
    const gf=mode==='ranged'&&this.guardFar(tgt);
-   let models=att.models.filter(m0=>{const m=_ep||m0;if(mode==='ranged'){const rng2=(parseInt(w.rng)||0)+this.fx(att,'range',{w}).sum+0;if(gf&&!tgt.models.some(t=>G.gap(m,t)<=12+1e-9))return false;return tgt.models.some(t=>G.gap(m,t)<=rng2);}return tgt.models.some(t=>G.gap(m,t)<3-1e-6);});
+   let models=att.models.filter(m0=>{const m=_ep||m0;if(mode==='ranged'){const rng2=this.wRange(att,w)+0;if(gf&&!tgt.models.some(t=>G.gap(m,t)<=12+1e-9))return false;return tgt.models.some(t=>G.gap(m,t)<=rng2);}return tgt.models.some(t=>G.gap(m,t)<3-1e-6);});
    if(w.role)models=models.filter(m=>m.role===w.role);if(w.notRole)models=models.filter(m=>m.role!==w.notRole); // arma de un solo modelo con papel (p. ej. el Kyndledroth) / arma de los demás modelos
    if(!_ep&&att.id&&this.units.includes(att))models=models.filter(m0=>{return this._modelSeesC(att,m0,tgt,mode);}); // FAQ Core 16.0: solo atacan los modelos para los que el objetivo es visible
    if(opts.models)models=models.filter(m=>opts.models.includes(m));

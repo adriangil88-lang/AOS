@@ -5,7 +5,7 @@
 const {Game}=require('./game.js');const G=require('./geom.js');const P=Game.prototype;
 P.reach=function(att,m,w,t,mode){
  if(att.id&&this.units.includes(att)&&!this._modelSeesC(att,m,t,mode))return false; // visibilidad por modelo (Core 6.0 / FAQ 16.0)
- if(mode==='ranged'){const r2=(parseInt(w.rng)||0)+this.fx(att,'range',{w}).sum;if(this.guardFar(t)&&!t.models.some(x=>G.gap(m,x)<=12+1e-9))return false;return t.models.some(x=>G.gap(m,x)<=r2);}
+ if(mode==='ranged'){const r2=this.wRange(att,w);if(this.guardFar(t)&&!t.models.some(x=>G.gap(m,x)<=12+1e-9))return false;return t.models.some(x=>G.gap(m,x)<=r2);}
  return t.models.some(x=>G.gap(m,x)<3-1e-6);};
 // plan: perfil de armas elegido una vez + Ataques generados una vez por modelo y arma (se generan al declarar la habilidad)
 P.prepPlan=function(att,mode,tgts){
