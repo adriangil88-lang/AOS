@@ -509,3 +509,7 @@ Revisadas frase a frase `ghEruptionEnd/ghEruption`, `ghActivate`, `ghFightThroug
 ## Oráculo 72 — índice frase a frase de FAQ abril 2026, Spearhead Reference y Doubles
 - 484 frases (283+108+93) con huella, estado y oráculos vigilantes (`audit/indice/indice_extra.json`, generado por `parches_extra.py`); re-extrae los 3 PDFs y falla ante frase nueva/distinta. Autoprueba con 8 corrupciones. Con el 66, las 4 fuentes de reglas (Core+Spearhead 2334, FAQ, Reference, Doubles) tienen índice completo: 0 frases pendientes de clasificar.
 - Límites declarados en el oráculo: cubierta por sección/bloque (no por aserción propia), erratas por ejército sin implementación (oráculo 70), Doubles 2v2 fuera de alcance.
+
+## Oráculo 73 — matriz de vigilancia regla ↔ prueba (método distinto: huella textual)
+- Cruza el texto de las 1339 frases normativas «cubiertas» con el código de las 71 pruebas (cita literal ≥6 palabras; términos distintivos + sección en una misma prueba; solo sección; sin rastro). Resultado: A 69 · B 284 · C 694 · D 292 → 353 frases con huella textual propia (A+B) y 986 sin ella (lista en `audit/indice/vigilancia_sin_rastro.json`). Trinquete `base73.json`: ninguna frase con huella puede perderla.
+- Es el mapa de trabajo para anclar frases; límites (huella ≠ verificación, secciones pegajosas en la parte de Spearhead) dentro del oráculo.
