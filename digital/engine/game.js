@@ -47,23 +47,23 @@ class Game{
  // Core 6.0 (3D): el modelo b es visible para a si existe una línea recta desde CUALQUIER punto de a a CUALQUIER punto de b que no corte ningún objeto salvo otros modelos de la unidad de a.
  // Terreno: solo bloquean los obscuring (regla Spearhead) salvo ignoreTerrain; los MODELOS (de cualquier unidad, propia o enemiga) bloquean según su malla real (engine/los.js).
  _modelSeesC(A,m,B,mode){const sig=this._sig(A,B);if(this._msSig!==sig){this._msSig=sig;this._msC=new Map();}const i=A.models.indexOf(m);const k=A.id+':'+i+':'+B.id+':'+mode;let v=this._msC.get(k);if(v===undefined){v=i<0?true:this.modelSees(A,i,B,mode==='melee');this._msC.set(k,v);}return v;}
- _terrBlocks(A,a,b,ignoreTerrain){if(ignoreTerrain||A.kw.includes('FLY'))return false;const w=G.closestPts(a,b);for(const T of this.terrain){if(T.obscuring&&G.segHitsRect(w[0],w[1],T))return true;}return false;} // FAQ abril 2026 (Terrain): la línea va del punto más cercano de la peana del atacante al punto más cercano de la peana del objetivo
+ _terrBlocks(A,a,b,ignoreTerrain,B){if(ignoreTerrain||(B&&B.kw.includes('FLY')))return false;const w=G.closestPts(a,b);for(const T of this.terrain){if(T.obscuring&&G.segHitsRect(w[0],w[1],T))return true;}return false;} // FAQ abril 2026 (Terrain): la línea va del punto más cercano de la peana del atacante al punto más cercano de la peana del objetivo
  _sig(A,B){let h=0;for(const u of this.units){if(u.destroyed||u.reserve)continue;h=(h*31+u.id)|0;for(const m of u.models)h=(h*31+((m.x*100)|0)*7+((m.y*100)|0)+((((m.th||0)*100)|0)*13))|0;}
   for(const u of [A,B])if(!this.units.includes(u))for(const m of u.models)h=(h*31+((m.x*100)|0)*7+((m.y*100)|0))|0;return h;}
  visible(A,B,ignoreTerrain){
   const cloak=B.fx&&B.fx.some(f=>f.k==='cloak');
-  const key=(A.id&&B.id)?A.id+':'+B.id+':'+(ignoreTerrain?1:0)+(A.kw.includes('FLY')?'f':''):null;let sig=null;
+  const key=(A.id&&B.id)?A.id+':'+B.id+':'+(ignoreTerrain?1:0)+(A.kw.includes('FLY')?'f':'')+(B.kw.includes('FLY')?'t':''):null;let sig=null;
   if(key){sig=this._sig(A,B);if(this._losSig!==sig){this._losSig=sig;this._losC=new Map();}const c=this._losC.get(key);if(c!==undefined&&!cloak)return c;}
   const r=this._visible(A,B,ignoreTerrain,cloak);if(key&&!cloak)this._losC.set(key,r);return r;}
  _visible(A,B,ignoreTerrain,cloak){
   const blk=LOS.allBlockers(this,A,B);
-  const pairs=[];for(let i=0;i<A.models.length;i++)for(let j=0;j<B.models.length;j++){const a=A.models[i],b=B.models[j];if(cloak&&G.gap(a,b)>12)continue;if(this._terrBlocks(A,a,b,ignoreTerrain))continue;pairs.push([i,j]);}
+  const pairs=[];for(let i=0;i<A.models.length;i++)for(let j=0;j<B.models.length;j++){const a=A.models[i],b=B.models[j];if(cloak&&G.gap(a,b)>12)continue;if(this._terrBlocks(A,a,b,ignoreTerrain,B))continue;pairs.push([i,j]);}
   for(const [i,j] of pairs)if(LOS.pairClear(A,A.models[i],i,B,B.models[j],j,blk,false))return true;
   for(const [i,j] of pairs)if(LOS.pairClear(A,A.models[i],i,B,B.models[j],j,blk,true))return true;
   return false;}
  // ¿ve el modelo a (índice ai) de la unidad A a alguno de los modelos de B? (FAQ Core 16.0: solo atacan los modelos para los que el objetivo es visible)
  modelSees(A,ai,B,ignoreTerrain){const a=A.models[ai];const blk=LOS.allBlockers(this,A,B);const cloak=B.fx&&B.fx.some(f=>f.k==='cloak');const js=[];
-  for(let j=0;j<B.models.length;j++){const b=B.models[j];if(cloak&&G.gap(a,b)>12)continue;if(this._terrBlocks(A,a,b,ignoreTerrain))continue;js.push(j);}
+  for(let j=0;j<B.models.length;j++){const b=B.models[j];if(cloak&&G.gap(a,b)>12)continue;if(this._terrBlocks(A,a,b,ignoreTerrain,B))continue;js.push(j);}
   for(const j of js)if(LOS.pairClear(A,a,ai,B,B.models[j],j,blk,false))return true;
   for(const j of js)if(LOS.pairClear(A,a,ai,B,B.models[j],j,blk,true))return true;return false;}
  rerollHook(kind,u,v,tgt,mode){
