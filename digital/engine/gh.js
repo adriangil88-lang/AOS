@@ -82,6 +82,12 @@ P.ghFightThroughPain=function(tgt,pool){const g=this.gh,p=tgt.owner;if(!g||g.rag
  const heal=fightThroughPain(g,p,n,rolls);this.say(`  Fight Through the Pain (${tgt.name}): ${n} dados, −${heal} daño; furia J${p+1}=${g.fury[p]}`);return heal;};
 // ----- Eruption of Fury (Attack/Fight): unidad propia + enemigo en combate; elegir arma melee y gastar hasta 3 dados -----
 const d3=g=>Math.ceil(g.rng.d6()/2);
+// Eruption of Fury (tarjeta GH): «Once Per Turn (Army), End of Any Turn» — habilidad ATTACK/FIGHT propia (NO parte de la lucha de la unidad): al final de CUALQUIER turno (también el del rival) cada ejército puede usarla una vez. Declare: unidad amiga + unidad enemiga en combate con ella.
+P.ghEruptionEnd=function(p){const g=this.gh;if(!g||g.rage[p]<=0)return;g.eruptUsed=g.eruptUsed||{};const k=this.round*10+this.turn+':'+p;if(g.eruptUsed[k])return;
+ const cands=this.live(p).filter(u=>!u.destroyed&&!u.reserve&&u.models.length&&u.weapons.some(w=>w.k==='melee')&&this.enemiesInCombat(u).length);if(!cands.length)return;
+ const ag=this.agents[p];const u=cands.length===1||!ag.pickUnits?cands[0]:(ag.pickUnits(this,p,cands,1,'Eruption of Fury')[0]||cands[0]);
+ const tg=this.enemiesInCombat(u);const t=tg.length===1||!ag.fightTarget?tg[0]:(ag.fightTarget(this,u,tg)||tg[0]);
+ const r0=g.rage[p];this.ghEruption(u,t,tg);if(g.rage[p]!==r0||u._eruptDone){g.eruptUsed[k]=1;u._atkTurn=this.round*10+this.turn;}};
 P.ghEruption=function(u,t,tgs){const g=this.gh,p=u.owner;if(!g||g.rage[p]<=0||u.destroyed||!t||t.destroyed)return;
  const ws=u.weapons.filter(w=>w.k==='melee');if(!ws.length)return;const max=Math.min(3,g.rage[p]);const ag=this.agents[p];
  const opts=['0'];for(let i=1;i<=max;i++)opts.push(String(i));

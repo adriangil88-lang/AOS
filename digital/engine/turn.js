@@ -151,7 +151,6 @@ P.doFight=function(u){
  const tg=this.enemiesInCombat(u).filter(e=>!this.oaBlocked(u,e));if(!tg.length)return;
  // todos los ataques melee: reparto simple — el agente elige objetivos; aquí todo al elegido por agente
  let forced=false;const ag=this.agents[u.owner];let t=ag.fightTarget?ag.fightTarget(this,u,tg):tg[0];if(u._forceTarget&&tg.includes(u._forceTarget)&&u._forceTurn===this.round*10+this.turn){t=u._forceTarget;forced=true;}
- if(this.cfg.gh&&this.ghEruption)this.ghEruption(u,t,tg);
  this._inFight=u;let r;try{r=this.resolveAttacks(u,t,tg,'melee',forced);}finally{this._inFight=null;}
  this.say(`  ${u.name} J${u.owner+1} lucha vs ${t.name}: ${r.dealt} daño, ${r.slain} bajas`);this.emit('afterFight',{unit:u,dealt:r.dealt,slain:r.slain});this._twoFights(u);};
 P._twoFights=function(u){const k=this.round*10+this.turn;if(u.destroyed||!this.fx(u,'twoFights',{}).has||u._tf===k)return;u._tf=k;u.fought=false;this.addFx(u,{k:'slast',flag:true,until:'phase'});};
@@ -218,7 +217,7 @@ P.runTurn=function(p){
  for(const u of this.live(p).slice()){if(u.destroyed)continue;if(this.inCombat(u)||this.chargeLocked(u)||this.fx(u,'noCharge',{}).has||this.fx(u,'noAbilities',{}).has)continue;const ts=this.live(1-p);let t=ag.chargeTarget?ag.chargeTarget(this,u,ts):null;if(!t&&this.fx(u,'mustCharge',{}).has){const es=ts.filter(e=>G.unitGap(u,e)<=12).sort((x,y)=>G.unitGap(u,x)-G.unitGap(u,y));if(es.length){t=es[0];this.note('auto',{owner:p,name:'Charge obligatoria',text:`${u.name} debe usar la habilidad de carga contra ${t.name}`});}} // fx mustCharge (p. ej. Bestial Hunger): carga obligatoria
   if(t)this.doCharge(u,t);else if(u.models.length&&this.raceLoot&&this.raceLoot.p===p&&this.raceLoot.k===tk(this)&&this.relics.includes(this.raceLoot.r)&&(!ag.decide||ag.decide(this,'Race for the Loot: cargar a la reliquia',{owner:p,unit:u})))this.doCharge(u,this.relicAsTarget(this.raceLoot.r,p));}
  this.useAbilities('charge','post');this.windowEnd('charge');this.expire('phase');this.phase='combat';this.useAbilities('combat');if(this.cfg.gh)this.ghCombatStart(p);this.windowEnd('combat');this.fightPhase();
- this.expire('phase');this.phase='end';this.useAbilities('end');this.emit('endTurn',{player:p});if(this.cfg.gh)this.ghEndTurn(p);this.scoreTurn();if(this.twistAfter)this.twistAfter(p);this.objectives=this.objectives.filter(o=>!o.temp); // habilidades de 'End of Your/Any Turn' antes de puntuar (orden fijo; TODO: dejar elegir al jugador activo)
+ this.expire('phase');this.phase='end';this.useAbilities('end');this.emit('endTurn',{player:p});if(this.cfg.gh){this.ghEndTurn(p);this.ghEruptionEnd(p);this.ghEruptionEnd(1-p);}this.scoreTurn();if(this.twistAfter)this.twistAfter(p);this.objectives=this.objectives.filter(o=>!o.temp); // habilidades de 'End of Your/Any Turn' antes de puntuar (orden fijo; TODO: dejar elegir al jugador activo)
  for(const u of this.units){u.fx=u.fx.filter(f=>!(f.until==='turn'));}
 };
 P.deploy=function(order){ // order: lista de [unit,x,y] ya validada por el agente
