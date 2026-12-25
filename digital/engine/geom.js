@@ -12,13 +12,13 @@ function sup(m,dx,dy){
  return [m.x+px*c+pz*s,m.y-px*s+pz*c];}
 const _cl=(a,b)=>{const ex=b[0]-a[0],ey=b[1]-a[1],L=ex*ex+ey*ey;let t=L?-(a[0]*ex+a[1]*ey)/L:0;t=t<0?0:t>1?1:t;return [a[0]+ex*t,a[1]+ey*t,t];};
 // distancia mínima entre dos formas convexas (GJK exacto, 0 si se tocan o solapan)
-function convexDist(A,B){
+function convexDist(A,B,out){
  const S=(dx,dy)=>{const p=sup(A,dx,dy),q=sup(B,-dx,-dy);return [p[0]-q[0],p[1]-q[1]];};
  let dx=B.x-A.x,dy=B.y-A.y;if(Math.abs(dx)+Math.abs(dy)<1e-12){dx=1;dy=0;}
  let P=[S(dx,dy)],v=P[0];
  for(let it=0;it<80;it++){
   const vv=v[0]*v[0]+v[1]*v[1];if(vv<1e-20)return 0;
-  const w=S(-v[0],-v[1]);if(vv-(v[0]*w[0]+v[1]*w[1])<=1e-12*vv+1e-18)return Math.sqrt(vv);
+  const w=S(-v[0],-v[1]);if(vv-(v[0]*w[0]+v[1]*w[1])<=1e-12*vv+1e-18){if(out){out[0]=v[0];out[1]=v[1];}return Math.sqrt(vv);}
   P.push(w);
   if(P.length===2){const c=_cl(P[0],P[1]);if(c[2]<=0){P=[P[0]];v=P[0];}else if(c[2]>=1){P=[P[1]];v=P[0];}else v=[c[0],c[1]];}
   else{const [a,b,c3]=P;const cr=(p,q)=>p[0]*q[1]-p[1]*q[0];const d1=cr([b[0]-a[0],b[1]-a[1]],[-a[0],-a[1]]),d2=cr([c3[0]-b[0],c3[1]-b[1]],[-b[0],-b[1]]),d3=cr([a[0]-c3[0],a[1]-c3[1]],[-c3[0],-c3[1]]);
@@ -35,7 +35,11 @@ const overlap=(a,b)=>{const d=dist(a,b);if(!isOval(a)&&!isOval(b))return d<a.r+b
 const ptGap=(m,x,y)=>isOval(m)?convexDist(m,{x,y,r:0}):Math.max(0,Math.hypot(m.x-x,m.y-y)-m.r);
 // semiextensiones horizontales y verticales (para los bordes del tablero)
 // puntos más cercanos de dos peanas (punto fijo: cada extremo es el punto de su forma más alejado hacia la otra; exacto en círculos y convergente en óvalos)
-function closestPts(a,b){let pa={x:a.x,y:a.y},pb={x:b.x,y:b.y};for(let it=0;it<8;it++){let dx=pb.x-pa.x,dy=pb.y-pa.y;if(Math.abs(dx)+Math.abs(dy)<1e-12){dx=b.x-a.x;dy=b.y-a.y;if(Math.abs(dx)+Math.abs(dy)<1e-12){dx=1;dy=0;}}const p=sup(a,dx,dy),q=sup(b,-dx,-dy);const np={x:p[0],y:p[1]},nq={x:q[0],y:q[1]};if(Math.hypot(np.x-pa.x,np.y-pa.y)<1e-9&&Math.hypot(nq.x-pb.x,nq.y-pb.y)<1e-9)break;pa=np;pb=nq;}return [pa,pb];}
+function closestPts(a,b){
+ // formas separadas y suaves (círculos/elipses): GJK da el vector v=pa−pb del par más cercano; los puntos más cercanos son los soportes en la dirección normal n=(pb−pa)/|…| (exacto). El punto fijo anterior no convergía en óvalos (fallaba en cobertura y visibilidad).
+ if(isOval(a)||isOval(b)){const lv=[];const d=convexDist(a,b,lv);if(lv.length&&Math.hypot(lv[0],lv[1])>1e-12){const L=Math.hypot(lv[0],lv[1])||1,nx=-lv[0]/L,ny=-lv[1]/L;const p=sup(a,nx,ny),q=sup(b,-nx,-ny);return [{x:p[0],y:p[1]},{x:q[0],y:q[1]}];}
+  /* peanas que se tocan o se solapan: no hay hueco; los «puntos más cercanos» coinciden (punto medio de los soportes sobre la línea de centros) */ if(d<=1e-9){let dx=b.x-a.x,dy=b.y-a.y;if(Math.abs(dx)+Math.abs(dy)<1e-12){dx=1;dy=0;}const p=sup(a,dx,dy),q=sup(b,-dx,-dy),mx=(p[0]+q[0])/2,my=(p[1]+q[1])/2;return [{x:mx,y:my},{x:mx,y:my}];}}
+ let pa={x:a.x,y:a.y},pb={x:b.x,y:b.y};for(let it=0;it<8;it++){let dx=pb.x-pa.x,dy=pb.y-pa.y;if(Math.abs(dx)+Math.abs(dy)<1e-12){dx=b.x-a.x;dy=b.y-a.y;if(Math.abs(dx)+Math.abs(dy)<1e-12){dx=1;dy=0;}}const p=sup(a,dx,dy),q=sup(b,-dx,-dy);const np={x:p[0],y:p[1]},nq={x:q[0],y:q[1]};if(Math.hypot(np.x-pa.x,np.y-pa.y)<1e-9&&Math.hypot(nq.x-pb.x,nq.y-pb.y)<1e-9)break;pa=np;pb=nq;}return [pa,pb];}
 function ext(m){if(!isOval(m))return [m.r,m.r];const c=Math.cos(m.th||0),s=Math.sin(m.th||0);return [Math.hypot(m.bx*c,m.bz*s),Math.hypot(m.bx*s,m.bz*c)];}
 // copia de un modelo desplazado (conserva forma y orientación)
 const mv=(m,x,y,th)=>{const o={x,y,r:m.r};if(m.bx!==undefined){o.bx=m.bx;o.bz=m.bz;}if(th!==undefined||m.th!==undefined)o.th=th!==undefined?th:m.th;return o;};
