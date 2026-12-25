@@ -505,3 +505,7 @@ Revisadas frase a frase `ghEruptionEnd/ghEruption`, `ghActivate`, `ghFightThroug
 ## Oráculo 71 — invariantes de partida completa (independiente, solo lee estado)
 - 24 partidas completas auditadas turno a turno: tablero, solapes, coherencia (redondas), daño<vida, destruidas sin modelos, tamaño, PV monótonos y ≤60, ronda ≤5, conservación de modelos, vencedor=PV. Autoprueba con 7 mutantes de estado. Sin violaciones; límites dentro del oráculo.
 - Oráculo 69: nueva evidencia R1 (ocupación 0.29–0.36 en los despliegues relajados; el límite no se debe a falta de superficie).
+
+## Oráculo 72 — índice frase a frase de FAQ abril 2026, Spearhead Reference y Doubles
+- 484 frases (283+108+93) con huella, estado y oráculos vigilantes (`audit/indice/indice_extra.json`, generado por `parches_extra.py`); re-extrae los 3 PDFs y falla ante frase nueva/distinta. Autoprueba con 8 corrupciones. Con el 66, las 4 fuentes de reglas (Core+Spearhead 2334, FAQ, Reference, Doubles) tienen índice completo: 0 frases pendientes de clasificar.
+- Límites declarados en el oráculo: cubierta por sección/bloque (no por aserción propia), erratas por ejército sin implementación (oráculo 70), Doubles 2v2 fuera de alcance.
