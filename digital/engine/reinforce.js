@@ -39,7 +39,7 @@ P.initReinforce=function(){
   const l=this.reinfCandidates(p);const old=ag.pickUnits?ag.pickUnits(this,p,l,1,'Call for Reinforcements')[0]:l[0];
   let n=old.n0;if(old.flags&&old.flags.talesOfHorror)n=Math.ceil(n/2);
   const ms=this.reinfSpot(p,old,n,ag);if(!ms)return;
-  const nu=makeUnit(old.def,p,{replacement:true});nu.general=false;nu.n0=old.n0;nu.models=ms;nu.placedTurn=this.round*10+this.turn;this.units.push(nu);old.replaced=true;nu.isReplacement=true;
+  const nu=makeUnit(old.def,p,{replacement:true});nu.general=false;nu.models=ms;nu.n0=ms.length;/* FAQ abril 2026 (24.2): una unidad de reemplazo es una unidad nueva con tamaño nuevo (no se puede devolver modelos hasta el tamaño de la original) */nu.placedTurn=this.round*10+this.turn;this.units.push(nu);old.replaced=true;nu.isReplacement=true;
   this.replayInstall(nu,old);
   this.say(`  J${p+1} pide refuerzos: ${old.name} (${n} modelos)`);this.emit('reinforced',{player:p,old,unit:nu});}});
 };

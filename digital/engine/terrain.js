@@ -96,14 +96,17 @@ P.deployUnits=function(armyA,armyB,attacker){
   // Si alguna unidad no cabe, se recoloca el ejército entero empezando por las unidades de mayor huella (como al colocar de verdad sobre la mesa).
   let pending=[];
   // Unidades que «no se despliegan» (rasgos que las dejan fuera del despliegue, p. ej. On the Mawpath, Squigalanche): se colocan al final porque el manual las retira después; así no ocupan hueco a las demás
+  // Empaquetado sistemático (intentos 4-7): rellena la franja legal desde el fondo del territorio hacia delante (celdas ordenadas por distancia al territorio enemigo, de mayor a menor), unidades grandes primero.
+  const tryPack=(u,att)=>{const pts=[];for(let x=1;x<=this.W-1;x+=0.5)for(let y=1;y<=this.H-1;y+=0.5)if(this.cfg.territory(p)({x,y}))pts.push([x,y,dt({x,y})+(att>=6?(this.rng.next()-0.5)*3:0),(att%2?-1:1)*x]);
+   pts.sort((a,b)=>b[2]-a[2]||a[3]-b[3]);for(const q of pts){for(const cols of shapes(u)){const ms=G.formation(u.n0,u.shape||u.r,q[0],q[1],cols);if(legal(u,ms)){this.place(u,q[0],q[1],cols);this.units.push(u);return true;}}}return false;};
   const NOSETUP=/^(Tzaangor Enlightened|Squig Hoppers|Pusgoyle Blightlord|Plaguebearers|Bladegheist Revenants|Dreadscythe Harridans|Ironguts|Ironblaster|Mournfang Pack|Ogor Gluttons|Brutes|Morghast Archai|Mortek Guard|Chaos Knights|Hunters of Huanchi|Spawn of Chotec|Vargheists|Yndrasta.*|Annihilators)$/;
   const byLate=(a,b)=>(NOSETUP.test(a.name)?1:0)-(NOSETUP.test(b.name)?1:0);
   const base=arm.units.slice().sort(byLate);
   const full=()=>{
-  for(let attempt=0;attempt<4;attempt++){
+  for(let attempt=0;attempt<8;attempt++){
    const list=attempt===0?base.slice():base.slice().sort((a,b)=>b.n0*b.r*b.r-a.n0*a.r*a.r+(attempt>1?(this.rng.next()-0.5)*b.n0*b.r*b.r*0.5:0));
    for(const u of arm.units){const k=this.units.indexOf(u);if(k>=0)this.units.splice(k,1);}
-   pending=list.filter(u=>!tryUnit(u));if(!pending.length)break;}
+   pending=list.filter(u=>attempt<4?!tryUnit(u):!tryPack(u,attempt));if(!pending.length)break;}
   for(const u of pending){let ok=false;
    if(!ok){ // sin hueco legal: se coloca dentro del territorio propio ignorando la regla de 6"
     for(let i=0;i<4000&&!ok;i++){const pt={x:1+this.rng.next()*(this.W-2),y:1+this.rng.next()*(this.H-2)};const cols=shapes(u)[i%shapes(u).length];const ms=G.formation(u.n0,u.shape||u.r,pt.x,pt.y,cols);if(ms.every(m=>this.inBoard([m])&&this.cfg.territory(p)({x:m.x,y:m.y})&&(!this.cfg.gh||!this.cfg.distOut||this.cfg.distOut(p)(m)>=Math.max(...G.ext(m))-1e-9))&&!this.unstableHit(ms)&&!this.overlapAny(u,ms)){this.place(u,pt.x,pt.y,cols);this.units.push(u);ok=true;this.say('  (despliegue relajado: sin hueco legal a >6" para '+u.name+')');if(process.env.DEBUGDEP){console.log(arm.units.map(q=>q.name+':'+(q.models.length?q.models[0].x.toFixed(0)+','+q.models[0].y.toFixed(0):'-')+'/'+q.n0+'x'+q.r).join(' | '));let c1=0,c2=0;for(let x=1;x<=29;x+=0.5)for(let y=1;y<=21;y+=0.5)for(const cols of shapes(u)){const ms=G.formation(u.n0,u.shape||u.r,x,y,cols);const b=ms.every(m=>this.inBoard([m]))&&ms.every(m=>this.cfg.territory(p)({x:m.x,y:m.y}))&&ms.every(m=>dt(m)-m.r>(this.cfg.gh?9:6));if(b){c1++;if(!this.overlapAny(u,ms))c2++;}}console.log('legal sin solape',c1,'con solape',c2);}if(process.env.DEBUGDEP)console.log('RELAX',u.name,u.n0,u.r,'armyArea',arm.units.reduce((a,q)=>a+Math.PI*q.r*q.r*q.n0,0).toFixed(0),'units',arm.units.length,this.cfg.mapName,'terr',this.terrain.map(t=>t.x0.toFixed(0)+','+t.y0.toFixed(0)).join(' '));}}

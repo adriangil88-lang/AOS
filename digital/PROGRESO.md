@@ -494,3 +494,10 @@ Revisadas frase a frase `ghEruptionEnd/ghEruption`, `ghActivate`, `ghFightThroug
 - **Oráculo 69** (Spearhead p.52–56): terreno 2+2 (1+1 por jugador), a >6" entre sí, >3" de bordes largos y de territorio enemigo, no sobre objetivos; despliegue entero en territorio propio y >6" del enemigo. **Límite medido:** en ~10% de las partidas el terreno elegido por la IA deja sin hueco legal a una unidad grande y el motor despliega «relajado» (se loguea).
 - Oráculo 67 ampliado: Core 24.0 (unidad colocada no puede moverse ese turno).
 - Regresión (engine v174): 67/67 oráculos exit 0 (oracle 15 con su nota de OCR declarada), oracle 30 limpio, simulación base idéntica.
+
+## Oráculo 70 — FAQ/erratas de abril 2026 (mandan sobre el libro)
+- Re-extrae el PDF y exige las 43 preguntas «Q:» exactas, cada una con estado (T probada 8, O otro oráculo 13, E estructural 6, N no aplica 16) y razón; autoprueba con 5 corrupciones del inventario + 5 mutantes del motor.
+- Pruebas: Anti-X repetido/distinto, Companion vs +Ataques, crítico a 5+ con 6 para impactar (Crit Mortal), Rend ≥0, 3" exactos fuera de combat range, Guarded Hero con −1, bajas por coherencia, aserciones de Seed of Rebirth, reemplazos (tamaño nuevo, sin mejora), Endless Legions.
+- Fallos reales corregidos: Seed of Rebirth con noHeal (unidad destruida), crit5 en re-tirada de impactar, tamaño n0 de unidades de reemplazo / Endless Legions, efectos persistentes al volver, despliegue (empaquetado sistemático: relajado ~7%).
+- Límites (dentro del oráculo): erratas de ejércitos fuera de Spearhead, Doubles 2v2 no implementado, estados N/E/O declarados.
+- Regresión: 68 oráculos + 40 + 30 + 66 + 69 limpios; sim base idéntica; app aos-v175.
