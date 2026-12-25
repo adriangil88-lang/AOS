@@ -40,7 +40,7 @@ P.returnModels=function(u,n){if(this.fx(u,'noHeal',{}).has)return;const have=u.m
  const proto=u.models[0]||null;const mk=(x,y,th)=>proto&&proto.bx!==undefined?{x,y,r:u.r,bx:proto.bx,bz:proto.bz,th}:{x,y,r:u.r};
  const okPos=c=>{if(!this.inBoard([c]))return false;if(this.unstableHit&&this.unstableHit([c]))return false;for(const o of this.units){if(o.destroyed||o.reserve)continue;for(const b of o.models)if(G2.gap(c,b)<0.001)return false;}
   for(const o of this.units){if(o.owner===u.owner||o.destroyed||o.reserve||combatFoes.has(o))continue;for(const f of o.models)if(G2.gap(c,f)<=3)return false;}return true;};
- for(let k=0;k<n;k++){let placed=false;const orig=u.models.filter(m=>m._addP!==pk);
+ for(let k=0;k<n;k++){let placed=false,fb=null;const orig=u.models.filter(m=>m._addP!==pk);
   for(const gap of [0.05,0.2,0.35,0.5]){if(placed)break;
    for(const b of orig){if(placed)break;for(let a=0;a<24&&!placed;a++){const ang=a*Math.PI/12,ux=Math.cos(ang),uy=Math.sin(ang),th=b.th||0;
     // distancia de centros para que la separación borde a borde con b sea gap (círculos: fórmula; óvalos: bisección sobre la distancia exacta)
@@ -48,7 +48,14 @@ P.returnModels=function(u,n){if(this.fx(u,'noHeal',{}).has)return;const have=u.m
     const c=mk(b.x+ux*d,b.y+uy*d,th);
     if(!okPos(c))continue;
     const near=orig.filter(o=>G2.gap(c,o)<=CR).length;if(near<(u.models.length+1>=7?2:1))continue;
-    const cand=u.models.concat([c]);if(!G2.coherent({models:cand,coh:u.coh}))continue;u.models.push({...c,_addP:pk});placed=true;}}}
+    const cand=u.models.concat([c]);if(!G2.coherent({models:cand,coh:u.coh})){fb=fb||c;continue;}u.models.push({...c,_addP:pk});placed=true;}}}
+  // Core 22.0 solo exige coherency range de 1 modelo no devuelto (≥2 si la unidad tiene 7+ con el nuevo); NO exige que toda la unidad quede coherente (p. ej. 6 modelos en fila: el 7.º tiene 2 vecinos
+  // pero los extremos de la fila siguen con 1). Se prefiere una posición que deje la unidad coherente (barrido), después la búsqueda de «anidamiento», y si no hay ninguna se coloca en la primera legal.
+  if(!placed&&!u._noNest){const cands=[];for(let i=0;i<orig.length;i++)for(let j=i+1;j<orig.length;j++){const A=orig[i],B=orig[j];const dx=B.x-A.x,dy=B.y-A.y,dd=Math.hypot(dx,dy);if(dd<1e-9||dd>2*(A.r+u.r+CR)+1e-6)continue;
+    for(const gap of [0.05,0.2,0.35,0.5]){const ra=A.r+u.r+gap*0.999,rb=B.r+u.r+gap*0.999;const aa=(ra*ra-rb*rb+dd*dd)/(2*dd),h2=ra*ra-aa*aa;if(h2<0)continue;const h=Math.sqrt(h2);const mx=A.x+aa*dx/dd,my=A.y+aa*dy/dd;cands.push([mx+h*dy/dd,my-h*dx/dd],[mx-h*dy/dd,my+h*dx/dd]);}}
+   const need=u.models.length+1>=7?2:1;
+   for(const [cx,cy] of cands){const c=mk(cx,cy,(proto&&proto.th)||0);if(!okPos(c))continue;if(orig.filter(o=>G2.gap(c,o)<=CR).length<need)continue;if(!G2.coherent({models:u.models.concat([c]),coh:u.coh})){fb=fb||c;continue;}u.models.push({...c,_addP:pk});placed=true;break;}}
+  if(!placed&&fb){u.models.push({...fb,_addP:pk});placed=true;}
   if(!placed)break;}};
 P.heal=function(u,n){if(!u||this.fx(u,'noHeal',{}).has)return 0;if(u.dmg>0&&n>0)this._ann(`${u.name} (J${u.owner+1}) se cura ${n}`);const b=u.dmg;u.dmg=Math.max(0,u.dmg-n);return b-u.dmg;};
 module.exports={};
