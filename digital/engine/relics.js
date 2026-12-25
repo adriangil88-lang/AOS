@@ -32,7 +32,8 @@ P.unstableRects=function(){return [...(this.terrain||[]),...(this.extraTF||[]),.
 const HF=require('./terrain_hf.js');const CELL=0.25;
 // malla de la pieza: gran terreno = Ruined Domicile (6,0×2,0"), pequeño = Ravaged Shrine, Manor (CoA) y Crypt of Blood; la variante 0/1 sigue al propietario (las dos mallas del mod miden casi lo mismo)
 P.hfOf=function(R){if(R.hfm!==undefined)return R.hfm;let key=null,v=0;
- if(R.kind==='large'&&R.manor){key='Ruined_Manor';v=R.manor==='Ruined Manor 1'?1:0;}else if(R.kind==='large'){key='Ruined_Domicile';v=R.owner===1?1:0;}else if(R.kind==='small'){key='Ravaged_Shrine';v=R.owner===1?0:1;} // juegos de terreno del mod: jugador A (rotY 225) = Domicile 224308 + Shrine 200468; jugador B (rotY 315) = Domicile 224176 + Shrine 215257else if(R.kind==='crypt')key='Crypt_of';
+ if(R.kind==='large'&&R.manor){key='Ruined_Manor';v=R.manor==='Ruined Manor 1'?1:0;}else if(R.kind==='large'){key='Ruined_Domicile';v=R.owner===1?1:0;}else if(R.kind==='small'){key='Ravaged_Shrine';v=R.owner===1?0:1;} // juegos de terreno del mod: jugador A (rotY 225) = Domicile 224308 + Shrine 200468; jugador B (rotY 315) = Domicile 224176 + Shrine 215257
+ if(R.kind==='crypt')key='Crypt_of'; // (antes quedaba dentro del comentario de la línea anterior: la Crypt of Blood no usaba su malla de alturas y era Unstable entera)
  if(!key||!HF[key]){R.hfm=null;return null;}const m=HF[key][v];if(!m._d){m._d=typeof Buffer!=='undefined'?Buffer.from(m.h,'base64'):Uint8Array.from(atob(m.h),ch=>ch.charCodeAt(0));m._mx=Math.max(...m._d)*0.05;}
  const W=R.x1-R.x0,D=R.y1-R.y0;const rot=Math.abs(W-m.w)+Math.abs(D-m.d)>Math.abs(W-m.d)+Math.abs(D-m.w);
  R.hfm={m,rot,mx:m._mx};return R.hfm;};
