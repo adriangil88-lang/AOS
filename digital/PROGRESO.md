@@ -454,3 +454,8 @@ Contrastadas las fotos originales con el motor, frase a frase: Season Rules (Rai
 
 ### Oráculo 63 (cierre de límites automatizables)
 El límite «peanas ovaladas tratadas como redondas» de los oráculos 3 y 4 queda cubierto por los oráculos con geometría ovalada independiente (`lib_oval.js`): 47–56 (distancias, combate, visibilidad, control de objetivos —51—, cobertura —55—, Obscuring —56—), 57 (Unstable), 60 (tipos de terreno) y 61 (Place of Power). Los oráculos 3 y 4 siguen usando redondas a propósito. No quedan límites automatizables: solo preguntas al usuario (rotación en sitio de ovaladas; carta de Scorched Earth y legalidad en juego igualado; combat range de Obscuring en Spearhead).
+
+### Resolución de las 3 dudas abiertas (fuentes oficiales, sin cambios de motor)
+1. **Peanas ovaladas, giro en sitio**: Core 15.0 solo limita que «ninguna parte de la peana se mueva más del máximo» y que no se atraviesen modelos; no regula el barrido del giro. Por filosofía de diseño (juego físico: se levanta y se coloca la peana) se mantiene la comprobación con la orientación final. Duda cerrada por diseño.
+2. **Scorched Earth**: ya implementada desde la carta oficial de Warhammer Community (10-dic-2026, descarga gratuita; se añade a la app con el Battlescroll trimestral). Es una 7ª carta de batalla opcional del GH 2026-27, utilizable en juego igualado.
+3. **Obscuring en Spearhead**: el texto de Spearhead (Reference y secciones Spearhead del Core, págs. con «Large Terrain Feature») NO tiene la excepción de combat range; esa excepción solo está en las reglas Core/GH (1.3, y tarjeta GH de oráculo 59). El motor ya aplica cada versión en su modo (`cfg.gh`). Correcto, sin cambio.
