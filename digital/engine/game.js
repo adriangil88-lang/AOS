@@ -120,7 +120,7 @@ class Game{
    for(const m of models){
     let A=plan?takeOf.get(m):rng.expr(w.a);
     const ctx={...ctxBase,w};
-    if(!plan){const fa=this.fx(att,'atk',ctx);A=fa.set!==null?(typeof fa.set==='string'?rng.expr(fa.set):fa.set)+fa.sum:Math.max(1,A+fa.sum);}
+    if(!plan){const fa=this.fx(att,'atk',ctx);A=fa.set!==null?Math.max(1,(typeof fa.set==='string'?rng.expr(fa.set):fa.set)+fa.sum):Math.max(1,A+fa.sum);}
     const critMortal=this.hasAb(w,'Crit (Mortal)')||this.fx(att,'critMortal',ctx).has,crit2=this.hasAb(w,'Crit (2 Hits)')||this.fx(att,'crit2',ctx).has,critAW=this.hasAb(w,'Crit (Auto-wound)')||this.fx(att,'critAW',ctx).has;
     let rend=(parseInt(w.r)||0);
     {const rs=this.fx(att,'rendSet',ctx).set;if(rs!==null&&rs!==undefined)rend=rs;}
@@ -170,7 +170,7 @@ class Game{
   }
   return pool;}
  edgePt(owner,tgt){const c=this.centroid(tgt),e=this.leeward[owner];return e==='top'?{x:c.x,y:0,r:0}:e==='bottom'?{x:c.x,y:this.H,r:0}:e==='left'?{x:0,y:c.y,r:0}:{x:this.W,y:c.y,r:0};}
- dmgVal(att,tgt,w,mode,ctx){let d=this.rng.expr(w.d);if(this.hasAb(w,'Charge (+1 Damage)')&&att.chargedTurn===this.round*10+this.turn)d+=1;{const ds=this.fx(att,'dmgSet',{...ctx,w}).set;if(ds!==null&&ds!==undefined)d=typeof ds==='string'?this.rng.expr(ds):ds;}d+=this.fx(att,'dmg',{...ctx,w}).sum;return Math.max(1,d);}
+ dmgVal(att,tgt,w,mode,ctx){let d=this.rng.expr(w.d);{const ds=this.fx(att,'dmgSet',{...ctx,w}).set;if(ds!==null&&ds!==undefined)d=typeof ds==='string'?this.rng.expr(ds):ds;}if(this.hasAb(w,'Charge (+1 Damage)')&&att.chargedTurn===this.round*10+this.turn)d+=1;/* Core 27.0: primero fijar, luego sumar */d+=this.fx(att,'dmg',{...ctx,w}).sum;return Math.max(1,d);}
 
  // aplica pool de daño: wards, asignación, bajas. Devuelve {dealt, slain}
  applyDamage(tgt,pool,src){

@@ -130,7 +130,8 @@ T('54','Exsanguinating Glare: dado 3+ → 1 mortal; si mata modelos, 1 mortal ad
  e2.models=e2.models.slice(0,2);e2.dmg=hp-1;force(g,[4]);const before=e2.models.length;call(g,'Exsanguinating Glare',m,ag({pickTarget:()=>e2}));eq('54 Glare mata un modelo → mortal adicional (total ≥ hp−1+2)',e2.dmg>=hp-1+2||e2.models.length<before,true);});
 T('54','Boiling Blood: dado ≥ Salvación del objetivo → mitad de Move',()=>{const g=arena('54','Murderous Strike','Boiling Blood');const gen=U(g,'Slaughter Queen on Cauldron of Blood'),e=E(g);place(gen,e,8);
  const sv=parseInt(String(e.sv));const mvEff=()=>{const f=g.fx(e,'move',{}).sum;return f;};const mv=typeof e.mv==='number'?e.mv:parseInt(e.mv);
- for(const [d,want] of [[sv-1,0],[sv,-Math.floor(mv/2)],[6,-Math.floor(mv/2)]]){e.fx=e.fx.filter(f=>f.k!=='move');force(g,[d]);call(g,'Boiling Blood',gen);eq(`54 Boiling Blood dado ${d} vs salvación ${e.sv}`,mvEff(),want);}});
+ for(const [d,want] of [[sv-1,0],[sv,-(mv-Math.floor(mv/2))],[6,-(mv-Math.floor(mv/2))]]){e.fx=e.fx.filter(f=>f.k!=='move');force(g,[d]);call(g,'Boiling Blood',gen);eq(`54 Boiling Blood dado ${d} vs salvación ${e.sv}`,mvEff(),want);}
+ {const m0=e.mv;e.mv=5;for(const d of [6]){e.fx=e.fx.filter(f=>f.k!=='move');force(g,[d]);call(g,'Boiling Blood',gen);eq('54 Boiling Blood con Move 5 (mitad redondeada hacia abajo = 2)',mvEff(),-3);}e.mv=m0;}});
 
 // ===================== 55 =====================
 T('55','Soporific Musk: dado 4+ → Strike-last al objetivo',()=>{const g=arena('55','Daemonic Onslaught','High Courtiers');const f=U(g,'Fiends'),e=E(g);isolate(g,[e]);place(f,e,5);

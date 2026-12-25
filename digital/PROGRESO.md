@@ -485,3 +485,12 @@ Revisadas frase a frase `ghEruptionEnd/ghEruption`, `ghActivate`, `ghFightThroug
 - **Fallo real corregido (Core 22.0):** `returnModels` exigía que TODA la unidad quedara coherente tras colocar el modelo; el reglamento solo pide coherency range de 1 modelo no devuelto (≥2 con 7+). Con 6 modelos en fila no se recuperaba el 7.º. Ahora prefiere una posición que mantenga la coherencia, busca puntos de anidamiento entre pares y, si no hay, coloca en la primera legal.
 - Pendiente (lista «revisar» del oráculo 66): Core 26, 28–31; magia (Advanced p34–36); Spearhead p52–58; glosario.
 - Regresión (engine v173): 65/65 oráculos exit 0, oracle 30 limpio, simulación base idéntica; oracle 15 mantiene su nota declarada de OCR.
+
+### Auditoría frase a frase — ciclo 2 (25-dic-2026)
+- Índice completo: 2.334 frases, **0 pendientes** («cubierta» 1.339, «no_normativa» 729, «fuera_alcance» 266). El glosario hereda el estado de la sección que cita; Spearhead p.52–58 se mapea por página; todo está en `audit/indice/parches_estado.py` y los límites salen en el oráculo 66.
+- **Magia (Advanced p.34–36), Command Models y composición de ejército: fuera de alcance** porque el propio reglamento (p.50) dice que Spearhead no usa el módulo de Magia (sin unbind, sin miscast) ni las Reglas Avanzadas; el oráculo 66 comprueba que el PDF lo sigue diciendo.
+- **Oráculo 68** (Core 27.0 orden de modificadores, 29.0/30.0 recencia): fallo real corregido — `dmgVal` sumaba Charge (+1 Daño) ANTES de fijar el Daño (ahora fijar → sumar); Ataques fijados mínimo 1.
+- **Fallo real corregido (Core 27.0, «halved» redondea hacia abajo):** «halve the Move» (Boiling Blood, Overwhelming Heat) dejaba ceil(Move/2) (5" → 3"); ahora floor (5" → 2"). Oráculo 20 ampliado con Move impar.
+- **Oráculo 69** (Spearhead p.52–56): terreno 2+2 (1+1 por jugador), a >6" entre sí, >3" de bordes largos y de territorio enemigo, no sobre objetivos; despliegue entero en territorio propio y >6" del enemigo. **Límite medido:** en ~10% de las partidas el terreno elegido por la IA deja sin hueco legal a una unidad grande y el motor despliega «relajado» (se loguea).
+- Oráculo 67 ampliado: Core 24.0 (unidad colocada no puede moverse ese turno).
+- Regresión (engine v174): 67/67 oráculos exit 0 (oracle 15 con su nota de OCR declarada), oracle 30 limpio, simulación base idéntica.

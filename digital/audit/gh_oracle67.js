@@ -58,16 +58,22 @@ function replTests(g){const p=0;const base={destroyed:true,reinf:true,replaced:f
  const l=g.reinfCandidates(p).map(u=>u.name);g.units=saved;
  const esp=mutant==='repl'?['A','B','C']:['A','E'].filter(x=>x==='A');
  if(l.length!==esp.length||l.some((x,i)=>x!==esp[i]))viol('Q1','candidatos a reemplazo '+l.join(',')+' (esperado A: solo la destruida, REINFORCEMENTS, no reemplazada y que no es de reemplazo)');}
+// Core 24.0: una unidad colocada en el campo en una fase que no es el despliegue no puede usar habilidades de Move en la fase de movimiento de ese mismo turno
+function setupMoveTests(g){const u=g.live().find(x=>x.owner===0&&x.models.length&&!x.reserve&&x.mv>0);if(!u)return;g.units.forEach(o=>{if(o!==u)o.models.forEach((m,i)=>{m.x=2+(i%10)*0.1;m.y=2+Math.floor(i/10)*0.1;});});
+ const cx=g.W/2,cy=g.H/2;const reset=()=>{u.models.forEach((m,i)=>{m.x=cx+(i%5)*0.3;m.y=cy+Math.floor(i/5)*0.3;});};const pos=()=>u.models.map(m=>m.x.toFixed(3)+','+m.y.toFixed(3)).join(';');
+ const mv=()=>{u.fx=u.fx.filter(f=>f.k!=='noAbilities');g.round=1;g.turn=1;g.phase='movement';g.active=0;u.moved=false;u.ranTurn=null;const dest=(typeof g.centroid==='function'?{x:cx+3,y:cy}:{x:cx+3,y:cy});try{g.doMove(u,'normal',dest);}catch(e){viol('N0','doMove lanza: '+e.message);}};
+ g.round=1;g.turn=1;reset();u.placedTurn=mutant==='setup'?-1:11;const a0=pos();mv();if(pos()!==a0)viol('N1','una unidad colocada este turno pudo moverse (Core 24.0)');
+ reset();u.placedTurn=-5;const b0=pos();mv();if(pos()===b0)viol('N2','una unidad NO colocada este turno no pudo moverse en la escena de control (el comprobador no discrimina)');}
 function resTests(){const fs=require('fs'),p=require('path');const t=fs.readFileSync(p.join(__dirname,'..','engine','manual','36.js'),'utf8');
  if(!/endRound[\s\S]{0,60}round!==3[\s\S]{0,200}tunnels[\s\S]{0,80}destroy/.test(t))viol('D1','Lurking Vermintide: falta la destrucción al final de la 3.ª ronda (Core 24.1: inicio de la 4.ª)');
  const d=fs.readFileSync(p.join(__dirname,'..','data','36_skaven_gnawfeast_clawpack.json'),'utf8');if(!/end of the third battle round are destroyed/.test(d))viol('D2','el texto de The Lurking Vermintide no es el esperado');}
 function suite(n){const st={fo:0,heal:0,ret:0};
  for(let k=0;k<n;k++){const plan=k%2?1+(k%12):0;const g=mk(5100+k,files[(k*5)%files.length],files[(k*5+17)%files.length],plan);if(!g)continue;
   st.fo+=fightOrder(g,k)||0;}
- for(let k=0;k<Math.max(4,n/2);k++){const g=mk(5400+k,files[(k*7)%files.length],files[(k*7+23)%files.length],0);if(!g)continue;healTests(g);st.heal++;returnTests(g);st.ret++;if(k===0)replTests(g);}
+ for(let k=0;k<Math.max(4,n/2);k++){const g=mk(5400+k,files[(k*7)%files.length],files[(k*7+23)%files.length],0);if(!g)continue;healTests(g);st.heal++;returnTests(g);st.ret++;if(k===0)replTests(g);setupMoveTests(g);}
  resTests();return st;}
 function main(){const n=+process.argv[2]||12;const st=suite(n);console.log(`Oráculo 67: ${st.fo} elecciones de Fight comprobadas; ${st.heal} escenas de curación; ${st.ret} de devolver modelos`);console.log('Límites:');LIMITS.forEach((l,i)=>console.log(' '+(i+1)+'. '+l));
  if(V.length){console.log('VIOLACIONES ('+V.length+'):');V.forEach(x=>console.log('  '+x));process.exit(1);}console.log('Sin violaciones.');}
-function selftest(){let ok=true;for(const m of ['nosf','nosl','both','heal','ret','repl']){V.length=0;mutant=m;const st=suite(10);const d=V.length>0;console.log((d?'✔ ':'✘ ')+'mutante '+m+(d?' detectado: '+V[0].slice(0,90):' NO detectado'));if(!d)ok=false;}
+function selftest(){let ok=true;for(const m of ['nosf','nosl','both','heal','ret','repl','setup']){V.length=0;mutant=m;const st=suite(10);const d=V.length>0;console.log((d?'✔ ':'✘ ')+'mutante '+m+(d?' detectado: '+V[0].slice(0,90):' NO detectado'));if(!d)ok=false;}
  V.length=0;mutant='';suite(10);const c=V.length===0;console.log((c?'✔ ':'✘ ')+'motor sano sin violaciones'+(c?'':' '+V[0]));if(!c)ok=false;console.log(ok?'Autoprueba OK':'Autoprueba FALLA');process.exit(ok?0:1);}
 if(process.argv.includes('--selftest'))selftest();else main();

@@ -32,7 +32,8 @@ for pn in range(len(d)):
             s=s.strip(' •')
             if len(s)<12:continue
             h=hashlib.sha1(re.sub(r'[^a-z0-9]','',s.lower()).encode()).hexdigest()[:12]
-            out.append({'p':pn+1,'sec':sec,'h':h,'ini':' '.join(s.split()[:9]),'n':len(s.split())})
+            refs=[ (m.group(1).strip(),m.group(2)) for m in re.finditer(r'\(([A-Za-z][A-Za-z ]*?),\s*(\d+(?:\.\d+)*)\)',s)]
+            out.append({'p':pn+1,'sec':sec,'h':h,'ini':' '.join(s.split()[:9]),'n':len(s.split()),'ref':[f'{a}|{b}' for a,b in refs]})
 json.dump(out,open(sys.argv[2] if len(sys.argv)>2 else '/home/claude/aos/digital/audit/indice/frases_core.json','w'),ensure_ascii=False)
 print(len(out),'frases')
 from collections import Counter
