@@ -10,7 +10,7 @@ function pieces(plan){const o=OR[plan];const out=[];
   if(g==='034'&&p.kind==='Custom_Model')continue; // objetivo/marcador sin tipo de terreno
   let x=p.x,y=p.y;if(o==='fx')x=60-x;else if(o==='fy')y=44-y;else if(o==='r180'){x=60-x;y=44-y;}
   const a=p.rot*Math.PI/180,hx=Math.abs(p.w/2*Math.cos(a))+Math.abs(p.d/2*Math.sin(a)),hy=Math.abs(p.w/2*Math.sin(a))+Math.abs(p.d/2*Math.cos(a));
-  out.push({x0:x-hx,x1:x+hx,y0:y-hy,y1:y+hy,cx:x,cy:y,kind:isPoP?'Place of Power':obscuring?'Obscuring':(p.kind==='Area Terrain'?'Area Terrain':'Obstacle'),obscuring,pop:isPoP,large:p.h>0.05,noCover:isPoP,faction:false,h:p.h});}
+  out.push({x0:x-hx,x1:x+hx,y0:y-hy,y1:y+hy,cx:x,cy:y,kind:isPoP?'Place of Power':obscuring?'Obscuring':(p.kind==='Area Terrain'?'Area Terrain':'Obstacle'),obscuring,pop:isPoP,large:p.h>0.05,noCover:false,faction:false,h:p.h});}
  return out;}
 P.ghSetupTerrain=function(){this.terrain=pieces(this.cfg.gh);this.say(`  Terreno GH ${this.cfg.gh}: ${this.terrain.length} piezas del mod`);};
 // control de un elemento de terreno (Core 32.3): puntuación de control de las unidades con algún modelo a ≤3"; cada unidad disputa 1 elemento (el más cercano)

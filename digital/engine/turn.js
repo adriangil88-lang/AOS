@@ -113,18 +113,18 @@ P.pileIn=function(u){
  const order=u.models.map((m,i)=>i).sort((i,j)=>dTo(u.models[i])-dTo(u.models[j]));
  const PX=this.fx(u,'pileExtra',{}).sum; // distancia extra de pile-in (p. ej. Twisted Grace)
  for(const sc of [1,0.75,0.5,0.25]){
-  const nm=u.models.map(m=>G.mv(m,m.x,m.y));let ok=true;
+  const nm=u.models.map(m=>G.mv(m,m.x,m.y));let ok=true;const pps=u.models.map(()=>null);
   for(const i of order){const m=nm[i],b=nearest(u.models[i]);const g0=dTo(u.models[i]);if(g0<=1e-3)continue;
    const L=Math.hypot(b.x-m.x,b.y-m.y)||1,ux=(b.x-m.x)/L,uy=(b.y-m.y)/L;let step=Math.min((3+PX)*sc,g0);
    for(;step>0.01;step-=0.1){const c=G.mv(m,u.models[i].x+ux*step,u.models[i].y+uy*step,Math.atan2(ux,uy));
     if(!this.inBoard([c])||this.unstableHit([c]))continue;
     let clash=false;for(const o of this.units){if(o.destroyed||o.reserve)continue;const list=o===u?nm.filter((q,k)=>k!==i):o.models;for(const q of list)if(G.overlap(c,q)){clash=true;break;}if(clash)break;}
-    if(clash)continue;if(!fly&&!this.modelPathOK(u,u.models[i],c.x-u.models[i].x,c.y-u.models[i].y,3+PX))continue; // Core 15.0/15.3: no se atraviesan modelos en el pile-in
-    m.x=c.x;m.y=c.y;m.th=c.th;break;}}
+    if(clash)continue;let sp=null;if(!fly){sp=this.modelPath(u,u.models[i],c.x-u.models[i].x,c.y-u.models[i].y,3+PX);if(!sp)continue;} // Core 15.0/15.3: no se atraviesan modelos en el pile-in: el modelo recorre el camino MÁS CORTO que rodea modelos (≤3"), expuesto en u._paths
+    pps[i]=sp;m.x=c.x;m.y=c.y;m.th=c.th;break;}}
   if(!free&&nm.some((m,i)=>dTo(m)>dTo(u.models[i])+1e-6))continue;                         // «no further from the target unit»
   const tmp={models:nm,name:u.name,id:u.id,kw:u.kw,fx:u.fx,owner:u.owner,coh:u.coh};if(!G.coherent(tmp))continue;                  // coherencia al final
   if(!free&&!en.every(e=>G.withinC(tmp,e)&&this.visible(tmp,e,true)&&this.visible(e,tmp,true)))continue;               // sigue en combate con todas las unidades con las que estaba
-  u.models=nm;u._mvT=this._tick;return;}
+  u.models=nm;u._mvT=this._tick;u._paths=pps;return;}
 };
 // ---------- disparo ----------
 P.shootTargets=function(u){

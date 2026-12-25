@@ -86,7 +86,7 @@ const wrapPI=function(u){MOVED.add(u);const g=this;const rd=ok(u);const before=u
  const after=u.models.map(m=>({x:m.x,y:m.y,r:m.r}));const fly=isFly(g,u);
  hit('PILE-dist');for(let i=0;i<after.length;i++){const d=Math.hypot(after[i].x-before[i].x,after[i].y-before[i].y);if(d>3+1e-6)viol('PILE-dist',`${u.name}: un modelo se movió ${d.toFixed(3)}" en el pile-in (>3")`,CTX);}
  hit('PILE-overlap');for(const o of g.units){if(o===u||o.destroyed||o.reserve||!ok(o))continue;for(const b of o.models)for(const a of after)if(mgap(a,b)<-1e-6)viol('PILE-overlap',`${u.name} acabó el pile-in solapando a ${o.name}`,CTX);}
- if(!fly){hit('PILE-through');for(let i=0;i<after.length;i++){const pts=[[before[i].x,before[i].y],[after[i].x,after[i].y]];if(polyLen(pts)<1e-9)continue;for(const h of crossHits(g,u,pts,u.models[i],false))viol('PILE-through',`${u.name} atravesó un modelo de ${h.o.name} (${h.o.owner===u.owner?'propio':'enemigo'}) en el pile-in`,CTX);}}
+ if(!fly){hit('PILE-through');for(let i=0;i<after.length;i++){const pts=ptsOf(u,i,before[i],after[i]);if(polyLen(pts)<1e-9)continue;for(const h of crossHits(g,u,pts,u.models[i],false))viol('PILE-through',`${u.name} atravesó un modelo de ${h.o.name} (${h.o.owner===u.owner?'propio':'enemigo'}) en el pile-in`,CTX);}}
  return r;};
 // ---------- Regla de Uno: registro de habilidades Core por unidad y fase ----------
 let LOG=null;const phaseKey=g=>g.round+'.'+g.turn+'.'+g.phase;

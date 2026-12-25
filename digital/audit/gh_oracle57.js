@@ -15,6 +15,7 @@ function mk(seed,fa,fb,plan){let g=null;const o=P.runBattle;P.runBattle=function
 const SH=[{r:0.6},{r:0.79},{r:1.2},{bx:0.69,bz:1.18,r:1.18},{bx:1.02,bz:1.77,r:1.77},{bx:0.83,bz:1.48,r:1.48},{bx:1.38,bz:2.07,r:2.07},{bx:1.81,bz:2.36,r:2.36}];
 const mod=(f,x,y,e)=>{const m={x,y,r:f.r+e};if(f.bx!==undefined){m.bx=f.bx+e;m.bz=f.bz+e;m.th=rnd()*6.2832;}return m;};
 // distancia independiente peana–rectángulo (0 si se tocan o se solapan)
+const un0=R=>R.kind==='Area Terrain'?false:(R.h===undefined?true:R.h>1);
 function gapRect(m,R){const dpt=(x,y)=>Math.hypot(Math.max(R.x0-x,0,x-R.x1),Math.max(R.y0-y,0,y-R.y1));
  const c=L.contorno(m);let best=1e18;for(const p of c){const d=dpt(p[0],p[1]);if(d<best)best=d;}
  if(best===0)return 0;for(const [x,y] of [[R.x0,R.y0],[R.x1,R.y0],[R.x0,R.y1],[R.x1,R.y1],[(R.x0+R.x1)/2,(R.y0+R.y1)/2]])if(L.inside(m,x,y))return 0;
@@ -29,7 +30,7 @@ function suite(partidas){const st={u1:0,u2:0,fr:0,alt:0};
   const terr=g.terrain,ex=g.extraTF,ic=g.icons,rl=g.relics;
   try{ // U1: terrenos reales GH sin malla
    g.extraTF=[];g.icons=[];g.relics=[];for(const R of terr){g.terrain=[R];for(let i=0;i<40;i++){const f=SH[Math.floor(rnd()*SH.length)];const nx=R.x0-2.5+rnd()*(R.x1-R.x0+5),ny=R.y0-2.5+rnd()*(R.y1-R.y0+5);const mc=mod(f,nx,ny,0);const g0=gapRect(mc,R);
-     if(g0>1e-9&&g0<0.012){st.fr++;continue;}const exp=g0<=1e-9;const real=!!g.unstableHit([mc]);st.u1++;if(real!==exp)viol('U1',`peana ${f.bx?'óvalo':'círculo'} r=${f.r} en (${nx.toFixed(2)},${ny.toFixed(2)}) frente a terreno ${R.kind}: motor ${real?'golpea':'no golpea'}, oráculo (hueco ${g0.toFixed(3)}") ${exp?'golpea':'no golpea'}`);}}
+     if(un0(R)&&g0>1e-9&&g0<0.012){st.fr++;continue;}const un=R.kind==='Area Terrain'?false:(R.h===undefined?true:R.h>1);const exp=un&&g0<=1e-9;const real=!!g.unstableHit([mc]);st.u1++;if(real!==exp)viol('U1',`peana ${f.bx?'óvalo':'círculo'} r=${f.r} en (${nx.toFixed(2)},${ny.toFixed(2)}) frente a terreno ${R.kind}: motor ${real?'golpea':'no golpea'}, oráculo (hueco ${g0.toFixed(3)}") ${exp?'golpea':'no golpea'}`);}}
    // U2: terrenos con malla de alturas
    g.terrain=[];g.extraTF=[];g.icons=[];g.relics=[];
    for(let n=0;n<6;n++){const R=sintetico();g.terrain=[R];g._hfmReset=1;delete R.hfm;for(let i=0;i<40;i++){const f=SH[Math.floor(rnd()*SH.length)];const nx=R.x0-2+rnd()*(R.x1-R.x0+4),ny=R.y0-2+rnd()*(R.y1-R.y0+4);const th=rnd()*6.2832;const base=mod(f,nx,ny,0);base.th=th;

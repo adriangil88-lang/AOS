@@ -26,7 +26,9 @@ P.tfWithin=within;P.tfWholly=wholly;P.tfGap=rgap;
 // ---- elementos de terreno (terrain features) ----
 // todas las terrain features: terrenos de los jugadores + Crypt + Icon + reliquias
 P.features=function(){return [...(this.terrain||[]),...(this.extraTF||[]),...(this.icons||[]),...(this.relics||[])];};
-P.unstableRects=function(){return [...(this.terrain||[]),...(this.extraTF||[]),...(this.icons||[]),...(this.relics||[]).filter(r=>r.unstable)];};
+// Core 1.4: Obstacle = Cover+Unstable; Obscuring Terrain = Cover+Obscuring+Unstable; Area Terrain = solo Cover; Place of Power = Cover+Place of Power+Unstable. Unstable solo afecta a la parte de más de 1" de alto: en GH (piezas del mod con altura h) una pieza de h<=1" no es Unstable (altura uniforme = límite declarado en el oráculo 60).
+P.terrUnstable=function(T){if(!this.cfg||!this.cfg.gh||T.h===undefined)return true;if(T.kind==='Area Terrain')return false;return T.h>1;};
+P.unstableRects=function(){return [...(this.terrain||[]).filter(T=>this.terrUnstable(T)),...(this.extraTF||[]),...(this.icons||[]),...(this.relics||[]).filter(r=>r.unstable)];};
 // ¿algún modelo de la lista queda sobre un elemento inestable? (set up / acabar un movimiento)
 // ---- alturas reales (mallas del mod, tools/mk_hf.py): mapa de altura de la superficie superior de cada pieza ----
 const HF=require('./terrain_hf.js');const CELL=0.25;
