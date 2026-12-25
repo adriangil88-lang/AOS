@@ -93,13 +93,14 @@ P.ghEruption=function(u,t,tgs){const g=this.gh,p=u.owner;if(!g||g.rage[p]<=0||u.
  let pool=0;try{pool=this.attack(u,t,'melee',{plan:{ws:[w],entries:[{w,m,take:n}]}});}finally{this._noCrit=false;this._hitLog=null;}
  const six=rolls.filter(x=>x===6).length,one=rolls.filter(x=>x===1).length;st.rage[p]+=n;eruption(st,p,n,rolls); // contabiliza gasto y furia del rival
  this.applyDamage(t,pool,u);
- for(let i=0;i<six;i++)for(const e of this.live(1-p).filter(x=>require('./geom.js').withinC(u,x)))this.mortal(e,d3(this),u);
+ for(let i=0;i<six;i++)for(const e of this.enemiesInCombat(u))this.mortal(e,d3(this),u);
  for(let i=0;i<one;i++){const dm=d3(this);u._noFTP=true;u.fx.push({k:'noWard',flag:true,until:'_eruption'});try{this.mortal(u,dm,u);}finally{u.fx=u.fx.filter(f=>f.until!=='_eruption');u._noFTP=false;}}
  this.say(`  Eruption of Fury (${u.name}): ${n} dados, hits ${rolls.join(',')}; 6s=${six} 1s=${one}; furia J${2-p}=${st.fury[1-p]}`);};
 // ----- Activate Place of Power (Once Per Turn (Army), Start of Any Turn) -----
 P.ghPlaces=function(){return (this.terrain||[]).filter(T=>T.pop).map(T=>({x:T.cx,y:T.cy}));};
+// Activate Place of Power (tarjeta GH): «within 3" of any Place of Power» = distancia a la HUELLA del terreno (no a su centro); Eruption of Fury: «each enemy unit in combat with the unit using this ability».
 P.ghActivate=function(p){const g=this.gh;g.used=g.used||{};const k=this.round*10+this.turn;if(g.used[k+':'+p])return;const pl=this.ghPlaces();if(!pl.length)return;
- const G=require('./geom.js');const heroes=this.live(p).filter(u=>u.kw.includes('HERO')&&u.models.some(m=>pl.some(q=>Math.hypot(m.x-q.x,m.y-q.y)-m.r<=3)));if(!heroes.length)return;
+ const G=require('./geom.js');const heroes=this.live(p).filter(u=>u.kw.includes('HERO')&&u.models.some(m=>this.terrain.some(T=>T.pop&&G.rectGapM(m,T)<=3+1e-9)));if(!heroes.length)return;
  const ag=this.agents[p];this.note('table2',{title:'Activate Place of Power',rows:[['Héroes a ≤3" de un Place of Power',heroes.map(h=>h.name).join(', ')],['1','D3 mortales al HÉROE'],['2+','Ignite Fury / Channel Wrath / Dizzying Rage']]},[p]);
  const yes=ag.choose?ag.choose(this,'Activate Place of Power: ¿activar?',['Sí','No'],{}):'Sí';if(yes!=='Sí')return;
  const hero=heroes.length===1||!ag.pickUnits?heroes[0]:ag.pickUnits(this,p,heroes,1,'Activate Place of Power')[0];
