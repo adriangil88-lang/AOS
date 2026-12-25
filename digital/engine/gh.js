@@ -40,7 +40,7 @@ function fury0(p,attacker){return p===attacker?1:2;}
 function ignite(st,p){st.rage[p]+=2;st.fury[p]=Math.min(FURY_MAX,st.fury[p]+2);}
 function simmering(st){for(const p of [0,1])st.rage[p]=st.fury[p];}   // al inicio de la ronda
 function endRound(st){st.rage=[0,0];}                                    // los dados sin gastar se pierden
-function fightThroughPain(st,p,spend,rolls){const n=Math.min(spend,st.rage[p],st.fury[p]);st.rage[p]-=n;st.fury[p]=Math.max(0,st.fury[p]-n);let heal=0;for(const r of rolls.slice(0,n))if(r>=3)heal++;return heal;}
+function fightThroughPain(st,p,spend,rolls){const n=Math.min(spend,st.rage[p]);st.rage[p]-=n;st.fury[p]=Math.max(0,st.fury[p]-n);let heal=0;for(const r of rolls.slice(0,n))if(r>=3)heal++;return heal;}
 // Eruption of Fury: rolls = tiradas de impactar sin modificar; devuelve {mortalFoe: nº de seises (D3 cada uno a cada enemigo en combate), selfD3: nº de unos, fury rival +seises}
 function eruption(st,p,spend,rolls){const n=Math.min(3,spend,st.rage[p]);st.rage[p]-=n;const r=rolls.slice(0,n);const six=r.filter(x=>x===6).length,one=r.filter(x=>x===1).length;st.fury[1-p]=Math.min(FURY_MAX,st.fury[1-p]+six);return {n,six,one};}
 module.exports={MAPS,TERR,NAMES,TYPE_NAME,W,H,CW,CH,OBJ_R,cellOf,terrAt,pairsOf,makeObjectives,scorePlan,FURY_MAX,fury0,ignite,simmering,endRound,fightThroughPain,eruption};
@@ -73,13 +73,14 @@ P.ghEndRound=function(){endRound(this.gh);};
 require('./gh_terrain.js');require('./gh_tactics.js');require('./gh_twists.js');
 
 // ----- Fight Through the Pain (pasiva): antes de asignar daño a una unidad propia -----
-P.ghFightThroughPain=function(tgt,pool){const g=this.gh,p=tgt.owner;if(!g||g.rage[p]<=0||g.fury[p]<=0||pool<=0||tgt.destroyed)return 0;
- const max=Math.min(g.rage[p],g.fury[p],pool);const ag=this.agents[p];const opts=[];for(let i=0;i<=max;i++)opts.push(String(i));
+// Fight Through the Pain (tarjeta GH + FAQ oficial «all at once»): «spend any number of rage dice. For each, reduce your fury level by 1, to a minimum of 0, THEN roll a dice»: se pueden gastar más dados que furia (la furia se queda en 0) y que daño; todos a la vez; también vale para el daño mortal de los 1 de Eruption of Fury (la tarjeta no lo excluye).
+P.ghFightThroughPain=function(tgt,pool){const g=this.gh,p=tgt.owner;if(!g||g.rage[p]<=0||pool<=0||tgt.destroyed)return 0;
+ const max=g.rage[p];const ag=this.agents[p];const opts=[];for(let i=0;i<=max;i++)opts.push(String(i));
  this.note('table2',{title:'Fight Through the Pain: '+tgt.name,rows:[['Daño por asignar',pool],['Dados de rabia',g.rage[p]],['Furia',g.fury[p]],['Cada dado gastado','−1 furia; tirada 3+ quita 1 de daño']]},[p]);
  const pick=ag.choose?ag.choose(this,'Fight Through the Pain: ¿cuántos dados de rabia gastas?',opts,{unit:tgt}):String(max);const n=Math.max(0,Math.min(max,parseInt(pick)||0));
  if(!n)return 0;const rolls=[];this._rec=this.humanSeats&&this.humanSeats.length?[]:null;for(let i=0;i<n;i++)rolls.push(this.roll(p,'rage'));
  if(this._rec)this.note('dice',{rec:this._rec,att:'',tgt:tgt.name,w:'Fight Through the Pain'},[0,1]);this._rec=null;
- const heal=fightThroughPain(g,p,n,rolls);this.say(`  Fight Through the Pain (${tgt.name}): ${n} dados, −${heal} daño; furia J${p+1}=${g.fury[p]}`);return heal;};
+ const heal=fightThroughPain(g,p,n,rolls);this.say(`  Fight Through the Pain (${tgt.name}): ${n} dados, −${heal} daño; furia J${p+1}=${g.fury[p]}`);return Math.min(heal,pool);};
 // ----- Eruption of Fury (Attack/Fight): unidad propia + enemigo en combate; elegir arma melee y gastar hasta 3 dados -----
 const d3=g=>Math.ceil(g.rng.d6()/2);
 // Eruption of Fury (tarjeta GH): «Once Per Turn (Army), End of Any Turn» — habilidad ATTACK/FIGHT propia (NO parte de la lucha de la unidad): al final de CUALQUIER turno (también el del rival) cada ejército puede usarla una vez. Declare: unidad amiga + unidad enemiga en combate con ella.
@@ -100,7 +101,7 @@ P.ghEruption=function(u,t,tgs){const g=this.gh,p=u.owner;if(!g||g.rage[p]<=0||u.
  const six=rolls.filter(x=>x===6).length,one=rolls.filter(x=>x===1).length;st.rage[p]+=n;eruption(st,p,n,rolls); // contabiliza gasto y furia del rival
  this.applyDamage(t,pool,u);
  for(let i=0;i<six;i++)for(const e of this.enemiesInCombat(u))this.mortal(e,d3(this),u);
- for(let i=0;i<one;i++){const dm=d3(this);u._noFTP=true;u.fx.push({k:'noWard',flag:true,until:'_eruption'});try{this.mortal(u,dm,u);}finally{u.fx=u.fx.filter(f=>f.until!=='_eruption');u._noFTP=false;}}
+ for(let i=0;i<one;i++){const dm=d3(this);u.fx.push({k:'noWard',flag:true,until:'_eruption'});try{this.mortal(u,dm,u);}finally{u.fx=u.fx.filter(f=>f.until!=='_eruption');}}
  this.say(`  Eruption of Fury (${u.name}): ${n} dados, hits ${rolls.join(',')}; 6s=${six} 1s=${one}; furia J${2-p}=${st.fury[1-p]}`);};
 // ----- Activate Place of Power (Once Per Turn (Army), Start of Any Turn) -----
 P.ghPlaces=function(){return (this.terrain||[]).filter(T=>T.pop).map(T=>({x:T.cx,y:T.cy}));};

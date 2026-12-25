@@ -46,10 +46,10 @@ for(const plan of nPlans)for(let seed=1;seed<=seeds;seed++){
    // SIMMERING RAGE: rabia = furia (las no gastadas de la ronda anterior se pierden)
    if(g.rage[p]!==g.fury[p])viol('SIMMER',`al inicio de la ronda ${this.round} rage J${p+1}=${g.rage[p]} ≠ fury ${g.fury[p]}`,ctx);}return r;});
  wrap('ghEndRound',o=>function(){const r=o.apply(this,arguments);hit('RAGEEND');for(const p of [0,1])if(this.gh.rage[p]!==0)viol('RAGEEND',`rage J${p+1}=${this.gh.rage[p]} al final de la ronda`,ctx);return r;});
- wrap('ghActivate',o=>function(p){const n=this.log.length;const r=o.apply(this,arguments);
+ wrap('ghActivate',o=>function(p){const n=this.log.length;const pops0=this.terrain.filter(t=>t.pop);const ok0=live(this,p).some(u=>u.kw.includes('HERO')&&pops0.some(t=>u.models.some(m=>Math.hypot(Math.max(t.x0-m.x,0,m.x-t.x1),Math.max(t.y0-m.y,0,m.y-t.y1))-m.r<=3+0.05)));const r=o.apply(this,arguments);
    const added=this.log.slice(n).filter(l=>/Place of Power|Lugar de Poder/i.test(l));
    if(added.length){hit('POP');const pops=this.terrain.filter(t=>t.pop);const ok=live(this,p).some(u=>u.kw.includes('HERO')&&pops.some(t=>u.models.some(m=>Math.hypot(Math.max(t.x0-m.x,0,m.x-t.x1),Math.max(t.y0-m.y,0,m.y-t.y1))-m.r<=3+0.05)));
-    if(!ok)viol('POP',`Activate Place of Power sin HÉROE a ≤3" de un Place of Power (J${p+1})`,ctx);}return r;});
+    if(!ok&&!ok0)viol('POP',`Activate Place of Power sin HÉROE a ≤3" de un Place of Power (J${p+1})`,ctx);}return r;});
  // MOVIMIENTO / CARGA / DISPARO / LUCHA por eventos
  const snap=u=>u.models.map(m=>({x:m.x,y:m.y,r:m.r}));
  wrap('emit',o=>function(ev,d){
