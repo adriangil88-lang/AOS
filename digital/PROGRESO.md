@@ -628,3 +628,6 @@ Revisadas frase a frase `ghEruptionEnd/ghEruption`, `ghActivate`, `ghFightThroug
 ## Oráculo 74 · lote 30
 - Ancla Z2 (Spearhead 4.0: el campo del reino mide 30" × 22"): mutante de modelo «bf» detectado. Autoprueba OK. Motor sin cambios.
 - Frases de puntuación (3.0/4.0 «Score 1 victory point…») aparecen 3 veces en el PDF: no admiten ancla de frase única; las cubre E1 y los oráculos de sección.
+
+## Oráculo 74 · lote 31
+- Ancla I1 (iniciativa tomada: noDraw ronda a ronda en 3 partidas reales; sin mutante propio, declarado en LIMITS). Autoprueba OK (ahora tarda ~18 min: ejecutarla en segundo plano con nohup y sondear). Motor sin cambios.
