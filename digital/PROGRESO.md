@@ -535,3 +535,7 @@ Revisadas frase a frase `ghEruptionEnd/ghEruption`, `ghActivate`, `ghFightThroug
 ### Oráculo 74 · lote 7 (despliegue 10.1)
 - D2: 8 partidas GH desplegadas: toda peana dentro del territorio propio (16 puntos del borde) y a >9" del territorio enemigo (rejilla de 0,25", tolerancia 0,4"). 25 anclas / 57 frases; autoprueba con mutante de modelo (umbral 14") OK.
 - Límite: D2 cubre «Deploy unit»; faction terrain (>3" de objetivos/terreno), Deploy regimiento, territorios 9.1.2 (tirada de elección), visibilidad 6.0, terreno/FLY y 30.0/28.x siguen sin ancla propia.
+
+### Oráculo 74 · lote 8 (alternancia del despliegue 10.1)
+- D3: en 6 partidas GH empieza el atacante y se alterna unidad a unidad mientras ambos tienen unidades. 26 anclas / 58 frases; autoprueba (10 mutantes de modelo, 8 del motor) OK.
+- DUDA/límite dentro del oráculo: «Deploy regimiento» (¿Spearhead = un regimiento sin alternancia?) y faction terrain (no existe en el motor) — pregunta para una persona. Pendiente lote 9: visibilidad 6.0, FLY 15.4, orden de efectos 30.0, persistencia 28.x.
