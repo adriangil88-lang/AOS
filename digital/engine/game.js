@@ -88,6 +88,9 @@ class Game{
  // ---------- deployment ----------
  place(u,cx,cy,cols){u.models=G.formation(u.n0,u.shape||u.r,cx,cy,cols);if(u.roles)u.models.forEach((m,i)=>{if(u.roles[i])m.role=u.roles[i];});u.reserve=false;u.destroyed=false;u.placedTurn=this.round*10+this.turn;}
  inTerritory(pt,owner){const t=this.cfg.territory(owner);return t(pt);}
+ // Core 9.1.2 / 32.0: «within» un territorio = alguna parte del elemento (marcador de objetivo o terreno) está dentro; «wholly within» = todo el elemento está dentro. Un marcador sobre la frontera está within de todos esos territorios pero wholly within de ninguno.
+ objTerrPts(o){const G2=require('./geom.js');if(o.x0!==undefined){const out=[];for(let i=0;i<=8;i++)for(let j=0;j<=8;j++)out.push({x:o.x0+(o.x1-o.x0)*i/8,y:o.y0+(o.y1-o.y0)*j/8});return out;}return [{x:o.x,y:o.y},...G2.objOutline(o)];}
+ objWithinTerr(o,owner,wholly){const t=this.cfg.territory(owner);const pts=this.objTerrPts(o);return wholly?pts.every(q=>t(q)):pts.some(q=>t(q));}
  // ---------- ataque ----------
  weaponAbils(w){return (w.ab||'').split(/,\s*/).map(s=>s.trim()).filter(s=>s&&s!=='-');}
  hasAb(w,name){return this.weaponAbils(w).some(a=>a.toLowerCase().startsWith(name.toLowerCase()));}

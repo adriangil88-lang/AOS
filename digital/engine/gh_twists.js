@@ -28,7 +28,7 @@ P.ghTwistStartRound=function(){const g=this.gh,pl=g.plan,ud=underdog(this);
  if(pl===8&&ud>=0){const p=ud;if(this.objectives.length&&yesno(this,p,'Echoes of Blight City: ¿usar? (instabilidad '+(g.instability||1)+')')){const o=ask(this,p,'Echoes of Blight City: objetivo',this.objectives);
    const lvl=g.instability||1;announce(this,p,'Echoes of Blight City',[['Objetivo',label(o)],['Daño mortal a cada unidad que lo disputa',lvl]]);
    for(const u of contesters(this,o))this.mortal(u,lvl,null);g.instability=1;}}
- if(pl===10){if(this.round===1){for(const o of this.objectives)o.stable=true;for(const p of [this.cfg.attacker,this.cfg.defender]){const mine=this.objectives.filter(o=>o.stable&&this.cfg.territory(p)({x:o.x,y:o.y}));
+ if(pl===10){if(this.round===1){for(const o of this.objectives)o.stable=true;for(const p of [this.cfg.attacker,this.cfg.defender]){const mine=this.objectives.filter(o=>o.stable&&this.objWithinTerr(o,p,false));
     if(mine.length){const o=ask(this,p,'Tread Carefully: objetivo en tu territorio que deja de ser estable',mine);o.stable=false;this.say(`  Tread Carefully J${p+1}: ${label(o)} ya no es estable`);announce(this,p,'Tread Carefully',[['Deja de ser estable',label(o)]]);}}}
   else if(ud>=0){const p=ud;const prs=(()=>{const by={};for(const o of this.objectives)(by[o.type]=by[o.type]||[]).push(o);return Object.values(by).filter(a=>a.length===2);})().filter(pr=>pr.some(o=>o.stable)&&pr.some(o=>!o.stable));
    if(prs.length&&yesno(this,p,'Violent Tremor: ¿usar?')){const pr=ask(this,p,'Violent Tremor: par de objetivos',prs.map(x=>x.map(label).join(' ↔ ')));const sel=prs.find(x=>x.map(label).join(' ↔ ')===pr)||prs[0];

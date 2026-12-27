@@ -642,3 +642,8 @@ Revisadas frase a frase `ghEruptionEnd/ghEruption`, `ghActivate`, `ghFightThroug
 ## Oráculo 74 · lote 34 (petición: «todo 100% exacto frase a frase»)
 - Ancla OB2 (32.0: marcadores de objetivo redondos de 40 mm = radio 0,7874"); mutante «o40» detectado. Autoprueba OK. 50 anclas / 89 frases. Motor sin cambios.
 - Pendiente de anclar (Core D): 13.0 abilities de fase (activo y luego rival), 23.0 tokens, 26.0 características aleatorias, 28.1 efectos persistentes, 32.0/32.1 objetivo en frontera de territorios, 9.1.2 territorios.
+
+## Oráculo 74 · lote 35 — CORRECCIÓN DE MOTOR (Core 9.1.2 / 32.0)
+- Frase: «If an objective marker is on the border between territories, it is within all those territories but wholly within none of them.» El motor usaba el CENTRO del marcador/terreno para «en su territorio» (Tread Carefully, tácticas 7A/7C de Scorched Earth). Ahora `objWithinTerr(o,p,wholly)` (game.js): within = alguna parte dentro; wholly = todo dentro; usado en gh_twists.js y gh_tactics.js.
+- Ancla OB3 (marcadores en frontera, referencia por muestreo propio) con mutante del motor «within por el centro» detectado; 51 anclas / 90 frases.
+- Regresión completa tras el cambio (ui/engine.js reconstruido, sw aos-v176, baseline sim_test idéntico): 70 oráculos + 40 OK salvo 46 (su modelo independiente usaba el centro: actualizado a la regla; OK) y 52 (escenas con atacante a ≤1" de terreno Obscuring GH: se descartan y se declara límite; OK).

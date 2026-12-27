@@ -47,7 +47,7 @@ function checks(g,p){
  C['5B']=()=>{const f=fug();return !f||mine.filter(u=>!g.inCombat(u)&&gapU(u,f)<=12+1e-9).length>=3;};
  C['5C']=()=>{const f=fug();if(f)return mine.filter(u=>g.inCombat(u)&&G.withinC(u,f)).length>=3;return objs.some(x=>whollyOutObj(g,x,p)&&mine.filter(u=>contestsObj(u,x)).length>=3);};
  // 7 Scorched Earth (carta oficial de diciembre 2026, Warhammer Community): efecto de Set Ablaze = «durante el resto de la batalla has prendido fuego al objetivo»
- const inTerrOwn=x=>x.models?false:(x.cx!==undefined?g.cfg.territory(p)({x:x.cx,y:x.cy}):g.cfg.territory(p)({x:x.x,y:x.y}));
+ const inTerrOwn=x=>x.models?false:g.objWithinTerr(x,p,false); // Core 9.1.2 / 32.0: «within» = alguna parte
  C['7A']=()=>{const A=[...bt.ablaze[p]];return A.length>=3&&A.filter(x=>!inTerrOwn(x)).length>=2;};
  C['7B']=()=>{const pops=g.terrain.filter(t=>t.pop);return pops.length>0&&pops.every(tctl)&&!!(bt.used&&bt.used[k+':'+p]);};
  C['7C']=()=>{const need=[...objs,...terr].filter(x=>!inTerrOwn(x));return need.every(x=>bt.ablaze[p].has(x));};

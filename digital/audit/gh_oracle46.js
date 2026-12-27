@@ -66,7 +66,8 @@ function independiente(g,p){const tr=g._tr46||{ph:new Map(),kill:[0,0],rescue:[f
  out['1B']=!!(bt.hideout&&bt.hideout[o]&&g.terrain.includes(bt.hideout[o])&&g.ghTerrainCtl(bt.hideout[o])===p);
  out['1C']=tr.kill[o]>=2&&out['1B'];
  out['6A']=!!tr.rescue[p];
- const inO=x=>x.cx!==undefined?terr(p)({x:x.cx,y:x.cy}):terr(p)({x:x.x,y:x.y});const A=[...(bt.ablaze?bt.ablaze[p]:[])];
+ const inO=x=>{ // Core 9.1.2 / 32.0: «within» un territorio = alguna parte del marcador o del terreno dentro (muestreo propio, sin código del motor)
+  const pts=[];if(x.x0!==undefined){for(let i=0;i<=12;i++)for(let j=0;j<=12;j++)pts.push({x:x.x0+(x.x1-x.x0)*i/12,y:x.y0+(x.y1-x.y0)*j/12});}else{pts.push({x:x.x,y:x.y});for(const f of [0.5,1])for(let k=0;k<72;k++){const a=2*Math.PI*k/72;pts.push({x:x.x+Math.cos(a)*(x.r||2)*f,y:x.y+Math.sin(a)*(x.r||2)*f});}}return pts.some(q=>terr(p)(q));};const A=[...(bt.ablaze?bt.ablaze[p]:[])];
  out['7A']=A.length>=3&&A.filter(x=>!inO(x)).length>=2;
  out['7B']=g.terrain.filter(t=>t.pop).length>0&&g.terrain.filter(t=>t.pop).every(t=>g.ghTerrainCtl(t)===p)&&!!(bt.used&&bt.used[g.round*10+g.turn+':'+p]);
  out['7C']=[...O,...g.terrain.filter(t=>!t.faction)].filter(x=>!inO(x)).every(x=>bt.ablaze[p].has(x));
@@ -141,7 +142,7 @@ function partidas(N,mut,pm){pmut=pm||null;const stat7={usos:0};posReal=Object.cr
    if(g.gh.ablaze&&g.gh.ablaze[p].size<before)viol('B6','algo dejó de estar en llamas');return r;};
   P.ghTacticsScore=function(p){const g=this;const bt=g.gh;if(!bt.tac){return orig.call(this,p);}turnos++;
    if(FORZAR&&!g['_av'+p]){g['_av'+p]=1;const k=Math.floor((g._nAv||0)/21)%3;for(const c of bt.tac[p]){if(k){bt.tdone[p][c]=k;bt.tcount[p]+=k;}}}// ejercita Strike y Domination adelantando la carta (tcount coherente)
-   if(FORZAR&&bt.tac[p].includes('7')&&!g['_pf'+p]&&((g._nAv||0)%2===0)&&(bt.tdone[p]['7']||0)>=1){g['_pf'+p]=1;const o=1-p;for(const x of [...g.objectives,...g.terrain.filter(t=>!t.faction)]){const inOwn=x.cx!==undefined?g.cfg.territory(p)({x:x.cx,y:x.cy}):g.cfg.territory(p)({x:x.x,y:x.y});if(!inOwn)bt.ablaze[p].add(x);}}// cobertura de Incinerate: prende todo lo que está fuera del territorio propio
+   if(FORZAR&&bt.tac[p].includes('7')&&!g['_pf'+p]&&((g._nAv||0)%2===0)&&(bt.tdone[p]['7']||0)>=1){g['_pf'+p]=1;const o=1-p;for(const x of [...g.objectives,...g.terrain.filter(t=>!t.faction)]){const inOwn=g.objWithinTerr(x,p,false);if(!inOwn)bt.ablaze[p].add(x);}}// cobertura de Incinerate: prende todo lo que está fuera del territorio propio
    const antes=[bt.tdone[p],bt.tcount[p]];const done0={};for(const c of bt.tac[p])done0[c]=bt.tdone[p][c]||0;
    // B5
    if(bt.tac[p].length!==2||bt.tac[p][0]===bt.tac[p][1]||!bt.tac[p].every(c=>CARD_N.includes(String(c))))viol('B5',`J${p+1} tiene cartas ${JSON.stringify(bt.tac[p])}`);
