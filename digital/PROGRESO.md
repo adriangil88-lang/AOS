@@ -587,3 +587,7 @@ Revisadas frase a frase `ghEruptionEnd/ghEruption`, `ghActivate`, `ghFightThroug
 ### Oráculo 74 · lote 20 (tirada de prioridad 12.0)
 - T3: en 12 partidas GH (≥20 tiradas, con empates observados) decide la tirada más alta y, si hay empate, quien jugó primero la ronda anterior. 38 anclas / 76 frases; autoprueba (mutante de modelo «empate decide el otro») OK.
 - Límite: no se ancla la repetición del roll-off genérico 2.2 (el motor usa la regla de 12.0 para prioridad; despliegue/territorios usan otros caminos).
+
+### Oráculo 74 · lote 21 (objetivos contestados 32.1)
+- O3: una unidad que contesta dos objetivos solo cuenta para uno (no gana ambos con Control 2 contra Control 1) y gana el que elija. 39 anclas / 78 frases; autoprueba con mutante del motor «unidad cuenta en todos los objetivos» OK.
+- Hallazgo de inventario: el motor no implementa reacciones genéricas de 5.2 (solo Command abilities con ventana react:…, en commands.js); queda como límite. Pendiente: 18.2 asignación, 30.0 orden de efectos, 9.1.2 con óvalos, 15.2 terreno (saltar), 4.0 warscrolls, 31.0 fin de turno.
