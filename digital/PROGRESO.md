@@ -575,3 +575,7 @@ Revisadas frase a frase `ghEruptionEnd/ghEruption`, `ghActivate`, `ghFightThroug
 ### Oráculo 74 · lote 17 (mortales 17.2 y Companion 20.0)
 - M4: el daño mortal añade exactamente su cantidad al pool sin salvación y con Ward 6+ se tira ward por punto. W2: Companion ignora +1 a impactar amigo pero sí aplica el −1; controles sin Companion. 35 anclas / 71 frases; autoprueba (mutantes de motor «Companion sin efecto» y «mortal con salvación») OK. Nota: el ID 'M3' ya existía (características aleatorias): el nuevo se llama M4.
 - Pendiente: Shoot in Combat, 16.0 (objetivos/alcance), 18.2 asignación, 12.x/13.x, 9.1.2, 32.x.
+
+### Oráculo 74 · lote 18 (disparos 16.0 y Shoot in Combat 20.0)
+- S2: shootTargets respeta alcance (8" sí, 13" con arma 12" no), en combate un arma sin Shoot in Combat no dispara, con Shoot in Combat solo contra unidades en combate con ella (un tercero a 8" no es objetivo), fuera de combate ambas son objetivos. 36 anclas / 73 frases; autoprueba con mutante del motor «disparar en combate sin Shoot in Combat» OK.
+- Nota: el campo de alcance del arma es `rng`. Pendiente: 18.2 asignación, 12.x/13.x, 9.1.2, 32.x, roll-off con empate, orden de efectos 30.0.
