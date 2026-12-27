@@ -616,3 +616,8 @@ Revisadas frase a frase `ghEruptionEnd/ghEruption`, `ghActivate`, `ghFightThroug
 ## Oráculo 74 · lote 27
 - Ancla Q3 (18.3: al caer el último modelo la unidad se destruye, todos sus modelos salen y el daño sobrante no tiene efecto). Mutante del motor «destruida conserva daño». Motor sin cambios.
 - Pendiente: 15.2 terreno, 17.3 fast dice, 30.0 orden de efectos.
+
+## Oráculo 74 · lote 28
+- Ancla O4 (30.0: entre efectos «set» gana el aplicado más recientemente: pasivos del jugador activo > rival > neutrales, en 6 órdenes de inserción). Mutante del motor «rango de efectos invertido». Motor sin cambios.
+- Límite: la elección del jugador activo del orden de efectos neutrales y de efectos retardados no se implementa como popup (orden fijo); pendiente de decisión del usuario.
+- Pendiente: 15.2 terreno, 17.3 fast dice.
