@@ -513,3 +513,7 @@ Revisadas frase a frase `ghEruptionEnd/ghEruption`, `ghActivate`, `ghFightThroug
 ## Oráculo 73 — matriz de vigilancia regla ↔ prueba (método distinto: huella textual)
 - Cruza el texto de las 1339 frases normativas «cubiertas» con el código de las 71 pruebas (cita literal ≥6 palabras; términos distintivos + sección en una misma prueba; solo sección; sin rastro). Resultado: A 69 · B 284 · C 694 · D 292 → 353 frases con huella textual propia (A+B) y 986 sin ella (lista en `audit/indice/vigilancia_sin_rastro.json`). Trinquete `base73.json`: ninguna frase con huella puede perderla.
 - Es el mapa de trabajo para anclar frases; límites (huella ≠ verificación, secciones pegajosas en la parte de Spearhead) dentro del oráculo.
+
+## Oráculo 74 — anclas frase→aserción (cierra el límite «ninguna frase tiene ancla propia»)
+- 11 anclas / 20 frases del reglamento con aserción numérica propia escrita desde el texto (impactar, herir, salvar con Rend, damage pool, ward, 1 sin modificar siempre falla, suelos de modificadores y Rend 0, combat range 3" desde el borde, within/wholly within, asignación de daño y modelos caídos, unidad destruida). Cada frase se localiza una sola vez en el PDF re-extraído (si cambia, falla). Autoprueba: 4 mutantes del modelo + 2 del motor + comprobación de PDF.
+- Oráculo 73 cuenta las anclas (`indice/anclas74.json`). Quedan ~1.320 frases sin ancla propia: lista de trabajo en `indice/vigilancia_sin_rastro.json`; se ampliará por bloques (objetivos 32.x, coherencia 15.1, orden de efectos 30.0, deployment 10.1, visibilidad 6.0).

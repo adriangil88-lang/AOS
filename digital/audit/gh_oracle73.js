@@ -18,10 +18,11 @@ function clasificar(s,sec,C,SH){const w=norm(s.txt).split(' ').filter(x=>x);cons
  if(dist.length>=3&&num){for(const c of C){if(!c.secs.has(num))continue;let k=0;for(const d of dist)if(c.t.includes(d))k++;if(k/dist.length>=0.6)return 'B';}}
  if(num&&C.some(c=>c.secs.has(num)))return 'C';return 'D';}
 function extraer(){const tmp='/tmp/frases_x73.json';const r=cp.spawnSync('python3',['-I',EX,PDF,tmp],{encoding:'utf8',env:{...process.env,AOS_TXT:'1'}});if(r.status!==0)throw new Error('extracción falló: '+(r.stderr||'').slice(-200));return JSON.parse(fs.readFileSync(tmp,'utf8'));}
-function matriz(sent,idx,C,SH){const est=new Map(idx.map(x=>[x.p+':'+x.h,x.estado]));const res=[];for(const s of sent){const e=est.get(s.p+':'+s.h);if(e!=='cubierta')continue;res.push({k:s.p+':'+s.h,sec:s.sec,p:s.p,ini:s.ini,c:clasificar(s,s.sec,C,SH)});}return res;}
+const ANC=(()=>{try{return new Set([].concat(...Object.values(JSON.parse(fs.readFileSync(path.join(__dirname,'indice','anclas74.json'),'utf8')))));}catch(e){return new Set();}})();
+function matriz(sent,idx,C,SH){const est=new Map(idx.map(x=>[x.p+':'+x.h,x.estado]));const res=[];for(const s of sent){const e=est.get(s.p+':'+s.h);if(e!=='cubierta')continue;res.push({k:s.p+':'+s.h,sec:s.sec,p:s.p,ini:s.ini,c:ANC.has(s.p+':'+s.h)?'A':clasificar(s,s.sec,C,SH),anc:ANC.has(s.p+':'+s.h)});}return res;}
 function main(){const act=process.argv.includes('--actualizar');const C=corpus(),SH=indexar(C),idx=JSON.parse(fs.readFileSync(IDX,'utf8'));const M=matriz(extraer(),idx,C,SH);
  const tot={A:0,B:0,C:0,D:0};const sec={};for(const m of M){tot[m.c]++;const s=sec[m.sec]=sec[m.sec]||{A:0,B:0,C:0,D:0};s[m.c]++;}
- console.log(`Oráculo 73: ${M.length} frases normativas «cubiertas» cruzadas con ${C.length} pruebas.`);console.log(`  A cita literal: ${tot.A} · B términos+sección: ${tot.B} · C solo sección: ${tot.C} · D sin rastro: ${tot.D}`);
+ console.log(`Oráculo 73: ${M.length} frases normativas «cubiertas» cruzadas con ${C.length} pruebas.`);console.log(`  Con ANCLA propia (oráculo 74, aserción numérica): ${M.filter(m=>m.anc).length}`);console.log(`  A cita literal: ${tot.A} · B términos+sección: ${tot.B} · C solo sección: ${tot.C} · D sin rastro: ${tot.D}`);
  const peor=Object.entries(sec).map(([k,v])=>[k,v.C+v.D,v.A+v.B+v.C+v.D]).sort((a,b)=>b[1]-a[1]).slice(0,12);console.log('Secciones con más frases sin huella (C+D / total):');peor.forEach(([k,n,t])=>console.log(`  ${k}: ${n}/${t}`));
  const sin=M.filter(m=>m.c==='C'||m.c==='D');fs.writeFileSync(OUT,JSON.stringify(sin.map(m=>({k:m.k,sec:m.sec,p:m.p,ini:m.ini,c:m.c}))));
  const con=new Set(M.filter(m=>m.c==='A'||m.c==='B').map(m=>m.k));
