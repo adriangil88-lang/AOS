@@ -612,3 +612,7 @@ Revisadas frase a frase `ghEruptionEnd/ghEruption`, `ghActivate`, `ghFightThroug
 ## Oráculo 74 · lote 26
 - Ancla K2 (ward: solo vale el menor si hay varios; casos base+efectos). Mutante del motor «ward: el mayor» detectado. Motor sin cambios.
 - Pendiente: 15.2 terreno, 18.0 asignación por orden/coherencia al retirar bajas, 17.3 fast dice, 30.0 orden de efectos.
+
+## Oráculo 74 · lote 27
+- Ancla Q3 (18.3: al caer el último modelo la unidad se destruye, todos sus modelos salen y el daño sobrante no tiene efecto). Mutante del motor «destruida conserva daño». Motor sin cambios.
+- Pendiente: 15.2 terreno, 17.3 fast dice, 30.0 orden de efectos.
