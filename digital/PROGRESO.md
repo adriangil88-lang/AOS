@@ -523,3 +523,7 @@ Revisadas frase a frase `ghEruptionEnd/ghEruption`, `ghActivate`, `ghFightThroug
 ### Oráculo 74 · lote 4 (curación 21.0 y modelos retirados por coherencia 18.3)
 - Anclas L1 (Heal: quita solo puntos asignados, nunca por debajo de 0, «no se puede curar» respetado) y L2 (tras una baja se retira el mínimo de modelos para quedar en un solo grupo coherente). Total: 20 anclas / 49 frases. Autoprueba con 9 mutantes del modelo y 4 del motor: OK.
 - Pendiente (lotes siguientes): 30.0 orden de efectos, 28.x persistencia/Once Per, 10.1/9.1.x despliegue y territorios, 6.0 visibilidad, 15.x movimiento (terreno, FLY, retirada), 14.3 carga.
+
+### Oráculo 74 · lote 5 (carga 14.3, retirada 14.1)
+- V1: carga = 2D6 contra distancia−½" (éxito = P(2D6≥n) con z-test, acaba a ≤½", imposible por encima de 12,5"; a <3" ya está en combate y no puede cargar). V2: Retreat solo en combate, Normal/Run no en combate, D3 mortales uniformes 1–3, tras Retreat/Run no se carga ni dispara. 22 anclas / 54 frases. Autoprueba: 9 mutantes del modelo + 6 del motor OK.
+- Límite: Run roll D6 y terreno/FLY/visibilidad/30.0/28.x/despliegue siguen sin ancla propia (lote 6).
