@@ -638,3 +638,7 @@ Revisadas frase a frase `ghEruptionEnd/ghEruption`, `ghActivate`, `ghFightThroug
 ## Oráculo 74 · lote 33
 - Ancla D4 (Spearhead 4.0 despliegue: el atacante coloca todas sus unidades primero, luego el defensor; 2 partidas con atacante J1 y J2; frase duplicada en el PDF, sin ancla de frase). Mutante «dep2» detectado. En modo mutante solo se ejecuta con dep2 (tarda ~2,5 min). Autoprueba OK (~20 min). Motor sin cambios.
 - Sin anclas: defensor coloca terreno primero, ronda 1 el atacante elige quién va primero, twist cards (frases duplicadas o dependientes de cartas del mazo); declarado en LIMITS por categoría.
+
+## Oráculo 74 · lote 34 (petición: «todo 100% exacto frase a frase»)
+- Ancla OB2 (32.0: marcadores de objetivo redondos de 40 mm = radio 0,7874"); mutante «o40» detectado. Autoprueba OK. 50 anclas / 89 frases. Motor sin cambios.
+- Pendiente de anclar (Core D): 13.0 abilities de fase (activo y luego rival), 23.0 tokens, 26.0 características aleatorias, 28.1 efectos persistentes, 32.0/32.1 objetivo en frontera de territorios, 9.1.2 territorios.
