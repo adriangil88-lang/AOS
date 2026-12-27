@@ -604,3 +604,7 @@ Revisadas frase a frase `ghEruptionEnd/ghEruption`, `ghActivate`, `ghFightThroug
 - Ancla V7 (5.1: «Charge» no puede usarse tras Run o Retreat en el mismo turno; control: tras movimiento normal sí). Mutante: motor sin bloqueo de carga.
 - T1c (óvalos con esquinas redondeadas, sh>0) descartado: `sh` del motor es solo tolerancia interna de solape y ningún dato lo usa; declarado en LIMITS (límite 11).
 - 42 anclas / 81 frases con aserción propia. Motor sin cambios.
+
+## Oráculo 74 · lote 25
+- Ancla Z1 (9.1.2: zona que no es territorio de ningún jugador): territorios disjuntos, zona neutral existente, ambos con territorio (rejilla 0,5"). Sin mutante propio (declarado en LIMITS). Motor sin cambios.
+- Pendiente: 15.2 terreno, 18.0 asignación de daño, 17.3 fast dice, 30.0 orden de efectos.
