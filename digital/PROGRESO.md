@@ -631,3 +631,6 @@ Revisadas frase a frase `ghEruptionEnd/ghEruption`, `ghActivate`, `ghFightThroug
 
 ## Oráculo 74 · lote 31
 - Ancla I1 (iniciativa tomada: noDraw ronda a ronda en 3 partidas reales; sin mutante propio, declarado en LIMITS). Autoprueba OK (ahora tarda ~18 min: ejecutarla en segundo plano con nohup y sondear). Motor sin cambios.
+
+## Oráculo 74 · lote 32
+- Tactical Gambit / Battle Tactics avanzadas (p. 41) declaradas como límite con duda para una persona (Spearhead usa su propio sistema de cartas, p. 51). Sin anclas nuevas; motor sin cambios.
