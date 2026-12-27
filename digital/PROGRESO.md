@@ -527,3 +527,7 @@ Revisadas frase a frase `ghEruptionEnd/ghEruption`, `ghActivate`, `ghFightThroug
 ### Oráculo 74 · lote 5 (carga 14.3, retirada 14.1)
 - V1: carga = 2D6 contra distancia−½" (éxito = P(2D6≥n) con z-test, acaba a ≤½", imposible por encima de 12,5"; a <3" ya está en combate y no puede cargar). V2: Retreat solo en combate, Normal/Run no en combate, D3 mortales uniformes 1–3, tras Retreat/Run no se carga ni dispara. 22 anclas / 54 frases. Autoprueba: 9 mutantes del modelo + 6 del motor OK.
 - Límite: Run roll D6 y terreno/FLY/visibilidad/30.0/28.x/despliegue siguen sin ancla propia (lote 6).
+
+### Oráculo 74 · lote 6 (Run 14.1, pile-in 15.3)
+- V3: Run = Move + D6 (distancia entera 7–12 con Move 6, D6 uniforme, z-test). V4: pile-in ≤3" por modelo, acaba no más lejos del objetivo, sigue en combate, sin solapar. 24 anclas / 56 frases; autoprueba 9 mutantes de modelo + 8 del motor OK.
+- Límite: terreno/FLY, orden de efectos 30.0, persistencia 28.x, despliegue 9.1.x/10.1 y visibilidad 6.0 siguen sin ancla propia (lote 7); pile-in sin combate (3" libres) no lo usa el motor.
