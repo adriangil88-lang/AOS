@@ -608,3 +608,7 @@ Revisadas frase a frase `ghEruptionEnd/ghEruption`, `ghActivate`, `ghFightThroug
 ## Oráculo 74 · lote 25
 - Ancla Z1 (9.1.2: zona que no es territorio de ningún jugador): territorios disjuntos, zona neutral existente, ambos con territorio (rejilla 0,5"). Sin mutante propio (declarado en LIMITS). Motor sin cambios.
 - Pendiente: 15.2 terreno, 18.0 asignación de daño, 17.3 fast dice, 30.0 orden de efectos.
+
+## Oráculo 74 · lote 26
+- Ancla K2 (ward: solo vale el menor si hay varios; casos base+efectos). Mutante del motor «ward: el mayor» detectado. Motor sin cambios.
+- Pendiente: 15.2 terreno, 18.0 asignación por orden/coherencia al retirar bajas, 17.3 fast dice, 30.0 orden de efectos.
