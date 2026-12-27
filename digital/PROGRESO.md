@@ -624,3 +624,7 @@ Revisadas frase a frase `ghEruptionEnd/ghEruption`, `ghActivate`, `ghFightThroug
 
 ## Oráculo 74 · lote 29
 - 17.3 (fast dice) y 15.2 (saltar/escalar) declarados como límites dentro del oráculo (no observables / no implementados en Spearhead). Límite de 30.0 actualizado. Sin anclas nuevas; motor sin cambios.
+
+## Oráculo 74 · lote 30
+- Ancla Z2 (Spearhead 4.0: el campo del reino mide 30" × 22"): mutante de modelo «bf» detectado. Autoprueba OK. Motor sin cambios.
+- Frases de puntuación (3.0/4.0 «Score 1 victory point…») aparecen 3 veces en el PDF: no admiten ancla de frase única; las cubre E1 y los oráculos de sección.
