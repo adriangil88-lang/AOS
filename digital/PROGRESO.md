@@ -544,3 +544,7 @@ Revisadas frase a frase `ghEruptionEnd/ghEruption`, `ghActivate`, `ghFightThroug
 - V5: visible para sí mismo; visibilidad simétrica en campo abierto. 27 anclas / 59 frases; autoprueba OK (11 mutantes de modelo, 8 del motor).
 - Hallazgo de lectura (declarado en LIMITS): el motor bloquea con modelos de otras unidades, amigas y enemigas, según la frase principal de 6.0; la frase «bloqueada por modelos enemigos» es leyenda del ejemplo (el reglamento no es explícito). Los bloqueos son mallas 3D reales (oráculo 5), no se anclan con peanas simuladas.
 - Pendiente lote 10: FLY 15.4, orden de efectos 30.0, persistencia 28.x.
+
+### Oráculo 74 · lote 10 (FLY 15.4)
+- V6: sin FLY no se atraviesa el combat range enemigo ni se acaba en combate; con FLY se cruza y no se termina el movimiento en combate. 28 anclas / 61 frases; autoprueba con mutante del motor «FLY sin efecto» detectado.
+- Pendiente: orden de efectos 30.0, persistencia 28.x (Once Per), terreno (escalar/saltar), territorios 9.1.2. FLY ignora modelos/terreno: solo se prueba el combat range (los demás obstáculos son mallas 3D, oráculo 5).
