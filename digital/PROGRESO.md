@@ -539,3 +539,8 @@ Revisadas frase a frase `ghEruptionEnd/ghEruption`, `ghActivate`, `ghFightThroug
 ### Oráculo 74 · lote 8 (alternancia del despliegue 10.1)
 - D3: en 6 partidas GH empieza el atacante y se alterna unidad a unidad mientras ambos tienen unidades. 26 anclas / 58 frases; autoprueba (10 mutantes de modelo, 8 del motor) OK.
 - DUDA/límite dentro del oráculo: «Deploy regimiento» (¿Spearhead = un regimiento sin alternancia?) y faction terrain (no existe en el motor) — pregunta para una persona. Pendiente lote 9: visibilidad 6.0, FLY 15.4, orden de efectos 30.0, persistencia 28.x.
+
+### Oráculo 74 · lote 9 (visibilidad 6.0)
+- V5: visible para sí mismo; visibilidad simétrica en campo abierto. 27 anclas / 59 frases; autoprueba OK (11 mutantes de modelo, 8 del motor).
+- Hallazgo de lectura (declarado en LIMITS): el motor bloquea con modelos de otras unidades, amigas y enemigas, según la frase principal de 6.0; la frase «bloqueada por modelos enemigos» es leyenda del ejemplo (el reglamento no es explícito). Los bloqueos son mallas 3D reales (oráculo 5), no se anclan con peanas simuladas.
+- Pendiente lote 10: FLY 15.4, orden de efectos 30.0, persistencia 28.x.
