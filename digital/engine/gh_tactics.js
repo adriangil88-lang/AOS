@@ -27,7 +27,7 @@ function checks(g,p){
  C['1C']=()=>bt.killed[o]>=2&&C['1B']();
  // 2
  C['2A']=()=>{const L=mine.filter(u=>whollyOutT(g,u,p)&&dist6(g,u,p));for(let i=0;i<L.length;i++)for(let j=i+1;j<L.length;j++)if(gapU(L[i],L[j])<=3+1e-9)return true;return false;};
- C['2B']=()=>objs.some(x=>{if(!(ctl(x)&&g.cfg.territory(o)({x:x.x,y:x.y})))return false;const cs=mine.filter(u=>contestsObj(u,x));const A=cs.filter(u=>u.movedTurn!==k),B=cs.filter(u=>u.chargedTurn===k);return A.some(a=>B.some(b=>b!==a));});
+ C['2B']=()=>objs.some(x=>{if(!(ctl(x)&&g.objWithinTerr(x,o,false)))return false;const cs=mine.filter(u=>contestsObj(u,x));const A=cs.filter(u=>u.movedTurn!==k),B=cs.filter(u=>u.chargedTurn===k);return A.some(a=>B.some(b=>b!==a));});
  C['2C']=()=>{const c=bd(g);return mine.filter(u=>ptDist(u,c.cx,c.cy)<=3+1e-9&&!g.inCombat(u)).length>=3;};
  // 3
  C['3A']=()=>{const things=[...objs.filter(ctl).map(x=>({o:x})),...terr.filter(tctl).map(t=>({t}))];if(things.length<2)return false;
@@ -39,7 +39,7 @@ function checks(g,p){
  // 4
  C['4A']=()=>objs.some(x=>ctl(x)&&foes.some(u=>contestsObj(u,x)));
  C['4B']=()=>bt.killed[p]>bt.killed[o];
- C['4C']=()=>{const L=objs.filter(x=>g.cfg.territory(o)({x:x.x,y:x.y}));return L.length>0&&L.every(ctl);};
+ C['4C']=()=>{const L=objs.filter(x=>g.objWithinTerr(x,o,false));return L.length>0&&L.every(ctl);};
  // 5
  const fug=()=>{const f=bt.fugitive&&bt.fugitive[o];return f&&!f.destroyed&&!f.reserve&&f.models.length?f:null;};
  C['5A']=()=>{const cx=g.W/2,cy=g.H/2,qs=[[0,0],[1,0],[0,1],[1,1]];const inQ=(u,q)=>u.models.every(m=>(m.x-m.r>=q[0]*cx-1e-9)&&(m.x+m.r<=(q[0]+1)*cx+1e-9)&&(m.y-m.r>=q[1]*cy-1e-9)&&(m.y+m.r<=(q[1]+1)*cy+1e-9));
@@ -64,7 +64,7 @@ P.ghTacticsInit=function(){const g=this.gh;g.tac=[[],[]];g.ablaze=[new Set(),new
   this.note('table2',{title:'Battle Tactics reveladas de J'+(p+1),rows:g.tac[p].map(c=>['Carta',CARDS[+c-1]])},[0,1]);this.say(`  Battle Tactics J${p+1}: ${g.tac[p].map(c=>CARDS[+c-1]).join(' + ')}`);}
  // preparación de las cartas 1 (hideout) y 5 (fugitive)
  for(const p of [0,1]){const o=1-p;
-  if(g.tac[p].includes('1')){const L=this.terrain.filter(t=>!t.faction&&this.cfg.territory(o)({x:t.cx,y:t.cy}));if(L.length){const nm=t=>t.kind+' ('+t.cx.toFixed(0)+','+t.cy.toFixed(0)+')';const c=ask(this,o,'Blazing Onslaught: elige tu hideout (terreno en tu territorio)',L.map(nm));g.hideout[p]=null;g.hideout[o]=L.find(t=>nm(t)===c)||L[0];this.note('table2',{title:'Hideout de J'+(o+1),rows:[['Terreno',c]]},[0,1]);}}
+  if(g.tac[p].includes('1')){const L=this.terrain.filter(t=>!t.faction&&this.objWithinTerr(t,o,false));if(L.length){const nm=t=>t.kind+' ('+t.cx.toFixed(0)+','+t.cy.toFixed(0)+')';const c=ask(this,o,'Blazing Onslaught: elige tu hideout (terreno en tu territorio)',L.map(nm));g.hideout[p]=null;g.hideout[o]=L.find(t=>nm(t)===c)||L[0];this.note('table2',{title:'Hideout de J'+(o+1),rows:[['Terreno',c]]},[0,1]);}}
   if(g.tac[p].includes('5')){const H=this.units.filter(u=>u.owner===o&&u.kw.includes('HERO')&&!u.destroyed);if(H.length){const f=ask(this,p,'Burning for Vengeance: elige el fugitivo enemigo',H);g.fugitive[o]=f;this.note('table2',{title:'Fugitivo de J'+(o+1),rows:[['Héroe',f.name]]},[0,1]);}}}
  this.on('damaged',(gm,{unit,n})=>{if(!gm.gh||!gm.gh.dmgPh||!(n>0))return;const s=gm.gh.dmgPh.get(unit)||new Set();s.add(gm.phase);gm.gh.dmgPh.set(unit,s);});
  this.on('destroyed',(gm,{unit,src})=>{const t=gm.gh;if(!t||!t.killed)return;if(gm.active===undefined)return;t.killed[unit.owner]++;if(unit.kw.includes('HERO'))t.heroLost[unit.owner]++;

@@ -13,7 +13,7 @@ const key=g=>g.round*10+g.turn;
 // ---- inicio de ronda (tras Simmering Rage) ----
 P.ghTwistStartRound=function(){const g=this.gh,pl=g.plan,ud=underdog(this);
  if(pl===1&&ud>=0){const p=ud;announce(this,p,'Determined Defenders (underdog J'+(p+1)+')',[['Efecto','+3 al control score de sus unidades wholly fuera del territorio enemigo']]);
-  for(const u of this.live(p))this.addFx(u,{k:'ctl',v:3,until:'round',cond:()=>u.models.every(m=>!this.cfg.territory(1-p)({x:m.x,y:m.y}))});}
+  for(const u of this.live(p))this.addFx(u,{k:'ctl',v:3,until:'round',cond:()=>!this.unitWithinTerr(u,1-p,false)});}
  if(pl===3&&ud>=0){const p=ud,objs=this.objectives.slice();if(!objs.length)return;
   announce(this,p,'Collapsing Pass (obligatorio)',[['Objetivos',objs.map(label).join(' · ')],['Efecto','D6 + unidades que lo disputan por objetivo; 8+ lo retira. El foco admite ±3']]);
   const focus=ask(this,p,'Collapsing Pass: elige el objetivo foco',objs);const mod=ask(this,p,'Collapsing Pass: modificador del foco',['+3','−3','0']);const fm=mod==='+3'?3:mod==='−3'?-3:0;

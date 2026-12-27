@@ -90,6 +90,7 @@ class Game{
  inTerritory(pt,owner){const t=this.cfg.territory(owner);return t(pt);}
  // Core 9.1.2 / 32.0: «within» un territorio = alguna parte del elemento (marcador de objetivo o terreno) está dentro; «wholly within» = todo el elemento está dentro. Un marcador sobre la frontera está within de todos esos territorios pero wholly within de ninguno.
  objTerrPts(o){const G2=require('./geom.js');if(o.x0!==undefined){const out=[];for(let i=0;i<=8;i++)for(let j=0;j<=8;j++)out.push({x:o.x0+(o.x1-o.x0)*i/8,y:o.y0+(o.y1-o.y0)*j/8});return out;}return [{x:o.x,y:o.y},...G2.objOutline(o)];}
+ unitWithinTerr(u,owner,wholly){const t=this.cfg.territory(owner);const G2=require('./geom.js');const inM=m=>{const pts=[[m.x,m.y]];for(let k=0;k<48;k++){const a=2*Math.PI*k/48;pts.push(G2.sup(m,Math.cos(a),Math.sin(a)));}return wholly?pts.every(q=>t({x:q[0],y:q[1]})):pts.some(q=>t({x:q[0],y:q[1]}));};return wholly?u.models.every(inM):u.models.some(inM);} // Core 9.1.2: within = alguna parte de la peana de algún modelo; wholly within = toda la peana de todos los modelos
  objWithinTerr(o,owner,wholly){const t=this.cfg.territory(owner);const pts=this.objTerrPts(o);return wholly?pts.every(q=>t(q)):pts.some(q=>t(q));}
  // ---------- ataque ----------
  weaponAbils(w){return (w.ab||'').split(/,\s*/).map(s=>s.trim()).filter(s=>s&&s!=='-');}

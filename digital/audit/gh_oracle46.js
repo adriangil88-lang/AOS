@@ -22,9 +22,10 @@ function independiente(g,p){const tr=g._tr46||{ph:new Map(),kill:[0,0],rescue:[f
  const o=1-p,mine=g.live(p),foes=g.live(o),O=g.objectives,bt=g.gh;const out={};
  const contests=(u,x)=>u.models.some(m=>G.objGapM(x,m)<=0);
  const terr=q=>g.cfg.territory(q);
+ const inObjAny=(q,x)=>{const t=terr(q);const pts=[{x:x.x,y:x.y}];for(const f of [0.5,1])for(let k=0;k<72;k++){const a=2*Math.PI*k/72;pts.push({x:x.x+Math.cos(a)*(x.r||2)*f,y:x.y+Math.sin(a)*(x.r||2)*f});}return pts.some(z=>t(z));}; // Core 32.0: marcador «within» si alguna parte toca el territorio
  out['4A']=O.some(x=>x.ctrl===p&&foes.some(u=>contests(u,x)));
  out['4B']=tr.kill[p]>tr.kill[o];
- const enemyT=O.filter(x=>terr(o)({x:x.x,y:x.y}));out['4C']=enemyT.length>0&&enemyT.every(x=>x.ctrl===p);
+ const enemyT=O.filter(x=>inObjAny(o,x));out['4C']=enemyT.length>0&&enemyT.every(x=>x.ctrl===p);
  const cx=g.W/2,cy=g.H/2;out['2C']=mine.filter(u=>Math.min(...u.models.map(m=>Math.hypot(m.x-cx,m.y-cy)-m.r))<=3+1e-9&&!g.inCombat(u)).length>=3;
  const inT=(u,q)=>u.models.some(m=>terr(q)({x:m.x,y:m.y})||g.cfg.distTo(q)({x:m.x,y:m.y})<=m.r);
  const whollyT=(u,q)=>u.models.every(m=>{if(!terr(q)({x:m.x,y:m.y}))return false;for(let k=0;k<8;k++){const a=k*Math.PI/4;if(!terr(q)({x:m.x+Math.cos(a)*m.r,y:m.y+Math.sin(a)*m.r}))return false;}return true;});
@@ -42,7 +43,7 @@ function independiente(g,p){const tr=g._tr46||{ph:new Map(),kill:[0,0],rescue:[f
   // 2A
   {let ok=false;const L=mine.filter(u=>whollyOut(u)&&within6(u));for(let i=0;i<L.length&&!ok;i++)for(let j=i+1;j<L.length;j++)if(G.unitGap(L[i],L[j])<=3+1e-9){ok=true;break;}out['2A']=ok;}
   // 2B
-  out['2B']=O.some(x=>{if(!(x.ctrl===p&&terr(o)({x:x.x,y:x.y})))return false;const cs=mine.filter(u=>contests(u,x));for(const a of cs)if(a.movedTurn!==kk)for(const b of cs)if(b!==a&&b.chargedTurn===kk)return true;return false;});
+  out['2B']=O.some(x=>{if(!(x.ctrl===p&&inObjAny(o,x)))return false;const cs=mine.filter(u=>contests(u,x));for(const a of cs)if(a.movedTurn!==kk)for(const b of cs)if(b!==a&&b.chargedTurn===kk)return true;return false;});
   // 3A
   {const things=[...O.filter(x=>x.ctrl===p).map(x=>({o:x})),...g.terrain.filter(t=>!t.faction&&g.ghTerrainCtl(t)===p).map(t=>({t}))];
    const fuera6=u=>!setupU(u)&&u.models.every(m=>dT({x:m.x,y:m.y})-m.r>6+1e-9);

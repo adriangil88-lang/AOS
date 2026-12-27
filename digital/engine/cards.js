@@ -11,8 +11,8 @@ const tk=g=>g.round*10+g.turn;
 const OBJ_R=2;
 const nearPt=(u,p,r)=>u.models.some(m=>Math.max(0,Math.hypot(m.x-p.x,m.y-p.y)-m.r)<=r);
 const contest=(g,u,o)=>u.models.some(m=>G.objGapM(o,m)<=0);
-const whollyIn=(g,u,p)=>u.models.every(m=>g.cfg.territory(p)({x:m.x,y:m.y}));
-const anyIn=(g,u,p)=>u.models.some(m=>g.cfg.territory(p)({x:m.x,y:m.y}));
+const whollyIn=(g,u,p)=>g.unitWithinTerr(u,p,true); // Core 9.1.2
+const anyIn=(g,u,p)=>g.unitWithinTerr(u,p,false); // Core 9.1.2
 // ---- seguimiento por turno ----
 P.initCards=function(cfg){
  if(this._cardsInit)return;this._cardsInit=true;

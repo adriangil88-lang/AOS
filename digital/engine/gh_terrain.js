@@ -26,5 +26,5 @@ P.ghTerrainCtl=function(T){const s=[0,0];const tk=this.round*10+this.turn;this._
    best=pk;}
   if(best===T)s[u.owner]+=Math.max(1,this.ctlOf(u));}
  return s[0]>s[1]?0:s[1]>s[0]?1:-1;};
-P.ghTerrainCtlCount=function(p,inEnemyOnly){return this.terrain.filter(T=>!T.faction&&this.ghTerrainCtl(T)===p&&(!inEnemyOnly||this.cfg.territory(1-p)({x:T.cx,y:T.cy}))).length;};
+P.ghTerrainCtlCount=function(p,inEnemyOnly){return this.terrain.filter(T=>!T.faction&&this.ghTerrainCtl(T)===p&&(!inEnemyOnly||this.objWithinTerr(T,1-p,false))).length;};
 module.exports={pieces};
