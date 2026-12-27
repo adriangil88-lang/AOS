@@ -657,3 +657,9 @@ Revisadas frase a frase `ghEruptionEnd/ghEruption`, `ghActivate`, `ghFightThroug
 ## Oráculo 74 · lote 37
 - Ancla X1 (13.0: en cada fase el jugador activo usa sus habilidades «Your/Any … Phase» y después el rival las «Enemy/Any … Phase»; 2 escenas, activo J1 y J2). Mutante «ph13» detectado. 54 anclas / 93 frases. Motor sin cambios (cumple la regla).
 - 23.0 (tokens) y 28.1 (persistentes como pasivas) declarados como límites: sin aserción observable; 26.0 ya cubierto por M3.
+
+## Oráculo 74 lote 38: orden de habilidades elegido por el jugador
+- Motor (dispatch.js `useAbilities`): Core 13.0/30.0 «en el orden de su elección». Se reúnen las habilidades elegibles del propietario (ejército + unidad) y, si hay más de una, el agente elige cuál va antes (popup en humano, política aprendida en IA); se recalcula tras cada una. Baseline sim_test idéntico.
+- Ancla X2 + mutante ord13. Tactical Gambit resuelto: no se usa en Spearhead ni GH 2026-27 (Warhammer Community, wahapedia).
+- Límite: orden de efectos neutrales en conflicto y de efectos retardados no implementado (no observable).
+- sw aos-v178. Regresión completa OK (oráculo 73 actualizado tras cambiar anclas).
