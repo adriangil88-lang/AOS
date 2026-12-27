@@ -560,3 +560,7 @@ Revisadas frase a frase `ghEruptionEnd/ghEruption`, `ghActivate`, `ghFightThroug
 ### Oráculo 74 · lote 13 (re-tiradas 2.2)
 - R3: re-tirar impactos fallidos (Hit 4+: 1-(1/2)²; con +1 al impactar: 1-(1/3)², la nueva tirada recibe el modificador y el 1 sin modificar falla) = una sola re-tirada. 31 anclas / 67 frases; autoprueba (mutante de modelo y del motor «re-tiradas ignoradas») OK.
 - Límite: solo re-tirada de impactos; herir/salvar y roll-off con empate no anclados. Pendiente: Once Per de unidades, orden de efectos 30.0, 3.0, 5.4, 18.4.
+
+### Oráculo 74 · lote 14 (re-tiradas de herir/salvar y Once Per de unidad)
+- R3 ampliado: re-tirada de heridas (Wound 4+ → 1-(1/2)²) y de salvaciones (Save 4+ → éxito 3/4). P2: habilidades de unidad (registro por propietario) Once Per Battle = 1, Once Per Turn = 1 por turno y Once Per Phase = 1 por fase. 32 anclas / 68 frases; autoprueba OK (mutante del motor «sin memoria»).
+- Límite: variantes (Army) de unidad no probadas (requieren varias unidades del mismo nombre). Pendiente: orden de efectos 30.0, 3.0, 5.4, 18.4.
