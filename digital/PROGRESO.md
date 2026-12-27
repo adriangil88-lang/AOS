@@ -621,3 +621,6 @@ Revisadas frase a frase `ghEruptionEnd/ghEruption`, `ghActivate`, `ghFightThroug
 - Ancla O4 (30.0: entre efectos «set» gana el aplicado más recientemente: pasivos del jugador activo > rival > neutrales, en 6 órdenes de inserción). Mutante del motor «rango de efectos invertido». Motor sin cambios.
 - Límite: la elección del jugador activo del orden de efectos neutrales y de efectos retardados no se implementa como popup (orden fijo); pendiente de decisión del usuario.
 - Pendiente: 15.2 terreno, 17.3 fast dice.
+
+## Oráculo 74 · lote 29
+- 17.3 (fast dice) y 15.2 (saltar/escalar) declarados como límites dentro del oráculo (no observables / no implementados en Spearhead). Límite de 30.0 actualizado. Sin anclas nuevas; motor sin cambios.
