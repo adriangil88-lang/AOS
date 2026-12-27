@@ -634,3 +634,7 @@ Revisadas frase a frase `ghEruptionEnd/ghEruption`, `ghActivate`, `ghFightThroug
 
 ## Oráculo 74 · lote 32
 - Tactical Gambit / Battle Tactics avanzadas (p. 41) declaradas como límite con duda para una persona (Spearhead usa su propio sistema de cartas, p. 51). Sin anclas nuevas; motor sin cambios.
+
+## Oráculo 74 · lote 33
+- Ancla D4 (Spearhead 4.0 despliegue: el atacante coloca todas sus unidades primero, luego el defensor; 2 partidas con atacante J1 y J2; frase duplicada en el PDF, sin ancla de frase). Mutante «dep2» detectado. En modo mutante solo se ejecuta con dep2 (tarda ~2,5 min). Autoprueba OK (~20 min). Motor sin cambios.
+- Sin anclas: defensor coloca terreno primero, ronda 1 el atacante elige quién va primero, twist cards (frases duplicadas o dependientes de cartas del mazo); declarado en LIMITS por categoría.
