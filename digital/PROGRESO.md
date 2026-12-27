@@ -653,3 +653,7 @@ Revisadas frase a frase `ghEruptionEnd/ghEruption`, `ghActivate`, `ghFightThroug
 - Ancla U3 (peana en la frontera, referencia por muestreo de 360 puntos; frase «wholly within a territory if every part of the base of every» única en el PDF) con mutante del motor «unidad within por el centro» detectado. 53 anclas.
 - Regresión completa (ui/engine.js reconstruido, sw aos-v177, baseline idéntico): 70 oráculos + 40 OK; el 46 (modelo independiente con objetivos por el centro) actualizado a la regla.
 - Límite: no se ha releído el texto de cada carta de táctica/twist; se aplica la definición general de 9.1.2/32.0.
+
+## Oráculo 74 · lote 37
+- Ancla X1 (13.0: en cada fase el jugador activo usa sus habilidades «Your/Any … Phase» y después el rival las «Enemy/Any … Phase»; 2 escenas, activo J1 y J2). Mutante «ph13» detectado. 54 anclas / 93 frases. Motor sin cambios (cumple la regla).
+- 23.0 (tokens) y 28.1 (persistentes como pasivas) declarados como límites: sin aserción observable; 26.0 ya cubierto por M3.
