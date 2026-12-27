@@ -595,3 +595,7 @@ Revisadas frase a frase `ghEruptionEnd/ghEruption`, `ghActivate`, `ghFightThroug
 ### Oráculo 74 · lote 22 (fin de turno 31.0)
 - E1: en 4 partidas GH cada turno con puntuación hace: habilidades de fin de turno → control de objetivos → puntos, y el rival del jugador activo casi nunca puntúa en esa ronda (<15%, solo efectos concretos). 40 anclas / 80 frases; autoprueba OK. LIMITS declara: reacciones genéricas 5.2 no implementadas (solo mando) y orden fijo de habilidades de fin de turno (TODO del motor: dejar elegir al jugador activo).
 - Posible mejora del motor (decisión para una persona): 30.0/31.0 dicen que el jugador activo elige el orden de sus habilidades; el motor usa orden fijo.
+
+### Oráculo 74 · lote 23 (óvalos)
+- T1b: 70 parejas de óvalos aleatorios (elipses puras, rotadas): hueco del motor (GJK) = mínimo entre 540 puntos del contorno (±0,035") y farDist = punto más lejano muestreado; solapes → hueco 0. Autoprueba con mutante «+0,2"» OK. Límites: esquinas redondeadas (sh>0) y polígonos no probados aquí.
+- Pendiente: 15.2 terreno (saltar), 18.2 asignación, 4.0 warscrolls, 17.3.
