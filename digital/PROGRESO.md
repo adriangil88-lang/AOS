@@ -571,3 +571,7 @@ Revisadas frase a frase `ghEruptionEnd/ghEruption`, `ghActivate`, `ghFightThroug
 ### Oráculo 74 · lote 16 (habilidades de arma 20.0)
 - W1b: Crit (2 Hits) = (1/2+1/6) impactos; Crit (Auto-wound); Crit (Mortal) = mortales = Damage sin herir/salvar; Charge (+1 Damage) con/sin carga; Anti-X (+1 Rend) y acumulación. 33 anclas / 69 frases (solo Crit (Mortal) tiene frase única en el PDF; el resto de frases están duplicadas y se declaran en LIMITS). Autoprueba: mutantes de motor «Crit (Mortal) sin efecto» y «Anti-X sin efecto» detectados.
 - Pendiente: Companion, Shoot in Combat, 16.0 (objetivos y alcance), 17.2 mortales, 18.2 asignación, 12.x/13.x.
+
+### Oráculo 74 · lote 17 (mortales 17.2 y Companion 20.0)
+- M4: el daño mortal añade exactamente su cantidad al pool sin salvación y con Ward 6+ se tira ward por punto. W2: Companion ignora +1 a impactar amigo pero sí aplica el −1; controles sin Companion. 35 anclas / 71 frases; autoprueba (mutantes de motor «Companion sin efecto» y «mortal con salvación») OK. Nota: el ID 'M3' ya existía (características aleatorias): el nuevo se llama M4.
+- Pendiente: Shoot in Combat, 16.0 (objetivos/alcance), 18.2 asignación, 12.x/13.x, 9.1.2, 32.x.
