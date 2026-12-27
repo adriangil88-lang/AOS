@@ -564,3 +564,6 @@ Revisadas frase a frase `ghEruptionEnd/ghEruption`, `ghActivate`, `ghFightThroug
 ### Oráculo 74 · lote 14 (re-tiradas de herir/salvar y Once Per de unidad)
 - R3 ampliado: re-tirada de heridas (Wound 4+ → 1-(1/2)²) y de salvaciones (Save 4+ → éxito 3/4). P2: habilidades de unidad (registro por propietario) Once Per Battle = 1, Once Per Turn = 1 por turno y Once Per Phase = 1 por fase. 32 anclas / 68 frases; autoprueba OK (mutante del motor «sin memoria»).
 - Límite: variantes (Army) de unidad no probadas (requieren varias unidades del mismo nombre). Pendiente: orden de efectos 30.0, 3.0, 5.4, 18.4.
+
+### Oráculo 74 · lote 15 (inventario del resto)
+- Sin cambios de aserciones. Inventario declarado en LIMITS: sin rastro (D) = 149 Core, 85 Spearhead, 36 avanzadas (muchas no usadas en GH); con solo sección (C) = 228 Core, 356 Spearhead, 34 avanzadas. Los ejemplos de 5.4/18.4 son ilustrativos (no normativos). Siguiente: Core D (149) por secciones 16.0/17.0/20.0 (armas), 18.x, 12.x.
