@@ -591,3 +591,7 @@ Revisadas frase a frase `ghEruptionEnd/ghEruption`, `ghActivate`, `ghFightThroug
 ### Oráculo 74 · lote 21 (objetivos contestados 32.1)
 - O3: una unidad que contesta dos objetivos solo cuenta para uno (no gana ambos con Control 2 contra Control 1) y gana el que elija. 39 anclas / 78 frases; autoprueba con mutante del motor «unidad cuenta en todos los objetivos» OK.
 - Hallazgo de inventario: el motor no implementa reacciones genéricas de 5.2 (solo Command abilities con ventana react:…, en commands.js); queda como límite. Pendiente: 18.2 asignación, 30.0 orden de efectos, 9.1.2 con óvalos, 15.2 terreno (saltar), 4.0 warscrolls, 31.0 fin de turno.
+
+### Oráculo 74 · lote 22 (fin de turno 31.0)
+- E1: en 4 partidas GH cada turno con puntuación hace: habilidades de fin de turno → control de objetivos → puntos, y el rival del jugador activo casi nunca puntúa en esa ronda (<15%, solo efectos concretos). 40 anclas / 80 frases; autoprueba OK. LIMITS declara: reacciones genéricas 5.2 no implementadas (solo mando) y orden fijo de habilidades de fin de turno (TODO del motor: dejar elegir al jugador activo).
+- Posible mejora del motor (decisión para una persona): 30.0/31.0 dicen que el jugador activo elige el orden de sus habilidades; el motor usa orden fijo.
