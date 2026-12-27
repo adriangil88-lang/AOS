@@ -567,3 +567,7 @@ Revisadas frase a frase `ghEruptionEnd/ghEruption`, `ghActivate`, `ghFightThroug
 
 ### Oráculo 74 · lote 15 (inventario del resto)
 - Sin cambios de aserciones. Inventario declarado en LIMITS: sin rastro (D) = 149 Core, 85 Spearhead, 36 avanzadas (muchas no usadas en GH); con solo sección (C) = 228 Core, 356 Spearhead, 34 avanzadas. Los ejemplos de 5.4/18.4 son ilustrativos (no normativos). Siguiente: Core D (149) por secciones 16.0/17.0/20.0 (armas), 18.x, 12.x.
+
+### Oráculo 74 · lote 16 (habilidades de arma 20.0)
+- W1b: Crit (2 Hits) = (1/2+1/6) impactos; Crit (Auto-wound); Crit (Mortal) = mortales = Damage sin herir/salvar; Charge (+1 Damage) con/sin carga; Anti-X (+1 Rend) y acumulación. 33 anclas / 69 frases (solo Crit (Mortal) tiene frase única en el PDF; el resto de frases están duplicadas y se declaran en LIMITS). Autoprueba: mutantes de motor «Crit (Mortal) sin efecto» y «Anti-X sin efecto» detectados.
+- Pendiente: Companion, Shoot in Combat, 16.0 (objetivos y alcance), 17.2 mortales, 18.2 asignación, 12.x/13.x.
