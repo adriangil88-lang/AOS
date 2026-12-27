@@ -556,3 +556,7 @@ Revisadas frase a frase `ghEruptionEnd/ghEruption`, `ghActivate`, `ghFightThroug
 ### Oráculo 74 · lote 12 (dados 2.2)
 - R2: D3 = D6 a la mitad redondeando arriba (1/3 cada valor, «2+» = 2/3), 2D6 con distribución triangular exacta, 3D6 media 10,5 (z-test 4,5σ). 30 anclas / 65 frases; autoprueba: mutantes de modelo y del motor («D6 sin el 6») detectados.
 - Límite dentro del oráculo: no se ancla «re-tirar solo una vez / antes de modificadores» ni el roll-off con empate. Pendiente: Once Per de unidades, orden de efectos 30.0, 3.0, 5.4, 18.4.
+
+### Oráculo 74 · lote 13 (re-tiradas 2.2)
+- R3: re-tirar impactos fallidos (Hit 4+: 1-(1/2)²; con +1 al impactar: 1-(1/3)², la nueva tirada recibe el modificador y el 1 sin modificar falla) = una sola re-tirada. 31 anclas / 67 frases; autoprueba (mutante de modelo y del motor «re-tiradas ignoradas») OK.
+- Límite: solo re-tirada de impactos; herir/salvar y roll-off con empate no anclados. Pendiente: Once Per de unidades, orden de efectos 30.0, 3.0, 5.4, 18.4.
