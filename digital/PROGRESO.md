@@ -548,3 +548,7 @@ Revisadas frase a frase `ghEruptionEnd/ghEruption`, `ghActivate`, `ghFightThroug
 ### Oráculo 74 · lote 10 (FLY 15.4)
 - V6: sin FLY no se atraviesa el combat range enemigo ni se acaba en combate; con FLY se cruza y no se termina el movimiento en combate. 28 anclas / 61 frases; autoprueba con mutante del motor «FLY sin efecto» detectado.
 - Pendiente: orden de efectos 30.0, persistencia 28.x (Once Per), terreno (escalar/saltar), territorios 9.1.2. FLY ignora modelos/terreno: solo se prueba el combat range (los demás obstáculos son mallas 3D, oráculo 5).
+
+### Oráculo 74 · lote 11 (Once Per 28.2)
+- P1: con habilidades de ejército sintéticas, Once Per Battle (y Army) = 1 uso en 3 rondas; Once Per Turn ≤1 por turno; Once Per Phase ≤1 por fase. 29 anclas / 63 frases; autoprueba (incluido mutante del motor «sin memoria») OK.
+- Límite: solo habilidades de ejército (dispatch.js); las de unidad usan otro registro (no ancladas). Pendiente: orden de efectos 30.0 (pasivas vs activas, delayed), territorios 9.1.2, strike-first/last (oráculo 67 ya lo cubre por propiedades).
