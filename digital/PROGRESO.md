@@ -552,3 +552,7 @@ Revisadas frase a frase `ghEruptionEnd/ghEruption`, `ghActivate`, `ghFightThroug
 ### Oráculo 74 · lote 11 (Once Per 28.2)
 - P1: con habilidades de ejército sintéticas, Once Per Battle (y Army) = 1 uso en 3 rondas; Once Per Turn ≤1 por turno; Once Per Phase ≤1 por fase. 29 anclas / 63 frases; autoprueba (incluido mutante del motor «sin memoria») OK.
 - Límite: solo habilidades de ejército (dispatch.js); las de unidad usan otro registro (no ancladas). Pendiente: orden de efectos 30.0 (pasivas vs activas, delayed), territorios 9.1.2, strike-first/last (oráculo 67 ya lo cubre por propiedades).
+
+### Oráculo 74 · lote 12 (dados 2.2)
+- R2: D3 = D6 a la mitad redondeando arriba (1/3 cada valor, «2+» = 2/3), 2D6 con distribución triangular exacta, 3D6 media 10,5 (z-test 4,5σ). 30 anclas / 65 frases; autoprueba: mutantes de modelo y del motor («D6 sin el 6») detectados.
+- Límite dentro del oráculo: no se ancla «re-tirar solo una vez / antes de modificadores» ni el roll-off con empate. Pendiente: Once Per de unidades, orden de efectos 30.0, 3.0, 5.4, 18.4.
