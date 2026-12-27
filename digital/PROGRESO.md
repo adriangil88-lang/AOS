@@ -599,3 +599,8 @@ Revisadas frase a frase `ghEruptionEnd/ghEruption`, `ghActivate`, `ghFightThroug
 ### Oráculo 74 · lote 23 (óvalos)
 - T1b: 70 parejas de óvalos aleatorios (elipses puras, rotadas): hueco del motor (GJK) = mínimo entre 540 puntos del contorno (±0,035") y farDist = punto más lejano muestreado; solapes → hueco 0. Autoprueba con mutante «+0,2"» OK. Límites: esquinas redondeadas (sh>0) y polígonos no probados aquí.
 - Pendiente: 15.2 terreno (saltar), 18.2 asignación, 4.0 warscrolls, 17.3.
+
+## Oráculo 74 · lote 24
+- Ancla V7 (5.1: «Charge» no puede usarse tras Run o Retreat en el mismo turno; control: tras movimiento normal sí). Mutante: motor sin bloqueo de carga.
+- T1c (óvalos con esquinas redondeadas, sh>0) descartado: `sh` del motor es solo tolerancia interna de solape y ningún dato lo usa; declarado en LIMITS (límite 11).
+- 42 anclas / 81 frases con aserción propia. Motor sin cambios.
