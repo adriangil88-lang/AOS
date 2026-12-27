@@ -531,3 +531,7 @@ Revisadas frase a frase `ghEruptionEnd/ghEruption`, `ghActivate`, `ghFightThroug
 ### Oráculo 74 · lote 6 (Run 14.1, pile-in 15.3)
 - V3: Run = Move + D6 (distancia entera 7–12 con Move 6, D6 uniforme, z-test). V4: pile-in ≤3" por modelo, acaba no más lejos del objetivo, sigue en combate, sin solapar. 24 anclas / 56 frases; autoprueba 9 mutantes de modelo + 8 del motor OK.
 - Límite: terreno/FLY, orden de efectos 30.0, persistencia 28.x, despliegue 9.1.x/10.1 y visibilidad 6.0 siguen sin ancla propia (lote 7); pile-in sin combate (3" libres) no lo usa el motor.
+
+### Oráculo 74 · lote 7 (despliegue 10.1)
+- D2: 8 partidas GH desplegadas: toda peana dentro del territorio propio (16 puntos del borde) y a >9" del territorio enemigo (rejilla de 0,25", tolerancia 0,4"). 25 anclas / 57 frases; autoprueba con mutante de modelo (umbral 14") OK.
+- Límite: D2 cubre «Deploy unit»; faction terrain (>3" de objetivos/terreno), Deploy regimiento, territorios 9.1.2 (tirada de elección), visibilidad 6.0, terreno/FLY y 30.0/28.x siguen sin ancla propia.
