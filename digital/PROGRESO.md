@@ -583,3 +583,7 @@ Revisadas frase a frase `ghEruptionEnd/ghEruption`, `ghActivate`, `ghFightThroug
 ### Oráculo 74 · lote 19 (fases del turno 13.0)
 - T2: en 4 partidas GH completas cada turno recorre exactamente start>hero>movement>shooting>charge>combat>end y en cada ronda 1–5 juegan los dos jugadores un turno. 37 anclas / 74 frases; autoprueba (mutante de modelo con orden invertido) OK.
 - Pendiente: 18.2 asignación, 9.1.2 (territorios con óvalos), 32.x contested, roll-off con empate, orden de efectos 30.0, 5.2 reacciones alternas.
+
+### Oráculo 74 · lote 20 (tirada de prioridad 12.0)
+- T3: en 12 partidas GH (≥20 tiradas, con empates observados) decide la tirada más alta y, si hay empate, quien jugó primero la ronda anterior. 38 anclas / 76 frases; autoprueba (mutante de modelo «empate decide el otro») OK.
+- Límite: no se ancla la repetición del roll-off genérico 2.2 (el motor usa la regla de 12.0 para prioridad; despliegue/territorios usan otros caminos).
