@@ -672,3 +672,8 @@ Revisadas frase a frase `ghEruptionEnd/ghEruption`, `ghActivate`, `ghFightThroug
 - R4 (Core 26.0/Spearhead glosario): Attacks aleatorio se genera por modelo y por Attack ability; Damage aleatorio por cada ataque (varianza contra el modelo teórico); mutantes «Attacks/Damage aleatorio compartido».
 - O5 (Spearhead 6.1): un modelo sobre el objetivo, entero o en parte, lo disputa; fuera sin tocar no; mutante «disputado solo entero».
 - Motor sin cambios; autoprueba OK.
+
+## Oráculo 74 lote 41: within/wholly within y secuencia de batalla
+- WU (Core 2.1.1): within de unidad = alguna parte de alguna peana; wholly within = toda peana entera (referencia con peanas circulares, 400 escenas); mutantes de unidad y farDist.
+- BS (Core 11.0): partida GH real: por ronda un turno por jugador, el primero es el de la prioridad, el activo es el del turno; solo en pasada sana y mutante «bs».
+- LIMITS: 18.0 orden de asignación entre comandantes; número de rondas (5) no anclado. Motor sin cambios; autoprueba OK.
