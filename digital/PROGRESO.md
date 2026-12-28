@@ -663,3 +663,7 @@ Revisadas frase a frase `ghEruptionEnd/ghEruption`, `ghActivate`, `ghFightThroug
 - Ancla X2 + mutante ord13. Tactical Gambit resuelto: no se usa en Spearhead ni GH 2026-27 (Warhammer Community, wahapedia).
 - Límite: orden de efectos neutrales en conflicto y de efectos retardados no implementado (no observable).
 - sw aos-v178. Regresión completa OK (oráculo 73 actualizado tras cambiar anclas).
+
+## Oráculo 74 lote 39: orden de efectos neutrales (30.0)
+- Motor (game.js `fx`): si hay efectos «set» neutrales en conflicto y ninguno del activo/rival los pisa, el jugador activo elige cuál se aplica en último lugar (popup / IA aprendida; cacheado por turno). Ancla N1 + mutante «neutros: orden fijo». Efectos retardados: solo existen los de afterFight (mortales que se suman), orden sin efecto; límite declarado.
+- sw aos-v179; regresión completa OK; autoprueba OK.
