@@ -667,3 +667,8 @@ Revisadas frase a frase `ghEruptionEnd/ghEruption`, `ghActivate`, `ghFightThroug
 ## Oráculo 74 lote 39: orden de efectos neutrales (30.0)
 - Motor (game.js `fx`): si hay efectos «set» neutrales en conflicto y ninguno del activo/rival los pisa, el jugador activo elige cuál se aplica en último lugar (popup / IA aprendida; cacheado por turno). Ancla N1 + mutante «neutros: orden fijo». Efectos retardados: solo existen los de afterFight (mortales que se suman), orden sin efecto; límite declarado.
 - sw aos-v179; regresión completa OK; autoprueba OK.
+
+## Oráculo 74 lote 40: características aleatorias y disputa de objetivos
+- R4 (Core 26.0/Spearhead glosario): Attacks aleatorio se genera por modelo y por Attack ability; Damage aleatorio por cada ataque (varianza contra el modelo teórico); mutantes «Attacks/Damage aleatorio compartido».
+- O5 (Spearhead 6.1): un modelo sobre el objetivo, entero o en parte, lo disputa; fuera sin tocar no; mutante «disputado solo entero».
+- Motor sin cambios; autoprueba OK.
