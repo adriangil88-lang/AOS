@@ -681,3 +681,8 @@ Revisadas frase a frase `ghEruptionEnd/ghEruption`, `ghActivate`, `ghFightThroug
 ## Oráculo 74 lote 42: palabras clave singular/plural
 - SP (Core 5.1): los datos no mezclan formas singular/plural de palabras clave ni Anti-X con otra forma (el motor compara texto exacto); mutante «plural».
 - LIMITS: 1.7 scenery pieces, 9.1.1 colocación libre, Spearhead 2.0 realm/terrain descriptivo. Motor sin cambios; autoprueba OK. Queda solo lo declarado como límite o descriptivo.
+
+## Oráculo 75 (nuevo, método metamórfico): propiedades en vez de frases
+- G1/G2: hueco entre peanas simétrico, no negativo e invariante por traslación/giro/reflejo (redondas y ovaladas; convención th en sentido horario), within monótono y coherente con el hueco, farDist y objDist invariantes.
+- C1–C3: mejorar Hit/Wound/Rend/Attacks/Damage/Save/Ward nunca reduce el daño medio (4,5σ); duplicar Attacks duplica el daño; intercambiar bandos no cambia el daño (sin ventaja oculta).
+- Autoprueba con 3 mutantes (asimetría, traslación, monotonía): OK. Motor sin cambios. Límite: no sustituye al texto; monotonía estadística.
