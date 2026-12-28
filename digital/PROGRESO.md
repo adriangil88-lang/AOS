@@ -677,3 +677,7 @@ Revisadas frase a frase `ghEruptionEnd/ghEruption`, `ghActivate`, `ghFightThroug
 - WU (Core 2.1.1): within de unidad = alguna parte de alguna peana; wholly within = toda peana entera (referencia con peanas circulares, 400 escenas); mutantes de unidad y farDist.
 - BS (Core 11.0): partida GH real: por ronda un turno por jugador, el primero es el de la prioridad, el activo es el del turno; solo en pasada sana y mutante «bs».
 - LIMITS: 18.0 orden de asignación entre comandantes; número de rondas (5) no anclado. Motor sin cambios; autoprueba OK.
+
+## Oráculo 74 lote 42: palabras clave singular/plural
+- SP (Core 5.1): los datos no mezclan formas singular/plural de palabras clave ni Anti-X con otra forma (el motor compara texto exacto); mutante «plural».
+- LIMITS: 1.7 scenery pieces, 9.1.1 colocación libre, Spearhead 2.0 realm/terrain descriptivo. Motor sin cambios; autoprueba OK. Queda solo lo declarado como límite o descriptivo.
