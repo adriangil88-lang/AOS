@@ -686,3 +686,7 @@ Revisadas frase a frase `ghEruptionEnd/ghEruption`, `ghActivate`, `ghFightThroug
 - G1/G2: hueco entre peanas simétrico, no negativo e invariante por traslación/giro/reflejo (redondas y ovaladas; convención th en sentido horario), within monótono y coherente con el hueco, farDist y objDist invariantes.
 - C1–C3: mejorar Hit/Wound/Rend/Attacks/Damage/Save/Ward nunca reduce el daño medio (4,5σ); duplicar Attacks duplica el daño; intercambiar bandos no cambia el daño (sin ventaja oculta).
 - Autoprueba con 3 mutantes (asimetría, traslación, monotonía): OK. Motor sin cambios. Límite: no sustituye al texto; monotonía estadística.
+
+## Oráculo 75 lote 2: propiedades de partida completa
+- P1 los PV nunca bajan; P2 tras mover no hay solapes ni modelos fuera del tablero; P3 el control de objetivos no depende del orden de las unidades (4 partidas GH reales). Mutantes vpdown/ovl/perm detectados; autoprueba OK. Motor sin cambios.
+- LIMITES (dentro del oráculo): espejo del tablero no probado (mapas/despliegue no simétricos); guardar/cargar y reejecución en oráculos 30/39; distancia máxima de movimiento en 11/50.

@@ -6,6 +6,8 @@
 //   C2 combate: intercambiar los bandos (mismo arma, mismas peanas) no cambia el daño medio (no hay ventaja oculta por ser jugador 0 o 1).
 //   C3 escalado: duplicar Attacks duplica el daño medio con +/-4,5σ (linealidad) salvo con Rend/ward que no dependen de Attacks.
 // Límites (también dentro de --limites): no sustituye al texto del reglamento (oráculos 66-74); solo detecta violaciones de invariantes; las propiedades de monotonía son estadísticas (4,5σ), no exactas.
+//   P1-P3 partida completa: los PV nunca bajan; tras mover no hay solapes ni modelos fuera del tablero; el control de objetivos es independiente del orden de las unidades.
+// LIMITES: espejo del tablero NO probado (el despliegue y los mapas de GH no son simétricos por izquierda/derecha); guardar/cargar y reejecución cubiertos por los oráculos 30 y 39; la distancia máxima de movimiento la cubren los oráculos 11/50.
 //   node audit/gh_oracle75.js [mult] | --selftest
 const path=require('path');const AUD=__dirname;process.chdir(path.join(AUD,'..','engine'));
 const S=require('../engine/sim_test.js');const {run,files}=S;const {Game}=require('../engine/game.js');const P=Game.prototype;const G=require('../engine/geom.js');
@@ -39,8 +41,18 @@ function combate(N){const {g,A,B}=mkArena();
  const w1=med(g,A,B,w,N,{sv:7,ward:null}),w2=med(g,A,B,w,N,{sv:7,ward:5});worse(w1,w2,N,'C1','el objetivo sin Ward sufre al menos tanto daño como con Ward 5+');
  const c1=med(g,A,B,{...w,a:'2'},N),c2=med(g,A,B,{...w,a:'4'},N);const z=(c2.m-2*c1.m)/Math.sqrt((c2.sd*c2.sd+4*c1.sd*c1.sd)/N+1e-12);if(Math.abs(z)>4.5)viol('C3',`Attacks 2→4 no duplica el daño medio (${c1.m.toFixed(3)} → ${c2.m.toFixed(3)})`);
  const s=med(g,A,B,w,N,{sv:4}),t=med(g,A,B,w,N,{sv:4,swap:true});const zz=(s.m-t.m)/Math.sqrt((s.sd*s.sd+t.sd*t.sd)/N+1e-12);if(Math.abs(zz)>4.5)viol('C2',`intercambiar bandos cambia el daño medio (${s.m.toFixed(3)} vs ${t.m.toFixed(3)}): hay ventaja oculta`);}
-function todo(N){V.length=0;geom();combate(N);return V.slice();}
-if(process.argv.includes('--selftest')){let ok=true;const N=3000;const sano=todo(N);if(sano.length){console.log('✘ sano:',sano);ok=false;}else console.log('✔ sano sin violaciones');
- for(const m of ['asim','tras','mono']){mut=m;const r=todo(N);if(!r.length){console.log('✘ mutante no detectado:',m);ok=false;}else console.log('✔ mutante',m,'detectado');}mut='';
+// ---- propiedades de PARTIDA COMPLETA (una partida GH real; hooks en emit): P1 los PV nunca bajan, P2 tras mover no hay solapes ni modelos fuera del tablero, P3 el control de objetivos no depende del orden de las unidades
+function partida(){const oE=P.emit;let evs=0,mov=0,ctl=0;const lastVp=new Map();
+ P.emit=function(ev,d){evs++;if(this.vp){const l=lastVp.get(this)||[0,0];const v=this.vp.slice();if(mut==='vpdown'&&evs%97===0)v[0]-=1;if(v[0]<l[0]||v[1]<l[1])viol('P1',`los PV bajaron en «${ev}»: ${l} → ${v}`);lastVp.set(this,v.map((q,i)=>Math.max(q,l[i])===q?q:q));}
+  if(ev==='moved'&&d&&d.unit){mov++;const u=d.unit;for(const m of u.models){if(m.x<-1e-6||m.y<-1e-6||m.x>this.W+1e-6||m.y>this.H+1e-6)viol('P2',`${u.name}: modelo fuera del tablero tras ${d.kind} (${m.x.toFixed(1)},${m.y.toFixed(1)})`);
+    for(const w of this.live())for(const q of w.models){if(q===m)continue;if(w===u&&false)continue;if(G.overlap(m,q)||(mut==='ovl'&&mov%5===0&&q===w.models[0]&&w!==u))viol('P2',`${u.name} solapa con ${w.name} tras ${d.kind}`);}}}
+  if(ev==='endTurn'&&this.objectives){for(const o of this.objectives){ctl++;const a=JSON.stringify(this.contested(o));const ol=this.live;this.live=function(p){return ol.apply(this,arguments).slice().reverse();};let b;try{b=JSON.stringify(this.contested(o));}finally{this.live=ol;}
+    if(mut==='perm'&&ctl%7===0)b=b+'x';if(a!==b)viol('P3',`control del objetivo depende del orden de las unidades: ${a} vs ${b}`);}}
+  return oE.apply(this,arguments);};
+ try{for(let seed=1;seed<=4;seed++)run(seed,files[0],files[1],false,{deploy:true,pre:{realm:'Aqshy',map:'horizontal'},onGame:x=>{x.cfg.gh=1;}});}finally{P.emit=oE;}
+ if(evs<200||mov<10||ctl<5)viol('P1',`pocos eventos observados (eventos ${evs}, movimientos ${mov}, controles ${ctl})`);}
+function todo(N,full){V.length=0;geom();combate(N);if(full)partida();return V.slice();}
+if(process.argv.includes('--selftest')){let ok=true;const N=3000;const sano=todo(N,true);if(sano.length){console.log('✘ sano:',sano);ok=false;}else console.log('✔ sano sin violaciones');
+ for(const m of ['asim','tras','mono','vpdown','ovl','perm']){mut=m;const r=todo(N,['vpdown','ovl','perm'].includes(m));if(!r.length){console.log('✘ mutante no detectado:',m);ok=false;}else console.log('✔ mutante',m,'detectado');}mut='';
  console.log(ok?'Autoprueba OK':'Autoprueba FALLA');process.exit(ok?0:1);}
-const r=todo(6000*MUL);console.log(r.length?'VIOLACIONES ('+r.length+'):\n  '+r.join('\n  '):'Sin violaciones.');process.exit(r.length?1:0);
+const r=todo(6000*MUL,true);console.log(r.length?'VIOLACIONES ('+r.length+'):\n  '+r.join('\n  '):'Sin violaciones.');process.exit(r.length?1:0);
