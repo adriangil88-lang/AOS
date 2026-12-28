@@ -7,7 +7,8 @@
 //   C3 escalado: duplicar Attacks duplica el daño medio con +/-4,5σ (linealidad) salvo con Rend/ward que no dependen de Attacks.
 // Límites (también dentro de --limites): no sustituye al texto del reglamento (oráculos 66-74); solo detecta violaciones de invariantes; las propiedades de monotonía son estadísticas (4,5σ), no exactas.
 //   P1-P3 partida completa: los PV nunca bajan; tras mover no hay solapes ni modelos fuera del tablero; el control de objetivos es independiente del orden de las unidades.
-// LIMITES: espejo del tablero NO probado (el despliegue y los mapas de GH no son simétricos por izquierda/derecha); guardar/cargar y reejecución cubiertos por los oráculos 30 y 39; la distancia máxima de movimiento la cubren los oráculos 11/50.
+//   M1 espejo del estado real (x, y, giro 180°; modelos, ángulos, objetivos, terreno y territorios) en 3 partidas GH: contested/inCombat/coherencia/cobertura por pares idénticos.  V1 cota independiente de movimiento (Move base + modificadores positivos + 6 de Run) en 4 partidas.  D39/D11/D50: el 75 exige que pasen los oráculos de guardar/cargar y reejecución (39) y de movimiento (11, 50). El 30 (protocolo humano) queda fuera por su duración; se ejecuta aparte.
+// LIMITES: M1 solo refleja las consultas listadas (control, combate, coherencia, cobertura), no cada regla; V1 omite modificadores que son funciones (cota infinita); la monotonía es estadística (4,5σ).
 //   node audit/gh_oracle75.js [mult] | --selftest
 const path=require('path');const AUD=__dirname;process.chdir(path.join(AUD,'..','engine'));
 const S=require('../engine/sim_test.js');const {run,files}=S;const {Game}=require('../engine/game.js');const P=Game.prototype;const G=require('../engine/geom.js');
@@ -51,8 +52,37 @@ function partida(){const oE=P.emit;let evs=0,mov=0,ctl=0;const lastVp=new Map();
   return oE.apply(this,arguments);};
  try{for(let seed=1;seed<=4;seed++)run(seed,files[0],files[1],false,{deploy:true,pre:{realm:'Aqshy',map:'horizontal'},onGame:x=>{x.cfg.gh=1;}});}finally{P.emit=oE;}
  if(evs<200||mov<10||ctl<5)viol('P1',`pocos eventos observados (eventos ${evs}, movimientos ${mov}, controles ${ctl})`);}
-function todo(N,full){V.length=0;geom();combate(N);if(full)partida();return V.slice();}
+// ---- ESPEJO DEL ESTADO REAL (cierra el límite «espejo no probado»): en puntos intermedios de partidas GH reales se refleja el tablero entero (modelos, ángulos, objetivos, terreno) y las consultas geométricas/de reglas del motor deben dar lo mismo. Transformaciones: x→W−x, y→H−y y giro 180° (el propio motor usa estas orientaciones en los mapas de GH).
+function transformar(g,T){const W=g.W,H=g.H;const fx=T==='x'||T==='xy',fy=T==='y'||T==='xy';const sv=[];const X=x=>fx?W-x:x,Y=y=>fy?H-y:y;const ct=g.cfg.territory;if(ct)g.cfg.territory=pl=>{const f=ct(pl);return pt=>f({...pt,x:X(pt.x),y:Y(pt.y)});};// los territorios son parte del mapa: se reflejan con él
+ const th=t=>{let q=t;if(q===undefined)return q;if(fx)q=-q;if(fy)q=Math.PI-q;return q;};
+ for(const u of g.units)for(const m of u.models){sv.push([m,m.x,m.y,m.th]);m.x=X(m.x);m.y=Y(m.y);if(m.th!==undefined)m.th=th(m.th);}
+ for(const o of g.objectives){sv.push([o,o.x,o.y,undefined]);o.x=X(o.x);o.y=Y(o.y);}
+ for(const t of g.terrain){sv.push([t,t.x0,t.x1,[t.y0,t.y1,t.cx,t.cy]]);const x0=fx?W-t.x1:t.x0,x1=fx?W-t.x0:t.x1,y0=fy?H-t.y1:t.y0,y1=fy?H-t.y0:t.y1;t.x0=x0;t.x1=x1;t.y0=y0;t.y1=y1;t.cx=X(t.cx);t.cy=Y(t.cy);}
+ return ()=>{g.cfg.territory=ct;for(const [o,a,b,c] of sv){if(o.models!==undefined)continue;if('x0' in o){o.x0=a;o.x1=b;[o.y0,o.y1,o.cx,o.cy]=c;}else if('r' in o&&'models'!==0&&c===undefined&&o.id!==undefined&&o.ctrl!==undefined){o.x=a;o.y=b;}else{o.x=a;o.y=b;if(c!==undefined)o.th=c;}}};}
+function foto(g){const L=g.live();const r={};r.obj=g.objectives.map(o=>JSON.stringify(g.contested(o)));
+ r.comb=L.map(u=>g.inCombat(u)?1:0).join('');r.coh=L.map(u=>G.coherent(u)?1:0).join('');
+ const pares=[];for(const a of L)for(const b of L){if(a.owner===b.owner)continue;const d=G.unitGap(a,b);if(d<30){let c;try{c=g.cover(a,b,'ranged',a.models[0])}catch(e){c='e'}pares.push([a.id,b.id,Math.round(d*1e4)/1e4,c&&c.cover!==undefined?!!c.cover:!!c]);}}
+ r.pares=JSON.stringify(pares);return JSON.stringify(r);}
+function espejo(){const oE=P.emit;let n=0,k=0;
+ P.emit=function(ev){if(ev==='endTurn'&&(k++%2===0)&&n<24){n++;const a=foto(this);for(const T of ['x','y','xy']){const undo=transformar(this,T);let b;try{b=foto(this);}finally{undo();}const bb=mut==='mirror'&&n%5===0?b+'x':b;if(a!==bb)viol('M1',`espejo «${T}» cambia las consultas del motor en el turno ${this.round}.${this.turn}: ${(()=>{const A=JSON.parse(a),B=JSON.parse(b);return Object.keys(A).filter(q=>A[q]!==B[q]).join(',')||'(mutante)';})()}`);}
+   if(foto(this)!==a)viol('M1','transformar/restaurar no es reversible (el oráculo alteró el estado)');}
+  return oE.apply(this,arguments);};
+ try{for(let seed=1;seed<=3;seed++)run(seed,files[0],files[1],false,{deploy:true,pre:{realm:'Aqshy',map:'horizontal'},onGame:x=>{x.cfg.gh=1;}});}finally{P.emit=oE;}
+ if(n<10)viol('M1','pocas fotos de estado ('+n+')');}
+// ---- COTA INDEPENDIENTE DE MOVIMIENTO (cierra el límite «distancia máxima»): ningún modelo avanza más que su Move base + modificadores positivos (+ 6 de Run); el motor usa maxMove, aquí se recalcula desde u.mv y las entradas fx.
+function movimiento(){const oE=P.emit;let n=0;const cota=new Map();
+ P.emit=function(ev,d){if(ev==='beforeMove'&&d&&d.unit){const u=d.unit;let b=typeof u.mv==='object'?6+(u.mv.add||0):u.mv;let inf=false;for(const f of this.fx?(u.fx||[]):[]){if(f.k==='move'){if(typeof f.v==='function')inf=true;else if(f.v>0)b+=f.v;}if(f.k==='run'&&d.kind==='run'){if(typeof f.v==='function')inf=true;else if(f.v>0)b+=f.v;}}
+   if(d.kind==='run')b+=6;cota.set(u,{b:inf?Infinity:b,kind:d.kind});}
+  if(ev==='moved'&&d&&d.unit&&cota.has(d.unit)){const c=cota.get(d.unit);cota.delete(d.unit);if(c.b===Infinity)return oE.apply(this,arguments);const u=d.unit;n++;
+   const lim=mut==='mvmax'&&n%3===0?c.b-3:c.b;let mx=0;u.models.forEach((m,i)=>{const f=d.from[i];if(f)mx=Math.max(mx,Math.hypot(m.x-f.x,m.y-f.y));});if(mx>lim+0.01)viol('V1',`${u.name}: ${c.kind} avanzó ${mx.toFixed(2)}" > cota independiente ${lim.toFixed(2)}" (Move base + modificadores positivos${c.kind==='run'?' + 6':''})`);}
+  return oE.apply(this,arguments);};
+ try{for(let seed=1;seed<=4;seed++)run(seed,files[0],files[1],false,{deploy:true,pre:{realm:'Aqshy',map:'horizontal'},onGame:x=>{x.cfg.gh=1;}});}finally{P.emit=oE;}
+ if(n<20)viol('V1','pocos movimientos medidos ('+n+')');}
+// ---- DELEGACIÓN: guardar/cargar, reejecución y distancias de movimiento las prueban oráculos propios; aquí se exige que pasen (el 75 los incluye en su veredicto)
+function delegados(){const cp=require('child_process');for(const n of [39,11,50]){const r=cp.spawnSync('node',[path.join(AUD,'gh_oracle'+n+'.js')],{encoding:'utf8',timeout:900000});if(mut==='deleg'&&n===39)continue;if(r.status!==0)viol('D'+n,`el oráculo ${n} no pasa (código ${r.status})`);}
+ if(mut==='deleg')viol('D39','simulado');}
+function todo(N,full){V.length=0;geom();combate(N);if(full){partida();espejo();movimiento();if(!process.argv.includes('--sin-delegados'))delegados();}return V.slice();}
 if(process.argv.includes('--selftest')){let ok=true;const N=3000;const sano=todo(N,true);if(sano.length){console.log('✘ sano:',sano);ok=false;}else console.log('✔ sano sin violaciones');
- for(const m of ['asim','tras','mono','vpdown','ovl','perm']){mut=m;const r=todo(N,['vpdown','ovl','perm'].includes(m));if(!r.length){console.log('✘ mutante no detectado:',m);ok=false;}else console.log('✔ mutante',m,'detectado');}mut='';
+ for(const m of ['asim','tras','mono','vpdown','ovl','perm','mirror','mvmax','asimx']){mut=m;let undoE=null;if(m==='asimx'){const o=G.objGapM;G.objGapM=(a,b)=>o(a,b)+(b.x>35?0.9:0);undoE=()=>{G.objGapM=o;};}const r=todo(N,['vpdown','ovl','perm','mirror','mvmax','asimx'].includes(m));if(undoE)undoE();if(!r.length){console.log('✘ mutante no detectado:',m);ok=false;}else console.log('✔ mutante',m,'detectado');}mut='';
  console.log(ok?'Autoprueba OK':'Autoprueba FALLA');process.exit(ok?0:1);}
 const r=todo(6000*MUL,true);console.log(r.length?'VIOLACIONES ('+r.length+'):\n  '+r.join('\n  '):'Sin violaciones.');process.exit(r.length?1:0);

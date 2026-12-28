@@ -690,3 +690,8 @@ Revisadas frase a frase `ghEruptionEnd/ghEruption`, `ghActivate`, `ghFightThroug
 ## Oráculo 75 lote 2: propiedades de partida completa
 - P1 los PV nunca bajan; P2 tras mover no hay solapes ni modelos fuera del tablero; P3 el control de objetivos no depende del orden de las unidades (4 partidas GH reales). Mutantes vpdown/ovl/perm detectados; autoprueba OK. Motor sin cambios.
 - LIMITES (dentro del oráculo): espejo del tablero no probado (mapas/despliegue no simétricos); guardar/cargar y reejecución en oráculos 30/39; distancia máxima de movimiento en 11/50.
+
+## Oráculo 75 lote 3: cierre de los límites de espejo, movimiento y guardar/cargar
+- M1: espejo (x, y, 180°) del estado real de partidas GH (modelos, th, objetivos, terreno y territorios) → control, combate, coherencia y cobertura por pares idénticos. Mutantes mirror y asimx (engine) detectados.
+- V1: cota independiente de movimiento desde Move base + fx positivos (+6 Run); mutante mvmax.
+- D39/D11/D50 incluidos en el veredicto del 75 (guardar/cargar, reejecución, movimiento). Autoprueba OK (≈7 min). Motor sin cambios.
