@@ -8,7 +8,7 @@
 // Límites (también dentro de --limites): no sustituye al texto del reglamento (oráculos 66-74); solo detecta violaciones de invariantes; las propiedades de monotonía son estadísticas (4,5σ), no exactas.
 //   P1-P3 partida completa: los PV nunca bajan; tras mover no hay solapes ni modelos fuera del tablero; el control de objetivos es independiente del orden de las unidades.
 //   M1 espejo del estado real (x, y, giro 180°; modelos, ángulos, objetivos, terreno y territorios) en 3 partidas GH: contested/inCombat/coherencia/cobertura por pares idénticos.  V1 cota independiente de movimiento (Move base + modificadores positivos + 6 de Run) en 4 partidas.  D39/D11/D50: el 75 exige que pasen los oráculos de guardar/cargar y reejecución (39) y de movimiento (11, 50). El 30 (protocolo humano) queda fuera por su duración; se ejecuta aparte.
-// LIMITES: M1 solo refleja las consultas listadas (control, combate, coherencia, cobertura), no cada regla; V1 omite modificadores que son funciones (cota infinita); la monotonía es estadística (4,5σ).
+// LIMITES: las tácticas de cartas de facción (cards.js) solo se prueban en «Comb the Area» (CB); el resto de ellas sin oráculo propio; M1 solo refleja las consultas listadas (control, combate, coherencia, cobertura), no cada regla; V1 omite modificadores que son funciones (cota infinita); la monotonía es estadística (4,5σ).
 //   node audit/gh_oracle75.js [mult] | --selftest
 const path=require('path');const AUD=__dirname;process.chdir(path.join(AUD,'..','engine'));
 const S=require('../engine/sim_test.js');const {run,files}=S;const {Game}=require('../engine/game.js');const P=Game.prototype;const G=require('../engine/geom.js');
