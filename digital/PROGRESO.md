@@ -725,3 +725,4 @@ Revisadas frase a frase `ghEruptionEnd/ghEruption`, `ghActivate`, `ghFightThroug
 - Lote 1 (real): l1_1 muerto (oráculo 5), l1_3 muerto (oráculo 9); HUECO REAL game.js:212 (casualtyIndex ignoraba el agente: `&&`→`||`): propiedad CI en oráculo 75, detecta el mutante. game.js:63 ya no es «equivalente».
 
 - Oráculo 76, lote 1 (ejecutor corregido): l1_4 (game.js:192 `p>0&&this.emit`→`||`) HUECO REAL: se emitía «damaged» con 0 de daño. Cubierto con la propiedad DM del oráculo 75 (ward anula todo el daño → no hay evento; verificado contra el mutante real y restaurado).
+- Oráculo 76, lote 1 completo (8 mutantes, ejecutor corregido): 5 muertos (l1_1,3,5,6,7), 2 huecos reales cubiertos (l1_2 CI, l1_4 DM, oráculo 75), 1 frontera de medida cero (l1_8 gh_twists.js:111, anotada). Sin supervivientes sin clasificar. Siguiente: lote 2.

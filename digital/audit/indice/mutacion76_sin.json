@@ -80,30 +80,20 @@
   "partidas_distintas_de_6": 0
  },
  {
-  "id": "l1_2",
-  "f": "game",
-  "linea": 212,
-  "orig": "const ag=this.agents&&this.agents[u.owner];",
-  "nuevo": "const ag=this.agents||this.agents[u.owner];",
-  "estado": "SUPERVIVIENTE",
-  "oraculo": null,
-  "partidas_distintas_de_6": 0
- },
- {
-  "id": "l1_3",
+  "id": "l1_7",
   "f": "turn",
-  "linea": 148,
-  "orig": "P.canFight=function(u){return !u.destroyed&&!u.reserve&&!u.fought&&!this.fx(u,'noAbilities',{}).has&&(this.inCombat(u)||",
-  "nuevo": "P.canFight=function(u){return !u.destroyed&&!u.reserve&&!u.fought&&!this.fx(u,'noAbilities',{}).has&&(this.inCombat(u)&&",
+  "linea": 164,
+  "orig": "const sf=(u)=>inC0.has(u)&&(this.fx(u,'sfirst',{}).has||false), sl=(u)=>inC0.has(u)&&(this.fx(u,'slast',{}).has||false);",
+  "nuevo": "const sf=(u)=>inC0.has(u)&&(this.fx(u,'sfirst',{}).has&&false), sl=(u)=>inC0.has(u)&&(this.fx(u,'slast',{}).has||false);",
   "estado": "muerto",
-  "oraculo": 9
+  "oraculo": 67
  },
  {
-  "id": "l1_4",
-  "f": "game",
-  "linea": 192,
-  "orig": "tgt.dmg+=p;let slain=0;if(p>0&&this.emit)this.emit('damaged',{unit:tgt,src,n:p});",
-  "nuevo": "tgt.dmg+=p;let slain=0;if(p>0||this.emit)this.emit('damaged',{unit:tgt,src,n:p});",
+  "id": "l1_8",
+  "f": "gh_twists",
+  "linea": 111,
+  "orig": "if(this.inBoard(nm2)&&!this.overlapAny(u,nm2)&&wholly(u,D,6)&&this.live(1-p).every(e=>G.unitGap(u,e)>9)&&!this.terrain.s",
+  "nuevo": "if(this.inBoard(nm2)&&!this.overlapAny(u,nm2)&&wholly(u,D,6)&&this.live(1-p).every(e=>G.unitGap(u,e)>=9)&&!this.terrain.",
   "estado": "SUPERVIVIENTE",
   "oraculo": null,
   "partidas_distintas_de_6": 0
