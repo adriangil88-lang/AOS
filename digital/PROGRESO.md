@@ -695,3 +695,7 @@ Revisadas frase a frase `ghEruptionEnd/ghEruption`, `ghActivate`, `ghFightThroug
 - M1: espejo (x, y, 180°) del estado real de partidas GH (modelos, th, objetivos, terreno y territorios) → control, combate, coherencia y cobertura por pares idénticos. Mutantes mirror y asimx (engine) detectados.
 - V1: cota independiente de movimiento desde Move base + fx positivos (+6 Run); mutante mvmax.
 - D39/D11/D50 incluidos en el veredicto del 75 (guardar/cargar, reejecución, movimiento). Autoprueba OK (≈7 min). Motor sin cambios.
+
+## Oráculo 76 (nuevo, mutación del motor): lote 1
+- Método: copia del motor con un cambio mínimo (comparación, &&/||, ±1) en línea elegida por semilla; muerto = algún oráculo falla; superviviente = hueco real si cambia el resultado de partidas, o equivalente. Autoprueba exige que el entorno sin mutar pase (los primeros lotes daban muertos falsos por falta de archivos: corregido). 
+- Lote 1 (8 mutantes en game/turn/gh_tactics): 8 muertos (oráculos 28 y 36), 0 supervivientes. Orden de ejecución por historial de kills, 2 en paralelo.

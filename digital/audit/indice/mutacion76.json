@@ -1,0 +1,74 @@
+[
+ {
+  "id": "l1_1",
+  "f": "game",
+  "linea": 63,
+  "orig": "const cloak=B.fx&&B.fx.some(f=>f.k==='cloak');",
+  "nuevo": "const cloak=B.fx||B.fx.some(f=>f.k==='cloak');",
+  "estado": "muerto",
+  "oraculo": 28
+ },
+ {
+  "id": "l1_2",
+  "f": "game",
+  "linea": 212,
+  "orig": "const ag=this.agents&&this.agents[u.owner];",
+  "nuevo": "const ag=this.agents||this.agents[u.owner];",
+  "estado": "muerto",
+  "oraculo": 28
+ },
+ {
+  "id": "l1_3",
+  "f": "turn",
+  "linea": 148,
+  "orig": "P.canFight=function(u){return !u.destroyed&&!u.reserve&&!u.fought&&!this.fx(u,'noAbilities',{}).has&&(this.inCombat(u)||",
+  "nuevo": "P.canFight=function(u){return !u.destroyed&&!u.reserve&&!u.fought&&!this.fx(u,'noAbilities',{}).has&&(this.inCombat(u)&&",
+  "estado": "muerto",
+  "oraculo": 36
+ },
+ {
+  "id": "l1_4",
+  "f": "game",
+  "linea": 192,
+  "orig": "tgt.dmg+=p;let slain=0;if(p>0&&this.emit)this.emit('damaged',{unit:tgt,src,n:p});",
+  "nuevo": "tgt.dmg+=p;let slain=0;if(p>0||this.emit)this.emit('damaged',{unit:tgt,src,n:p});",
+  "estado": "muerto",
+  "oraculo": 28
+ },
+ {
+  "id": "l1_5",
+  "f": "game",
+  "linea": 152,
+  "orig": "if(!hit&&!repH&&!_ended&&this.rerollHook('hit',att,hr,tgt,mode)){hr=this.roll(att.owner,'hit');critHit=!this._noCrit&&(h",
+  "nuevo": "if(!hit&&!repH&&!_ended&&this.rerollHook('hit',att,hr,tgt,mode)){hr=this.roll(att.owner,'hit');critHit=!this._noCrit&&(h",
+  "estado": "muerto",
+  "oraculo": 28
+ },
+ {
+  "id": "l1_6",
+  "f": "gh_tactics",
+  "linea": 34,
+  "orig": "const q=u=>!setup(u)&&u.models.every(m=>g.cfg.distTo(p)({x:m.x,y:m.y})-m.r>6+1e-9);",
+  "nuevo": "const q=u=>!setup(u)&&u.models.every(m=>g.cfg.distTo(p)({x:m.x,y:m.y})-m.r>=6+1e-9);",
+  "estado": "muerto",
+  "oraculo": 36
+ },
+ {
+  "id": "l1_7",
+  "f": "turn",
+  "linea": 164,
+  "orig": "const sf=(u)=>inC0.has(u)&&(this.fx(u,'sfirst',{}).has||false), sl=(u)=>inC0.has(u)&&(this.fx(u,'slast',{}).has||false);",
+  "nuevo": "const sf=(u)=>inC0.has(u)&&(this.fx(u,'sfirst',{}).has&&false), sl=(u)=>inC0.has(u)&&(this.fx(u,'slast',{}).has||false);",
+  "estado": "muerto",
+  "oraculo": 36
+ },
+ {
+  "id": "l1_8",
+  "f": "gh_twists",
+  "linea": 111,
+  "orig": "if(this.inBoard(nm2)&&!this.overlapAny(u,nm2)&&wholly(u,D,6)&&this.live(1-p).every(e=>G.unitGap(u,e)>9)&&!this.terrain.s",
+  "nuevo": "if(this.inBoard(nm2)&&!this.overlapAny(u,nm2)&&wholly(u,D,6)&&this.live(1-p).every(e=>G.unitGap(u,e)>=9)&&!this.terrain.",
+  "estado": "muerto",
+  "oraculo": 36
+ }
+]
