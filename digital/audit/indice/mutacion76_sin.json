@@ -107,5 +107,45 @@
   "estado": "SUPERVIVIENTE",
   "oraculo": null,
   "partidas_distintas_de_6": 0
+ },
+ {
+  "id": "l2_2",
+  "f": "terrain",
+  "linea": 84,
+  "orig": "if(this.terrain.some(T=>ms.some(m=>m.x>=T.x0-G.ext(m)[0]&&m.x<=T.x1+G.ext(m)[0]&&m.y>=T.y0-G.ext(m)[1]&&m.y<=T.y1+G.ext(",
+  "nuevo": "if(this.terrain.some(T=>ms.some(m=>m.x>=T.x0-G.ext(m)[0]&&m.x<T.x1+G.ext(m)[0]&&m.y>=T.y0-G.ext(m)[1]&&m.y<=T.y1+G.ext(m",
+  "estado": "SUPERVIVIENTE",
+  "oraculo": null,
+  "partidas_distintas_de_6": 0
+ },
+ {
+  "id": "l2_3",
+  "f": "turn",
+  "linea": 141,
+  "orig": "if(this.guardFar(e)&&!u.models.some(m=>e.models.some(t=>G.gap(m,t)<=12+1e-9)))return false; // Core 25.0",
+  "nuevo": "if(this.guardFar(e)&&!u.models.some(m=>e.models.some(t=>G.gap(m,t)<=12+0e-9)))return false; // Core 25.0",
+  "estado": "SUPERVIVIENTE",
+  "oraculo": null,
+  "partidas_distintas_de_6": 0
+ },
+ {
+  "id": "l2_4",
+  "f": "abilities",
+  "linea": 55,
+  "orig": "for(const gap of [0.05,0.2,0.35,0.5]){const ra=A.r+u.r+gap*0.999,rb=B.r+u.r+gap*0.999;const aa=(ra*ra-rb*rb+dd*dd)/(2*dd",
+  "nuevo": "for(const gap of [0.05,0.2,0.35,0.5]){const ra=A.r+u.r+gap*0.999,rb=B.r+u.r+gap*0.999;const aa=(ra*ra-rb*rb+dd*dd)/(2*dd",
+  "estado": "SUPERVIVIENTE",
+  "oraculo": null,
+  "partidas_distintas_de_6": 0
+ },
+ {
+  "id": "l2_5",
+  "f": "split",
+  "linea": 44,
+  "orig": "const cand=(elig||[]).filter(e=>e!==t&&!e.destroyed&&!e.reserve&&att.weapons.some(w=>w.k===mode&&att.models.some(m=>this",
+  "nuevo": "const cand=(elig||[]).filter(e=>e!==t||!e.destroyed&&!e.reserve&&att.weapons.some(w=>w.k===mode&&att.models.some(m=>this",
+  "estado": "SUPERVIVIENTE",
+  "oraculo": null,
+  "partidas_distintas_de_6": 0
  }
 ]

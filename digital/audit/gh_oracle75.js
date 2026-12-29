@@ -96,6 +96,13 @@ function consultas(){const {g}=mkArena();const act=u=>!u.destroyed&&!u.reserve;c
  // el evento «damaged» solo se emite si se asigna daño (>0): 0 puntos no cuentan como daño para las tácticas
  {const u=g.units.find(x=>x.owner===1&&!x.destroyed&&!x.reserve&&x.models.length>=1),src=g.units.find(x=>x.owner===0&&!x.destroyed&&!x.reserve);if(u&&src){const oE=g.emit,ev=[];const d0=u.dmg,m0=u.models.length;g.emit=function(k,d){if(k==='damaged')ev.push(d.n);return oE?oE.apply(this,arguments):undefined;};
    const w0=u.ward,d6=g.rng.d6;try{u.ward=2;g.rng.d6=()=>6;g.applyDamage(u,3,src);if(ev.length)viol('DM','todo el daño anulado por ward: se emite «damaged» ('+ev.join(',')+')');ev.length=0;g.rng.d6=d6;u.ward=null;g.applyDamage(u,1,src);if(ev.length!==1||ev[0]!==1)viol('DM','applyDamage(1) debe emitir un único «damaged» con n=1 (emitió '+ev.join(',')+')');}finally{g.emit=oE;g.rng.d6=d6;u.ward=w0;}}}
+ // dividir ataques (Core): los objetivos adicionales ofrecidos excluyen al objetivo principal, destruidas, en reserva y fuera de alcance
+ {const us=g.units.filter(x=>!x.destroyed&&!x.reserve);const att=us.find(x=>x.owner===0),oth=us.filter(x=>x!==att);if(oth.length<5)viol('SP','arena con menos de 5 unidades para probar splitTargets');else{
+   const [t,v,d,r,f]=oth;const ag=g.agents[att.owner],oS=ag.splitTargets,oR=g.reach,oA=g.attack,oD=g.applyDamage,wS=att.weapons,dd=[d.destroyed,r.reserve];let got=null;
+   try{att.weapons=[{k:'ranged',a:'2',r:24,s:3,d:'1'}];d.destroyed=true;r.reserve=true;g.reach=(a,m,w,e)=>e!==f;g.attack=()=>0;g.applyDamage=()=>({dealt:0,slain:0});ag.splitTargets=(gg,aa,mode,tt,cand)=>{got=cand.slice();return [];};
+    g.resolveAttacks(att,t,[t,v,d,r,f],'ranged',false);
+    if(!got)viol('SP','no se ofrecieron candidatos a splitTargets');else{if(got.includes(t))viol('SP','el objetivo principal aparece como adicional');if(got.includes(d))viol('SP','una unidad destruida aparece como objetivo adicional');if(got.includes(r))viol('SP','una unidad en reserva aparece como objetivo adicional');if(got.includes(f))viol('SP','una unidad fuera de alcance aparece como objetivo adicional');if(!got.includes(v))viol('SP','una unidad válida no se ofrece como objetivo adicional');}}
+   finally{ag.splitTargets=oS;if(!oS)delete ag.splitTargets;g.reach=oR;g.attack=oA;g.applyDamage=oD;att.weapons=wS;d.destroyed=dd[0];r.reserve=dd[1];}}}
  // táctica «Comb the Area» (cartas de facción): todas las unidades del jugador a ≤3" de alguna reliquia; sin reliquias o con alguna unidad lejos NO se cumple
  {const oR=g.relics,xs=g.units.map(u=>({u,pos:u.models.map(q=>[q.x,q.y])}));try{const mine=g.live(0);
    g.relics=[];if(g.tacticMet('COMB THE AREA',0))viol('CB','sin reliquias en el campo la táctica «Comb the Area» no puede cumplirse');
