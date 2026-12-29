@@ -8,6 +8,7 @@
 // HALLAZGO: el oráculo 36 (integridad de la PWA) mata CUALQUIER mutante del motor porque ui/engine.js deja de coincidir; no mide reglas. Para la puntuación de mutación se usa --sin 36,28 (28 también compara instantáneas). Resultados con todos los oráculos (lotes 1-12, 76+... mutantes) no son válidos como medida de detección de reglas.
 // EQUIVALENTES CLASIFICADOS (sin efecto en 6 partidas y razonados): game.js:63 y game.js:212 (`B.fx&&B.fx.some` → `||`; `this.agents&&this.agents[..]` → `||`): B.fx y this.agents siempre existen, el operando derecho se evalúa igual.
 // EQUIVALENTE lote 3: game.js:194 (`tgt.models.length>1`→`>=1`): fixCoherence ya tiene su propio guard `u.models.length>1`, con 1 modelo devuelve 0.
+// EQUIVALENTE lote 3: geom.js:23 (`c[2]>=1`→`>1` en GJK): con t=1 el punto más cercano ya es el extremo P[1]; el vector v es el mismo, solo cambia la reducción del símplex (misma distancia).
 // NO-REGLA lote 3: game.js:23 (_ann: `!this._inH||this._abName`→`&&`): solo decide cuándo se muestra un aviso OK a un humano; sin humanos retorna antes (humanSeats vacío). Es UI: LÍMITE (los avisos se prueban en oráculos de UI/anuncios, no en reglas).
 // LIMITES: solo operadores simples y una línea por mutante; no cubre ui/ ni los datos; un mutante equivalente no se puede probar automáticamente (se clasifica por 6 semillas de partidas, no por demostración).
 const fs=require('fs'),path=require('path'),cp=require('child_process');
