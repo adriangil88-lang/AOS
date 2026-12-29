@@ -1,0 +1,82 @@
+[
+ {
+  "id": "l3_1",
+  "f": "game",
+  "linea": 194,
+  "orig": "if(slain&&tgt.models.length>1)slain+=this.fixCoherence(tgt,src);",
+  "nuevo": "if(slain&&tgt.models.length>=1)slain+=this.fixCoherence(tgt,src);",
+  "estado": "SUPERVIVIENTE",
+  "oraculo": null,
+  "partidas_distintas_de_6": 0
+ },
+ {
+  "id": "l3_2",
+  "f": "geom",
+  "linea": 25,
+  "orig": "if((d1>=0&&d2>=0&&d3>=0)||(d1<=0&&d2<=0&&d3<=0))return 0;",
+  "nuevo": "if((d1>=0&&d2>=0&&d3>=0)&&(d1<=0&&d2<=0&&d3<=0))return 0;",
+  "estado": "SUPERVIVIENTE",
+  "oraculo": null,
+  "partidas_distintas_de_6": 0
+ },
+ {
+  "id": "l3_3",
+  "f": "game",
+  "linea": 23,
+  "orig": "_ann(text){if(!this._inH||this._abName||this._rec||this._inAnn||!this.humanSeats||!this.humanSeats.length)return;this._i",
+  "nuevo": "_ann(text){if(!this._inH&&this._abName||this._rec||this._inAnn||!this.humanSeats||!this.humanSeats.length)return;this._i",
+  "estado": "SUPERVIVIENTE",
+  "oraculo": null,
+  "partidas_distintas_de_6": 0
+ },
+ {
+  "id": "l3_4",
+  "f": "game",
+  "linea": 120,
+  "orig": "let models=att.models.filter(m0=>{const m=_ep||m0;if(mode==='ranged'){const rng2=this.wRange(att,w)+0;if(gf&&!tgt.models",
+  "nuevo": "let models=att.models.filter(m0=>{const m=_ep||m0;if(mode==='ranged'){const rng2=this.wRange(att,w)+0;if(gf||!tgt.models",
+  "estado": "SUPERVIVIENTE",
+  "oraculo": null,
+  "partidas_distintas_de_6": 0
+ },
+ {
+  "id": "l3_5",
+  "f": "geom",
+  "linea": 23,
+  "orig": "if(P.length===2){const c=_cl(P[0],P[1]);if(c[2]<=0){P=[P[0]];v=P[0];}else if(c[2]>=1){P=[P[1]];v=P[0];}else v=[c[0],c[1]",
+  "nuevo": "if(P.length===2){const c=_cl(P[0],P[1]);if(c[2]<=0){P=[P[0]];v=P[0];}else if(c[2]>1){P=[P[1]];v=P[0];}else v=[c[0],c[1]]",
+  "estado": "SUPERVIVIENTE",
+  "oraculo": null,
+  "partidas_distintas_de_6": 0
+ },
+ {
+  "id": "l3_6",
+  "f": "game",
+  "linea": 149,
+  "orig": "let _ended=false;{const fm=this.fx(tgt,'hitFailMax',ctx).sum;if(mode==='ranged'&&fm>0&&hr<=fm&&!repH){hit=false;_ended=t",
+  "nuevo": "let _ended=false;{const fm=this.fx(tgt,'hitFailMax',ctx).sum;if(mode==='ranged'||fm>0&&hr<=fm&&!repH){hit=false;_ended=t",
+  "estado": "SUPERVIVIENTE",
+  "oraculo": null,
+  "partidas_distintas_de_6": 0
+ },
+ {
+  "id": "l3_7",
+  "f": "turn",
+  "linea": 49,
+  "orig": "if((rule==='noCombat'||rule==='noCombatEnd')&&enemies.some(e=>G.withinC(tmp,e)&&this.visible(tmp,e,true)))continue;     ",
+  "nuevo": "if((rule==='noCombat'&&rule==='noCombatEnd')&&enemies.some(e=>G.withinC(tmp,e)&&this.visible(tmp,e,true)))continue;     ",
+  "estado": "SUPERVIVIENTE",
+  "oraculo": null,
+  "partidas_distintas_de_6": 0
+ },
+ {
+  "id": "l3_8",
+  "f": "gh",
+  "linea": 96,
+  "orig": "const pk=ag.choose?ag.choose(this,'Eruption of Fury: ¿cuántos dados de rabia gastas?',opts,{unit:u}):String(max);const n",
+  "nuevo": "const pk=ag.choose?ag.choose(this,'Eruption of Fury: ¿cuántos dados de rabia gastas?',opts,{unit:u}):String(max);const n",
+  "estado": "SUPERVIVIENTE",
+  "oraculo": null,
+  "partidas_distintas_de_6": 0
+ }
+]
