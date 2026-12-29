@@ -90,8 +90,9 @@ function perturba(g,p,mut){const mine=g.live(p);if(!mine.length)return;const k=g
    u.placedTurn=rnd()<0.2?k:sv.pt;u.movedTurn=rnd()<0.5?k:sv.mt;u.chargedTurn=rnd()<0.4?k:sv.ct;}
   g.updateControl();for(const o of g.objectives)if(rnd()<0.3)o._startCtrl=null;
   if(rep%2===0){const foe=g.live(O)[0];if(foe){const ph0=g.phase;const fases=rep%4===0?['hero','shooting','combat']:['hero','shooting'];for(const f of fases){g.phase=f;g.emit('damaged',{unit:foe,n:1});}g.phase=ph0;}}
-  let C;try{C=T_.checks(g,p);}catch(e){viol('CRASH','checks en escenario: '+e.message);continue;}let exp;try{exp=independiente(g,p);}catch(e){viol('CRASH','independiente en escenario: '+e.message);continue;}
-  for(const id of Object.keys(exp)){if(!(id in C))continue;let a;try{a=!!C[id]();}catch(e){a=false;}if(mut)a=mut(id,a);evals[id]=(evals[id]||0)+1;if(exp[id])posit[id]=(posit[id]||0)+1;if(a!==exp[id])viol('B7',`escenario dirigido ${id}: motor ${a}, independiente ${exp[id]} (ronda ${g.round}, J${p+1})`);}}
+  const _ob=g.objectives;if(rep%5===0)g.objectives=[]; // sin objetivos en el campo: ninguna táctica sobre objetivos puede cumplirse por vacuidad
+  let C;try{C=T_.checks(g,p);}catch(e){g.objectives=_ob;viol('CRASH','checks en escenario: '+e.message);continue;}let exp;try{exp=independiente(g,p);}catch(e){g.objectives=_ob;viol('CRASH','independiente en escenario: '+e.message);continue;}
+  for(const id of Object.keys(exp)){if(!(id in C))continue;let a;try{a=!!C[id]();}catch(e){a=false;}if(mut)a=mut(id,a);evals[id]=(evals[id]||0)+1;if(exp[id])posit[id]=(posit[id]||0)+1;if(a!==exp[id])viol('B7',`escenario dirigido ${id}: motor ${a}, independiente ${exp[id]} (ronda ${g.round}, J${p+1})${g.objectives.length?'':' [sin objetivos]'}`);}g.objectives=_ob;}
  }finally{for(const sv of saved){sv.u.models.forEach((m,i)=>{const o=sv.models[i];m.x=o.x;m.y=o.y;if(o.poly)m.poly=o.poly;else delete m.poly;});sv.u.placedTurn=sv.pt;sv.u.movedTurn=sv.mt;sv.u.chargedTurn=sv.ct;}for(const [o,c] of sObj)o.ctrl=c;g.updateControl();}}
 
 // ---- escenarios dirigidos con el motor real para casos positivos que no salen jugando: 6A (rescate), 1C (dos bajas + hideout), 7B (Ignite) ----
