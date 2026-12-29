@@ -97,5 +97,15 @@
   "nuevo": "P.canFight=function(u){return !u.destroyed&&!u.reserve&&!u.fought&&!this.fx(u,'noAbilities',{}).has&&(this.inCombat(u)&&",
   "estado": "muerto",
   "oraculo": 9
+ },
+ {
+  "id": "l1_4",
+  "f": "game",
+  "linea": 192,
+  "orig": "tgt.dmg+=p;let slain=0;if(p>0&&this.emit)this.emit('damaged',{unit:tgt,src,n:p});",
+  "nuevo": "tgt.dmg+=p;let slain=0;if(p>0||this.emit)this.emit('damaged',{unit:tgt,src,n:p});",
+  "estado": "SUPERVIVIENTE",
+  "oraculo": null,
+  "partidas_distintas_de_6": 0
  }
 ]

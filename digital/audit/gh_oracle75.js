@@ -93,6 +93,9 @@ function consultas(){const {g}=mkArena();const act=u=>!u.destroyed&&!u.reserve;c
    ag.pickCasualty=()=>n-1;if(g.casualtyIndex(u,'prueba')!==n-1)viol('CI','el agente elige el último modelo y casualtyIndex no lo respeta ('+g.casualtyIndex(u,'prueba')+')');
    ag.pickCasualty=()=>1;if(g.casualtyIndex(u,'prueba')!==1)viol('CI','el agente elige el modelo 1 y casualtyIndex no lo respeta');
    ag.pickCasualty=()=>n+5;const r=g.casualtyIndex(u,'prueba');if(!(r>=0&&r<n))viol('CI','índice inválido del agente produce '+r);}finally{ag.pickCasualty=o;if(!o)delete ag.pickCasualty;}}}
+ // el evento «damaged» solo se emite si se asigna daño (>0): 0 puntos no cuentan como daño para las tácticas
+ {const u=g.units.find(x=>x.owner===1&&!x.destroyed&&!x.reserve&&x.models.length>=1),src=g.units.find(x=>x.owner===0&&!x.destroyed&&!x.reserve);if(u&&src){const oE=g.emit,ev=[];const d0=u.dmg,m0=u.models.length;g.emit=function(k,d){if(k==='damaged')ev.push(d.n);return oE?oE.apply(this,arguments):undefined;};
+   const w0=u.ward,d6=g.rng.d6;try{u.ward=2;g.rng.d6=()=>6;g.applyDamage(u,3,src);if(ev.length)viol('DM','todo el daño anulado por ward: se emite «damaged» ('+ev.join(',')+')');ev.length=0;g.rng.d6=d6;u.ward=null;g.applyDamage(u,1,src);if(ev.length!==1||ev[0]!==1)viol('DM','applyDamage(1) debe emitir un único «damaged» con n=1 (emitió '+ev.join(',')+')');}finally{g.emit=oE;g.rng.d6=d6;u.ward=w0;}}}
  // táctica «Comb the Area» (cartas de facción): todas las unidades del jugador a ≤3" de alguna reliquia; sin reliquias o con alguna unidad lejos NO se cumple
  {const oR=g.relics,xs=g.units.map(u=>({u,pos:u.models.map(q=>[q.x,q.y])}));try{const mine=g.live(0);
    g.relics=[];if(g.tacticMet('COMB THE AREA',0))viol('CB','sin reliquias en el campo la táctica «Comb the Area» no puede cumplirse');
