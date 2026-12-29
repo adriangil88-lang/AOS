@@ -84,8 +84,12 @@ function movimiento(){const oE=P.emit;let n=0;const cota=new Map();
 // ---- DELEGACIÓN: guardar/cargar, reejecución y distancias de movimiento las prueban oráculos propios; aquí se exige que pasen (el 75 los incluye en su veredicto)
 function delegados(){const cp=require('child_process');for(const n of [39,11,50]){const r=cp.spawnSync('node',[path.join(AUD,'gh_oracle'+n+'.js')],{encoding:'utf8',timeout:900000});if(mut==='deleg'&&n===39)continue;if(r.status!==0)viol('D'+n,`el oráculo ${n} no pasa (código ${r.status})`);}
  if(mut==='deleg')viol('D39','simulado');}
-function todo(N,full){V.length=0;geom();combate(N);if(full){partida();espejo();movimiento();if(!process.argv.includes('--sin-delegados'))delegados();}return V.slice();}
+function consultas(){const {g}=mkArena();const act=u=>!u.destroyed&&!u.reserve;const todas=g.units.filter(act),l=g.live(),l0=g.live(0),l1=g.live(1); // live(): sin argumento = todas las unidades en el campo; con jugador = solo las suyas
+ if(l.length!==todas.length)viol('L1',`live() devuelve ${l.length} unidades y hay ${todas.length} en el campo`);
+ if(l0.length+l1.length!==l.length||l0.some(u=>u.owner!==0)||l1.some(u=>u.owner!==1))viol('L1','live(0)+live(1) no reparte exactamente live()');
+ if(l0.length<1||l1.length<1)viol('L1','sin unidades vivas en la escena');}
+function todo(N,full){V.length=0;geom();consultas();combate(N);if(full){partida();espejo();movimiento();if(!process.argv.includes('--sin-delegados'))delegados();}return V.slice();}
 if(process.argv.includes('--selftest')){let ok=true;const N=3000;const sano=todo(N,true);if(sano.length){console.log('✘ sano:',sano);ok=false;}else console.log('✔ sano sin violaciones');
- for(const m of ['asim','tras','mono','vpdown','ovl','perm','mirror','mvmax','asimx']){mut=m;let undoE=null;if(m==='asimx'){const o=G.objGapM;G.objGapM=(a,b)=>o(a,b)+(b.x>35?0.9:0);undoE=()=>{G.objGapM=o;};}const r=todo(N,['vpdown','ovl','perm','mirror','mvmax','asimx'].includes(m));if(undoE)undoE();if(!r.length){console.log('✘ mutante no detectado:',m);ok=false;}else console.log('✔ mutante',m,'detectado');}mut='';
+ for(const m of ['asim','tras','mono','vpdown','ovl','perm','mirror','mvmax','asimx','live']){mut=m;let undoE=null;if(m==='live'){const o=P.live;P.live=function(p){return this.units.filter(u=>!u.destroyed&&!u.reserve&&(p===undefined&&u.owner===p));};undoE=()=>{P.live=o;};}if(m==='asimx'){const o=G.objGapM;G.objGapM=(a,b)=>o(a,b)+(b.x>35?0.9:0);undoE=()=>{G.objGapM=o;};}const r=todo(N,['vpdown','ovl','perm','mirror','mvmax','asimx'].includes(m));if(undoE)undoE();if(!r.length){console.log('✘ mutante no detectado:',m);ok=false;}else console.log('✔ mutante',m,'detectado');}mut='';
  console.log(ok?'Autoprueba OK':'Autoprueba FALLA');process.exit(ok?0:1);}
 const r=todo(6000*MUL,true);console.log(r.length?'VIOLACIONES ('+r.length+'):\n  '+r.join('\n  '):'Sin violaciones.');process.exit(r.length?1:0);
