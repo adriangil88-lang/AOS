@@ -703,3 +703,7 @@ Revisadas frase a frase `ghEruptionEnd/ghEruption`, `ghActivate`, `ghFightThroug
 ## Oráculo 76: corrección de método y estado
 - Hallazgo: el oráculo 36 (integridad PWA) mata cualquier mutante (ui/engine.js deja de coincidir), así que la puntuación 100% de los lotes 1-12 es engañosa. Nueva opción --sin 36,28 (resultados en audit/indice/mutacion76_sin.json).
 - Lote sin 36/28: 2 supervivientes (game.js:63 y :212) clasificados EQUIVALENTES (operando siempre definido). Continúan los lotes con --sin 36,28 (cada superviviente cuesta ~15 min de oráculos).
+
+## Oráculo 76 (mutación sin 36,28) — lote 2
+- Superviviente REAL: gh_terrain.js:28 (`>`→`>=` en control de terreno; empate/nadie daba control al jugador 0). Las 6 partidas de sim_test no lo ejercitan.
+- Nueva ancla TC en oráculo 74 (Core 32.3: sin unidades que disputen, nadie controla el terreno) + mutante del motor; autoprueba OK (63 ✔).
