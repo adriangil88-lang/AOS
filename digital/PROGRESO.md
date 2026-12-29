@@ -707,3 +707,7 @@ Revisadas frase a frase `ghEruptionEnd/ghEruption`, `ghActivate`, `ghFightThroug
 ## Oráculo 76 (mutación sin 36,28) — lote 2
 - Superviviente REAL: gh_terrain.js:28 (`>`→`>=` en control de terreno; empate/nadie daba control al jugador 0). Las 6 partidas de sim_test no lo ejercitan.
 - Nueva ancla TC en oráculo 74 (Core 32.3: sin unidades que disputen, nadie controla el terreno) + mutante del motor; autoprueba OK (63 ✔).
+
+## Oráculo 76 lote 3 (parcial)
+- Equivalente: game.js:194 (`>1`→`>=1`, guard propio en fixCoherence).
+- HUECO REAL: geom.js:25 (GJK, origen dentro del símplex triángulo → distancia 0; `||`→`&&` daba hueco >0 con peanas ovaladas solapadas). Nueva propiedad en oráculo 75 G1 (peanas solapadas → hueco 0); verificada contra el mutante (30 violaciones) y restaurado geom.js.

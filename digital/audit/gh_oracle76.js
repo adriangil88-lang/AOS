@@ -7,6 +7,7 @@
 //   node audit/gh_oracle76.js --selftest   (comprueba que el generador produce mutantes válidos y que un cambio obvio sí es detectado)
 // HALLAZGO: el oráculo 36 (integridad de la PWA) mata CUALQUIER mutante del motor porque ui/engine.js deja de coincidir; no mide reglas. Para la puntuación de mutación se usa --sin 36,28 (28 también compara instantáneas). Resultados con todos los oráculos (lotes 1-12, 76+... mutantes) no son válidos como medida de detección de reglas.
 // EQUIVALENTES CLASIFICADOS (sin efecto en 6 partidas y razonados): game.js:63 y game.js:212 (`B.fx&&B.fx.some` → `||`; `this.agents&&this.agents[..]` → `||`): B.fx y this.agents siempre existen, el operando derecho se evalúa igual.
+// EQUIVALENTE lote 3: game.js:194 (`tgt.models.length>1`→`>=1`): fixCoherence ya tiene su propio guard `u.models.length>1`, con 1 modelo devuelve 0.
 // LIMITES: solo operadores simples y una línea por mutante; no cubre ui/ ni los datos; un mutante equivalente no se puede probar automáticamente (se clasifica por 6 semillas de partidas, no por demostración).
 const fs=require('fs'),path=require('path'),cp=require('child_process');
 const ROOT=path.join(__dirname,'..');const ARG=process.argv;const arg=(k,d)=>{const i=ARG.indexOf(k);return i<0?d:ARG[i+1];};

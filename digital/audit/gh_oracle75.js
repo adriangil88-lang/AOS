@@ -25,6 +25,9 @@ function geom(){let n=0;for(let i=0;i<600;i++){const a=mk(),b=mk();let g0=G.gap(
   if(G.within(A,B,g0+0.02)!==true||(g0>0.05&&G.within(A,B,g0-0.02)!==false))viol('G1',`within(d) incoherente con el hueco ${g0.toFixed(3)}`);
   const px=10+rnd()*10,py=10+rnd()*6;const f1=G.farDist(a,px,py),f2=G.farDist(at,...(()=>{const p=tf({x:px,y:py},T);return [p.x,p.y];})());if(Math.abs(f1-f2)>1e-3)viol('G1',`farDist no invariante ${f1.toFixed(3)} vs ${f2.toFixed(3)}`);
   const o={x:10+rnd()*10,y:10+rnd()*6,r:0.787};const d1=G.objDist(o,a.x,a.y),ot=tf(o,T);const d2=G.objDist({...ot,r:o.r},at.x,at.y);if(Math.abs(d1-d2)>1e-3)viol('G2',`objDist no invariante ${d1.toFixed(3)} vs ${d2.toFixed(3)}`);}
+  // solapadas (centro de b dentro de a): el hueco es exactamente 0 (GJK en óvalos)
+  let nov=0;for(let i=0;i<300;i++){const a=mk(),b=mk();const q=Math.min(a.bx!==undefined?Math.min(a.bx,a.bz):a.r,b.bx!==undefined?Math.min(b.bx,b.bz):b.r)*0.5;const ang=rnd()*6.283,rr=q*rnd();b.x=a.x+Math.cos(ang)*rr;b.y=a.y+Math.sin(ang)*rr;nov++;const g=G.gap(a,b);if(Math.abs(g)>1e-6)viol('G1',`peanas solapadas (centros a ${Math.hypot(a.x-b.x,a.y-b.y).toFixed(2)}"): hueco ${g.toFixed(4)} (esperado 0)`);}
+  if(nov<300)viol('G1','pocas muestras de solape');
  if(n<500)viol('G1','pocas muestras');}
 // ---- arena
 const mkArena=()=>{let g=null;const o=P.runBattle;P.runBattle=function(){g=this;return{};};try{run(1,files[0],files[1],false,{deploy:true,pre:{attacker:0,realm:'Aqshy',map:'horizontal',own:'B'},onGame:x=>{x.cfg.gh=1;}});}finally{P.runBattle=o;}
