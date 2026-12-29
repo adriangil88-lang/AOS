@@ -60,7 +60,7 @@ const ctrOf=(g,o)=>g.live().filter(u=>u.models.some(m=>Math.hypot(m.x-o.x,m.y-o.
  g.underdogP=1;g.round=1;setChoose(g,(gm,name,list)=>/cambiar/.test(name)?'Sí':/elige el par/.test(name)?'Sun Seekers':list[0]);g.ghTwistStartRound();hit('P5-alltherage');if(g.gh.coveted!=='sun')viol('P5-alltherage','All the Rage no cambia a Sun Seekers');
  g.round=2;setChoose(g,(gm,name,list)=>/cambiar/.test(name)?'No':list[0]);g.ghTwistStartRound();if(g.gh.coveted!=='sun')viol('P5-alltherage','sin usar, ronda par debería ser Sun Seekers');
  const h=mkGame(6);h.underdogP=-1;h.ghTwistStartRound();hit('P6-low');if(h.gh.lowLying!==true)viol('P6-low','sin underdog las nubes deben estar bajas');
- for(const ans of ['Sí','No']){h.underdogP=1;setChoose(h,(gm,name,list)=>/nubes/.test(name)?ans:list[0]);h.ghTwistStartRound();hit('P6-low');if(h.gh.lowLying!==(ans==='Sí'))viol('P6-low',`elección ${ans}`);}}
+ for(const ud of [0,1])for(const ans of ['Sí','No']){h.underdogP=ud;setChoose(h,(gm,name,list)=>/nubes/.test(name)?ans:list[0]);h.ghTwistStartRound();hit('P6-low');if(h.gh.lowLying!==(ans==='Sí'))viol('P6-low',`underdog J${ud+1}, elección ${ans}`);}}
 // ================= E6 Plan 10 =================
 {const g=mkGame(10);const att=g.cfg.attacker,def=g.cfg.defender;g.round=1;g.objectives.forEach(o=>{o.stable=undefined;});setChoose(g,(gm,name,list)=>list[0]);g.ghTwistStartRound();
  for(const p of [att,def]){const mine=g.objectives.filter(o=>g.cfg.territory(p)({x:o.x,y:o.y}));hit('P10-tread');if(mine.length&&!mine.some(o=>o.stable===false))viol('P10-tread',`J${p+1} no dejó ninguno inestable en su territorio`);}
