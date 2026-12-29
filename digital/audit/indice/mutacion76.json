@@ -70,5 +70,1517 @@
   "nuevo": "if(this.inBoard(nm2)&&!this.overlapAny(u,nm2)&&wholly(u,D,6)&&this.live(1-p).every(e=>G.unitGap(u,e)>=9)&&!this.terrain.",
   "estado": "muerto",
   "oraculo": 36
+ },
+ {
+  "id": "l2_1",
+  "f": "dispatch",
+  "linea": 13,
+  "orig": "get(_,k){if(k==='__store')return store;const e=typeof k==='string'?find(k):null;return e&&e.ua;},",
+  "nuevo": "get(_,k){if(k==='__store')return store;const e=typeof k==='string'?find(k):null;return e||e.ua;},",
+  "estado": "muerto",
+  "oraculo": 36
+ },
+ {
+  "id": "l2_2",
+  "f": "dispatch",
+  "linea": 52,
+  "orig": "L.phase[kop]=true;L.phase[kb+':'+phKey]=true;if(a.oncePerBattle||a.oncePerBattleArmy)L.battle[kb]=true;if(a.oncePerTurn|",
+  "nuevo": "L.phase[kop]=true;L.phase[kb+':'+phKey]=true;if(a.oncePerBattle&&a.oncePerBattleArmy)L.battle[kb]=true;if(a.oncePerTurn|",
+  "estado": "muerto",
+  "oraculo": 36
+ },
+ {
+  "id": "l2_3",
+  "f": "gh_terrain",
+  "linea": 8,
+  "orig": "for(const p of T2[plan]){if(p.w<2&&p.d<2)continue; // marcadores diminutos",
+  "nuevo": "for(const p of T2[plan]){if(p.w<=2&&p.d<2)continue; // marcadores diminutos",
+  "estado": "muerto",
+  "oraculo": 36
+ },
+ {
+  "id": "l2_4",
+  "f": "cards",
+  "linea": 56,
+  "orig": "'WAR OF ATTRITION':(g,p)=>g.tt.destroyed[1-p].length>0&&g.tt.destroyed[1-p].length>g.tt.destroyed[p].length,",
+  "nuevo": "'WAR OF ATTRITION':(g,p)=>g.tt.destroyed[1-p].length>0||g.tt.destroyed[1-p].length>g.tt.destroyed[p].length,",
+  "estado": "muerto",
+  "oraculo": 36
+ },
+ {
+  "id": "l2_5",
+  "f": "split",
+  "linea": 44,
+  "orig": "const cand=(elig||[]).filter(e=>e!==t&&!e.destroyed&&!e.reserve&&att.weapons.some(w=>w.k===mode&&att.models.some(m=>this",
+  "nuevo": "const cand=(elig&&[]).filter(e=>e!==t&&!e.destroyed&&!e.reserve&&att.weapons.some(w=>w.k===mode&&att.models.some(m=>this",
+  "estado": "muerto",
+  "oraculo": 36
+ },
+ {
+  "id": "l2_6",
+  "f": "gh_tactics",
+  "linea": 63,
+  "orig": "for(const p of [this.cfg.attacker,this.cfg.defender]){const left=CARDS.slice();for(let i=0;i<2;i++){const c=(this.cfg.ta",
+  "nuevo": "for(const p of [this.cfg.attacker,this.cfg.defender]){const left=CARDS.slice();for(let i=0;i<=2;i++){const c=(this.cfg.t",
+  "estado": "muerto",
+  "oraculo": 36
+ },
+ {
+  "id": "l2_7",
+  "f": "gh",
+  "linea": 26,
+  "orig": "case 3:std();{const n=objs.length;if(n<=1&&ctx.terrainInEnemy&&ctx.terrainInEnemy(p)>=1)add('terreno',3);if(n===0&&ctx.t",
+  "nuevo": "case 3:std();{const n=objs.length;if(n<=1&&ctx.terrainInEnemy&&ctx.terrainInEnemy(p)>=1)add('terreno',3);if(n===0&&ctx.t",
+  "estado": "muerto",
+  "oraculo": 36
+ },
+ {
+  "id": "l2_8",
+  "f": "gh_terrain",
+  "linea": 10,
+  "orig": "if(g==='034'&&p.kind==='Custom_Model')continue; // objetivo/marcador sin tipo de terreno",
+  "nuevo": "if(g==='034'||p.kind==='Custom_Model')continue; // objetivo/marcador sin tipo de terreno",
+  "estado": "muerto",
+  "oraculo": 36
+ },
+ {
+  "id": "l3_1",
+  "f": "game",
+  "linea": 194,
+  "orig": "if(slain&&tgt.models.length>1)slain+=this.fixCoherence(tgt,src);",
+  "nuevo": "if(slain&&tgt.models.length>=1)slain+=this.fixCoherence(tgt,src);",
+  "estado": "muerto",
+  "oraculo": 36
+ },
+ {
+  "id": "l3_2",
+  "f": "geom",
+  "linea": 25,
+  "orig": "if((d1>=0&&d2>=0&&d3>=0)||(d1<=0&&d2<=0&&d3<=0))return 0;",
+  "nuevo": "if((d1>=0&&d2>=0&&d3>=0)&&(d1<=0&&d2<=0&&d3<=0))return 0;",
+  "estado": "muerto",
+  "oraculo": 36
+ },
+ {
+  "id": "l3_3",
+  "f": "game",
+  "linea": 23,
+  "orig": "_ann(text){if(!this._inH||this._abName||this._rec||this._inAnn||!this.humanSeats||!this.humanSeats.length)return;this._i",
+  "nuevo": "_ann(text){if(!this._inH&&this._abName||this._rec||this._inAnn||!this.humanSeats||!this.humanSeats.length)return;this._i",
+  "estado": "muerto",
+  "oraculo": 36
+ },
+ {
+  "id": "l3_4",
+  "f": "game",
+  "linea": 120,
+  "orig": "let models=att.models.filter(m0=>{const m=_ep||m0;if(mode==='ranged'){const rng2=this.wRange(att,w)+0;if(gf&&!tgt.models",
+  "nuevo": "let models=att.models.filter(m0=>{const m=_ep||m0;if(mode==='ranged'){const rng2=this.wRange(att,w)+0;if(gf||!tgt.models",
+  "estado": "muerto",
+  "oraculo": 36
+ },
+ {
+  "id": "l3_5",
+  "f": "geom",
+  "linea": 23,
+  "orig": "if(P.length===2){const c=_cl(P[0],P[1]);if(c[2]<=0){P=[P[0]];v=P[0];}else if(c[2]>=1){P=[P[1]];v=P[0];}else v=[c[0],c[1]",
+  "nuevo": "if(P.length===2){const c=_cl(P[0],P[1]);if(c[2]<=0){P=[P[0]];v=P[0];}else if(c[2]>1){P=[P[1]];v=P[0];}else v=[c[0],c[1]]",
+  "estado": "muerto",
+  "oraculo": 36
+ },
+ {
+  "id": "l3_6",
+  "f": "game",
+  "linea": 149,
+  "orig": "let _ended=false;{const fm=this.fx(tgt,'hitFailMax',ctx).sum;if(mode==='ranged'&&fm>0&&hr<=fm&&!repH){hit=false;_ended=t",
+  "nuevo": "let _ended=false;{const fm=this.fx(tgt,'hitFailMax',ctx).sum;if(mode==='ranged'||fm>0&&hr<=fm&&!repH){hit=false;_ended=t",
+  "estado": "muerto",
+  "oraculo": 36
+ },
+ {
+  "id": "l3_7",
+  "f": "turn",
+  "linea": 49,
+  "orig": "if((rule==='noCombat'||rule==='noCombatEnd')&&enemies.some(e=>G.withinC(tmp,e)&&this.visible(tmp,e,true)))continue;     ",
+  "nuevo": "if((rule==='noCombat'&&rule==='noCombatEnd')&&enemies.some(e=>G.withinC(tmp,e)&&this.visible(tmp,e,true)))continue;     ",
+  "estado": "muerto",
+  "oraculo": 36
+ },
+ {
+  "id": "l3_8",
+  "f": "gh",
+  "linea": 96,
+  "orig": "const pk=ag.choose?ag.choose(this,'Eruption of Fury: ¿cuántos dados de rabia gastas?',opts,{unit:u}):String(max);const n",
+  "nuevo": "const pk=ag.choose?ag.choose(this,'Eruption of Fury: ¿cuántos dados de rabia gastas?',opts,{unit:u}):String(max);const n",
+  "estado": "muerto",
+  "oraculo": 36
+ },
+ {
+  "id": "l3_9",
+  "f": "geom",
+  "linea": 11,
+  "orig": "const c=Math.cos(m.th||0),s=Math.sin(m.th||0),lx=dx*c-dy*s,lz=dx*s+dy*c,ax=m.bx-(m.sh||0),az=m.bz-(m.sh||0),k=Math.hypot",
+  "nuevo": "const c=Math.cos(m.th&&0),s=Math.sin(m.th||0),lx=dx*c-dy*s,lz=dx*s+dy*c,ax=m.bx-(m.sh||0),az=m.bz-(m.sh||0),k=Math.hypot",
+  "estado": "muerto",
+  "oraculo": 36
+ },
+ {
+  "id": "l3_10",
+  "f": "turn",
+  "linea": 11,
+  "orig": "if(rc&&rc.vals&&rc.vals.length>=2){const v=rc.vals.slice();const i=v.indexOf(Math.max(...v));v[i]=Math.min(...v);r=v.red",
+  "nuevo": "if(rc||rc.vals&&rc.vals.length>=2){const v=rc.vals.slice();const i=v.indexOf(Math.max(...v));v[i]=Math.min(...v);r=v.red",
+  "estado": "muerto",
+  "oraculo": 36
+ },
+ {
+  "id": "l4_1",
+  "f": "split",
+  "linea": 8,
+  "orig": "if(mode==='ranged'){const r2=this.wRange(att,w);if(this.guardFar(t)&&!t.models.some(x=>G.gap(m,x)<=12+1e-9))return false",
+  "nuevo": "if(mode==='ranged'){const r2=this.wRange(att,w);if(this.guardFar(t)||!t.models.some(x=>G.gap(m,x)<=12+1e-9))return false",
+  "estado": "muerto",
+  "oraculo": 36
+ },
+ {
+  "id": "l4_2",
+  "f": "abilities",
+  "linea": 42,
+  "orig": "for(const o of this.units){if(o.owner===u.owner||o.destroyed||o.reserve||combatFoes.has(o))continue;for(const f of o.mod",
+  "nuevo": "for(const o of this.units){if(o.owner===u.owner||o.destroyed||o.reserve||combatFoes.has(o))continue;for(const f of o.mod",
+  "estado": "muerto",
+  "oraculo": 36
+ },
+ {
+  "id": "l4_3",
+  "f": "turn",
+  "linea": 49,
+  "orig": "if((rule==='noCombat'||rule==='noCombatEnd')&&enemies.some(e=>G.withinC(tmp,e)&&this.visible(tmp,e,true)))continue;     ",
+  "nuevo": "if((rule==='noCombat'||rule==='noCombatEnd')||enemies.some(e=>G.withinC(tmp,e)&&this.visible(tmp,e,true)))continue;     ",
+  "estado": "muerto",
+  "oraculo": 36
+ },
+ {
+  "id": "l4_4",
+  "f": "gh",
+  "linea": 78,
+  "orig": "const max=g.rage[p];const ag=this.agents[p];const opts=[];for(let i=0;i<=max;i++)opts.push(String(i));",
+  "nuevo": "const max=g.rage[p];const ag=this.agents[p];const opts=[];for(let i=0;i<max;i++)opts.push(String(i));",
+  "estado": "muerto",
+  "oraculo": 36
+ },
+ {
+  "id": "l4_5",
+  "f": "gh_twists",
+  "linea": 90,
+  "orig": "if(pl===4&&ud>=0){const p=ud,fs=feats(this).filter(T=>!T.pop||true);if(fs.length>=2&&yesno(this,p,'Shifting Passages: ¿u",
+  "nuevo": "if(pl===4&&ud>0){const p=ud,fs=feats(this).filter(T=>!T.pop||true);if(fs.length>=2&&yesno(this,p,'Shifting Passages: ¿us",
+  "estado": "muerto",
+  "oraculo": 36
+ },
+ {
+  "id": "l4_6",
+  "f": "gh",
+  "linea": 98,
+  "orig": "const m=u.models.find(mm=>t.models.some(tm=>require('./geom.js').gap(mm,tm)<3-1e-6));if(!m)return;",
+  "nuevo": "const m=u.models.find(mm=>t.models.some(tm=>require('./geom.js').gap(mm,tm)<=3-1e-6));if(!m)return;",
+  "estado": "muerto",
+  "oraculo": 36
+ },
+ {
+  "id": "l4_7",
+  "f": "gh_twists",
+  "linea": 109,
+  "orig": "for(let i=0;i<400&&!done;i++){const ang=this.rng.next()*Math.PI*2,rr=this.rng.next()*8;const tx=D.cx+Math.cos(ang)*(Math",
+  "nuevo": "for(let i=0;i<400||!done;i++){const ang=this.rng.next()*Math.PI*2,rr=this.rng.next()*8;const tx=D.cx+Math.cos(ang)*(Math",
+  "estado": "muerto",
+  "oraculo": 36
+ },
+ {
+  "id": "l4_8",
+  "f": "cards",
+  "linea": 69,
+  "orig": "'PITILESS MURDER':(g,p)=>{const by=new Map();for(const [u,s] of g.tt.atk)if(u.owner===p&&s.size===1){const t=[...s][0];b",
+  "nuevo": "'PITILESS MURDER':(g,p)=>{const by=new Map();for(const [u,s] of g.tt.atk)if(u.owner===p&&s.size===1){const t=[...s][0];b",
+  "estado": "muerto",
+  "oraculo": 36
+ },
+ {
+  "id": "l4_9",
+  "f": "turn",
+  "linea": 184,
+  "orig": "P.contested=function(o){const res={};for(const u of this.live()){if(this.fx(u,'noContest',{}).has)continue;let sc=0;for(",
+  "nuevo": "P.contested=function(o){const res={};for(const u of this.live()){if(this.fx(u,'noContest',{}).has)continue;let sc=0;for(",
+  "estado": "muerto",
+  "oraculo": 36
+ },
+ {
+  "id": "l4_10",
+  "f": "gh_twists",
+  "linea": 27,
+  "orig": "if(pl===6){g.lowLying=ud<0?true:ask(this,ud,'Hidden Under Ash-Clouds: ¿las nubes de ceniza están bajas?',['Sí','No'])===",
+  "nuevo": "if(pl===6){g.lowLying=ud<=0?true:ask(this,ud,'Hidden Under Ash-Clouds: ¿las nubes de ceniza están bajas?',['Sí','No'])==",
+  "estado": "muerto",
+  "oraculo": 36
+ },
+ {
+  "id": "l5_1",
+  "f": "game",
+  "linea": 35,
+  "orig": "live(p){return this.units.filter(u=>!u.destroyed&&!u.reserve&&(p===undefined||u.owner===p));}",
+  "nuevo": "live(p){return this.units.filter(u=>!u.destroyed&&!u.reserve&&(p===undefined&&u.owner===p));}",
+  "estado": "muerto",
+  "oraculo": 36
+ },
+ {
+  "id": "l5_2",
+  "f": "gh_tactics",
+  "linea": 42,
+  "orig": "C['4C']=()=>{const L=objs.filter(x=>g.objWithinTerr(x,o,false));return L.length>0&&L.every(ctl);};",
+  "nuevo": "C['4C']=()=>{const L=objs.filter(x=>g.objWithinTerr(x,o,false));return L.length>=0&&L.every(ctl);};",
+  "estado": "muerto",
+  "oraculo": 36
+ },
+ {
+  "id": "l5_3",
+  "f": "gh_twists",
+  "linea": 27,
+  "orig": "if(pl===6){g.lowLying=ud<0?true:ask(this,ud,'Hidden Under Ash-Clouds: ¿las nubes de ceniza están bajas?',['Sí','No'])===",
+  "nuevo": "if(pl===6){g.lowLying=ud<=0?true:ask(this,ud,'Hidden Under Ash-Clouds: ¿las nubes de ceniza están bajas?',['Sí','No'])==",
+  "estado": "muerto",
+  "oraculo": 36
+ },
+ {
+  "id": "l5_4",
+  "f": "turn",
+  "linea": 27,
+  "orig": "if(r0>=want-1||L<1e-6||this._noDetour)return r0;",
+  "nuevo": "if(r0>=want-1&&L<1e-6||this._noDetour)return r0;",
+  "estado": "muerto",
+  "oraculo": 36
+ },
+ {
+  "id": "l5_5",
+  "f": "gh_twists",
+  "linea": 46,
+  "orig": "P.ghPlaceCtl=function(q){const s=[0,0];for(const u of this.live()){if(u.models.some(m=>Math.hypot(m.x-q.x,m.y-q.y)-m.r<=",
+  "nuevo": "P.ghPlaceCtl=function(q){const s=[0,0];for(const u of this.live()){if(u.models.some(m=>Math.hypot(m.x-q.x,m.y-q.y)-m.r<3",
+  "estado": "muerto",
+  "oraculo": 36
+ },
+ {
+  "id": "l5_6",
+  "f": "gh_twists",
+  "linea": 102,
+  "orig": "P.ghMovement=function(p){const g=this.gh;if(g.plan!==4)return;const tok=this.terrain.filter(T=>T.passage);if(tok.length<",
+  "nuevo": "P.ghMovement=function(p){const g=this.gh;if(g.plan!==4)return;const tok=this.terrain.filter(T=>T.passage);if(tok.length<",
+  "estado": "muerto",
+  "oraculo": 36
+ },
+ {
+  "id": "l5_7",
+  "f": "gh_tactics",
+  "linea": 29,
+  "orig": "C['2A']=()=>{const L=mine.filter(u=>whollyOutT(g,u,p)&&dist6(g,u,p));for(let i=0;i<L.length;i++)for(let j=i+1;j<L.length",
+  "nuevo": "C['2A']=()=>{const L=mine.filter(u=>whollyOutT(g,u,p)&&dist6(g,u,p));for(let i=0;i<L.length;i++)for(let j=i+0;j<L.length",
+  "estado": "muerto",
+  "oraculo": 36
+ },
+ {
+  "id": "l5_8",
+  "f": "game",
+  "linea": 148,
+  "orig": "if(hit&&hr<=3&&this.fx(tgt,'failLow',ctx).has)hit=false;",
+  "nuevo": "if(hit||hr<=3&&this.fx(tgt,'failLow',ctx).has)hit=false;",
+  "estado": "muerto",
+  "oraculo": 36
+ },
+ {
+  "id": "l5_9",
+  "f": "turn",
+  "linea": 181,
+  "orig": "if(!remNonSL&&lastNonSL!==null){pickP=1-lastNonSL;lastNonSL=null;}",
+  "nuevo": "if(!remNonSL||lastNonSL!==null){pickP=1-lastNonSL;lastNonSL=null;}",
+  "estado": "muerto",
+  "oraculo": 36
+ },
+ {
+  "id": "l5_10",
+  "f": "abilities",
+  "linea": 50,
+  "orig": "const near=orig.filter(o=>G2.gap(c,o)<=CR).length;if(near<(u.models.length+1>=7?2:1))continue;",
+  "nuevo": "const near=orig.filter(o=>G2.gap(c,o)<=CR).length;if(near<(u.models.length+1>7?2:1))continue;",
+  "estado": "muerto",
+  "oraculo": 36
+ },
+ {
+  "id": "l6_1",
+  "f": "cards",
+  "linea": 71,
+  "orig": "'COMB THE AREA':(g,p)=>!!g.relics&&g.live(p).length>0&&g.live(p).every(u=>g.relics.some(r=>nearPt(u,r,3))),",
+  "nuevo": "'COMB THE AREA':(g,p)=>!!g.relics||g.live(p).length>0&&g.live(p).every(u=>g.relics.some(r=>nearPt(u,r,3))),",
+  "estado": "muerto",
+  "oraculo": 36
+ },
+ {
+  "id": "l6_2",
+  "f": "split",
+  "linea": 34,
+  "orig": "if(plan.entries.some(e=>e.take>0)){const pool=this.attack(att,t,mode,{plan});const r=this.applyDamage(t,pool,att);dealt+",
+  "nuevo": "if(plan.entries.some(e=>e.take>=0)){const pool=this.attack(att,t,mode,{plan});const r=this.applyDamage(t,pool,att);dealt",
+  "estado": "muerto",
+  "oraculo": 36
+ },
+ {
+  "id": "l6_3",
+  "f": "terrain",
+  "linea": 100,
+  "orig": "const tryPack=(u,att)=>{const pts=[];for(let x=1;x<=this.W-1;x+=0.5)for(let y=1;y<=this.H-1;y+=0.5)if(this.cfg.territory",
+  "nuevo": "const tryPack=(u,att)=>{const pts=[];for(let x=1;x<=this.W-1;x+=0.5)for(let y=1;y<=this.H-1;y+=0.5)if(this.cfg.territory",
+  "estado": "muerto",
+  "oraculo": 36
+ },
+ {
+  "id": "l6_4",
+  "f": "gh_twists",
+  "linea": 100,
+  "orig": "P.ghGateway=function(p){return this.terrain.some(T=>T.pop&&[[T.x0,T.y0],[T.x1,T.y0],[T.x0,T.y1],[T.x1,T.y1]].every(([x,y",
+  "nuevo": "P.ghGateway=function(p){return this.terrain.some(T=>T.pop||[[T.x0,T.y0],[T.x1,T.y0],[T.x0,T.y1],[T.x1,T.y1]].every(([x,y",
+  "estado": "muerto",
+  "oraculo": 36
+ },
+ {
+  "id": "l6_5",
+  "f": "turn",
+  "linea": 244,
+  "orig": "this.round=NR;this.over=true;this.say(`FIN: VP ${this.vp.join(' - ')}`);if(this.cfg.gh&&this.vp[0]===this.vp[1]&&this.gh",
+  "nuevo": "this.round=NR;this.over=true;this.say(`FIN: VP ${this.vp.join(' - ')}`);if(this.cfg.gh&&this.vp[0]===this.vp[1]&&this.gh",
+  "estado": "muerto",
+  "oraculo": 36
+ },
+ {
+  "id": "l6_6",
+  "f": "game",
+  "linea": 180,
+  "orig": "dmgVal(att,tgt,w,mode,ctx){let d=this.rng.expr(w.d);{const ds=this.fx(att,'dmgSet',{...ctx,w}).set;if(ds!==null&&ds!==un",
+  "nuevo": "dmgVal(att,tgt,w,mode,ctx){let d=this.rng.expr(w.d);{const ds=this.fx(att,'dmgSet',{...ctx,w}).set;if(ds!==null||ds!==un",
+  "estado": "muerto",
+  "oraculo": 36
+ },
+ {
+  "id": "l6_7",
+  "f": "gh_terrain",
+  "linea": 28,
+  "orig": "return s[0]>s[1]?0:s[1]>s[0]?1:-1;};",
+  "nuevo": "return s[0]>=s[1]?0:s[1]>s[0]?1:-1;};",
+  "estado": "muerto",
+  "oraculo": 36
+ },
+ {
+  "id": "l6_8",
+  "f": "abilities",
+  "linea": 33,
+  "orig": "if(op.todo){ctx.unresolved=(ctx.unresolved||[]).concat([op.todo]);this.unresolved=(this.unresolved||0)+1;}",
+  "nuevo": "if(op.todo){ctx.unresolved=(ctx.unresolved&&[]).concat([op.todo]);this.unresolved=(this.unresolved||0)+1;}",
+  "estado": "muerto",
+  "oraculo": 36
+ },
+ {
+  "id": "l6_9",
+  "f": "gh",
+  "linea": 94,
+  "orig": "const opts=['0'];for(let i=1;i<=max;i++)opts.push(String(i));",
+  "nuevo": "const opts=['0'];for(let i=1;i<max;i++)opts.push(String(i));",
+  "estado": "muerto",
+  "oraculo": 36
+ },
+ {
+  "id": "l6_10",
+  "f": "terrain",
+  "linea": 48,
+  "orig": "if(k===0){const pick=ag&&ag.choose?ag.choose(this,'Defensor: elige tu terreno grande',MANOR.map(m=>m.n),{}):MANOR[0].n;m",
+  "nuevo": "if(k===0){const pick=ag&&ag.choose?ag.choose(this,'Defensor: elige tu terreno grande',MANOR.map(m=>m.n),{}):MANOR[0].n;m",
+  "estado": "muerto",
+  "oraculo": 36
+ },
+ {
+  "id": "l7_1",
+  "f": "gh",
+  "linea": 94,
+  "orig": "const opts=['0'];for(let i=1;i<=max;i++)opts.push(String(i));",
+  "nuevo": "const opts=['0'];for(let i=1;i<max;i++)opts.push(String(i));",
+  "estado": "muerto",
+  "oraculo": 36
+ },
+ {
+  "id": "l7_2",
+  "f": "gh_twists",
+  "linea": 57,
+  "orig": "P.ghCombatStart=function(p){const g=this.gh;if(g.plan!==2||this.round<2)return;",
+  "nuevo": "P.ghCombatStart=function(p){const g=this.gh;if(g.plan!==2||this.round<=2)return;",
+  "estado": "muerto",
+  "oraculo": 36
+ },
+ {
+  "id": "l7_3",
+  "f": "geom",
+  "linea": 72,
+  "orig": "const need=placed.length>=2?2:1;if(cnt<need)continue;const sc=cnt*100-d;if(!best||sc>best.sc)best={a,b,sc};}",
+  "nuevo": "const need=placed.length>=2?2:1;if(cnt<need)continue;const sc=cnt*100-d;if(!best||sc>=best.sc)best={a,b,sc};}",
+  "estado": "muerto",
+  "oraculo": 36
+ },
+ {
+  "id": "l7_4",
+  "f": "turn",
+  "linea": 176,
+  "orig": "if(this.fightDouble&&this.fightDouble[pickP]&&this.fightDouble[pickP]()){const m2=elig(pickP).filter(x=>x!==u).filter(al",
+  "nuevo": "if(this.fightDouble&&this.fightDouble[pickP]&&this.fightDouble[pickP]()){const m2=elig(pickP).filter(x=>x!==u).filter(al",
+  "estado": "muerto",
+  "oraculo": 36
+ },
+ {
+  "id": "l7_5",
+  "f": "geom",
+  "linea": 106,
+  "orig": "let m=1e9;for(const p of A)for(let i=0;i<4;i++)m=Math.min(m,_segD(p,B[i],B[(i+1)%4]));for(const p of B)for(let i=0;i<4;i",
+  "nuevo": "let m=1e9;for(const p of A)for(let i=0;i<=4;i++)m=Math.min(m,_segD(p,B[i],B[(i+1)%4]));for(const p of B)for(let i=0;i<4;",
+  "estado": "muerto",
+  "oraculo": 36
+ },
+ {
+  "id": "l7_6",
+  "f": "game",
+  "linea": 191,
+  "orig": "if(p>0&&this.fx(tgt,'ignoreFirst',{}).has){const k=this.round+'.'+this.turn+'.'+this.phase;if(tgt._ign!==k){tgt._ign=k;p",
+  "nuevo": "if(p>0||this.fx(tgt,'ignoreFirst',{}).has){const k=this.round+'.'+this.turn+'.'+this.phase;if(tgt._ign!==k){tgt._ign=k;p",
+  "estado": "muerto",
+  "oraculo": 36
+ },
+ {
+  "id": "l7_7",
+  "f": "turn",
+  "linea": 97,
+  "orig": "if(!this.inBoard(nm)||this.overlapAny(u,nm)||this.unstableHit(nm))continue;if(fm&&u.models.some(G.isOval)&&!(()=>{for(le",
+  "nuevo": "if(!this.inBoard(nm)||this.overlapAny(u,nm)||this.unstableHit(nm))continue;if(fm&&u.models.some(G.isOval)&&!(()=>{for(le",
+  "estado": "muerto",
+  "oraculo": 36
+ },
+ {
+  "id": "l7_8",
+  "f": "gh_tactics",
+  "linea": 42,
+  "orig": "C['4C']=()=>{const L=objs.filter(x=>g.objWithinTerr(x,o,false));return L.length>0&&L.every(ctl);};",
+  "nuevo": "C['4C']=()=>{const L=objs.filter(x=>g.objWithinTerr(x,o,false));return L.length>0||L.every(ctl);};",
+  "estado": "muerto",
+  "oraculo": 36
+ },
+ {
+  "id": "l7_9",
+  "f": "turn",
+  "linea": 189,
+  "orig": "const tally=()=>{const r=new Map();for(const o of this.objectives)r.set(o,[0,0]);for(const [u,ob] of assign){if(this.fx(",
+  "nuevo": "const tally=()=>{const r=new Map();for(const o of this.objectives)r.set(o,[0,0]);for(const [u,ob] of assign){if(this.fx(",
+  "estado": "muerto",
+  "oraculo": 36
+ },
+ {
+  "id": "l7_10",
+  "f": "gh_tactics",
+  "linea": 45,
+  "orig": "C['5A']=()=>{const cx=g.W/2,cy=g.H/2,qs=[[0,0],[1,0],[0,1],[1,1]];const inQ=(u,q)=>u.models.every(m=>(m.x-m.r>=q[0]*cx-1",
+  "nuevo": "C['5A']=()=>{const cx=g.W/2,cy=g.H/2,qs=[[0,0],[1,0],[0,1],[1,1]];const inQ=(u,q)=>u.models.every(m=>(m.x-m.r>=q[0]*cx-1",
+  "estado": "muerto",
+  "oraculo": 36
+ },
+ {
+  "id": "l8_1",
+  "f": "turn",
+  "linea": 21,
+  "orig": "P._translate0=function(u,dest,maxD,rule){if(u.models.some(G.isOval)){const r=this._translate(u,dest,maxD,rule,true);if(r",
+  "nuevo": "P._translate0=function(u,dest,maxD,rule){if(u.models.some(G.isOval)){const r=this._translate(u,dest,maxD,rule,true);if(r",
+  "estado": "muerto",
+  "oraculo": 36
+ },
+ {
+  "id": "l8_2",
+  "f": "cards",
+  "linea": 68,
+  "orig": "'THE GRIP OF DEATH':(g,p)=>g.objectives.filter(o=>o.ctrl===p&&!whollyObj(g,o,p)).length>=2,",
+  "nuevo": "'THE GRIP OF DEATH':(g,p)=>g.objectives.filter(o=>o.ctrl===p||!whollyObj(g,o,p)).length>=2,",
+  "estado": "muerto",
+  "oraculo": 36
+ },
+ {
+  "id": "l8_3",
+  "f": "game",
+  "linea": 28,
+  "orig": "cast(owner,unit){const b={v:0};if(this.emit)this.emit('castBonus',{owner,unit,bonus:b});const hv=this.human(owner)||(thi",
+  "nuevo": "cast(owner,unit){const b={v:0};if(this.emit)this.emit('castBonus',{owner,unit,bonus:b});const hv=this.human(owner)&&(thi",
+  "estado": "muerto",
+  "oraculo": 36
+ },
+ {
+  "id": "l8_4",
+  "f": "geom",
+  "linea": 72,
+  "orig": "const need=placed.length>=2?2:1;if(cnt<need)continue;const sc=cnt*100-d;if(!best||sc>best.sc)best={a,b,sc};}",
+  "nuevo": "const need=placed.length>=2?2:1;if(cnt<need)continue;const sc=cnt*100-d;if(!best&&sc>best.sc)best={a,b,sc};}",
+  "estado": "muerto",
+  "oraculo": 36
+ },
+ {
+  "id": "l8_5",
+  "f": "gh_twists",
+  "linea": 111,
+  "orig": "if(this.inBoard(nm2)&&!this.overlapAny(u,nm2)&&wholly(u,D,6)&&this.live(1-p).every(e=>G.unitGap(u,e)>9)&&!this.terrain.s",
+  "nuevo": "if(this.inBoard(nm2)&&!this.overlapAny(u,nm2)&&wholly(u,D,6)&&this.live(1-p).every(e=>G.unitGap(u,e)>9)&&!this.terrain.s",
+  "estado": "muerto",
+  "oraculo": 36
+ },
+ {
+  "id": "l8_6",
+  "f": "geom",
+  "linea": 27,
+  "orig": "const c=best.c;if(c[2]<=0){P=[best.p];v=P[0];}else if(c[2]>=1){P=[best.q];v=P[0];}else{P=[best.p,best.q];v=[c[0],c[1]];}",
+  "nuevo": "const c=best.c;if(c[2]<0){P=[best.p];v=P[0];}else if(c[2]>=1){P=[best.q];v=P[0];}else{P=[best.p,best.q];v=[c[0],c[1]];}}",
+  "estado": "muerto",
+  "oraculo": 36
+ },
+ {
+  "id": "l8_7",
+  "f": "turn",
+  "linea": 45,
+  "orig": "if(!(pcT&&pcT.detour)&&d>=dEnter-1e-9)continue; // trayecto recto: no entrar en combate en ninguna parte del movimiento",
+  "nuevo": "if(!(pcT||pcT.detour)&&d>=dEnter-1e-9)continue; // trayecto recto: no entrar en combate en ninguna parte del movimiento",
+  "estado": "muerto",
+  "oraculo": 36
+ },
+ {
+  "id": "l8_8",
+  "f": "game",
+  "linea": 109,
+  "orig": "const ag=this.agents[att.owner];const pick=(att._chosen&&att._chosen[gname]&&opts.includes(att._chosen[gname]))?att._cho",
+  "nuevo": "const ag=this.agents[att.owner];const pick=(att._chosen||att._chosen[gname]&&opts.includes(att._chosen[gname]))?att._cho",
+  "estado": "muerto",
+  "oraculo": 36
+ },
+ {
+  "id": "l8_9",
+  "f": "terrain",
+  "linea": 113,
+  "orig": "if(!ok){let q=null;for(let k=0;k<400&&!q;k++){const c={x:2+this.rng.next()*(this.W-4),y:2+this.rng.next()*(this.H-4)};if",
+  "nuevo": "if(!ok){let q=null;for(let k=0;k<=400&&!q;k++){const c={x:2+this.rng.next()*(this.W-4),y:2+this.rng.next()*(this.H-4)};i",
+  "estado": "muerto",
+  "oraculo": 36
+ },
+ {
+  "id": "l8_10",
+  "f": "gh_tactics",
+  "linea": 69,
+  "orig": "this.on('damaged',(gm,{unit,n})=>{if(!gm.gh||!gm.gh.dmgPh||!(n>0))return;const s=gm.gh.dmgPh.get(unit)||new Set();s.add(",
+  "nuevo": "this.on('damaged',(gm,{unit,n})=>{if(!gm.gh||!gm.gh.dmgPh||!(n>=0))return;const s=gm.gh.dmgPh.get(unit)||new Set();s.add",
+  "estado": "muerto",
+  "oraculo": 36
+ },
+ {
+  "id": "l9_1",
+  "f": "gh_twists",
+  "linea": 20,
+  "orig": "const out=[];for(const o of objs){this._rec=this.humanSeats&&this.humanSeats.length?[]:null;const r=this.roll(p,'collaps",
+  "nuevo": "const out=[];for(const o of objs){this._rec=this.humanSeats||this.humanSeats.length?[]:null;const r=this.roll(p,'collaps",
+  "estado": "muerto",
+  "oraculo": 36
+ },
+ {
+  "id": "l9_2",
+  "f": "gh_twists",
+  "linea": 21,
+  "orig": "const t=r+contesters(this,o).length+(o===focus?fm:0);this.say(`  Collapsing Pass ${label(o)}: ${r}+${contesters(this,o).",
+  "nuevo": "const t=r+contesters(this,o).length+(o===focus?fm:0);this.say(`  Collapsing Pass ${label(o)}: ${r}+${contesters(this,o).",
+  "estado": "muerto",
+  "oraculo": 36
+ },
+ {
+  "id": "l9_3",
+  "f": "cards",
+  "linea": 56,
+  "orig": "'WAR OF ATTRITION':(g,p)=>g.tt.destroyed[1-p].length>0&&g.tt.destroyed[1-p].length>g.tt.destroyed[p].length,",
+  "nuevo": "'WAR OF ATTRITION':(g,p)=>g.tt.destroyed[1-p].length>0||g.tt.destroyed[1-p].length>g.tt.destroyed[p].length,",
+  "estado": "muerto",
+  "oraculo": 36
+ },
+ {
+  "id": "l9_4",
+  "f": "game",
+  "linea": 213,
+  "orig": "if(ag&&ag.pickCasualty&&!(this._casAuto&&this._casAuto===this._casEv+':'+u.id)){const r=ag.pickCasualty(this,u,reason||'",
+  "nuevo": "if(ag||ag.pickCasualty&&!(this._casAuto&&this._casAuto===this._casEv+':'+u.id)){const r=ag.pickCasualty(this,u,reason||'",
+  "estado": "muerto",
+  "oraculo": 36
+ },
+ {
+  "id": "l9_5",
+  "f": "geom",
+  "linea": 41,
+  "orig": "/* peanas que se tocan o se solapan: no hay hueco; los «puntos más cercanos» coinciden (punto medio de los soportes sobr",
+  "nuevo": "/* peanas que se tocan o se solapan: no hay hueco; los «puntos más cercanos» coinciden (punto medio de los soportes sobr",
+  "estado": "muerto",
+  "oraculo": 36
+ },
+ {
+  "id": "l9_6",
+  "f": "turn",
+  "linea": 124,
+  "orig": "if(!free&&nm.some((m,i)=>dTo(m)>dTo(u.models[i])+1e-6))continue;                         // «no further from the target ",
+  "nuevo": "if(!free||nm.some((m,i)=>dTo(m)>dTo(u.models[i])+1e-6))continue;                         // «no further from the target ",
+  "estado": "muerto",
+  "oraculo": 36
+ },
+ {
+  "id": "l9_7",
+  "f": "dispatch",
+  "linea": 78,
+  "orig": "for(let guard=0;guard<200;guard++){",
+  "nuevo": "for(let guard=0;guard<=200;guard++){",
+  "estado": "muerto",
+  "oraculo": 36
+ },
+ {
+  "id": "l9_8",
+  "f": "game",
+  "linea": 99,
+  "orig": "weaponAbils(w){return (w.ab||'').split(/,\\s*/).map(s=>s.trim()).filter(s=>s&&s!=='-');}",
+  "nuevo": "weaponAbils(w){return (w.ab&&'').split(/,\\s*/).map(s=>s.trim()).filter(s=>s&&s!=='-');}",
+  "estado": "muerto",
+  "oraculo": 36
+ },
+ {
+  "id": "l9_9",
+  "f": "game",
+  "linea": 43,
+  "orig": "fx(u,k,ctx){let s=0,set=null,has=false,setRk=null,neu=null;const _cw=ctx&&ctx.w&&ctx.att===u&&COMPK.has(k)&&this.hasAb(c",
+  "nuevo": "fx(u,k,ctx){let s=0,set=null,has=false,setRk=null,neu=null;const _cw=ctx&&ctx.w&&ctx.att===u&&COMPK.has(k)&&this.hasAb(c",
+  "estado": "muerto",
+  "oraculo": 36
+ },
+ {
+  "id": "l9_10",
+  "f": "turn",
+  "linea": 74,
+  "orig": "if(kind==='run'){let r;if(u._atd){u._atd=false;r=6;}else{let r0=this.roll(u.owner,'run');let repR=this._rep;if(!repR&&r0",
+  "nuevo": "if(kind==='run'){let r;if(u._atd){u._atd=false;r=6;}else{let r0=this.roll(u.owner,'run');let repR=this._rep;if(!repR||r0",
+  "estado": "muerto",
+  "oraculo": 36
+ },
+ {
+  "id": "l9_11",
+  "f": "gh_twists",
+  "linea": 40,
+  "orig": "const sec=this.objectives.filter(o=>o!==g.primary);let best=null,bd=1e9;for(const o of sec){const dx=q.x-g.primary.x,dy=",
+  "nuevo": "const sec=this.objectives.filter(o=>o!==g.primary);let best=null,bd=1e9;for(const o of sec){const dx=q.x-g.primary.x,dy=",
+  "estado": "muerto",
+  "oraculo": 36
+ },
+ {
+  "id": "l9_12",
+  "f": "gh_twists",
+  "linea": 17,
+  "orig": "if(pl===3&&ud>=0){const p=ud,objs=this.objectives.slice();if(!objs.length)return;",
+  "nuevo": "if(pl===3||ud>=0){const p=ud,objs=this.objectives.slice();if(!objs.length)return;",
+  "estado": "muerto",
+  "oraculo": 36
+ },
+ {
+  "id": "l9_13",
+  "f": "terrain",
+  "linea": 112,
+  "orig": "for(let i=0;i<4000&&!ok;i++){const pt={x:1+this.rng.next()*(this.W-2),y:1+this.rng.next()*(this.H-2)};const cols=shapes(",
+  "nuevo": "for(let i=0;i<=4000&&!ok;i++){const pt={x:1+this.rng.next()*(this.W-2),y:1+this.rng.next()*(this.H-2)};const cols=shapes",
+  "estado": "muerto",
+  "oraculo": 36
+ },
+ {
+  "id": "l9_14",
+  "f": "gh_tactics",
+  "linea": 47,
+  "orig": "C['5B']=()=>{const f=fug();return !f||mine.filter(u=>!g.inCombat(u)&&gapU(u,f)<=12+1e-9).length>=3;};",
+  "nuevo": "C['5B']=()=>{const f=fug();return !f||mine.filter(u=>!g.inCombat(u)&&gapU(u,f)<=12+1e-9).length>3;};",
+  "estado": "muerto",
+  "oraculo": 36
+ },
+ {
+  "id": "l9_15",
+  "f": "game",
+  "linea": 161,
+  "orig": "wn=(critHit&&critAW)?true:(wr!==1&&wr+wmod>=wneed);if(wn&&wr<=3&&this.fx(tgt,'failLow',ctx).has)wn=false;",
+  "nuevo": "wn=(critHit||critAW)?true:(wr!==1&&wr+wmod>=wneed);if(wn&&wr<=3&&this.fx(tgt,'failLow',ctx).has)wn=false;",
+  "estado": "muerto",
+  "oraculo": 36
+ },
+ {
+  "id": "l9_16",
+  "f": "turn",
+  "linea": 43,
+  "orig": "if(!this.inBoard(nm))continue;if(face&&ovU&&!selfOK(nm))continue;if(this.overlapAny(u,nm))continue;if(this.unstableHit&&",
+  "nuevo": "if(!this.inBoard(nm))continue;if(face||ovU&&!selfOK(nm))continue;if(this.overlapAny(u,nm))continue;if(this.unstableHit&&",
+  "estado": "muerto",
+  "oraculo": 36
+ },
+ {
+  "id": "l9_17",
+  "f": "turn",
+  "linea": 237,
+  "orig": "if(this.cfg.gh){this._seized=(w!==prevFirst&&this.firstPlayer===w&&!(this.vp[1-w]-this.vp[w]>=11))?w:null;if(this._seize",
+  "nuevo": "if(this.cfg.gh){this._seized=(w!==prevFirst||this.firstPlayer===w&&!(this.vp[1-w]-this.vp[w]>=11))?w:null;if(this._seize",
+  "estado": "muerto",
+  "oraculo": 36
+ },
+ {
+  "id": "l9_18",
+  "f": "gh_tactics",
+  "linea": 57,
+  "orig": "C['6C']=()=>objs.some(x=>ctl(x)&&whollyOutObj(g,x,p)&&x._startCtrl!==p&&mine.some(u=>u.kw.includes('HERO')&&contestsObj(",
+  "nuevo": "C['6C']=()=>objs.some(x=>ctl(x)||whollyOutObj(g,x,p)&&x._startCtrl!==p&&mine.some(u=>u.kw.includes('HERO')&&contestsObj(",
+  "estado": "muerto",
+  "oraculo": 36
+ },
+ {
+  "id": "l9_19",
+  "f": "game",
+  "linea": 43,
+  "orig": "fx(u,k,ctx){let s=0,set=null,has=false,setRk=null,neu=null;const _cw=ctx&&ctx.w&&ctx.att===u&&COMPK.has(k)&&this.hasAb(c",
+  "nuevo": "fx(u,k,ctx){let s=0,set=null,has=false,setRk=null,neu=null;const _cw=ctx&&ctx.w&&ctx.att===u&&COMPK.has(k)&&this.hasAb(c",
+  "estado": "muerto",
+  "oraculo": 36
+ },
+ {
+  "id": "l9_20",
+  "f": "gh",
+  "linea": 119,
+  "orig": "if(c==='Channel Wrath'){g.channel=g.channel||{};g.channel[p]={k,hero};}else{ignite(g,p);}",
+  "nuevo": "if(c==='Channel Wrath'){g.channel=g.channel&&{};g.channel[p]={k,hero};}else{ignite(g,p);}",
+  "estado": "muerto",
+  "oraculo": 36
+ },
+ {
+  "id": "l9_21",
+  "f": "game",
+  "linea": 113,
+  "orig": "let pool=0;const rng=this.rng;const ctxBase={att,tgt,mode};(att._tgtLog=att._tgtLog||{})[mode+':'+tgt.id]=this.round*10+",
+  "nuevo": "let pool=0;const rng=this.rng;const ctxBase={att,tgt,mode};(att._tgtLog=att._tgtLog&&{})[mode+':'+tgt.id]=this.round*10+",
+  "estado": "muerto",
+  "oraculo": 36
+ },
+ {
+  "id": "l9_22",
+  "f": "game",
+  "linea": 185,
+  "orig": "if(this.fx(tgt,'egomaniak',{}).has){let r=0;for(let i=0;i<pool;i++)if(this.rng.d6()>=4)r++;const others=this.live(tgt.ow",
+  "nuevo": "if(this.fx(tgt,'egomaniak',{}).has){let r=0;for(let i=0;i<pool;i++)if(this.rng.d6()>=4)r++;const others=this.live(tgt.ow",
+  "estado": "muerto",
+  "oraculo": 36
+ },
+ {
+  "id": "l9_23",
+  "f": "geom",
+  "linea": 97,
+  "orig": "function objOutline(o){if(!o.w){const out=[];for(let i=0;i<16;i++){const a=i*Math.PI/8;out.push({x:o.x+(o.r||2)*Math.cos",
+  "nuevo": "function objOutline(o){if(!o.w){const out=[];for(let i=0;i<=16;i++){const a=i*Math.PI/8;out.push({x:o.x+(o.r||2)*Math.co",
+  "estado": "muerto",
+  "oraculo": 36
+ },
+ {
+  "id": "l9_24",
+  "f": "gh_twists",
+  "linea": 58,
+  "orig": "const el=this.live(p).filter(u=>slivers(u)>0&&u.chargedTurn===tkey(this));if(!el.length)return;",
+  "nuevo": "const el=this.live(p).filter(u=>slivers(u)>=0&&u.chargedTurn===tkey(this));if(!el.length)return;",
+  "estado": "muerto",
+  "oraculo": 36
+ },
+ {
+  "id": "l9_25",
+  "f": "split",
+  "linea": 27,
+  "orig": "const min=es.filter(e=>e.R.filter(j=>j>=i).length===1).reduce((a,e)=>a+e.left,0);",
+  "nuevo": "const min=es.filter(e=>e.R.filter(j=>j>i).length===1).reduce((a,e)=>a+e.left,0);",
+  "estado": "muerto",
+  "oraculo": 36
+ },
+ {
+  "id": "l10_1",
+  "f": "turn",
+  "linea": 218,
+  "orig": "if(t)this.doCharge(u,t);else if(u.models.length&&this.raceLoot&&this.raceLoot.p===p&&this.raceLoot.k===tk(this)&&this.re",
+  "nuevo": "if(t)this.doCharge(u,t);else if(u.models.length&&this.raceLoot&&this.raceLoot.p===p&&this.raceLoot.k===tk(this)&&this.re",
+  "estado": "muerto",
+  "oraculo": 36
+ },
+ {
+  "id": "l10_2",
+  "f": "game",
+  "linea": 82,
+  "orig": "oaBlocked(att,tgt){if(!this.fx(tgt,'oneAttacker',{}).has)return false;const k=this.round*10+this.turn+'.'+this.phase;ret",
+  "nuevo": "oaBlocked(att,tgt){if(!this.fx(tgt,'oneAttacker',{}).has)return false;const k=this.round*10+this.turn+'.'+this.phase;ret",
+  "estado": "muerto",
+  "oraculo": 36
+ },
+ {
+  "id": "l10_3",
+  "f": "cards",
+  "linea": 70,
+  "orig": "'HOLD THE CENTRE':(g,p)=>g.live(p).filter(u=>nearPt(u,{x:g.W/2,y:g.H/2},3)).length>=2,",
+  "nuevo": "'HOLD THE CENTRE':(g,p)=>g.live(p).filter(u=>nearPt(u,{x:g.W/2,y:g.H/2},3)).length>2,",
+  "estado": "muerto",
+  "oraculo": 36
+ },
+ {
+  "id": "l10_4",
+  "f": "turn",
+  "linea": 175,
+  "orig": "for(const f of (this.fightReactions||[])){const u2=f(u,pickP);if(u2&&this.canFight(u2)&&allowed(u2))this.doFight(u2);}",
+  "nuevo": "for(const f of (this.fightReactions||[])){const u2=f(u,pickP);if(u2||this.canFight(u2)&&allowed(u2))this.doFight(u2);}",
+  "estado": "muerto",
+  "oraculo": 36
+ },
+ {
+  "id": "l10_5",
+  "f": "terrain",
+  "linea": 48,
+  "orig": "if(k===0){const pick=ag&&ag.choose?ag.choose(this,'Defensor: elige tu terreno grande',MANOR.map(m=>m.n),{}):MANOR[0].n;m",
+  "nuevo": "if(k===0){const pick=ag||ag.choose?ag.choose(this,'Defensor: elige tu terreno grande',MANOR.map(m=>m.n),{}):MANOR[0].n;m",
+  "estado": "muerto",
+  "oraculo": 36
+ },
+ {
+  "id": "l10_6",
+  "f": "dispatch",
+  "linea": 41,
+  "orig": "if((a.oncePerTurn||a.oncePerTurnArmy)&&L.turn[kt])return false;",
+  "nuevo": "if((a.oncePerTurn&&a.oncePerTurnArmy)&&L.turn[kt])return false;",
+  "estado": "muerto",
+  "oraculo": 36
+ },
+ {
+  "id": "l10_7",
+  "f": "cards",
+  "linea": 66,
+  "orig": "'MORBID CONSECRATION':(g,p)=>g.objectives.some(o=>o.ctrl===p&&!whollyObj(g,o,p)&&!(g.objNames&&/Dais of Blood|Dais of th",
+  "nuevo": "'MORBID CONSECRATION':(g,p)=>g.objectives.some(o=>o.ctrl===p&&!whollyObj(g,o,p)&&!(g.objNames&&/Dais of Blood|Dais of th",
+  "estado": "muerto",
+  "oraculo": 36
+ },
+ {
+  "id": "l10_8",
+  "f": "terrain",
+  "linea": 24,
+  "orig": "if(R.y0<=3||R.y1>=g.H-3)return false; // >3\" de ambos bordes largos",
+  "nuevo": "if(R.y0<=3||R.y1>g.H-3)return false; // >3\" de ambos bordes largos",
+  "estado": "muerto",
+  "oraculo": 36
+ },
+ {
+  "id": "l10_9",
+  "f": "game",
+  "linea": 120,
+  "orig": "let models=att.models.filter(m0=>{const m=_ep||m0;if(mode==='ranged'){const rng2=this.wRange(att,w)+0;if(gf&&!tgt.models",
+  "nuevo": "let models=att.models.filter(m0=>{const m=_ep||m0;if(mode==='ranged'){const rng2=this.wRange(att,w)+0;if(gf&&!tgt.models",
+  "estado": "muerto",
+  "oraculo": 36
+ },
+ {
+  "id": "l10_10",
+  "f": "game",
+  "linea": 54,
+  "orig": "ghObscured(u){if(!this.cfg.gh||!u||!u.models||!u.models.length||u.kw.includes('MONSTER')||u.kw.includes('FLY'))return fa",
+  "nuevo": "ghObscured(u){if(!this.cfg.gh||!u||!u.models||!u.models.length||u.kw.includes('MONSTER')||u.kw.includes('FLY'))return fa",
+  "estado": "muerto",
+  "oraculo": 36
+ },
+ {
+  "id": "l10_11",
+  "f": "gh_tactics",
+  "linea": 52,
+  "orig": "C['7B']=()=>{const pops=g.terrain.filter(t=>t.pop);return pops.length>0&&pops.every(tctl)&&!!(bt.used&&bt.used[k+':'+p])",
+  "nuevo": "C['7B']=()=>{const pops=g.terrain.filter(t=>t.pop);return pops.length>=0&&pops.every(tctl)&&!!(bt.used&&bt.used[k+':'+p]",
+  "estado": "muerto",
+  "oraculo": 36
+ },
+ {
+  "id": "l10_12",
+  "f": "gh_twists",
+  "linea": 111,
+  "orig": "if(this.inBoard(nm2)&&!this.overlapAny(u,nm2)&&wholly(u,D,6)&&this.live(1-p).every(e=>G.unitGap(u,e)>9)&&!this.terrain.s",
+  "nuevo": "if(this.inBoard(nm2)&&!this.overlapAny(u,nm2)&&wholly(u,D,6)&&this.live(1-p).every(e=>G.unitGap(u,e)>9)&&!this.terrain.s",
+  "estado": "muerto",
+  "oraculo": 36
+ },
+ {
+  "id": "l10_13",
+  "f": "turn",
+  "linea": 21,
+  "orig": "P._translate0=function(u,dest,maxD,rule){if(u.models.some(G.isOval)){const r=this._translate(u,dest,maxD,rule,true);if(r",
+  "nuevo": "P._translate0=function(u,dest,maxD,rule){if(u.models.some(G.isOval)){const r=this._translate(u,dest,maxD,rule,true);if(r",
+  "estado": "muerto",
+  "oraculo": 36
+ },
+ {
+  "id": "l10_14",
+  "f": "gh_tactics",
+  "linea": 26,
+  "orig": "C['1B']=()=>{const h=bt.hideout&&bt.hideout[o];return !!(h&&g.terrain.includes(h)&&tctl(h));};",
+  "nuevo": "C['1B']=()=>{const h=bt.hideout||bt.hideout[o];return !!(h&&g.terrain.includes(h)&&tctl(h));};",
+  "estado": "muerto",
+  "oraculo": 36
+ },
+ {
+  "id": "l10_15",
+  "f": "gh_twists",
+  "linea": 46,
+  "orig": "P.ghPlaceCtl=function(q){const s=[0,0];for(const u of this.live()){if(u.models.some(m=>Math.hypot(m.x-q.x,m.y-q.y)-m.r<=",
+  "nuevo": "P.ghPlaceCtl=function(q){const s=[0,0];for(const u of this.live()){if(u.models.some(m=>Math.hypot(m.x-q.x,m.y-q.y)-m.r<=",
+  "estado": "muerto",
+  "oraculo": 36
+ },
+ {
+  "id": "l10_16",
+  "f": "turn",
+  "linea": 112,
+  "orig": "const fly=u.kw.includes('FLY')||this.fx(u,'flyMove',{}).has;",
+  "nuevo": "const fly=u.kw.includes('FLY')&&this.fx(u,'flyMove',{}).has;",
+  "estado": "muerto",
+  "oraculo": 36
+ },
+ {
+  "id": "l10_17",
+  "f": "dispatch",
+  "linea": 17,
+  "orig": "has(_,k){return typeof k==='string'&&!!find(k);}});}",
+  "nuevo": "has(_,k){return typeof k==='string'||!!find(k);}});}",
+  "estado": "muerto",
+  "oraculo": 36
+ },
+ {
+  "id": "l10_18",
+  "f": "gh",
+  "linea": 26,
+  "orig": "case 3:std();{const n=objs.length;if(n<=1&&ctx.terrainInEnemy&&ctx.terrainInEnemy(p)>=1)add('terreno',3);if(n===0&&ctx.t",
+  "nuevo": "case 3:std();{const n=objs.length;if(n<=1&&ctx.terrainInEnemy&&ctx.terrainInEnemy(p)>1)add('terreno',3);if(n===0&&ctx.te",
+  "estado": "muerto",
+  "oraculo": 36
+ },
+ {
+  "id": "l10_19",
+  "f": "geom",
+  "linea": 98,
+  "orig": "const K=objCorners(o),out=[];for(let i=0;i<4;i++){const a=K[i],b=K[(i+1)%4];for(let t=0;t<8;t++)out.push({x:a.x+(b.x-a.x",
+  "nuevo": "const K=objCorners(o),out=[];for(let i=0;i<=4;i++){const a=K[i],b=K[(i+1)%4];for(let t=0;t<8;t++)out.push({x:a.x+(b.x-a.",
+  "estado": "muerto",
+  "oraculo": 36
+ },
+ {
+  "id": "l10_20",
+  "f": "game",
+  "linea": 192,
+  "orig": "tgt.dmg+=p;let slain=0;if(p>0&&this.emit)this.emit('damaged',{unit:tgt,src,n:p});",
+  "nuevo": "tgt.dmg+=p;let slain=0;if(p>=0&&this.emit)this.emit('damaged',{unit:tgt,src,n:p});",
+  "estado": "muerto",
+  "oraculo": 36
+ },
+ {
+  "id": "l10_21",
+  "f": "game",
+  "linea": 119,
+  "orig": "const gf=mode==='ranged'&&this.guardFar(tgt);",
+  "nuevo": "const gf=mode==='ranged'||this.guardFar(tgt);",
+  "estado": "muerto",
+  "oraculo": 36
+ },
+ {
+  "id": "l10_22",
+  "f": "gh",
+  "linea": 21,
+  "orig": "const std=()=>{if(mine.length>=1)add('≥1',3);if(mine.length>=2)add('≥2',3);if(mine.length>theirs.length)add('más',4);};",
+  "nuevo": "const std=()=>{if(mine.length>=1)add('≥1',3);if(mine.length>=2)add('≥2',3);if(mine.length>=theirs.length)add('más',4);};",
+  "estado": "muerto",
+  "oraculo": 36
+ },
+ {
+  "id": "l10_23",
+  "f": "cards",
+  "linea": 45,
+  "orig": "for(let p=0;p<2;p++){",
+  "nuevo": "for(let p=0;p<=2;p++){",
+  "estado": "muerto",
+  "oraculo": 36
+ },
+ {
+  "id": "l10_24",
+  "f": "terrain",
+  "linea": 30,
+  "orig": "for(const T of [...others,...(g.extraTF||[]),...(g.icons||[])]){const dx=Math.max(R.x0-T.x1,0,T.x0-R.x1),dy=Math.max(R.y",
+  "nuevo": "for(const T of [...others,...(g.extraTF||[]),...(g.icons||[])]){const dx=Math.max(R.x0-T.x1,0,T.x0-R.x1),dy=Math.max(R.y",
+  "estado": "muerto",
+  "oraculo": 36
+ },
+ {
+  "id": "l10_25",
+  "f": "gh_twists",
+  "linea": 100,
+  "orig": "P.ghGateway=function(p){return this.terrain.some(T=>T.pop&&[[T.x0,T.y0],[T.x1,T.y0],[T.x0,T.y1],[T.x1,T.y1]].every(([x,y",
+  "nuevo": "P.ghGateway=function(p){return this.terrain.some(T=>T.pop||[[T.x0,T.y0],[T.x1,T.y0],[T.x0,T.y1],[T.x1,T.y1]].every(([x,y",
+  "estado": "muerto",
+  "oraculo": 36
+ },
+ {
+  "id": "l11_1",
+  "f": "gh",
+  "linea": 107,
+  "orig": "P.ghPlaces=function(){return (this.terrain||[]).filter(T=>T.pop).map(T=>({x:T.cx,y:T.cy}));};",
+  "nuevo": "P.ghPlaces=function(){return (this.terrain&&[]).filter(T=>T.pop).map(T=>({x:T.cx,y:T.cy}));};",
+  "estado": "muerto",
+  "oraculo": 36
+ },
+ {
+  "id": "l11_2",
+  "f": "turn",
+  "linea": 35,
+  "orig": "let exSet=null;if(rule==='noCombatExcept'){exSet=u._ptEx||[];rule='noCombat';} // Power Through: se puede atravesar y ac",
+  "nuevo": "let exSet=null;if(rule==='noCombatExcept'){exSet=u._ptEx&&[];rule='noCombat';} // Power Through: se puede atravesar y ac",
+  "estado": "muerto",
+  "oraculo": 36
+ },
+ {
+  "id": "l11_3",
+  "f": "gh",
+  "linea": 80,
+  "orig": "const pick=ag.choose?ag.choose(this,'Fight Through the Pain: ¿cuántos dados de rabia gastas?',opts,{unit:tgt}):String(ma",
+  "nuevo": "const pick=ag.choose?ag.choose(this,'Fight Through the Pain: ¿cuántos dados de rabia gastas?',opts,{unit:tgt}):String(ma",
+  "estado": "muerto",
+  "oraculo": 36
+ },
+ {
+  "id": "l11_4",
+  "f": "geom",
+  "linea": 40,
+  "orig": "if(isOval(a)||isOval(b)){const lv=[];const d=convexDist(a,b,lv);if(lv.length&&Math.hypot(lv[0],lv[1])>1e-12){const L=Mat",
+  "nuevo": "if(isOval(a)||isOval(b)){const lv=[];const d=convexDist(a,b,lv);if(lv.length||Math.hypot(lv[0],lv[1])>1e-12){const L=Mat",
+  "estado": "muerto",
+  "oraculo": 36
+ },
+ {
+  "id": "l11_5",
+  "f": "turn",
+  "linea": 34,
+  "orig": "const c=this.centroid(u);let dx=dest.x-c.x,dy=dest.y-c.y;const L=Math.hypot(dx,dy);if(L<1e-6||maxD<=0)return 0;const FA=",
+  "nuevo": "const c=this.centroid(u);let dx=dest.x-c.x,dy=dest.y-c.y;const L=Math.hypot(dx,dy);if(L<=1e-6||maxD<=0)return 0;const FA",
+  "estado": "muerto",
+  "oraculo": 36
+ },
+ {
+  "id": "l11_6",
+  "f": "geom",
+  "linea": 109,
+  "orig": "for(let i=0;i<4;i++)for(let j=0;j<4;j++)if(cross(A[i],A[(i+1)%4],B[j],B[(j+1)%4]))return 0;",
+  "nuevo": "for(let i=0;i<4;i++)for(let j=0;j<4;j++)if(cross(A[i],A[(i+0)%4],B[j],B[(j+1)%4]))return 0;",
+  "estado": "muerto",
+  "oraculo": 36
+ },
+ {
+  "id": "l11_7",
+  "f": "terrain",
+  "linea": 9,
+  "orig": "P.objNames=function(o){return Math.abs(o.x-15)<0.5&&Math.abs(o.y-11)<0.5?'Dracothion':(o.name||null);};",
+  "nuevo": "P.objNames=function(o){return Math.abs(o.x-15)<0.5||Math.abs(o.y-11)<0.5?'Dracothion':(o.name||null);};",
+  "estado": "muerto",
+  "oraculo": 36
+ },
+ {
+  "id": "l11_8",
+  "f": "geom",
+  "linea": 13,
+  "orig": "const _cl=(a,b)=>{const ex=b[0]-a[0],ey=b[1]-a[1],L=ex*ex+ey*ey;let t=L?-(a[0]*ex+a[1]*ey)/L:0;t=t<0?0:t>1?1:t;return [a",
+  "nuevo": "const _cl=(a,b)=>{const ex=b[0]-a[0],ey=b[1]-a[1],L=ex*ex+ey*ey;let t=L?-(a[0]*ex+a[1]*ey)/L:0;t=t<0?0:t>=1?1:t;return [",
+  "estado": "muerto",
+  "oraculo": 36
+ },
+ {
+  "id": "l11_9",
+  "f": "gh_twists",
+  "linea": 41,
+  "orig": "const px=g.primary.x+dx*t,py=g.primary.y+dy*t;if(Math.hypot(o.x-px,o.y-py)<=(o.r||0.7874)+1e-9&&t*L<bd){bd=t*L;best=o;}}",
+  "nuevo": "const px=g.primary.x+dx*t,py=g.primary.y+dy*t;if(Math.hypot(o.x-px,o.y-py)<=(o.r||0.7874)+1e-9||t*L<bd){bd=t*L;best=o;}}",
+  "estado": "muerto",
+  "oraculo": 36
+ },
+ {
+  "id": "l11_10",
+  "f": "turn",
+  "linea": 61,
+  "orig": "return bl.size>0&&!this.fx(u,'flyMove',{blockers:[...bl]}).has;};",
+  "nuevo": "return bl.size>=0&&!this.fx(u,'flyMove',{blockers:[...bl]}).has;};",
+  "estado": "muerto",
+  "oraculo": 36
+ },
+ {
+  "id": "l11_11",
+  "f": "game",
+  "linea": 193,
+  "orig": "this._casEv=(this._casEv||0)+1;while(tgt.dmg>=tgt.hp&&tgt.models.length>0){tgt.dmg-=tgt.hp;if(tgt.models.length===1&&thi",
+  "nuevo": "this._casEv=(this._casEv||0)+1;while(tgt.dmg>=tgt.hp||tgt.models.length>0){tgt.dmg-=tgt.hp;if(tgt.models.length===1&&thi",
+  "estado": "muerto",
+  "oraculo": 36
+ },
+ {
+  "id": "l11_12",
+  "f": "gh_twists",
+  "linea": 103,
+  "orig": "const el=this.live(p).filter(u=>tok.some(T=>wholly(u,T,6))&&!this.inCombat(u)||tok.some(T=>wholly(u,T,6)));if(!el.length",
+  "nuevo": "const el=this.live(p).filter(u=>tok.some(T=>wholly(u,T,6))||!this.inCombat(u)||tok.some(T=>wholly(u,T,6)));if(!el.length",
+  "estado": "muerto",
+  "oraculo": 36
+ },
+ {
+  "id": "l11_13",
+  "f": "abilities",
+  "linea": 21,
+  "orig": "if(op.foreach){const n=ctx.target?ctx.target.models.length:0;let hits=0;for(let i=0;i<n;i++)if(this.rng.d6()>=op.foreach",
+  "nuevo": "if(op.foreach){const n=ctx.target?ctx.target.models.length:0;let hits=0;for(let i=0;i<=n;i++)if(this.rng.d6()>=op.foreac",
+  "estado": "muerto",
+  "oraculo": 36
+ },
+ {
+  "id": "l11_14",
+  "f": "gh_twists",
+  "linea": 15,
+  "orig": "if(pl===1&&ud>=0){const p=ud;announce(this,p,'Determined Defenders (underdog J'+(p+1)+')',[['Efecto','+3 al control scor",
+  "nuevo": "if(pl===1||ud>=0){const p=ud;announce(this,p,'Determined Defenders (underdog J'+(p+1)+')',[['Efecto','+3 al control scor",
+  "estado": "muerto",
+  "oraculo": 36
+ },
+ {
+  "id": "l11_15",
+  "f": "gh",
+  "linea": 11,
+  "orig": "function cellOf(x,y){if(!(x===x)||!(y===y))return [0,0];const cx=Math.max(0,Math.min(3,Math.floor(x/CW))),cy=Math.max(0,",
+  "nuevo": "function cellOf(x,y){if(!(x===x)&&!(y===y))return [0,0];const cx=Math.max(0,Math.min(3,Math.floor(x/CW))),cy=Math.max(0,",
+  "estado": "muerto",
+  "oraculo": 36
+ },
+ {
+  "id": "l11_16",
+  "f": "gh",
+  "linea": 90,
+  "orig": "const tg=this.enemiesInCombat(u);const t=tg.length===1||!ag.fightTarget?tg[0]:(ag.fightTarget(this,u,tg)||tg[0]);",
+  "nuevo": "const tg=this.enemiesInCombat(u);const t=tg.length===1&&!ag.fightTarget?tg[0]:(ag.fightTarget(this,u,tg)||tg[0]);",
+  "estado": "muerto",
+  "oraculo": 36
+ },
+ {
+  "id": "l11_17",
+  "f": "game",
+  "linea": 190,
+  "orig": "if(ward){let k=0,ones=0;for(let i=0;i<pool;i++){const rw=this.rng.d6();if(_wr)_wr.push({k:'ward',v:rw});if(rw===1)ones++",
+  "nuevo": "if(ward){let k=0,ones=0;for(let i=0;i<=pool;i++){const rw=this.rng.d6();if(_wr)_wr.push({k:'ward',v:rw});if(rw===1)ones+",
+  "estado": "muerto",
+  "oraculo": 36
+ },
+ {
+  "id": "l11_18",
+  "f": "gh",
+  "linea": 43,
+  "orig": "function fightThroughPain(st,p,spend,rolls){const n=Math.min(spend,st.rage[p]);st.rage[p]-=n;st.fury[p]=Math.max(0,st.fu",
+  "nuevo": "function fightThroughPain(st,p,spend,rolls){const n=Math.min(spend,st.rage[p]);st.rage[p]-=n;st.fury[p]=Math.max(0,st.fu",
+  "estado": "muerto",
+  "oraculo": 36
+ },
+ {
+  "id": "l11_19",
+  "f": "turn",
+  "linea": 40,
+  "orig": "for(let d=Math.min(maxD,L);d>0.05;d-=0.25){",
+  "nuevo": "for(let d=Math.min(maxD,L);d>=0.05;d-=0.25){",
+  "estado": "muerto",
+  "oraculo": 36
+ },
+ {
+  "id": "l11_20",
+  "f": "geom",
+  "linea": 57,
+  "orig": "return clip(-dx,a.x-R.x0)&&clip(dx,R.x1-a.x)&&clip(-dy,a.y-R.y0)&&clip(dy,R.y1-a.y)&&t0<=t1;}",
+  "nuevo": "return clip(-dx,a.x-R.x0)&&clip(dx,R.x1-a.x)&&clip(-dy,a.y-R.y0)&&clip(dy,R.y1-a.y)&&t0<t1;}",
+  "estado": "muerto",
+  "oraculo": 36
+ },
+ {
+  "id": "l11_21",
+  "f": "gh",
+  "linea": 103,
+  "orig": "for(let i=0;i<six;i++)for(const e of this.enemiesInCombat(u))this.mortal(e,d3(this),u);",
+  "nuevo": "for(let i=0;i<=six;i++)for(const e of this.enemiesInCombat(u))this.mortal(e,d3(this),u);",
+  "estado": "muerto",
+  "oraculo": 36
+ },
+ {
+  "id": "l11_22",
+  "f": "turn",
+  "linea": 169,
+  "orig": "for(let guard=0;guard<200;guard++){",
+  "nuevo": "for(let guard=0;guard<=200;guard++){",
+  "estado": "muerto",
+  "oraculo": 36
+ },
+ {
+  "id": "l11_23",
+  "f": "terrain",
+  "linea": 113,
+  "orig": "if(!ok){let q=null;for(let k=0;k<400&&!q;k++){const c={x:2+this.rng.next()*(this.W-4),y:2+this.rng.next()*(this.H-4)};if",
+  "nuevo": "if(!ok){let q=null;for(let k=0;k<400&&!q;k++){const c={x:2+this.rng.next()*(this.W-4),y:2+this.rng.next()*(this.H-4)};if",
+  "estado": "muerto",
+  "oraculo": 36
+ },
+ {
+  "id": "l11_24",
+  "f": "game",
+  "linea": 18,
+  "orig": "constructor(cfg){this.rng=new RNG(cfg.seed||1);this._wrapDice();this.log=[];this.cfg=cfg;this.W=cfg.W||30;this.H=cfg.H||",
+  "nuevo": "constructor(cfg){this.rng=new RNG(cfg.seed&&1);this._wrapDice();this.log=[];this.cfg=cfg;this.W=cfg.W||30;this.H=cfg.H||",
+  "estado": "muerto",
+  "oraculo": 36
+ },
+ {
+  "id": "l11_25",
+  "f": "turn",
+  "linea": 193,
+  "orig": "let bestV=-1e9;for(const o of near){assign.set(u,o);const t=tally();let v=0;for(const [ob,sc] of t){const d=sc[pl]-sc[1-",
+  "nuevo": "let bestV=-0e9;for(const o of near){assign.set(u,o);const t=tally();let v=0;for(const [ob,sc] of t){const d=sc[pl]-sc[1-",
+  "estado": "muerto",
+  "oraculo": 36
+ },
+ {
+  "id": "l12_1",
+  "f": "cards",
+  "linea": 87,
+  "orig": "this.hand[p].splice(this.hand[p].indexOf(c),1);const oa=this.oath&&this.oath[p];if(oa&&oa.card===c&&oa.turn===this.round",
+  "nuevo": "this.hand[p].splice(this.hand[p].indexOf(c),1);const oa=this.oath||this.oath[p];if(oa&&oa.card===c&&oa.turn===this.round",
+  "estado": "muerto",
+  "oraculo": 36
+ },
+ {
+  "id": "l12_2",
+  "f": "gh",
+  "linea": 53,
+  "orig": "cfg.distOut=p=>{const L=[];for(let cy=0;cy<4;cy++)for(let cx=0;cx<4;cx++)if(tr[cy][cx]!==cls(p))L.push([cx*CW,cy*CH,(cx+",
+  "nuevo": "cfg.distOut=p=>{const L=[];for(let cy=0;cy<4;cy++)for(let cx=0;cx<4;cx++)if(tr[cy][cx]!==cls(p))L.push([cx*CW,cy*CH,(cx+",
+  "estado": "muerto",
+  "oraculo": 36
+ },
+ {
+  "id": "l12_3",
+  "f": "gh_tactics",
+  "linea": 47,
+  "orig": "C['5B']=()=>{const f=fug();return !f||mine.filter(u=>!g.inCombat(u)&&gapU(u,f)<=12+1e-9).length>=3;};",
+  "nuevo": "C['5B']=()=>{const f=fug();return !f||mine.filter(u=>!g.inCombat(u)&&gapU(u,f)<=12+1e-9).length>3;};",
+  "estado": "muerto",
+  "oraculo": 36
+ },
+ {
+  "id": "l12_4",
+  "f": "gh_tactics",
+  "linea": 51,
+  "orig": "C['7A']=()=>{const A=[...bt.ablaze[p]];return A.length>=3&&A.filter(x=>!inTerrOwn(x)).length>=2;};",
+  "nuevo": "C['7A']=()=>{const A=[...bt.ablaze[p]];return A.length>=3||A.filter(x=>!inTerrOwn(x)).length>=2;};",
+  "estado": "muerto",
+  "oraculo": 36
+ },
+ {
+  "id": "l12_5",
+  "f": "cards",
+  "linea": 69,
+  "orig": "'PITILESS MURDER':(g,p)=>{const by=new Map();for(const [u,s] of g.tt.atk)if(u.owner===p&&s.size===1){const t=[...s][0];b",
+  "nuevo": "'PITILESS MURDER':(g,p)=>{const by=new Map();for(const [u,s] of g.tt.atk)if(u.owner===p&&s.size===1){const t=[...s][0];b",
+  "estado": "muerto",
+  "oraculo": 36
+ },
+ {
+  "id": "l12_6",
+  "f": "game",
+  "linea": 47,
+  "orig": "if(neu&&setRk===0){const vals=[...new Set(neu.map(x=>JSON.stringify(x)))];if(vals.length>1){const key=u.id+':'+k+':'+thi",
+  "nuevo": "if(neu&&setRk===0){const vals=[...new Set(neu.map(x=>JSON.stringify(x)))];if(vals.length>1){const key=u.id+':'+k+':'+thi",
+  "estado": "muerto",
+  "oraculo": 36
+ },
+ {
+  "id": "l12_7",
+  "f": "game",
+  "linea": 137,
+  "orig": "const _hv=this.human(att.owner)||this.human(tgt.owner);if(_hv){this._rec=[];this.note('table',{att:att.name,tgt:tgt.name",
+  "nuevo": "const _hv=this.human(att.owner)||this.human(tgt.owner);if(_hv){this._rec=[];this.note('table',{att:att.name,tgt:tgt.name",
+  "estado": "muerto",
+  "oraculo": 36
+ },
+ {
+  "id": "l12_8",
+  "f": "turn",
+  "linea": 192,
+  "orig": "if(!pick||!near.includes(pick)){ // sin decisión del agente: el objetivo donde su ejército obtiene más objetivos ganados",
+  "nuevo": "if(!pick&&!near.includes(pick)){ // sin decisión del agente: el objetivo donde su ejército obtiene más objetivos ganados",
+  "estado": "muerto",
+  "oraculo": 36
+ },
+ {
+  "id": "l12_9",
+  "f": "terrain",
+  "linea": 112,
+  "orig": "for(let i=0;i<4000&&!ok;i++){const pt={x:1+this.rng.next()*(this.W-2),y:1+this.rng.next()*(this.H-2)};const cols=shapes(",
+  "nuevo": "for(let i=0;i<4000&&!ok;i++){const pt={x:1+this.rng.next()*(this.W-2),y:1+this.rng.next()*(this.H-2)};const cols=shapes(",
+  "estado": "muerto",
+  "oraculo": 36
+ },
+ {
+  "id": "l12_10",
+  "f": "gh_tactics",
+  "linea": 26,
+  "orig": "C['1B']=()=>{const h=bt.hideout&&bt.hideout[o];return !!(h&&g.terrain.includes(h)&&tctl(h));};",
+  "nuevo": "C['1B']=()=>{const h=bt.hideout||bt.hideout[o];return !!(h&&g.terrain.includes(h)&&tctl(h));};",
+  "estado": "muerto",
+  "oraculo": 36
+ },
+ {
+  "id": "l12_11",
+  "f": "geom",
+  "linea": 6,
+  "orig": "const isOval=m=>m.bx!==undefined&&m.bz!==undefined&&Math.abs(m.bx-m.bz)>1e-9;",
+  "nuevo": "const isOval=m=>m.bx!==undefined&&m.bz!==undefined&&Math.abs(m.bx-m.bz)>=1e-9;",
+  "estado": "muerto",
+  "oraculo": 36
+ },
+ {
+  "id": "l12_12",
+  "f": "gh_tactics",
+  "linea": 82,
+  "orig": "const terr=this.terrain.filter(t=>!t.faction);const tl=t=>(t.kind||'Terreno')+' ('+t.cx.toFixed(0)+','+t.cy.toFixed(0)+'",
+  "nuevo": "const terr=this.terrain.filter(t=>!t.faction);const tl=t=>(t.kind&&'Terreno')+' ('+t.cx.toFixed(0)+','+t.cy.toFixed(0)+'",
+  "estado": "muerto",
+  "oraculo": 36
+ },
+ {
+  "id": "l12_13",
+  "f": "gh",
+  "linea": 107,
+  "orig": "P.ghPlaces=function(){return (this.terrain||[]).filter(T=>T.pop).map(T=>({x:T.cx,y:T.cy}));};",
+  "nuevo": "P.ghPlaces=function(){return (this.terrain&&[]).filter(T=>T.pop).map(T=>({x:T.cx,y:T.cy}));};",
+  "estado": "muerto",
+  "oraculo": 36
+ },
+ {
+  "id": "l12_14",
+  "f": "game",
+  "linea": 10,
+  "orig": "const u={id:UID++,owner,name:def.n,def,mv:parseMove(def.mv),hp:def.hp,sv:parseInt(def.sv)||7,ctl:def.ctl,ward:def.ward?p",
+  "nuevo": "const u={id:UID++,owner,name:def.n,def,mv:parseMove(def.mv),hp:def.hp,sv:parseInt(def.sv)&&7,ctl:def.ctl,ward:def.ward?p",
+  "estado": "muerto",
+  "oraculo": 36
+ },
+ {
+  "id": "l12_15",
+  "f": "game",
+  "linea": 115,
+  "orig": "const plan=opts.plan||null;let ws=plan?plan.ws:this.profileWeapons(att,mode,tgt);",
+  "nuevo": "const plan=opts.plan&&null;let ws=plan?plan.ws:this.profileWeapons(att,mode,tgt);",
+  "estado": "muerto",
+  "oraculo": 36
+ },
+ {
+  "id": "l12_16",
+  "f": "game",
+  "linea": 75,
+  "orig": "for(let j=0;j<B.models.length;j++){const b=B.models[j];if(cloak&&G.gap(a,b)>12)continue;if(this._terrBlocks(A,a,b,ignore",
+  "nuevo": "for(let j=0;j<B.models.length;j++){const b=B.models[j];if(cloak&&G.gap(a,b)>=12)continue;if(this._terrBlocks(A,a,b,ignor",
+  "estado": "muerto",
+  "oraculo": 36
+ },
+ {
+  "id": "l12_17",
+  "f": "cards",
+  "linea": 45,
+  "orig": "for(let p=0;p<2;p++){",
+  "nuevo": "for(let p=0;p<=2;p++){",
+  "estado": "muerto",
+  "oraculo": 36
+ },
+ {
+  "id": "l12_18",
+  "f": "game",
+  "linea": 16,
+  "orig": "function parseMove(m){if(typeof m==='number')return m;const s=String(m);const e=s.match(/^D6\\+(\\d+)$/);return e?{rand:'D",
+  "nuevo": "function parseMove(m){if(typeof m==='number')return m;const s=String(m);const e=s.match(/^D6\\+(\\d+)$/);return e?{rand:'D",
+  "estado": "muerto",
+  "oraculo": 36
+ },
+ {
+  "id": "l12_19",
+  "f": "gh_twists",
+  "linea": 86,
+  "orig": "const wholly=(u,T,d)=>u.models.every(m=>Math.hypot(Math.max(T.x0-m.x,0,m.x-T.x1),Math.max(T.y0-m.y,0,m.y-T.y1))+m.r<=d+1",
+  "nuevo": "const wholly=(u,T,d)=>u.models.every(m=>Math.hypot(Math.max(T.x0-m.x,0,m.x-T.x1),Math.max(T.y0-m.y,0,m.y-T.y1))+m.r<=d+1",
+  "estado": "muerto",
+  "oraculo": 36
+ },
+ {
+  "id": "l12_20",
+  "f": "dispatch",
+  "linea": 20,
+  "orig": "P.abilityLog=function(){return this._ab=this._ab||{battle:{},turn:{},phase:{}};};",
+  "nuevo": "P.abilityLog=function(){return this._ab=this._ab&&{battle:{},turn:{},phase:{}};};",
+  "estado": "muerto",
+  "oraculo": 36
+ },
+ {
+  "id": "l12_21",
+  "f": "game",
+  "linea": 34,
+  "orig": "human(p){return !!(this.humanSeats&&this.humanSeats.includes(p));}",
+  "nuevo": "human(p){return !!(this.humanSeats||this.humanSeats.includes(p));}",
+  "estado": "muerto",
+  "oraculo": 36
+ },
+ {
+  "id": "l12_22",
+  "f": "geom",
+  "linea": 46,
+  "orig": "const unitGap=(A,B)=>{let m=1e9;for(const a of A.models)for(const b of B.models){if(!a.poly&&!b.poly&&dist(a,b)-a.r-b.r>",
+  "nuevo": "const unitGap=(A,B)=>{let m=1e9;for(const a of A.models)for(const b of B.models){if(!a.poly&&!b.poly&&dist(a,b)-a.r-b.r>",
+  "estado": "muerto",
+  "oraculo": 36
+ },
+ {
+  "id": "l12_23",
+  "f": "gh_twists",
+  "linea": 25,
+  "orig": "if(opts.length&&yesno(this,p,'All the Rage: ¿cambiar el par codiciado esta ronda?')){const c=ask(this,p,'All the Rage: e",
+  "nuevo": "if(opts.length||yesno(this,p,'All the Rage: ¿cambiar el par codiciado esta ronda?')){const c=ask(this,p,'All the Rage: e",
+  "estado": "muerto",
+  "oraculo": 36
+ },
+ {
+  "id": "l12_24",
+  "f": "gh_tactics",
+  "linea": 36,
+  "orig": "for(let i=0;i<things.length;i++)for(let j=i+1;j<things.length;j++){if(matchDistinct([things[i],things[j]],cand))return t",
+  "nuevo": "for(let i=0;i<=things.length;i++)for(let j=i+1;j<things.length;j++){if(matchDistinct([things[i],things[j]],cand))return ",
+  "estado": "muerto",
+  "oraculo": 36
+ },
+ {
+  "id": "l12_25",
+  "f": "gh_tactics",
+  "linea": 38,
+  "orig": "C['3C']=()=>mine.filter(u=>withinT(g,u,o)).length>foes.filter(u=>withinT(g,u,o)).length&&mine.some(u=>u.kw.includes('HER",
+  "nuevo": "C['3C']=()=>mine.filter(u=>withinT(g,u,o)).length>foes.filter(u=>withinT(g,u,o)).length||mine.some(u=>u.kw.includes('HER",
+  "estado": "muerto",
+  "oraculo": 36
  }
 ]

@@ -5,10 +5,12 @@
 // Los supervivientes se clasifican con la prueba de comportamiento: si sim_test (partidas IA vs IA) no cambia en 6 semillas, se anota «sin efecto observable en partidas»; si cambia, es HUECO REAL y debe escribirse un ancla/propiedad nueva.
 //   node audit/gh_oracle76.js --lote N [--k 6] [--archivos game,turn,...]   (reproducible: misma semilla = mismos mutantes)
 //   node audit/gh_oracle76.js --selftest   (comprueba que el generador produce mutantes válidos y que un cambio obvio sí es detectado)
+// HALLAZGO: el oráculo 36 (integridad de la PWA) mata CUALQUIER mutante del motor porque ui/engine.js deja de coincidir; no mide reglas. Para la puntuación de mutación se usa --sin 36,28 (28 también compara instantáneas). Resultados con todos los oráculos (lotes 1-12, 76+... mutantes) no son válidos como medida de detección de reglas.
+// EQUIVALENTES CLASIFICADOS (sin efecto en 6 partidas y razonados): game.js:63 y game.js:212 (`B.fx&&B.fx.some` → `||`; `this.agents&&this.agents[..]` → `||`): B.fx y this.agents siempre existen, el operando derecho se evalúa igual.
 // LIMITES: solo operadores simples y una línea por mutante; no cubre ui/ ni los datos; un mutante equivalente no se puede probar automáticamente (se clasifica por 6 semillas de partidas, no por demostración).
 const fs=require('fs'),path=require('path'),cp=require('child_process');
 const ROOT=path.join(__dirname,'..');const ARG=process.argv;const arg=(k,d)=>{const i=ARG.indexOf(k);return i<0?d:ARG[i+1];};
-const LOTE=+arg('--lote',1),K=+arg('--k',6);const FILES=(arg('--archivos','game,geom,turn,combat,abilities,cards,gh,gh_tactics,gh_twists,gh_terrain,terrain,dispatch,split')).split(',');
+const SIN=(arg('--sin','')||'').split(',').filter(Boolean).map(Number);const LOTE=+arg('--lote',1),K=+arg('--k',6);const FILES=(arg('--archivos','game,geom,turn,combat,abilities,cards,gh,gh_tactics,gh_twists,gh_terrain,terrain,dispatch,split')).split(',');
 let x=(LOTE*2654435761+12345)>>>0;const rnd=()=>{x^=x<<13;x>>>=0;x^=x>>>17;x^=x<<5;x>>>=0;return x/4294967296;};
 const OPS=[[/(?<![=!<>])>=(?!=)/,'>'],[/(?<![=!<>-])<=(?!=)/,'<'],[/(?<![=!<>-])>(?![=>])/,'>='],[/(?<![=!<>-])<(?![=<])/,'<='],[/&&/,'||'],[/\|\|/,'&&'],[/\+1(?![0-9.])/,'+0'],[/-1(?![0-9.])/,'-0']];
 function sitios(){const out=[];for(const f of FILES){const p=path.join(ROOT,'engine',f+'.js');if(!fs.existsSync(p))continue;const L=fs.readFileSync(p,'utf8').split('\n');L.forEach((l,i)=>{const t=l.trim();if(t.startsWith('//')||t.startsWith('*')||!/[a-z]/.test(t)||/^\s*(const|let)\s+\w+\s*=\s*require/.test(l))return;const code=l.replace(/\/\/.*$/,'').replace(/(['"`])(?:\\.|(?!\1).)*\1/g,'""');OPS.forEach(([re,to],k)=>{if(re.test(code))out.push({f,i,k});});});}return out;}
@@ -18,8 +20,8 @@ function mutar(s){const L=fs.readFileSync(path.join(ROOT,'engine',s.f+'.js'),'ut
 function sandbox(id,mut){const d='/tmp/mut76/'+id;cp.execSync(`rm -rf ${d} && mkdir -p ${d} && cd ${ROOT} && for f in *; do [ "$f" = ui ] && continue; cp -r "$f" ${d}/; done; ln -s ${ROOT}/ui ${d}/ui`,{shell:'/bin/bash'});
  if(mut)fs.writeFileSync(path.join(d,'engine',mut.f+'.js'),mut.txt);return d;}
 function valido(d,f){return cp.spawnSync('node',['--check',path.join(d,'engine',f+'.js')]).status===0;}
-const RAPIDOS=()=>{const n=fs.readdirSync(path.join(ROOT,'audit')).filter(f=>/^gh_oracle\d+\.js$/.test(f)).map(f=>+f.match(/\d+/)[0]).filter(n=>![30,35,40,74,75,76].includes(n));return n.sort((a,b)=>a-b);};
-function historial(){try{const H=JSON.parse(fs.readFileSync(path.join(ROOT,'audit','indice','mutacion76.json'),'utf8'));const c={};for(const r of H)if(r.oraculo)c[r.oraculo]=(c[r.oraculo]||0)+1;return c;}catch(e){return {};}}
+const RAPIDOS=()=>{const n=fs.readdirSync(path.join(ROOT,'audit')).filter(f=>/^gh_oracle\d+\.js$/.test(f)).map(f=>+f.match(/\d+/)[0]).filter(n=>![30,35,40,74,75,76,...SIN].includes(n));return n.sort((a,b)=>a-b);};
+function historial(){try{const H=JSON.parse(fs.readFileSync(path.join(ROOT,'audit','indice',SIN.length?'mutacion76_sin.json':'mutacion76.json'),'utf8'));const c={};for(const r of H)if(r.oraculo)c[r.oraculo]=(c[r.oraculo]||0)+1;return c;}catch(e){return {};}}
 // los oráculos que más han matado van primero; 2 en paralelo (2 núcleos); se para al primer fallo
 function matar(d){const h=historial();const ord=RAPIDOS().sort((a,b)=>(h[b]||0)-(h[a]||0)||a-b);
  return new Promise(res=>{let i=0,vivos=0,fin=false;const lanza=()=>{while(!fin&&vivos<2&&i<ord.length){const n=ord[i++];vivos++;const c=cp.spawn('node',[path.join(d,'audit','gh_oracle'+n+'.js')],{cwd:d,stdio:'ignore'});const t=setTimeout(()=>c.kill(),300000);c.on('exit',rc=>{clearTimeout(t);vivos--;if(fin)return;if(rc!==0&&rc!==null){fin=true;res({oraculo:n,rc});}else if(i>=ord.length&&vivos===0){fin=true;res(null);}else lanza();});}};lanza();});}
@@ -35,7 +37,7 @@ if(ARG.includes('--selftest')){const S=sitios();let ok=true;if(S.length<500){con
 const S=sitios();const elegidos=[];const usados=new Set();while(elegidos.length<K&&usados.size<S.length){const j=Math.floor(rnd()*S.length);if(usados.has(j))continue;usados.add(j);elegidos.push(S[j]);}
 const res=[];let i=0;for(const s of elegidos){const m=mutar(s);if(!m)continue;const id='l'+LOTE+'_'+(++i);const d=sandbox(id,m);if(!valido(d,s.f)){res.push({id,f:s.f,linea:s.i+1,orig:m.orig,nuevo:m.nuevo,estado:'inválido'});continue;}
  const k=await matar(d);const r={id,f:s.f,linea:s.i+1,orig:m.orig,nuevo:m.nuevo,estado:k?'muerto':'SUPERVIVIENTE',oraculo:k?k.oraculo:null};if(!k)r.partidas_distintas_de_6=comportamiento(d);res.push(r);console.log(JSON.stringify(r));cp.execSync('rm -rf '+d);}
-const out=path.join(ROOT,'audit','indice','mutacion76.json');let H=[];try{H=JSON.parse(fs.readFileSync(out,'utf8'));}catch(e){}H=H.filter(r=>!String(r.id).startsWith('l'+LOTE+'_')).concat(res);fs.writeFileSync(out,JSON.stringify(H,null,1));
+const out=path.join(ROOT,'audit','indice',SIN.length?'mutacion76_sin.json':'mutacion76.json');let H=[];try{H=JSON.parse(fs.readFileSync(out,'utf8'));}catch(e){}H=H.filter(r=>!String(r.id).startsWith('l'+LOTE+'_')).concat(res);fs.writeFileSync(out,JSON.stringify(H,null,1));
 const sup=res.filter(r=>r.estado==='SUPERVIVIENTE');console.log(`Lote ${LOTE}: ${res.length} mutantes, ${res.filter(r=>r.estado==='muerto').length} muertos, ${sup.length} supervivientes (${sup.filter(r=>r.partidas_distintas_de_6>0).length} con efecto en partidas = HUECOS REALES)`);process.exit(0);
 
 })();

@@ -699,3 +699,7 @@ Revisadas frase a frase `ghEruptionEnd/ghEruption`, `ghActivate`, `ghFightThroug
 ## Oráculo 76 (nuevo, mutación del motor): lote 1
 - Método: copia del motor con un cambio mínimo (comparación, &&/||, ±1) en línea elegida por semilla; muerto = algún oráculo falla; superviviente = hueco real si cambia el resultado de partidas, o equivalente. Autoprueba exige que el entorno sin mutar pase (los primeros lotes daban muertos falsos por falta de archivos: corregido). 
 - Lote 1 (8 mutantes en game/turn/gh_tactics): 8 muertos (oráculos 28 y 36), 0 supervivientes. Orden de ejecución por historial de kills, 2 en paralelo.
+
+## Oráculo 76: corrección de método y estado
+- Hallazgo: el oráculo 36 (integridad PWA) mata cualquier mutante (ui/engine.js deja de coincidir), así que la puntuación 100% de los lotes 1-12 es engañosa. Nueva opción --sin 36,28 (resultados en audit/indice/mutacion76_sin.json).
+- Lote sin 36/28: 2 supervivientes (game.js:63 y :212) clasificados EQUIVALENTES (operando siempre definido). Continúan los lotes con --sin 36,28 (cada superviviente cuesta ~15 min de oráculos).
