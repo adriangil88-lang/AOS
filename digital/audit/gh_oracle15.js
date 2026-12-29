@@ -6,7 +6,7 @@
 // Uso: node audit/gh_oracle15.js [semilla=1]   ·  ONLY=n (solo el ejército n, 0..42)
 const path=require('path'),fs=require('fs');const ROOT=path.join(__dirname,'..');process.chdir(path.join(ROOT,'engine'));
 const {run,files}=require('../engine/sim_test.js');const {Game}=require('../engine/game.js');
-const DATA=fs.readdirSync(path.join(ROOT,'data')).filter(f=>f.endsWith('.json')).sort().map(f=>({f,d:JSON.parse(fs.readFileSync(path.join(ROOT,'data',f),'utf8'))}));
+const SINOCR=[];const DATA=fs.readdirSync(path.join(ROOT,'data')).filter(f=>f.endsWith('.json')).sort().map(f=>({f,d:JSON.parse(fs.readFileSync(path.join(ROOT,'data',f),'utf8'))}));
 const BASES=JSON.parse(fs.readFileSync(path.join(ROOT,'engine','bases.json'),'utf8'));
 const V=[],NOTE=[];const viol=(id,m)=>V.push(id+': '+m);const note=m=>NOTE.push(m);
 const SEED=+process.argv[2]||1;
@@ -63,7 +63,7 @@ const nm=t=>String(t).toLowerCase().replace(/[^a-z]/g,'');
 const tokEq=(o,e)=>{o=canon(o);e=canon(e);if(o===e)return true;if(e.endsWith('+')&&o.length===e.length&&o[0]===e[0]&&/[+t4hf]/.test(o[1]||''))return true; if(e==='-'&&(o===''||o==='-'||o==='_'))return true;return false;};
 for(const {f,d} of DATA){
  if(only!==null&&DATA.findIndex(x=>x.f===f)!==only)continue;
- const fp=path.join(OCRDIR,'p'+String(d.page).padStart(2,'0')+'.txt');if(!fs.existsSync(fp)){viol('OCR','falta '+fp);continue;}
+ const fp=path.join(OCRDIR,'p'+String(d.page).padStart(2,'0')+'.txt');if(!fs.existsSync(fp)){if(d.page>45){SINOCR.push(f+' (p'+d.page+')');continue;}viol('OCR','falta '+fp);continue;} // el PDF LuckyGoat tiene 45 páginas: lo que el dato sitúa más allá no tiene fuente OCR (límite declarado)
  const lines=fs.readFileSync(fp,'utf8').split('\n');const idx=lines.map(l=>nm(l));
  for(const u of d.units){
   // unidad presente en el PDF (nombre)
@@ -199,3 +199,5 @@ console.log('Límites:');[
  'Las tarjetas de Steam (v7.1.0) son una fuente reciente y prevalecen sobre el PDF de marzo; no se ha comparado con el reglamento Core ni con una segunda fuente independiente de las tarjetas.',
  'Armas con «conflicto» OCR (Scianlar, Flaming Maws, Skypike, Rhinox, Motley Assortment, Nadirite Spear, Mighty Kick, Massive Impaling Talons, Whisperbow, Leadbelcher Gun, Barrow Lance, Skeletal Steed): revisadas a ojo sobre la imagen de la tarjeta, el dato es correcto.'].forEach((l,i)=>console.log(' '+(i+1)+'. '+l));
 if(V.length){const by={};for(const v of V){const k=v.split(':')[0];(by[k]=by[k]||[]).push(v);}console.log('VIOLACIONES: '+V.length);for(const k in by){console.log(' '+k+' ×'+by[k].length);by[k].slice(0,6).forEach(x=>console.log('   '+x.slice(0,260)));}}else console.log('Sin violaciones.');
+if(SINOCR.length)console.log('LÍMITE (incluido en el oráculo): '+SINOCR.length+' fichas de datos sin fuente OCR por estar más allá de la página 45 del PDF: '+SINOCR.join(', '));
+process.exitCode=V.length?1:0; // el ejecutor de mutación (oráculo 76) y la regresión dependen del código de salida

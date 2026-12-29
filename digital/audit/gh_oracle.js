@@ -80,3 +80,4 @@ console.log(`GH oráculo: ${games} partidas`);
 const ids=Object.keys(V);if(!ids.length)console.log('Sin violaciones');
 for(const id of ids)console.log(`  ${id}: ${V[id].length} · ej: ${V[id][0]}`);
 console.log('\nLÍMITES / NO VERIFICADO (incluidos en el oráculo):');LIMITS.forEach((l,i)=>console.log(` ${i+1}. ${l}`));
+process.exitCode=Object.keys(V).length?1:0; // el ejecutor de mutación (oráculo 76) y la regresión dependen del código de salida

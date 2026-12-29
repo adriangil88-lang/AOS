@@ -171,3 +171,4 @@ if(!V.length)console.log('Sin violaciones');else V.forEach(v=>console.log('  '+v
 console.log(`\nMUTACIÓN AUTOMÁTICA: ${killed}/${total} mutantes detectados (${(100*killed/total).toFixed(1)}%)`);
 console.log('Supervivientes (equivalentes o fronteras que el azar no alcanza):');survivors.slice(0,60).forEach(m=>console.log(`  L${m.li+1} ${m.desc} :: ${lines[m.li].trim().slice(0,110)}`));
 console.log('\nLÍMITES / NO VERIFICADO (incluidos en el oráculo):');LIMITS.forEach((l,i)=>console.log(` ${i+1}. ${l}`));
+process.exitCode=V.length?1:0; // el ejecutor de mutación (oráculo 76) y la regresión dependen del código de salida

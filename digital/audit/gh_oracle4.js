@@ -110,3 +110,4 @@ console.log('Violaciones reales por bloque:',JSON.stringify(real));
 console.log('\nPRUEBA DE MUTACIÓN (cada mutante debe ser detectado):');let miss=0;for(const r of mres){console.log(`  ${r.detectado?'OK  detectado':'FALLO NO detectado'} · ${r.name} (${r.violaciones})`);if(!r.detectado)miss++;}
 console.log(miss?`  ${miss} mutante(s) sin detectar → el oráculo no cubre esa regla`:'  Todos los mutantes detectados');
 console.log('\nLÍMITES / NO VERIFICADO (incluidos en el oráculo):');LIMITS.forEach((l,i)=>console.log(` ${i+1}. ${l}`));
+process.exitCode=Object.keys(V).length?1:0; // el ejecutor de mutación (oráculo 76) y la regresión dependen del código de salida

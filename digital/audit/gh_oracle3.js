@@ -77,6 +77,7 @@ for(let plan=1;plan<=12;plan++){const g=mkGame(plan);const M=MAPS[plan],att=g.cf
 {for(const plan of [1,4,9,11]){const g=mkGame(plan);const M=MAPS[plan],att=g.cfg.attacker;
  for(const u of g.units)if(u.shape){u.shape=undefined;for(const m of u.models){delete m.bx;delete m.bz;m.r=Math.max(m.r||0.6,0.6);}}
  const U=p=>g.units.filter(u=>u.owner===p&&!u.reserve&&!u.destroyed);
+ const TA=(p,o)=>{if(T0(p,o.x,o.y))return true;for(const f of [0.5,1])for(let k=0;k<72;k++){const an=2*Math.PI*k/72;if(T0(p,o.x+Math.cos(an)*(o.r||2)*f,o.y+Math.sin(an)*(o.r||2)*f))return true;}return false;}; // Core 32.0: un marcador está «within» el territorio si alguna parte lo toca
  const T0=(p,x,y)=>M.territory[Math.max(0,Math.min(3,Math.floor(y/11)))][Math.max(0,Math.min(3,Math.floor(x/15)))]===(p===att?'A':'D');
  const dT=(p,x,y)=>{let b=1e9;for(let cx=0;cx<4;cx++)for(let cy=0;cy<4;cy++){if(M.territory[cy][cx]!==(p===att?'A':'D'))continue;b=Math.min(b,Math.hypot(Math.max(cx*15-x,0,x-(cx+1)*15),Math.max(cy*11-y,0,y-(cy+1)*11)));}return b;};
  const gapM=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y)-a.r-b.r;const ug=(a,b)=>{let m=1e9;for(const x of a.models)for(const y of b.models)m=Math.min(m,gapM(x,y));return m;};
@@ -84,12 +85,12 @@ for(let plan=1;plan<=12;plan++){const g=mkGame(plan);const M=MAPS[plan],att=g.cf
  const E={ // evaluadores independientes (texto de cartas), jugador p
   '1A':(p)=>[...g.gh.dmgPh.values()].some(s=>s.size>=3),
   '2A':(p)=>{const L=U(p).filter(u=>u.models.every(m=>!T0(p,m.x,m.y)&&dT(p,m.x,m.y)>=m.r-1e-9&&dT(p,m.x,m.y)+m.r<=6+1e-9));for(let i=0;i<L.length;i++)for(let j=i+1;j<L.length;j++)if(ug(L[i],L[j])<=3+1e-9)return true;return false;},
-  '2B':(p)=>{const k=g.round*10+g.turn;return g.objectives.some(o=>{if(!(o.ctrl===p&&T0(1-p,o.x,o.y)))return false;const c=U(p).filter(u=>u.models.some(m=>inRange(o,m)));const A=c.filter(u=>u.movedTurn!==k),B=c.filter(u=>u.chargedTurn===k);return A.some(a=>B.some(b=>b!==a));});},
+  '2B':(p)=>{const k=g.round*10+g.turn;return g.objectives.some(o=>{if(!(o.ctrl===p&&TA(1-p,o)))return false;const c=U(p).filter(u=>u.models.some(m=>inRange(o,m)));const A=c.filter(u=>u.movedTurn!==k),B=c.filter(u=>u.chargedTurn===k);return A.some(a=>B.some(b=>b!==a));});},
   '2C':(p)=>U(p).filter(u=>u.models.some(m=>Math.hypot(m.x-30,m.y-22)-m.r<=3)&&!U(1-p).some(e=>ug(u,e)<=3)).length>=3,
   '3B':(p)=>{const cs=[[0,0],[60,0],[0,44],[60,44]];const L=U(p).filter(u=>u.models.every(m=>!T0(p,m.x,m.y)&&dT(p,m.x,m.y)>=m.r-1e-9));for(let a=0;a<4;a++)for(let b=a+1;b<4;b++)for(const x of L)for(const y of L)if(x!==y&&x.models.some(m=>Math.hypot(m.x-cs[a][0],m.y-cs[a][1])-m.r<=9)&&y.models.some(m=>Math.hypot(m.x-cs[b][0],m.y-cs[b][1])-m.r<=9))return true;return false;},
   '4A':(p)=>g.objectives.some(o=>o.ctrl===p&&U(1-p).some(u=>u.models.some(m=>inRange(o,m)))),
   '4B':(p)=>g.gh.killed[p]>g.gh.killed[1-p],
-  '4C':(p)=>{const L=g.objectives.filter(o=>T0(1-p,o.x,o.y));return L.length>0&&L.every(o=>o.ctrl===p);},
+  '4C':(p)=>{const L=g.objectives.filter(o=>TA(1-p,o));return L.length>0&&L.every(o=>o.ctrl===p);},
   '5A':(p)=>{const qs=[[0,0],[1,0],[0,1],[1,1]];const c=U(p).filter(u=>u.models.every(m=>Math.hypot(m.x-30,m.y-22)-m.r>9));const inQ=(u,Q)=>u.models.every(m=>m.x-m.r>=Q[0]*30&&m.x+m.r<=(Q[0]+1)*30&&m.y-m.r>=Q[1]*22&&m.y+m.r<=(Q[1]+1)*22);const used=new Set(),pick=[];const rec=i=>{if(i===4)return pick.filter(u=>u.placedTurn===g.round*10+g.turn).length<=1;for(const u of c.filter(u=>inQ(u,qs[i]))){if(used.has(u))continue;used.add(u);pick.push(u);if(rec(i+1))return true;pick.pop();used.delete(u);}return false;};return rec(0);},
   '5B':(p)=>{const f=g.gh.fugitive[1-p];const fl=f&&!f.destroyed&&!f.reserve&&f.models.length?f:null;return !fl||U(p).filter(u=>!U(1-p).some(e=>ug(u,e)<=3)&&ug(u,fl)<=12).length>=3;},
   '6A':(p)=>g.gh.dareOK===true,
@@ -123,3 +124,4 @@ for(let plan=1;plan<=12;plan++){const g=mkGame(plan);const M=MAPS[plan],att=g.cf
 console.log('GH oráculo 3 (experimentos)');console.log('Comprobaciones ejecutadas:',JSON.stringify(CHK));
 const ids=Object.keys(V);if(!ids.length)console.log('Sin violaciones');for(const id of ids)console.log(`  ${id}: ${V[id].length} · ej: ${V[id].slice(0,2).join(' | ')}`);
 console.log('\nLÍMITES / NO VERIFICADO (incluidos en el oráculo):');LIMITS.forEach((l,i)=>console.log(` ${i+1}. ${l}`));
+process.exitCode=Object.keys(V).length?1:0; // el ejecutor de mutación (oráculo 76) y la regresión dependen del código de salida

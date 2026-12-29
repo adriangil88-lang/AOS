@@ -141,3 +141,4 @@ const ctrOf=(g,o)=>g.live().filter(u=>u.models.some(m=>Math.hypot(m.x-o.x,m.y-o.
 console.log('GH oráculo 6 (twists y Place of Power por experimento)');console.log('Comprobaciones:',JSON.stringify(CHK));
 if(!V.length)console.log('Sin violaciones');else{const by={};V.forEach(v=>{const k=v.split(':')[0];(by[k]=by[k]||[]).push(v);});for(const k in by)console.log(`  ${k}: ${by[k].length} · ej: ${by[k].slice(0,2).join(' | ')}`);}
 console.log('\nLÍMITES / NO VERIFICADO (incluidos en el oráculo):');LIMITS.forEach((l,i)=>console.log(` ${i+1}. ${l}`));
+process.exitCode=V.length?1:0; // el ejecutor de mutación (oráculo 76) y la regresión dependen del código de salida
