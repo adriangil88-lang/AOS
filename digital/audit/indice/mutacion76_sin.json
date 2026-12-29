@@ -99,63 +99,22 @@
   "partidas_distintas_de_6": 0
  },
  {
-  "id": "l2_1",
-  "f": "gh_terrain",
-  "linea": 28,
-  "orig": "return s[0]>s[1]?0:s[1]>s[0]?1:-1;};",
-  "nuevo": "return s[0]>=s[1]?0:s[1]>s[0]?1:-1;};",
+  "id": "l2_7",
+  "f": "gh_tactics",
+  "linea": 75,
+  "orig": "for(const c of g.tac[p]){const n=g.tdone[p][c];if(n>=3)continue;const id=c+ORDER[n];let ok=false;try{ok=!!C[id]();}catch",
+  "nuevo": "for(const c of g.tac[p]){const n=g.tdone[p][c];if(n>=3)continue;const id=c+ORDER[n];let ok=false;try{ok=!!C[id]();}catch",
   "estado": "SUPERVIVIENTE",
   "oraculo": null,
   "partidas_distintas_de_6": 0
  },
  {
-  "id": "l2_2",
-  "f": "terrain",
-  "linea": 84,
-  "orig": "if(this.terrain.some(T=>ms.some(m=>m.x>=T.x0-G.ext(m)[0]&&m.x<=T.x1+G.ext(m)[0]&&m.y>=T.y0-G.ext(m)[1]&&m.y<=T.y1+G.ext(",
-  "nuevo": "if(this.terrain.some(T=>ms.some(m=>m.x>=T.x0-G.ext(m)[0]&&m.x<T.x1+G.ext(m)[0]&&m.y>=T.y0-G.ext(m)[1]&&m.y<=T.y1+G.ext(m",
-  "estado": "SUPERVIVIENTE",
-  "oraculo": null,
-  "partidas_distintas_de_6": 0
- },
- {
-  "id": "l2_3",
+  "id": "l2_8",
   "f": "turn",
-  "linea": 141,
-  "orig": "if(this.guardFar(e)&&!u.models.some(m=>e.models.some(t=>G.gap(m,t)<=12+1e-9)))return false; // Core 25.0",
-  "nuevo": "if(this.guardFar(e)&&!u.models.some(m=>e.models.some(t=>G.gap(m,t)<=12+0e-9)))return false; // Core 25.0",
-  "estado": "SUPERVIVIENTE",
-  "oraculo": null,
-  "partidas_distintas_de_6": 0
- },
- {
-  "id": "l2_4",
-  "f": "abilities",
-  "linea": 55,
-  "orig": "for(const gap of [0.05,0.2,0.35,0.5]){const ra=A.r+u.r+gap*0.999,rb=B.r+u.r+gap*0.999;const aa=(ra*ra-rb*rb+dd*dd)/(2*dd",
-  "nuevo": "for(const gap of [0.05,0.2,0.35,0.5]){const ra=A.r+u.r+gap*0.999,rb=B.r+u.r+gap*0.999;const aa=(ra*ra-rb*rb+dd*dd)/(2*dd",
-  "estado": "SUPERVIVIENTE",
-  "oraculo": null,
-  "partidas_distintas_de_6": 0
- },
- {
-  "id": "l2_5",
-  "f": "split",
-  "linea": 44,
-  "orig": "const cand=(elig||[]).filter(e=>e!==t&&!e.destroyed&&!e.reserve&&att.weapons.some(w=>w.k===mode&&att.models.some(m=>this",
-  "nuevo": "const cand=(elig||[]).filter(e=>e!==t||!e.destroyed&&!e.reserve&&att.weapons.some(w=>w.k===mode&&att.models.some(m=>this",
-  "estado": "SUPERVIVIENTE",
-  "oraculo": null,
-  "partidas_distintas_de_6": 0
- },
- {
-  "id": "l2_6",
-  "f": "game",
-  "linea": 189,
-  "orig": "const _wv=ward&&(this.human(tgt.owner)||(src&&this.human(src.owner)));if(_wv)this.note('table2',{title:`Protección de ${",
-  "nuevo": "const _wv=ward||(this.human(tgt.owner)||(src&&this.human(src.owner)));if(_wv)this.note('table2',{title:`Protección de ${",
-  "estado": "SUPERVIVIENTE",
-  "oraculo": null,
-  "partidas_distintas_de_6": 0
+  "linea": 165,
+  "orig": "const eff=(u)=>{const a=sf(u),b=sl(u);return a&&b?0:a?1:b?-1:0;};",
+  "nuevo": "const eff=(u)=>{const a=sf(u),b=sl(u);return a&&b?0:a?1:b?-0:0;};",
+  "estado": "muerto",
+  "oraculo": 67
  }
 ]
