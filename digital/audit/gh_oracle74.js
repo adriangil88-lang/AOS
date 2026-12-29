@@ -328,7 +328,9 @@ const ANCLAS=[ // [id, frases del reglamento (subcadenas únicas, normalizadas),
     if(ctl()!==-1)viol('TC','nadie cerca del terreno: control='+ctl()+' (esperado -1, sin control)');
     put(A,cx,cy);if(ctl()!==A.owner)viol('TC','solo A disputa: control='+ctl()+' (esperado '+A.owner+')');
     put(A,-80,-80);put(B,cx,cy);if(ctl()!==B.owner)viol('TC','solo B disputa: control='+ctl()+' (esperado '+B.owner+')');
-    if(A.owner!==B.owner){put(A,cx,cy);put(B,cx,cy);const c=ctl();if(c===-1||c===A.owner||c===B.owner){/* empate solo si ctl iguales */}}}
+    if(A.owner!==B.owner){put(A,cx,cy);put(B,cx,cy);const sA=Math.max(1,g.ctlOf(A)),sB=Math.max(1,g.ctlOf(B)),c=ctl(),esp=sA>sB?A.owner:sB>sA?B.owner:-1;
+     if(c!==esp)viol('TC','ambos disputan (control '+sA+' vs '+sB+'): control='+c+' (esperado '+esp+'; con empate nadie controla)');
+     const oc=g.ctlOf;try{g.ctlOf=u=>3;g._tpick=null;const c2=g.ghTerrainCtl(T);if(c2!==-1)viol('TC','empate forzado 3 vs 3: control='+c2+' (esperado -1, nadie)');}finally{g.ctlOf=oc;}}}
    finally{g.terrain=tOld;for(const q of olds)q.u.models.forEach((mm,i)=>{mm.x=q.pos[i][0];mm.y=q.pos[i][1];});g._tpick=null;}}],
  ['GF',['they cannot be picked as the target of shooting attacks made by models more than 12'],(g,A,B)=>{ // Guarded: solo los modelos a 12" o menos pueden atacar a infantería guardada; sin guarda el alcance del arma manda (p. ej. 18")
    const a=A.models[0],b=B.models[0];const oR=g.wRange,oG=g.guardFar,oP=g.profileWeapons;const x0=[a.x,a.y,b.x,b.y];

@@ -97,5 +97,15 @@
   "estado": "SUPERVIVIENTE",
   "oraculo": null,
   "partidas_distintas_de_6": 0
+ },
+ {
+  "id": "l2_1",
+  "f": "gh_terrain",
+  "linea": 28,
+  "orig": "return s[0]>s[1]?0:s[1]>s[0]?1:-1;};",
+  "nuevo": "return s[0]>=s[1]?0:s[1]>s[0]?1:-1;};",
+  "estado": "SUPERVIVIENTE",
+  "oraculo": null,
+  "partidas_distintas_de_6": 0
  }
 ]
