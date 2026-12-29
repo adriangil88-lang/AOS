@@ -92,11 +92,12 @@ const ctrOf=(g,o)=>g.live().filter(u=>u.models.some(m=>Math.hypot(m.x-o.x,m.y-o.
  // varios Places of Power: la elección es del underdog (no aleatoria)
  {g.objectives=all.slice();g.gh.primary=all.find(o=>o.type==='sun');g.underdogP=1;g.terrain=[{kind:'Place of Power',pop:true,x0:9,x1:11,y0:9,y1:11,cx:10,cy:10},{kind:'Place of Power',pop:true,x0:49,x1:51,y0:29,y1:31,cx:50,cy:30}];away(g);const u=g.units.find(x=>x.owner===1);at(u,10,10);const u2=g.units.filter(x=>x.owner===1)[1];at(u2,50,30);let asked=false;
   setChoose(g,(gm,name,list)=>{if(/Arcane Charge: Place of Power/.test(name)){asked=true;return list[0];}return /Arcane Charge: ¿usar/.test(name)?'Sí':list[0];});g.ghTwistStartRound();hit('P12-eleccion');if(!asked)viol('P12-eleccion','con 2 Places of Power controlados el motor no pregunta cuál usar');}}
+// Core 32.0: «wholly outside» = ninguna parte de la peana dentro del territorio (centro + 32 puntos del borde)
 // ================= E9 Plan 1 Determined Defenders / Secure the Gateway =================
 {const g=mkGame(1);const att=g.cfg.attacker;g.underdogP=1;away(g);setChoose(g,(gm,name,list)=>list[0]);g.units.forEach(u=>{u.fx=[];});g.gh.plan=1;g.ghTwistStartRound();
  const Tq=p=>g.cfg.territory(p);let nIn=0,nOut=0;
  for(let it=0;it<300*MUL;it++){for(const u of g.units.filter(x=>x.owner===1)){const x=rnd()*60,y=rnd()*44;at(u,x,y);}
-  for(const u of g.units){if(u.owner!==1)continue;const base=u.ctl||0;const got=g.ctlOf(u);const out=u.models.every(m=>!Tq(0)({x:m.x,y:m.y}));const exp=base+(out?3:0);hit('P1-DD');if(got!==exp)viol('P1-DD',`${u.name}: ctl ${got}, esperado ${exp} (wholly fuera del territorio enemigo: ${out})`);if(out)nOut++;else nIn++;}
+  for(const u of g.units){if(u.owner!==1)continue;const base=u.ctl||0;const got=g.ctlOf(u);const out=u.models.every(m=>{if(Tq(0)({x:m.x,y:m.y}))return false;for(let k=0;k<32;k++){const an=k*Math.PI/16;if(Tq(0)({x:m.x+Math.cos(an)*m.r,y:m.y+Math.sin(an)*m.r}))return false;}return true;});const exp=base+(out?3:0);hit('P1-DD');if(got!==exp)viol('P1-DD',`${u.name}: ctl ${got}, esperado ${exp} (wholly fuera del territorio enemigo: ${out})`);if(out)nOut++;else nIn++;}
   // el rival (no underdog) no recibe el bonus
   for(const u of g.units.filter(x=>x.owner===0)){const x=rnd()*60,y=rnd()*44;at(u,x,y);if(g.ctlOf(u)!==(u.ctl||0))viol('P1-DD','el no-underdog recibe Determined Defenders');}}
  CHK.P1_casos_dentro_fuera=nIn+'/'+nOut;}
@@ -127,6 +128,15 @@ const ctrOf=(g,o)=>g.live().filter(u=>u.models.some(m=>Math.hypot(m.x-o.x,m.y-o.
  // Search the Ruin: la unidad que la usa no puede usar Back to Base Camp este turno
  away(g);us.forEach(u=>{u.tokens={nugget:0};u.placedTurn=-1;});at(us[0],sun.x,sun.y);let backOffered=false;setChoose(g,(gm,name,list)=>{if(/Back to Base Camp/.test(name))backOffered=true;return /Search the Ruin/.test(name)?'Sí':list[0];});g.underdogP=1;g._usedBack=[false,false];g.ghEndTurn(p);hit('P9-search');
  if(!(us[0].tokens.nugget))viol('P9-search','la unidad no recibe nugget');if(backOffered)viol('P9-search','la unidad que usó Search the Ruin puede usar Back to Base Camp el mismo turno');}
+// ================= E12 Plan 4 Navigate the Tunnels: con exactamente 2 pasajes la unidad pasa de uno al otro =================
+{const g=mkGame(4);away(g);g.terrain=[{kind:'Pasaje A',x0:8,y0:18,x1:12,y1:22,cx:10,cy:20,passage:true},{kind:'Pasaje B',x0:44,y0:18,x1:48,y1:22,cx:46,cy:20,passage:true}];
+ const u=g.units.find(x=>x.owner===0&&!x.reserve&&!x.destroyed);at(u,10,20);setChoose(g,(gm,name,list)=>/Navigate the Tunnels: terreno/.test(name)?list[0]:list[0]);
+ const T1=g.terrain[0],T2=g.terrain[1];g.agents.forEach(a=>{a.yesno=()=>true;});const c0=g.centroid(u);
+ try{g.ghMovement(0);}catch(e){viol('P4-tunnel','excepción: '+e.message);}
+ hit('P4-tunnel');const c1=g.centroid(u);const near2=Math.hypot(Math.max(T2.x0-c1.x,0,c1.x-T2.x1),Math.max(T2.y0-c1.y,0,c1.y-T2.y1));
+ if(Math.hypot(c1.x-c0.x,c1.y-c0.y)<5||near2>8)viol('P4-tunnel',`con 2 pasajes la unidad no se desplazó al otro (centro ${c1.x.toFixed(1)},${c1.y.toFixed(1)}; hueco al destino ${near2.toFixed(1)})`);
+ const g2=mkGame(4);away(g2);g2.terrain=[{kind:'Pasaje A',x0:8,y0:18,x1:12,y1:22,cx:10,cy:20,passage:true}];const u2=g2.units.find(x=>x.owner===0&&!x.reserve&&!x.destroyed);at(u2,10,20);const d0=g2.centroid(u2);g2.agents.forEach(a=>{a.yesno=()=>true;});g2.ghMovement(0);const d1=g2.centroid(u2);hit('P4-tunnel');
+ if(Math.hypot(d1.x-d0.x,d1.y-d0.y)>1e-9)viol('P4-tunnel','con un solo pasaje la unidad no puede moverse');}
 // ================= informe =================
 console.log('GH oráculo 6 (twists y Place of Power por experimento)');console.log('Comprobaciones:',JSON.stringify(CHK));
 if(!V.length)console.log('Sin violaciones');else{const by={};V.forEach(v=>{const k=v.split(':')[0];(by[k]=by[k]||[]).push(v);});for(const k in by)console.log(`  ${k}: ${by[k].length} · ej: ${by[k].slice(0,2).join(' | ')}`);}
