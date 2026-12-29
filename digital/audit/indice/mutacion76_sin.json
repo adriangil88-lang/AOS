@@ -147,5 +147,15 @@
   "estado": "SUPERVIVIENTE",
   "oraculo": null,
   "partidas_distintas_de_6": 0
+ },
+ {
+  "id": "l2_6",
+  "f": "game",
+  "linea": 189,
+  "orig": "const _wv=ward&&(this.human(tgt.owner)||(src&&this.human(src.owner)));if(_wv)this.note('table2',{title:`Protección de ${",
+  "nuevo": "const _wv=ward||(this.human(tgt.owner)||(src&&this.human(src.owner)));if(_wv)this.note('table2',{title:`Protección de ${",
+  "estado": "SUPERVIVIENTE",
+  "oraculo": null,
+  "partidas_distintas_de_6": 0
  }
 ]

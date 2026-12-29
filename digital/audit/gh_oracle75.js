@@ -96,6 +96,12 @@ function consultas(){const {g}=mkArena();const act=u=>!u.destroyed&&!u.reserve;c
  // el evento «damaged» solo se emite si se asigna daño (>0): 0 puntos no cuentan como daño para las tácticas
  {const u=g.units.find(x=>x.owner===1&&!x.destroyed&&!x.reserve&&x.models.length>=1),src=g.units.find(x=>x.owner===0&&!x.destroyed&&!x.reserve);if(u&&src){const oE=g.emit,ev=[];const d0=u.dmg,m0=u.models.length;g.emit=function(k,d){if(k==='damaged')ev.push(d.n);return oE?oE.apply(this,arguments):undefined;};
    const w0=u.ward,d6=g.rng.d6;try{u.ward=2;g.rng.d6=()=>6;g.applyDamage(u,3,src);if(ev.length)viol('DM','todo el daño anulado por ward: se emite «damaged» ('+ev.join(',')+')');ev.length=0;g.rng.d6=d6;u.ward=null;g.applyDamage(u,1,src);if(ev.length!==1||ev[0]!==1)viol('DM','applyDamage(1) debe emitir un único «damaged» con n=1 (emitió '+ev.join(',')+')');}finally{g.emit=oE;g.rng.d6=d6;u.ward=w0;}}}
+ // aviso de «Protección» (ward) al jugador humano: solo si la unidad tiene ward; sin ward no debe salir ninguna tabla de protección
+ {const u=g.units.find(x=>x.owner===1&&!x.destroyed&&!x.reserve&&x.models.length>=1),src=g.units.find(x=>x.owner===0&&!x.destroyed&&!x.reserve);if(u&&src){const oN=g.note,oH=g.human,w0=u.ward,fx0=u.fx,notas=[];
+   try{g.human=()=>true;g.note=function(k,d){if(k==='table2'&&d&&/Protecci/.test(d.title||''))notas.push(d);return oN?oN.apply(this,arguments):undefined;};
+    u.fx=(u.fx||[]).filter(f=>!(f&&f.k==='ward'));u.ward=null;g.applyDamage(u,1,src);if(notas.length)viol('WN','sin ward se muestra la tabla de Protección al jugador ('+notas.length+')');
+    notas.length=0;u.ward=5;g.applyDamage(u,1,src);if(notas.length!==1)viol('WN','con ward 5+ y jugador humano debe salir exactamente 1 tabla de Protección (salieron '+notas.length+')');}
+   finally{g.note=oN;g.human=oH;u.ward=w0;u.fx=fx0;}}}
  // dividir ataques (Core): los objetivos adicionales ofrecidos excluyen al objetivo principal, destruidas, en reserva y fuera de alcance
  {const us=g.units.filter(x=>!x.destroyed&&!x.reserve);const att=us.find(x=>x.owner===0),oth=us.filter(x=>x!==att);if(oth.length<5)viol('SP','arena con menos de 5 unidades para probar splitTargets');else{
    const [t,v,d,r,f]=oth;const ag=g.agents[att.owner],oS=ag.splitTargets,oR=g.reach,oA=g.attack,oD=g.applyDamage,wS=att.weapons,dd=[d.destroyed,r.reserve];let got=null;
