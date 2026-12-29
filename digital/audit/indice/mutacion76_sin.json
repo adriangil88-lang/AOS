@@ -78,5 +78,24 @@
   "estado": "SUPERVIVIENTE",
   "oraculo": null,
   "partidas_distintas_de_6": 0
+ },
+ {
+  "id": "l1_2",
+  "f": "game",
+  "linea": 212,
+  "orig": "const ag=this.agents&&this.agents[u.owner];",
+  "nuevo": "const ag=this.agents||this.agents[u.owner];",
+  "estado": "SUPERVIVIENTE",
+  "oraculo": null,
+  "partidas_distintas_de_6": 0
+ },
+ {
+  "id": "l1_3",
+  "f": "turn",
+  "linea": 148,
+  "orig": "P.canFight=function(u){return !u.destroyed&&!u.reserve&&!u.fought&&!this.fx(u,'noAbilities',{}).has&&(this.inCombat(u)||",
+  "nuevo": "P.canFight=function(u){return !u.destroyed&&!u.reserve&&!u.fought&&!this.fx(u,'noAbilities',{}).has&&(this.inCombat(u)&&",
+  "estado": "muerto",
+  "oraculo": 9
  }
 ]

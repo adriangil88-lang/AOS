@@ -88,6 +88,11 @@ function consultas(){const {g}=mkArena();const act=u=>!u.destroyed&&!u.reserve;c
  if(l.length!==todas.length)viol('L1',`live() devuelve ${l.length} unidades y hay ${todas.length} en el campo`);
  if(l0.length+l1.length!==l.length||l0.some(u=>u.owner!==0)||l1.some(u=>u.owner!==1))viol('L1','live(0)+live(1) no reparte exactamente live()');
  if(l0.length<1||l1.length<1)viol('L1','sin unidades vivas en la escena');
+ // el propietario elige qué modelo cae (Core: «the owner picks»): casualtyIndex respeta pickCasualty del agente, y ignora índices inválidos
+ {const u=g.units.find(x=>!x.destroyed&&!x.reserve&&x.models.length>=2);if(!u)viol('CI','sin unidad de ≥2 modelos');else{const ag=g.agents[u.owner],o=ag.pickCasualty,n=u.models.length;try{
+   ag.pickCasualty=()=>n-1;if(g.casualtyIndex(u,'prueba')!==n-1)viol('CI','el agente elige el último modelo y casualtyIndex no lo respeta ('+g.casualtyIndex(u,'prueba')+')');
+   ag.pickCasualty=()=>1;if(g.casualtyIndex(u,'prueba')!==1)viol('CI','el agente elige el modelo 1 y casualtyIndex no lo respeta');
+   ag.pickCasualty=()=>n+5;const r=g.casualtyIndex(u,'prueba');if(!(r>=0&&r<n))viol('CI','índice inválido del agente produce '+r);}finally{ag.pickCasualty=o;if(!o)delete ag.pickCasualty;}}}
  // táctica «Comb the Area» (cartas de facción): todas las unidades del jugador a ≤3" de alguna reliquia; sin reliquias o con alguna unidad lejos NO se cumple
  {const oR=g.relics,xs=g.units.map(u=>({u,pos:u.models.map(q=>[q.x,q.y])}));try{const mine=g.live(0);
    g.relics=[];if(g.tacticMet('COMB THE AREA',0))viol('CB','sin reliquias en el campo la táctica «Comb the Area» no puede cumplirse');
