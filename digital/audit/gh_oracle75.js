@@ -87,7 +87,14 @@ function delegados(){const cp=require('child_process');for(const n of [39,11,50]
 function consultas(){const {g}=mkArena();const act=u=>!u.destroyed&&!u.reserve;const todas=g.units.filter(act),l=g.live(),l0=g.live(0),l1=g.live(1); // live(): sin argumento = todas las unidades en el campo; con jugador = solo las suyas
  if(l.length!==todas.length)viol('L1',`live() devuelve ${l.length} unidades y hay ${todas.length} en el campo`);
  if(l0.length+l1.length!==l.length||l0.some(u=>u.owner!==0)||l1.some(u=>u.owner!==1))viol('L1','live(0)+live(1) no reparte exactamente live()');
- if(l0.length<1||l1.length<1)viol('L1','sin unidades vivas en la escena');}
+ if(l0.length<1||l1.length<1)viol('L1','sin unidades vivas en la escena');
+ // táctica «Comb the Area» (cartas de facción): todas las unidades del jugador a ≤3" de alguna reliquia; sin reliquias o con alguna unidad lejos NO se cumple
+ {const oR=g.relics,xs=g.units.map(u=>({u,pos:u.models.map(q=>[q.x,q.y])}));try{const mine=g.live(0);
+   g.relics=[];if(g.tacticMet('COMB THE AREA',0))viol('CB','sin reliquias en el campo la táctica «Comb the Area» no puede cumplirse');
+   g.relics=[{x:30,y:22}];for(const u of g.units)u.models.forEach(q=>{q.x=-80;q.y=-80;});if(g.tacticMet('COMB THE AREA',0))viol('CB','con todas las unidades lejos de la reliquia se cumple');
+   for(const u of mine)u.models.forEach(q=>{q.x=30;q.y=22;});if(!g.tacticMet('COMB THE AREA',0))viol('CB','con todas las unidades a ≤3" de la reliquia no se cumple');
+   mine[0].models.forEach(q=>{q.x=-80;q.y=-80;});if(mine.length>1&&g.tacticMet('COMB THE AREA',0))viol('CB','con una unidad lejos de la reliquia se cumple');}
+  finally{g.relics=oR;for(const x of xs)x.u.models.forEach((q,i)=>{q.x=x.pos[i][0];q.y=x.pos[i][1];});}}}
 function todo(N,full){V.length=0;geom();consultas();combate(N);if(full){partida();espejo();movimiento();if(!process.argv.includes('--sin-delegados'))delegados();}return V.slice();}
 if(process.argv.includes('--selftest')){let ok=true;const N=3000;const sano=todo(N,true);if(sano.length){console.log('✘ sano:',sano);ok=false;}else console.log('✔ sano sin violaciones');
  for(const m of ['asim','tras','mono','vpdown','ovl','perm','mirror','mvmax','asimx','live']){mut=m;let undoE=null;if(m==='live'){const o=P.live;P.live=function(p){return this.units.filter(u=>!u.destroyed&&!u.reserve&&(p===undefined&&u.owner===p));};undoE=()=>{P.live=o;};}if(m==='asimx'){const o=G.objGapM;G.objGapM=(a,b)=>o(a,b)+(b.x>35?0.9:0);undoE=()=>{G.objGapM=o;};}const r=todo(N,['vpdown','ovl','perm','mirror','mvmax','asimx'].includes(m));if(undoE)undoE();if(!r.length){console.log('✘ mutante no detectado:',m);ok=false;}else console.log('✔ mutante',m,'detectado');}mut='';
