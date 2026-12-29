@@ -711,3 +711,4 @@ Revisadas frase a frase `ghEruptionEnd/ghEruption`, `ghActivate`, `ghFightThroug
 ## Oráculo 76 lote 3 (parcial)
 - Equivalente: game.js:194 (`>1`→`>=1`, guard propio en fixCoherence).
 - HUECO REAL: geom.js:25 (GJK, origen dentro del símplex triángulo → distancia 0; `||`→`&&` daba hueco >0 con peanas ovaladas solapadas). Nueva propiedad en oráculo 75 G1 (peanas solapadas → hueco 0); verificada contra el mutante (30 violaciones) y restaurado geom.js.
+- Lote 3: game.js:23 (_ann) = UI, límite anotado. HUECO REAL game.js:120 (`gf&&`→`gf||`: tope de 12" aplicado a todo disparo, no solo a Héroe infantería guardado). Nueva ancla GF en oráculo 74 (Guarded Hero, Core 25.0) + mutante; autoprueba OK (64 ✔).
