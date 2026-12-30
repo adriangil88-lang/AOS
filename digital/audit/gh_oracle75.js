@@ -112,6 +112,13 @@ function consultas(){const {g}=mkArena();const act=u=>!u.destroyed&&!u.reserve;c
     g.tt=mk([a1,e1,e2],[a2,e1,e2]);if(g.tacticMet('PITILESS MURDER',0))viol('PM','unidades con varios objetivos cada una no cuentan');
     g.tt=mk([a1,e1],[a2,e1],[a3,e2]);if(!g.tacticMet('PITILESS MURDER',0))viol('PM','2 unidades sobre e1 y 1 sobre e2: debe cumplirse');}
    finally{g.tt=tt0;}}}
+ // ataque dividido: solo se resuelve un ataque contra un objetivo si le ha tocado al menos un ataque (el reparto da 0 a un objetivo sin obligatorios)
+ {const us=g.units.filter(x=>!x.destroyed&&!x.reserve);const att=us.find(x=>x.owner===0);const oth=us.filter(x=>x!==att&&x.owner===1);if(!att||oth.length<2)viol('SD','arena sin atacante o con menos de 2 enemigos');else{const wS=att.weapons;att.weapons=[{n:'Prueba',k:'ranged',a:'3',r:24,s:3,d:'1',h:3,w:3,rend:0,ab:''}];
+   const [t,v]=oth;const ag=g.agents[att.owner],oR=g.reach,oA=g.attack,oD=g.applyDamage,oS=ag.splitCounts;let llamadas=0,vacias=0;
+   try{g.reach=()=>true;g.attack=function(a,tt,m,o){llamadas++;if(!(o&&o.plan&&o.plan.entries.some(e=>e.take>0)))vacias++;return 0;};g.applyDamage=()=>({dealt:0,slain:0});ag.splitCounts=(gg,aa,mode,tt,i)=>i===0?[0]:null;
+    g.attackSplit(att,[t,v],'ranged');
+    if(llamadas<1)viol('SD','el ataque dividido no resolvió ningún ataque');if(vacias>0)viol('SD',vacias+' ataque(s) resueltos contra un objetivo sin ningún ataque asignado');}
+   finally{att.weapons=wS;g.reach=oR;g.attack=oA;g.applyDamage=oD;if(oS)ag.splitCounts=oS;else delete ag.splitCounts;}}}
  // dividir ataques (Core): los objetivos adicionales ofrecidos excluyen al objetivo principal, destruidas, en reserva y fuera de alcance
  {const us=g.units.filter(x=>!x.destroyed&&!x.reserve);const att=us.find(x=>x.owner===0),oth=us.filter(x=>x!==att);if(oth.length<5)viol('SP','arena con menos de 5 unidades para probar splitTargets');else{
    const [t,v,d,r,f]=oth;const ag=g.agents[att.owner],oS=ag.splitTargets,oR=g.reach,oA=g.attack,oD=g.applyDamage,wS=att.weapons,dd=[d.destroyed,r.reserve];let got=null;

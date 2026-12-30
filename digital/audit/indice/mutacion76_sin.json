@@ -186,5 +186,25 @@
   "nuevo": "if(hit||hr<=3&&this.fx(tgt,'failLow',ctx).has)hit=false;",
   "estado": "muerto",
   "oraculo": 10
+ },
+ {
+  "id": "l6_1",
+  "f": "cards",
+  "linea": 71,
+  "orig": "'COMB THE AREA':(g,p)=>!!g.relics&&g.live(p).length>0&&g.live(p).every(u=>g.relics.some(r=>nearPt(u,r,3))),",
+  "nuevo": "'COMB THE AREA':(g,p)=>!!g.relics||g.live(p).length>0&&g.live(p).every(u=>g.relics.some(r=>nearPt(u,r,3))),",
+  "estado": "SUPERVIVIENTE",
+  "oraculo": null,
+  "partidas_distintas_de_6": 0
+ },
+ {
+  "id": "l6_2",
+  "f": "split",
+  "linea": 34,
+  "orig": "if(plan.entries.some(e=>e.take>0)){const pool=this.attack(att,t,mode,{plan});const r=this.applyDamage(t,pool,att);dealt+",
+  "nuevo": "if(plan.entries.some(e=>e.take>=0)){const pool=this.attack(att,t,mode,{plan});const r=this.applyDamage(t,pool,att);dealt",
+  "estado": "SUPERVIVIENTE",
+  "oraculo": null,
+  "partidas_distintas_de_6": 0
  }
 ]
