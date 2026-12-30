@@ -147,6 +147,11 @@ function consultas(){const {g}=mkArena();const act=u=>!u.destroyed&&!u.reserve;c
  {const oL=g.live,cx=g.W/2,cy=g.H/2,fu=d=>({models:[{x:cx+d,y:cy,r:1}]});
   try{for(const [ds,esp,nom] of [[[],false,'ninguna'],[[0],false,'una'],[[0,10],false,'una dentro y otra lejos'],[[0,0],true,'dos'],[[0,4],true,'una en el centro y otra con el borde a 3" justos'],[[0,4.01],false,'borde a más de 3"'],[[0,0,0],true,'tres']]){g.live=()=>ds.map(fu);const r=!!g.tacticMet('HOLD THE CENTRE',0);if(r!==esp)viol('HC','Hold the Centre con '+nom+': '+r+' (esperado '+esp+')');}}
   finally{g.live=oL;}}
+ // habilidades «una vez por turno» (oncePerTurn / oncePerTurnArmy): con una sola de las dos marcas, la segunda activación del turno (otra fase) debe bloquearse
+ {const {g:h}=mkArena();const oA=h.abilities;let c=null;
+  try{for(const flag of ['oncePerTurn','oncePerTurnArmy']){let n=0;const a={name:'Prueba '+flag,phase:'movement',who:'any',run:()=>{n++;}};a[flag]=true;h.abilities=[[a],[]];const L=h.abilityLog();h.useAbilities('movement');const n1=n;L.phase={};h.useAbilities('movement');
+    if(n1!==1)viol('OT','habilidad '+flag+': la primera activación debe ejecutarse una vez (se ejecutó '+n1+')');else if(n!==1)viol('OT','habilidad '+flag+': se activó '+n+' veces en el mismo turno (debe ser una)');}}
+  finally{h.abilities=oA;}}
  // dividir ataques (Core): los objetivos adicionales ofrecidos excluyen al objetivo principal, destruidas, en reserva y fuera de alcance
  {const us=g.units.filter(x=>!x.destroyed&&!x.reserve);const att=us.find(x=>x.owner===0),oth=us.filter(x=>x!==att);if(oth.length<5)viol('SP','arena con menos de 5 unidades para probar splitTargets');else{
    const [t,v,d,r,f]=oth;const ag=g.agents[att.owner],oS=ag.splitTargets,oR=g.reach,oA=g.attack,oD=g.applyDamage,wS=att.weapons,dd=[d.destroyed,r.reserve];let got=null;

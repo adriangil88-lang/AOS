@@ -10,6 +10,7 @@
 // EQUIVALENTE lote 3: game.js:194 (`tgt.models.length>1`→`>=1`): fixCoherence ya tiene su propio guard `u.models.length>1`, con 1 modelo devuelve 0.
 // HEURÍSTICA lote 5: turn.js:27 (`r0>=want-1||L<1e-6`→`&&`): umbral de optimización del rodeo (si el movimiento recto queda a <1" de lo pedido se acepta sin buscar rodeos); ambos resultados son movimientos legales (la regla solo fija el máximo y las prohibiciones, probadas en NE/V1); LÍMITE: la elección del destino exacto es del jugador/IA, no una regla.
 // FRONTERA lote 4: abilities.js:42 (colocar modelos devueltos: `G2.gap(c,f)<=3`, cambio de operador/umbral): solo difiere con hueco exactamente 3" (conjunto de medida cero); LÍMITE: el motor usa <=3 aquí y <3 en withinC (C1) — decidir con una persona si «en combate» es 3" inclusivo.
+// CÓDIGO NO ALCANZABLE lote 10: terrain.js:48 `ag&&ag.choose`→`ag||ag.choose`: solo difiere si el agente es null (siempre hay agente en partida; guarda defensiva).
 // CUBIERTO POR OTRO ORÁCULO lote 10: turn.js:218 `&&`→`||` (Race for the Loot sin carta activa): el mutante lanza TypeError en las partidas de los oráculos 74/75 (excluidos del ejecutor); además bloque RL en oráculo 75.
 // EQUIVALENTE lote 9: dispatch.js:78 `guard<200`→`<=200`: tope de seguridad contra bucles infinitos (una iteración más), inalcanzable en partidas reales.
 // FRONTERA lote 9: geom.js:41 `d<=1e-9`→`<` (peanas que se tocan): d exactamente 1e-9 es medida cero; l9_3 (War of Attrition) fue hueco real, cubierto por WA en oráculo 75.

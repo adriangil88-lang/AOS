@@ -412,5 +412,25 @@
   "nuevo": "for(const f of (this.fightReactions||[])){const u2=f(u,pickP);if(u2||this.canFight(u2)&&allowed(u2))this.doFight(u2);}",
   "estado": "muerto",
   "oraculo": 24
+ },
+ {
+  "id": "l10_5",
+  "f": "terrain",
+  "linea": 48,
+  "orig": "if(k===0){const pick=ag&&ag.choose?ag.choose(this,'Defensor: elige tu terreno grande',MANOR.map(m=>m.n),{}):MANOR[0].n;m",
+  "nuevo": "if(k===0){const pick=ag||ag.choose?ag.choose(this,'Defensor: elige tu terreno grande',MANOR.map(m=>m.n),{}):MANOR[0].n;m",
+  "estado": "SUPERVIVIENTE",
+  "oraculo": null,
+  "partidas_distintas_de_6": 0
+ },
+ {
+  "id": "l10_6",
+  "f": "dispatch",
+  "linea": 41,
+  "orig": "if((a.oncePerTurn||a.oncePerTurnArmy)&&L.turn[kt])return false;",
+  "nuevo": "if((a.oncePerTurn&&a.oncePerTurnArmy)&&L.turn[kt])return false;",
+  "estado": "SUPERVIVIENTE",
+  "oraculo": null,
+  "partidas_distintas_de_6": 0
  }
 ]
