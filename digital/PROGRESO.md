@@ -745,3 +745,7 @@ Revisadas frase a frase `ghEruptionEnd/ghEruption`, `ghActivate`, `ghFightThroug
 
 ### Oráculo 76 — lote 9 (mutación, --sin 36,28)
 8 mutantes: muertos l9_1 (6), l9_4 (3), l9_6 (37), l9_8 (10). Hueco real: l9_3 (War of Attrition, cards.js:56 `&&`→`||`) → cubierto por WA en oráculo 75, verificado con mutante real sobre copia. Sin efecto: l9_5 (geom.js:41 frontera medida cero), l9_7 (dispatch.js:78 tope de seguridad). l9_2 sin entrada propia en la salida (relanzamientos); se repasa en la autoprueba final. Motor sin cambios.
+
+### Oráculo 76 — lote 10 (mutación, --sin 36,28)
+8 mutantes: muertos l10_2 (25), l10_4 (24). Huecos reales cubiertos en oráculo 75 y verificados con mutante real sobre copia: l10_1 RL (carga sin Race for the Loot, turn.js:218; además lo detectan las partidas de 74/75), l10_3 HC (Hold the Centre, cards.js:70), l10_6 OT (oncePerTurn/oncePerTurnArmy, dispatch.js:41), l10_7 MC (Morbid Consecration, cards.js:66), l10_8 TR (margen de 3" a bordes largos, terrain.js:24). Sin efecto: l10_5 (terrain.js:48, guarda defensiva de agente null). Motor sin cambios.
+Balance lotes 1-10: huecos reales hallados por mutación y cubiertos: CI, DM, TC, SP, WN, E13, PM, SD, E14, RO, GD, WA, RL, HC, OT, MC, TR; resto clasificado como equivalente, frontera de medida cero, heurística, código no alcanzable/no usado o cubierto por 74/75.

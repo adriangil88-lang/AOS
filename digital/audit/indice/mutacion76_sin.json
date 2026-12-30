@@ -442,5 +442,15 @@
   "estado": "SUPERVIVIENTE",
   "oraculo": null,
   "partidas_distintas_de_6": 0
+ },
+ {
+  "id": "l10_8",
+  "f": "terrain",
+  "linea": 24,
+  "orig": "if(R.y0<=3||R.y1>=g.H-3)return false; // >3\" de ambos bordes largos",
+  "nuevo": "if(R.y0<=3||R.y1>g.H-3)return false; // >3\" de ambos bordes largos",
+  "estado": "SUPERVIVIENTE",
+  "oraculo": null,
+  "partidas_distintas_de_6": 0
  }
 ]

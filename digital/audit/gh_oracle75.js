@@ -159,6 +159,14 @@ function consultas(){const {g}=mkArena();const act=u=>!u.destroyed&&!u.reserve;c
    try{g.objNames=o=>o.name;
     for(const [objs,esp,nom] of [[[ob(fuera,0)],true,'controlado fuera de mi territorio'],[[ob(dentro,0)],false,'controlado wholly en mi territorio'],[[ob(fuera,1)],false,'fuera pero controlado por el rival'],[[ob(fuera,-1)],false,'fuera pero sin controlar'],[[ob(fuera,0,'Dais of Blood')],false,'Dais of Blood'],[[ob(fuera,0,'Dais of the Necropolis')],false,'Dais of the Necropolis'],[[ob(dentro,0),ob(fuera,0)],true,'uno dentro y otro fuera, ambos míos']]){g.objectives=objs;const r=!!g.tacticMet('MORBID CONSECRATION',0);if(r!==esp)viol('MC','Morbid Consecration con '+nom+': '+r+' (esperado '+esp+')');}}
    finally{g.objectives=oO;g.objNames=oN;}}}
+ // colocación de terreno (rectOk): debe quedar a MÁS de 3" de ambos bordes largos; justo a 3" no vale
+ {const W=g.W,H=g.H,oO=g.objectives,oX=g.extraTF,oI=g.icons;let probados=0;
+  try{g.objectives=[];g.extraTF=[];g.icons=[];
+   for(const pl of [0,1])for(let x=2;x<W-8;x+=1){
+    for(const [ctl,ex,nom] of [[{x0:x,x1:x+6,y0:H-9.5,y1:H-3.5},{x0:x,x1:x+6,y0:H-9,y1:H-3},'borde superior a 3" justos'],[{x0:x,x1:x+6,y0:3.5,y1:9.5},{x0:x,x1:x+6,y0:3,y1:9},'borde inferior a 3" justos']]){
+     if(g._rectOk(g,pl,ctl,[])===true){probados++;if(g._rectOk(g,pl,ex,[])!==false)viol('TR','rectOk acepta un terreno con '+nom+' (jugador '+(pl+1)+', x='+x+')');}}}
+   if(probados<1)viol('TR','no se halló ningún terreno válido de control para probar el margen de 3" a los bordes largos');}
+  finally{g.objectives=oO;g.extraTF=oX;g.icons=oI;}}
  // dividir ataques (Core): los objetivos adicionales ofrecidos excluyen al objetivo principal, destruidas, en reserva y fuera de alcance
  {const us=g.units.filter(x=>!x.destroyed&&!x.reserve);const att=us.find(x=>x.owner===0),oth=us.filter(x=>x!==att);if(oth.length<5)viol('SP','arena con menos de 5 unidades para probar splitTargets');else{
    const [t,v,d,r,f]=oth;const ag=g.agents[att.owner],oS=ag.splitTargets,oR=g.reach,oA=g.attack,oD=g.applyDamage,wS=att.weapons,dd=[d.destroyed,r.reserve];let got=null;
