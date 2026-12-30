@@ -29,6 +29,7 @@ const unitWholly=(g,u,p)=>u.models.every(m=>modelWholly(g,m,p)),unitAny=(g,u,p)=
 const live=(g,p)=>g.units.filter(u=>u.owner===p&&!u.destroyed&&!u.reserve&&u.models.length>0);
 const contests=(o,u)=>u.models.some(m=>Math.hypot(m.x-o.x,m.y-o.y)-m.r-(o.r||2)<=0);
 const objWholly=(g,o,p)=>{const t=TERR(g,p);for(let k=0;k<64;k++){const a=2*Math.PI*k/64;if(!t(o.x+(o.r||2)*Math.cos(a),o.y+(o.r||2)*Math.sin(a)))return false;}return t(o.x,o.y);};
+const RELIC=(x,y,c=-1)=>({x,y,x0:x-0.75,x1:x+0.75,y0:y-0.75,y1:y+0.75,c});
 const rectGap=(m,R)=>Math.max(0,Math.hypot(Math.max(R.x0-m.x,0,m.x-R.x1),Math.max(R.y0-m.y,0,m.y-R.y1))-m.r);
 const W=30,H=22;
 function modelo(g,E,name,p){const q=1-p,us=live(g,p),all=[...live(g,0),...live(g,1)];
@@ -48,8 +49,8 @@ function modelo(g,E,name,p){const q=1-p,us=live(g,p),all=[...live(g,0),...live(g
  case 'THE GRIP OF DEATH':return g.objectives.filter(o=>o.ctrl===p&&!objWholly(g,o,p)).length>=2;
  case 'PITILESS MURDER':{const by=new Map();for(const [u,tg] of E.atk){if(u.owner!==p||tg.size!==1)continue;const t=[...tg][0];if(t.owner!==q)continue;by.set(t,(by.get(t)||0)+1);}return [...by.values()].some(n=>n>=2);}
  case 'HOLD THE CENTRE':return us.filter(u=>u.models.some(m=>edge(m,W/2,H/2)<=3)).length>=2;
- case 'COMB THE AREA':return g.relics.length>0&&us.length>0&&us.every(u=>g.relics.some(r=>u.models.some(m=>edge(m,r.x,r.y)<=3)));
- case "TAKE WHAT'S THEIRS":return g.relics.some(r=>r.c===p&&TERR(g,q)(r.x,r.y));
+ case 'COMB THE AREA':return g.relics.length>0&&us.length>0&&us.every(u=>g.relics.some(r=>u.models.some(m=>rectGap(m,r)<=3)));
+ case "TAKE WHAT'S THEIRS":return g.relics.some(r=>{if(r.c!==p)return false;const t=TERR(g,q);for(let i=0;i<=12;i++)for(let k=0;k<=12;k++)if(t(r.x0+(r.x1-r.x0)*i/12,r.y0+(r.y1-r.y0)*k/12))return true;return false;});
  case 'MATERIAL GAINS':return g.relics.filter(r=>r.c===p).length>g.relics.filter(r=>r.c===q).length;
  case 'PROTECT THE LOOT':return E.kills[p].some(k=>k);
  default:return null;}}
@@ -59,7 +60,7 @@ const DAIS={'THE IGNAX DAIS':'Ignax','THE BEHEMAT DAIS':'Behemat','THE DRACOTHIO
 const spots=g=>{const L=[[W/2,H/2],[1,1],[W-1,H-1],[1,H/2],[W-1,H/2],[W/2,1],[W/2,H-1],[W/4,H/4],[3*W/4,3*H/4]];for(const o of g.objectives)L.push([o.x,o.y]);for(const r of g.relics||[])L.push([r.x,r.y]);return L;};
 function escena(g){
  g.objectives=Array.from({length:ri(0,4)},()=>({x:1+rnd()*(W-2),y:1+rnd()*(H-2),r:2,ctrl:pick([-1,0,1]),type:'T',name:'x'}));{const NM=['Dais of Blood','Dais of the Necropolis','Ignax','Behemat','Dracothion'].sort(()=>rnd()-0.5);g.objectives.forEach((o,i)=>{if(rnd()<0.6&&NM.length)o.name=NM.pop();});}
- g.relics=Array.from({length:ri(0,3)},()=>({x:1+rnd()*(W-2),y:1+rnd()*(H-2),c:pick([-1,0,1])}));g.relicCtrl=r=>r.c;g.relicCount=p=>g.relics.filter(r=>r.c===p).length;g.objNames=o=>o.name;
+ g.relics=Array.from({length:ri(0,3)},()=>{const x=1+rnd()*(W-2),y=1+rnd()*(H-2);return {x,y,x0:x-0.75,x1:x+0.75,y0:y-0.75,y1:y+0.75,c:pick([-1,0,1])};});g.relicCtrl=r=>r.c;g.relicCount=p=>g.relics.filter(r=>r.c===p).length;g.objNames=o=>o.name;
  g.terrain=[];if(rnd()<0.8){const cx=pick([[W/4,H/2],[3*W/4,H/2],[W/4,H/4],[3*W/4,3*H/4],[W/2,H/4]]);g.terrain.push({large:true,x0:cx[0]-2,x1:cx[0]+2,y0:cx[1]-1.5,y1:cx[1]+1.5});}
  const sp=spots(g);for(const u of g.units){u.destroyed=rnd()<0.12;u.reserve=!u.destroyed&&rnd()<0.08;u.general=false;u.ctl=ri(0,3);for(const m of u.models){m.r=pick([0.5,0.8,1.2]);const s=rnd()<0.6?pick(sp):[rnd()*W,rnd()*H];const j=rnd()<0.5?0:rnd()*3;m.x=Math.max(0.1,Math.min(W-0.1,s[0]+(rnd()-0.5)*j));m.y=Math.max(0.1,Math.min(H-0.1,s[1]+(rnd()-0.5)*j));}}
  // estado de turno por eventos
@@ -74,7 +75,7 @@ function escena(g){
    const s=(rnd()<0.7&&src.owner!==u.owner)?src:null;
    if(s&&rnd()<0.5){const m=s.models[0];if(g.relics.length&&rnd()<0.6){const r=pick(g.relics);m.x=Math.max(0.1,Math.min(W-0.1,r.x+(rnd()-0.5)*5));m.y=Math.max(0.1,Math.min(H-0.1,r.y+(rnd()-0.5)*5));}}
    g.emit('destroyed',{unit:u,src:s});E.destroyed[u.owner].push(u);if(u.general)E.slainGen[u.owner]=true;
-   if(s&&g.relics.length){const near=g.relics.some(r=>s.models.some(m=>edge(m,r.x,r.y)<=3));E.kills[s.owner].push(near);} else if(s)E.kills[s.owner].push(false);}
+   if(s&&g.relics.length){const near=g.relics.some(r=>s.models.some(m=>rectGap(m,r)<=3));E.kills[s.owner].push(near);} else if(s)E.kills[s.owner].push(false);}
   if(rnd()<0.25){g.emit('fought',{unit:u});E.fought[u.owner].push(u);}
   if(rnd()<0.2){const m=pick(u.models);const t=g.cfg.territory(0)({x:m.x,y:m.y})?0:1;g.emit('modelSlain',{unit:u,model:m});E.slainIn[t]++;}
   if(rnd()<0.3){const k=ri(1,2);const tg=pick(todos.filter(x=>x.owner!==u.owner));for(let i=0;i<k;i++){const t2=i===0?tg:pick(todos.filter(x=>x.owner!==u.owner));g.emit('attackDeclared',{att:u,tgt:t2,mode:'melee'});let s=E.atk.get(u);if(!s){s=new Set();E.atk.set(u,s);}s.add(t2);}}
@@ -108,13 +109,13 @@ function exactos(){const g=mkArena();const base=()=>{g.objectives=[];g.relics=[]
  base();only(u0[0],3.5,10);only(u0[1],W-3.501,10);chk('TAKE_THE_FLANKS',!!g.tacticMet('TAKE THE FLANKS',0),false,'a 3,001" del borde derecho');
  base();only(u0[0],1,10);u0[1].reserve=true;chk('TAKE_THE_FLANKS',!!g.tacticMet('TAKE THE FLANKS',0),false,'un solo flanco');
  // COMB THE AREA: 3" justos de la reliquia
- base();g.relics=[{x:10,y:10,c:-1}];only(u0[0],13.5,10);chk('COMB_THE_AREA',!!g.tacticMet('COMB THE AREA',0),true,'3" justos de la reliquia');
- base();g.relics=[{x:10,y:10,c:-1}];only(u0[0],13.501,10);chk('COMB_THE_AREA',!!g.tacticMet('COMB THE AREA',0),false,'3,001" de la reliquia');
- base();g.relics=[{x:10,y:10,c:-1}];only(u0[0],10,10);only(u0[1],20,10);chk('COMB_THE_AREA',!!g.tacticMet('COMB THE AREA',0),false,'una unidad lejos de toda reliquia');
- base();g.relics=[{x:10,y:10,c:-1},{x:20,y:10,c:-1}];only(u0[0],10,10);only(u0[1],20,10);chk('COMB_THE_AREA',!!g.tacticMet('COMB THE AREA',0),true,'cada una cerca de una reliquia distinta');
+ base();g.relics=[RELIC(10,10)];only(u0[0],14.25,10);chk('COMB_THE_AREA',!!g.tacticMet('COMB THE AREA',0),true,'3" justos de la reliquia (borde del rectángulo)');
+ base();g.relics=[RELIC(10,10)];only(u0[0],14.251,10);chk('COMB_THE_AREA',!!g.tacticMet('COMB THE AREA',0),false,'3,001" de la reliquia');
+ base();g.relics=[RELIC(10,10)];only(u0[0],10,10);only(u0[1],20,10);chk('COMB_THE_AREA',!!g.tacticMet('COMB THE AREA',0),false,'una unidad lejos de toda reliquia');
+ base();g.relics=[RELIC(10,10),RELIC(20,10)];only(u0[0],10,10);only(u0[1],20,10);chk('COMB_THE_AREA',!!g.tacticMet('COMB THE AREA',0),true,'cada una cerca de una reliquia distinta');
  // MATERIAL GAINS: igualdad no cuenta
- base();g.relics=[{x:5,y:5,c:0},{x:6,y:6,c:1}];chk('MATERIAL_GAINS',!!g.tacticMet('MATERIAL GAINS',0),false,'empate de reliquias');
- base();g.relics=[{x:5,y:5,c:0},{x:6,y:6,c:1},{x:7,y:7,c:0}];chk('MATERIAL_GAINS',!!g.tacticMet('MATERIAL GAINS',0),true,'2 contra 1');
+ base();g.relics=[RELIC(5,5,0),RELIC(6,6,1)];chk('MATERIAL_GAINS',!!g.tacticMet('MATERIAL GAINS',0),false,'empate de reliquias');
+ base();g.relics=[RELIC(5,5,0),RELIC(6,6,1),RELIC(7,7,0)];chk('MATERIAL_GAINS',!!g.tacticMet('MATERIAL GAINS',0),true,'2 contra 1');
  // WAR OF ATTRITION: 1 vs 1 no; 2 vs 1 sí; 1 vs 0 sí
  for(const [e,m,esp] of [[0,0,false],[1,0,true],[1,1,false],[2,1,true],[1,2,false],[3,3,false]]){base();for(const u of g.units){u.reserve=false;}const A=u1.slice(0,e),B=u0.slice(0,m);for(const u of A)g.emit('destroyed',{unit:u,src:null});for(const u of B)g.emit('destroyed',{unit:u,src:null});chk('WAR_OF_ATTRITION',!!g.tacticMet('WAR OF ATTRITION',0),esp,e+' enemigas / '+m+' propias destruidas');}
  // DO NOT WAVER
@@ -138,8 +139,8 @@ function exactos(){const g=mkArena();const base=()=>{g.objectives=[];g.relics=[]
  base();for(const u of g.units)u.reserve=false;{const t0=g.cfg.territory(0);const m0=u0[0].models[0],m1=u1[0].models[0];let a=null,b=null;for(let x=1;x<W&&!(a&&b);x+=1)for(let y=1;y<H;y+=1){if(t0({x,y})&&!a)a=[x,y];if(!t0({x,y})&&g.cfg.territory(1)({x,y})&&!b)b=[x,y];}
   m0.x=a[0];m0.y=a[1];m1.x=b[0];m1.y=b[1];g.emit('modelSlain',{unit:u0[0],model:m0});chk('DIG_TWO_GRAVES',!!g.tacticMet('DIG TWO GRAVES',0),false,'solo una baja en un territorio');g.emit('modelSlain',{unit:u1[0],model:m1});chk('DIG_TWO_GRAVES',!!g.tacticMet('DIG TWO GRAVES',0),true,'bajas en ambos territorios');}
  // PROTECT THE LOOT: la baja la causa una unidad a 3" justos de la reliquia
- base();for(const u of g.units)u.reserve=false;g.relics=[{x:10,y:10,c:-1}];only(u0[0],13.5,10);g.emit('destroyed',{unit:u1[0],src:u0[0]});chk('PROTECT_THE_LOOT',!!g.tacticMet('PROTECT THE LOOT',0),true,'matadora a 3" justos de la reliquia');
- base();for(const u of g.units)u.reserve=false;g.relics=[{x:10,y:10,c:-1}];only(u0[0],13.501,10);g.emit('destroyed',{unit:u1[0],src:u0[0]});chk('PROTECT_THE_LOOT',!!g.tacticMet('PROTECT THE LOOT',0),false,'matadora a 3,001" de la reliquia');
+ base();for(const u of g.units)u.reserve=false;g.relics=[RELIC(10,10)];only(u0[0],14.25,10);g.emit('destroyed',{unit:u1[0],src:u0[0]});chk('PROTECT_THE_LOOT',!!g.tacticMet('PROTECT THE LOOT',0),true,'matadora a 3" justos de la reliquia');
+ base();for(const u of g.units)u.reserve=false;g.relics=[RELIC(10,10)];only(u0[0],14.251,10);g.emit('destroyed',{unit:u1[0],src:u0[0]});chk('PROTECT_THE_LOOT',!!g.tacticMet('PROTECT THE LOOT',0),false,'matadora a 3,001" de la reliquia');
  // RAZE: a 3" justos del borde largo dentro del territorio enemigo cuenta; a 3,001" no (para ambos jugadores: el enemigo de J1 está en un borde largo y el de J2 en el otro)
  for(const pl of [0,1]){const uu=pl?u1:u0,T=q=>g.cfg.territory(q);const enemigo=T(1-pl),propio=T(pl);const tramo=(t,y)=>{for(let x=2;x<W-2;x+=1)if(t({x,y})&&t({x:x-1,y})&&t({x:x+1,y}))return x;return null;};
   const xb=tramo(enemigo,0.25),xt=tramo(enemigo,H-0.25);if(xb===null&&xt===null)viol('RAZE','no se halló un tramo del borde largo en el territorio enemigo de J'+(pl+1));

@@ -10,6 +10,10 @@ P.deckList=function(name){const f=FILES[name];return cards.filter(c=>c.file===f&
 const tk=g=>g.round*10+g.turn;
 const OBJ_R=2;
 const nearPt=(u,p,r)=>u.models.some(m=>Math.max(0,Math.hypot(m.x-p.x,m.y-p.y)-m.r)<=r);
+// una reliquia es un elemento de terreno con huella rectangular (x0,x1,y0,y1): «within 3" of a relic» se mide al borde de esa huella, no a su centro
+const nearRel=(u,r,d)=>r.x0===undefined?nearPt(u,r,d):u.models.some(m=>G.rectGapM(m,r)<=d);
+// «a relic within enemy territory» (Core 9.1.2: within = alguna parte dentro del territorio)
+const relWithin=(g,r,p)=>{const t=g.cfg.territory(p);if(r.x0===undefined)return t(r);for(let i=0;i<=8;i++)for(let k=0;k<=8;k++)if(t({x:r.x0+(r.x1-r.x0)*i/8,y:r.y0+(r.y1-r.y0)*k/8}))return true;return false;};
 const contest=(g,u,o)=>u.models.some(m=>G.objGapM(o,m)<=0);
 const whollyIn=(g,u,p)=>g.unitWithinTerr(u,p,true); // Core 9.1.2
 const anyIn=(g,u,p)=>g.unitWithinTerr(u,p,false); // Core 9.1.2
@@ -35,7 +39,7 @@ P.initCards=function(cfg){
   // The Officar's Order: al empezar la ronda aparta una carta de la mano; al usar su command no se descarta sino que vuelve a la mano (no puede usarse en esa misma fase)
   officar:p=>{if(!this.hand[p].length)return;const ag=this.agents[p];const l=this.hand[p].slice();const c=ag.choose?ag.choose(this,"The Officar's Order: aparta una carta de tu mano",l,{})||l[0]:l[0];const i=this.hand[p].indexOf(c);if(i<0)return;this.hand[p].splice(i,1);this.aside[p].push(c);this._officar[p]=c;this.say(`  J${p+1} aparta la carta ${c} (The Officar's Order)`);}};
  this.on('startTurn',()=>{this.tt={ctrl0:this.objectives.map(o=>o.ctrl),destroyed:[[],[]],fought:[[],[]],slainGen:[false,false],slainT:[0,0],atk:new Map(),killedNear:[[],[]]};});
- this.on('destroyed',(g,{unit,src})=>{if(!this.tt)return;this.tt.destroyed[unit.owner].push(unit);if(unit.general)this.tt.slainGen[unit.owner]=true;if(src&&src.owner!==unit.owner&&this.relics)this.tt.killedNear[src.owner].push({src,rel:this.relics.some(r=>nearPt(src,r,3))});});
+ this.on('destroyed',(g,{unit,src})=>{if(!this.tt)return;this.tt.destroyed[unit.owner].push(unit);if(unit.general)this.tt.slainGen[unit.owner]=true;if(src&&src.owner!==unit.owner&&this.relics)this.tt.killedNear[src.owner].push({src,rel:this.relics.some(r=>nearRel(src,r,3))});});
  this.on('fought',(g,{unit})=>{if(this.tt)this.tt.fought[unit.owner].push(unit);});
  this.on('modelSlain',(g,{unit,model})=>{if(!this.tt||!model)return;const pt={x:model.x,y:model.y};if(this.cfg.territory(0)(pt))this.tt.slainT[0]++;else this.tt.slainT[1]++;});
  this.on('attackDeclared',(g,{att,tgt,mode})=>{if(!this.tt||mode!=='melee')return;const k=att;const s=this.tt.atk.get(k)||new Set();s.add(tgt);this.tt.atk.set(k,s);});
@@ -68,8 +72,8 @@ const T={
  'THE GRIP OF DEATH':(g,p)=>g.objectives.filter(o=>o.ctrl===p&&!whollyObj(g,o,p)).length>=2,
  'PITILESS MURDER':(g,p)=>{const by=new Map();for(const [u,s] of g.tt.atk)if(u.owner===p&&s.size===1){const t=[...s][0];by.set(t,(by.get(t)||0)+1);}return [...by.values()].some(n=>n>=2);}, // un mismo enemigo objetivo de TODOS los ataques de 2+ unidades distintas
  'HOLD THE CENTRE':(g,p)=>g.live(p).filter(u=>nearPt(u,{x:g.W/2,y:g.H/2},3)).length>=2,
- 'COMB THE AREA':(g,p)=>!!g.relics&&g.live(p).length>0&&g.live(p).every(u=>g.relics.some(r=>nearPt(u,r,3))),
- 'TAKE WHAT\'S THEIRS':(g,p)=>!!g.relics&&g.relics.some(r=>g.relicCtrl&&g.relicCtrl(r)===p&&g.cfg.territory(1-p)(r)),
+ 'COMB THE AREA':(g,p)=>!!g.relics&&g.live(p).length>0&&g.live(p).every(u=>g.relics.some(r=>nearRel(u,r,3))),
+ 'TAKE WHAT\'S THEIRS':(g,p)=>!!g.relics&&g.relics.some(r=>g.relicCtrl&&g.relicCtrl(r)===p&&relWithin(g,r,1-p)),
  'MATERIAL GAINS':(g,p)=>!!g.relics&&g.relicCount&&g.relicCount(p)>g.relicCount(1-p),
  'PROTECT THE LOOT':(g,p)=>(g.tt.killedNear[p]||[]).some(k=>k.rel),
 };
