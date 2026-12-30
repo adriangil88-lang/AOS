@@ -205,5 +205,60 @@
   "estado": "SUPERVIVIENTE",
   "oraculo": null,
   "partidas_distintas_de_6": 0
+ },
+ {
+  "id": "l7_3",
+  "f": "geom",
+  "linea": 72,
+  "orig": "const need=placed.length>=2?2:1;if(cnt<need)continue;const sc=cnt*100-d;if(!best||sc>best.sc)best={a,b,sc};}",
+  "nuevo": "const need=placed.length>=2?2:1;if(cnt<need)continue;const sc=cnt*100-d;if(!best||sc>=best.sc)best={a,b,sc};}",
+  "estado": "muerto",
+  "oraculo": 21
+ },
+ {
+  "id": "l7_4",
+  "f": "turn",
+  "linea": 176,
+  "orig": "if(this.fightDouble&&this.fightDouble[pickP]&&this.fightDouble[pickP]()){const m2=elig(pickP).filter(x=>x!==u).filter(al",
+  "nuevo": "if(this.fightDouble&&this.fightDouble[pickP]&&this.fightDouble[pickP]()){const m2=elig(pickP).filter(x=>x!==u).filter(al",
+  "estado": "muerto",
+  "oraculo": 24
+ },
+ {
+  "id": "l7_5",
+  "f": "geom",
+  "linea": 106,
+  "orig": "let m=1e9;for(const p of A)for(let i=0;i<4;i++)m=Math.min(m,_segD(p,B[i],B[(i+1)%4]));for(const p of B)for(let i=0;i<4;i",
+  "nuevo": "let m=1e9;for(const p of A)for(let i=0;i<=4;i++)m=Math.min(m,_segD(p,B[i],B[(i+1)%4]));for(const p of B)for(let i=0;i<4;",
+  "estado": "SUPERVIVIENTE",
+  "oraculo": null,
+  "partidas_distintas_de_6": 0
+ },
+ {
+  "id": "l7_6",
+  "f": "game",
+  "linea": 191,
+  "orig": "if(p>0&&this.fx(tgt,'ignoreFirst',{}).has){const k=this.round+'.'+this.turn+'.'+this.phase;if(tgt._ign!==k){tgt._ign=k;p",
+  "nuevo": "if(p>0||this.fx(tgt,'ignoreFirst',{}).has){const k=this.round+'.'+this.turn+'.'+this.phase;if(tgt._ign!==k){tgt._ign=k;p",
+  "estado": "muerto",
+  "oraculo": 6
+ },
+ {
+  "id": "l7_7",
+  "f": "turn",
+  "linea": 97,
+  "orig": "if(!this.inBoard(nm)||this.overlapAny(u,nm)||this.unstableHit(nm))continue;if(fm&&u.models.some(G.isOval)&&!(()=>{for(le",
+  "nuevo": "if(!this.inBoard(nm)||this.overlapAny(u,nm)||this.unstableHit(nm))continue;if(fm&&u.models.some(G.isOval)&&!(()=>{for(le",
+  "estado": "muerto",
+  "oraculo": 18
+ },
+ {
+  "id": "l7_8",
+  "f": "gh_tactics",
+  "linea": 42,
+  "orig": "C['4C']=()=>{const L=objs.filter(x=>g.objWithinTerr(x,o,false));return L.length>0&&L.every(ctl);};",
+  "nuevo": "C['4C']=()=>{const L=objs.filter(x=>g.objWithinTerr(x,o,false));return L.length>0||L.every(ctl);};",
+  "estado": "muerto",
+  "oraculo": 3
  }
 ]

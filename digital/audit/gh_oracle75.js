@@ -119,6 +119,9 @@ function consultas(){const {g}=mkArena();const act=u=>!u.destroyed&&!u.reserve;c
     g.attackSplit(att,[t,v],'ranged');
     if(llamadas<1)viol('SD','el ataque dividido no resolvió ningún ataque');if(vacias>0)viol('SD',vacias+' ataque(s) resueltos contra un objetivo sin ningún ataque asignado');}
    finally{att.weapons=wS;g.reach=oR;g.attack=oA;g.applyDamage=oD;if(oS)ag.splitCounts=oS;else delete ag.splitCounts;}}}
+ // distancia entre un rectángulo alineado y un objetivo rectangular (terrenos/reliquias sobre objetivos): valores exactos
+ {const GG=require('../engine/geom.js');const R={x0:0,y0:0,x1:4,y1:4},cs=[[{x:10,y:2,w:4,h:2,rot:0},4,'separado en x'],[{x:3,y:2,w:4,h:2,rot:0},0,'solapado'],[{x:7,y:7,w:2,h:2,rot:0},Math.hypot(2,2),'esquina contra esquina'],[{x:8,y:2,w:2,h:2,rot:Math.PI/4},8-Math.SQRT2-4,'girado 45°'],[{x:2,y:2,w:20,h:1,rot:0},0,'cruce de aristas sin vértice dentro'],[{x:2,y:-5,w:2,h:4,rot:0},3,'por debajo']];
+  for(const [o,esp,nom] of cs){let r;try{r=GG.rectObjDist(R,o);}catch(e){viol('RO','rectObjDist lanza excepción ('+nom+'): '+e.message);continue;}if(!(Math.abs(r-esp)<1e-6))viol('RO','rectObjDist '+nom+': '+r.toFixed(4)+' (esperado '+esp.toFixed(4)+')');}}
  // dividir ataques (Core): los objetivos adicionales ofrecidos excluyen al objetivo principal, destruidas, en reserva y fuera de alcance
  {const us=g.units.filter(x=>!x.destroyed&&!x.reserve);const att=us.find(x=>x.owner===0),oth=us.filter(x=>x!==att);if(oth.length<5)viol('SP','arena con menos de 5 unidades para probar splitTargets');else{
    const [t,v,d,r,f]=oth;const ag=g.agents[att.owner],oS=ag.splitTargets,oR=g.reach,oA=g.attack,oD=g.applyDamage,wS=att.weapons,dd=[d.destroyed,r.reserve];let got=null;
