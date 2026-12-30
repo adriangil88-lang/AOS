@@ -432,5 +432,15 @@
   "estado": "SUPERVIVIENTE",
   "oraculo": null,
   "partidas_distintas_de_6": 0
+ },
+ {
+  "id": "l10_7",
+  "f": "cards",
+  "linea": 66,
+  "orig": "'MORBID CONSECRATION':(g,p)=>g.objectives.some(o=>o.ctrl===p&&!whollyObj(g,o,p)&&!(g.objNames&&/Dais of Blood|Dais of th",
+  "nuevo": "'MORBID CONSECRATION':(g,p)=>g.objectives.some(o=>o.ctrl===p&&!whollyObj(g,o,p)&&!(g.objNames&&/Dais of Blood|Dais of th",
+  "estado": "SUPERVIVIENTE",
+  "oraculo": null,
+  "partidas_distintas_de_6": 0
  }
 ]

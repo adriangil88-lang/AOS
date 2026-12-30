@@ -152,6 +152,13 @@ function consultas(){const {g}=mkArena();const act=u=>!u.destroyed&&!u.reserve;c
   try{for(const flag of ['oncePerTurn','oncePerTurnArmy']){let n=0;const a={name:'Prueba '+flag,phase:'movement',who:'any',run:()=>{n++;}};a[flag]=true;h.abilities=[[a],[]];const L=h.abilityLog();h.useAbilities('movement');const n1=n;L.phase={};h.useAbilities('movement');
     if(n1!==1)viol('OT','habilidad '+flag+': la primera activación debe ejecutarse una vez (se ejecutó '+n1+')');else if(n!==1)viol('OT','habilidad '+flag+': se activó '+n+' veces en el mismo turno (debe ser una)');}}
   finally{h.abilities=oA;}}
+ // táctica «Morbid Consecration»: controlas un objetivo que NO está wholly en tu territorio y que no es un Dais of Blood / Dais of the Necropolis
+ {const t0=g.cfg.territory(0);let dentro=null,fuera=null;for(let x=2;x<=50&&!dentro;x+=1)for(let y=2;y<=38;y+=1){if([[x-2,y],[x+2,y],[x,y-2],[x,y+2]].every(([a,b])=>t0({x:a,y:b}))){dentro={x,y};break;}}
+  for(let x=2;x<=50&&!fuera;x+=1)for(let y=2;y<=38;y+=1){if(![[x-2,y],[x+2,y],[x,y-2],[x,y+2],[x,y]].some(([a,b])=>t0({x:a,y:b}))){fuera={x,y};break;}}
+  if(!dentro||!fuera)viol('MC','no se hallaron puntos dentro/fuera del territorio');else{const oO=g.objectives,oN=g.objNames;const ob=(pt,ctrl,name)=>({x:pt.x,y:pt.y,r:2,ctrl,type:'T',name:name||'x'});
+   try{g.objNames=o=>o.name;
+    for(const [objs,esp,nom] of [[[ob(fuera,0)],true,'controlado fuera de mi territorio'],[[ob(dentro,0)],false,'controlado wholly en mi territorio'],[[ob(fuera,1)],false,'fuera pero controlado por el rival'],[[ob(fuera,-1)],false,'fuera pero sin controlar'],[[ob(fuera,0,'Dais of Blood')],false,'Dais of Blood'],[[ob(fuera,0,'Dais of the Necropolis')],false,'Dais of the Necropolis'],[[ob(dentro,0),ob(fuera,0)],true,'uno dentro y otro fuera, ambos míos']]){g.objectives=objs;const r=!!g.tacticMet('MORBID CONSECRATION',0);if(r!==esp)viol('MC','Morbid Consecration con '+nom+': '+r+' (esperado '+esp+')');}}
+   finally{g.objectives=oO;g.objNames=oN;}}}
  // dividir ataques (Core): los objetivos adicionales ofrecidos excluyen al objetivo principal, destruidas, en reserva y fuera de alcance
  {const us=g.units.filter(x=>!x.destroyed&&!x.reserve);const att=us.find(x=>x.owner===0),oth=us.filter(x=>x!==att);if(oth.length<5)viol('SP','arena con menos de 5 unidades para probar splitTargets');else{
    const [t,v,d,r,f]=oth;const ag=g.agents[att.owner],oS=ag.splitTargets,oR=g.reach,oA=g.attack,oD=g.applyDamage,wS=att.weapons,dd=[d.destroyed,r.reserve];let got=null;
