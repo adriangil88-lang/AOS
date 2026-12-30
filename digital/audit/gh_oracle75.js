@@ -102,6 +102,16 @@ function consultas(){const {g}=mkArena();const act=u=>!u.destroyed&&!u.reserve;c
     u.fx=(u.fx||[]).filter(f=>!(f&&f.k==='ward'));u.ward=null;g.applyDamage(u,1,src);if(notas.length)viol('WN','sin ward se muestra la tabla de Protección al jugador ('+notas.length+')');
     notas.length=0;u.ward=5;g.applyDamage(u,1,src);if(notas.length!==1)viol('WN','con ward 5+ y jugador humano debe salir exactamente 1 tabla de Protección (salieron '+notas.length+')');}
    finally{g.note=oN;g.human=oH;u.ward=w0;u.fx=fx0;}}}
+ // táctica «Pitiless Murder»: 2+ unidades distintas del jugador atacaron SOLO al mismo enemigo (cada una con un único objetivo)
+ {const mine=g.units.filter(x=>x.owner===0&&!x.destroyed&&!x.reserve),foes=g.units.filter(x=>x.owner===1&&!x.destroyed&&!x.reserve);if(mine.length<3||foes.length<2)viol('PM','arena insuficiente para Pitiless Murder');else{
+   const tt0=g.tt,[a1,a2,a3]=mine,[e1,e2]=foes,mk=(...pares)=>({atk:new Map(pares.map(([u,...es])=>[u,new Set(es)]))});
+   try{g.tt=mk();if(g.tacticMet('PITILESS MURDER',0))viol('PM','sin ataques se cumple');
+    g.tt=mk([a1,e1]);if(g.tacticMet('PITILESS MURDER',0))viol('PM','una sola unidad atacando no basta');
+    g.tt=mk([a1,e1],[a2,e1]);if(!g.tacticMet('PITILESS MURDER',0))viol('PM','dos unidades atacando solo al mismo enemigo debe cumplirse');
+    g.tt=mk([a1,e1],[a2,e2]);if(g.tacticMet('PITILESS MURDER',0))viol('PM','dos unidades con enemigos distintos no se cumple');
+    g.tt=mk([a1,e1,e2],[a2,e1,e2]);if(g.tacticMet('PITILESS MURDER',0))viol('PM','unidades con varios objetivos cada una no cuentan');
+    g.tt=mk([a1,e1],[a2,e1],[a3,e2]);if(!g.tacticMet('PITILESS MURDER',0))viol('PM','2 unidades sobre e1 y 1 sobre e2: debe cumplirse');}
+   finally{g.tt=tt0;}}}
  // dividir ataques (Core): los objetivos adicionales ofrecidos excluyen al objetivo principal, destruidas, en reserva y fuera de alcance
  {const us=g.units.filter(x=>!x.destroyed&&!x.reserve);const att=us.find(x=>x.owner===0),oth=us.filter(x=>x!==att);if(oth.length<5)viol('SP','arena con menos de 5 unidades para probar splitTargets');else{
    const [t,v,d,r,f]=oth;const ag=g.agents[att.owner],oS=ag.splitTargets,oR=g.reach,oA=g.attack,oD=g.applyDamage,wS=att.weapons,dd=[d.destroyed,r.reserve];let got=null;
