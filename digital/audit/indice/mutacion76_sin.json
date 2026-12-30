@@ -319,15 +319,6 @@
   "oraculo": 24
  },
  {
-  "id": "l9_1",
-  "f": "gh_twists",
-  "linea": 20,
-  "orig": "const out=[];for(const o of objs){this._rec=this.humanSeats&&this.humanSeats.length?[]:null;const r=this.roll(p,'collaps",
-  "nuevo": "const out=[];for(const o of objs){this._rec=this.humanSeats||this.humanSeats.length?[]:null;const r=this.roll(p,'collaps",
-  "estado": "muerto",
-  "oraculo": 6
- },
- {
   "id": "l9_3",
   "f": "cards",
   "linea": 56,
@@ -345,5 +336,43 @@
   "nuevo": "if(ag||ag.pickCasualty&&!(this._casAuto&&this._casAuto===this._casEv+':'+u.id)){const r=ag.pickCasualty(this,u,reason||'",
   "estado": "muerto",
   "oraculo": 3
+ },
+ {
+  "id": "l9_5",
+  "f": "geom",
+  "linea": 41,
+  "orig": "/* peanas que se tocan o se solapan: no hay hueco; los «puntos más cercanos» coinciden (punto medio de los soportes sobr",
+  "nuevo": "/* peanas que se tocan o se solapan: no hay hueco; los «puntos más cercanos» coinciden (punto medio de los soportes sobr",
+  "estado": "SUPERVIVIENTE",
+  "oraculo": null,
+  "partidas_distintas_de_6": 0
+ },
+ {
+  "id": "l9_6",
+  "f": "turn",
+  "linea": 124,
+  "orig": "if(!free&&nm.some((m,i)=>dTo(m)>dTo(u.models[i])+1e-6))continue;                         // «no further from the target ",
+  "nuevo": "if(!free||nm.some((m,i)=>dTo(m)>dTo(u.models[i])+1e-6))continue;                         // «no further from the target ",
+  "estado": "muerto",
+  "oraculo": 37
+ },
+ {
+  "id": "l9_7",
+  "f": "dispatch",
+  "linea": 78,
+  "orig": "for(let guard=0;guard<200;guard++){",
+  "nuevo": "for(let guard=0;guard<=200;guard++){",
+  "estado": "SUPERVIVIENTE",
+  "oraculo": null,
+  "partidas_distintas_de_6": 0
+ },
+ {
+  "id": "l9_8",
+  "f": "game",
+  "linea": 99,
+  "orig": "weaponAbils(w){return (w.ab||'').split(/,\\s*/).map(s=>s.trim()).filter(s=>s&&s!=='-');}",
+  "nuevo": "weaponAbils(w){return (w.ab&&'').split(/,\\s*/).map(s=>s.trim()).filter(s=>s&&s!=='-');}",
+  "estado": "muerto",
+  "oraculo": 10
  }
 ]

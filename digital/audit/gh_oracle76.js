@@ -10,6 +10,8 @@
 // EQUIVALENTE lote 3: game.js:194 (`tgt.models.length>1`→`>=1`): fixCoherence ya tiene su propio guard `u.models.length>1`, con 1 modelo devuelve 0.
 // HEURÍSTICA lote 5: turn.js:27 (`r0>=want-1||L<1e-6`→`&&`): umbral de optimización del rodeo (si el movimiento recto queda a <1" de lo pedido se acepta sin buscar rodeos); ambos resultados son movimientos legales (la regla solo fija el máximo y las prohibiciones, probadas en NE/V1); LÍMITE: la elección del destino exacto es del jugador/IA, no una regla.
 // FRONTERA lote 4: abilities.js:42 (colocar modelos devueltos: `G2.gap(c,f)<=3`, cambio de operador/umbral): solo difiere con hueco exactamente 3" (conjunto de medida cero); LÍMITE: el motor usa <=3 aquí y <3 en withinC (C1) — decidir con una persona si «en combate» es 3" inclusivo.
+// EQUIVALENTE lote 9: dispatch.js:78 `guard<200`→`<=200`: tope de seguridad contra bucles infinitos (una iteración más), inalcanzable en partidas reales.
+// FRONTERA lote 9: geom.js:41 `d<=1e-9`→`<` (peanas que se tocan): d exactamente 1e-9 es medida cero; l9_3 (War of Attrition) fue hueco real, cubierto por WA en oráculo 75.
 // EQUIVALENTE lote 8: geom.js:27 (GJK, caso triángulo) `c[2]>=1`→`>1`: con c[2]===1 exacto el punto más cercano es el extremo q; ambas ramas dan el mismo v (solo cambia el simplex conservado, no la distancia).
 // FRONTERA lote 8: gh_twists.js:111 (Navigate the Tunnels, comprobación de caer dentro de otro terreno grande `m.x<T.x1`→`<=`): el punto de reaparición se muestrea en continuo; coincidir exactamente con el borde es medida cero (mismo límite que l1_8).
 // CÓDIGO NO USADO lote 8: game.js:28 (cast, `const hv=human||(...)`→`&&`): la variable `hv` se declara y no se vuelve a leer en toda la línea ni en el archivo; mutante equivalente.

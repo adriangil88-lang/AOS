@@ -742,3 +742,6 @@ Revisadas frase a frase `ghEruptionEnd/ghEruption`, `ghActivate`, `ghFightThroug
 
 ### Oráculo 76 — lote 8 (mutación, --sin 36,28)
 8 mutantes: muertos l8_1 (67), l8_4 (6), l8_7 (67), l8_8 (24). Hueco real: l8_2 (Grip of Death, cards.js:68) → cubierto por GD en oráculo 75, verificado con mutante real. Clasificados sin efecto: l8_3 (variable `hv` sin uso), l8_5 (gh_twists.js:111, frontera medida cero), l8_6 (geom.js:27 GJK, equivalente). Motor sin cambios.
+
+### Oráculo 76 — lote 9 (mutación, --sin 36,28)
+8 mutantes: muertos l9_1 (6), l9_4 (3), l9_6 (37), l9_8 (10). Hueco real: l9_3 (War of Attrition, cards.js:56 `&&`→`||`) → cubierto por WA en oráculo 75, verificado con mutante real sobre copia. Sin efecto: l9_5 (geom.js:41 frontera medida cero), l9_7 (dispatch.js:78 tope de seguridad). l9_2 sin entrada propia en la salida (relanzamientos); se repasa en la autoprueba final. Motor sin cambios.
