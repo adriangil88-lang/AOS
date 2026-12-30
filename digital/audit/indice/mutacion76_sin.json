@@ -319,63 +319,6 @@
   "oraculo": 24
  },
  {
-  "id": "l9_3",
-  "f": "cards",
-  "linea": 56,
-  "orig": "'WAR OF ATTRITION':(g,p)=>g.tt.destroyed[1-p].length>0&&g.tt.destroyed[1-p].length>g.tt.destroyed[p].length,",
-  "nuevo": "'WAR OF ATTRITION':(g,p)=>g.tt.destroyed[1-p].length>0||g.tt.destroyed[1-p].length>g.tt.destroyed[p].length,",
-  "estado": "SUPERVIVIENTE",
-  "oraculo": null,
-  "partidas_distintas_de_6": 0
- },
- {
-  "id": "l9_4",
-  "f": "game",
-  "linea": 213,
-  "orig": "if(ag&&ag.pickCasualty&&!(this._casAuto&&this._casAuto===this._casEv+':'+u.id)){const r=ag.pickCasualty(this,u,reason||'",
-  "nuevo": "if(ag||ag.pickCasualty&&!(this._casAuto&&this._casAuto===this._casEv+':'+u.id)){const r=ag.pickCasualty(this,u,reason||'",
-  "estado": "muerto",
-  "oraculo": 3
- },
- {
-  "id": "l9_5",
-  "f": "geom",
-  "linea": 41,
-  "orig": "/* peanas que se tocan o se solapan: no hay hueco; los «puntos más cercanos» coinciden (punto medio de los soportes sobr",
-  "nuevo": "/* peanas que se tocan o se solapan: no hay hueco; los «puntos más cercanos» coinciden (punto medio de los soportes sobr",
-  "estado": "SUPERVIVIENTE",
-  "oraculo": null,
-  "partidas_distintas_de_6": 0
- },
- {
-  "id": "l9_6",
-  "f": "turn",
-  "linea": 124,
-  "orig": "if(!free&&nm.some((m,i)=>dTo(m)>dTo(u.models[i])+1e-6))continue;                         // «no further from the target ",
-  "nuevo": "if(!free||nm.some((m,i)=>dTo(m)>dTo(u.models[i])+1e-6))continue;                         // «no further from the target ",
-  "estado": "muerto",
-  "oraculo": 37
- },
- {
-  "id": "l9_7",
-  "f": "dispatch",
-  "linea": 78,
-  "orig": "for(let guard=0;guard<200;guard++){",
-  "nuevo": "for(let guard=0;guard<=200;guard++){",
-  "estado": "SUPERVIVIENTE",
-  "oraculo": null,
-  "partidas_distintas_de_6": 0
- },
- {
-  "id": "l9_8",
-  "f": "game",
-  "linea": 99,
-  "orig": "weaponAbils(w){return (w.ab||'').split(/,\\s*/).map(s=>s.trim()).filter(s=>s&&s!=='-');}",
-  "nuevo": "weaponAbils(w){return (w.ab&&'').split(/,\\s*/).map(s=>s.trim()).filter(s=>s&&s!=='-');}",
-  "estado": "muerto",
-  "oraculo": 10
- },
- {
   "id": "l10_1",
   "f": "turn",
   "linea": 218,
@@ -449,6 +392,16 @@
   "linea": 24,
   "orig": "if(R.y0<=3||R.y1>=g.H-3)return false; // >3\" de ambos bordes largos",
   "nuevo": "if(R.y0<=3||R.y1>g.H-3)return false; // >3\" de ambos bordes largos",
+  "estado": "SUPERVIVIENTE",
+  "oraculo": null,
+  "partidas_distintas_de_6": 0
+ },
+ {
+  "id": "l9_2",
+  "f": "gh_twists",
+  "linea": 21,
+  "orig": "const t=r+contesters(this,o).length+(o===focus?fm:0);this.say(`  Collapsing Pass ${label(o)}: ${r}+${contesters(this,o).",
+  "nuevo": "const t=r+contesters(this,o).length+(o===focus?fm:0);this.say(`  Collapsing Pass ${label(o)}: ${r}+${contesters(this,o).",
   "estado": "SUPERVIVIENTE",
   "oraculo": null,
   "partidas_distintas_de_6": 0
