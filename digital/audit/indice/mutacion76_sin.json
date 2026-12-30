@@ -121,5 +121,70 @@
   "estado": "SUPERVIVIENTE",
   "oraculo": null,
   "partidas_distintas_de_6": 0
+ },
+ {
+  "id": "l5_2",
+  "f": "gh_tactics",
+  "linea": 42,
+  "orig": "C['4C']=()=>{const L=objs.filter(x=>g.objWithinTerr(x,o,false));return L.length>0&&L.every(ctl);};",
+  "nuevo": "C['4C']=()=>{const L=objs.filter(x=>g.objWithinTerr(x,o,false));return L.length>=0&&L.every(ctl);};",
+  "estado": "muerto",
+  "oraculo": 46
+ },
+ {
+  "id": "l5_3",
+  "f": "gh_twists",
+  "linea": 27,
+  "orig": "if(pl===6){g.lowLying=ud<0?true:ask(this,ud,'Hidden Under Ash-Clouds: ¿las nubes de ceniza están bajas?',['Sí','No'])===",
+  "nuevo": "if(pl===6){g.lowLying=ud<=0?true:ask(this,ud,'Hidden Under Ash-Clouds: ¿las nubes de ceniza están bajas?',['Sí','No'])==",
+  "estado": "muerto",
+  "oraculo": 6
+ },
+ {
+  "id": "l5_4",
+  "f": "turn",
+  "linea": 27,
+  "orig": "if(r0>=want-1||L<1e-6||this._noDetour)return r0;",
+  "nuevo": "if(r0>=want-1&&L<1e-6||this._noDetour)return r0;",
+  "estado": "SUPERVIVIENTE",
+  "oraculo": null,
+  "partidas_distintas_de_6": 0
+ },
+ {
+  "id": "l5_5",
+  "f": "gh_twists",
+  "linea": 46,
+  "orig": "P.ghPlaceCtl=function(q){const s=[0,0];for(const u of this.live()){if(u.models.some(m=>Math.hypot(m.x-q.x,m.y-q.y)-m.r<=",
+  "nuevo": "P.ghPlaceCtl=function(q){const s=[0,0];for(const u of this.live()){if(u.models.some(m=>Math.hypot(m.x-q.x,m.y-q.y)-m.r<3",
+  "estado": "SUPERVIVIENTE",
+  "oraculo": null,
+  "partidas_distintas_de_6": 0
+ },
+ {
+  "id": "l5_6",
+  "f": "gh_twists",
+  "linea": 102,
+  "orig": "P.ghMovement=function(p){const g=this.gh;if(g.plan!==4)return;const tok=this.terrain.filter(T=>T.passage);if(tok.length<",
+  "nuevo": "P.ghMovement=function(p){const g=this.gh;if(g.plan!==4)return;const tok=this.terrain.filter(T=>T.passage);if(tok.length<",
+  "estado": "muerto",
+  "oraculo": 6
+ },
+ {
+  "id": "l5_7",
+  "f": "gh_tactics",
+  "linea": 29,
+  "orig": "C['2A']=()=>{const L=mine.filter(u=>whollyOutT(g,u,p)&&dist6(g,u,p));for(let i=0;i<L.length;i++)for(let j=i+1;j<L.length",
+  "nuevo": "C['2A']=()=>{const L=mine.filter(u=>whollyOutT(g,u,p)&&dist6(g,u,p));for(let i=0;i<L.length;i++)for(let j=i+0;j<L.length",
+  "estado": "muerto",
+  "oraculo": 3
+ },
+ {
+  "id": "l5_8",
+  "f": "game",
+  "linea": 148,
+  "orig": "if(hit&&hr<=3&&this.fx(tgt,'failLow',ctx).has)hit=false;",
+  "nuevo": "if(hit||hr<=3&&this.fx(tgt,'failLow',ctx).has)hit=false;",
+  "estado": "muerto",
+  "oraculo": 10
  }
 ]
