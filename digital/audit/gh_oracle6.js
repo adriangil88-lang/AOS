@@ -137,6 +137,10 @@ const ctrOf=(g,o)=>g.live().filter(u=>u.models.some(m=>Math.hypot(m.x-o.x,m.y-o.
  if(Math.hypot(c1.x-c0.x,c1.y-c0.y)<5||near2>8)viol('P4-tunnel',`con 2 pasajes la unidad no se desplazó al otro (centro ${c1.x.toFixed(1)},${c1.y.toFixed(1)}; hueco al destino ${near2.toFixed(1)})`);
  const g2=mkGame(4);away(g2);g2.terrain=[{kind:'Pasaje A',x0:8,y0:18,x1:12,y1:22,cx:10,cy:20,passage:true}];const u2=g2.units.find(x=>x.owner===0&&!x.reserve&&!x.destroyed);at(u2,10,20);const d0=g2.centroid(u2);g2.agents.forEach(a=>{a.yesno=()=>true;});g2.ghMovement(0);const d1=g2.centroid(u2);hit('P4-tunnel');
  if(Math.hypot(d1.x-d0.x,d1.y-d0.y)>1e-9)viol('P4-tunnel','con un solo pasaje la unidad no puede moverse');}
+// ================= E13 Plan 4 Shifting Passages: el underdog (J1 o J2) puede reubicar los 2 pasajes; sin underdog no pasa nada =================
+{for(const ud of [-1,0,1]){const g=mkGame(4);away(g);g.terrain=[0,1,2].map(i=>({kind:'Bosque'+i,x0:8+i*14,y0:18,x1:12+i*14,y1:22,cx:10+i*14,cy:20,passage:false}));g.underdogP=ud;g.agents.forEach(a=>{a.yesno=()=>true;});setChoose(g,(gm,name,list)=>list[0]);
+ try{g.ghTerrainStartRound();}catch(e){viol('P4-shift','excepción: '+e.message);}hit('P4-shift');const n=g.terrain.filter(T=>T.passage).length;
+ if(ud<0&&n!==0)viol('P4-shift','sin underdog no deben aparecer pasajes ('+n+')');if(ud>=0&&n!==2)viol('P4-shift','underdog J'+(ud+1)+': deben quedar exactamente 2 pasajes (hay '+n+')');}}
 // ================= informe =================
 console.log('GH oráculo 6 (twists y Place of Power por experimento)');console.log('Comprobaciones:',JSON.stringify(CHK));
 if(!V.length)console.log('Sin violaciones');else{const by={};V.forEach(v=>{const k=v.split(':')[0];(by[k]=by[k]||[]).push(v);});for(const k in by)console.log(`  ${k}: ${by[k].length} · ej: ${by[k].slice(0,2).join(' | ')}`);}

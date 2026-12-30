@@ -92,5 +92,52 @@
   "nuevo": "const pk=ag.choose?ag.choose(this,'Eruption of Fury: ¿cuántos dados de rabia gastas?',opts,{unit:u}):String(max);const n",
   "estado": "muerto",
   "oraculo": 3
+ },
+ {
+  "id": "l4_1",
+  "f": "split",
+  "linea": 8,
+  "orig": "if(mode==='ranged'){const r2=this.wRange(att,w);if(this.guardFar(t)&&!t.models.some(x=>G.gap(m,x)<=12+1e-9))return false",
+  "nuevo": "if(mode==='ranged'){const r2=this.wRange(att,w);if(this.guardFar(t)||!t.models.some(x=>G.gap(m,x)<=12+1e-9))return false",
+  "estado": "muerto",
+  "oraculo": 52
+ },
+ {
+  "id": "l4_2",
+  "f": "abilities",
+  "linea": 42,
+  "orig": "for(const o of this.units){if(o.owner===u.owner||o.destroyed||o.reserve||combatFoes.has(o))continue;for(const f of o.mod",
+  "nuevo": "for(const o of this.units){if(o.owner===u.owner||o.destroyed||o.reserve||combatFoes.has(o))continue;for(const f of o.mod",
+  "estado": "SUPERVIVIENTE",
+  "oraculo": null,
+  "partidas_distintas_de_6": 0
+ },
+ {
+  "id": "l4_3",
+  "f": "turn",
+  "linea": 49,
+  "orig": "if((rule==='noCombat'||rule==='noCombatEnd')&&enemies.some(e=>G.withinC(tmp,e)&&this.visible(tmp,e,true)))continue;     ",
+  "nuevo": "if((rule==='noCombat'||rule==='noCombatEnd')||enemies.some(e=>G.withinC(tmp,e)&&this.visible(tmp,e,true)))continue;     ",
+  "estado": "muerto",
+  "oraculo": 67
+ },
+ {
+  "id": "l4_4",
+  "f": "gh",
+  "linea": 78,
+  "orig": "const max=g.rage[p];const ag=this.agents[p];const opts=[];for(let i=0;i<=max;i++)opts.push(String(i));",
+  "nuevo": "const max=g.rage[p];const ag=this.agents[p];const opts=[];for(let i=0;i<max;i++)opts.push(String(i));",
+  "estado": "muerto",
+  "oraculo": 3
+ },
+ {
+  "id": "l4_5",
+  "f": "gh_twists",
+  "linea": 90,
+  "orig": "if(pl===4&&ud>=0){const p=ud,fs=feats(this).filter(T=>!T.pop||true);if(fs.length>=2&&yesno(this,p,'Shifting Passages: ¿u",
+  "nuevo": "if(pl===4&&ud>0){const p=ud,fs=feats(this).filter(T=>!T.pop||true);if(fs.length>=2&&yesno(this,p,'Shifting Passages: ¿us",
+  "estado": "SUPERVIVIENTE",
+  "oraculo": null,
+  "partidas_distintas_de_6": 0
  }
 ]
