@@ -143,6 +143,10 @@ function consultas(){const {g}=mkArena();const act=u=>!u.destroyed&&!u.reserve;c
    if(err)viol('RL','sin objetivo de carga ni Race for the Loot, el turno falla: '+String(err.message).slice(0,90));
    if(cargas>0)viol('RL','se declaró una carga ('+cargas+') sin objetivo de carga ni Race for the Loot activa');}
   finally{ag.chargeTarget=oC;h.doCharge=oD;}}
+ // táctica «Hold the Centre»: 2 o más de tus unidades a 3" o menos del centro (borde de peana)
+ {const oL=g.live,cx=g.W/2,cy=g.H/2,fu=d=>({models:[{x:cx+d,y:cy,r:1}]});
+  try{for(const [ds,esp,nom] of [[[],false,'ninguna'],[[0],false,'una'],[[0,10],false,'una dentro y otra lejos'],[[0,0],true,'dos'],[[0,4],true,'una en el centro y otra con el borde a 3" justos'],[[0,4.01],false,'borde a más de 3"'],[[0,0,0],true,'tres']]){g.live=()=>ds.map(fu);const r=!!g.tacticMet('HOLD THE CENTRE',0);if(r!==esp)viol('HC','Hold the Centre con '+nom+': '+r+' (esperado '+esp+')');}}
+  finally{g.live=oL;}}
  // dividir ataques (Core): los objetivos adicionales ofrecidos excluyen al objetivo principal, destruidas, en reserva y fuera de alcance
  {const us=g.units.filter(x=>!x.destroyed&&!x.reserve);const att=us.find(x=>x.owner===0),oth=us.filter(x=>x!==att);if(oth.length<5)viol('SP','arena con menos de 5 unidades para probar splitTargets');else{
    const [t,v,d,r,f]=oth;const ag=g.agents[att.owner],oS=ag.splitTargets,oR=g.reach,oA=g.attack,oD=g.applyDamage,wS=att.weapons,dd=[d.destroyed,r.reserve];let got=null;

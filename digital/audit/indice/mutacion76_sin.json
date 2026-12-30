@@ -393,5 +393,24 @@
   "nuevo": "oaBlocked(att,tgt){if(!this.fx(tgt,'oneAttacker',{}).has)return false;const k=this.round*10+this.turn+'.'+this.phase;ret",
   "estado": "muerto",
   "oraculo": 25
+ },
+ {
+  "id": "l10_3",
+  "f": "cards",
+  "linea": 70,
+  "orig": "'HOLD THE CENTRE':(g,p)=>g.live(p).filter(u=>nearPt(u,{x:g.W/2,y:g.H/2},3)).length>=2,",
+  "nuevo": "'HOLD THE CENTRE':(g,p)=>g.live(p).filter(u=>nearPt(u,{x:g.W/2,y:g.H/2},3)).length>2,",
+  "estado": "SUPERVIVIENTE",
+  "oraculo": null,
+  "partidas_distintas_de_6": 0
+ },
+ {
+  "id": "l10_4",
+  "f": "turn",
+  "linea": 175,
+  "orig": "for(const f of (this.fightReactions||[])){const u2=f(u,pickP);if(u2&&this.canFight(u2)&&allowed(u2))this.doFight(u2);}",
+  "nuevo": "for(const f of (this.fightReactions||[])){const u2=f(u,pickP);if(u2||this.canFight(u2)&&allowed(u2))this.doFight(u2);}",
+  "estado": "muerto",
+  "oraculo": 24
  }
 ]
