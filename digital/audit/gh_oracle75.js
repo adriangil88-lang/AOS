@@ -132,6 +132,10 @@ function consultas(){const {g}=mkArena();const act=u=>!u.destroyed&&!u.reserve;c
     g.objectives=[ob(fuera,0),ob(fuera,-1,6)];if(g.tacticMet('THE GRIP OF DEATH',0))viol('GD','el segundo objetivo no está controlado por nadie: no debe contar');
     g.objectives=[ob(fuera,0)];if(g.tacticMet('THE GRIP OF DEATH',0))viol('GD','con un solo objetivo no se cumple');}
    finally{g.objectives=oO;}}}
+ // táctica «War of Attrition»: destruiste más unidades enemigas que las que perdiste (y al menos una)
+ {const oTT=g.tt,mk=n=>Array.from({length:n},(_,i)=>i);
+  try{for(const [e,m,esp] of [[0,0,false],[1,0,true],[2,1,true],[1,1,false],[1,2,false],[0,3,false],[3,3,false]]){g.tt={destroyed:[mk(m),mk(e)]};const r=!!g.tacticMet('WAR OF ATTRITION',0);if(r!==esp)viol('WA','War of Attrition con '+e+' enemigas y '+m+' propias destruidas: '+r+' (esperado '+esp+')');}}
+  finally{g.tt=oTT;}}
  // dividir ataques (Core): los objetivos adicionales ofrecidos excluyen al objetivo principal, destruidas, en reserva y fuera de alcance
  {const us=g.units.filter(x=>!x.destroyed&&!x.reserve);const att=us.find(x=>x.owner===0),oth=us.filter(x=>x!==att);if(oth.length<5)viol('SP','arena con menos de 5 unidades para probar splitTargets');else{
    const [t,v,d,r,f]=oth;const ag=g.agents[att.owner],oS=ag.splitTargets,oR=g.reach,oA=g.attack,oD=g.applyDamage,wS=att.weapons,dd=[d.destroyed,r.reserve];let got=null;

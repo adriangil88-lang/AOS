@@ -317,5 +317,33 @@
   "nuevo": "const ag=this.agents[att.owner];const pick=(att._chosen||att._chosen[gname]&&opts.includes(att._chosen[gname]))?att._cho",
   "estado": "muerto",
   "oraculo": 24
+ },
+ {
+  "id": "l9_1",
+  "f": "gh_twists",
+  "linea": 20,
+  "orig": "const out=[];for(const o of objs){this._rec=this.humanSeats&&this.humanSeats.length?[]:null;const r=this.roll(p,'collaps",
+  "nuevo": "const out=[];for(const o of objs){this._rec=this.humanSeats||this.humanSeats.length?[]:null;const r=this.roll(p,'collaps",
+  "estado": "muerto",
+  "oraculo": 6
+ },
+ {
+  "id": "l9_3",
+  "f": "cards",
+  "linea": 56,
+  "orig": "'WAR OF ATTRITION':(g,p)=>g.tt.destroyed[1-p].length>0&&g.tt.destroyed[1-p].length>g.tt.destroyed[p].length,",
+  "nuevo": "'WAR OF ATTRITION':(g,p)=>g.tt.destroyed[1-p].length>0||g.tt.destroyed[1-p].length>g.tt.destroyed[p].length,",
+  "estado": "SUPERVIVIENTE",
+  "oraculo": null,
+  "partidas_distintas_de_6": 0
+ },
+ {
+  "id": "l9_4",
+  "f": "game",
+  "linea": 213,
+  "orig": "if(ag&&ag.pickCasualty&&!(this._casAuto&&this._casAuto===this._casEv+':'+u.id)){const r=ag.pickCasualty(this,u,reason||'",
+  "nuevo": "if(ag||ag.pickCasualty&&!(this._casAuto&&this._casAuto===this._casEv+':'+u.id)){const r=ag.pickCasualty(this,u,reason||'",
+  "estado": "muerto",
+  "oraculo": 3
  }
 ]
