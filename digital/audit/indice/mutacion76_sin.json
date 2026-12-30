@@ -262,22 +262,60 @@
   "oraculo": 3
  },
  {
-  "id": "l8_1",
+  "id": "l8_3",
+  "f": "game",
+  "linea": 28,
+  "orig": "cast(owner,unit){const b={v:0};if(this.emit)this.emit('castBonus',{owner,unit,bonus:b});const hv=this.human(owner)||(thi",
+  "nuevo": "cast(owner,unit){const b={v:0};if(this.emit)this.emit('castBonus',{owner,unit,bonus:b});const hv=this.human(owner)&&(thi",
+  "estado": "SUPERVIVIENTE",
+  "oraculo": null,
+  "partidas_distintas_de_6": 0
+ },
+ {
+  "id": "l8_4",
+  "f": "geom",
+  "linea": 72,
+  "orig": "const need=placed.length>=2?2:1;if(cnt<need)continue;const sc=cnt*100-d;if(!best||sc>best.sc)best={a,b,sc};}",
+  "nuevo": "const need=placed.length>=2?2:1;if(cnt<need)continue;const sc=cnt*100-d;if(!best&&sc>best.sc)best={a,b,sc};}",
+  "estado": "muerto",
+  "oraculo": 6
+ },
+ {
+  "id": "l8_5",
+  "f": "gh_twists",
+  "linea": 111,
+  "orig": "if(this.inBoard(nm2)&&!this.overlapAny(u,nm2)&&wholly(u,D,6)&&this.live(1-p).every(e=>G.unitGap(u,e)>9)&&!this.terrain.s",
+  "nuevo": "if(this.inBoard(nm2)&&!this.overlapAny(u,nm2)&&wholly(u,D,6)&&this.live(1-p).every(e=>G.unitGap(u,e)>9)&&!this.terrain.s",
+  "estado": "SUPERVIVIENTE",
+  "oraculo": null,
+  "partidas_distintas_de_6": 0
+ },
+ {
+  "id": "l8_6",
+  "f": "geom",
+  "linea": 27,
+  "orig": "const c=best.c;if(c[2]<=0){P=[best.p];v=P[0];}else if(c[2]>=1){P=[best.q];v=P[0];}else{P=[best.p,best.q];v=[c[0],c[1]];}",
+  "nuevo": "const c=best.c;if(c[2]<0){P=[best.p];v=P[0];}else if(c[2]>=1){P=[best.q];v=P[0];}else{P=[best.p,best.q];v=[c[0],c[1]];}}",
+  "estado": "SUPERVIVIENTE",
+  "oraculo": null,
+  "partidas_distintas_de_6": 0
+ },
+ {
+  "id": "l8_7",
   "f": "turn",
-  "linea": 21,
-  "orig": "P._translate0=function(u,dest,maxD,rule){if(u.models.some(G.isOval)){const r=this._translate(u,dest,maxD,rule,true);if(r",
-  "nuevo": "P._translate0=function(u,dest,maxD,rule){if(u.models.some(G.isOval)){const r=this._translate(u,dest,maxD,rule,true);if(r",
+  "linea": 45,
+  "orig": "if(!(pcT&&pcT.detour)&&d>=dEnter-1e-9)continue; // trayecto recto: no entrar en combate en ninguna parte del movimiento",
+  "nuevo": "if(!(pcT||pcT.detour)&&d>=dEnter-1e-9)continue; // trayecto recto: no entrar en combate en ninguna parte del movimiento",
   "estado": "muerto",
   "oraculo": 67
  },
  {
-  "id": "l8_2",
-  "f": "cards",
-  "linea": 68,
-  "orig": "'THE GRIP OF DEATH':(g,p)=>g.objectives.filter(o=>o.ctrl===p&&!whollyObj(g,o,p)).length>=2,",
-  "nuevo": "'THE GRIP OF DEATH':(g,p)=>g.objectives.filter(o=>o.ctrl===p||!whollyObj(g,o,p)).length>=2,",
-  "estado": "SUPERVIVIENTE",
-  "oraculo": null,
-  "partidas_distintas_de_6": 0
+  "id": "l8_8",
+  "f": "game",
+  "linea": 109,
+  "orig": "const ag=this.agents[att.owner];const pick=(att._chosen&&att._chosen[gname]&&opts.includes(att._chosen[gname]))?att._cho",
+  "nuevo": "const ag=this.agents[att.owner];const pick=(att._chosen||att._chosen[gname]&&opts.includes(att._chosen[gname]))?att._cho",
+  "estado": "muerto",
+  "oraculo": 24
  }
 ]
