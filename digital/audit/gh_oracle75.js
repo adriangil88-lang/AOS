@@ -136,6 +136,13 @@ function consultas(){const {g}=mkArena();const act=u=>!u.destroyed&&!u.reserve;c
  {const oTT=g.tt,mk=n=>Array.from({length:n},(_,i)=>i);
   try{for(const [e,m,esp] of [[0,0,false],[1,0,true],[2,1,true],[1,1,false],[1,2,false],[0,3,false],[3,3,false]]){g.tt={destroyed:[mk(m),mk(e)]};const r=!!g.tacticMet('WAR OF ATTRITION',0);if(r!==esp)viol('WA','War of Attrition con '+e+' enemigas y '+m+' propias destruidas: '+r+' (esperado '+esp+')');}}
   finally{g.tt=oTT;}}
+ // fase de carga: una unidad sin objetivo de carga y SIN «Race for the Loot» activa no debe cargar a una reliquia (ni fallar)
+ {const {g:h}=mkArena();const ag=h.agents[0],oC=ag.chargeTarget,oD=h.doCharge;let cargas=0,err=null;
+  try{ag.chargeTarget=()=>null;h.raceLoot=undefined;h.doCharge=function(){cargas++;return oD.apply(this,arguments);};
+   try{h.runTurn(0);}catch(e){err=e;}
+   if(err)viol('RL','sin objetivo de carga ni Race for the Loot, el turno falla: '+String(err.message).slice(0,90));
+   if(cargas>0)viol('RL','se declaró una carga ('+cargas+') sin objetivo de carga ni Race for the Loot activa');}
+  finally{ag.chargeTarget=oC;h.doCharge=oD;}}
  // dividir ataques (Core): los objetivos adicionales ofrecidos excluyen al objetivo principal, destruidas, en reserva y fuera de alcance
  {const us=g.units.filter(x=>!x.destroyed&&!x.reserve);const att=us.find(x=>x.owner===0),oth=us.filter(x=>x!==att);if(oth.length<5)viol('SP','arena con menos de 5 unidades para probar splitTargets');else{
    const [t,v,d,r,f]=oth;const ag=g.agents[att.owner],oS=ag.splitTargets,oR=g.reach,oA=g.attack,oD=g.applyDamage,wS=att.weapons,dd=[d.destroyed,r.reserve];let got=null;

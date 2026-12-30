@@ -374,5 +374,24 @@
   "nuevo": "weaponAbils(w){return (w.ab&&'').split(/,\\s*/).map(s=>s.trim()).filter(s=>s&&s!=='-');}",
   "estado": "muerto",
   "oraculo": 10
+ },
+ {
+  "id": "l10_1",
+  "f": "turn",
+  "linea": 218,
+  "orig": "if(t)this.doCharge(u,t);else if(u.models.length&&this.raceLoot&&this.raceLoot.p===p&&this.raceLoot.k===tk(this)&&this.re",
+  "nuevo": "if(t)this.doCharge(u,t);else if(u.models.length&&this.raceLoot&&this.raceLoot.p===p&&this.raceLoot.k===tk(this)&&this.re",
+  "estado": "SUPERVIVIENTE",
+  "oraculo": null,
+  "partidas_distintas_de_6": 0
+ },
+ {
+  "id": "l10_2",
+  "f": "game",
+  "linea": 82,
+  "orig": "oaBlocked(att,tgt){if(!this.fx(tgt,'oneAttacker',{}).has)return false;const k=this.round*10+this.turn+'.'+this.phase;ret",
+  "nuevo": "oaBlocked(att,tgt){if(!this.fx(tgt,'oneAttacker',{}).has)return false;const k=this.round*10+this.turn+'.'+this.phase;ret",
+  "estado": "muerto",
+  "oraculo": 25
  }
 ]
