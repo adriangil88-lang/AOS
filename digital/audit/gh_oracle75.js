@@ -122,6 +122,16 @@ function consultas(){const {g}=mkArena();const act=u=>!u.destroyed&&!u.reserve;c
  // distancia entre un rectángulo alineado y un objetivo rectangular (terrenos/reliquias sobre objetivos): valores exactos
  {const GG=require('../engine/geom.js');const R={x0:0,y0:0,x1:4,y1:4},cs=[[{x:10,y:2,w:4,h:2,rot:0},4,'separado en x'],[{x:3,y:2,w:4,h:2,rot:0},0,'solapado'],[{x:7,y:7,w:2,h:2,rot:0},Math.hypot(2,2),'esquina contra esquina'],[{x:8,y:2,w:2,h:2,rot:Math.PI/4},8-Math.SQRT2-4,'girado 45°'],[{x:2,y:2,w:20,h:1,rot:0},0,'cruce de aristas sin vértice dentro'],[{x:2,y:-5,w:2,h:4,rot:0},3,'por debajo']];
   for(const [o,esp,nom] of cs){let r;try{r=GG.rectObjDist(R,o);}catch(e){viol('RO','rectObjDist lanza excepción ('+nom+'): '+e.message);continue;}if(!(Math.abs(r-esp)<1e-6))viol('RO','rectObjDist '+nom+': '+r.toFixed(4)+' (esperado '+esp.toFixed(4)+')');}}
+ // táctica «The Grip of Death»: controlas 2+ objetivos que NO están wholly en tu territorio
+ {const t0=g.cfg.territory(0);let dentro=null,fuera=null;for(let x=2;x<=50&&!dentro;x+=1)for(let y=2;y<=38;y+=1){if([[x-2,y],[x+2,y],[x,y-2],[x,y+2]].every(([a,b])=>t0({x:a,y:b}))){dentro={x,y};break;}}
+  for(let x=2;x<=50&&!fuera;x+=1)for(let y=2;y<=38;y+=1){if(![[x-2,y],[x+2,y],[x,y-2],[x,y+2],[x,y]].some(([a,b])=>t0({x:a,y:b}))){fuera={x,y};break;}}
+  if(!dentro||!fuera)viol('GD','no se hallaron puntos dentro/fuera del territorio');else{const oO=g.objectives;const ob=(pt,ctrl,dx=0)=>({x:pt.x+dx,y:pt.y,r:2,ctrl,type:'T',name:'x'});
+   try{g.objectives=[ob(fuera,0),ob(fuera,0,6)];if(!g.tacticMet('THE GRIP OF DEATH',0))viol('GD','2 objetivos controlados fuera de mi territorio deben cumplir');
+    g.objectives=[ob(fuera,0),ob(dentro,0)];if(g.tacticMet('THE GRIP OF DEATH',0))viol('GD','un objetivo controlado está wholly en mi territorio: solo 1 vale');
+    g.objectives=[ob(fuera,0),ob(fuera,1,6)];if(g.tacticMet('THE GRIP OF DEATH',0))viol('GD','el segundo objetivo lo controla el rival: no debe contar');
+    g.objectives=[ob(fuera,0),ob(fuera,-1,6)];if(g.tacticMet('THE GRIP OF DEATH',0))viol('GD','el segundo objetivo no está controlado por nadie: no debe contar');
+    g.objectives=[ob(fuera,0)];if(g.tacticMet('THE GRIP OF DEATH',0))viol('GD','con un solo objetivo no se cumple');}
+   finally{g.objectives=oO;}}}
  // dividir ataques (Core): los objetivos adicionales ofrecidos excluyen al objetivo principal, destruidas, en reserva y fuera de alcance
  {const us=g.units.filter(x=>!x.destroyed&&!x.reserve);const att=us.find(x=>x.owner===0),oth=us.filter(x=>x!==att);if(oth.length<5)viol('SP','arena con menos de 5 unidades para probar splitTargets');else{
    const [t,v,d,r,f]=oth;const ag=g.agents[att.owner],oS=ag.splitTargets,oR=g.reach,oA=g.attack,oD=g.applyDamage,wS=att.weapons,dd=[d.destroyed,r.reserve];let got=null;

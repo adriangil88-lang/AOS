@@ -260,5 +260,24 @@
   "nuevo": "C['4C']=()=>{const L=objs.filter(x=>g.objWithinTerr(x,o,false));return L.length>0||L.every(ctl);};",
   "estado": "muerto",
   "oraculo": 3
+ },
+ {
+  "id": "l8_1",
+  "f": "turn",
+  "linea": 21,
+  "orig": "P._translate0=function(u,dest,maxD,rule){if(u.models.some(G.isOval)){const r=this._translate(u,dest,maxD,rule,true);if(r",
+  "nuevo": "P._translate0=function(u,dest,maxD,rule){if(u.models.some(G.isOval)){const r=this._translate(u,dest,maxD,rule,true);if(r",
+  "estado": "muerto",
+  "oraculo": 67
+ },
+ {
+  "id": "l8_2",
+  "f": "cards",
+  "linea": 68,
+  "orig": "'THE GRIP OF DEATH':(g,p)=>g.objectives.filter(o=>o.ctrl===p&&!whollyObj(g,o,p)).length>=2,",
+  "nuevo": "'THE GRIP OF DEATH':(g,p)=>g.objectives.filter(o=>o.ctrl===p||!whollyObj(g,o,p)).length>=2,",
+  "estado": "SUPERVIVIENTE",
+  "oraculo": null,
+  "partidas_distintas_de_6": 0
  }
 ]
