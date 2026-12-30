@@ -206,5 +206,43 @@
   "estado": "SUPERVIVIENTE",
   "oraculo": null,
   "partidas_distintas_de_6": 0
+ },
+ {
+  "id": "l6_3",
+  "f": "terrain",
+  "linea": 100,
+  "orig": "const tryPack=(u,att)=>{const pts=[];for(let x=1;x<=this.W-1;x+=0.5)for(let y=1;y<=this.H-1;y+=0.5)if(this.cfg.territory",
+  "nuevo": "const tryPack=(u,att)=>{const pts=[];for(let x=1;x<=this.W-1;x+=0.5)for(let y=1;y<=this.H-1;y+=0.5)if(this.cfg.territory",
+  "estado": "SUPERVIVIENTE",
+  "oraculo": null,
+  "partidas_distintas_de_6": 0
+ },
+ {
+  "id": "l6_4",
+  "f": "gh_twists",
+  "linea": 100,
+  "orig": "P.ghGateway=function(p){return this.terrain.some(T=>T.pop&&[[T.x0,T.y0],[T.x1,T.y0],[T.x0,T.y1],[T.x1,T.y1]].every(([x,y",
+  "nuevo": "P.ghGateway=function(p){return this.terrain.some(T=>T.pop||[[T.x0,T.y0],[T.x1,T.y0],[T.x0,T.y1],[T.x1,T.y1]].every(([x,y",
+  "estado": "SUPERVIVIENTE",
+  "oraculo": null,
+  "partidas_distintas_de_6": 0
+ },
+ {
+  "id": "l6_5",
+  "f": "turn",
+  "linea": 244,
+  "orig": "this.round=NR;this.over=true;this.say(`FIN: VP ${this.vp.join(' - ')}`);if(this.cfg.gh&&this.vp[0]===this.vp[1]&&this.gh",
+  "nuevo": "this.round=NR;this.over=true;this.say(`FIN: VP ${this.vp.join(' - ')}`);if(this.cfg.gh&&this.vp[0]===this.vp[1]&&this.gh",
+  "estado": "muerto",
+  "oraculo": 7
+ },
+ {
+  "id": "l6_6",
+  "f": "game",
+  "linea": 180,
+  "orig": "dmgVal(att,tgt,w,mode,ctx){let d=this.rng.expr(w.d);{const ds=this.fx(att,'dmgSet',{...ctx,w}).set;if(ds!==null&&ds!==un",
+  "nuevo": "dmgVal(att,tgt,w,mode,ctx){let d=this.rng.expr(w.d);{const ds=this.fx(att,'dmgSet',{...ctx,w}).set;if(ds!==null||ds!==un",
+  "estado": "muerto",
+  "oraculo": 3
  }
 ]

@@ -141,6 +141,17 @@ const ctrOf=(g,o)=>g.live().filter(u=>u.models.some(m=>Math.hypot(m.x-o.x,m.y-o.
 {for(const ud of [-1,0,1]){const g=mkGame(4);away(g);g.terrain=[0,1,2].map(i=>({kind:'Bosque'+i,x0:8+i*14,y0:18,x1:12+i*14,y1:22,cx:10+i*14,cy:20,passage:false}));g.underdogP=ud;g.agents.forEach(a=>{a.yesno=()=>true;});setChoose(g,(gm,name,list)=>list[0]);
  try{g.ghTerrainStartRound();}catch(e){viol('P4-shift','excepción: '+e.message);}hit('P4-shift');const n=g.terrain.filter(T=>T.passage).length;
  if(ud<0&&n!==0)viol('P4-shift','sin underdog no deben aparecer pasajes ('+n+')');if(ud>=0&&n!==2)viol('P4-shift','underdog J'+(ud+1)+': deben quedar exactamente 2 pasajes (hay '+n+')');}}
+// ================= E14 Plan 1 Secure the Gateway: solo cuenta un Place of Power wholly en TU territorio y controlado por ti =================
+{const g=mkGame(1);away(g);const caja=(pl)=>{for(let x=2;x<=50;x+=1)for(let y=2;y<=38;y+=1){const t=g.cfg.territory(pl);if([[x,y],[x+4,y],[x,y+4],[x+4,y+4]].every(([a,b])=>t({x:a,y:b})))return {x0:x,y0:y,x1:x+4,y1:y+4,cx:x+2,cy:y+2};}return null;};
+ const c0=caja(0),c1=caja(1);if(!c0||!c1)viol('P1-gateway','no se hallaron cajas en los territorios');else{const U=pl=>g.units.find(x=>x.owner===pl&&!x.reserve&&!x.destroyed);const old=g.terrain;
+  const unit=(pl,c)=>{for(const m of U(pl).models){m.x=c.cx;m.y=c.cy;}};
+  try{g.terrain=[{...c0,kind:'Place of Power',pop:true}];unit(0,c0);hit('P1-gateway');g._tpick=null;
+   if(!g.ghGateway(0))viol('P1-gateway','PoP en mi territorio y controlado por mí: debe contar');
+   if(g.ghGateway(1))viol('P1-gateway','el rival no controla ni tiene en su territorio ese PoP: no debe contar');
+   g.terrain=[{...c0,kind:'Bosque',pop:false}];g._tpick=null;if(g.ghGateway(0))viol('P1-gateway','un terreno que no es Place of Power no cuenta');
+   g.terrain=[{...c1,kind:'Place of Power',pop:true}];unit(0,c1);g._tpick=null;if(g.ghGateway(0))viol('P1-gateway','PoP en territorio ENEMIGO no debe contar');
+   g.terrain=[{...c0,kind:'Place of Power',pop:true}];unit(0,{cx:-80,cy:-80});unit(1,{cx:-80,cy:-80});g._tpick=null;if(g.ghGateway(0))viol('P1-gateway','PoP en mi territorio pero sin controlar no debe contar');}
+  finally{g.terrain=old;g._tpick=null;}}}
 // ================= informe =================
 console.log('GH oráculo 6 (twists y Place of Power por experimento)');console.log('Comprobaciones:',JSON.stringify(CHK));
 if(!V.length)console.log('Sin violaciones');else{const by={};V.forEach(v=>{const k=v.split(':')[0];(by[k]=by[k]||[]).push(v);});for(const k in by)console.log(`  ${k}: ${by[k].length} · ej: ${by[k].slice(0,2).join(' | ')}`);}
